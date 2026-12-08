@@ -46,6 +46,14 @@
       "repec": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
       "world_bank": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
       "oecd": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages"
+    },
+    "second": {
+      "openalex": "housing prices feed fixed",
+      "crossref": "housing prices feed fixed",
+      "arxiv": "housing prices feed fixed",
+      "repec": "housing prices feed fixed",
+      "world_bank": "housing prices feed fixed",
+      "oecd": "housing prices feed fixed"
     }
   },
   "routes": {
@@ -103,6 +111,24 @@
         "oecd",
         "openalex"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -129,6 +155,14 @@
       "repec": 415.2,
       "world_bank": 273.5,
       "oecd": 609.7
+    },
+    "second": {
+      "openalex": 647.0,
+      "crossref": 1637.5,
+      "arxiv": 433.7,
+      "repec": 560.5,
+      "world_bank": 350.5,
+      "oecd": 693.8
     }
   },
   "gold_route_discipline": "economics",
@@ -531,6 +565,12 @@
         },
         {
           "query": "topic",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second",
           "adapter": "repec",
           "rank": 0,
           "route_added": true
@@ -2445,6 +2485,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2963,6 +3008,12 @@
           "adapter": "oecd",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3042,6 +3093,1316 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Hedonic Price Indexes for Housing",
+      "snippet": "Every house is different. It is important that house price indexes take account of these quality differences. Hedonic methods which express house prices as a function of a vector of characteristics (such as number of bedrooms and bathrooms, land area and location) are particularly useful for this purpose. In this report I consider some of the developments in the hedonic methodology, as it is applied in a housing context, that have occurred in the last three decades. A number of hedonic house price indexes are now available. However, it is often difficult to see how these indexes relate to each",
+      "full_text": "Every house is different. It is important that house price indexes take account of these quality differences. Hedonic methods which express house prices as a function of a vector of characteristics (such as number of bedrooms and bathrooms, land area and location) are particularly useful for this purpose. In this report I consider some of the developments in the hedonic methodology, as it is applied in a housing context, that have occurred in the last three decades. A number of hedonic house price indexes are now available. However, it is often difficult to see how these indexes relate to each other. For this reason the paper attempts to impose some structure on the literature by developing a taxonomy of hedonic methods, and then show how existing methods fit into this taxonomy. Also discussed are some promising areas for future research in the hedonic field, particularly the use of geospatial data and nonparametric methods for better capturing the impact of location on house prices. The main criticisms of the hedonic approach are evaluated and compared with the repeat sales and stratified median methods. The overall conclusion is that the advantages of the hedonic approach outweigh its disadvantages.",
+      "url": "https://openalex.org/W2146903892",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert Hill"
+      ],
+      "venue": "OECD statistics working papers",
+      "publication_date": "2011",
+      "doi": "10.1787/5kghzxpt6g6f-en",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "hedonic price index",
+        "housing prices",
+        "housing quality",
+        "geospatial data",
+        "nonparametric statistics",
+        "repeat sales method",
+        "Housing Market and Economics",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Spatial and Panel Data Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twin peaks in equity and housing prices",
+      "snippet": "The strength of housing markets around the world has helped to cushion the recent slowdown in global economic activity. How long should we expect this to continue? A sample of industrialised countries covering three decades allows us to explore this question through an analysis of major peaks in equity and housing prices, the associated booms and busts and the underlying credit conditions.",
+      "full_text": "The strength of housing markets around the world has helped to cushion the recent slowdown in global economic activity. How long should we expect this to continue? A sample of industrialised countries covering three decades allows us to explore this question through an analysis of major peaks in equity and housing prices, the associated booms and busts and the underlying credit conditions.",
+      "url": "https://openalex.org/W1561439567",
+      "_adapter": "openalex",
+      "authors": [
+        "Claudio E. V. Borio",
+        "Patrick M. McGuire"
+      ],
+      "venue": "BIS quarterly review",
+      "publication_date": "2004",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing prices",
+        "stock prices",
+        "Twin Peaks",
+        "credit conditions",
+        "housing market slowdown",
+        "global economic slowdown",
+        "developed countries",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Housing: trends in prices, costs and tenure",
+      "snippet": "This briefing note looks at changes in the cost of housing for different groups, before looking at changes in housing circumstances, with a focus on tenure and dwelling size, and exploring the policy challenges that these trends present.",
+      "full_text": "This briefing note looks at changes in the cost of housing for different groups, before looking at changes in housing circumstances, with a focus on tenure and dwelling size, and exploring the policy challenges that these trends present.",
+      "url": "https://openalex.org/W2509264022",
+      "_adapter": "openalex",
+      "authors": [
+        "Chris Belfield",
+        "Daniel Chandler",
+        "Robert C. Joyce"
+      ],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.1920/bn.ifs.2015.00161",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing costs",
+        "housing prices",
+        "housing tenure",
+        "house size",
+        "housing affordability",
+        "housing policy",
+        "Housing Market and Economics",
+        "Housing, Finance, and Neoliberalism",
+        "Urban and Rural Development Challenges"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Housing Price and Household Debt Interactions in Sweden",
+      "snippet": "Sweden is experiencing double-digit housing price gains alongside rising household debt. A common interpretation is that mortgage lending boosted by expansionary monetary policy is driving up house prices. But theory suggests the value of housing collateral is also important for household’s capacity to borrow. This paper examines the interactions between housing prices and household debt using a three-equation model, finding that household borrowing impacts housing prices in the short-run, but the price of housing is the main driver of the secular trend in household debt over the long-run. Bot",
+      "full_text": "Sweden is experiencing double-digit housing price gains alongside rising household debt. A common interpretation is that mortgage lending boosted by expansionary monetary policy is driving up house prices. But theory suggests the value of housing collateral is also important for household’s capacity to borrow. This paper examines the interactions between housing prices and household debt using a three-equation model, finding that household borrowing impacts housing prices in the short-run, but the price of housing is the main driver of the secular trend in household debt over the long-run. Both housing prices and household debt are estimated to be moderately above their long-run equilibrium levels, but the adjustment toward equilibrium is not found to be rapid. Whereas low interest rates have contributed to the recent surge in housing prices, growth in incomes and financial assets play a larger role. Policy experiments suggest that a gradual phasing out of mortgage interest deductibility is likely to have a manageable effect on housing prices and household debt.",
+      "url": "https://openalex.org/W2953972654",
+      "_adapter": "openalex",
+      "authors": [
+        "Rima Turk-Ariss"
+      ],
+      "venue": "IMF Working Paper",
+      "publication_date": "2015",
+      "doi": "10.5089/9781513586205.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing prices",
+        "household debt",
+        "mortgage lending",
+        "housing collateral",
+        "monetary policy",
+        "interest rates",
+        "income growth",
+        "financial assets",
+        "Sweden",
+        "Housing Market and Economics",
+        "Housing, Finance, and Neoliberalism",
+        "Monetary Policy and Economic Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Housing Price and Investment Dynamics in Finland",
+      "snippet": "The Finnish housing market is volatile. After declining significantly as the global financial crisis unfolded, housing prices and investment recovered to reach new peaks. This paper uses a small econometric model to assess the role of fundamentals in housing price and investment developments. Current housing valuations and residential investment are broadly in line with the model estimates. Housing market volatility is exacerbated by fluctuations in the wider economy, which given its size and openness is vulnerable to external shocks. Structural features of the housing market also make it pron",
+      "full_text": "The Finnish housing market is volatile. After declining significantly as the global financial crisis unfolded, housing prices and investment recovered to reach new peaks. This paper uses a small econometric model to assess the role of fundamentals in housing price and investment developments. Current housing valuations and residential investment are broadly in line with the model estimates. Housing market volatility is exacerbated by fluctuations in the wider economy, which given its size and openness is vulnerable to external shocks. Structural features of the housing market also make it prone to volatility. The paper describes institutional characteristics of the Finnish housing market that bear on house price volatility and supply responsiveness. These relate to the structure of tenures, housing taxation and subsidies, social housing, financing, land-use planning, and competition in the construction industry.",
+      "url": "https://openalex.org/W2144490144",
+      "_adapter": "openalex",
+      "authors": [
+        "Christophe André",
+        "Clara García"
+      ],
+      "venue": "OECD Economics Department working papers",
+      "publication_date": "2012",
+      "doi": "10.1787/5k98rwldjr44-en",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing prices",
+        "housing investment",
+        "housing market volatility",
+        "Finnish housing market",
+        "housing fundamentals",
+        "2008 financial crisis",
+        "housing taxation",
+        "housing subsidies",
+        "social housing",
+        "land use planning",
+        "construction industry competition",
+        "housing tenure",
+        "external shocks",
+        "Housing Market and Economics",
+        "Housing, Finance, and Neoliberalism",
+        "Monetary Policy and Economic Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Housing Investment and House Prices",
+      "snippet": "In this article, we analyse developments in housing investment and the interaction between demand and supply in the housing market. The analysis indicates that the pronounced increase in housing investment since 2004 is related to low interest rates and high house prices. In the past 3½ years, house prices have increased by close to 50 per cent. The sharp rise in housing demand has pushed up house prices, since supply is determined by the existing housing stock in the short term. Capacity constraints in the building sector are preventing a rapid adjustment of the total housing supply to increa",
+      "full_text": "In this article, we analyse developments in housing investment and the interaction between demand and supply in the housing market. The analysis indicates that the pronounced increase in housing investment since 2004 is related to low interest rates and high house prices. In the past 3½ years, house prices have increased by close to 50 per cent. The sharp rise in housing demand has pushed up house prices, since supply is determined by the existing housing stock in the short term. Capacity constraints in the building sector are preventing a rapid adjustment of the total housing supply to increased demand. When the housing stock over time adapts to demand, this will in isolation push down house prices. House prices may therefore have become higher in the short term than they will be in the somewhat longer term. However, a model-based analysis illustrates that there may be a soft landing for house price inflation despite monetary policy tightening and an increased supply of dwellings.",
+      "url": "https://openalex.org/W2891422586",
+      "_adapter": "openalex",
+      "authors": [
+        "Dag Henning Jacobsen",
+        "Kristin Solberg-Johansen",
+        "Kjersti Haugland"
+      ],
+      "venue": "NVA (Nasjonalt vitenarkiv)",
+      "publication_date": "2007",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "housing investment",
+        "housing prices",
+        "housing demand",
+        "housing supply",
+        "housing stock",
+        "low interest rates",
+        "soft landing",
+        "monetary tightening",
+        "housing market",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inter-regional migration and housing prices in Australia: A dynamic general equilibrium model",
+      "snippet": "Inter-regional migration and housing prices in Australia: A dynamic general equilibrium model",
+      "full_text": null,
+      "url": "https://openalex.org/W4416320714",
+      "_adapter": "openalex",
+      "authors": [
+        "Ngoc Minh Nguyen",
+        "Hürriyet Babacan",
+        "Delwar Akbar"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5765762",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "interregional migration",
+        "housing prices",
+        "spatial spillover effects",
+        "amenities",
+        "location choice",
+        "scale effects",
+        "income effects",
+        "housing demand",
+        "Housing Market and Economics",
+        "Agglomeration and Urban Systems",
+        "Migration and Labor Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Housing Price Dynamics and Their Effects",
+      "snippet": "Housing price dynamics is an important topic in urban economics. Housing plays a crucial role in household’s location choice and leads to the sorting of households by skills. As one of the most important consumption markets in the U.S., the performance of the housing market is closely related to the overall economy. Given these considerations, it is important to examine the housing price dynamics and their effects theoretically and empirically. Essay one focuses on the role of housing prices and wages in allocating people to locations with different levels of amenities. Different from the trad",
+      "full_text": "Housing price dynamics is an important topic in urban economics. Housing plays a crucial role in household’s location choice and leads to the sorting of households by skills. As one of the most important consumption markets in the U.S., the performance of the housing market is closely related to the overall economy. Given these considerations, it is important to examine the housing price dynamics and their effects theoretically and empirically. Essay one focuses on the role of housing prices and wages in allocating people to locations with different levels of amenities. Different from the traditional Rosen (1979) and Roback (1982) model, we make a more realistic assumption of differential ability across households. Using a spatial equilibrium model where households are sorted by ability, we find that the standard quality of life estimates are significantly biased with unobserved heterogeneity. Essay two investigates across metropolitan housing price dynamics. Specifically, we examine the effect of amenities on rents, housing prices, and price-to-rent ratio over time in response to an income shock using a dynamic general equilibrium model. Although households’ marginal utility from increases in amenity levels goes up as productivity rises, the increasing returns to productivity with ability make amenities less important in the bidding process. Essay three studies non-price spillover effects of foreclosure during the crisis, which is potentially due to the information or norms that are created by exposure to foreclosure of housing units at the neighborhood level. I find no evidence of spillover effects of foreclosure after controlling for effects that operate through housing price dynamics and systematic patterns of trends in foreclosure at the neighborhood level.",
+      "url": "https://openalex.org/W81477017",
+      "_adapter": "openalex",
+      "authors": [
+        "Weiran Huang"
+      ],
+      "venue": "OpenCommons - UConn (University of Connecticut)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "housing price dynamics",
+        "housing prices",
+        "wages",
+        "location choice",
+        "skill sorting",
+        "spatial equilibrium model",
+        "quality of life",
+        "unobserved heterogeneity",
+        "amenities",
+        "rent",
+        "price-to-rent ratio",
+        "income shocks",
+        "productivity",
+        "foreclosure",
+        "neighborhood effects",
+        "housing market"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Housing Allowance Feed Through into Rental Prices?",
+      "snippet": "​This paper deals with the incidence of housing subsidies, which is analysed using Finnish panel data. The main data set comprises 50,000 households that received housing allowances during the period 2000–2008. In addition, we utilize repeated cross-sections of all Finnish households for 1989-2008, the annual sample exceeding 10,000. Estimation results suggest that a part of the subsidies will indeed feed through into rental prices. A conservative estimate of the size of the feed-through is one-third, but it is certainly possible that the number is, in reality, as high as 50 per cent. On the o",
+      "full_text": "​This paper deals with the incidence of housing subsidies, which is analysed using Finnish panel data. The main data set comprises 50,000 households that received housing allowances during the period 2000–2008. In addition, we utilize repeated cross-sections of all Finnish households for 1989-2008, the annual sample exceeding 10,000. Estimation results suggest that a part of the subsidies will indeed feed through into rental prices. A conservative estimate of the size of the feed-through is one-third, but it is certainly possible that the number is, in reality, as high as 50 per cent. On the other hand, the subsidy seems to have increased housing demand more than the subsidy-induced income effect would have implied, which is in accordance with the goals of the subsidy programme. Our results seem to be consistent with other studies, which have also indicated relatively high rent effects. If this is indeed the case, we are advised to reconsider the need for reforming the system of housing subsidies, at least with regard to the share of costs that remains on households’ own accounts and the implicit indexation of the system.",
+      "url": "https://doi.org/10.2139/ssrn.1847624",
+      "_adapter": "crossref",
+      "authors": [
+        "Matti Viren"
+      ],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": "10.2139/ssrn.1847624",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3.10. Trends in housing prices",
+      "snippet": "3.10. Trends in housing prices",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932302853",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2010",
+      "doi": "10.1787/888932302853",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Housing Prices and Prepayments for Fixed-Rate Mortgage-Backed Securities",
+      "snippet": "Housing Prices and Prepayments for Fixed-Rate Mortgage-Backed Securities",
+      "full_text": null,
+      "url": "https://doi.org/10.3905/jfi.1991.408024",
+      "_adapter": "crossref",
+      "authors": [
+        "Scott F. Richard"
+      ],
+      "venue": "The Journal of Fixed Income",
+      "publication_date": "1991",
+      "doi": "10.3905/jfi.1991.408024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECONOMETRIC MODELING OF HOUSING PRICES",
+      "snippet": "This study applies econometric methods to examine the monthly dynamics of apartment prices in a multi-storey residential complex located in the Mirzo Ulugbek district of Tashkent. For the period from January 2023 to September 2025, time series of the price per 1 m² were constructed for apartments in older multi-storey buildings and in newly built developments, and an ARIMA(p,d,q) specification was selected following the Box–Jenkins methodology. The results suggest that apartment prices are likely to remain relatively stable, although the forecast confidence intervals are sufficiently wide. The",
+      "full_text": "This study applies econometric methods to examine the monthly dynamics of apartment prices in a multi-storey residential complex located in the Mirzo Ulugbek district of Tashkent. For the period from January 2023 to September 2025, time series of the price per 1 m² were constructed for apartments in older multi-storey buildings and in newly built developments, and an ARIMA(p,d,q) specification was selected following the Box–Jenkins methodology. The results suggest that apartment prices are likely to remain relatively stable, although the forecast confidence intervals are sufficiently wide. The findings may be useful for construction firms, investors, and households in managing price risk and supporting key decision-making.",
+      "url": "https://doi.org/10.60078/2026-vol4-iss1-pp499-502",
+      "_adapter": "crossref",
+      "authors": [
+        "Bobur Farmonov",
+        "Bekzod Toshpulov"
+      ],
+      "venue": "Nashrlar",
+      "publication_date": "2026",
+      "doi": "10.60078/2026-vol4-iss1-pp499-502",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gross fixed capital formation: housing",
+      "snippet": "Gross fixed capital formation: housing",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/108470463028",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/108470463028",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gross fixed capital formation: housing",
+      "snippet": "Gross fixed capital formation: housing",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/418265773755",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/418265773755",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Housing Allowances Affect Housing Prices",
+      "snippet": "How Housing Allowances Affect Housing Prices",
+      "full_text": null,
+      "url": "https://doi.org/10.7249/r2452",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "1979",
+      "doi": "10.7249/r2452",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.1. Gross fixed capital formation, housing",
+      "snippet": "4.1. Gross fixed capital formation, housing",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/747823103835",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2009",
+      "doi": "10.1787/747823103835",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The dynamic impact of monetary policy on regional housing prices in the US: Evidence based on factor-augmented vector autoregressions",
+      "snippet": "In this study interest centers on regional differences in the response of housing prices to monetary policy shocks in the US. We address this issue by analyzing monthly home price data for metropolitan regions using a factor-augmented vector autoregression (FAVAR) model. Bayesian model estimation is based on Gibbs sampling with Normal-Gamma shrinkage priors for the autoregressive coefficients and factor loadings, while monetary policy shocks are identified using high-frequency surprises around policy announcements as external instruments. The empirical results indicate that monetary policy act",
+      "full_text": "In this study interest centers on regional differences in the response of housing prices to monetary policy shocks in the US. We address this issue by analyzing monthly home price data for metropolitan regions using a factor-augmented vector autoregression (FAVAR) model. Bayesian model estimation is based on Gibbs sampling with Normal-Gamma shrinkage priors for the autoregressive coefficients and factor loadings, while monetary policy shocks are identified using high-frequency surprises around policy announcements as external instruments. The empirical results indicate that monetary policy actions typically have sizeable and significant positive effects on regional housing prices, revealing differences in magnitude and duration. The largest effects are observed in regions located in states on both the East and West Coasts, notably California, Arizona and Florida.",
+      "url": "https://arxiv.org/abs/1802.05870v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Manfred M. Fischer",
+        "Florian Huber",
+        "Michael Pfarrhofer",
+        "Petra Staufer-Steinnocher"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-02-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1802.05870v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prices, Profits, Proxies, and Production",
+      "snippet": "This paper studies nonparametric identification and counterfactual bounds for heterogeneous firms that can be ranked in terms of productivity. Our approach works when quantities and prices are latent, rendering standard approaches inapplicable. Instead, we require observation of profits or other optimizing-values such as costs or revenues, and either prices or price proxies of flexibly chosen variables. We extend classical duality results for price-taking firms to a setup with discrete heterogeneity, endogeneity, and limited variation in possibly latent prices. Finally, we show that convergenc",
+      "full_text": "This paper studies nonparametric identification and counterfactual bounds for heterogeneous firms that can be ranked in terms of productivity. Our approach works when quantities and prices are latent, rendering standard approaches inapplicable. Instead, we require observation of profits or other optimizing-values such as costs or revenues, and either prices or price proxies of flexibly chosen variables. We extend classical duality results for price-taking firms to a setup with discrete heterogeneity, endogeneity, and limited variation in possibly latent prices. Finally, we show that convergence results for nonparametric estimators may be directly converted to convergence results for production sets.",
+      "url": "https://arxiv.org/abs/1810.04697v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Victor H. Aguiar",
+        "Nail Kashaev",
+        "Roy Allen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-10-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.04697v4",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Diffusive Nature of Housing Prices",
+      "snippet": "We analyze the French housing market prices in the period 1970-2022, with high-resolution data from 2018 to 2022. The spatial correlation of the observed price field exhibits logarithmic decay characteristic of the two-dimensional random diffusion equation -- local interactions may create long-range correlations. We introduce a stylized model, used in the past to model spatial regularities in voting patterns, that accounts for both spatial and temporal correlations with reasonable values of parameters. Our analysis reveals that price shocks are persistent in time and their amplitude is strongl",
+      "full_text": "We analyze the French housing market prices in the period 1970-2022, with high-resolution data from 2018 to 2022. The spatial correlation of the observed price field exhibits logarithmic decay characteristic of the two-dimensional random diffusion equation -- local interactions may create long-range correlations. We introduce a stylized model, used in the past to model spatial regularities in voting patterns, that accounts for both spatial and temporal correlations with reasonable values of parameters. Our analysis reveals that price shocks are persistent in time and their amplitude is strongly heterogeneous in space. Our study confirms and quantifies the diffusive nature of housing prices that was anticipated long ago (Clapp et al. 1994, Pollakowski et al. 1997), albeit on much restricted, local data sets.",
+      "url": "https://arxiv.org/abs/2412.14624v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Antoine-Cyrus Becharat",
+        "Michael Benzaquen",
+        "Jean-Philippe Bouchaud"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.14624v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Radial analysis and scaling of housing prices in French urban areas",
+      "snippet": "Urban scaling laws summarize how urban attributes evolve with city size. Recent criticism questions notably the aggregate view of this approach, which leads to neglecting the internal structure of cities. This is all the more relevant for housing prices due to their important variations across space. Based on a dataset compiling millions of real estate transactions over the period 2017-2021, we investigate the regularities of the radial (center-periphery) profiles of housing prices across cities, with respect to their size. Results are threefold. First, they corroborate prior findings in the u",
+      "full_text": "Urban scaling laws summarize how urban attributes evolve with city size. Recent criticism questions notably the aggregate view of this approach, which leads to neglecting the internal structure of cities. This is all the more relevant for housing prices due to their important variations across space. Based on a dataset compiling millions of real estate transactions over the period 2017-2021, we investigate the regularities of the radial (center-periphery) profiles of housing prices across cities, with respect to their size. Results are threefold. First, they corroborate prior findings in the urban scaling literature stating that largest cities agglomerate higher housing prices. Second, we find that housing price radial profiles scale in three dimensions with the power 1/5 of city population. After rescaling, great regularities between radial profiles can be observed, although some locational amenities have a significant impact on prices. Third, it appears that our rescaled profiles approach fails to explain housing price variations in the city center across cities. In fact, prices near the city center rise much faster with city size than those in the periphery. This has strong implications for low-income households seeking homeownership, because prohibitive prices in the center may contribute to pushing them out into peripheral locations.",
+      "url": "https://arxiv.org/abs/2405.14503v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gaëtan Laziou",
+        "Rémi Lemoy",
+        "Marion Le Texier"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.14503v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Characterizing the top trading cycles rule for housing markets with lexicographic preferences",
+      "snippet": "We consider a housing market model with limited externalities where agents care both about their own consumption via demand preferences and about the agent who receives their endowment via supply preferences (we extend the associated lexicographic preference domains introduced in Klaus and Meo, 2023). If preferences are demand lexicographic, then our model extends the classical Shapley-Scarf housing market (Shapley and Scarf, 1974) with strict preferences model. Our main result is a characterization of the corresponding top trading cycles (TTC) rule by individual rationality, pair efficiency, ",
+      "full_text": "We consider a housing market model with limited externalities where agents care both about their own consumption via demand preferences and about the agent who receives their endowment via supply preferences (we extend the associated lexicographic preference domains introduced in Klaus and Meo, 2023). If preferences are demand lexicographic, then our model extends the classical Shapley-Scarf housing market (Shapley and Scarf, 1974) with strict preferences model. Our main result is a characterization of the corresponding top trading cycles (TTC) rule by individual rationality, pair efficiency, and strategy-proofness (Theorem 1), which extends that of Ekici (2024) from classical Shapley-Scarf housing markets with strict preferences to our model. Two further characterizations are immediately obtained by strengthening pair efficiency to either Pareto efficiency or pairwise stability (Corollaries 1 and 2). Finally, we show that as soon as we extend the preference domain to include demand lexicographic as well as supply lexicographic preferences (e.g., when preferences are separable), no rule satisfying individual rationality, pair efficiency, and strategy-proofness exists (Theorem 2).",
+      "url": "https://arxiv.org/abs/2410.16745v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bettina Klaus"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-10-22",
+      "doi": "10.1007/s00355-024-01556-9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2410.16745v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An autoregressive approach to house price modeling",
+      "snippet": "A statistical model for predicting individual house prices and constructing a house price index is proposed utilizing information regarding sale price, time of sale and location (ZIP code). This model is composed of a fixed time effect and a random ZIP (postal) code effect combined with an autoregressive component. The former two components are applied to all home sales, while the latter is applied only to homes sold repeatedly. The time effect can be converted into a house price index. To evaluate the proposed model and the resulting index, single-family home sales for twenty US metropolitan ",
+      "full_text": "A statistical model for predicting individual house prices and constructing a house price index is proposed utilizing information regarding sale price, time of sale and location (ZIP code). This model is composed of a fixed time effect and a random ZIP (postal) code effect combined with an autoregressive component. The former two components are applied to all home sales, while the latter is applied only to homes sold repeatedly. The time effect can be converted into a house price index. To evaluate the proposed model and the resulting index, single-family home sales for twenty US metropolitan areas from July 1985 through September 2004 are analyzed. The model is shown to have better predictive abilities than the benchmark S&P/Case--Shiller model, which is a repeat sales model, and a conventional mixed effects model. Finally, Los Angeles, CA, is used to illustrate a historical housing market downturn.",
+      "url": "https://arxiv.org/abs/1104.2719v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chaitra H. Nagaraja",
+        "Lawrence D. Brown",
+        "Linda H. Zhao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-04-14",
+      "doi": "10.1214/10-AOAS380",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1104.2719v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Optimal House Price Prediction Algorithm: XGBoost",
+      "snippet": "An accurate prediction of house prices is a fundamental requirement for various sectors including real estate and mortgage lending. It is widely recognized that a property value is not solely determined by its physical attributes but is significantly influenced by its surrounding neighbourhood. Meeting the diverse housing needs of individuals while balancing budget constraints is a primary concern for real estate developers. To this end, we addressed the house price prediction problem as a regression task and thus employed various machine learning techniques capable of expressing the significa",
+      "full_text": "An accurate prediction of house prices is a fundamental requirement for various sectors including real estate and mortgage lending. It is widely recognized that a property value is not solely determined by its physical attributes but is significantly influenced by its surrounding neighbourhood. Meeting the diverse housing needs of individuals while balancing budget constraints is a primary concern for real estate developers. To this end, we addressed the house price prediction problem as a regression task and thus employed various machine learning techniques capable of expressing the significance of independent variables. We made use of the housing dataset of Ames City in Iowa, USA to compare support vector regressor, random forest regressor, XGBoost, multilayer perceptron and multiple linear regression algorithms for house price prediction. Afterwards, we identified the key factors that influence housing costs. Our results show that XGBoost is the best performing model for house price prediction.",
+      "url": "https://arxiv.org/abs/2402.04082v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hemlata Sharma",
+        "Hitesh Harsora",
+        "Bayode Ogunleye"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-06",
+      "doi": "10.3390/analytics3010003",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.04082v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does the \"new economy\" measure up to the great inventions of the past?",
+      "snippet": "Does the \"new economy\" measure up to the great inventions of the past?. NBER working paper series ; 7833 — 2000 — Produktivität, Productivity, Wirtschaftswachstum, Economic growth, Konjunktur, Business cycle",
+      "full_text": null,
+      "url": "http://papers.nber.org/papers/W7833.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Gordon, Robert J."
+      ],
+      "venue": "NBER working paper series ; 7833",
+      "publication_date": "2000",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10001499821",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Strategic trade policy with endogenous choice of quality and asymmetric costs",
+      "snippet": "Strategic trade policy with endogenous choice of quality and asymmetric costs. NBER working paper series ; 7536 — 2000 — Strategische Handelspolitik, Strategic trade policy, Nichtpreiswettbewerb, Non-price competition, Produktqualität, Product quality",
+      "full_text": null,
+      "url": "http://papers.nber.org/papers/W7536.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Zhou, Dongsheng",
+        "Spencer, Barbara J.",
+        "Vertinsky, Ilan B."
+      ],
+      "venue": "NBER working paper series ; 7536",
+      "publication_date": "2000",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10001450317",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Environmental controls, scarcity rents, and pre-existing distortions",
+      "snippet": "Environmental controls, scarcity rents, and pre-existing distortions. NBER working paper series ; 6091 — 1997 — Ökosteuer, Environmental tax, Steuerwirkung, Tax effects, Wohlfahrtsökonomik, Welfare economics",
+      "full_text": null,
+      "url": null,
+      "_adapter": "repec",
+      "authors": [
+        "Fullerton, Don",
+        "Metcalf, Gilbert E."
+      ],
+      "venue": "NBER working paper series ; 6091",
+      "publication_date": "1997",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10000633189",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Implementing market access",
+      "snippet": "Implementing market access. NBER working paper series ; 5593 — 1996 — Markteintritt, Market entry",
+      "full_text": null,
+      "url": null,
+      "_adapter": "repec",
+      "authors": [
+        "Krishna, Kala",
+        "Roy, Suddhasatwa",
+        "Thursby, Marie"
+      ],
+      "venue": "NBER working paper series ; 5593",
+      "publication_date": "1996",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10000592355",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Essays on Markets with Price Regulations",
+      "snippet": "Essays on Markets with Price Regulations. Dissertations Abstracts International — 2023 — Theorie, Theory, Preisregulierung, Price regulation, Marktmechanismus, Market mechanism",
+      "full_text": null,
+      "url": "http://gateway.proquest.com/openurl?url_ver=Z39.88-2004&rft_val_fmt=info:ofi/fmt:kev:mtx:dissertation&res_dat=xri:pqm&rft_dat=xri:pqdiss:30318743",
+      "_adapter": "repec",
+      "authors": [
+        "Geddes, Eilidh"
+      ],
+      "venue": "Dissertations Abstracts International",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10014441785",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Working papers / National Bureau of Economic Research, Inc.",
+      "snippet": "Working papers / National Bureau of Economic Research, Inc.. Cambridge, Mass. — Nach — Wirtschaftswissenschaften, Zeitschrift, Online-Publikation",
+      "full_text": null,
+      "url": null,
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Cambridge, Mass.",
+      "publication_date": "Nach",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10004681913",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Survival of the fittest in cities : agglomeration, selection, and polarisation",
+      "snippet": "Survival of the fittest in cities : agglomeration, selection, and polarisation. Discussion paper series / Centre for Economic Policy Research / Development economics, international trade and regional economics and labour economics ; 7018 — 2008 — Stadt, Town, Ballungsraum, Metropolitan area, Agglomerationseffekt, Agglomeration effect",
+      "full_text": null,
+      "url": "http://www.cepr.org/active/publications/discussion_papers/dp.php?dpno=7018",
+      "_adapter": "repec",
+      "authors": [
+        "Behrens, Kristian",
+        "Robert-Nicoud, Frédéric"
+      ],
+      "venue": "Discussion paper series / Centre for Economic Policy Research / Development economics, international trade and regional economics and labour economics ; 7018",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10003785883",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "110400 — 110400:HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",
+      "snippet": "110400:HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/110400",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "110400",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "150000 — 150000:GROSS FIXED CAPITAL FORMATION",
+      "snippet": "150000:GROSS FIXED CAPITAL FORMATION",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/150000",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "150000",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "1501000 — 1501000:GROSS FIXED CAPITAL FORMATION",
+      "snippet": "1501000:GROSS FIXED CAPITAL FORMATION",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/1501000",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1501000",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "6.0.GDP_growth — GDP growth (annual %)",
+      "snippet": "Annual percentage growth rate of GDP at market prices based on constant local currency. Aggregates are based on constant 2011 U.S. dollars. GDP is the sum of gross value added by all resident producers in the economy plus any product taxes and minus any subsidies not included in the value of the products. It is calculated without making deductions for depreciation of fabricated assets or for depletion and degradation of natural resources.",
+      "full_text": "Annual percentage growth rate of GDP at market prices based on constant local currency. Aggregates are based on constant 2011 U.S. dollars. GDP is the sum of gross value added by all resident producers in the economy plus any product taxes and minus any subsidies not included in the value of the products. It is calculated without making deductions for depreciation of fabricated assets or for depletion and degradation of natural resources.",
+      "url": "https://data.worldbank.org/indicator/6.0.GDP_growth",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Development Indicators (World Bank)"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "6.0.GDP_growth",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "6.0.GNIpc — GNI per capita (2011 $)",
+      "snippet": "GNI per capita is the gross national income, converted to U.S. dollars using the World Bank Atlas method, divided by the midyear population. GNI is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad. To smooth fluctuations in prices and exchange rates, a special Atlas method of conversion is used by the World Bank. This applies a conversion factor that averages the exchange rate for a given year and the two preceding years",
+      "full_text": "GNI per capita is the gross national income, converted to U.S. dollars using the World Bank Atlas method, divided by the midyear population. GNI is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad. To smooth fluctuations in prices and exchange rates, a special Atlas method of conversion is used by the World Bank. This applies a conversion factor that averages the exchange rate for a given year and the two preceding years, adjusted for differences in rates of inflation between the country, and the Euro area, Japan, the United Kingdom, and the United States.",
+      "url": "https://data.worldbank.org/indicator/6.0.GNIpc",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab Tablulations of the World Development Indicators (World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "6.0.GNIpc",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9060000 — 9060000:ACTUAL HOUSING, WATER, ELECTRICITY, GAS AND OTHER FUELS",
+      "snippet": "9060000:ACTUAL HOUSING, WATER, ELECTRICITY, GAS AND OTHER FUELS",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/9060000",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9060000",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9260000 — 9260000:INDIVIDUAL CONSUMPTION EXPENDITURE BY HOUSEHOLDS WITHOUT HOUSING",
+      "snippet": "9260000:INDIVIDUAL CONSUMPTION EXPENDITURE BY HOUSEHOLDS WITHOUT HOUSING",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/9260000",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9260000",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AG.PRD.GAGRI.XD — Agriculture production index (gross, 1999-2001 = 100)",
+      "snippet": "The FAO indices of agricultural production show the relative level of the aggregate volume of agricultural production for each year in comparison with the base period 2004-2006. They are based on the sum of price-weighted quantities of different agricultural commodities produced after deductions of quantities used as seed and feed weighted in a similar manner. The resulting aggregate represents, therefore, disposable production for any use except as seed and feed.  All the indices at the country, regional and world levels are calculated by the Laspeyres formula. Production quantities of each c",
+      "full_text": "The FAO indices of agricultural production show the relative level of the aggregate volume of agricultural production for each year in comparison with the base period 2004-2006. They are based on the sum of price-weighted quantities of different agricultural commodities produced after deductions of quantities used as seed and feed weighted in a similar manner. The resulting aggregate represents, therefore, disposable production for any use except as seed and feed.  All the indices at the country, regional and world levels are calculated by the Laspeyres formula. Production quantities of each commodity are weighted by 2004-2006 average international commodity prices and summed for each year.  To obtain the index, the aggregate for a given year is divided by the average aggregate for the base period 2004-2006.  Since the FAO indices are based on the concept of agriculture as a single enterprise, amounts of seed and feed are subtracted from the production data to avoid double counting them, once in the production data and once with the crops or livestock produced from them.  Deductions for seed (in the case of eggs, for hatching) and for livestock and poultry feed apply to both domestically produced and imported commodities.  They cover only primary agricultural products destined to animal feed (e.g. maize, potatoes, milk, etc.). Processed and semi-processed feed items such as bran, oilcakes, meals and molasses have been completely excluded from the calculations at all stages.   should be noted that when calculating indices of agricultural, food and nonfood production, all intermediate primary inputs of agricultural origin are deducted. However, for indices of any other commodity group, only inputs originating from within the same group are deducted; thus, only seed is removed from the group “crops” and from all crop subgroups, such as cereals, oil crops, etc.; and both feed and seed originating from within the livestock sector (e.g. milk feed, hatching eggs) are removed from the group “livestock products”. For the main two livestock subgroups, namely, meat and milk, only feed originating from the respective subgroup is removed.  The  ”international commodity prices” are used in order to avoid the use of exchange rates for obtaining continental and world aggregates, and also to improve and facilitate international comparative analysis of productivity at the national level. These” international prices”, expressed in so-called \"\"international dollars”, are derived using a Geary-Khamis formula for the agricultural sector. This method assigns a single “price” to each commodity. For example, one metric ton of wheat has the same price regardless of the country where it was produced. The currency unit in which the prices are expressed has no influence on the indices published.  The commodities covered in the computation of indices of agricultural production are all crops and livestock products originating in each country.  Practically all products are covered, with the main exception of fodder crops. The category of food production includes commodities that are considered edible and that contain nutrients.  Accordingly, coffee and tea are excluded along with inedible commodities because, although edible, they have practically no nutritive value.  Aggregates are the sum of available data.",
+      "url": "https://data.worldbank.org/indicator/AG.PRD.GAGRI.XD",
+      "_adapter": "world_bank",
+      "authors": [
+        "Food and Agriculture Organization, electronic files and web site."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "AG.PRD.GAGRI.XD",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_LA_HOUSING_DDOWN@DF_HEATING_FUEL_DDOWN — Energy used for heating in dwellings - Local areas",
+      "snippet": "Energy used for heating in dwellings - Local areas",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_LA_HOUSING_DDOWN@DF_HEATING_FUEL_DDOWN&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_LA_HOUSING_DDOWN@DF_HEATING_FUEL_DDOWN",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_SOC@DF_HOUSING — Housing - Regions",
+      "snippet": "Housing - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_SOC@DF_HOUSING&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_SOC@DF_HOUSING",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_SHA@DF_SHA_HK — Gross fixed capital formation in the healthcare system",
+      "snippet": "Gross fixed capital formation in the healthcare system",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_SHA@DF_SHA_HK&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.HD,DSD_SHA@DF_SHA_HK",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_EARNINGS@MW_CURP — Minimum wages at current prices in national currency units (NCU)",
+      "snippet": "Minimum wages at current prices in national currency units (NCU)",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EARNINGS@MW_CURP&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.SAE,DSD_EARNINGS@MW_CURP",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_EARNINGS@RMW — Real minimum wages at constant prices",
+      "snippet": "Real minimum wages at constant prices",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EARNINGS@RMW&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.SAE,DSD_EARNINGS@RMW",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NAAG@DF_NAAG_III_GFCF — NAAG Chapter 3B: Gross fixed capital formation by asset type",
+      "snippet": "NAAG Chapter 3B: Gross fixed capital formation by asset type",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NAAG@DF_NAAG_III_GFCF&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NAAG@DF_NAAG_III_GFCF",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_CPC — Annual GDP and components - expenditure approach, US $, current prices, current PPPs, millions",
+      "snippet": "Annual GDP and components - expenditure approach, US $, current prices, current PPPs, millions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_CPC&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_CPC",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:18:22+0100",
@@ -3067,5 +4428,42 @@
       "fixed"
     ],
     "captured_at": "2026-12-08T06:41:52Z"
+  },
+  "second": {
+    "query": "housing prices feed fixed",
+    "head": "housing prices",
+    "source": "term",
+    "facet": [
+      "feed",
+      "fixed"
+    ],
+    "long_forms": {},
+    "term": "housing prices",
+    "candidates": [
+      "Monetary Policy and Economic Impact",
+      "Housing Market and Economics",
+      "housing prices",
+      "Economic Theory and Policy",
+      "consumption function",
+      "credit conditions",
+      "economic activity",
+      "financial stability",
+      "home equity",
+      "household balance sheets",
+      "household consumption",
+      "household debt",
+      "housing demand",
+      "housing investment",
+      "Housing, Finance, and Neoliberalism",
+      "income prediction",
+      "liquidity constraints",
+      "monetary policy transmission",
+      "mortgage debt",
+      "OECD countries",
+      "South Africa",
+      "wealth effects"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:02Z"
   }
 }

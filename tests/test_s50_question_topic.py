@@ -344,7 +344,13 @@ class _TopicCapture(unittest.TestCase):
 
     @staticmethod
     def _topic_only(fx: dict) -> list[dict]:
-        return [c for c in fx["candidates"] if all(h["query"] == "topic" for h in c["retrieved"])]
+        # S50's own rows: S51's later "second" hits (D131) are left out of the count.
+        out = []
+        for c in fx["candidates"]:
+            hits = [h for h in c["retrieved"] if h["query"] != "second"]
+            if hits and all(h["query"] == "topic" for h in hits):
+                out.append(c)
+        return out
 
     @staticmethod
     def _zero_row_calls(fx: dict, variant: str) -> tuple[int, int]:

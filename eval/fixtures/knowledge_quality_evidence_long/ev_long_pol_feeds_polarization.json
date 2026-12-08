@@ -34,6 +34,11 @@
       "openalex": "social media feeds designed driving political polarization point causes",
       "crossref": "social media feeds designed driving political polarization point causes",
       "arxiv": "social media feeds designed driving political polarization point causes"
+    },
+    "second": {
+      "openalex": "Social Media and Politics designed point causes",
+      "crossref": "Social Media and Politics designed point causes",
+      "arxiv": "Social Media and Politics designed point causes"
     }
   },
   "routes": {
@@ -84,6 +89,22 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -101,6 +122,11 @@
       "openalex": 705.8,
       "crossref": 5079.6,
       "arxiv": 966.7
+    },
+    "second": {
+      "openalex": 1284.1,
+      "crossref": 2626.1,
+      "arxiv": 1009.7
     }
   },
   "gold_route_discipline": "political_science",
@@ -154,6 +180,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -1061,6 +1092,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1097,6 +1133,11 @@
         },
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -1180,6 +1221,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1216,6 +1262,11 @@
         },
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "second",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -1259,6 +1310,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1299,6 +1355,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1594,6 +1655,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -1853,6 +1919,508 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "The Political Significance of Social Media Activity and Social Networks",
+      "snippet": "This paper examines panel data from two waves of the Youth Participatory Politics Survey, a nationally representative sample of young people in the United States. It employs a cross-lagged design to investigate the extent to which common forms of online activity create pathways to online and offline forms of political activity. Specifically, we examine the influence of Friendship-Driven (FD) and Interest-Driven (ID) online activity on online participatory politics and on offline forms of political action. Our findings reveal that FD and ID activity relate to political engagement, but in differ",
+      "full_text": "This paper examines panel data from two waves of the Youth Participatory Politics Survey, a nationally representative sample of young people in the United States. It employs a cross-lagged design to investigate the extent to which common forms of online activity create pathways to online and offline forms of political activity. Specifically, we examine the influence of Friendship-Driven (FD) and Interest-Driven (ID) online activity on online participatory politics and on offline forms of political action. Our findings reveal that FD and ID activity relate to political engagement, but in different ways. In addition, we find that the size of young people’s social networks interacts with both FD and ID online activity to promote political activity. This indicates that having exposure to “weak-ties” (resulting from large social networks) promote higher levels of political engagement. These findings demonstrate the need to specify the kinds of online activities in which youth are engaged and, more broadly, the political significance of social media and social networks",
+      "url": "https://openalex.org/W2791081941",
+      "_adapter": "openalex",
+      "authors": [
+        "Joseph E. Kahne",
+        "Benjamin T Bowyer"
+      ],
+      "venue": "Political Communication",
+      "publication_date": "2018",
+      "doi": "10.1080/10584609.2018.1426662",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "youth political engagement",
+        "social media use",
+        "online political activity",
+        "social networks",
+        "weak ties",
+        "Social Media and Politics",
+        "Electoral Systems and Political Participation",
+        "Sociopolitical Dynamics in Russia"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Detecting and Tracking Political Abuse in Social Media",
+      "snippet": "We study astroturf political campaigns on microblogging platforms: politically-motivated individuals and organizations that use multiple centrally-controlled accounts to create the appearance of widespread support for a candidate or opinion. We describe a machine learning framework that combines topological, content-based and crowdsourced features of information diffusion networks on Twitter to detect the early stages of viral spreading of political misinformation. We present promising preliminary results with better than 96% accuracy in the detection of astroturf content in the run-up to the ",
+      "full_text": "We study astroturf political campaigns on microblogging platforms: politically-motivated individuals and organizations that use multiple centrally-controlled accounts to create the appearance of widespread support for a candidate or opinion. We describe a machine learning framework that combines topological, content-based and crowdsourced features of information diffusion networks on Twitter to detect the early stages of viral spreading of political misinformation. We present promising preliminary results with better than 96% accuracy in the detection of astroturf content in the run-up to the 2010 U.S. midterm elections.",
+      "url": "https://openalex.org/W202178741",
+      "_adapter": "openalex",
+      "authors": [
+        "Jacob Ratkiewicz",
+        "Michael Conover",
+        "Mark Meiss",
+        "Bruno Gonçalves",
+        "Alessandro Flammini",
+        "Filippo Menczer"
+      ],
+      "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+      "publication_date": "2021",
+      "doi": "10.1609/icwsm.v5i1.14127",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "astroturfing",
+        "political abuse",
+        "microblogging",
+        "Twitter",
+        "misinformation detection",
+        "political campaigns",
+        "Misinformation and Its Impacts",
+        "Spam and Phishing Detection",
+        "Social Media and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Media Techno-Discursive Design, Affective Communication and Contemporary Politics",
+      "snippet": "The paper examines the intersection of technological design of Social Media communication, the notion of post-politics-affective turn in contemporary (Western) societies and the rise of populism as a trend in political communication. Following on conceptualizations for a Social Media approach to a broadly defined critical discourse studies framework (KhosraviNik, in: Kalyango and Kopytowska (eds) Why discourse matters: negotiating identity in the mediatized world, Peter Lang, New York, 2014 , in: Flowerdew and Richardson, Routledge handbook of critical discourse studies, Routledge, London, 201",
+      "full_text": "The paper examines the intersection of technological design of Social Media communication, the notion of post-politics-affective turn in contemporary (Western) societies and the rise of populism as a trend in political communication. Following on conceptualizations for a Social Media approach to a broadly defined critical discourse studies framework (KhosraviNik, in: Kalyango and Kopytowska (eds) Why discourse matters: negotiating identity in the mediatized world, Peter Lang, New York, 2014 , in: Flowerdew and Richardson, Routledge handbook of critical discourse studies, Routledge, London, 2017b ), the paper attempts to integrate discussions on affective nature of communication in participatory web ecology and consequences of algorithmic regimentation of meaning bearing resources (e.g., news and entertainment) on Social Media. Issues around quality and distribution of digital discursive practices and their relations to traditional perceptions of rational politics, within the internalised ethos of visibility-as-legitimacy, are critically elaborated and examined. While the rise of right wing populism (e.g., Trump presidency, Brexit vote) should primarily be explicated within qualities of the context on the ground, i.e., the deliberate and well-orchestrated misplacement of real grievances in society through discursive operation and manipulation (KhosraviNik in Insight Turk 19(3):53–68, 2017a ), it is equally important to critically elaborate the function and consequences of (digital) media practices as a main part of this socialization context. The overall argument here is that the hyper-normalization and triumph of neo-liberal rationality together with new media technological affordances, design and requirements have created a momentum for the growth of haphazard populist politics, i.e., the valorization of affective relevance over rational significance.",
+      "url": "https://openalex.org/W2800408287",
+      "_adapter": "openalex",
+      "authors": [
+        "Majid KhosraviNik"
+      ],
+      "venue": "Fudan Journal of the Humanities and Social Sciences",
+      "publication_date": "2018",
+      "doi": "10.1007/s40647-018-0226-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media design",
+        "emotional communication",
+        "post-politics",
+        "affective turn",
+        "right-wing populism",
+        "political communication",
+        "algorithmic regulation",
+        "critical discourse studies",
+        "neoliberal rationality",
+        "technology affordances",
+        "Trump administration",
+        "Brexit",
+        "digital media practices",
+        "Social Media and Politics",
+        "Populism, Right-Wing Movements",
+        "Cultural and political discourse analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Media and the Arab Spring: Politics Comes First",
+      "snippet": "The goal of this article is to place the role that social media plays in collective action within a more general theoretical structure, using the events of the Arab Spring as a case study. The article presents two broad theoretical principles. The first is that one cannot understand the role of social media in collective action without first taking into account the political environment in which they operate. The second principle states that a significant increase in the use of the new media is much more likely to follow a significant amount of protest activity than to precede it. The study ex",
+      "full_text": "The goal of this article is to place the role that social media plays in collective action within a more general theoretical structure, using the events of the Arab Spring as a case study. The article presents two broad theoretical principles. The first is that one cannot understand the role of social media in collective action without first taking into account the political environment in which they operate. The second principle states that a significant increase in the use of the new media is much more likely to follow a significant amount of protest activity than to precede it. The study examines these two principles using political, media, and protest data from twenty Arab countries and the Palestinian Authority. The findings provide strong support for the validity of the claims.",
+      "url": "https://openalex.org/W2116494371",
+      "_adapter": "openalex",
+      "authors": [
+        "Gadi Wolfsfeld",
+        "Elad Segev",
+        "Tamir Sheafer"
+      ],
+      "venue": "The International Journal of Press/Politics",
+      "publication_date": "2013",
+      "doi": "10.1177/1940161212471716",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media",
+        "Arab Spring",
+        "collective action",
+        "protest behavior",
+        "new media use",
+        "political context",
+        "political participation",
+        "Arab world",
+        "Palestinian Authority",
+        "Social Media and Politics",
+        "Middle East and Rwanda Conflicts",
+        "Arab Spring and North African Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Group Roots of Social Media Politics: Social Sorting Predicts Perceptions of and Engagement in Politics on Social Media",
+      "snippet": "Research on political partisans suggests that social media offer ideal playing fields for the group game of politics. This study considers how political and social identities interact to influence political communication on social media. Using an original two-wave survey of Americans fielded during the 2020 election period, we analyzed how social media users’ levels of social sorting—the alignment between racial, religious, ideological, and political identities—related to perceptions of and engagement in politics on social media. Results suggest that those with higher (vs. lower) levels of soc",
+      "full_text": "Research on political partisans suggests that social media offer ideal playing fields for the group game of politics. This study considers how political and social identities interact to influence political communication on social media. Using an original two-wave survey of Americans fielded during the 2020 election period, we analyzed how social media users’ levels of social sorting—the alignment between racial, religious, ideological, and political identities—related to perceptions of and engagement in politics on social media. Results suggest that those with higher (vs. lower) levels of social sorting were more likely to perceive their social media environments as dominated by political content and conflict, and populated with politically interested and like-minded people. Auto-regressive panel models suggested that social sorting and political use of social media may be reciprocally related. Findings indicate social sorting may be a key concept for unearthing the group roots of politics on social media.",
+      "url": "https://openalex.org/W4366827624",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel S. Lane",
+        "Cassandra M. Moxley",
+        "Cynthia McLeod"
+      ],
+      "venue": "Communication Research",
+      "publication_date": "2023",
+      "doi": "10.1177/00936502231161400",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social sorting",
+        "social media and politics",
+        "political participation",
+        "partisanship",
+        "identity alignment",
+        "political communication",
+        "social media use",
+        "political polarization",
+        "2020 elections",
+        "Electoral Systems and Political Participation",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NETWORKING DEMOCRACY? Social media innovations and participatory politics",
+      "snippet": "Early conceptions of digital democracy as a virtual public sphere or civic commons have been replaced by a new technological optimism for democratic renewal based upon the open and collaborative networking characteristics of social media. This article provides an introduction to a special issue of the international journal Information, Communication & Society, which attempts to present a grounded analysis of these claims drawing upon evidence-based research and analysis. A more cautious approach is suggested for the potential of social media to facilitate more participative democracy while ack",
+      "full_text": "Early conceptions of digital democracy as a virtual public sphere or civic commons have been replaced by a new technological optimism for democratic renewal based upon the open and collaborative networking characteristics of social media. This article provides an introduction to a special issue of the international journal Information, Communication & Society, which attempts to present a grounded analysis of these claims drawing upon evidence-based research and analysis. A more cautious approach is suggested for the potential of social media to facilitate more participative democracy while acknowledging its disruptive value for challenging traditional interests and modes of communicative power.",
+      "url": "https://openalex.org/W2152720136",
+      "_adapter": "openalex",
+      "authors": [
+        "Brian D. Loader",
+        "Dan Mercea"
+      ],
+      "venue": "Information Communication & Society",
+      "publication_date": "2011",
+      "doi": "10.1080/1369118x.2011.592648",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media",
+        "participatory democracy",
+        "digital democracy",
+        "virtual public sphere",
+        "technological optimism",
+        "democratic renewal",
+        "communicative power",
+        "political participation",
+        "Social Media and Politics",
+        "Political Theory and Democracy",
+        "E-Government and Public Services"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social media and suicidal behaviors: interpersonal causes, media effects, and ethical implications",
+      "snippet": "Social media and suicidal behaviors: interpersonal causes, media effects, and ethical implications",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-90237-3.00009-6",
+      "_adapter": "crossref",
+      "authors": [
+        "Tim Michaels",
+        "Matt Corr"
+      ],
+      "venue": "Handbook of Social Media in Education Consumer Behavior and Politics",
+      "publication_date": "2024",
+      "doi": "10.1016/b978-0-323-90237-3.00009-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social media consensus paper causes social media uproar",
+      "snippet": "Social media consensus paper causes social media uproar",
+      "full_text": null,
+      "url": "https://doi.org/10.1126/science.zhbibcz",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AAAS Articles DO Group",
+      "publication_date": "2025",
+      "doi": "10.1126/science.zhbibcz",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Monarchies, Social Media, and Politics",
+      "snippet": "Monarchies, Social Media, and Politics",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781452244723.n347",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of Social Media and Politics",
+      "publication_date": "2014",
+      "doi": "10.4135/9781452244723.n347",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "International Social Media and Politics",
+      "snippet": "International Social Media and Politics",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781452244723.n292",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of Social Media and Politics",
+      "publication_date": "2014",
+      "doi": "10.4135/9781452244723.n292",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Smartphones - The Dark Side",
+      "snippet": "Smartphones - The Dark Side",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781526494252",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.4135/9781526494252",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ethics of Social Media in Politics",
+      "snippet": "Ethics of Social Media in Politics",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781452244723.n189",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of Social Media and Politics",
+      "publication_date": "2014",
+      "doi": "10.4135/9781452244723.n189",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Musicians and Social Media in Politics",
+      "snippet": "Musicians and Social Media in Politics",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781452244723.n353",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of Social Media and Politics",
+      "publication_date": "2014",
+      "doi": "10.4135/9781452244723.n353",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pioneers in Social Media and Politics",
+      "snippet": "Pioneers in Social Media and Politics",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781452244723.n404",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of Social Media and Politics",
+      "publication_date": "2014",
+      "doi": "10.4135/9781452244723.n404",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Recurrent Neural Network based Part-of-Speech Tagger for Code-Mixed Social Media Text",
+      "snippet": "This paper describes Centre for Development of Advanced Computing's (CDACM) submission to the shared task-'Tool Contest on POS tagging for Code-Mixed Indian Social Media (Facebook, Twitter, and Whatsapp) Text', collocated with ICON-2016. The shared task was to predict Part of Speech (POS) tag at word level for a given text. The code-mixed text is generated mostly on social media by multilingual users. The presence of the multilingual words, transliterations, and spelling variations make such content linguistically complex. In this paper, we propose an approach to POS tag code-mixed social medi",
+      "full_text": "This paper describes Centre for Development of Advanced Computing's (CDACM) submission to the shared task-'Tool Contest on POS tagging for Code-Mixed Indian Social Media (Facebook, Twitter, and Whatsapp) Text', collocated with ICON-2016. The shared task was to predict Part of Speech (POS) tag at word level for a given text. The code-mixed text is generated mostly on social media by multilingual users. The presence of the multilingual words, transliterations, and spelling variations make such content linguistically complex. In this paper, we propose an approach to POS tag code-mixed social media text using Recurrent Neural Network Language Model (RNN-LM) architecture. We submitted the results for Hindi-English (hi-en), Bengali-English (bn-en), and Telugu-English (te-en) code-mixed data.",
+      "url": "https://arxiv.org/abs/1611.04989v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Raj Nath Patel",
+        "Prakash B. Pimpale",
+        "M Sasikumar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-11-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1611.04989v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding the Political Ideology of Legislators from Social Media Images",
+      "snippet": "In this paper, we seek to understand how politicians use images to express ideological rhetoric through Facebook images posted by members of the U.S. House and Senate. In the era of social media, politics has become saturated with imagery, a potent and emotionally salient form of political rhetoric which has been used by politicians and political organizations to influence public sentiment and voting behavior for well over a century. To date, however, little is known about how images are used as political rhetoric. Using deep learning techniques to automatically predict Republican or Democrati",
+      "full_text": "In this paper, we seek to understand how politicians use images to express ideological rhetoric through Facebook images posted by members of the U.S. House and Senate. In the era of social media, politics has become saturated with imagery, a potent and emotionally salient form of political rhetoric which has been used by politicians and political organizations to influence public sentiment and voting behavior for well over a century. To date, however, little is known about how images are used as political rhetoric. Using deep learning techniques to automatically predict Republican or Democratic party affiliation solely from the Facebook photographs of the members of the 114th U.S. Congress, we demonstrate that predicted class probabilities from our model function as an accurate proxy of the political ideology of images along a left-right (liberal-conservative) dimension. After controlling for the gender and race of politicians, our method achieves an accuracy of 59.28% from single photographs and 82.35% when aggregating scores from multiple photographs (up to 150) of the same person. To better understand image content distinguishing liberal from conservative images, we also perform in-depth content analyses of the photographs. Our findings suggest that conservatives tend to use more images supporting status quo political institutions and hierarchy maintenance, featuring individuals from dominant social groups, and displaying greater happiness than liberals.",
+      "url": "https://arxiv.org/abs/1907.09594v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nan Xi",
+        "Di Ma",
+        "Marcus Liou",
+        "Zachary C. Steinert-Threlkeld",
+        "Jason Anastasopoulos",
+        "Jungseock Joo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.09594v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:19:53+0100",
@@ -1873,5 +2441,46 @@
       "causes"
     ],
     "captured_at": "2026-12-08T06:42:13Z"
+  },
+  "second": {
+    "query": "Social Media and Politics designed point causes",
+    "head": "Social Media and Politics",
+    "source": "term",
+    "facet": [
+      "designed",
+      "point",
+      "causes"
+    ],
+    "long_forms": {},
+    "term": "Social Media and Politics",
+    "candidates": [
+      "Media Influence and Politics",
+      "Social Media and Politics",
+      "fake news",
+      "Misinformation and Its Impacts",
+      "algorithmic curation",
+      "attitudes toward government",
+      "authoritarian regimes",
+      "democracy",
+      "Facebook",
+      "ideological echo chambers",
+      "internet",
+      "internet censorship",
+      "media influence",
+      "news consumption",
+      "online news sharing",
+      "political attitudes",
+      "political disinformation",
+      "political outcomes",
+      "propaganda",
+      "research gaps",
+      "rumors",
+      "street protests",
+      "surveillance",
+      "voting",
+      "xenophobia"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:24Z"
   }
 }

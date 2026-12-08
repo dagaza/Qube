@@ -9,8 +9,9 @@ and leaves out key-required adapters without a key, as production does (D35).
 OpenAlex and Europe PMC rows carry the field's own words as ``subject_terms``
 (V176), which nothing reads before S51. The captured fixtures are labelled blind
 by the model (S2's rubric, D94), and ``kq_s49_evidence_long_*`` hold the
-baselines. S50's ``topic`` arm (D128) later added rows that only its search
-found; the counts here are S49's own rows, and S50's tests count the rest. No
+baselines. S50's ``topic`` arm (D128) and S51's ``second`` arm (D131) later
+added rows that only their searches found; the counts here are S49's own rows,
+and those stages' tests count the rest. No
 test here makes a live call or needs a model.
 """
 
@@ -495,8 +496,10 @@ class _Captured(unittest.TestCase):
     @staticmethod
     def _s49_rows(fx: dict) -> list[dict]:
         # S49's own rows: those its production or standalone searches found. Rows that
-        # only S50's topic search found are labelled and counted in S50 (D128).
-        return [c for c in fx["candidates"] if any(h["query"] != "topic" for h in c["retrieved"])]
+        # only S50's topic search (D128) or S51's second search (D131) found are
+        # labelled and counted in those stages' tests.
+        return [c for c in fx["candidates"]
+                if any(h["query"] not in ("topic", "second") for h in c["retrieved"])]
 
     @staticmethod
     def _key(row: dict) -> str:

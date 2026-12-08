@@ -38,6 +38,12 @@
       "crossref": "days teaching students growth mindset improves grades failed replications",
       "arxiv": "days teaching students growth mindset improves grades failed replications",
       "pubmed": "days teaching students growth mindset improves grades failed replications"
+    },
+    "second": {
+      "openalex": "teacher influence days teaching students",
+      "crossref": "teacher influence days teaching students",
+      "arxiv": "teacher influence days teaching students",
+      "pubmed": "teacher influence days teaching students"
     }
   },
   "routes": {
@@ -91,6 +97,23 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -111,6 +134,12 @@
       "crossref": 2746.5,
       "arxiv": 615.4,
       "pubmed": 611.2
+    },
+    "second": {
+      "openalex": 818.3,
+      "crossref": 3985.3,
+      "arxiv": 815.1,
+      "pubmed": 1103.4
     }
   },
   "gold_route_discipline": "psychology",
@@ -19119,6 +19148,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -19145,6 +19179,11 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -19237,6 +19276,1175 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Students' Perceptions of Teaching and Learning: The influence of students' approaches to learning and teachers' approaches to teaching",
+      "snippet": "Nearly 500 secondary students in 24 classes were surveyed and four students in each class interviewed concerning their approaches to learning and perceptions of their classroom environment. While interviewed students with deep approaches to learning generally demonstrated a more sophisticated understanding of the learning opportunities offered to them than did students with surface approaches, teaching strategies also influenced students' perceptions. When teachers focused strongly on actively engaging students and creating a supportive environment, students with both deep and surface approach",
+      "full_text": "Nearly 500 secondary students in 24 classes were surveyed and four students in each class interviewed concerning their approaches to learning and perceptions of their classroom environment. While interviewed students with deep approaches to learning generally demonstrated a more sophisticated understanding of the learning opportunities offered to them than did students with surface approaches, teaching strategies also influenced students' perceptions. When teachers focused strongly on actively engaging students and creating a supportive environment, students with both deep and surface approaches focused on student-centred aspects of the class. In contrast, when traditional expository teaching methods were used exclusively, students with deep and surface approaches both focused on transmission and reproduction.",
+      "url": "https://openalex.org/W2095650247",
+      "_adapter": "openalex",
+      "authors": [
+        "Jennifer Campbell",
+        "David Smith",
+        "Gillian M. Boulton‐Lewis",
+        "Joanne Lunn Brownlee",
+        "Paul C. Burnett",
+        "Suzanne B. Carrington",
+        "Nola Purdie"
+      ],
+      "venue": "Teachers and Teaching",
+      "publication_date": "2001",
+      "doi": "10.1080/13540600120054964",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "learning methods",
+        "deep and surface learning",
+        "student perceptions of teaching",
+        "classroom climate",
+        "student-centered learning",
+        "expository teaching",
+        "teaching methods",
+        "high school students",
+        "student engagement",
+        "supportive classroom climate",
+        "Evaluation of Teaching Practices",
+        "Educational Environments and Student Outcomes",
+        "Educational Strategies and Epistemologies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect on Student Teachers of the Teaching Behaviors of Cooperating Teachers",
+      "snippet": "Introduction Cooperating teachers play a significant role in the professional development and preparation of student teachers. When compared to class time, the student teacher spends more time with the cooperating teacher than any other individual instructor throughout the duration of the degree program. Roughly 1/3 (33%) of the student teacher's time of a teacher education program is spent with the cooperating teacher while the remaining 2/3 (67 %) is spent taking courses from twenty or more college professors who come from the different academic units prescribed for the undergraduate degree.",
+      "full_text": "Introduction Cooperating teachers play a significant role in the professional development and preparation of student teachers. When compared to class time, the student teacher spends more time with the cooperating teacher than any other individual instructor throughout the duration of the degree program. Roughly 1/3 (33%) of the student teacher's time of a teacher education program is spent with the cooperating teacher while the remaining 2/3 (67 %) is spent taking courses from twenty or more college professors who come from the different academic units prescribed for the undergraduate degree. Analyzed numerically, a student teacher spends eight hours a day, five days a week for sixteen weeks, which comes to a total of 1280 hours of student teaching experience. This overwhelming amount of time the student teacher spends under the tutelage of a cooperating teacher, makes the influence of the latter very critical. Besides the immense number of hours put into the experience, we also need to recognize the nature and quality of the work in which the student teacher is involved. Usually such work would include: 1. observing the cooperating teacher teaching, 2. helping the cooperating teacher to perform routine administrative duties, 3. learning classroom discipline and management strategies, and 4. learning to each lessons. The student teacher also spends a lot of time working with the cooperating teacher planning weekly schedules and lessons, and discussing and getting feedback on teaching performance. In fact, during this close working relationship with the student teacher, the cooperating teacher is able to shape and influence the student teacher's thought processes and pedagogical choices (Medley, 1977; Comb, 1965; Copeland, 1980). The student teacher completes the teaching assignment with a perception of teaching which is different from what she/he had at the onset of the assignment. They get to understand and appreciate the relationship between theory and practice. Student teachers learn from the cooperating teacher, the teaching strategies and discipline techniques which work effectively in our contemporary schools. This learning process underscores the need for college supervisors and teacher educators to continue to study the classroom behaviors of cooperating teachers so as to improve not only teaching, but to understand the classroom behaviors of beginning teachers. The purpose of this study was to identify the behaviors and effective classroom practices that student teachers were learning from cooperating teachers. The author's decision to examine the issue from the perspectives of the student teacher was based on the fact that very few studies exist in the literature which try to link beginning or first year teachers' teaching styles with what they learned from cooperating teachers during student teaching. Moreover, it was the author's belief that student teachers could provide substantive information on effective behaviors of teachers. Student teachers' perceptions of effective practices and behaviors of cooperating teachers certainly will provide additional insights into the existing research findings on the qualities of effective teachers. It is therefore the objective of this study to identify the teaching behaviors and qualities of cooperating teachers that student teachers perceive as unique and which they believe would have a long-lasting impact on their own teaching. Research Method The data for this study was gathered from student teachers enrolled in the elementary and secondary education degree program in one of the state system universities in Pennsylvania from Fall 1992 through Spring 1994 (four semesters). The study sample consisted of fifty randomly selected student teachers. Of the fifty respondents, 60% were female (N=30) and 40% were male (N=20). The student teachers taught in classrooms which represented all grade levels (K-12). A questionnaire was distributed to the students by the researcher. …",
+      "url": "https://openalex.org/W87375651",
+      "_adapter": "openalex",
+      "authors": [
+        "Egerton O. Osunde"
+      ],
+      "venue": null,
+      "publication_date": "1996",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "cooperating teachers",
+        "student teaching",
+        "classroom behavior",
+        "novice teachers",
+        "teaching styles",
+        "teacher professional development",
+        "student teacher perceptions",
+        "classroom management",
+        "lesson planning",
+        "theory-practice integration",
+        "teacher education curriculum",
+        "teacher attrition",
+        "Teacher Education and Leadership Studies",
+        "Teacher Education and Assessments",
+        "Physical Education and Pedagogy"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Student Teachers’ Approaches to Teaching Biological Evolution",
+      "snippet": "Evolution is fundamental to biology and scientific literacy, but teaching high school evolution is often difficult. Evolution teachers face several challenges including limited content knowledge, personal conflicts with evolution, expectations of resistance, concerns about students’ conflicts with religion, and curricular constraints. Evolution teaching can be particularly challenging for student teachers who are just beginning to gain pedagogical knowledge and pedagogical content knowledge related to evolution teaching and who seek approval from university supervisors and cooperating teachers",
+      "full_text": "Evolution is fundamental to biology and scientific literacy, but teaching high school evolution is often difficult. Evolution teachers face several challenges including limited content knowledge, personal conflicts with evolution, expectations of resistance, concerns about students’ conflicts with religion, and curricular constraints. Evolution teaching can be particularly challenging for student teachers who are just beginning to gain pedagogical knowledge and pedagogical content knowledge related to evolution teaching and who seek approval from university supervisors and cooperating teachers. Science teacher educators need to know how to best support student teachers as they broach the sometimes daunting task of teaching evolution within student teaching placements. This multiple case study report documents how three student teachers approached evolution instruction and what influenced their approaches. Data sources included student teacher interviews, field note observations for 4–5 days of evolution instruction, and evolution instructional artifacts. Data were analyzed using grounded theory approaches to develop individual cases and a cross-case analysis. Seven influences (state exams and standards, cooperating teacher, ideas about teaching and learning, concerns about evolution controversy, personal commitment to evolution, knowledge and preparation for teaching evolution, and own evolution learning experiences) were identified and compared across cases. Implications for science teacher preparation and future research are provided.",
+      "url": "https://openalex.org/W351188020",
+      "_adapter": "openalex",
+      "authors": [
+        "Lisa A. Borgerding",
+        "Vanessa Ann Klein",
+        "Rajlakshmi Ghosh",
+        "Albert Eibel"
+      ],
+      "venue": "Journal of Science Teacher Education",
+      "publication_date": "2015",
+      "doi": "10.1007/s10972-015-9428-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pre-service teachers",
+        "student teaching placements",
+        "science teacher education",
+        "pedagogical content knowledge",
+        "evolution controversy",
+        "cooperating teachers",
+        "Evolution and Science Education",
+        "Science Education and Pedagogy",
+        "Teacher Education and Leadership Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The influence of core teaching conceptions on teachers' use of inquiry teaching practices",
+      "snippet": "This article investigates three teachers' conceptions and use of inquiry‐based instructional strategies throughout a professional development program. The professional development program consisted of a 2‐week summer inquiry institute and research experience in university scientists' laboratories, as well as three academic year workshops. Insights gained from an in‐depth study of these three secondary teachers resulted in a model of teacher conceptions that can be used to direct future inquiry professional development. Teachers' conceptions of inquiry teaching were established through intensiv",
+      "full_text": "This article investigates three teachers' conceptions and use of inquiry‐based instructional strategies throughout a professional development program. The professional development program consisted of a 2‐week summer inquiry institute and research experience in university scientists' laboratories, as well as three academic year workshops. Insights gained from an in‐depth study of these three secondary teachers resulted in a model of teacher conceptions that can be used to direct future inquiry professional development. Teachers' conceptions of inquiry teaching were established through intensive case–study research that incorporated extensive classroom observations and interviews. Through their participation in the professional development experience, the teachers gained a deeper understanding of how to implement inquiry practices in their classrooms. The teachers gained confidence and practice with inquiry methods through developing and presenting their institute‐developed inquiry lessons, through observing other teachers' lessons, and participating as students in the workshop inquiry activities. Data analysis revealed that a set of four core conceptions guided the teachers' use of inquiry‐based practices in their classrooms. The teachers' conceptions of science, their students, effective teaching practices, and the purpose of education influenced the type and amount of inquiry instruction performed in the high school classrooms. The research findings suggest that to be successful inquiry professional development must not only teach inquiry knowledge, but it must also assess and address teachers' core teaching conceptions. © 2007 Wiley Periodicals, Inc. J Res Sci Teach 44: 1318–1347, 2007",
+      "url": "https://openalex.org/W2109129681",
+      "_adapter": "openalex",
+      "authors": [
+        "Christine R. Lotter",
+        "William S. Harwood",
+        "J. José Bonner"
+      ],
+      "venue": "Journal of Research in Science Teaching",
+      "publication_date": "2007",
+      "doi": "10.1002/tea.20191",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "inquiry-based teaching",
+        "teacher conceptions",
+        "teacher professional development",
+        "secondary science teachers",
+        "high school science education",
+        "teacher beliefs about science",
+        "teacher beliefs about students",
+        "Science Education and Pedagogy",
+        "Teacher Education and Leadership Studies",
+        "Mathematics Education and Teaching Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Factors Influencing Teachers' Integration of ICT in Teaching and Learning",
+      "snippet": "There is a growing demand on educational institutions to use ICT to teach the skills and knowledge students need for the digital age. The integration of ICT into education provides opportunities for teachers and students to work better in a globalized digital age, particularly in teaching and learning environment, where teaching and learning can take place anytime and anywhere, 24-hours seven days a week. The purpose of this article is to identify the factors that influence teachers' decision to integrate ICT in teaching and learning. The study is chosen because of the strategic importance of ",
+      "full_text": "There is a growing demand on educational institutions to use ICT to teach the skills and knowledge students need for the digital age. The integration of ICT into education provides opportunities for teachers and students to work better in a globalized digital age, particularly in teaching and learning environment, where teaching and learning can take place anytime and anywhere, 24-hours seven days a week. The purpose of this article is to identify the factors that influence teachers' decision to integrate ICT in teaching and learning. The study is chosen because of the strategic importance of ICT in education and particularly, its immense potential, to transform the ways in which teaching is carried out in the classroom. There are a lot of studies in the area, but very little empirical research has been conducted to examine this phenomenon from the teachers perceptive. The present article aims to fill this gap by using in-depth case studies, conceptualized within the grounded theory method to develop a model that will explain and enhance the understanding of the factors influencing teachers' integration of ICT in teaching and learning. The diffusion theory will provide the theoretical foundation for this study.",
+      "url": "https://openalex.org/W2794273942",
+      "_adapter": "openalex",
+      "authors": [
+        "Japhet Eke Lawrence"
+      ],
+      "venue": "International Journal of Adult Vocational Education and Technology",
+      "publication_date": "2018",
+      "doi": "10.4018/ijavet.2018040104",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ICT integration in teaching",
+        "teacher decision-making",
+        "diffusion of innovations",
+        "educational technology adoption",
+        "teacher perceptions",
+        "digital learning environments",
+        "educational technology",
+        "Education and Technology Integration",
+        "Digital literacy in education",
+        "Technology-Enhanced Education Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teacher and Teaching Effects on Students' Academic Performance, Attitudes, and Behaviors",
+      "snippet": "Research confirms that teachers have substantial impacts on their students’ academic and life-long success. However, little is known about specific dimensions of teaching practice that explain these relationships or whether these effects differ between academic and “non-cognitive” outcomes. Drawing on data from teachers in four urban school districts, I document the relationship between individual teachers and students’ math performance, as well as their self-reported self-efficacy in math, happiness in class, and behavior in class. In addition, I estimate the relationship between domains of t",
+      "full_text": "Research confirms that teachers have substantial impacts on their students’ academic and life-long success. However, little is known about specific dimensions of teaching practice that explain these relationships or whether these effects differ between academic and “non-cognitive” outcomes. Drawing on data from teachers in four urban school districts, I document the relationship between individual teachers and students’ math performance, as well as their self-reported self-efficacy in math, happiness in class, and behavior in class. In addition, I estimate the relationship between domains of teaching practice captured by two observation instruments and the set of student outcomes. Finally, I examine the predictive validity of teacher effect estimates on students’ attitudes and behaviors amongst a subset of teachers who were randomly assigned to class rosters within schools. I find that upper-elementary teachers have large effects on a range of students’ attitudes and behaviors in addition to their academic performance. These teacher effect estimates have moderate to strong predictive validity. Further, student outcomes are predicted by teaching practices most proximal to these measures (e.g., between teachers’ math errors and students’ math achievement, and between teachers’ classroom organization and students’ behavior in class). However, teachers who are effective at improving some outcomes often are not equally effective at improving others. Together, these findings lend important empirical evidence to well-established theory on the multidimensional nature of teaching and student learning and, thus, the need for policies that account for and incentivize this complexity.",
+      "url": "https://openalex.org/W2566605370",
+      "_adapter": "openalex",
+      "authors": [
+        "David Blazar"
+      ],
+      "venue": "Digital Access to Scholarship at Harvard (DASH) (Harvard University)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "teacher effects",
+        "teaching practice",
+        "academic performance",
+        "mathematics achievement",
+        "student self-efficacy",
+        "student happiness",
+        "classroom behavior",
+        "non-cognitive outcomes",
+        "classroom observation",
+        "predictive validity",
+        "teacher effectiveness",
+        "urban schools",
+        "School Choice and Performance",
+        "Educational Environments and Student Outcomes",
+        "Evaluation of Teaching Practices"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teacher–Student Dialogue During Classroom Teaching: Does It Really Impact on Student Outcomes?",
+      "snippet": "It is now widely believed that classroom dialogue matters as regards student outcomes, with optimal patterns often regarded as requiring some or all of open questions, elaboration of previous contributions, reasoned discussion of competing viewpoints, linkage and coordination across contributions, metacognitive engagement with dialogue, and high student participation. To date, however, the relevance of such features has been most convincingly examined in relation to small-group interaction among students; little is known about their applicability to teacher–student dialogue. This article repor",
+      "full_text": "It is now widely believed that classroom dialogue matters as regards student outcomes, with optimal patterns often regarded as requiring some or all of open questions, elaboration of previous contributions, reasoned discussion of competing viewpoints, linkage and coordination across contributions, metacognitive engagement with dialogue, and high student participation. To date, however, the relevance of such features has been most convincingly examined in relation to small-group interaction among students; little is known about their applicability to teacher–student dialogue. This article reports a large-scale study that permits some rebalancing. The study revolved around 2 lessons (covering 2 of mathematics, literacy, and science) that were video recorded in each of 72 demographically diverse classrooms (students’ ages 10–11 years). Key measures of teacher–student dialogue were related to 6 indices of student outcome, which jointly covered curriculum mastery, reasoning, and educationally relevant attitudes. Prior attainment and attitudes were considered in analyses, as were other factors (e.g., student demographics and further aspects of classroom practice) that might confound interpretation of dialogue–outcome relations. So long as students participated extensively, elaboration and querying of previous contributions were found to be positively associated with curriculum mastery, and elaboration was also positively associated with attitudes.",
+      "url": "https://openalex.org/W2938991962",
+      "_adapter": "openalex",
+      "authors": [
+        "Christine J. Howe",
+        "Sara Hennessy",
+        "Neil Mercer",
+        "Maria Vrikki",
+        "Lisa Wheatley"
+      ],
+      "venue": "Journal of the Learning Sciences",
+      "publication_date": "2019",
+      "doi": "10.1080/10508406.2019.1573730",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "teacher-student dialogue",
+        "classroom discourse",
+        "student outcomes",
+        "student participation",
+        "curriculum mastery",
+        "student reasoning",
+        "attitudes toward education",
+        "elementary school classrooms",
+        "metacognitive engagement",
+        "Communication in Education and Healthcare",
+        "Evaluation of Teaching Practices",
+        "Innovative Teaching and Learning Methods"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Primary Student Teachers’ Understanding of Mathematics and its Teaching",
+      "snippet": "This article reports on research into primary student teachers’ understanding of mathematics and its teaching undertaken at the Manchester Metropolitan University and funded by the Economic and Social Research Council. The research set out to investigate the ways in which non‐specialist student teachers conceptualise mathematics and its teaching and how their views evolve as they progress through an initial training course. The study has shown how the mathematical understanding of such students is, in the first instance, embedded in a strongly affective account of their own mathematical experi",
+      "full_text": "This article reports on research into primary student teachers’ understanding of mathematics and its teaching undertaken at the Manchester Metropolitan University and funded by the Economic and Social Research Council. The research set out to investigate the ways in which non‐specialist student teachers conceptualise mathematics and its teaching and how their views evolve as they progress through an initial training course. The study has shown how the mathematical understanding of such students is, in the first instance, embedded in a strongly affective account of their own mathematical experiences in schools, where mathematics was often seen as difficult and threatening. College training successfully nurtures a more positive attitude to mathematics as a subject, albeit couched in a pedagogically oriented frame. In later stages of training however, their conceptions of mathematics and its teaching are subsumed within the organisational concerns of placement schools and school experience tutors, and shaped by commercial schemes. It is suggested that alternative conceptions of mathematics assumed at different stages of this training appear incommensurable. A theoretical framework is offered as an approach to reconciling this conflict. This demonstrates how three potential dichotomies, phenomenological/official versions of mathematics, discovery/transmission conceptions of mathematics teaching, and perceptual/structural understandings of the mathematics teacher's task can be seen as productive dualities harnessing both qualitative and quantitative perspectives.",
+      "url": "https://openalex.org/W2132119211",
+      "_adapter": "openalex",
+      "authors": [
+        "Tony Brown",
+        "Olwen McNamara",
+        "Una Hanley",
+        "Liz Jones"
+      ],
+      "venue": "British Educational Research Journal",
+      "publication_date": "1999",
+      "doi": "10.1080/0141192990250303",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pre-service primary teachers",
+        "teacher professional development",
+        "mathematics teacher education",
+        "conceptions of mathematics",
+        "conceptions of mathematics teaching",
+        "initial teacher education",
+        "school placement",
+        "Mathematics Education and Teaching Techniques",
+        "Teacher Education and Leadership Studies",
+        "Mathematics Education and Programs"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The influence of prior experiences on early childhood education students' anticipated work with families",
+      "snippet": "The influence of prior experiences on early childhood education students' anticipated work with families",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2016.01.005",
+      "_adapter": "crossref",
+      "authors": [
+        "Constance Winder",
+        "Carl Corter"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2016",
+      "doi": "10.1016/j.tate.2016.01.005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Contextual antecedents of co-teaching efficacy: Their influence on students with disabilities' learning progress, social participation and behaviour improvement",
+      "snippet": "Contextual antecedents of co-teaching efficacy: Their influence on students with disabilities' learning progress, social participation and behaviour improvement",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2015.01.008",
+      "_adapter": "crossref",
+      "authors": [
+        "Vasilis Strogilos",
+        "Abraham Stefanidis"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2015",
+      "doi": "10.1016/j.tate.2015.01.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multigrade teaching and age composition of the class: The influence on academic and social outcomes among students",
+      "snippet": "Multigrade teaching and age composition of the class: The influence on academic and social outcomes among students",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2014.06.004",
+      "_adapter": "crossref",
+      "authors": [
+        "Amanda Quail",
+        "Emer Smyth"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2014",
+      "doi": "10.1016/j.tate.2014.06.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "186 days in teaching",
+      "snippet": "186 days in teaching",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781032712178-1",
+      "_adapter": "crossref",
+      "authors": [
+        "James Shea",
+        "Mohammed A. Amin"
+      ],
+      "venue": "186 Days in Teaching",
+      "publication_date": "2025",
+      "doi": "10.4324/9781032712178-1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Stop talking out of turn: The influence of students' gender and ethnicity on preservice teachers' intervention strategies for student misbehavior",
+      "snippet": "Stop talking out of turn: The influence of students' gender and ethnicity on preservice teachers' intervention strategies for student misbehavior",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2016.02.012",
+      "_adapter": "crossref",
+      "authors": [
+        "Sabine Glock"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2016",
+      "doi": "10.1016/j.tate.2016.02.012",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teachers' talk on students' writing: Negotiating students' texts in interdisciplinary teacher teams",
+      "snippet": "Teachers' talk on students' writing: Negotiating students' texts in interdisciplinary teacher teams",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2012.01.004",
+      "_adapter": "crossref",
+      "authors": [
+        "Kristin Helstad",
+        "Andreas Lund"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2012",
+      "doi": "10.1016/j.tate.2012.01.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The differential influence of instructional context on the academic engagement of students with behavior problems",
+      "snippet": "The differential influence of instructional context on the academic engagement of students with behavior problems",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2008.02.019",
+      "_adapter": "crossref",
+      "authors": [
+        "Jean A. Baker",
+        "Teresa P. Clark",
+        "Kimberly S. Maier",
+        "Steve Viger"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2008",
+      "doi": "10.1016/j.tate.2008.02.019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Influence of Teacher Talk on Raising Students’ Intercultural Awareness",
+      "snippet": "The Influence of Teacher Talk on Raising Students’ Intercultural Awareness",
+      "full_text": null,
+      "url": "https://doi.org/10.17265/1539-8072/2018.06.006",
+      "_adapter": "crossref",
+      "authors": [
+        "YUAN Zhi-qian"
+      ],
+      "venue": "Sino-US English Teaching",
+      "publication_date": "2018",
+      "doi": "10.17265/1539-8072/2018.06.006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teacher-student relationship and teaching styles in primary education. A model of analysis",
+      "snippet": "Purpose: The teacher role in the classroom can explain important aspects of the student's school experience. The teacher-student relationship, a central dimension of social capital, influences students' engagement, and the teaching style plays an important role in student outcomes. But there is scarce literature that links teaching styles to teacher-student relationship. This article aims to: 1) analyze whether there is a relationship between teaching styles and the type of relationship perceived by students; 2) test whether this relationship is equally strong for any teaching style; and 3) de",
+      "full_text": "Purpose: The teacher role in the classroom can explain important aspects of the student's school experience. The teacher-student relationship, a central dimension of social capital, influences students' engagement, and the teaching style plays an important role in student outcomes. But there is scarce literature that links teaching styles to teacher-student relationship. This article aims to: 1) analyze whether there is a relationship between teaching styles and the type of relationship perceived by students; 2) test whether this relationship is equally strong for any teaching style; and 3) determine the extent to which students' perceptions vary according to their profile. Design/methodology/approach: A structural equation model with four latent variables is estimated: two for the teacher-student relationship (emotional vs. educational) and two for the teaching styles (directive vs. participative), with information for 21126 sixth-grade primary-students in 2019 in Spain. Findings: Teacher-student relationships and teaching styles are interconnected. The participative style implies a better relationship. The perceptions of the teacher are heterogeneous, depending on gender (girls perceive clearer than boys) and with the educational background (children from lower educational background perceive both types of teaching styles more clearly). Originality/value: The analysis is based on the point of view of the addressee of the teacher's work, i.e. the student. It provides a model that can be replicated in any other education system. The latent variables, based on a periodically administered questionnaire, could be estimated with data from diagnostic assessments in other countries, which in turn would allow the formulation of context-specific educational policy proposals that take into account student feedback.",
+      "url": "https://arxiv.org/abs/2409.06562v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Maria-Eugenia Cardenal",
+        "Octavio-David Diaz-Santana",
+        "Sara-Maria Gonzalez-Betancor"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-10",
+      "doi": "10.1108/JPCC-09-2022-0053",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.06562v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Introduction to physics teaching for science and engineering undergraduates",
+      "snippet": "Recruiting and retaining highly qualified physics and physical science teachers is critical for maintaining America's global competitiveness. Unfortunately, only one third of the high school teachers in physics have a degree in physics and an even smaller number of physical science teachers in middle school have a good grasp of the scientific content they teach. Moreover, teachers often lack adequate pedagogical content knowledge to teach science effectively. Here, we discuss the development, implementation, and assessment of a course for science and engineering undergraduates designed to incr",
+      "full_text": "Recruiting and retaining highly qualified physics and physical science teachers is critical for maintaining America's global competitiveness. Unfortunately, only one third of the high school teachers in physics have a degree in physics and an even smaller number of physical science teachers in middle school have a good grasp of the scientific content they teach. Moreover, teachers often lack adequate pedagogical content knowledge to teach science effectively. Here, we discuss the development, implementation, and assessment of a course for science and engineering undergraduates designed to increase awareness and help them develop an interest and a deeper appreciation of the intellectual demands of physics teaching. The course focused on increasing student enthusiasm and confidence in teaching by providing well supported teaching opportunities and exposure to physics education research. The course assessment methods include 1) pre/post-test measures of attitude and expectations about science teaching, 2) self and peer evaluation of student teaching, 3) content-based pre/post-tests given to students who received instruction from the student teachers, and 4) audio-taped focus group discussions in the absence of the instructor and TA to evaluate student perspective on different aspects of the course and its impact.",
+      "url": "https://arxiv.org/abs/1603.02950v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chandralekha Singh",
+        "Laura Moin",
+        "Christian Schunn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1603.02950v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Communication of Prospective Teachers with Students in Mathematics Learning at Senior High School (SMA)",
+      "snippet": "This study aims to describe the communication of prospective teachers in learning mathematics. The research was conducted in SMAN 1 Madura. The subject of this research is PLP student from Mathematics Education Study Program of Madura University. The prospective teacher's math learning is using the concept of function limits and the derivative of functions in problem solving (Calculus). This research is descriptive qualitative research. Instruments in the study were interviews, field notes, and video recordings. The knowledge of prospective mathematics teacher in field practice involves commun",
+      "full_text": "This study aims to describe the communication of prospective teachers in learning mathematics. The research was conducted in SMAN 1 Madura. The subject of this research is PLP student from Mathematics Education Study Program of Madura University. The prospective teacher's math learning is using the concept of function limits and the derivative of functions in problem solving (Calculus). This research is descriptive qualitative research. Instruments in the study were interviews, field notes, and video recordings. The knowledge of prospective mathematics teacher in field practice involves communication in factual,conceptual, procedural, and metacognitive knowledge in facts, concepts, principles, procedures, and reasoning. Teacher communication plays a role in learning mathematics, especially the ability to use formulas, rules, and methods simultaneously correctly to make accurate calculations. Prospective teachers are able to provide guidance to their students when implementing mathematics lessons and when working on the blackboard, directing discussions and frequently asked questions, using language appropriate to the level of students ' understanding so that the symbols, procedures, and strategies described can be well understood by the students. Keywords: Communication, Prospective teachers, and Mathematics learning .",
+      "url": "https://arxiv.org/abs/1804.11197v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dian Kurniawan",
+        "Ipung Yuwono",
+        "Edy Bambang Irawan",
+        "Hery Susanto",
+        "Subanji",
+        "Susiswo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-04-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1804.11197v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Enhancing Primary Teacher Training through Academic Portfolios in Advanced Mathematics Courses",
+      "snippet": "The gap between theory and practice in mathematics education, particularly in primary-teacher education, necessitates innovative teaching methodologies. This paper explores the implementation of academic portfolios as a teaching innovation in Algebra and Number Systems I and II courses within the primary teacher education programme at Pontificia Universidad Católica de Chile. The methodology involved integrating academic portfolios to align course content with essential learning outcomes for future teaching roles. Implementation begins with a negotiation between students and teachers to establ",
+      "full_text": "The gap between theory and practice in mathematics education, particularly in primary-teacher education, necessitates innovative teaching methodologies. This paper explores the implementation of academic portfolios as a teaching innovation in Algebra and Number Systems I and II courses within the primary teacher education programme at Pontificia Universidad Católica de Chile. The methodology involved integrating academic portfolios to align course content with essential learning outcomes for future teaching roles. Implementation begins with a negotiation between students and teachers to establish a learning contract, followed by an overview of course rules, content, objectives, materials, and grading rubrics. Preliminary findings indicate that this innovative method enhances engagement with mathematical concepts, improves assessment efficacy in teacher training, and may contribute to enhanced preparation of primary mathematics teachers. The study highlights the role of portfolios in making students active participants in their learning, significantly enhancing the educational experience of teacher candidates. These findings suggest a promising avenue for future educational assessments and methodologies in mathematics, indicating that academic portfolios can bridge the gap between theoretical knowledge and practical applications in mathematics teacher education, potentially enhancing teacher preparation. While this study shows promising results, further research with larger samples and longer timeframes would be beneficial to establish causality and long-term impacts.",
+      "url": "https://arxiv.org/abs/2504.06159v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carlos Rojas Bruna"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.06159v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Undistillable: Making A Nasty Teacher That CANNOT teach students",
+      "snippet": "Knowledge Distillation (KD) is a widely used technique to transfer knowledge from pre-trained teacher models to (usually more lightweight) student models. However, in certain situations, this technique is more of a curse than a blessing. For instance, KD poses a potential risk of exposing intellectual properties (IPs): even if a trained machine learning model is released in 'black boxes' (e.g., as executable software or APIs without open-sourcing code), it can still be replicated by KD through imitating input-output behaviors. To prevent this unwanted effect of KD, this paper introduces and in",
+      "full_text": "Knowledge Distillation (KD) is a widely used technique to transfer knowledge from pre-trained teacher models to (usually more lightweight) student models. However, in certain situations, this technique is more of a curse than a blessing. For instance, KD poses a potential risk of exposing intellectual properties (IPs): even if a trained machine learning model is released in 'black boxes' (e.g., as executable software or APIs without open-sourcing code), it can still be replicated by KD through imitating input-output behaviors. To prevent this unwanted effect of KD, this paper introduces and investigates a concept called Nasty Teacher: a specially trained teacher network that yields nearly the same performance as a normal one, but would significantly degrade the performance of student models learned by imitating it. We propose a simple yet effective algorithm to build the nasty teacher, called self-undermining knowledge distillation. Specifically, we aim to maximize the difference between the output of the nasty teacher and a normal pre-trained network. Extensive experiments on several datasets demonstrate that our method is effective on both standard KD and data-free KD, providing the desirable KD-immunity to model owners for the first time. We hope our preliminary study can draw more awareness and interest in this new practical problem of both social and legal importance.",
+      "url": "https://arxiv.org/abs/2105.07381v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Haoyu Ma",
+        "Tianlong Chen",
+        "Ting-Kuei Hu",
+        "Chenyu You",
+        "Xiaohui Xie",
+        "Zhangyang Wang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-05-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2105.07381v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Increasing interest and awareness about teaching in science undergraduates",
+      "snippet": "We discuss the development, implementation, and assessment of a course for science undergraduates designed to help them develop an awareness and a deeper appreciation of the intellectual demands of physics teaching. The course focused on increasing student enthusiasm and confidence in teaching by providing well supported teaching opportunities and exposure to physics education research. The course assessment methods include 1) pre/post-tests measures of attitude and expectations about science teaching, 2) self and peer evaluation of student teaching, 3) content-based pre/post-tests given to st",
+      "full_text": "We discuss the development, implementation, and assessment of a course for science undergraduates designed to help them develop an awareness and a deeper appreciation of the intellectual demands of physics teaching. The course focused on increasing student enthusiasm and confidence in teaching by providing well supported teaching opportunities and exposure to physics education research. The course assessment methods include 1) pre/post-tests measures of attitude and expectations about science teaching, 2) self and peer evaluation of student teaching, 3) content-based pre/post-tests given to students who received instruction from the student teachers, and 4) audio-taped focus group discussions in the absence of the instructor and TA to evaluate student perspective on different aspects of the course and its impact.",
+      "url": "https://arxiv.org/abs/1603.02949v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chandralekha Singh",
+        "Laura Moin",
+        "Christian Schunn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-20",
+      "doi": "10.1063/1.2177010",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1603.02949v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Accelerometer-Assessed Physical Activity on School Days With and Without Physical Education Among Thai Primary School Students.",
+      "snippet": "This study examined accelerometer-assessed physical activity (PA) among Thai primary school students on days with and without physical education (PE) class and explored how demographic and contextual factors influence children's moderate to vigorous PA (MVPA) during the school day. This cross-sectional study involved Thai primary students (grades 5-6) from 5 areas across Thailand. Physical activity was assessed using accelerometers, and demographics were collected via a PE questionnaire. Analyses included Wilcoxon signed-rank test for PA intensity comparisons, and factors associated with MVPA ",
+      "full_text": "This study examined accelerometer-assessed physical activity (PA) among Thai primary school students on days with and without physical education (PE) class and explored how demographic and contextual factors influence children's moderate to vigorous PA (MVPA) during the school day. This cross-sectional study involved Thai primary students (grades 5-6) from 5 areas across Thailand. Physical activity was assessed using accelerometers, and demographics were collected via a PE questionnaire. Analyses included Wilcoxon signed-rank test for PA intensity comparisons, and factors associated with MVPA were examined using multilevel generalized linear regression. A total of 799 students participated. On PE days, they engaged in more light-intensity PA: 103.5 (110.7) minutes vs 85.8 (84.2) minutes. Regional and school-type differences were observed, with greater MVPA among students in the Northeast (71.8 vs 33.9 min, P < .001) and those attending noncity schools (40.2 vs 31.0 min, P = .014). Regression analyses showed that students who slept <9 hours had 13 minutes less MVPA (P = .003). In addition, each 1-minute increase in sedentary time was positively associated with MVPA (P < .001). Under current implementation conditions, PE days were not associated with higher in-school MVPA than non-PE days in this sample. This finding likely reflects PE dose and implementation constraints rather than the absence of PE's potential contribution to MVPA. To strengthen PE's contribution, curriculum adjustments are needed; these include higher intensity activity, more frequent sessions, enhanced teacher training, and region-specific approaches addressing local barriers and opportunities.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42208606/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Amornsriwatanakul, Areekul",
+        "Chinapong, Songdhasn",
+        "Klinchan, Korntawat",
+        "Tansathitaya, Vimolmas",
+        "Abdul Rahman, Hanif",
+        "Chia, Michael",
+        "Manyuen, Charinthip",
+        "Suksai, Phong-Ek",
+        "Sawangmek, Taweesak",
+        "Siripatt, Apanchanit",
+        "Poblarp, Nopparut",
+        "Phunsawat, Phennipha",
+        "Koedsawat, Worawit",
+        "Nakornkhet, Kasem",
+        "Taweepornpathomgul, Suchart"
+      ],
+      "venue": "Journal of physical activity & health",
+      "publication_date": "2026-Sep",
+      "doi": "10.1123/jpah.2025-0770",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42208606",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Thailand",
+        "Female",
+        "Cross-Sectional Studies",
+        "Male",
+        "Accelerometry",
+        "Physical Education and Training",
+        "Exercise",
+        "Child",
+        "Schools",
+        "Students",
+        "Surveys and Questionnaires"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring the effects of timing on resident experiences with entrustable professional activity-based feedback and assessment.",
+      "snippet": "Timing is crucial to effective feedback delivery. Optimizing feedback timing can enhance learner satisfaction, -promote engagement, and improve feedback uptake. Despite widespread adoption of entrustable professional activity (EPA) assessment forms, little research has examined the impact of timing on residents' perceptions of these formative workplace-based assessments. The current study sought to examine the effect of timing on residents' perceptions of EPA-based feedback. The authors conducted 15 semi-structured interviews with Internal Medicine residents from the University of Toronto betw",
+      "full_text": "Timing is crucial to effective feedback delivery. Optimizing feedback timing can enhance learner satisfaction, -promote engagement, and improve feedback uptake. Despite widespread adoption of entrustable professional activity (EPA) assessment forms, little research has examined the impact of timing on residents' perceptions of these formative workplace-based assessments. The current study sought to examine the effect of timing on residents' perceptions of EPA-based feedback. The authors conducted 15 semi-structured interviews with Internal Medicine residents from the University of Toronto between July and December 2023. Using constructivist grounded theory, data collection occurred alongside -comparative analysis to identify core themes. Residents valued EPAs that were specific, actionable, and opportune. Timing significantly influenced residents' -perception of, and engagement with, EPA-based feedback. Early EPAs forms completed days following an educational -encounter were perceived to possess higher quality feedback, accompany greater opportunities for feedback uptake, and foster a stronger student-teacher relationship. Residents importantly distinguished between early and immediate EPA form completion, noting that the latter may be impractical and fraught with challenging emotions. While late feedback was least preferred, residents acknowledged their tendency to batch and request EPA forms belatedly. Underlying this practice were barriers to feedback-seeking, which residents perceived to be onerous and difficult. Reported concerns included worries over burdening staff and a fear of hidden image and relationship costs. Finally, verbal feedback was highly valued, cultivating a sense of timeliness that was otherwise lost in its absence. Optimizing the timing of EPA forms as a means of workplace-based assessment, necessitates a balanced -approach with considerations for a learner's readiness for feedback and pragmatism in the face of competing workplace -responsibilities. As EPA forms continue to gain traction as important tools for assessment and feedback, addressing these complexities may alleviate ongoing reports of resident dissatisfaction and facilitate feedback provision within medical education. © The Author(s) 2026. Published by Oxford University Press on behalf of the AAMC.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41612145/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wu, Annie Siyu",
+        "Kim, Valerie Seungyeon",
+        "Melvin, Lindsay",
+        "Ginsburg, Shiphra"
+      ],
+      "venue": "Academic medicine : journal of the Association of American Medical Colleges",
+      "publication_date": "2026-Aug",
+      "doi": "10.1093/acamed/wvag022",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41612145",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Internship and Residency",
+        "Clinical Competence",
+        "Female",
+        "Time Factors",
+        "Ontario",
+        "Male",
+        "Internal Medicine",
+        "Formative Feedback",
+        "Educational Measurement",
+        "Competency-Based Education",
+        "Feedback",
+        "Interviews as Topic"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The MOGBA randomized controlled trial: Evaluation of a complex movement skill intervention for 8-12 year old children in primary school Physical Education.",
+      "snippet": "A global decline in levels of movement competence and physical activity in children presents the urgent need to look at how to reverse this trend. The Movement Oriented Games Based Assessment (MOGBA) is an intervention designed to improve children's complex movement skills, based on principles of motor development and assessment theories. There is a positive relationship between children's movement competence and physical activity (PA), with a further relationship established between PA and childhood obesity. This study aimed to assess how using MOGBA in PE lessons might impact primary childre",
+      "full_text": "A global decline in levels of movement competence and physical activity in children presents the urgent need to look at how to reverse this trend. The Movement Oriented Games Based Assessment (MOGBA) is an intervention designed to improve children's complex movement skills, based on principles of motor development and assessment theories. There is a positive relationship between children's movement competence and physical activity (PA), with a further relationship established between PA and childhood obesity. This study aimed to assess how using MOGBA in PE lessons might impact primary children's movement competence, PA, muscular fitness and self-perceptions of game and physical competence. A cluster randomized controlled trial (RCT) was conducted involving 229 children (51% girls) from nine different schools located in the north of England. The average age of participants was 9.1 years (SD = 0.21). Participants were randomized at the school level into either the MOGBA intervention group (n = 128 students) or a wait-list control group (n = 101). The MOGBA intervention was delivered over nine weeks during PE lessons by trained deliverers. The main components of the intervention included the implementation of 14 games-based activities, which were designed to support assessment within PE lessons and enhance children's movement competence. The game-based cards also provided guidance on how to tailor activities to meet the children's individual needs by manipulating space, effort and relationships. Pre-Post test design was employed, with participants being assessed at baseline and within 7 days post intervention. The assessment included measures of movement competence (Dragon Challenge), in-class PA (accelerometer), muscular fitness (standing long jump and plank), and perceived game and self competence (Game Play Perception Profile and Perceived Competence and Social Acceptance for Young Children). Findings show that MOGBA had a positive effect on the primary outcome of movement competence (ES: 0.18; 95%CI: -0.02, 0.38; p = 0.071) and a significant positive outcome (ES: 0.30; 95%CI: 0.04, 0.56; p = 0.025) on the way that students perceived their ability in game play. An impact was not observed on in-class PA and muscular fitness. These findings are significant as we know that increased movement competence and game self-perceptions mean children are more likely to engage with future movement, sport and physical activity opportunities. This could positively influence lifelong PA levels and promote better health. Further work should involve teachers and coaches using MOGBA to support children's movement competence in the hopes of supporting their involvement in sport and PA. The trial is registered at the Australia New Zealand Clinical Trial Registry (ACTRN12619001320145p, 27 Sep 2019). Copyright: © 2025 van Rossum et al. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40720509/",
+      "_adapter": "pubmed",
+      "authors": [
+        "van Rossum, Tom",
+        "Miller, Andrew",
+        "Rudd, James",
+        "Issartel, Johann",
+        "Goodway, Jacquline D",
+        "O'Connor, Donna",
+        "Foulkes, Jonathan",
+        "Kavanagh, Jennifer",
+        "Morley, David"
+      ],
+      "venue": "PloS one",
+      "publication_date": "2025",
+      "doi": "10.1371/journal.pone.0327136",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40720509",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Child",
+        "Male",
+        "Physical Education and Training",
+        "Schools",
+        "Motor Skills",
+        "Exercise",
+        "England",
+        "Physical Fitness",
+        "Movement"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Moderated mediation model of the association between problematic smartphone use and dry eye disease within Moroccan adolescents.",
+      "snippet": "This study scrutinizes the mediating role of sleep disturbance in the relationship between problematic smartphone use and dry eye disease and examines the moderating role of physical activity. A total of 2202 high school students from twelve regions of Morocco completed the Smartphone Addiction Scale-Short Version (SAS-SV), the Insomnia Severity Index (ISI), and the Dry Eye Questionnaire-5 (DEQ-5). Participants were also asked to rate the number of days per week during which they performed physical activity for at least 60 min. Our findings indicated that 50% of participants were problematic s",
+      "full_text": "This study scrutinizes the mediating role of sleep disturbance in the relationship between problematic smartphone use and dry eye disease and examines the moderating role of physical activity. A total of 2202 high school students from twelve regions of Morocco completed the Smartphone Addiction Scale-Short Version (SAS-SV), the Insomnia Severity Index (ISI), and the Dry Eye Questionnaire-5 (DEQ-5). Participants were also asked to rate the number of days per week during which they performed physical activity for at least 60 min. Our findings indicated that 50% of participants were problematic smartphone users, 39.3% suffered from dry eye disease and 38.3% suffered from sleep problems. The results suggested that sleep disorder mediated partially the relationship between problematic smartphone use and dry eye disease. Physical activity (at least 180 min per week) influenced the relationship between problematic smartphone use and dry eye disease. Specifically, it moderated both the direct link between smartphone use and dry eye, and the indirect link mediated by sleep disorders. This moderating effect was significant (index = - 0.0218, 95% CI [- 0.0260, - 0.0173]). These results offer valuable insights for preventing and managing sleep disturbances and dry eye disease linked to problematic smartphone use. © 2025. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40653510/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Bouazza, Samira",
+        "Abbouyi, Samira",
+        "Zarrouq, Btissame"
+      ],
+      "venue": "Scientific reports",
+      "publication_date": "2025-Jul",
+      "doi": "10.1038/s41598-025-11060-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40653510",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Dry Eye Syndromes",
+        "Female",
+        "Male",
+        "Adolescent",
+        "Smartphone",
+        "Morocco",
+        "Surveys and Questionnaires",
+        "Exercise",
+        "Internet Addiction Disorder",
+        "Sleep Wake Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "College Community-Based Physical Activity Support at a Public University During the COVID-19 Pandemic: Retrospective Longitudinal Analysis of Intra- Versus Interpersonal Components for Uptake and Outcome Association.",
+      "snippet": "College students are vulnerable to setting long-term trajectories of low physical activity (PA) but are reachable via mobile health fitness tracking (eg, mobile health step counting) and interpersonal support tailored to the college community. However, no studies have statistically isolated the appeal and influence of these intra- and interpersonal components in college-based PA interventions. This study retrospectively examined a college-based PA promotion program at a northeast US public university during the COVID-19 pandemic to (1) test the impact of student status on the use of interventi",
+      "full_text": "College students are vulnerable to setting long-term trajectories of low physical activity (PA) but are reachable via mobile health fitness tracking (eg, mobile health step counting) and interpersonal support tailored to the college community. However, no studies have statistically isolated the appeal and influence of these intra- and interpersonal components in college-based PA interventions. This study retrospectively examined a college-based PA promotion program at a northeast US public university during the COVID-19 pandemic to (1) test the impact of student status on the use of intervention components and (2) determine whether such use was associated with successful retention and goal achievement in the program. The university used a commercial platform for a 30-day PA promotion program during April 2021 with intrapersonal (step-tracker syncing, education, self-monitoring, and motivational messaging) and interpersonal (friend interactions and team games) components. App use was operationalized as intrapersonal (frequency of opening app, education, and self-monitoring) and interpersonal (friends made in-app and team affiliation and size). Campus-wide emails elicited sign-up by 156 undergraduate students, 57 graduate students, and 126 faculty and staff members. Objective 1 yielded the following results: undergraduates used the app less frequently (median 0.8, IQR 0.4-1.7 times per day) than other groups (graduate students: median 1.4, IQR 0.7-2.7 times per day; P=.01; faculty: median 1.3, IQR 0.7-2.7 times per day, H 2 =14.5; P=.001) but made the same number of friends (median 1-2) and teammates (median 8-9; P=.77 for friends and P=.93 for teammates). Objective 2 yielded the following results: most participants (313/335, 93.4%; 95% CI 90%-96%) were retained for the first 7 days, but by 30 days, retention dropped, most notably for undergraduate students (82/154, 53.2%; 95% CI 45%-61%), followed by graduate students (39/56, 70%; 95% CI 56%-81%) and faculty and staff (93/125, 74.4%; 95% CI 66%-82%; χ 2 2 =12.6; P<.001). Retention was associated with app engagement frequency (model hazard ratio 0.56, 95% CI 0.43-0.72; P<.001) and affiliation with a team having high median app engagement and a large size (intracluster correlation coefficient 0.064, 95% CI 0.001-0.164, P=.05). Meeting a daily step goal was associated with app engagement frequency (β=.72, SE=0.21; P=.001), number of friends (β=.40, SE 0.20; P=.04), and an initial motive of maintaining or increasing (rather than starting) PA (β=.99, SE=0.21; P<.001). College students, compared with faculty and staff, used the app less frequently, used the app for a shorter duration before abandonment, and met the step goal on fewer days. Engagement with the program was associated with longer retention and better PA outcomes, which were critically modified by the interpersonal engagement. These findings suggest that college students using virtual PA support during times of physical isolation could benefit from more tailored implementation strategies (eg, timed prompts and team reassignments). ©Garrett I Ash, Selene S Mak, Adrian D Haughton, Madilyn Augustine, Phillip O Bodurtha, Robert S Axtell, Beatrice Borsari, Jason J Liu, Shaoke Lou, Xin Xin, Lisa M Fucito, Sangchoon Jeon, Matthew Stults-Kolehmainen, Mark B Gerstein. Originally published in JMIR mHealth and uHealth (https://mhealth.jmir.org), 16.06.2025.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40523272/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ash, Garrett I",
+        "Mak, Selene S",
+        "Haughton, Adrian D",
+        "Augustine, Madilyn",
+        "Bodurtha, Phillip O",
+        "Axtell, Robert S",
+        "Borsari, Beatrice",
+        "Liu, Jason J",
+        "Lou, Shaoke",
+        "Xin, Xin",
+        "Fucito, Lisa M",
+        "Jeon, Sangchoon",
+        "Stults-Kolehmainen, Matthew",
+        "Gerstein, Mark B"
+      ],
+      "venue": "JMIR mHealth and uHealth",
+      "publication_date": "2025-Jun",
+      "doi": "10.2196/51707",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40523272",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "COVID-19",
+        "Exercise",
+        "Universities",
+        "Retrospective Studies",
+        "Female",
+        "Male",
+        "Longitudinal Studies",
+        "Students",
+        "Health Promotion",
+        "Young Adult",
+        "Adult",
+        "Mobile Applications",
+        "Pandemics",
+        "Interpersonal Relations",
+        "SARS-CoV-2"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effectiveness of the Let's Move It multi-level vocational school-based intervention on physical activity and sedentary behavior: a cluster randomized trial.",
+      "snippet": "Low levels of physical activity (PA), more prevalent among those with low education, require effective interventions. Fewer trials have tested interventions to decrease sedentary behavior (SB). No school-based interventions have shown lasting effects on PA or SB in vocational schools. To examine whether the Let's Move It intervention has effects on behavioral and clinical outcomes among vocational students after 2 and 14 months. A cluster randomized trial in 6 school units in vocational education in Finland (N = 1112) (mean age 18.5 years, range 15-46). The multi-component intervention targete",
+      "full_text": "Low levels of physical activity (PA), more prevalent among those with low education, require effective interventions. Fewer trials have tested interventions to decrease sedentary behavior (SB). No school-based interventions have shown lasting effects on PA or SB in vocational schools. To examine whether the Let's Move It intervention has effects on behavioral and clinical outcomes among vocational students after 2 and 14 months. A cluster randomized trial in 6 school units in vocational education in Finland (N = 1112) (mean age 18.5 years, range 15-46). The multi-component intervention targeted in-class activity opportunities (eg, teacher-led activity breaks, equipment in classrooms), and students' motivation and self-regulation (eg, 6 group sessions, à 45-60 min, during the intensive intervention period of 2 months). Valid (≥ 4 days, ≥ 10 h/day) accelerometer data were obtained from 741 students at baseline, 521 (70.3%) at 2 months, and 406 (54.8%) at 14 months. No evidence of a significant intervention effect on the co-primary outcomes (moderate-to-vigorous PA, SB, breaks in SB) was found. Participants in the intervention arm reduced their total daily SB time by 32 min (95% CI, -43.2 to -20.8) on weekdays, compared with the control arm's reduction of 8.6 (95% CI, -19.5 to 2.3) and engaged in more accelerometer-measured light PA during school time. Few differences were found in secondary outcomes. The fidelity of intervention delivery was relatively good. This school-based intervention did not affect leisure-time activity. Despite a positive outcome on school-time light PA, more comprehensive or intensive environmental changes may be needed to meaningfully improve vocational students' total activity. © The Author(s) 2025. Published by Oxford University Press on behalf of the Society of Behavioral Medicine.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40423552/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Hankonen, Nelli",
+        "Haukkala, Ari",
+        "Palsola, Minttu",
+        "Heino, Matti Toivo Juhani",
+        "Sund, Reijo",
+        "Tokola, Kari",
+        "Absetz, Pilvikki",
+        "Araújo-Soares, Vera",
+        "Sniehotta, Falko F",
+        "Borodulin, Katja",
+        "Uutela, Antti",
+        "Lintunen, Taru",
+        "Vasankari, Tommi"
+      ],
+      "venue": "Annals of behavioral medicine : a publication of the Society of Behavioral Medicine",
+      "publication_date": "2025-Jan",
+      "doi": "10.1093/abm/kaaf023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40423552",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Sedentary Behavior",
+        "Male",
+        "Adolescent",
+        "Female",
+        "Exercise",
+        "Adult",
+        "Young Adult",
+        "Middle Aged",
+        "Finland",
+        "Vocational Education",
+        "Schools",
+        "Students",
+        "Motivation",
+        "School Health Services",
+        "Health Promotion"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of menstruation on school attendance of girls along with water, sanitation, and hygiene services in Northwest Ethiopia.",
+      "snippet": "menstruation significantly affects schoolgirls' academic attendance and performance. This study aims to explore the relationship between monthly menstruation along with the availability of water, sanitation and hygiene services, and school attendance among schoolgirls. a mixed-method cross-sectional study was conducted between March 2022 and August 2023. Study participants were selected using systematic random and purposive sampling techniques for quantitative and qualitative, respectively. A self-administered questionnaire was used to collect information from students. Focus group discussions",
+      "full_text": "menstruation significantly affects schoolgirls' academic attendance and performance. This study aims to explore the relationship between monthly menstruation along with the availability of water, sanitation and hygiene services, and school attendance among schoolgirls. a mixed-method cross-sectional study was conducted between March 2022 and August 2023. Study participants were selected using systematic random and purposive sampling techniques for quantitative and qualitative, respectively. A self-administered questionnaire was used to collect information from students. Focus group discussions were conducted among mothers of schoolgirls and interreligious council members, and in-depth and key informant interviews were used to gather information from parent-teacher-student association chairpersons and the vice head and head of the Education and Health department offices, respectively. Quantitative data were analyzed using SPSS version 27, and qualitative data used ATLAS.ti. The Chi-square test and binary logistic regression were used to assess the statistical significance of the relationship among variables, ensuring the thoroughness and validity of the research. in this study, more than half of the schoolgirls, 389 (55.50%), missed school days due to menstruation and related factors, and on average, the schoolgirls missed 2.08 (±0.87) days per month. Factors such as WASH facilities (χ 2 = 46.78, p<0.0001; OR= 0.350, p<0,0001), accessibility with menstrual absorbent materials (χ 2 =5.42, p=0.02; OR=0.634, p=0.012), menstrual hygiene management rooms (OR=0.669, p=0.029), socio-cultural constraints (χ 2 = 22.08, p<0.0001; OR=0.539, p=<0.0001), menstrual-related pain (χ 2 =5.9, p=0.015), fear (χ 2 =36.32, p<0.0001; OR=2.505, p<0.0001), and teasing (χ 2 =13.66, p-<0.0001; OR=1.754, p<0.0001), were significantly associated with school absenteeism. A qualitative study identified four themes that influence school attendance: inadequate water and sanitation facilities, lack of access to menstrual absorbent materials, sociocultural constraints, menstrual-related pain, and fear. in the study area, a significant number (55.50%) of schoolgirls missed school days due to menstrual-related factors. The identified factors in the quantitative study were also supported by the themes emerging from the qualitative study. The identified modifiable factors are the areas of intervention that can increase schoolgirls´ school attendance. Copyright: Yimenu Adane et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40322326/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Adane, Yimenu",
+        "Ambelu, Argaw",
+        "Yenesew, Muluken Azage",
+        "Mekonnen, Yalemtsehay",
+        "Kassahun, Taddesse"
+      ],
+      "venue": "The Pan African medical journal",
+      "publication_date": "2025",
+      "doi": "10.11604/pamj.2025.50.28.45413",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40322326",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Menstruation",
+        "Sanitation",
+        "Hygiene",
+        "Cross-Sectional Studies",
+        "Ethiopia",
+        "Schools",
+        "Surveys and Questionnaires",
+        "Students",
+        "Adolescent",
+        "Focus Groups",
+        "Absenteeism",
+        "Water Supply",
+        "Adult",
+        "Child"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Malaria and missed school days: exploring school absenteeism patterns and local strategies in Odisha, India.",
+      "snippet": "Malaria continues to pose a significant global health challenge, disproportionately affecting children. While its effects on physical health are well-documented, the impact on education, particularly school absenteeism, remains less understood. This study aimed to explore the influence of malaria on school absenteeism in Odisha, India. A mixed-methods study was conducted in four southern districts of Odisha from September 2023 to February 2024. This involved a retrospective analysis of school attendance registers from five primary schools and qualitative interviews with 25 school teachers. Sta",
+      "full_text": "Malaria continues to pose a significant global health challenge, disproportionately affecting children. While its effects on physical health are well-documented, the impact on education, particularly school absenteeism, remains less understood. This study aimed to explore the influence of malaria on school absenteeism in Odisha, India. A mixed-methods study was conducted in four southern districts of Odisha from September 2023 to February 2024. This involved a retrospective analysis of school attendance registers from five primary schools and qualitative interviews with 25 school teachers. Statistical analysis was performed using SATA 14.1. Mixed effects logistic regression analysis was used to determine the predictive factors of absenteeism with independent variables such as year, area of school and class. Qualitative data from interviews were transcribed and thematically analyzed. The study evaluated absenteeism among 832 children from Class 1 to Class 5 across four academic years (2016-2020), with schools averaging 185 working days annually. While absenteeism rates varied by school, the proportion of students with yearly absenteeism rates of ≥30% remained relatively stable, ranging from 6 to 12.1%. Average absenteeism ranged from 11.5 days in the academic year 2016-2017 to a peak of 22.6 days in 2018-2019. Logistic regression analysis revealed no significant association between malaria endemicity and absenteeism patterns. Schools employed several malaria prevention and case management strategies, including health education, long-lasting insecticidal nets (LLINs), vector control, screening, testing, and on-site treatment. However, resource constraints and cultural barriers continue to pose challenges. Despite a decline in malaria cases in the study area, school absenteeism persists due to factors beyond malaria. Future interventions should address these broader socio-cultural and logistical issues to effectively manage absenteeism and improve educational outcomes in malaria-endemic regions. Copyright © 2025 Jabir, Panigrahi, Baig, Balakrishnan, Panda, Kumar, Rahi and Shriram.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40084210/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Jabir, Muhammed",
+        "Panigrahi, Dilip K",
+        "Baig, Muhammad M",
+        "Balakrishnan, Vijayakumar",
+        "Panda, Prasant K",
+        "Kumar, Ashwani",
+        "Rahi, Manju",
+        "Shriram, Ananganallur N"
+      ],
+      "venue": "Frontiers in public health",
+      "publication_date": "2025",
+      "doi": "10.3389/fpubh.2025.1502247",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40084210",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Absenteeism",
+        "India",
+        "Schools",
+        "Malaria",
+        "Male",
+        "Female",
+        "Child",
+        "Retrospective Studies",
+        "Students",
+        "Adolescent"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:18:07+0100",
@@ -19257,5 +20465,26 @@
       "students"
     ],
     "captured_at": "2026-12-08T06:41:45Z"
+  },
+  "second": {
+    "query": "teacher influence days teaching students",
+    "head": "teacher influence",
+    "source": "term",
+    "facet": [
+      "days",
+      "teaching",
+      "students"
+    ],
+    "long_forms": {},
+    "term": "teacher influence",
+    "candidates": [
+      "academic performance",
+      "Education, Achievement, and Giftedness",
+      "Grit, Self-Efficacy, and Motivation",
+      "School Choice and Performance",
+      "teacher influence"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:29:58Z"
   }
 }

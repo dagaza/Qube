@@ -34,6 +34,11 @@
       "openalex": "smallest number moves solve scrambled Rubik's cube proof rely",
       "crossref": "smallest number moves solve scrambled Rubik's cube proof rely",
       "arxiv": "smallest number moves solve scrambled Rubik's cube proof rely"
+    },
+    "second": {
+      "openalex": "Advanced Combinatorial Mathematics moves solve proof rely",
+      "crossref": "Advanced Combinatorial Mathematics moves solve proof rely",
+      "arxiv": "Advanced Combinatorial Mathematics moves solve proof rely"
     }
   },
   "routes": {
@@ -87,6 +92,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -104,6 +126,11 @@
       "openalex": 706.9,
       "crossref": 2868.0,
       "arxiv": 629.3
+    },
+    "second": {
+      "openalex": 989.5,
+      "crossref": 2372.4,
+      "arxiv": 925.9
     }
   },
   "gold_route_discipline": "general_science",
@@ -1723,6 +1750,768 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Combinatorial proof of Selberg's integral formula",
+      "snippet": "Combinatorial proof of Selberg's integral formula",
+      "full_text": null,
+      "url": "https://openalex.org/W3025774423",
+      "_adapter": "openalex",
+      "authors": [
+        "Alexander Haupt"
+      ],
+      "venue": "Journal of Combinatorial Theory Series A",
+      "publication_date": "2021",
+      "doi": "10.1016/j.jcta.2021.105513",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "combinatorial proof",
+        "topological sorting",
+        "directed graphs",
+        "bijective proof",
+        "induction",
+        "Advanced Combinatorial Mathematics",
+        "Advanced Mathematical Identities",
+        "Analytic Number Theory Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Proof and Proving in Mathematics Education: The 19th ICMI Study",
+      "snippet": "*THIS BOOK IS AVAILABLE AS OPEN ACCESS BOOK ON SPRINGERLINK* One of the most significant tasks facing mathematics educators is to understand the role of mathematical reasoning and proving in mathematics teaching, so that its presence in instruction can be enhanced. This challenge has been given even greater importance by the assignment to proof of a more prominent place in the mathematics curriculum at all levels. Along with this renewed emphasis, there has been an upsurge in research on the teaching and learning of proof at all grade levels, leading to a re-examination of the role of proof in",
+      "full_text": "*THIS BOOK IS AVAILABLE AS OPEN ACCESS BOOK ON SPRINGERLINK* One of the most significant tasks facing mathematics educators is to understand the role of mathematical reasoning and proving in mathematics teaching, so that its presence in instruction can be enhanced. This challenge has been given even greater importance by the assignment to proof of a more prominent place in the mathematics curriculum at all levels. Along with this renewed emphasis, there has been an upsurge in research on the teaching and learning of proof at all grade levels, leading to a re-examination of the role of proof in the curriculum and of its relation to other forms of explanation, illustration and justification. This book, resulting from the 19th ICMI Study, brings together a variety of viewpoints on issues such as: The potential role of reasoning and proof in deepening mathematical understanding in the classroom as it does in mathematical practice. The developmental nature of mathematical reasoning and proof in teaching and learning from the earliest grades. The development of suitable curriculum materials and teacher education programs to support the teaching of proof and proving. The book considers proof and proving as complex but foundational in mathematics. Through the systematic examination of recent research this volume offers new ideas aimed at enhancing the place of proof and proving in our classrooms.",
+      "url": "https://openalex.org/W2503650848",
+      "_adapter": "openalex",
+      "authors": [
+        "Ferdinando Arzarello",
+        "Maria Giuseppina Bartolini",
+        "Arthur Wing Tak Leung",
+        "Mariotti",
+        "Ian Stevenson"
+      ],
+      "venue": "New ICMI studies series",
+      "publication_date": "2012",
+      "doi": "10.1007/978-94-007-2129-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mathematical reasoning",
+        "mathematics curriculum",
+        "justification",
+        "explanation",
+        "teacher professional development",
+        "curriculum materials",
+        "mathematical understanding",
+        "Mathematics Education and Teaching Techniques",
+        "Mathematics Education and Pedagogy",
+        "History and Theory of Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinatorial Algorithms for Integrated Circuit Layout",
+      "snippet": "The last decade has brought explosive growth in the technology for manufac turing integrated circuits. Integrated circuits with several hundred thousand transistors are now commonplace. This manufactu",
+      "full_text": "The last decade has brought explosive growth in the technology for manufac turing integrated circuits. Integrated circuits with several hundred thousand transistors are now commonplace. This manufactu",
+      "url": "https://openalex.org/W2158598102",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas Lengauer"
+      ],
+      "venue": "Vieweg+Teubner eBooks",
+      "publication_date": "1990",
+      "doi": "10.1007/978-3-322-92106-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "integrated circuit layout",
+        "combinatorial algorithms",
+        "VLSI design",
+        "circuit layout optimization",
+        "transistor count",
+        "VLSI and FPGA Design Techniques",
+        "Computational Geometry and Mesh Generation",
+        "Complexity and Algorithms in Graphs"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinatorial Optimization-Enriched Machine Learning to Solve the Dynamic Vehicle Routing Problem with Time Windows",
+      "snippet": "With the rise of e-commerce and increasing customer requirements, logistics service providers face a new complexity in their daily planning, mainly due to efficiently handling same-day deliveries. Existing multistage stochastic optimization approaches that allow solving the underlying dynamic vehicle routing problem either are computationally too expensive for an application in online settings or—in the case of reinforcement learning—struggle to perform well on high-dimensional combinatorial problems. To mitigate these drawbacks, we propose a novel machine learning pipeline that incorporates a",
+      "full_text": "With the rise of e-commerce and increasing customer requirements, logistics service providers face a new complexity in their daily planning, mainly due to efficiently handling same-day deliveries. Existing multistage stochastic optimization approaches that allow solving the underlying dynamic vehicle routing problem either are computationally too expensive for an application in online settings or—in the case of reinforcement learning—struggle to perform well on high-dimensional combinatorial problems. To mitigate these drawbacks, we propose a novel machine learning pipeline that incorporates a combinatorial optimization layer. We apply this general pipeline to a dynamic vehicle routing problem with dispatching waves, which was recently promoted in the EURO Meets NeurIPS Vehicle Routing Competition at NeurIPS 2022. Our methodology ranked first in this competition, outperforming all other approaches in solving the proposed dynamic vehicle routing problem. With this work, we provide a comprehensive numerical study that further highlights the efficacy and benefits of the proposed pipeline beyond the results achieved in the competition, for example, by showcasing the robustness of the encoded policy against unseen instances and scenarios. History: This paper has been accepted for the Transportation Science special issue on DIMACS Implementation Challenge: Vehicle Routing Problems. Funding: This work was supported by Deutsche Forschungsgemeinschaft [Grant 449261765].",
+      "url": "https://openalex.org/W4391812043",
+      "_adapter": "openalex",
+      "authors": [
+        "Léo Baty",
+        "Kai Jungel",
+        "Patrick S. Klein",
+        "Axel Parmentier",
+        "Maximilian Schiffer"
+      ],
+      "venue": "Transportation Science",
+      "publication_date": "2024",
+      "doi": "10.1287/trsc.2023.0107",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dynamic vehicle routing",
+        "time windows",
+        "combinatorial optimization",
+        "reinforcement learning",
+        "same-day delivery",
+        "online routing",
+        "multistage stochastic programming",
+        "logistics planning",
+        "Vehicle Routing Optimization Methods",
+        "Urban and Freight Transport Logistics",
+        "Transportation Planning and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Certified Dominance and Symmetry Breaking for Combinatorial Optimisation",
+      "snippet": "Symmetry and dominance breaking can be crucial for solving hard combinatorial search and optimisation problems, but the correctness of these techniques sometimes relies on subtle arguments. For this reason, it is desirable to produce efficient, machine-verifiable certificates that solutions have been computed correctly. Building on the cutting planes proof system, we develop a certification method for optimisation problems in which symmetry and dominance breaking is easily expressible. Our experimental evaluation demonstrates that we can efficiently verify fully general symmetry breaking in Bo",
+      "full_text": "Symmetry and dominance breaking can be crucial for solving hard combinatorial search and optimisation problems, but the correctness of these techniques sometimes relies on subtle arguments. For this reason, it is desirable to produce efficient, machine-verifiable certificates that solutions have been computed correctly. Building on the cutting planes proof system, we develop a certification method for optimisation problems in which symmetry and dominance breaking is easily expressible. Our experimental evaluation demonstrates that we can efficiently verify fully general symmetry breaking in Boolean satisfiability (SAT) solving, thus providing, for the first time, a unified method to certify a range of advanced SAT techniques that also includes cardinality and parity (XOR) reasoning. In addition, we apply our method to maximum clique solving and constraint programming as a proof of concept that the approach applies to a wider range of combinatorial problems.",
+      "url": "https://openalex.org/W4385828195",
+      "_adapter": "openalex",
+      "authors": [
+        "Bart Bogaerts",
+        "Stephan Gocht",
+        "Ciaran McCreesh",
+        "Jakob Nordström"
+      ],
+      "venue": "Journal of Artificial Intelligence Research",
+      "publication_date": "2023",
+      "doi": "10.1613/jair.1.14296",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "symmetry breaking",
+        "certificate generation",
+        "Boolean satisfiability",
+        "maximum clique problem",
+        "constraint programming",
+        "combinatorial optimization",
+        "Constraint Satisfaction and Optimization",
+        "Formal Methods in Verification",
+        "Advanced Graph Theory Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Metacognitive Capabilities of LLMs: An Exploration in Mathematical Problem Solving",
+      "snippet": "Metacognitive knowledge refers to humans' intuitive knowledge of their own thinking and reasoning processes. Today's best LLMs clearly possess some reasoning processes. The paper gives evidence that they also have metacognitive knowledge, including ability to name skills and procedures to apply given a task. We explore this primarily in context of math reasoning, developing a prompt-guided interaction procedure to get a powerful LLM to assign sensible skill labels to math questions, followed by having it perform semantic clustering to obtain coarser families of skill labels. These coarse skill",
+      "full_text": "Metacognitive knowledge refers to humans' intuitive knowledge of their own thinking and reasoning processes. Today's best LLMs clearly possess some reasoning processes. The paper gives evidence that they also have metacognitive knowledge, including ability to name skills and procedures to apply given a task. We explore this primarily in context of math reasoning, developing a prompt-guided interaction procedure to get a powerful LLM to assign sensible skill labels to math questions, followed by having it perform semantic clustering to obtain coarser families of skill labels. These coarse skill labels look interpretable to humans. To validate that these skill labels are meaningful and relevant to the LLM's reasoning processes we perform the following experiments. (a) We ask GPT-4 to assign skill labels to training questions in math datasets GSM8K and MATH. (b) When using an LLM to solve the test questions, we present it with the full list of skill labels and ask it to identify the skill needed. Then it is presented with randomly selected exemplar solved questions associated with that skill label. This improves accuracy on GSM8k and MATH for several strong LLMs, including code-assisted models. The methodology presented is domain-agnostic, even though this article applies it to math problems.",
+      "url": "https://openalex.org/W4415798541",
+      "_adapter": "openalex",
+      "authors": [
+        "Aniket Didolkar",
+        "Anirudh Goyal",
+        "Nan Rosemary Ke",
+        "Siyuan Guo",
+        "Michal Valko",
+        "Timothy Lillicrap",
+        "Danilo Jimenez Rezende",
+        "Yoshua Bengio",
+        "Michael Curtis Mozer",
+        "Sanjeev Arora"
+      ],
+      "venue": "neural information processing systems",
+      "publication_date": "2024",
+      "doi": "10.52202/079017-0623",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metacognition",
+        "large language models",
+        "mathematical problem solving",
+        "semantic clustering",
+        "metacognitive knowledge",
+        "GPT-4",
+        "GSM8K",
+        "MATH benchmark",
+        "interpretability",
+        "Topic Modeling",
+        "Mathematics Education and Pedagogy",
+        "Intelligent Tutoring Systems and Adaptive Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Improving combinatorial optimization",
+      "snippet": "Combinatorial Optimization is an important area of computer science that has many theoretical and practical applications. In this thesis, we present important contributions to several different areas of combinatorial optimization, including nogood learning, symmetry breaking, dominance, relaxations and parallelization. We develop a new nogood learning technique based on constraint projection that allows us to exploit subproblem dominances that arise when two different search paths lead to subproblems which are identical on the remaining unlabeled variables. On appropriate problems, this nogood",
+      "full_text": "Combinatorial Optimization is an important area of computer science that has many theoretical and practical applications. In this thesis, we present important contributions to several different areas of combinatorial optimization, including nogood learning, symmetry breaking, dominance, relaxations and parallelization. We develop a new nogood learning technique based on constraint projection that allows us to exploit subproblem dominances that arise when two different search paths lead to subproblems which are identical on the remaining unlabeled variables. On appropriate problems, this nogood learning technique provides orders of magnitude speedup compared to a base solver which does not learn nogoods. We present a new symmetry breaking technique called SBDS-1UIP, which is an extension of Symmetry Breaking During Search (SBDS). SBDS-1UIP uses symmetric",
+      "url": "https://openalex.org/W2278850436",
+      "_adapter": "openalex",
+      "authors": [
+        "Geoffrey Chu"
+      ],
+      "venue": "Minerva Access (University of Melbourne)",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "combinatorial optimization",
+        "constraint projection",
+        "symmetry breaking",
+        "dominance",
+        "relaxation",
+        "parallelization",
+        "constraint satisfaction",
+        "search heuristics",
+        "Constraint Satisfaction and Optimization",
+        "Metaheuristic Optimization Algorithms Research",
+        "Advanced Graph Theory Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cooperation of Combinatorial Solvers for Air Traffic Management and Control",
+      "snippet": "Collaboration de méthodes d'optimisation combinatoire pour la gestion et le contrôle du trafic aérien. Dans le contexte du projet SESAR, le contrôle du trafic aérien (ATC) et sa gestion (ATM) en Europe est en train de changer de paradigme pour être capable de gérer l’augmentation du trafic indiquée par les prévisions actuelles : de nombreux systèmes fondés sur des experts vont être améliorés par des logiciels d’optimisation pour rendre les processus de prise de décision et la planification des régulations plus efficaces. Les techniques actuelles d’optimisation combinatoires qui sont appliquées",
+      "full_text": "Collaboration de méthodes d'optimisation combinatoire pour la gestion et le contrôle du trafic aérien. Dans le contexte du projet SESAR, le contrôle du trafic aérien (ATC) et sa gestion (ATM) en Europe est en train de changer de paradigme pour être capable de gérer l’augmentation du trafic indiquée par les prévisions actuelles : de nombreux systèmes fondés sur des experts vont être améliorés par des logiciels d’optimisation pour rendre les processus de prise de décision et la planification des régulations plus efficaces. Les techniques actuelles d’optimisation combinatoires qui sont appliquées aux problèmes d’ATM et ATC comprennent des algorithmes d’approximation telles que les métaheuristiques (e.g. Algorithmes Génétiques (AG), recherche taboue, recuit simulé...) et des algorithmes exacts comme la Programmation Par Contraintes (PPC). Cependant, la très grande taille des instances considérées et la gestion des incertitudes inhérentes à ce type de problèmes les rendent très difficiles à résoudre, ce qui peut handicaper fortement les méthodes précédemment mentionnées lorsqu’elles sont utilisées seules. Afin de surmonter ces difficultés et d’améliorer l’efficacité des algorithmes standards, nous proposons d’étudier la coopération générique d’un ensemble quelconque de solveurs combinatoires, en partageant les solutions découvertes, les bornes d’optimisation ainsi qu’éventuellement d’autres informations pour permettre d’accélérer la résolution. Dans cette thèse, le candidat a spécifié et implémenté un tel système distribué de telle manière qu’il puisse intégrer tout type de solveur combinatoire doté d’une interface adéquate, adapter des solveurs existants pour prendre en compte et fournir des informations sur l’état de la recherche des autres solveurs, et appliquer ce système à la résolution de problèmes d’ATC et ATM tels que la résolution de conflit et l’allocation de porte de vol (GAP). Pour le premier, nous avons présenté un nouveau cadre générique pour la modélisation et la résolution des conflits en route en trois dimensions, ainsi qu’un grand nombre d’exemples réalistes, qui ont été résolus avec la coopération d’un algorithme mémétique et de la programmation linéaire en nombres entiers (ILP). Pour le GAP, nous avons présenté un nouveau modèle PPC, de nouvelles contraintes d’optimisation et stratégies de recherche, ainsi que leur coopération parallèle, pour maximiser la robustesse de l’allocation. Le solveur, implémenté avec la bibliothèque de PPC FaCiLe, surpasse un solveur ILP à la pointe de la technologie sur des instances réelles.",
+      "url": "https://openalex.org/W7149606654",
+      "_adapter": "openalex",
+      "authors": [
+        "Ruixin Wang"
+      ],
+      "venue": "theses.fr (ABES)",
+      "publication_date": "2020",
+      "doi": "10.70675/e36bb164z9f75z4de6za681ze3203bfa5ff8",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "air traffic management",
+        "air traffic control",
+        "combinatorial optimization",
+        "distributed optimization",
+        "metaheuristic optimization",
+        "constraint programming",
+        "genetic algorithm",
+        "tabu search",
+        "simulated annealing",
+        "conflict resolution",
+        "SESAR",
+        "uncertainty in optimization",
+        "lower bounds",
+        "Air Traffic Management and Optimization",
+        "Metaheuristic Optimization Algorithms Research",
+        "Vehicle Routing Optimization Methods"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Rational polynomials of simple type: A combinatorial proof",
+      "snippet": "Rational polynomials of simple type: A combinatorial proof",
+      "full_text": null,
+      "url": "https://doi.org/10.2969/aspm/07510007",
+      "_adapter": "crossref",
+      "authors": [
+        "Pierrette Cassou-Noguès",
+        "Daniel Daigle"
+      ],
+      "venue": "Advanced Studies in Pure Mathematics",
+      "publication_date": "2019",
+      "doi": "10.2969/aspm/07510007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Proof of Finite Sum Identity of Combinatorial Geometric Series",
+      "snippet": "This paper provides a rigorous derivation of the identity for the finite sum of a combinatorial geometric series. By decomposing the series into its infinite generating function and a remainder term, it establishes a closed-form expression that relates figurate numbers of order k to a polynomial correction. This result is particularly useful in discrete probability and the analysis of algorithms.",
+      "full_text": "This paper provides a rigorous derivation of the identity for the finite sum of a combinatorial geometric series. By decomposing the series into its infinite generating function and a remainder term, it establishes a closed-form expression that relates figurate numbers of order k to a polynomial correction. This result is particularly useful in discrete probability and the analysis of algorithms.",
+      "url": "https://doi.org/10.33774/coe-2026-dlr0m",
+      "_adapter": "crossref",
+      "authors": [
+        "Chinnaraji Annamalai"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.33774/coe-2026-dlr0m",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Combinatorial Proof of Jacobi's Identity",
+      "snippet": "A Combinatorial Proof of Jacobi's Identity",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0167-5060(08)70699-x",
+      "_adapter": "crossref",
+      "authors": [
+        "Dominique Foata"
+      ],
+      "venue": "Annals of Discrete Mathematics",
+      "publication_date": "1980",
+      "doi": "10.1016/s0167-5060(08)70699-x",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Proof without Words: Suggestion 1: Combinatorial Proof",
+      "snippet": "Proof without Words: Suggestion 1: Combinatorial Proof",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/0025570x.1989.11977463",
+      "_adapter": "crossref",
+      "authors": [
+        "Farhood Pouryoussefi"
+      ],
+      "venue": "Mathematics Magazine",
+      "publication_date": "1989",
+      "doi": "10.1080/0025570x.1989.11977463",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinatorial Proof of Figurate Number Identities via the Cauchy Product",
+      "snippet": "This paper provides a formal derivation and proof of a combinatorial identity relating higher-order figurate numbers to the sum of lower-order products. By utilizing the algebraic properties of generating functions and the Cauchy product of power series, the study demonstrates that the convolution of two sequences representing different dimensions of figurate numbers yields a sequence of a higher dimension. The analysis bridges the gap between discrete geometric arrangements and power series expansion, showing that the interaction between sequences follows a predictable additive rule in multid",
+      "full_text": "This paper provides a formal derivation and proof of a combinatorial identity relating higher-order figurate numbers to the sum of lower-order products. By utilizing the algebraic properties of generating functions and the Cauchy product of power series, the study demonstrates that the convolution of two sequences representing different dimensions of figurate numbers yields a sequence of a higher dimension. The analysis bridges the gap between discrete geometric arrangements and power series expansion, showing that the interaction between sequences follows a predictable additive rule in multidimensional space.",
+      "url": "https://doi.org/10.33774/coe-2026-zb8j5",
+      "_adapter": "crossref",
+      "authors": [
+        "Chinnaraji Annamalai"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.33774/coe-2026-zb8j5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A combinatorial proof of Newton's identities",
+      "snippet": "A combinatorial proof of Newton's identities",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/0012-365x(84)90171-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Doron Zeilberger"
+      ],
+      "venue": "Discrete Mathematics",
+      "publication_date": "1984",
+      "doi": "10.1016/0012-365x(84)90171-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A combinatorial proof of Dyson's conjecture",
+      "snippet": "A combinatorial proof of Dyson's conjecture",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/0012-365x(82)90028-0",
+      "_adapter": "crossref",
+      "authors": [
+        "Doron Zeilberger"
+      ],
+      "venue": "Discrete Mathematics",
+      "publication_date": "1982",
+      "doi": "10.1016/0012-365x(82)90028-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MCMC and Metropolis-Hastings Algorithm to Solve a Combinatorial Optimization Problem",
+      "snippet": "Combinatorial optimization is widely used in various imaging sciences, including image analysis and processing, computer graphics, computer vision, and visualization. On the other hand, the Metropolis-Hastings algorithm is the most common approach to Markov Chain Monte Carlo for sampling. However, this work aims to introduce the Markov Chain Monte Carlo methods' theoretical background and mathematical variation. Besides, develop an algorithm to solve a combinatorial optimization problem. Additionally, it aims to find mathematical results of probabilistic inference values by approximation metho",
+      "full_text": "Combinatorial optimization is widely used in various imaging sciences, including image analysis and processing, computer graphics, computer vision, and visualization. On the other hand, the Metropolis-Hastings algorithm is the most common approach to Markov Chain Monte Carlo for sampling. However, this work aims to introduce the Markov Chain Monte Carlo methods' theoretical background and mathematical variation. Besides, develop an algorithm to solve a combinatorial optimization problem. Additionally, it aims to find mathematical results of probabilistic inference values by approximation methods and use the Metropolis-Hastening algorithm to find an approximate solution to the problem. Consequently, we utilize the MCMC for the Markov Chain Monte Carlo and the Metropolis-Hastings Algorithm to build this system. Thus, we applied a combinatorial optimization solution technique to the noise reduction of binary images. Finally, we compare our results using the structural similarity index (SSIM) and other simple metrics such as mean squared error (MSE) and Peak-SNR for perceptual image quality metrics. SSIM has been frequently shown to significantly beat MSE and result in accuracy.",
+      "url": "https://doi.org/10.20944/preprints202508.1493.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Ahmed Mustafa Taha Alzbier"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20944/preprints202508.1493.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinatorial Proof of the Minimal Excludant Theorem",
+      "snippet": "The minimal excludant of a partition $λ$, $\\rm{mex}(λ)$, is the smallest positive integer that is not a part of $λ$. For a positive integer $n$, $ σ\\, \\rm{mex}(n)$ denotes the sum of the minimal excludants of all partitions of $n$. Recently, Andrews and Newman obtained a new combinatorial interpretations for $σ\\, \\rm{mex}(n)$. They showed, using generating functions, that $σ\\, \\rm{mex}(n)$ equals the number of partitions of $n$ into distinct parts using two colors. In this paper, we provide a purely combinatorial proof of this result and new properties of the function $σ\\, \\rm{mex}(n)$. We gen",
+      "full_text": "The minimal excludant of a partition $λ$, $\\rm{mex}(λ)$, is the smallest positive integer that is not a part of $λ$. For a positive integer $n$, $ σ\\, \\rm{mex}(n)$ denotes the sum of the minimal excludants of all partitions of $n$. Recently, Andrews and Newman obtained a new combinatorial interpretations for $σ\\, \\rm{mex}(n)$. They showed, using generating functions, that $σ\\, \\rm{mex}(n)$ equals the number of partitions of $n$ into distinct parts using two colors. In this paper, we provide a purely combinatorial proof of this result and new properties of the function $σ\\, \\rm{mex}(n)$. We generalize this combinatorial interpretation to $σ_r\\, \\rm{mex}(n)$, the sum of least $r$-gaps in all partitions of $n$. The least $r$-gap of a partition $λ$ is the smallest positive integer that does not appear at least $r$ times as a part of $λ$.",
+      "url": "https://arxiv.org/abs/1908.06789v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Cristina Ballantine",
+        "Mircea Merca"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-08-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1908.06789v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bridging knowing and proving in mathematics An essay from a didactical perspective",
+      "snippet": "The learning of mathematics starts early but remains far from any theoretical considerations: pupils' mathematical knowledge is first rooted in pragmatic evidence or conforms to procedures taught. However, learners develop a knowledge which they can apply in significant problem situations, and which is amenable to falsification and argumentation. They can validate what they claim to be true but using means generally not conforming to mathematical standards. Here, I analyze how this situation underlies the epistemological and didactical complexities of teaching mathematical proof. I show that t",
+      "full_text": "The learning of mathematics starts early but remains far from any theoretical considerations: pupils' mathematical knowledge is first rooted in pragmatic evidence or conforms to procedures taught. However, learners develop a knowledge which they can apply in significant problem situations, and which is amenable to falsification and argumentation. They can validate what they claim to be true but using means generally not conforming to mathematical standards. Here, I analyze how this situation underlies the epistemological and didactical complexities of teaching mathematical proof. I show that the evolution of the learners' understanding of what counts as proof in mathematics implies an evolution of their knowing of mathematical concepts. The key didactical point is not to persuade learners to accept a new formalism but to have them understand how mathematical proof and statements are tightly related within a common framework; that is, a mathematical theory. I address this aim by modeling the learners' way of knowing in terms of a dynamic, homeostatic system. I discuss the roles of different semiotic systems, of the types of actions the learners perform and of the controls they implement in constructing or validating knowledge. Particularly with modern technological aids, this model provides a basis designing didactical situations to help learners bridge the gap between pragmatics and theory.",
+      "url": "https://arxiv.org/abs/1403.6926v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nicolas Balacheff"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-03-27",
+      "doi": "10.1007/978-1-4419-0576-5_9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1403.6926v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Taming the wild in impartial combinatorial games",
+      "snippet": "We introduce a misere quotient semigroup construction in impartial combinatorial game theory, and argue that it is the long-sought natural generalization of the normal-play Sprague-Grundy theory to misere play. Along the way, we illustrate how to use the theory to describe complete analyses of two wild taking and breaking games.",
+      "full_text": "We introduce a misere quotient semigroup construction in impartial combinatorial game theory, and argue that it is the long-sought natural generalization of the normal-play Sprague-Grundy theory to misere play. Along the way, we illustrate how to use the theory to describe complete analyses of two wild taking and breaking games.",
+      "url": "https://arxiv.org/abs/math/0501315v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Thane E. Plambeck"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-01-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0501315v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinatorial proofs of q-series identities",
+      "snippet": "We provide combinatorial proofs of some of the q-series identities considered by Andrews, Jimenez-Urroz and Ono [q-series identities and values of certain $L$-functions. Duke Math. J. 108 (2001), no. 3, 395--419].",
+      "full_text": "We provide combinatorial proofs of some of the q-series identities considered by Andrews, Jimenez-Urroz and Ono [q-series identities and values of certain $L$-functions. Duke Math. J. 108 (2001), no. 3, 395--419].",
+      "url": "https://arxiv.org/abs/math/0109010v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Robin Chapman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2001-09-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0109010v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Proofs Without Syntax",
+      "snippet": "\"[M]athematicians care no more for logic than logicians for mathematics.\" Augustus de Morgan, 1868. Proofs are traditionally syntactic, inductively generated objects. This paper presents an abstract mathematical formulation of propositional calculus (propositional logic) in which proofs are combinatorial (graph-theoretic), rather than syntactic. It defines a *combinatorial proof* of a proposition P as a graph homomorphism h : C -> G(P), where G(P) is a graph associated with P and C is a coloured graph. The main theorem is soundness and completeness: P is true iff there exists a combinatorial p",
+      "full_text": "\"[M]athematicians care no more for logic than logicians for mathematics.\" Augustus de Morgan, 1868. Proofs are traditionally syntactic, inductively generated objects. This paper presents an abstract mathematical formulation of propositional calculus (propositional logic) in which proofs are combinatorial (graph-theoretic), rather than syntactic. It defines a *combinatorial proof* of a proposition P as a graph homomorphism h : C -> G(P), where G(P) is a graph associated with P and C is a coloured graph. The main theorem is soundness and completeness: P is true iff there exists a combinatorial proof h : C -> G(P).",
+      "url": "https://arxiv.org/abs/math/0408282v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dominic Hughes"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-08-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0408282v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A combinatorial proof of a symmetry for a refinement of the Narayana numbers",
+      "snippet": "We establish a tantalizing symmetry of certain numbers refining the Narayana numbers. In terms of Dyck paths, this symmetry is interpreted in the following way: if $w_{n,k,m}$ is the number of Dyck paths of semilength $n$ with $k$ occurrences of $UD$ and $m$ occurrences of $UUD$, then $w_{2k+1,k,m}=w_{2k+1,k,k+1-m}$. We give a combinatorial proof of this fact, relying on the cycle lemma, and showing that the numbers $w_{2k+1,k,m}$ are multiples of the Narayana numbers. We prove a more general fact establishing a relationship between the numbers $w_{n,k,m}$ and a family of generalized Narayana ",
+      "full_text": "We establish a tantalizing symmetry of certain numbers refining the Narayana numbers. In terms of Dyck paths, this symmetry is interpreted in the following way: if $w_{n,k,m}$ is the number of Dyck paths of semilength $n$ with $k$ occurrences of $UD$ and $m$ occurrences of $UUD$, then $w_{2k+1,k,m}=w_{2k+1,k,k+1-m}$. We give a combinatorial proof of this fact, relying on the cycle lemma, and showing that the numbers $w_{2k+1,k,m}$ are multiples of the Narayana numbers. We prove a more general fact establishing a relationship between the numbers $w_{n,k,m}$ and a family of generalized Narayana numbers due to Callan. A closed-form expression for the even more general numbers $w_{n,k_{1},k_{2},\\ldots , k_{r}}$ counting the semilength-$n$ Dyck paths with $k_{1}$ $UD$-factors, $k_{2}$ $UUD$-factors, $\\ldots$ , and $k_{r}$ $U^{r}D$-factors is also obtained, as well as a more general form of the discussed symmetry for these numbers in the case when all rise runs are of certain minimal length. Finally, we investigate properties of the polynomials $W_{n,k}(t)= \\sum_{m=0}^k w_{n,k,m} t^m$, including real-rootedness, $γ$-positivity, and a symmetric decomposition.",
+      "url": "https://arxiv.org/abs/2212.10586v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Miklós Bóna",
+        "Stoyan Dimitrov",
+        "Gilbert Labelle",
+        "Yifei Li",
+        "Joseph Pappe",
+        "Andrés R. Vindas-Meléndez",
+        "Yan Zhuang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-12-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2212.10586v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Random Combinatorial structures:the convergent case",
+      "snippet": "This paper studies the distribution of the component spectrum of combinatorial structures such as uniform random forests, in which the classical generating function for the numbers of (irreducible) elements of the different sizes converges at the radius of convergence; here, this property is expressed in terms of the expectations of {\\it independent} random variables $Z_j$, $j\\ge1$, whose joint distribution, conditional on the event that $\\sum_{j=1}^n jZ_j = n$, gives the distribution of the component spectrum for a random structure of size $n$. For a large class of such structures, we show th",
+      "full_text": "This paper studies the distribution of the component spectrum of combinatorial structures such as uniform random forests, in which the classical generating function for the numbers of (irreducible) elements of the different sizes converges at the radius of convergence; here, this property is expressed in terms of the expectations of {\\it independent} random variables $Z_j$, $j\\ge1$, whose joint distribution, conditional on the event that $\\sum_{j=1}^n jZ_j = n$, gives the distribution of the component spectrum for a random structure of size $n$. For a large class of such structures, we show that the component spectrum is asymptotically composed of $Z_j$ components of size $j$, $j\\ge1$, with the remaining part, of size $n-\\sum_{j\\ge1} Z_j$, being made up of a single, giant component.",
+      "url": "https://arxiv.org/abs/math/0305031v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. D. Barbour",
+        "B. Granovsky"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-05-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0305031v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Points of convergence -- music meets mathematics",
+      "snippet": "\"Phase-locking\" is a fundamental phenomenon in which coupled or periodically forced oscillators synchronise. The Arnold family of circle maps, which describes a forced oscillator, is the simplest mathematical model of phase-locking and has been studied intensively since its introduction in the 1960s. The family exhibits regions of parameter space where phase-locking phenomena can be observed. A long-standing question asked whether \"hyperbolic\" parameters~-- those whose behaviour is dominated by periodic attractors, and which are therefore stable under perturbation~-- are dense within the famil",
+      "full_text": "\"Phase-locking\" is a fundamental phenomenon in which coupled or periodically forced oscillators synchronise. The Arnold family of circle maps, which describes a forced oscillator, is the simplest mathematical model of phase-locking and has been studied intensively since its introduction in the 1960s. The family exhibits regions of parameter space where phase-locking phenomena can be observed. A long-standing question asked whether \"hyperbolic\" parameters~-- those whose behaviour is dominated by periodic attractors, and which are therefore stable under perturbation~-- are dense within the family. A positive answer was given in 2015 by van Strien and the author, which implies that, no matter how chaotic a map within the family may behave, there are always systems with stable behaviour nearby. This research was a focal point of a pioneering collaboration with composer Emily Howard, commencing with Howard's residency in Liverpool's mathematics department in 2015. The collaboration generated impacts on creativity, culture and society, including several musical works by Howard, and lasting influence on artistic practice through a first-of-its-kind centre for science and music. We describe the research and the collaboration, and reflect on the factors that contributed to the latter's success.",
+      "url": "https://arxiv.org/abs/2309.06595v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lasse Rempe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-12",
+      "doi": "10.1007/978-3-031-48683-8_33",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.06595v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:17:29+0100",
@@ -1743,5 +2532,24 @@
       "rely"
     ],
     "captured_at": "2026-12-08T06:41:32Z"
+  },
+  "second": {
+    "query": "Advanced Combinatorial Mathematics moves solve proof rely",
+    "head": "Advanced Combinatorial Mathematics",
+    "source": "term",
+    "facet": [
+      "moves",
+      "solve",
+      "proof",
+      "rely"
+    ],
+    "long_forms": {},
+    "term": "Advanced Combinatorial Mathematics",
+    "candidates": [
+      "Advanced Combinatorial Mathematics",
+      "Complexity and Algorithms in Graphs"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:29:11Z"
   }
 }

@@ -38,6 +38,12 @@
       "crossref": "young adults lonelier older media story large surveys trend time",
       "arxiv": "young adults lonelier older media story large surveys trend time",
       "socarxiv": "young adults lonelier older media story large surveys trend time"
+    },
+    "second": {
+      "openalex": "loneliness older media story time",
+      "crossref": "loneliness older media story time",
+      "arxiv": "loneliness older media story time",
+      "socarxiv": "loneliness older media story time"
     }
   },
   "routes": {
@@ -91,6 +97,23 @@
         "crossref",
         "socarxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -111,6 +134,12 @@
       "crossref": 3437.6,
       "arxiv": 1098.5,
       "socarxiv": 396.1
+    },
+    "second": {
+      "openalex": 688.9,
+      "crossref": 2790.8,
+      "arxiv": 620.5,
+      "socarxiv": 395.8
     }
   },
   "gold_route_discipline": "sociology",
@@ -18681,6 +18710,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -18961,6 +18995,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -19146,6 +19185,733 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Social Media and Loneliness",
+      "snippet": "Particularly to the younger Millennials and Generation Z, it appears as if social networking sites (SNS) is coming to the point of replacing normal social interactions and removing much of the personal aspects out of socialization. With the Internet literally being able to move at the speed of light, face-to-face interactions appear to be slowly in decline. As a highly social species, humans require interaction to maintain a healthy psychological state. This research has been conducted to analyze the level of loneliness and the level of SNS use with the intent of reinvestigating previous resea",
+      "full_text": "Particularly to the younger Millennials and Generation Z, it appears as if social networking sites (SNS) is coming to the point of replacing normal social interactions and removing much of the personal aspects out of socialization. With the Internet literally being able to move at the speed of light, face-to-face interactions appear to be slowly in decline. As a highly social species, humans require interaction to maintain a healthy psychological state. This research has been conducted to analyze the level of loneliness and the level of SNS use with the intent of reinvestigating previous research on the correlations of SNS and loneliness with a more diverse demographic sample. In addition, this study has been designed to see if high usage of specific platforms has an increased likelihood to be related with loneliness. This research has been conducted by means of an anonymous survey of college students at a university in the Pacific to determine the amount of time spent on SNS, activities conducted while utilizing SNS, the priorities placed, and other information in regards to SNS usage. Inquiry was also conducted in analyzing how interpersonal relationships are related to or affected by SNS. This has been combined with the revised UCLA loneliness scale to determine if there is a correlation between SNS use, specific platform use, and loneliness. While previous similar studies have been conducted, the two primary differences are the diversity in the demographics available to be surveyed and the attempt at identifying if a specific platform is more likely to be related with loneliness.",
+      "url": "https://openalex.org/W2958207935",
+      "_adapter": "openalex",
+      "authors": [
+        "Abby Halston",
+        "Darren Iwamoto",
+        "Michael Junker",
+        "Hans Chun"
+      ],
+      "venue": "International Journal of Psychological Studies",
+      "publication_date": "2019",
+      "doi": "10.5539/ijps.v11n3p27",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "social networking sites",
+        "social media use",
+        "interpersonal relationships",
+        "university students",
+        "UCLA Loneliness Scale",
+        "millennials",
+        "Generation Z",
+        "Impact of Technology on Adolescents",
+        "Media and Digital Communication",
+        "Health disparities and outcomes"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Stories of loneliness: trauma, resilience and belonging among older LGBTQ+ adults",
+      "snippet": "This thesis explores the lived experiences of loneliness among older—50 years-old and above—LGBTQ+ adults through a qualitative approach. While loneliness is widely recognised as a significant public health concern, existing research has largely relied on quantitative measures that risk reducing complex, subjective experiences to simplified metrics. This study seeks to move beyond such reductionism by centring the narratives and meanings attributed to loneliness by individuals themselves. Semi-structured interviews were conducted with 10 individuals. Participants were recruited via social medi",
+      "full_text": "This thesis explores the lived experiences of loneliness among older—50 years-old and above—LGBTQ+ adults through a qualitative approach. While loneliness is widely recognised as a significant public health concern, existing research has largely relied on quantitative measures that risk reducing complex, subjective experiences to simplified metrics. This study seeks to move beyond such reductionism by centring the narratives and meanings attributed to loneliness by individuals themselves. Semi-structured interviews were conducted with 10 individuals. Participants were recruited via social media, UK charities, snowballing, community venues and newsletter advertisement. A narrative thematic analysis was carried out. The findings portray participants’ experiences of loneliness as embedded within narratives of trauma, resilience, and belonging. Participants described performing façades to navigate heteronormative social environments, often concealing aspects of their identities to ensure safety and social acceptance. These performative acts were linked to experiences of social disconnection, invisibility, and internalised stigma. Systemic oppression, including heteronormativity and the enduring impacts of historical discrimination as well as individual and community resilience, emerged as central to understanding loneliness in this population. Through stories of queer loss and love, and an absence of choice, findings highlight the lasting effects of the HIV/AIDS crisis, social exclusion, and fractured community ties. Importantly, loneliness was not experienced as a static or singular condition but as a dynamic and relational phenomenon shaped by broader socio-cultural contexts. The search for belonging emerged as a key process, with participants forming connections in the absence of role models. This thesis argues for a reconceptualisation of loneliness that moves beyond binary distinctions and instead recognises its fluid, intersectional, and socially situated nature. By adopting a queer feminist lens and integrating socio-ecological perspectives, the research contributes to a more nuanced understanding of loneliness and calls for more inclusive, context-sensitive approaches in both research and policy.",
+      "url": "https://openalex.org/W7221796020",
+      "_adapter": "openalex",
+      "authors": [
+        "Samara Suarez Hernandez"
+      ],
+      "venue": "Open Access at Essex (University of Essex)",
+      "publication_date": "2026",
+      "doi": "10.5526/err-00043979",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "loneliness",
+        "trauma",
+        "resilience",
+        "sense of belonging",
+        "heteronormativity",
+        "self-stigma",
+        "social exclusion",
+        "invisibility",
+        "intersectionality",
+        "queer feminism",
+        "socio-ecological perspective",
+        "lived experience narratives",
+        "LGBTQ Health, Identity, and Policy",
+        "Health disparities and outcomes",
+        "Gender and Feminist Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness – two sides to the story: adolescents’ lived experiences",
+      "snippet": "Loneliness in adolescents is related to common mental health issues, and as a major global concern it is important to investigate loneliness from their own perspectives. The aim of this study was to explore how adolescents experience and describe negative and positive sides of loneliness. Data was collected through interviews with fifteen young Swedish-speaking Finns. Two main themes and seven subthemes were found. Negative experiences of involuntary loneliness were stressful and paralysing giving rise to physical symptoms, emptiness, anxiety, fear and invisibility. Other negative experiences ",
+      "full_text": "Loneliness in adolescents is related to common mental health issues, and as a major global concern it is important to investigate loneliness from their own perspectives. The aim of this study was to explore how adolescents experience and describe negative and positive sides of loneliness. Data was collected through interviews with fifteen young Swedish-speaking Finns. Two main themes and seven subthemes were found. Negative experiences of involuntary loneliness were stressful and paralysing giving rise to physical symptoms, emptiness, anxiety, fear and invisibility. Other negative experiences resulting from involuntary loneliness were shame, self-blame and self-contempt, as well as meaninglessness, hopelessness and exclusion. Positive experiences from self-chosen solitude were freedom, calmness and recovery, creativity and meaningfulness as well as reflection, recharging and personal growth.",
+      "url": "https://openalex.org/W3130446619",
+      "_adapter": "openalex",
+      "authors": [
+        "Jessica Anne Viveka Hemberg",
+        "Yulia Korzhina",
+        "Henrik Groundstroem",
+        "Lillemor Östman",
+        "Lisbet Nyström",
+        "Pia Nyman-Kurkiala"
+      ],
+      "venue": "International Journal of Adolescence and Youth",
+      "publication_date": "2021",
+      "doi": "10.1080/02673843.2021.1883075",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "adolescents",
+        "lived experience",
+        "involuntary loneliness",
+        "shame",
+        "self-blame",
+        "exclusion",
+        "meaninglessness",
+        "hopelessness",
+        "anxiety",
+        "invisibility",
+        "recovery",
+        "personal growth",
+        "Health disparities and outcomes",
+        "Child and Adolescent Psychosocial and Emotional Development",
+        "Psychology and Mental Health"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness in Older Migrants: Exploring the Role of Cultural Differences in Their Loneliness Experience",
+      "snippet": "INTRODUCTION AND BACKGROUND: The scientific literature suggests the necessity of studying loneliness from a broader social perspective. This article aims to broaden the research on loneliness in older migrants by exploring the role of cultural differences through the lens of the social environment (as measured in social capital, discrimination, and ageism) and social situation (as measured in relational mobility, childness, and marital status). Based on Hofstede's Individualism Index, older migrants involved in the BBC Loneliness Experiment (N = 2164) were classified into three groups: cultura",
+      "full_text": "INTRODUCTION AND BACKGROUND: The scientific literature suggests the necessity of studying loneliness from a broader social perspective. This article aims to broaden the research on loneliness in older migrants by exploring the role of cultural differences through the lens of the social environment (as measured in social capital, discrimination, and ageism) and social situation (as measured in relational mobility, childness, and marital status). Based on Hofstede's Individualism Index, older migrants involved in the BBC Loneliness Experiment (N = 2164) were classified into three groups: cultural migrants (i.e., from a collectivist to individualist culture) (N = 239), migrants with a similar culture (i.e., within an individualist culture) (N = 841), and ageing non-migrants (N = 1084). OBJECTIVES: The two main objectives were (1) to compare the levels of loneliness among these three groups, and (2) to unravel how different influencing factors, such as the social environment, social situation, coping strategies, and personal characteristics, are related to loneliness. METHODS: Bivariate analyses were performed to determine the differences in the loneliness, social environment, social situation, and personal characteristic variables between the groups, with adjusted p-values according to the Bonferroni correction to limit the potential for type I errors (α = 0.005). Multiple linear regressions were performed to unravel the relationships between loneliness and the different influencing factors, namely the social environment, social situation, coping strategies, and personal characteristics. RESULTS: The bivariate analyses show no significant difference in loneliness across the three groups. The multiple linear regressions demonstrate that the social environment (i.e., social capital, discrimination, and ageism) is significantly associated with loneliness. Social capital acts as a protective factor for cultural migrants (β = -0.27, p < 0.005, 95% CI [-0.48, -0.05]), similar-culture migrants (β = -0.13, p < 0.005, 95% CI [-0.25, -0.03]), and non-migrants (β = -0.21, p < 0.001, 95% CI [-0.28, -0.12]). Discrimination and ageism are both risk factors for loneliness across the three groups. Social situation, as measured in married/cohabitation status and relational mobility, shows a significant association with loneliness in the non-migrants and similar-culture migrants but not the cultural migrants. In terms of individual resources for coping strategies, engagement in active coping is protective for all three groups. Non-coping, the unawareness of any coping strategies, is a risk factor, while passive coping shows no significant association. DISCUSSION: The results show that the structural factor of the social environment in which older migrants' find themselves, rather than their culture of origin, is more important for older migrants' feelings of loneliness in later life. A favorable social environment with high social capital and low levels of discrimination and ageism protects against loneliness in the ageing population across cultures. Practical implications for loneliness interventions for older migrants are put forward.",
+      "url": "https://openalex.org/W4319319164",
+      "_adapter": "openalex",
+      "authors": [
+        "Honghui Pan",
+        "Pamela Qualter",
+        "Manuela Barreto",
+        "Hannelore Stegen",
+        "Sarah Dury"
+      ],
+      "venue": "International Journal of Environmental Research and Public Health",
+      "publication_date": "2023",
+      "doi": "10.3390/ijerph20042785",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "older migrants",
+        "cultural differences",
+        "social capital",
+        "ageism",
+        "discrimination",
+        "individualism-collectivism",
+        "relational mobility",
+        "marital status",
+        "coping strategies",
+        "aging",
+        "social environment",
+        "social conditions",
+        "non-migrants",
+        "protective factors",
+        "risk factors"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness in the oldest old",
+      "snippet": "The importance of social relationships for health in later life has been explored over the past decades. Loneliness has been found to be an adversity associated with ageing. People who feel lonely are at greater risk of experiencing increased morbidity and mortality. However, the existing evidence on the determinants of loneliness as well as the effects of loneliness on health are exclusively based on relatively young-old people (65 years and over) with the oldest old (80 years and over) under-represented. Compared to the young-old people, the oldest old are more likely to experience health pr",
+      "full_text": "The importance of social relationships for health in later life has been explored over the past decades. Loneliness has been found to be an adversity associated with ageing. People who feel lonely are at greater risk of experiencing increased morbidity and mortality. However, the existing evidence on the determinants of loneliness as well as the effects of loneliness on health are exclusively based on relatively young-old people (65 years and over) with the oldest old (80 years and over) under-represented. Compared to the young-old people, the oldest old are more likely to experience health problems and have fewer ties or contacts with others; therefore, they might be more likely to suffer from loneliness. This thesis aims to investigate loneliness in the oldest old. Specific thesis objectives are (1) exploring the individual-level determinants of loneliness, identifying how patterns of loneliness change with age and the individual-level factors associated with loneliness transitions; (2) investigating the effects of loneliness on health (i.e. all-cause mortality and cognitive decline); and (3) examining the relationship between loneliness and health service and social care utilisation. In order to investigate the objectives, data from the Cambridge City over 75s Cohort (CC75C) study were used. The CC75C study is a population-based study of the very old. It started in 1985, surveying a representative sample of men and women aged 75 years or older living in Cambridge. Partial proportional odds model and multi-state modelling were used to explore the determinants of loneliness, identify the changing patterns of loneliness as well as examine the risk factors associated with loneliness transitions. Cox regression models and generalized estimating equations (GEE) were used to explore the effects of loneliness on all-cause mortality, cognitive decline, and health service and social care utilisation, respectively. The findings reveal clear associations between loneliness and all-cause mortality, cognitive function, as well as health and social care service use of the oldest old, possible mechanisms and the importance of developing societal approaches to alleviate loneliness.",
+      "url": "https://openalex.org/W2973922453",
+      "_adapter": "openalex",
+      "authors": [
+        "Hanyuying Wang"
+      ],
+      "venue": "Apollo (University of Cambridge)",
+      "publication_date": "2018",
+      "doi": "10.17863/cam.42156",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "loneliness",
+        "oldest old",
+        "interpersonal relationships",
+        "all-cause mortality",
+        "cognitive decline",
+        "health care utilization",
+        "aging",
+        "Health disparities and outcomes",
+        "Aging, Health, and Disability",
+        "Aging and Gerontology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness in later life : older people's experiences and responses to loneliness",
+      "snippet": "Background Loneliness is a subjective experience; an emotional and unpleasant response to a lack of satisfactory companionship. In Western society, some consider this a major public health problem, however the evidence for effective interventions remains inconclusive. Loneliness can be socially stigmatised, and many people do not seek help. This research explores how community dwelling older people who self-identify as lonely describe their experiences of loneliness, their views on involving others, including community resources, and how they respond to loneliness themselves. Methods 1. System",
+      "full_text": "Background Loneliness is a subjective experience; an emotional and unpleasant response to a lack of satisfactory companionship. In Western society, some consider this a major public health problem, however the evidence for effective interventions remains inconclusive. Loneliness can be socially stigmatised, and many people do not seek help. This research explores how community dwelling older people who self-identify as lonely describe their experiences of loneliness, their views on involving others, including community resources, and how they respond to loneliness themselves. Methods 1. Systematic review and narrative synthesis of qualitative studies reporting strategies employed by older people to manage their loneliness, with model development. 2. Qualitative study comprising 28 in-depth interviews with older people in England who identified as lonely using two different loneliness measures. Data were collected between 2013-2014 and analysed thematically. Findings The review identified 11 studies. Strategies can be described by a model with two overarching and overlapping dimensions, one related to the context of coping (alone or with others), the other related to strategy type (prevention/action or acceptance/endurance of loneliness). The circumstances and context of loneliness experiences were wide-ranging and loneliness was often inseparable from other distressing events. Although generally knowledgeable about local resources, most did not consider these desirable or helpful. For many, loneliness was a private matter to be managed without external support. Multiple strategies, developed over time and shaped by individual coping styles and contexts, were used. They included managing thoughts, feelings, and behaviours privately, within an ‘inside world’, or actively engaging with other people or places, in an ‘outside world’. Conclusion Older people articulated strategies they used to deal with distressing feelings and can be regarded as active agents in managing their loneliness. Understanding individual definitions of loneliness, coping styles and contexts are key to identifying acceptable and meaningful support.",
+      "url": "https://openalex.org/W2981189536",
+      "_adapter": "openalex",
+      "authors": [
+        "Kalpa Kharicha"
+      ],
+      "venue": "UCL Discovery (University College London)",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "loneliness",
+        "older adults",
+        "coping strategies",
+        "community-dwelling older adults",
+        "social isolation",
+        "social stigma",
+        "community resources",
+        "coping styles",
+        "loneliness interventions",
+        "Health disparities and outcomes",
+        "Aging, Elder Care, and Social Issues",
+        "Aging, Health, and Disability"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Elderly People's Choice of Media and their Perceived State of Loneliness",
+      "snippet": "This study aims at finding the relationship between elderly people’s perceived state of loneliness and their choice of (old and/or new) media instruments. The sample of the study consists of randomly selected 300 elderly people over 60 who reside in rest homes in two different cities, Hatay and İstanbul in Turkey. Participants were given a questionnaire with three sections. The first section included questions related to the participants’ demographic characteristics. Adapted from Russell’s (1996) “Loneliness Scale (Version 3)”, the second part was related to participants’ perceived state of lo",
+      "full_text": "This study aims at finding the relationship between elderly people’s perceived state of loneliness and their choice of (old and/or new) media instruments. The sample of the study consists of randomly selected 300 elderly people over 60 who reside in rest homes in two different cities, Hatay and İstanbul in Turkey. Participants were given a questionnaire with three sections. The first section included questions related to the participants’ demographic characteristics. Adapted from Russell’s (1996) “Loneliness Scale (Version 3)”, the second part was related to participants’ perceived state of loneliness. Final section was about their choice of media and related details such as aim and time spent on them. Analyzed by statistical methods, study findings show that elderly people from two different social settings and with changing demographic features display differing degrees of loneliness with a significant relationship between the forms of media they used, their related choices, aims and perceived state of loneliness.",
+      "url": "https://openalex.org/W2912075811",
+      "_adapter": "openalex",
+      "authors": [
+        "Erdem Öngün",
+        "Feride Zeynep Güder",
+        "Aşkın Demirağ"
+      ],
+      "venue": "Online Journal of Communication and Media Technologies",
+      "publication_date": "2016",
+      "doi": "10.29333/ojcmt/2536",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "older adults",
+        "media selection",
+        "media use",
+        "rest homes",
+        "social isolation",
+        "demographic differences",
+        "new media",
+        "Technology Use by Older Adults",
+        "Aging, Elder Care, and Social Issues",
+        "Aging, Health, and Disability"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Conspiratorial mentality among older people: The role of loneliness, depression, anxiety, and social media use",
+      "snippet": "<p>Despite age being a significant sociodemographic correlate of conspiratorial mentality, surprisingly little is known about its precursors and consequences among older people. Older people are often considered at risk of psychological distress, which often relates to conspiratorial mentality. Our study therefore assumed bidirectional relations between these constructs. Distress was represented by loneliness, anxiety, and depression. We also investigated potential moderation by social media use, as conspiracy theories tend to be disseminated on such media. We tested these associations linearl",
+      "full_text": "<p>Despite age being a significant sociodemographic correlate of conspiratorial mentality, surprisingly little is known about its precursors and consequences among older people. Older people are often considered at risk of psychological distress, which often relates to conspiratorial mentality. Our study therefore assumed bidirectional relations between these constructs. Distress was represented by loneliness, anxiety, and depression. We also investigated potential moderation by social media use, as conspiracy theories tend to be disseminated on such media. We tested these associations linearly and quadratically using data from a two-wave longitudinal study of Czech adults aged 60+ (NW1 = 4133, MageW1 = 69.1). Conspiratorial mentality was not predicted by other variables, indicating that these are probably not risk factors for such mentality. Conversely, conspiratorial mentality positively predicted only anxiety. Social media use moderation and quadratic effects were unsupported. Overall, the study suggests that conspiratorial mentality can be an anxiety-provoking experience among older people.</p>",
+      "url": "https://doi.org/10.31234/osf.io/27u8t_v2",
+      "_adapter": "crossref",
+      "authors": [
+        "Michal Mužík",
+        "Jan Serek"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.31234/osf.io/27u8t_v2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Conspiratorial mentality among older people: The role of loneliness, depression, anxiety, and social media use",
+      "snippet": "<p>Despite age being a significant sociodemographic correlate of conspiratorial mentality, surprisingly little is known about its precursors and consequences among older people. Older people are often considered at risk of psychological distress, which often relates to conspiratorial mentality. Our study therefore assumed bidirectional relations between these constructs. Distress was represented by loneliness, anxiety, and depression. We also investigated potential moderation by social media use, as conspiracy theories tend to be disseminated on such media. We tested these associations linearl",
+      "full_text": "<p>Despite age being a significant sociodemographic correlate of conspiratorial mentality, surprisingly little is known about its precursors and consequences among older people. Older people are often considered at risk of psychological distress, which often relates to conspiratorial mentality. Our study therefore assumed bidirectional relations between these constructs. Distress was represented by loneliness, anxiety, and depression. We also investigated potential moderation by social media use, as conspiracy theories tend to be disseminated on such media. We tested these associations linearly and quadratically using data from a two-wave longitudinal study of Czech adults aged 60+ (NW1 = 4133, MageW1 = 69.1). Conspiratorial mentality was not predicted by other variables, indicating that these are probably not risk factors for such mentality. Conversely, conspiratorial mentality positively predicted only anxiety. Social media use moderation and quadratic effects were unsupported. Overall, the study suggests that conspiratorial mentality can be an anxiety-provoking experience among older people.</p>",
+      "url": "https://doi.org/10.31234/osf.io/27u8t",
+      "_adapter": "crossref",
+      "authors": [
+        "Michal Mužík",
+        "Jan Serek"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.31234/osf.io/27u8t",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Asymmetry: Considering the Combined Effects of Loneliness and Social Isolation on the Health of Older Adults",
+      "snippet": "Social Asymmetry: Considering the Combined Effects of Loneliness and Social Isolation on the Health of Older Adults",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781350493094.ch-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Joanna McHugh Power"
+      ],
+      "venue": "Loneliness in Our Time",
+      "publication_date": "2026",
+      "doi": "10.5040/9781350493094.ch-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Technology-Based Approach to Addressing Social Isolation and Loneliness Among Older Adults: The Story of Life Experienced",
+      "snippet": "Social well-being significantly influences both physical and mental health, and social isolation and loneliness are critical public health concerns, particularly among older adults. The COVID-19 pandemic has exacerbated these issues, necessitating innovative solutions to address social isolation and loneliness among older adults. Life Experienced, a technology-driven campaign created in partnership between The Public Good Projects (PGP) and Kaiser Permanente (KP), aims to reduce social isolation and loneliness among older adults through technology-based interventions that emphasize shared inte",
+      "full_text": "Social well-being significantly influences both physical and mental health, and social isolation and loneliness are critical public health concerns, particularly among older adults. The COVID-19 pandemic has exacerbated these issues, necessitating innovative solutions to address social isolation and loneliness among older adults. Life Experienced, a technology-driven campaign created in partnership between The Public Good Projects (PGP) and Kaiser Permanente (KP), aims to reduce social isolation and loneliness among older adults through technology-based interventions that emphasize shared interests, community connections, and empowerment. This study analyzes digital metrics and survey responses from Life Experienced newsletter recipients to assess the program's impact and offer guidance for future initiatives targeting older adults. Data collection methods included digital metrics from various sources and survey responses from Life Experienced newsletter recipients. Digital metrics demonstrated significant reach, with over 4,972 Facebook followers, 14 million impressions, and 1.2 million video views. The website received 30,597 visits, and the newsletter garnered over 24,000 subscribers with an 11% open rate. Survey results revealed that subscribers found value in the campaign, with a majority reading the newsletter regularly, looking forward to it, and feeling more connected and empowered as a result. This study underscores the potential of technology-driven campaigns, such as Life Experienced, in addressing social isolation and loneliness among older adults. Further research is needed to validate this model's effectiveness and applicability across diverse older adult populations.",
+      "url": "https://doi.org/10.2139/ssrn.4620322",
+      "_adapter": "crossref",
+      "authors": [
+        "MaryJane Karp",
+        "Melissa Silesky",
+        "Tyler Janzen",
+        "Erika Bonnevie"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4620322",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "THE PARADOX OF FEMALE LONELINESS: GENDER DIFFERENCES IN LONELINESS EXPERIENCE AND SOCIAL ACTIVITY OF OLDER PEOPLE AFTER RETIREMENT",
+      "snippet": "THE PARADOX OF FEMALE LONELINESS: GENDER DIFFERENCES IN LONELINESS EXPERIENCE AND SOCIAL ACTIVITY OF OLDER PEOPLE AFTER RETIREMENT",
+      "full_text": null,
+      "url": "https://doi.org/10.46916/02112026-4-978-5-00276-236-1",
+      "_adapter": "crossref",
+      "authors": [
+        "Natalya Gennadievna Rybak"
+      ],
+      "venue": "THE PARADOX OF FEMALE LONELINESS: GENDER DIFFERENCES IN LONELINESS EXPERIENCE AND SOCIAL ACTIVITY OF OLDER PEOPLE AFTER RETIREMENT",
+      "publication_date": "2026",
+      "doi": "10.46916/02112026-4-978-5-00276-236-1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Social Media Use Mitigate or Exacerbate Loneliness among Korean Older Adults? Focusing on the Moderating Role of Media Literacy",
+      "snippet": "As older adult populations rapidly increase worldwide, loneliness among older adults is emerging as a societal burden. Whether social media use can increase or decrease older adults’ loneliness remains debated in the literature. The purpose of this study is to clarify the effect of social media use on loneliness among older adults by examining the moderating role of media literacy on the relationship between social media use and loneliness. Considering that Korea is facing the most rapid population aging among Organisation for Economic Co-operation and Development (OECD) countries and that two",
+      "full_text": "As older adult populations rapidly increase worldwide, loneliness among older adults is emerging as a societal burden. Whether social media use can increase or decrease older adults’ loneliness remains debated in the literature. The purpose of this study is to clarify the effect of social media use on loneliness among older adults by examining the moderating role of media literacy on the relationship between social media use and loneliness. Considering that Korea is facing the most rapid population aging among Organisation for Economic Co-operation and Development (OECD) countries and that two-thirds of Korean older adults use social media, Korean data can provide international insights into the impact of social media use on older adults. Responses from 554 Korean respondents aged 60 to 79, extracted from the 2021 Korea Media Panel Survey, were analyzed using the PROCESS Macro Model 1. The results of this study showed that the effect of social media use on loneliness among older adults was moderated by their level of media literacy. As the amount of time spent using social media increased, loneliness increased for respondents with low-to-middle media literacy. This study’s findings emphasize the importance of educational interventions to increase older adults’ digital media literacy and expand scholarly understanding of the impact of social media use in non-Western countries.",
+      "url": "https://doi.org/10.1177/20563051231177959",
+      "_adapter": "crossref",
+      "authors": [
+        "Yesolran Kim",
+        "Mina Lee"
+      ],
+      "venue": "Social Media + Society",
+      "publication_date": "2023",
+      "doi": "10.1177/20563051231177959",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness in aging",
+      "snippet": "Loneliness in aging",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-91659-2.00001-6",
+      "_adapter": "crossref",
+      "authors": [
+        "Luis Miguel Rondón García"
+      ],
+      "venue": "Loneliness in Older Adults",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-323-91659-2.00001-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness in Older Adults",
+      "snippet": "Loneliness in Older Adults",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/c2020-0-04203-9",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.1016/c2020-0-04203-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Space-time distributions",
+      "snippet": "The space-time foliation Sigma compatible with the gravitational field g on a 4-manifold M determines a fibration pi of M, pi : M -> N is a surjective submersion over the 1-dimensional leaves space N. M is then written as a disjoint union of the leaves of Sigma, which are 3-dimensional spacelike surfaces on M. The decomposition, TM=Sigma + T^0 M, also implies that we can define a lift of the curves on N to curves (non-spacelike) on M. The stable causality condition M coincides with Sigma being a causal space-time distribution, generated by an exact timelike 1-form omega^0 = dt where t is some ",
+      "full_text": "The space-time foliation Sigma compatible with the gravitational field g on a 4-manifold M determines a fibration pi of M, pi : M -> N is a surjective submersion over the 1-dimensional leaves space N. M is then written as a disjoint union of the leaves of Sigma, which are 3-dimensional spacelike surfaces on M. The decomposition, TM=Sigma + T^0 M, also implies that we can define a lift of the curves on N to curves (non-spacelike) on M. The stable causality condition M coincides with Sigma being a causal space-time distribution, generated by an exact timelike 1-form omega^0 = dt where t is some real function on M. In this case M is written as a disjoint union of a family of spacelike 3-surfaces of constant t, which cover D^+(S) of a initial 3-surface S of M.",
+      "url": "https://arxiv.org/abs/gr-qc/9810059v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mihaela Time"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1998-10-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "gr-qc/9810059v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multitask learning for recognizing stress and depression in social media",
+      "snippet": "Stress and depression are prevalent nowadays across people of all ages due to the quick paces of life. People use social media to express their feelings. Thus, social media constitute a valuable form of information for the early detection of stress and depression. Although many research works have been introduced targeting the early recognition of stress and depression, there are still limitations. There have been proposed multi-task learning settings, which use depression and emotion (or figurative language) as the primary and auxiliary tasks respectively. However, although stress is inextric",
+      "full_text": "Stress and depression are prevalent nowadays across people of all ages due to the quick paces of life. People use social media to express their feelings. Thus, social media constitute a valuable form of information for the early detection of stress and depression. Although many research works have been introduced targeting the early recognition of stress and depression, there are still limitations. There have been proposed multi-task learning settings, which use depression and emotion (or figurative language) as the primary and auxiliary tasks respectively. However, although stress is inextricably linked with depression, researchers face these two tasks as two separate tasks. To address these limitations, we present the first study, which exploits two different datasets collected under different conditions, and introduce two multitask learning frameworks, which use depression and stress as the main and auxiliary tasks respectively. Specifically, we use a depression dataset and a stressful dataset including stressful posts from ten subreddits of five domains. In terms of the first approach, each post passes through a shared BERT layer, which is updated by both tasks. Next, two separate BERT encoder layers are exploited, which are updated by each task separately. Regarding the second approach, it consists of shared and task-specific layers weighted by attention fusion networks. We conduct a series of experiments and compare our approaches with existing research initiatives, single-task learning, and transfer learning. Experiments show multiple advantages of our approaches over state-of-the-art ones.",
+      "url": "https://arxiv.org/abs/2305.18907v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Loukas Ilias",
+        "Dimitris Askounis"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-30",
+      "doi": "10.1016/j.osnem.2023.100270",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.18907v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "\"Previously on ...\" From Recaps to Story Summarization",
+      "snippet": "We introduce multimodal story summarization by leveraging TV episode recaps - short video sequences interweaving key story moments from previous episodes to bring viewers up to speed. We propose PlotSnap, a dataset featuring two crime thriller TV shows with rich recaps and long episodes of 40 minutes. Story summarization labels are unlocked by matching recap shots to corresponding sub-stories in the episode. We propose a hierarchical model TaleSumm that processes entire episodes by creating compact shot and dialog representations, and predicts importance scores for each video shot and dialog u",
+      "full_text": "We introduce multimodal story summarization by leveraging TV episode recaps - short video sequences interweaving key story moments from previous episodes to bring viewers up to speed. We propose PlotSnap, a dataset featuring two crime thriller TV shows with rich recaps and long episodes of 40 minutes. Story summarization labels are unlocked by matching recap shots to corresponding sub-stories in the episode. We propose a hierarchical model TaleSumm that processes entire episodes by creating compact shot and dialog representations, and predicts importance scores for each video shot and dialog utterance by enabling interactions between local story groups. Unlike traditional summarization, our method extracts multiple plot points from long videos. We present a thorough evaluation on story summarization, including promising cross-series generalization. TaleSumm also shows good results on classic video summarization benchmarks.",
+      "url": "https://arxiv.org/abs/2405.11487v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Aditya Kumar Singh",
+        "Dhruv Srivastava",
+        "Makarand Tapaswi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.11487v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SEED-Story: Multimodal Long Story Generation with Large Language Model",
+      "snippet": "With the remarkable advancements in image generation and open-form text generation, the creation of interleaved image-text content has become an increasingly intriguing field. Multimodal story generation, characterized by producing narrative texts and vivid images in an interleaved manner, has emerged as a valuable and practical task with broad applications. However, this task poses significant challenges, as it necessitates the comprehension of the complex interplay between texts and images, and the ability to generate long sequences of coherent, contextually relevant texts and visuals. In th",
+      "full_text": "With the remarkable advancements in image generation and open-form text generation, the creation of interleaved image-text content has become an increasingly intriguing field. Multimodal story generation, characterized by producing narrative texts and vivid images in an interleaved manner, has emerged as a valuable and practical task with broad applications. However, this task poses significant challenges, as it necessitates the comprehension of the complex interplay between texts and images, and the ability to generate long sequences of coherent, contextually relevant texts and visuals. In this work, we propose SEED-Story, a novel method that leverages a Multimodal Large Language Model (MLLM) to generate extended multimodal stories. Our model, built upon the powerful comprehension capability of MLLM, predicts text tokens as well as visual tokens, which are subsequently processed with an adapted visual de-tokenizer to produce images with consistent characters and styles. We further propose multimodal attention sink mechanism to enable the generation of stories with up to 25 sequences (only 10 for training) in a highly efficient autoregressive manner. Additionally, we present a large-scale and high-resolution dataset named StoryStream for training our model and quantitatively evaluating the task of multimodal story generation in various aspects.",
+      "url": "https://arxiv.org/abs/2407.08683v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shuai Yang",
+        "Yuying Ge",
+        "Yang Li",
+        "Yukang Chen",
+        "Yixiao Ge",
+        "Ying Shan",
+        "Yingcong Chen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.08683v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ReCap: Lightweight Referential Grounding for Coherent Story Visualization",
+      "snippet": "Story Visualization aims to generate a sequence of images that faithfully depicts a textual narrative that preserve character identity, spatial configuration, and stylistic coherence as the narratives unfold. Maintaining such cross-frame consistency has traditionally relied on explicit memory banks, architectural expansion, or auxiliary language models, resulting in substantial parameter growth and inference overhead. We introduce ReCap, a lightweight consistency framework that improves character stability and visual fidelity without modifying the base diffusion backbone. ReCap's CORE (COnditi",
+      "full_text": "Story Visualization aims to generate a sequence of images that faithfully depicts a textual narrative that preserve character identity, spatial configuration, and stylistic coherence as the narratives unfold. Maintaining such cross-frame consistency has traditionally relied on explicit memory banks, architectural expansion, or auxiliary language models, resulting in substantial parameter growth and inference overhead. We introduce ReCap, a lightweight consistency framework that improves character stability and visual fidelity without modifying the base diffusion backbone. ReCap's CORE (COnditional frame REferencing) module treats anaphors, in our case pronouns, as visual anchors, activating only when characters are referred to by a pronoun and conditioning on the preceding frame to propagate visual identity. This selective design avoids unconditional cross-frame conditioning and introduces only 149K additional parameters, a fraction of the cost of memory-bank and LLM-augmented approaches. To further stabilize identity, we incorporate SemDrift (Guided Semantic Drift Correction) applied only during training. When text is vague or referential, the denoiser lacks a visual anchor for identity-defining attributes, causing character appearance to drift across frames, SemDrift corrects this by aligning denoiser representations with pretrained DINOv3 visual embeddings, enforcing semantic identity stability at zero inference cost. ReCap outperforms previous state-of-the-art, StoryGPT-V, on the two main benchmarks for story visualization by 2.63% Character-Accuracy on FlintstonesSV and by 5.65% on PororoSV, establishing a new state-of-the-art character consistency on both benchmarks. Furthermore, we extend story visualization to human-centric narratives derived from real films, demonstrating the capability of ReCap beyond stylized cartoon domains.",
+      "url": "https://arxiv.org/abs/2604.18575v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Aditya Arora",
+        "Akshita Gupta",
+        "Pau Rodriguez",
+        "Marcus Rohrbach"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.18575v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Topic Shifts as a Proxy for Assessing Politicization in Social Media",
+      "snippet": "Politicization is a social phenomenon studied by political science characterized by the extent to which ideas and facts are given a political tone. A range of topics, such as climate change, religion and vaccines has been subject to increasing politicization in the media and social media platforms. In this work, we propose a computational method for assessing politicization in online conversations based on topic shifts, i.e., the degree to which people switch topics in online conversations. The intuition is that topic shifts from a non-political topic to politics are a direct measure of politi",
+      "full_text": "Politicization is a social phenomenon studied by political science characterized by the extent to which ideas and facts are given a political tone. A range of topics, such as climate change, religion and vaccines has been subject to increasing politicization in the media and social media platforms. In this work, we propose a computational method for assessing politicization in online conversations based on topic shifts, i.e., the degree to which people switch topics in online conversations. The intuition is that topic shifts from a non-political topic to politics are a direct measure of politicization -- making something political, and that the more people switch conversations to politics, the more they perceive politics as playing a vital role in their daily lives. A fundamental challenge that must be addressed when one studies politicization in social media is that, a priori, any topic may be politicized. Hence, any keyword-based method or even machine learning approaches that rely on topic labels to classify topics are expensive to run and potentially ineffective. Instead, we learn from a seed of political keywords and use Positive-Unlabeled (PU) Learning to detect political comments in reaction to non-political news articles posted on Twitter, YouTube, and TikTok during the 2022 Brazilian presidential elections. Our findings indicate that all platforms show evidence of politicization as discussion around topics adjacent to politics such as economy, crime and drugs tend to shift to politics. Even the least politicized topics had the rate in which their topics shift to politics increased in the lead up to the elections and after other political events in Brazil -- an evidence of politicization.",
+      "url": "https://arxiv.org/abs/2312.11326v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marcelo Sartori Locatelli",
+        "Pedro Calais",
+        "Matheus Prado Miranda",
+        "João Pedro Junho",
+        "Tomas Lacerda Muniz",
+        "Wagner Meira",
+        "Virgilio Almeida"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-18",
+      "doi": "10.1609/icwsm.v18i1.31366",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.11326v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Constructing Hierarchical Q&A Datasets for Video Story Understanding",
+      "snippet": "Video understanding is emerging as a new paradigm for studying human-like AI. Question-and-Answering (Q&A) is used as a general benchmark to measure the level of intelligence for video understanding. While several previous studies have suggested datasets for video Q&A tasks, they did not really incorporate story-level understanding, resulting in highly-biased and lack of variance in degree of question difficulty. In this paper, we propose a hierarchical method for building Q&A datasets, i.e. hierarchical difficulty levels. We introduce three criteria for video story understanding, i.e. memory ",
+      "full_text": "Video understanding is emerging as a new paradigm for studying human-like AI. Question-and-Answering (Q&A) is used as a general benchmark to measure the level of intelligence for video understanding. While several previous studies have suggested datasets for video Q&A tasks, they did not really incorporate story-level understanding, resulting in highly-biased and lack of variance in degree of question difficulty. In this paper, we propose a hierarchical method for building Q&A datasets, i.e. hierarchical difficulty levels. We introduce three criteria for video story understanding, i.e. memory capacity, logical complexity, and DIKW (Data-Information-Knowledge-Wisdom) pyramid. We discuss how three-dimensional map constructed from these criteria can be used as a metric for evaluating the levels of intelligence relating to video story understanding.",
+      "url": "https://arxiv.org/abs/1904.00623v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yu-Jung Heo",
+        "Kyoung-Woon On",
+        "Seongho Choi",
+        "Jaeseo Lim",
+        "Jinah Kim",
+        "Jeh-Kwang Ryu",
+        "Byung-Chull Bae",
+        "Byoung-Tak Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-04-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1904.00623v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:24+0100",
@@ -19167,5 +19933,36 @@
       "time"
     ],
     "captured_at": "2026-12-08T06:42:25Z"
+  },
+  "second": {
+    "query": "loneliness older media story time",
+    "head": "loneliness",
+    "source": "term",
+    "facet": [
+      "older",
+      "media",
+      "story",
+      "time"
+    ],
+    "long_forms": {},
+    "term": "loneliness",
+    "candidates": [
+      "Health disparities and outcomes",
+      "Impact of Technology on Adolescents",
+      "loneliness",
+      "social media use",
+      "social media",
+      "COVID-19 lockdown",
+      "cyber victimization",
+      "dating apps",
+      "digital technology use",
+      "Environmental Risk Longitudinal Twin Study",
+      "Media and Digital Communication",
+      "Reddit",
+      "social connectedness",
+      "WhatsApp"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:36Z"
   }
 }

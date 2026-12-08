@@ -46,6 +46,14 @@
       "ipcc": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
       "copernicus_cds": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
       "usgs": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves"
+    },
+    "second": {
+      "openalex": "Climate Change and Sustainable Development city trees",
+      "crossref": "Climate Change and Sustainable Development city trees",
+      "arxiv": "Climate Change and Sustainable Development city trees",
+      "ipcc": "Climate Change and Sustainable Development city trees",
+      "copernicus_cds": "Climate Change and Sustainable Development city trees",
+      "usgs": "Climate Change and Sustainable Development city trees"
     }
   },
   "routes": {
@@ -105,6 +113,25 @@
         "usgs",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "ipcc",
+        "copernicus_cds",
+        "usgs",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -131,6 +158,14 @@
       "ipcc": 727.2,
       "copernicus_cds": 1963.8,
       "usgs": 703.9
+    },
+    "second": {
+      "openalex": 926.6,
+      "crossref": 2867.8,
+      "arxiv": 668.5,
+      "ipcc": 1642.1,
+      "copernicus_cds": 2177.3,
+      "usgs": 644.2
     }
   },
   "gold_route_discipline": "earth_environment",
@@ -1560,6 +1595,12 @@
         },
         {
           "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second",
           "adapter": "copernicus_cds",
           "rank": 0,
           "route_added": true
@@ -20137,6 +20178,12 @@
           "adapter": "copernicus_cds",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -20186,6 +20233,12 @@
           "query": "topic",
           "adapter": "copernicus_cds",
           "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -20266,6 +20319,1165 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Climate change and interconnected risks to sustainable development in the Mediterranean",
+      "snippet": "Climate change and interconnected risks to sustainable development in the Mediterranean",
+      "full_text": null,
+      "url": "https://openalex.org/W2897319235",
+      "_adapter": "openalex",
+      "authors": [
+        "Wolfgang Crämer",
+        "Joël Guiot",
+        "Marianela Fader",
+        "Joaquim Garrabou",
+        "Jean‐Pierre Gattuso",
+        "Ana Iglesias",
+        "Manfred A. Lange",
+        "Piero Lionello",
+        "María Carmen Llasat",
+        "Shlomit Paz",
+        "Josep Peñuelas",
+        "Maria Snoussi",
+        "Andrea Toreti",
+        "Michael N. Tsimplis",
+        "Elena Xoplaki"
+      ],
+      "venue": "Nature Climate Change",
+      "publication_date": "2018",
+      "doi": "10.1038/s41558-018-0299-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "climate change impacts",
+        "Mediterranean basin",
+        "sustainable development",
+        "water resources",
+        "ecosystems",
+        "food security",
+        "health and security",
+        "climate change adaptation",
+        "land use change",
+        "biodiversity loss",
+        "pollution",
+        "Southern Mediterranean",
+        "Climate Change and Environmental Impact",
+        "Climate Change and Sustainable Development",
+        "Climate change impacts on agriculture"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Digital Sustainability and Entrepreneurship: How Digital Innovations Are Helping Tackle Climate Change and Sustainable Development",
+      "snippet": "We explore how digital technologies are helping address grand challenges to tackle climate change and promote sustainable development. With digital technologies, entrepreneurial organizations have adopted innovative approaches to tackle seemingly intractable societal challenges. We refer to these broadly as digital sustainability activities. By focusing on the digital toolbox employed by pioneering organizations, we propose a research agenda that generates novel questions for entrepreneurship, business models, and ecosystems as well as new ways of thinking about trust and institutional logics.",
+      "full_text": "We explore how digital technologies are helping address grand challenges to tackle climate change and promote sustainable development. With digital technologies, entrepreneurial organizations have adopted innovative approaches to tackle seemingly intractable societal challenges. We refer to these broadly as digital sustainability activities. By focusing on the digital toolbox employed by pioneering organizations, we propose a research agenda that generates novel questions for entrepreneurship, business models, and ecosystems as well as new ways of thinking about trust and institutional logics. We believe that digital sustainability can spur empirical advances in entrepreneurship, innovation, and strategy with potential for positive impact on society.",
+      "url": "https://openalex.org/W3002251739",
+      "_adapter": "openalex",
+      "authors": [
+        "Gerard George",
+        "Ryan Merrill",
+        "Simon J. D. Schillebeeckx"
+      ],
+      "venue": "Entrepreneurship Theory and Practice",
+      "publication_date": "2020",
+      "doi": "10.1177/1042258719899425",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "digital sustainability",
+        "digital innovation",
+        "climate change",
+        "sustainable development",
+        "grand societal challenges",
+        "business models",
+        "entrepreneurial ecosystems",
+        "trust",
+        "institutional logics",
+        "corporate social responsibility",
+        "Sustainability and Innovation in Business",
+        "Digital Innovation in Industries",
+        "Environmental Sustainability in Business"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Addressing the Climate Change—Sustainable Development Nexus: The Role of Multistakeholder Partnerships",
+      "snippet": "While calls are being made to deal with the linkages between climate change and sustainable development to arrive at an integrated policy, concrete steps in this direction have been very limited so far. One of the possible instruments through which both issues may be approached simultaneously is a multistakeholder partnership, a form of governance with the potential to address existing regulatory, participation, resource and learning gaps as it harnesses the strengths of private, public, and nonprofit partners. There is some insight into partnerships for climate change, but largely limited to ",
+      "full_text": "While calls are being made to deal with the linkages between climate change and sustainable development to arrive at an integrated policy, concrete steps in this direction have been very limited so far. One of the possible instruments through which both issues may be approached simultaneously is a multistakeholder partnership, a form of governance with the potential to address existing regulatory, participation, resource and learning gaps as it harnesses the strengths of private, public, and nonprofit partners. There is some insight into partnerships for climate change, but largely limited to developed countries, and those in developing countries most often do not involve companies. To help fill this gap, this article explores the role of multistakeholder partnerships in addressing climate change and sustainable development in developing-country settings. It elaborates on the governance function of partnerships, on actor involvement, the gaps addressed, as well as synergies and trade-offs in the climate change-sustainable development nexus and how partnerships may help address them. As the number of such partnerships is still limited, we discuss seven illustrative partnerships and draw conclusions as to further conceptualizations and implications for research and practice.",
+      "url": "https://openalex.org/W2109460161",
+      "_adapter": "openalex",
+      "authors": [
+        "Jonatan Pinkse",
+        "Ans Kolk"
+      ],
+      "venue": "Business & Society",
+      "publication_date": "2011",
+      "doi": "10.1177/0007650311427426",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "climate change",
+        "sustainable development",
+        "multi-stakeholder partnerships",
+        "developing countries",
+        "governance",
+        "corporate participation",
+        "public-private partnerships",
+        "nonprofit organizations",
+        "trade-offs and synergies",
+        "policy integration",
+        "Corporate Social Responsibility and Sustainability",
+        "Climate Change Policy and Economics",
+        "Sustainability and Climate Change Governance"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Climate change accelerates growth of urban trees in metropolises worldwide",
+      "snippet": "Despite the importance of urban trees, their growth reaction to climate change and to the urban heat island effect has not yet been investigated with an international scope. While we are well informed about forest growth under recent conditions, it is unclear if this knowledge can be simply transferred to urban environments. Based on tree ring analyses in ten metropolises worldwide, we show that, in general, urban trees have undergone accelerated growth since the 1960s. In addition, urban trees tend to grow more quickly than their counterparts in the rural surroundings. However, our analysis s",
+      "full_text": "Despite the importance of urban trees, their growth reaction to climate change and to the urban heat island effect has not yet been investigated with an international scope. While we are well informed about forest growth under recent conditions, it is unclear if this knowledge can be simply transferred to urban environments. Based on tree ring analyses in ten metropolises worldwide, we show that, in general, urban trees have undergone accelerated growth since the 1960s. In addition, urban trees tend to grow more quickly than their counterparts in the rural surroundings. However, our analysis shows that climate change seems to enhance the growth of rural trees more than that of urban trees. The benefits of growing in an urban environment seem to outweigh known negative effects, however, accelerated growth may also mean more rapid ageing and shortened lifetime. Thus, city planners should adapt to the changed dynamics in order to secure the ecosystem services provided by urban trees.",
+      "url": "https://openalex.org/W2767312155",
+      "_adapter": "openalex",
+      "authors": [
+        "Hans Pretzsch",
+        "Peter Biber",
+        "Enno Uhl",
+        "Jens Dahlhausen",
+        "Gerhard Schütze",
+        "Diana Perkins",
+        "Thomas Rötzer",
+        "Juan Caldentey",
+        "Takayoshi Koike",
+        "Tran van Con",
+        "Aurélia Chavanne",
+        "Ben du Toit",
+        "Keith Foster",
+        "Barry L. Lefer"
+      ],
+      "venue": "Scientific Reports",
+      "publication_date": "2017",
+      "doi": "10.1038/s41598-017-14831-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban trees",
+        "climate change",
+        "tree growth",
+        "urban heat island",
+        "dendrochronology",
+        "urban-rural comparison",
+        "tree aging",
+        "tree lifespan",
+        "ecosystem services",
+        "metropolis",
+        "Tree-ring climate responses",
+        "Urban Arborization and Environmental Studies",
+        "Urban Heat Island Mitigation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pests and diseases threatening urban trees under a changing climate",
+      "snippet": "The predicted change in our climate is likely to inflict particular stresses on the trees and other plants constituting urban and peri-urban greening schemes, and this may increase their susceptibility to certain pests and diseases. This review highlights the various ways in which climate change may affect the health of urban trees in Britain. In summary, climate change may alter patterns of disturbance from pathogens and herbivorous insects through physiological changes in the host plant. The expected changes in temperature and moisture availability will also directly affect the development a",
+      "full_text": "The predicted change in our climate is likely to inflict particular stresses on the trees and other plants constituting urban and peri-urban greening schemes, and this may increase their susceptibility to certain pests and diseases. This review highlights the various ways in which climate change may affect the health of urban trees in Britain. In summary, climate change may alter patterns of disturbance from pathogens and herbivorous insects through physiological changes in the host plant. The expected changes in temperature and moisture availability will also directly affect the development and survival of the pests and pathogens, and their natural enemies, competitors and vectors. This may alter the impact of native pests and diseases and increase the populations of some species not currently recognized as pests to epidemic proportions. Perhaps most significantly, climate change is very likely to enhance the suitability of our climate for a range of non-native pests and pathogens, many of which are brought in unknowingly on infected planting stock sourced for new greening schemes. The global trade in ‘plants for planting’ is a recognized pathway for the accidental introduction of pests and pathogens even though plant health legislation exists to minimize such accidental introductions. The limitations of the procedures currently in place are discussed.",
+      "url": "https://openalex.org/W2123426076",
+      "_adapter": "openalex",
+      "authors": [
+        "Katherine Tubby",
+        "Joan Webber"
+      ],
+      "venue": "Forestry An International Journal of Forest Research",
+      "publication_date": "2010",
+      "doi": "10.1093/forestry/cpq027",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban trees",
+        "climate change",
+        "tree pests",
+        "plant disease",
+        "invasive pathogens",
+        "phytophagous insects",
+        "plant health legislation",
+        "planting stock",
+        "plant introduction pathways",
+        "Forest Insect Ecology and Management",
+        "Urban Arborization and Environmental Studies",
+        "Phytoplasmas and Hemiptera pathogens"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cities and Climate Change",
+      "snippet": "This review paper considers the disjuncture between the rapid pace of climate change and the more sluggish ability of cities to fully implement effective strategies of climate change adaptation and mitigation. We will refer to this as the ‘slow city–quick climate change’ dilemma. Climate change is accelerating, quickly rendering obsolete previous urban forms inadequate, while structural adjustments to cities are slower moving. Cities around the world were largely built for previous climate regimes. In the short to medium term, there is a mismatch between the climate regime that cities were des",
+      "full_text": "This review paper considers the disjuncture between the rapid pace of climate change and the more sluggish ability of cities to fully implement effective strategies of climate change adaptation and mitigation. We will refer to this as the ‘slow city–quick climate change’ dilemma. Climate change is accelerating, quickly rendering obsolete previous urban forms inadequate, while structural adjustments to cities are slower moving. Cities around the world were largely built for previous climate regimes. In the short to medium term, there is a mismatch between the climate regime that cities were designed for and the climate regime they now inhabit. The paper is divided into four parts: a brief review of climate change in general; climate change in cities; a review of climate change adaptation and mitigation in cities; and finally, a discussion of urban futures in the time of climate regime change.",
+      "url": "https://openalex.org/W3214801802",
+      "_adapter": "openalex",
+      "authors": [
+        "John Rennie Short",
+        "Abbey Farmer"
+      ],
+      "venue": "Earth",
+      "publication_date": "2021",
+      "doi": "10.3390/earth2040061",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "climate change",
+        "cities",
+        "climate change adaptation",
+        "climate change mitigation",
+        "urban future",
+        "urban planning",
+        "urban climate",
+        "Sustainability and Climate Change Governance",
+        "Climate Change and Sustainable Development",
+        "Climate Change and Environmental Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cooling efficacy of trees across cities is determined by background climate, urban morphology, and tree trait",
+      "snippet": "Urban planners and other stakeholders often view trees as the ultimate panacea for mitigating urban heat stress; however, their cooling efficacy varies globally and is influenced by three primary factors: tree traits, urban morphology, and climate conditions. This study analyzes 182 studies on the cooling effects of urban trees across 17 climates in 110 global cities or regions. Tree implementation reduces peak monthly temperatures to below 26 °C in 83% of the cities. Trees can lower pedestrian-level temperatures by up to 12 °C through large radiation blockage and transpiration. In tropical, t",
+      "full_text": "Urban planners and other stakeholders often view trees as the ultimate panacea for mitigating urban heat stress; however, their cooling efficacy varies globally and is influenced by three primary factors: tree traits, urban morphology, and climate conditions. This study analyzes 182 studies on the cooling effects of urban trees across 17 climates in 110 global cities or regions. Tree implementation reduces peak monthly temperatures to below 26 °C in 83% of the cities. Trees can lower pedestrian-level temperatures by up to 12 °C through large radiation blockage and transpiration. In tropical, temperate, and continental climates, a mixed-use of deciduous and evergreen trees in open urban morphology provides approximately 0.5 °C more cooling than a single species approach. In arid climates, evergreen species predominate and demonstrate more effective cooling within compact urban morphology. Our study offers context-specific greening guidelines for urban planners to harness tree cooling in the face of global warming.",
+      "url": "https://openalex.org/W4405248627",
+      "_adapter": "openalex",
+      "authors": [
+        "Haiwei Li",
+        "Yongling Zhao",
+        "Chenghao Wang",
+        "Diána Ürge-Vorsatz",
+        "Jan Carmeliet",
+        "Ronita Bardhan"
+      ],
+      "venue": "Communications Earth & Environment",
+      "publication_date": "2024",
+      "doi": "10.1038/s43247-024-01908-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban trees",
+        "urban cooling",
+        "urban heat stress",
+        "tree characteristics",
+        "deciduous trees",
+        "evergreen trees",
+        "urban morphology",
+        "background climate",
+        "arid climate",
+        "transpiration",
+        "Urban Heat Island Mitigation",
+        "Urban Arborization and Environmental Studies",
+        "Urban Green Space and Health"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cities: The core of climate change mitigation",
+      "snippet": "Cities: The core of climate change mitigation",
+      "full_text": null,
+      "url": "https://openalex.org/W2895320423",
+      "_adapter": "openalex",
+      "authors": [
+        "Zhifu Mi",
+        "Dabo Guan",
+        "Zhu Liu",
+        "Jingru Liu",
+        "Vincent Viguié",
+        "Neil A. Fromer",
+        "Yutao Wang"
+      ],
+      "venue": "Journal of Cleaner Production",
+      "publication_date": "2018",
+      "doi": "10.1016/j.jclepro.2018.10.034",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban climate change mitigation",
+        "greenhouse gas emissions",
+        "emission inventory",
+        "carbon accounting",
+        "urban sectors",
+        "sustainable urban development",
+        "urbanization",
+        "air pollution",
+        "extreme events",
+        "emissions trading",
+        "carbon tax",
+        "local climate policy",
+        "low-carbon development",
+        "Climate Change and Sustainable Development",
+        "Climate Change Policy and Economics",
+        "Sustainability and Climate Change Governance"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Trees for the Future Furthers the United Nations Sustainable Development Goals",
+      "snippet": "Trees for the Future Furthers the United Nations Sustainable Development Goals",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004322714_cclc_2023-0121-0541",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Climate Change and Law Collection",
+      "publication_date": "2024",
+      "doi": "10.1163/9789004322714_cclc_2023-0121-0541",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clean North plants trees to green our city, fight climate change (plus tree planting tips!)",
+      "snippet": "Clean North plants trees to green our city, fight climate change (plus tree planting tips!)",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004322714_cclc_2023-0043-0271",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Climate Change and Law Collection",
+      "publication_date": "2024",
+      "doi": "10.1163/9789004322714_cclc_2023-0043-0271",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clean North plants trees to green our city and fight climate change (tree planting tips included!)",
+      "snippet": "Clean North plants trees to green our city and fight climate change (tree planting tips included!)",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004322714_cclc_2021-0043-209",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Climate Change and Law Collection",
+      "publication_date": "2022",
+      "doi": "10.1163/9789004322714_cclc_2021-0043-209",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Benchmarking Method of City‐Level Energy Grid Robustness Against Impact of Climate Change",
+      "snippet": "ABSTRACT City‐level energy efficiency and supply policies are crucial climate actions to maintain energy robustness, security, and resilience under climate change. This study developed a benchmarking method to measure the performance of a city's climate policies for energy robustness. The method is proposed based on an existing regression‐based inverse modeling toolkit to model the power consumption of a city's energy grid with its ambient temperature. The method uses the model coefficients for risk metrics to rate the city's energy policy performance in terms of energy efficiency and supply c",
+      "full_text": "ABSTRACT City‐level energy efficiency and supply policies are crucial climate actions to maintain energy robustness, security, and resilience under climate change. This study developed a benchmarking method to measure the performance of a city's climate policies for energy robustness. The method is proposed based on an existing regression‐based inverse modeling toolkit to model the power consumption of a city's energy grid with its ambient temperature. The method uses the model coefficients for risk metrics to rate the city's energy policy performance in terms of energy efficiency and supply capacity and hence its energy robustness to climate change with climate simulation data. A case study with the proposed method shows that Tokyo and Toronto do not have sufficient energy supply capacities and cooling equipment energy efficiency for energy robustness under climate change, while New York City and Singapore have high robustness with a low maximum power utilization rate at risk by 2100 under the SSP‐5.85 scenario. It demonstrates how cities' energy robustness against climate change can be measured in utilization rates per temperature change (%/°C) and maximum power utilization rate at risk (%) and if a city's climate actions have secured its energy robustness. Limitations and hence proposed future work related to choice of other input variables for regions and cities in developing regions, variation of the definition of supply capacity, proprietary nature of other related benchmarks, and absence of continuously measured data for benchmarks are also discussed.",
+      "url": "https://doi.org/10.1002/sd.71190",
+      "_adapter": "crossref",
+      "authors": [
+        "Howard Cheung"
+      ],
+      "venue": "Sustainable Development",
+      "publication_date": "2026",
+      "doi": "10.1002/sd.71190",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Editorial: Toward a Sustainable and Resilient City – Development of Adaptation Measures to Climate Change",
+      "snippet": "Editorial: Toward a Sustainable and Resilient City – Development of Adaptation Measures to Climate Change",
+      "full_text": null,
+      "url": "https://doi.org/10.9734/bjecc/2014/9230",
+      "_adapter": "crossref",
+      "authors": [
+        "C. Kao"
+      ],
+      "venue": "British Journal of Environment and Climate Change",
+      "publication_date": "2014",
+      "doi": "10.9734/bjecc/2014/9230",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sustainable transport and the city",
+      "snippet": "Sustainable transport and the city",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203074435-14",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Transport, Climate Change and the City",
+      "publication_date": "2014",
+      "doi": "10.4324/9780203074435-14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sustainable Development and Climate Change",
+      "snippet": "Sustainable Development and Climate Change",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003091646-3",
+      "_adapter": "crossref",
+      "authors": [
+        "Dalia Štreimikienė",
+        "Asta Mikalauskienė"
+      ],
+      "venue": "Climate Change and Sustainable Development",
+      "publication_date": "2021",
+      "doi": "10.1201/9781003091646-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "City of Santa Cruz Receives $1M to Plant and Care for Urban Trees",
+      "snippet": "City of Santa Cruz Receives $1M to Plant and Care for Urban Trees",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004322714_cclc_2023-0233-1138",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Climate Change and Law Collection",
+      "publication_date": "2024",
+      "doi": "10.1163/9789004322714_cclc_2023-0233-1138",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Precipitation extremes under climate change",
+      "snippet": "The response of precipitation extremes to climate change is considered using results from theory, modeling, and observations, with a focus on the physical factors that control the response. Observations and simulations with climate models show that precipitation extremes intensify in response to a warming climate. However, the sensitivity of precipitation extremes to warming remains uncertain when convection is important, and it may be higher in the tropics than the extratropics. Several physical contributions govern the response of precipitation extremes. The thermodynamic contribution is rob",
+      "full_text": "The response of precipitation extremes to climate change is considered using results from theory, modeling, and observations, with a focus on the physical factors that control the response. Observations and simulations with climate models show that precipitation extremes intensify in response to a warming climate. However, the sensitivity of precipitation extremes to warming remains uncertain when convection is important, and it may be higher in the tropics than the extratropics. Several physical contributions govern the response of precipitation extremes. The thermodynamic contribution is robust and well understood, but theoretical understanding of the microphysical and dynamical contributions is still being developed. Orographic precipitation extremes and snowfall extremes respond differently from other precipitation extremes and require particular attention. Outstanding research challenges include the influence of mesoscale convective organization, the dependence on the duration considered, and the need to better constrain the sensitivity of tropical precipitation extremes to warming.",
+      "url": "https://arxiv.org/abs/1503.07557v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Paul A. O'Gorman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-03-25",
+      "doi": "10.1007/s40641-015-0009-3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1503.07557v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Future Climate Change Projections over the Indian Region",
+      "snippet": "Assessments of impacts of climate change and future projections over the Indian region, have so far relied on a single regional climate model (RCM) - eg., the PRECIS RCM of the Hadley Centre, UK. While these assessments have provided inputs to various reports (e.g., INCCA 2010; NATCOMM2 2012), it is important to have an ensemble of climate projections drawn from multiple RCMs due to large uncertainties in regional-scale climate projections. Ensembles of multi-RCM projections driven under different perceivable socio-economic scenarios are required to capture the probable path of growth, and pro",
+      "full_text": "Assessments of impacts of climate change and future projections over the Indian region, have so far relied on a single regional climate model (RCM) - eg., the PRECIS RCM of the Hadley Centre, UK. While these assessments have provided inputs to various reports (e.g., INCCA 2010; NATCOMM2 2012), it is important to have an ensemble of climate projections drawn from multiple RCMs due to large uncertainties in regional-scale climate projections. Ensembles of multi-RCM projections driven under different perceivable socio-economic scenarios are required to capture the probable path of growth, and provide the behavior of future climate and impacts on various biophysical systems and economic sectors dependent on such systems. The Centre for Climate Change Research, Indian Institute of Tropical Meteorology (CCCR-IITM) has generated an ensemble of high resolution downscaled projections of regional climate and monsoon over South Asia until 2100 for the Intergovernmental Panel for Climate Change (IPCC)using a RCM (ICTP-RegCM4) at 50 km horizontal resolution, by driving the regional model with lateral and lower boundary conditions from multiple global atmosphere-ocean coupled models from the Coupled Model Intercomparison Project Phase 5 (CMIP5). The future projections are based on three Representation Concentration Pathway (RCP) scenarios (viz., RCP2.6, RCP4.5, RCP8.5) of the IPCC.",
+      "url": "https://arxiv.org/abs/2012.10386v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "J. Sanjay",
+        "R. Krishnan",
+        "M. V. S. Ramarao",
+        "R. Mahesh",
+        "Bhupendra Bahadur Singh",
+        "Jayashri Patel",
+        "Sandip Ingle",
+        "Preethi Bhaskar",
+        "J. V. Revadekar",
+        "T. P. Sabin",
+        "M. Mujumdar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-12-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2012.10386v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Invasive species, extreme fire risk, and toxin release under a changing climate",
+      "snippet": "Mediterranean ecosystems such as those found in California, Central Chile, Southern Europe, and Southwest Australia host numerous, diverse, fire-adapted micro-ecosystems. These micro-ecosystems are as diverse as mountainous conifer to desert-like chaparral communities. Over the last few centuries, human intervention, invasive species, and climate warming have drastically affected the composition and health of Mediterranean ecosystems on almost every continent. Increased fuel load from fire suppression policies and the continued range expansion of non-native insects and plants, some driven by l",
+      "full_text": "Mediterranean ecosystems such as those found in California, Central Chile, Southern Europe, and Southwest Australia host numerous, diverse, fire-adapted micro-ecosystems. These micro-ecosystems are as diverse as mountainous conifer to desert-like chaparral communities. Over the last few centuries, human intervention, invasive species, and climate warming have drastically affected the composition and health of Mediterranean ecosystems on almost every continent. Increased fuel load from fire suppression policies and the continued range expansion of non-native insects and plants, some driven by long-term drought, produced the deadliest wildfire season on record in 2018. As a consequence of these fires, a large number of structures are destroyed, releasing household chemicals into the environment as uncontrolled toxins. The mobilization of these materials can lead to health risks and disruption in both human and natural systems. This article identifies drivers that led to a structural weakening of the mosaic of fire-adapted ecosystems in California, and subsequently increased the risk of destructive and explosive wildfires throughout the state. Under a new climate regime, managing the impacts on systems moving out-of-phase with natural processes may protect lives and ensure the stability of ecosystem services.",
+      "url": "https://arxiv.org/abs/2008.01035v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kimberley Miner",
+        "Laura Meyerson",
+        ". Climate Change Institute",
+        "School of Earth",
+        "Climate Sciences",
+        "University of Maine",
+        "Orono",
+        "ME 04469 2. Department of Natural Resources Science",
+        "University of Rhode Island",
+        "Kingston",
+        "RI 02881"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.01035v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Climate Adaptation with Reinforcement Learning: Experiments with Flooding and Transportation in Copenhagen",
+      "snippet": "Due to climate change the frequency and intensity of extreme rainfall events, which contribute to urban flooding, are expected to increase in many places. These floods can damage transport infrastructure and disrupt mobility, highlighting the need for cities to adapt to escalating risks. Reinforcement learning (RL) serves as a powerful tool for uncovering optimal adaptation strategies, determining how and where to deploy adaptation measures effectively, even under significant uncertainty. In this study, we leverage RL to identify the most effective timing and locations for implementing measure",
+      "full_text": "Due to climate change the frequency and intensity of extreme rainfall events, which contribute to urban flooding, are expected to increase in many places. These floods can damage transport infrastructure and disrupt mobility, highlighting the need for cities to adapt to escalating risks. Reinforcement learning (RL) serves as a powerful tool for uncovering optimal adaptation strategies, determining how and where to deploy adaptation measures effectively, even under significant uncertainty. In this study, we leverage RL to identify the most effective timing and locations for implementing measures, aiming to reduce both direct and indirect impacts of flooding. Our framework integrates climate change projections of future rainfall events and floods, models city-wide motorized trips, and quantifies direct and indirect impacts on infrastructure and mobility. Preliminary results suggest that our RL-based approach can significantly enhance decision-making by prioritizing interventions in specific urban areas and identifying the optimal periods for their implementation. Our framework is publicly available: \\url{https://github.com/MLSM-at-DTU/floods_transport_rl}.",
+      "url": "https://arxiv.org/abs/2409.18574v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Miguel Costa",
+        "Morten W. Petersen",
+        "Arthur Vandervoort",
+        "Martin Drews",
+        "Karyn Morrissey",
+        "Francisco C. Pereira"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.18574v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of anthropogenic climate change on the East Asian summer monsoon",
+      "snippet": "The East Asian summer monsoon (EASM) is important for bringing rainfall to large areas of China. Historically, variations in the EASM have had major impacts including flooding and drought. We present an analysis of the impact of anthropogenic climate change on EASM rainfall in Eastern China using a newly updated attribution system. Our results suggest that anthropogenic climate change has led to an overall decrease in total monsoon rainfall over the past 65 years, and an increased number of dry days. However the model also predicts that anthropogenic forcings have caused the most extreme heavy",
+      "full_text": "The East Asian summer monsoon (EASM) is important for bringing rainfall to large areas of China. Historically, variations in the EASM have had major impacts including flooding and drought. We present an analysis of the impact of anthropogenic climate change on EASM rainfall in Eastern China using a newly updated attribution system. Our results suggest that anthropogenic climate change has led to an overall decrease in total monsoon rainfall over the past 65 years, and an increased number of dry days. However the model also predicts that anthropogenic forcings have caused the most extreme heavy rainfall events to become shorter in duration and more intense. With the potential for future changes in aerosol and greenhouse gas emissions, historical trends in monsoon rainfall may not be indicative of future changes, although extreme rainfall is projected to increase over East Asia with continued warming in the region.",
+      "url": "https://arxiv.org/abs/1704.00563v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Claire Burke",
+        "Peter Stott"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-04-03",
+      "doi": "10.1175/JCLI-D-16-0892.1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1704.00563v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sustainable, Local Socio-Economic Development Through Astronomy",
+      "snippet": "Astronomy, often perceived as a distant or luxury science, holds immense potential as a driver for sustainable local socio-economic development. This paper explores how astronomy can create tangible benefits for communities through education, tourism, technology transfer, and capacity building. Using case studies from South Africa, Chile, Indonesia, and India, we demonstrate how astronomical facilities and initiatives have stimulated local economies, generated employment, supported small enterprises, and enhanced STEM participation, while simultaneously inspiring a sense of shared global herit",
+      "full_text": "Astronomy, often perceived as a distant or luxury science, holds immense potential as a driver for sustainable local socio-economic development. This paper explores how astronomy can create tangible benefits for communities through education, tourism, technology transfer, and capacity building. Using case studies from South Africa, Chile, Indonesia, and India, we demonstrate how astronomical facilities and initiatives have stimulated local economies, generated employment, supported small enterprises, and enhanced STEM participation, while simultaneously inspiring a sense of shared global heritage. The analysis identifies both successes and challenges, including unequal benefit distribution, limited local ownership, and sustainability gaps once external funding ends. Building on these lessons, we propose a practical framework/guidelines for designing, implementing, and evaluating astronomy-based community initiatives, rooted in participatory engagement and aligned with the UN Sustainable Development Goals (SDGs). This paper positions astronomy as a catalyst for inclusive growth, demonstrating that investment in the cosmos can translate into grounded, measurable benefits for people and places on Earth.",
+      "url": "https://arxiv.org/abs/2601.04224v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Joyful E. Mdhluli",
+        "IAU Office of Astronomy for Development"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.04224v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ClimaText: A Dataset for Climate Change Topic Detection",
+      "snippet": "Climate change communication in the mass media and other textual sources may affect and shape public perception. Extracting climate change information from these sources is an important task, e.g., for filtering content and e-discovery, sentiment analysis, automatic summarization, question-answering, and fact-checking. However, automating this process is a challenge, as climate change is a complex, fast-moving, and often ambiguous topic with scarce resources for popular text-based AI tasks. In this paper, we introduce \\textsc{ClimaText}, a dataset for sentence-based climate change topic detect",
+      "full_text": "Climate change communication in the mass media and other textual sources may affect and shape public perception. Extracting climate change information from these sources is an important task, e.g., for filtering content and e-discovery, sentiment analysis, automatic summarization, question-answering, and fact-checking. However, automating this process is a challenge, as climate change is a complex, fast-moving, and often ambiguous topic with scarce resources for popular text-based AI tasks. In this paper, we introduce \\textsc{ClimaText}, a dataset for sentence-based climate change topic detection, which we make publicly available. We explore different approaches to identify the climate change topic in various text sources. We find that popular keyword-based models are not adequate for such a complex and evolving task. Context-based algorithms like BERT \\cite{devlin2018bert} can detect, in addition to many trivial cases, a variety of complex and implicit topic patterns. Nevertheless, our analysis reveals a great potential for improvement in several directions, such as, e.g., capturing the discussion on indirect effects of climate change. Hence, we hope this work can serve as a good starting point for further research on this topic.",
+      "url": "https://arxiv.org/abs/2012.00483v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Francesco S. Varini",
+        "Jordan Boyd-Graber",
+        "Massimiliano Ciaramita",
+        "Markus Leippold"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-12-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2012.00483v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "\"The main message is that sustainability would help\" -- Reflections on takeaway messages of climate change data visualizations",
+      "snippet": "How do different audiences make sense of climate change data visualizations and what do they take away as a main message? To investigate this question, we are building on the results of a previous study, focusing on expert opinions regarding public climate change communication and the role of data visualizations. Hereby, we conducted semi-structured interviews with 17 experts in the fields of climate change, science communication, or data visualization. We also interviewed six lay persons with no professional background in either of these areas. With this analysis, we aim to shed light on how ",
+      "full_text": "How do different audiences make sense of climate change data visualizations and what do they take away as a main message? To investigate this question, we are building on the results of a previous study, focusing on expert opinions regarding public climate change communication and the role of data visualizations. Hereby, we conducted semi-structured interviews with 17 experts in the fields of climate change, science communication, or data visualization. We also interviewed six lay persons with no professional background in either of these areas. With this analysis, we aim to shed light on how lay audiences arrive at an understanding of climate change data visualizations and what they take away as a main message. For two exemplary data visualizations, we compare their takeaway messages with messages formulated by experts. Through a thematic analysis, we observe differences regarding the included contents, the length and abstraction of messages, and the sensemaking process between and among the participant groups.",
+      "url": "https://arxiv.org/abs/2305.04030v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Regina Schuster",
+        "Laura Koesten",
+        "Kathleen Gregory",
+        "Torsten Möller"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.04030v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantitative Analysis of Natural Green Forests for Relative Replacements by Additional New Plantations",
+      "snippet": "<p>The climate change is an issue worldwide. It has been identified and addressed in IPCC reports and world climate conferences. The sustainable development goals adopted to contain the ill effects of climate change include a critical parameter of green area conservation and development. The planning concepts through the 20th century advocated the inclusion of urban green areas due to their benefits at numerous levels.<br>\nThe natural green in terms of trees and forests reserves is declining in the process of urbanization. The decline is being tried to replenish through planned urban green lan",
+      "full_text": "<p>The climate change is an issue worldwide. It has been identified and addressed in IPCC reports and world climate conferences. The sustainable development goals adopted to contain the ill effects of climate change include a critical parameter of green area conservation and development. The planning concepts through the 20th century advocated the inclusion of urban green areas due to their benefits at numerous levels.<br>\nThe natural green in terms of trees and forests reserves is declining in the process of urbanization. The decline is being tried to replenish through planned urban green landscaped areas. The quality of green is different as well as the purpose and effectiveness of each green is different. This paper tries to quantify the loss quantitatively with comparison of landscaped parks and gardens developed of same area. The paper will also address the issue to distribution of urban green spaces and their effectiveness on the climate change mitigation in urban areas.</p>",
+      "url": "https://zenodo.org/api/records/7446880",
+      "_adapter": "ipcc",
+      "authors": [
+        "Amitesh Vijay Mourya",
+        "Dr Nisar Khan",
+        "Dr Virendra Kumar Paul"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-12-16",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.7446880",
+      "zenodo_id": "7446880",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo Asegurar un Futuro Habitable para Todos.  Un Resumen para Todos.",
+      "snippet": "<p>This is the Spanish translation of the document: \"Summary for All\", a plain language summary of the Working Group II report (released in February 2022) of the Sixth Assessment Cycle of the Intergovernmental Panel on Climate Change. It explains Climate Resilient Development and how all of us can act to pursue it, which barriers are waiting along the way and how to overcome them. It presents key findings and scientific concepts regarding the required transformations to inform non-scientists and decision-makers who are working to plan and implement transitions toward a secure, resilient, and s",
+      "full_text": "<p>This is the Spanish translation of the document: \"Summary for All\", a plain language summary of the Working Group II report (released in February 2022) of the Sixth Assessment Cycle of the Intergovernmental Panel on Climate Change. It explains Climate Resilient Development and how all of us can act to pursue it, which barriers are waiting along the way and how to overcome them. It presents key findings and scientific concepts regarding the required transformations to inform non-scientists and decision-makers who are working to plan and implement transitions toward a secure, resilient, and sustainable future for all.</p>",
+      "url": "https://zenodo.org/api/records/11188187",
+      "_adapter": "ipcc",
+      "authors": [
+        "Löschke, Sina",
+        "Mintenbeck, Katja",
+        "Poloczanska, Elvira",
+        "Alegría, Andrés",
+        "Pörtner, Hans-O."
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2024-05-14",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.11188187",
+      "zenodo_id": "11188187",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "YASHIL IQTISODIYOT TRANSFORMATSIYASI SHAROITIDA BARQAROR IQTISODIY O'SISH SIFATINI BAHOLASHNING NAZARIY-METODOLOGIK ASOSLARINI TAKOMILLASHTIRISH",
+      "snippet": "<p class=\"MsoNormal\">Ushbu maqolada yashil iqtisodiyot transformatsiyasi sharoitida barqaror iqtisodiy o&lsquo;sish sifatini baholashning nazariy-metodologik asoslarini takomillashtirish masalalari tadqiq etilgan. Tadqiqotning asosiy maqsadi iqtisodiy o&lsquo;sishning miqdoriy ko&lsquo;rsatkichlari bilan bir qatorda uning ekologik barqarorligi, resurs va energiya samaradorligi hamda ijtimoiy natijadorligini kompleks baholashga yo&lsquo;naltirilgan metodologik yondashuvni shakllantirishdan iborat. Tadqiqotda tizimli, institutsional va qiyosiy tahlil, statistik guruhlash, indikatorlarni standart",
+      "full_text": "<p class=\"MsoNormal\">Ushbu maqolada yashil iqtisodiyot transformatsiyasi sharoitida barqaror iqtisodiy o&lsquo;sish sifatini baholashning nazariy-metodologik asoslarini takomillashtirish masalalari tadqiq etilgan. Tadqiqotning asosiy maqsadi iqtisodiy o&lsquo;sishning miqdoriy ko&lsquo;rsatkichlari bilan bir qatorda uning ekologik barqarorligi, resurs va energiya samaradorligi hamda ijtimoiy natijadorligini kompleks baholashga yo&lsquo;naltirilgan metodologik yondashuvni shakllantirishdan iborat. Tadqiqotda tizimli, institutsional va qiyosiy tahlil, statistik guruhlash, indikatorlarni standartlashtirish hamda integral baholash usullaridan foydalanilgan. Natijada iqtisodiy, ekologik va ijtimoiy indikatorlarni o&lsquo;zaro integratsiyalash asosida barqaror iqtisodiy o&lsquo;sish sifatini baholashning kompleks yondashuvi ishlab chiqilgan. Tadqiqot natijalari yashil transformatsiya sharoitida iqtisodiy o&lsquo;sishning samaradorligini baholashda resurslardan oqilona foydalanish, uglerod sig&lsquo;imini kamaytirish, qayta tiklanuvchi energiya manbalarini kengaytirish, ekologik investitsiyalar va aholi farovonligi ko&lsquo;rsatkichlarini birgalikda hisobga olish zarurligini asoslaydi. Taklif etilgan metodologik yondashuv yashil iqtisodiyotga o&lsquo;tish jarayonlarining natijadorligini baholash va barqaror rivojlanish siyosatini ilmiy asoslashga xizmat qiladi.</p>",
+      "url": "https://zenodo.org/api/records/22980674",
+      "_adapter": "ipcc",
+      "authors": [
+        "Erxonova Karima Sharifjon qizi"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-09-26",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.22980674",
+      "zenodo_id": "22980674",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Supplementary Material for D6.2 of the DISTENDER project",
+      "snippet": "<p>This document contains the collected and extracted existing adaptation and mitigation strategies of the five core case studies (CCS) in the DISTENDER project, and is the supplementary material for the deliverable D6.2.</p>\n<p>The strategies included in this dataset are a combination of national, regional or urban adaptation and mitigation strategies. The cut-off for inclusion in this dataset was policy documents published before December 2023.</p>",
+      "full_text": "<p>This document contains the collected and extracted existing adaptation and mitigation strategies of the five core case studies (CCS) in the DISTENDER project, and is the supplementary material for the deliverable D6.2.</p>\n<p>The strategies included in this dataset are a combination of national, regional or urban adaptation and mitigation strategies. The cut-off for inclusion in this dataset was policy documents published before December 2023.</p>",
+      "url": "https://zenodo.org/api/records/13945223",
+      "_adapter": "ipcc",
+      "authors": [
+        "Rohrer, Anna Viktoria"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2024-10-17",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.13945223",
+      "zenodo_id": "13945223",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Chapter 3: Desertification, Climate Change and Land: An IPCC special report on climate change, desertification, land degradation, sustainable land management, food security, and greenhouse gas fluxes in terrestrial ecosystems",
+      "snippet": "<p>Intergovernmental Panel on Climate Change (IPCC)</p>\n\n<p>IPCC SPECIAL REPORT ON CLIMATE CHANGE AND LAND (SRCCL)<br>\n<br>\nChapter 3: Climate Change and Land: An IPCC special report on climate change, desertification, land degradation, sustainable land management, food security, and greenhouse gas fluxes in terrestrial ecosystems</p>\n\n<p><a href=\"https://www.ipcc.ch/srccl/chapter/chapter-3/\">https://www.ipcc.ch/srccl/chapter/chapter-3/</a></p>",
+      "full_text": "<p>Intergovernmental Panel on Climate Change (IPCC)</p>\n\n<p>IPCC SPECIAL REPORT ON CLIMATE CHANGE AND LAND (SRCCL)<br>\n<br>\nChapter 3: Climate Change and Land: An IPCC special report on climate change, desertification, land degradation, sustainable land management, food security, and greenhouse gas fluxes in terrestrial ecosystems</p>\n\n<p><a href=\"https://www.ipcc.ch/srccl/chapter/chapter-3/\">https://www.ipcc.ch/srccl/chapter/chapter-3/</a></p>",
+      "url": "https://zenodo.org/api/records/3630037",
+      "_adapter": "ipcc",
+      "authors": [
+        "Chuck Chuan Ng"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2019-08-02",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.3630037",
+      "zenodo_id": "3630037",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Municipalities in Transition: a governance system for navigating  transformative change in tipping point times",
+      "snippet": "<p>PhD thesis.&nbsp;</p>",
+      "full_text": "<p>PhD thesis.&nbsp;</p>",
+      "url": "https://zenodo.org/api/records/6472430",
+      "_adapter": "ipcc",
+      "authors": [
+        "Macedo, Pedro"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-04-01",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.6472430",
+      "zenodo_id": "6472430",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Antimicrobial resistance monitoring results complementing the EU Overview Summary Report on AMR in zoonotic and indicator bacteria from humans, animals and food in 2017/2018 - Malta",
+      "snippet": "<p>This dataset contains AMR monitoring results in animals and food at the isolate level pursuant to Article 9 of Directive 2003/99/EC and to Annex, part B, of Commission implementing Decision 2013/652/EU. In addition, the dataset includes any other results from isolates than the ones mentioned in the Commission implementing Decision 2013/652/EU. The quantitative minimum inhibitory concentration (MIC) data from dilution methods are included. REPORTING AUTHORITIES CONTRIBUTING TO EACH DATA COLLECTION: AMR_2018_MT_20200204: &gt;&gt; Ministry for Sustainable Development, the Environment and Clima",
+      "full_text": "<p>This dataset contains AMR monitoring results in animals and food at the isolate level pursuant to Article 9 of Directive 2003/99/EC and to Annex, part B, of Commission implementing Decision 2013/652/EU. In addition, the dataset includes any other results from isolates than the ones mentioned in the Commission implementing Decision 2013/652/EU. The quantitative minimum inhibitory concentration (MIC) data from dilution methods are included. REPORTING AUTHORITIES CONTRIBUTING TO EACH DATA COLLECTION: AMR_2018_MT_20200204: &gt;&gt; Ministry for Sustainable Development, the Environment and Climate Change</p>",
+      "url": "https://zenodo.org/api/records/3636039",
+      "_adapter": "ipcc",
+      "authors": [
+        "Ministry for Sustainable Development the Environment and Climate Change"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2020-02-04",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.3636039",
+      "zenodo_id": "3636039",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LANGUAGE, COMMUNICATION AND GLOBAL SUSTAINABILITY",
+      "snippet": "<p>Language and communication play a vital role in promoting global&nbsp;sustainability. Effective communication helps raise awareness about&nbsp;environmental issues, social responsibility, and sustainable development&nbsp;goals. This article examines how language shapes understanding and&nbsp;cooperation across cultures to support sustainable practices. It also analyzes&nbsp;communication strategies, challenges, and the impact of intercultural and&nbsp;digital communication on sustainability efforts.</p>",
+      "full_text": "<p>Language and communication play a vital role in promoting global&nbsp;sustainability. Effective communication helps raise awareness about&nbsp;environmental issues, social responsibility, and sustainable development&nbsp;goals. This article examines how language shapes understanding and&nbsp;cooperation across cultures to support sustainable practices. It also analyzes&nbsp;communication strategies, challenges, and the impact of intercultural and&nbsp;digital communication on sustainability efforts.</p>",
+      "url": "https://zenodo.org/api/records/20012210",
+      "_adapter": "ipcc",
+      "authors": [
+        "Ruxshona Suvankulova"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-05-03",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.20012210",
+      "zenodo_id": "20012210",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "sis-european-wind-storm-reanalysis — Windstorm tracks and footprints derived from reanalysis over Europe between 1940 to present",
+      "snippet": "This dataset provides climate indicators of windstorms associated with extratropical cyclones, derived from the fifth generation of the European Centre for Medium-Range Weather Forecasts (ECMWF) atmospheric reanalyses (ERA5) over a pan-European domain. Developed as part of Copernicus Climate Change Service's (C3S) Enhanced Windstorm Service (EWS), and responding to requirements from users in the insurance sector, this dataset extends the previous C3S Windstorm Service (winter months only) to include the entire year. This dataset is updated on a monthly basis, in near real-time. The catalogue i",
+      "full_text": "This dataset provides climate indicators of windstorms associated with extratropical cyclones, derived from the fifth generation of the European Centre for Medium-Range Weather Forecasts (ECMWF) atmospheric reanalyses (ERA5) over a pan-European domain. Developed as part of Copernicus Climate Change Service's (C3S) Enhanced Windstorm Service (EWS), and responding to requirements from users in the insurance sector, this dataset extends the previous C3S Windstorm Service (winter months only) to include the entire year. This dataset is updated on a monthly basis, in near real-time. The catalogue includes windstorms identified using cyclone tracking algorithms that pass the filtering criteria, including mean sea level pressure and 850hPa vorticity (please see the Product User Guide for more information). The dataset includes three main products:\n\n\nWindstorm track: a sequence of longitude–latitude points which define the trajectory of an extra-tropical windstorm over time. A tracking algorithm is used to select the windstorm track. Two tracking algorithms are available in this dataset: TempestExtremes and Hodges algorithm (also known as TRACK).\n\n\nWindstorm footprint: the maximum 10m wind gust over a 72-hour time window. The time window is centred on the time step in which the tracking algorithm identifies the maximum 925 hPa wind speed related to the windstorm. Only windstorm footprints that make landfall are considered by the tracking algorithm. The windstorm footprints are identified on the original ERA5 grid (0.25° x 0.25°) as well as statistically-downscaled high-resolution grid (0.016° x 0.016°) to better represent orographic and wind shear effects. Two spatial configurations of the footprints are provided: i) the \"full domain\" and ii) \"windstorm footprint area\", also referred to as \"decontaminated\" (please see the Product User Guide for more information). \n\n\nWindstorm summary indicators: annual statistics derived from decontaminated windstorm footprints and both tracking algorithms. Four wind gust thresholds (0, 15.6, 20, and 25 m/s) are considered.\n\n\nThis dataset was produced on behalf of the Copernicus Climate Change Service.",
+      "url": "https://cds.climate.copernicus.eu/datasets/sis-european-wind-storm-reanalysis",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "sis-european-wind-storm-reanalysis",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "satellite-ozone-v1 — Ozone monthly gridded data from 1970 to present derived from satellite observations",
+      "snippet": "This dataset provides monthly averaged ozone values derived from a large set of satellite sensors with global coverage.  Ozone is naturally formed in the atmosphere through the interaction between molecular oxygen and solar radiation. In the stratosphere, it acts as a shield protecting us from the UV radiation emitted by the Sun. At ground level however, it is a human health irritant and a component of smog. Ozone and climate change are strongly related. \nThe ozone abundance in the atmosphere can be measured from space using a number of different remote-sensing techniques relying on ozone abso",
+      "full_text": "This dataset provides monthly averaged ozone values derived from a large set of satellite sensors with global coverage.  Ozone is naturally formed in the atmosphere through the interaction between molecular oxygen and solar radiation. In the stratosphere, it acts as a shield protecting us from the UV radiation emitted by the Sun. At ground level however, it is a human health irritant and a component of smog. Ozone and climate change are strongly related. \nThe ozone abundance in the atmosphere can be measured from space using a number of different remote-sensing techniques relying on ozone absorption at UV, visible, infrared and millimeter wavelengths. Instruments use the solar light or the thermal radiation emitted by the Earth to derive the vertical distribution of ozone in nadir, limb and solar occultation observation geometries. In the measured signal, molecular absorption features characteristic of ozone are detected using appropriate retrieval algorithms and are used to quantify its abundance. \nData are available as Level-3 and/or Level-4 data products. Level-3 data correspond to measurements provided on a regular latitude/longitude after re-gridding of level-2 data (satellite orbit tracks) and averaging in time (over a month). Level-4 products are generated from Level-2 data after assimilation in a three-dimensional chemistry-transport model.\nWe distinguish between Climate Data Record (CDR) and intermediate-CDR (ICDR). For ozone datasets distributed here, both ICDR and CDR products are generated using common software and algorithms. The CDRs cover past time periods and include the sensors that are no longer in operation. They are meant to have sufficient length, consistency, and continuity to detect climate variability and change. The ICDRs are generated by satellite instruments still in operation, and are therefore regularly updated. Recent ICDR data are provided with a short-delay. They are expected to be consistent with the CDR baseline but have not undergone any extensive checking. Users are invited to read the documentation in order to determine the time coverage of each product.\nZonal averages and combined products obtained by merging data from different satellites are also provided. Nadir column data products from individual sensors are updated on a quarterly basis. All other products are updated once or twice a year.\nThis dataset is produced on behalf of C3S based on algorithm developments performed as part of the European Space Agency (ESA) Ozone Climate Change Initiative (CCI) project.",
+      "url": "https://cds.climate.copernicus.eu/datasets/satellite-ozone-v1",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "satellite-ozone-v1",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "sis-ecde-climate-indicators — Climate indicators for Europe from 1940 to 2100 derived from reanalysis and climate projections",
+      "snippet": "This dataset provides a series of climate indices derived from reanalysis and model simulations data hosted on the Copernicus Climate Data Store (CDS). These indicators describe how climate variability and change of essential climate variables can impact sectors such as health, agriculture, forestry, energy, tourism, or water and coastal management.\nThose indices are relevant for adaptation planning at the European and national level and their development was driven by the European Environment Agency (EEA) to address informational needs of climate change adaptation national initiatives across ",
+      "full_text": "This dataset provides a series of climate indices derived from reanalysis and model simulations data hosted on the Copernicus Climate Data Store (CDS). These indicators describe how climate variability and change of essential climate variables can impact sectors such as health, agriculture, forestry, energy, tourism, or water and coastal management.\nThose indices are relevant for adaptation planning at the European and national level and their development was driven by the European Environment Agency (EEA) to address informational needs of climate change adaptation national initiatives across the EU and partner countries as expressed by user requirements and stakeholder consultation. The indices cover the hazard categories introduced by the IPCC and the European Topic Centre on Climate Change Impacts, Vulnerability and Adaptation (ETC-CCA).\nThe indices have either been calculated through a specific workflow using CDS dataset in input or directly retrieved From the CDS when already available. In this way both the calculations and the resulting data are fully traceable. As they come from different datasets the underlying climate data differ in their technical specification (type and number of climate and impact models involved, bias-corrected or not, periods covered etc.). An effort was made in the dataset selection to limit the heterogeneity of the underlying dataset as ideally the indices should come from the same dataset with identical specifications.\nThe indices related to temperature, precipitation and wind (20 out of 30) were calculated from atmospheric variables in the same datasets: 'Climate and energy indicators for Europe from 2005 to 2100 derived from climate projections', and 'ERA5 hourly data on single levels from 1940 to present'. The other indices are directly available from CDS datasets generated by specific theme projects. More information about this dataset can be found in the documentation.\nThe underlying datasets hosted on the CDS are:\n\nERA5 hourly data on single levels from 1940 to present - used to calculate most of the temperature, precipitation and wind speed indicators as it provides the historical and observation based baseline used to monitor the indicators.\nClimate and energy indicators for Europe from 2005 to 2100 derived from climate projections - used to calculate most of the temperature, precipitation and wind speed indicators as it provides bias-corrected sub-daily data. It is used for all the indicators except those specified in the following datasets below.\nFire danger indicators for Europe from 1970 to 2098 derived from climate projections - provides the high fire danger days and fire weather indicators.\nHydrology-related climate impact indicators from 1970 to 2100 derived from bias adjusted European climate projections - provides the river flood, river discharge, aridity actual, and mean soil moisture indicators.\nMountain tourism meteorological and snow indicators for Europe from 1950 to 2100 derived from reanalysis and climate projections - provides the snowfall amount index.\nWater level change indicators for the European coast from 1977 to 2100 derived from climate projections - provides the relative sea level rise and extreme sea level indicators.\n\nThis dataset was produced on behalf of the Copernicus Climate Change Service.",
+      "url": "https://cds.climate.copernicus.eu/datasets/sis-ecde-climate-indicators",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "sis-ecde-climate-indicators",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "satellite-earth-radiation-budget — Earth's radiation budget from 1979 to present derived from satellite observations",
+      "snippet": "The Earth’s Radiation Budget (ERB) represents the overall balance between incoming and outgoing radiant energy at the Earth’s top-of-the-atmosphere. This Essential Climate Variable is the primary forcing of the climate system and is therefore a fundamental quantity to be monitored to understand the Earth’s climate and its variability. The Earth’s Radiation Budget comprises of the quantification of the incoming radiation from the Sun and the outgoing reflected shortwave and emitted longwave radiation. \nThe Earth’s Radiation Budget represents the balance between incoming, predominantly solar, ra",
+      "full_text": "The Earth’s Radiation Budget (ERB) represents the overall balance between incoming and outgoing radiant energy at the Earth’s top-of-the-atmosphere. This Essential Climate Variable is the primary forcing of the climate system and is therefore a fundamental quantity to be monitored to understand the Earth’s climate and its variability. The Earth’s Radiation Budget comprises of the quantification of the incoming radiation from the Sun and the outgoing reflected shortwave and emitted longwave radiation. \nThe Earth’s Radiation Budget represents the balance between incoming, predominantly solar, radiation and outgoing radiation as either reflected solar radiation or thermal radiation emitted by the Earth system. The Earth is in a state of dynamic radiative balance, energy arriving from the Sun is balanced by outgoing radiation from the top-of-the-atmosphere. Changes in the Earth’s surface and atmosphere (including cloud amount and properties, as well as concentrations of greenhouse gases) alter the radiative balance of the Earth’ system and change the balance and distribution of outgoing thermal radiation and reflected solar radiation. Aside from the elevation (height) of the sun above the horizon, the largest factor controlling the variability in the Earth's radiation budget is cloud cover; the fraction of cloud cover, their height and opacity all impact on both the reflected solar and outgoing infrared radiation. Thus, knowledge of cloud properties, along with atmospheric composition and surface properties, allows computing the Earth’s Radiation Budget. In addition to the spectrally integrated broadband incoming and outgoing fluxes, the monitoring of the solar spectral irradiance is also relevant given its importance in atmospheric chemistry processes.\nThis catalogue entry comprises data from a number of product families and origins summarised in the following sections.",
+      "url": "https://cds.climate.copernicus.eu/datasets/satellite-earth-radiation-budget",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "satellite-earth-radiation-budget",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "sis-hydrology-europe-seasonal-reforecast — Multi-model hydrological seasonal reforecasts for Europe",
+      "snippet": "This dataset provides ensemble reforecasts of hydrological simulations for Europe from the Copernicus Climate Change Service (C3S) Water Service. Ensemble reforecasts facilitate the assessment of forecast skill and post-processing techniques and support the Water Service's operational hydrological seasonal forecasts available in the Climate Data Store.\nThe dataset includes ensemble reforecasts generated using multiple hydrological models: E-HYPEcatch (European setup of the Hydrological Predictions for the Environment model, catchment resolution), E-HYPEgrid (European setup of the Hydrological ",
+      "full_text": "This dataset provides ensemble reforecasts of hydrological simulations for Europe from the Copernicus Climate Change Service (C3S) Water Service. Ensemble reforecasts facilitate the assessment of forecast skill and post-processing techniques and support the Water Service's operational hydrological seasonal forecasts available in the Climate Data Store.\nThe dataset includes ensemble reforecasts generated using multiple hydrological models: E-HYPEcatch (European setup of the Hydrological Predictions for the Environment model, catchment resolution), E-HYPEgrid (European setup of the Hydrological Predictions for the Environment model, 5km grid resolution) and VIC-WUR (Variable Infiltration Capacity hydrological model, Wageningen University & Research) driven by two state-of-the-art seasonal climate forecast systems: ECMWF-SEAS5 (European Centre for Medium-range Weather Forecasts SEAsonal forecasting System 5) and CMCC-SPS3.5 (Fondazione Centro Euro-Mediterraneo sui Cambiamenti Climatici- Global Seasonal Ensemble Prediction System). The driving seasonal climate data have been bias-adjusted against observed precipitation and temperature and dynamically downscaled to match the 5 km × 5 km horizontal resolution of the hydrological grid.  A set of commonly used probabilistic skill score metrics, such as the Continuous Ranked Probability Skill Score (CRPSS), are provided for each month across the reforecast period to help users evaluate forecast skill and make informed decisions. \nThe multi-model ensemble approach allows users to assess forecast uncertainty and skill, supporting probabilistic, risk-informed decision-making. Additionally, bias-adjusted, downscaled seasonal climate forcing data for precipitation and 2m temperature, used to drive the hydrological models, are also available and updated operationally each month. These forcings may also be used by others to drive additional hydrological or impact models. \nThis dataset was produced on behalf of the Copernicus Climate Change Service by the Swedish Meteorological and Hydrological Institute (SMHI) and Wageningen University & Research (WUR).",
+      "url": "https://cds.climate.copernicus.eu/datasets/sis-hydrology-europe-seasonal-reforecast",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "sis-hydrology-europe-seasonal-reforecast",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:44+0100",
@@ -20288,5 +21500,32 @@
       "trees"
     ],
     "captured_at": "2026-12-08T06:42:34Z"
+  },
+  "second": {
+    "query": "Climate Change and Sustainable Development city trees",
+    "head": "Climate Change and Sustainable Development",
+    "source": "term",
+    "facet": [
+      "city",
+      "trees"
+    ],
+    "long_forms": {},
+    "term": "Climate Change and Sustainable Development",
+    "candidates": [
+      "Climate Change and Sustainable Development",
+      "air quality forecasting",
+      "climate information",
+      "sustainable cities",
+      "urban climate",
+      "urban climate modeling",
+      "urban climate zones",
+      "Urban Heat Island Mitigation",
+      "urban land use",
+      "urban meteorology",
+      "urban microclimate",
+      "Wind and Air Flow Studies"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:45Z"
   }
 }

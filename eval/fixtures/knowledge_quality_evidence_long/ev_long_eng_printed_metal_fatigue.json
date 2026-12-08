@@ -38,6 +38,12 @@
       "crossref": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
       "arxiv": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
       "ietf_rfc": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap"
+    },
+    "second": {
+      "openalex": "Additive Manufacturing and 3D Printing Technologies metal parts close",
+      "crossref": "Additive Manufacturing and 3D Printing Technologies metal parts close",
+      "arxiv": "Additive Manufacturing and 3D Printing Technologies metal parts close",
+      "ietf_rfc": "Additive Manufacturing and 3D Printing Technologies metal parts close"
     }
   },
   "routes": {
@@ -97,6 +103,25 @@
         "arxiv",
         "openalex"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -117,6 +142,12 @@
       "crossref": 1810.8,
       "arxiv": 1107.1,
       "ietf_rfc": 605.0
+    },
+    "second": {
+      "openalex": 724.5,
+      "crossref": 4094.8,
+      "arxiv": 951.8,
+      "ietf_rfc": 675.2
     }
   },
   "adapters_skipped_no_key": {
@@ -129,6 +160,10 @@
       "epo_espacenet"
     ],
     "topic": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "second": [
       "ieee_xplore",
       "epo_espacenet"
     ]
@@ -472,6 +507,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1008,6 +1048,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2188,6 +2233,771 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Additive Manufacturing Technologies Used for 3D Metal Printing in Dentistry",
+      "snippet": "Additive Manufacturing Technologies Used for 3D Metal Printing in Dentistry",
+      "full_text": null,
+      "url": "https://openalex.org/W2748242679",
+      "_adapter": "openalex",
+      "authors": [
+        "Marta Revilla‐León",
+        "Mutlu Özcan"
+      ],
+      "venue": "Current Oral Health Reports",
+      "publication_date": "2017",
+      "doi": "10.1007/s40496-017-0152-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metal additive manufacturing",
+        "additive manufacturing",
+        "dental casting",
+        "selective laser sintering",
+        "laser powder bed fusion",
+        "electron beam melting",
+        "cobalt-chromium alloy",
+        "Ti-6Al-4V",
+        "dental appliances",
+        "dimensional accuracy",
+        "reproducibility",
+        "mechanical properties",
+        "metal-ceramic interface",
+        "Additive Manufacturing Materials and Processes",
+        "Dental materials and restorations",
+        "Additive Manufacturing and 3D Printing Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Polymers for 3D Printing and Customized Additive Manufacturing",
+      "snippet": "Additive manufacturing (AM) alias 3D printing translates computer-aided design (CAD) virtual 3D models into physical objects. By digital slicing of CAD, 3D scan, or tomography data, AM builds objects layer by layer without the need for molds or machining. AM enables decentralized fabrication of customized objects on demand by exploiting digital information storage and retrieval via the Internet. The ongoing transition from rapid prototyping to rapid manufacturing prompts new challenges for mechanical engineers and materials scientists alike. Because polymers are by far the most utilized class ",
+      "full_text": "Additive manufacturing (AM) alias 3D printing translates computer-aided design (CAD) virtual 3D models into physical objects. By digital slicing of CAD, 3D scan, or tomography data, AM builds objects layer by layer without the need for molds or machining. AM enables decentralized fabrication of customized objects on demand by exploiting digital information storage and retrieval via the Internet. The ongoing transition from rapid prototyping to rapid manufacturing prompts new challenges for mechanical engineers and materials scientists alike. Because polymers are by far the most utilized class of materials for AM, this Review focuses on polymer processing and the development of polymers and advanced polymer systems specifically for AM. AM techniques covered include vat photopolymerization (stereolithography), powder bed fusion (SLS), material and binder jetting (inkjet and aerosol 3D printing), sheet lamination (LOM), extrusion (FDM, 3D dispensing, 3D fiber deposition, and 3D plotting), and 3D bioprinting. The range of polymers used in AM encompasses thermoplastics, thermosets, elastomers, hydrogels, functional polymers, polymer blends, composites, and biological systems. Aspects of polymer design, additives, and processing parameters as they relate to enhancing build speed and improving accuracy, functionality, surface finish, stability, mechanical properties, and porosity are addressed. Selected applications demonstrate how polymer-based AM is being exploited in lightweight engineering, architecture, food processing, optics, energy technology, dentistry, drug delivery, and personalized medicine. Unparalleled by metals and ceramics, polymer-based AM plays a key role in the emerging AM of advanced multifunctional and multimaterial systems including living biological systems as well as life-like synthetic systems.",
+      "url": "https://openalex.org/W2741181432",
+      "_adapter": "openalex",
+      "authors": [
+        "Samuel Clark Ligon",
+        "Robert Liska",
+        "Jürgen Stampfl",
+        "Matthias Gurr",
+        "Rolf Mülhaupt"
+      ],
+      "venue": "Chemical Reviews",
+      "publication_date": "2017",
+      "doi": "10.1021/acs.chemrev.7b00074",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "additive manufacturing",
+        "polymers",
+        "polymer processing",
+        "stereolithography",
+        "powder bed fusion",
+        "binder jetting",
+        "inkjet 3D printing",
+        "sheet lamination",
+        "fused deposition modeling",
+        "3D bioprinting",
+        "thermoplastics",
+        "thermosetting resins",
+        "elastomers",
+        "hydrogels",
+        "polymer composites"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Current Biomedical Applications of 3D Printing and Additive Manufacturing",
+      "snippet": "Additive manufacturing (AM) has emerged over the past four decades as a cost-effective, on-demand modality for fabrication of geometrically complex objects. The ability to design and print virtually any object shape using a diverse array of materials, such as metals, polymers, ceramics and bioinks, has allowed for the adoption of this technology for biomedical applications in both research and clinical settings. Current advancements in tissue engineering and regeneration, therapeutic delivery, medical device fabrication and operative management planning ensure that AM will continue to play an ",
+      "full_text": "Additive manufacturing (AM) has emerged over the past four decades as a cost-effective, on-demand modality for fabrication of geometrically complex objects. The ability to design and print virtually any object shape using a diverse array of materials, such as metals, polymers, ceramics and bioinks, has allowed for the adoption of this technology for biomedical applications in both research and clinical settings. Current advancements in tissue engineering and regeneration, therapeutic delivery, medical device fabrication and operative management planning ensure that AM will continue to play an increasingly important role in the future of healthcare. In this review, we outline current biomedical applications of common AM techniques and materials.",
+      "url": "https://openalex.org/W2940557726",
+      "_adapter": "openalex",
+      "authors": [
+        "Pouyan Ahangar",
+        "Megan E. Cooke",
+        "Michael H. Weber",
+        "Derek Hadar Rosenzweig"
+      ],
+      "venue": "Applied Sciences",
+      "publication_date": "2019",
+      "doi": "10.3390/app9081713",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "additive manufacturing",
+        "biomedical applications",
+        "tissue engineering",
+        "tissue regeneration",
+        "bioinks",
+        "medical device industry",
+        "drug delivery",
+        "surgical planning",
+        "bioprinting",
+        "3D Printing in Biomedical Research",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Anatomy and Medical Technology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Additive manufacturing and 3D printing of metallic biomaterials",
+      "snippet": "The advancements of 3D printing technology have been combined with the use of metallic biomaterials to create devices and products for the biomedical field. 3D printing has been a revolutionary process that makes the fabrication of metallic biomedical devices highly specific and simultaneously easier than other fabrication methods. The purpose and overall function of each medical device created is dependent on the type of metal used along with its fabrication method. In this review paper, the major characteristics of metallic biomaterials, including iron, magnesium, zinc, titanium, cobalt, and",
+      "full_text": "The advancements of 3D printing technology have been combined with the use of metallic biomaterials to create devices and products for the biomedical field. 3D printing has been a revolutionary process that makes the fabrication of metallic biomedical devices highly specific and simultaneously easier than other fabrication methods. The purpose and overall function of each medical device created is dependent on the type of metal used along with its fabrication method. In this review paper, the major characteristics of metallic biomaterials, including iron, magnesium, zinc, titanium, cobalt, and stainless steel, will be discussed. Major considerations of these metallic biomaterials include degradation rate, biocompatibility, and mechanical properties will be addressed. Importantly, various additive manufacturing processes will be described. Depending on the 3D printing method and the use of specific alloys, these properties can be altered to optimize their functionality for purposes such as bone implants, stents, and other devices.",
+      "url": "https://openalex.org/W4206689856",
+      "_adapter": "openalex",
+      "authors": [
+        "Kaitlyn Chua",
+        "Irfaan Khan",
+        "Raoul Malhotra",
+        "Donghui Zhu"
+      ],
+      "venue": "Engineered Regeneration",
+      "publication_date": "2021",
+      "doi": "10.1016/j.engreg.2021.11.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "additive manufacturing",
+        "metallic biomaterials",
+        "biomedical devices",
+        "titanium alloys",
+        "stainless steel",
+        "cobalt-based alloys",
+        "magnesium alloys",
+        "iron",
+        "zinc",
+        "biocompatibility",
+        "degradation rate",
+        "mechanical properties",
+        "bone implants",
+        "stents",
+        "Additive Manufacturing Materials and Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Biomonitoring of Metal Exposure During Additive Manufacturing (3D Printing)",
+      "snippet": "BACKGROUND: Additive manufacturing (AM) is a rapidly expanding new technology involving challenges to occupational health. Here, metal exposure in an AM facility with large-scale metallic component production was investigated during two consecutive years with preventive actions in between. METHODS: Gravimetric analyzes measured airborne particle concentrations, and filters were analyzed for metal content. In addition, concentrations of airborne particles <300 nm were investigated. Particles from recycled powder were characterized. Biomonitoring of urine and dermal contamination among AM operat",
+      "full_text": "BACKGROUND: Additive manufacturing (AM) is a rapidly expanding new technology involving challenges to occupational health. Here, metal exposure in an AM facility with large-scale metallic component production was investigated during two consecutive years with preventive actions in between. METHODS: Gravimetric analyzes measured airborne particle concentrations, and filters were analyzed for metal content. In addition, concentrations of airborne particles <300 nm were investigated. Particles from recycled powder were characterized. Biomonitoring of urine and dermal contamination among AM operators, office personnel, and welders was performed. RESULTS: Total and inhalable dust levels were almost all below occupational exposure limits, but inductively coupled plasma mass spectrometry showed that AM operators had a significant increase in cobalt exposure compared with welders. Airborne particle concentrations (<300 nm) showed transient peaks in the AM facility but were lower than those of the welding facility. Particle characterization of recycled powder showed fragmentation and condensates enriched in volatile metals. Biomonitoring showed a nonsignificant increase in the level of metals in urine in AM operators. Dermal cobalt and a trend for increasing urine metals during Workweek Year 1, but not in Year 2, indicated reduced exposure after preventive actions. CONCLUSION: Gravimetric analyses showed low total and inhalable dust exposure in AM operators. However, transient emission of smaller particles constitutes exposure risks. Preventive actions implemented by the company reduced the workers' metal exposure despite unchanged emissions of particles, indicating a need for careful design and regulation of the AM environments. It also emphasizes the need for relevant exposure markers and biomonitoring of health risks.",
+      "url": "https://openalex.org/W2965552120",
+      "_adapter": "openalex",
+      "authors": [
+        "Stefan Ljunggren",
+        "Helén Karlsson",
+        "Bengt Ståhlbom",
+        "Blerim Krapi",
+        "Louise Fornander",
+        "Lovisa E. Karlsson",
+        "Bernt Bergström",
+        "Eva Nordenberg",
+        "Torunn Kringlen Ervik",
+        "Pål Graff"
+      ],
+      "venue": "Safety and Health at Work",
+      "publication_date": "2019",
+      "doi": "10.1016/j.shaw.2019.07.006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "additive manufacturing",
+        "3D printing",
+        "metal exposure",
+        "occupational exposure",
+        "cobalt exposure",
+        "particulate matter",
+        "recycled powder",
+        "urinary metals",
+        "biomonitoring",
+        "welding",
+        "preventive action",
+        "occupational health",
+        "Heavy Metal Exposure and Toxicity",
+        "Occupational Health and Safety in Workplaces",
+        "Air Quality and Health Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Energy Consumption in Additive Manufacturing of Metal Parts",
+      "snippet": "Additive manufacturing (AM) has been widely used to fabricate metal part by using high energy beam to fully melt feed stock materials layer-upon-layer directly from a digital CAD model. Energy consumption in metal AM could not only affects the sustainability of the process itself but also influences the microstructure and mechanical properties of the fabricated components. This paper first summarizes the current research status of energy consumption on machine and process levels. On the machine level, energy consumption by subsystems of the AM machine tool such as high energy beam generator, c",
+      "full_text": "Additive manufacturing (AM) has been widely used to fabricate metal part by using high energy beam to fully melt feed stock materials layer-upon-layer directly from a digital CAD model. Energy consumption in metal AM could not only affects the sustainability of the process itself but also influences the microstructure and mechanical properties of the fabricated components. This paper first summarizes the current research status of energy consumption on machine and process levels. On the machine level, energy consumption by subsystems of the AM machine tool such as high energy beam generator, control system, cooling system etc. and at different operation modes are discussed. On the process level, the energy flow distribution in typical AM processes is first analyzed, then research efforts to quantify the energy flow in AM processes are highlighted. The life cycle assessment of energy consumption of AM metal parts along with energy consumption reduction strategies is also thoroughly discussed.",
+      "url": "https://openalex.org/W2886058099",
+      "_adapter": "openalex",
+      "authors": [
+        "Ziye Liu",
+        "C. Li",
+        "Xiaoying Fang",
+        "Y. B. Guo"
+      ],
+      "venue": "Procedia Manufacturing",
+      "publication_date": "2018",
+      "doi": "10.1016/j.promfg.2018.07.104",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "additive manufacturing",
+        "energy consumption",
+        "metal parts",
+        "energy flow analysis",
+        "high energy beams",
+        "life cycle assessment",
+        "energy consumption reduction",
+        "sustainability",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Energy Efficiency and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Metal Additive Manufacturing: A Review",
+      "snippet": "Metal Additive Manufacturing: A Review",
+      "full_text": null,
+      "url": "https://openalex.org/W2098459033",
+      "_adapter": "openalex",
+      "authors": [
+        "William E. Frazier"
+      ],
+      "venue": "Journal of Materials Engineering and Performance",
+      "publication_date": "2014",
+      "doi": "10.1007/s11665-014-0958-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metal additive manufacturing",
+        "3D printing",
+        "direct digital manufacturing",
+        "free-form fabrication",
+        "distributed manufacturing",
+        "production logistics",
+        "energy consumption reduction",
+        "carbon footprint reduction",
+        "additive manufacturing processes",
+        "business considerations",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Powder Metallurgy Techniques and Materials"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Distortion in Metal Additive Manufactured Parts",
+      "snippet": "Distortion in Metal Additive Manufactured Parts",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-13-0305-0_24",
+      "_adapter": "crossref",
+      "authors": [
+        "Hemnath Anandan Kumar",
+        "Senthilkumaran Kumaraguru"
+      ],
+      "venue": "3D Printing and Additive Manufacturing Technologies",
+      "publication_date": "2019",
+      "doi": "10.1007/978-981-13-0305-0_24",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Metal Powder Based Additive Manufacturing Technologies—Business Forecast",
+      "snippet": "Metal Powder Based Additive Manufacturing Technologies—Business Forecast",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-13-0305-0_10",
+      "_adapter": "crossref",
+      "authors": [
+        "Vadlamannati Sriram",
+        "Vipin Shukla",
+        "Soumitra Biswas"
+      ],
+      "venue": "3D Printing and Additive Manufacturing Technologies",
+      "publication_date": "2019",
+      "doi": "10.1007/978-981-13-0305-0_10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Laser Metal Deposition of Titanium Parts with Increased Productivity",
+      "snippet": "Laser Metal Deposition of Titanium Parts with Increased Productivity",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-13-0305-0_25",
+      "_adapter": "crossref",
+      "authors": [
+        "Vishnuu Jothi Prakash",
+        "Mauritz Möller",
+        "Julian Weber",
+        "Claus Emmelmann"
+      ],
+      "venue": "3D Printing and Additive Manufacturing Technologies",
+      "publication_date": "2019",
+      "doi": "10.1007/978-981-13-0305-0_25",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Implications of Additive Manufacturing for Spare Parts Inventory",
+      "snippet": "Implications of Additive Manufacturing for Spare Parts Inventory",
+      "full_text": null,
+      "url": "https://doi.org/10.1089/3dp.2015.0035",
+      "_adapter": "crossref",
+      "authors": [
+        "Issariya Sirichakwal",
+        "Brett Conner"
+      ],
+      "venue": "3D Printing and Additive Manufacturing",
+      "publication_date": "2016",
+      "doi": "10.1089/3dp.2015.0035",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of Process Parameters on Mechanical Properties of Solidified PLA Parts Fabricated by 3D Printing Process",
+      "snippet": "Effect of Process Parameters on Mechanical Properties of Solidified PLA Parts Fabricated by 3D Printing Process",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-13-0305-0_9",
+      "_adapter": "crossref",
+      "authors": [
+        "Jagdish Khatwani",
+        "Vineet Srivastava"
+      ],
+      "venue": "3D Printing and Additive Manufacturing Technologies",
+      "publication_date": "2019",
+      "doi": "10.1007/978-981-13-0305-0_9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dissolvable Metal Supports for 3D Direct Metal Printing",
+      "snippet": "Dissolvable Metal Supports for 3D Direct Metal Printing",
+      "full_text": null,
+      "url": "https://doi.org/10.1089/3dp.2016.0013",
+      "_adapter": "crossref",
+      "authors": [
+        "Owen J. Hildreth",
+        "Abdalla R. Nassar",
+        "Kevin R. Chasse",
+        "Timothy W. Simpson"
+      ],
+      "venue": "3D Printing and Additive Manufacturing",
+      "publication_date": "2016",
+      "doi": "10.1089/3dp.2016.0013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Review on Status of Research in Metal Additive Manufacturing",
+      "snippet": "A Review on Status of Research in Metal Additive Manufacturing",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-10-0812-2_8",
+      "_adapter": "crossref",
+      "authors": [
+        "Ganesa Balamurugan Kannan",
+        "Dinesh Kumar Rajendran"
+      ],
+      "venue": "Advances in 3D Printing &amp; Additive Manufacturing Technologies",
+      "publication_date": "2017",
+      "doi": "10.1007/978-981-10-0812-2_8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Stress Flow Guided Non-Planar Print Trajectory Optimization for Additive Manufacturing of Anisotropic Polymers",
+      "snippet": "When manufacturing parts using material extrusion additive manufacturing and anisotropic polymers, the mechanical properties of a manufactured component are strongly dependent on the print trajectory orientation. We conduct non-planar slicing and optimize the print trajectories to maximize the alignment between the material deposition direction and the stress flow induced by a predefined load case. The trajectory optimization framework considers manufacturability constraints in the form of uniform layer height and line spacing. We demonstrate the method by manufacturing a load bearing mechanic",
+      "full_text": "When manufacturing parts using material extrusion additive manufacturing and anisotropic polymers, the mechanical properties of a manufactured component are strongly dependent on the print trajectory orientation. We conduct non-planar slicing and optimize the print trajectories to maximize the alignment between the material deposition direction and the stress flow induced by a predefined load case. The trajectory optimization framework considers manufacturability constraints in the form of uniform layer height and line spacing. We demonstrate the method by manufacturing a load bearing mechanical bracket using a 5-axis 3D printer and a liquid crystal polymer material. The failure strength and stiffness of the optimized bracket are improved by a factor of 44 and 6 respectively when compared with conventional printing.",
+      "url": "https://arxiv.org/abs/2301.04999v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xavier Guidetti",
+        "Efe C. Balta",
+        "Yannick Nagel",
+        "Hang Yin",
+        "Alisa Rupenyan",
+        "John Lygeros"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-12",
+      "doi": "10.1016/j.addma.2023.103628",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.04999v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Grain refinement of stainless steel in ultrasound-assisted additive manufacturing",
+      "snippet": "Metals and alloys fabricated by fusion-based additive manufacturing (AM), or 3D printing, undergo complex dynamics of melting and solidification, presenting challenges to the effective control of grain structure. Herein, we report on the use of high-intensity ultrasound that controls the process of solidification during AM of 316L stainless steel. We find that the use of ultrasound favours the columnar-to-equiaxed transition, promoting the formation of fine equiaxed grains with random crystallographic texture. Moreover, the use of ultrasound increases the number density of grains from 305 mm-2",
+      "full_text": "Metals and alloys fabricated by fusion-based additive manufacturing (AM), or 3D printing, undergo complex dynamics of melting and solidification, presenting challenges to the effective control of grain structure. Herein, we report on the use of high-intensity ultrasound that controls the process of solidification during AM of 316L stainless steel. We find that the use of ultrasound favours the columnar-to-equiaxed transition, promoting the formation of fine equiaxed grains with random crystallographic texture. Moreover, the use of ultrasound increases the number density of grains from 305 mm-2 to 2748 mm-2 despite an associated decrease in cooling rate and temperature gradient in the melt pool during AM. Our assessment of the relationship between grain size and cooling rate indicates that the formation of crystallites during AM is enhanced by ultrasound. Furthermore, the use of ultrasound increases the amount of constitutional supercooling during solidification by lowering the temperature gradient in the bulk of the melt pool, thus creating an environment that favours nucleation, growth, and survival of grains. This new understanding provides opportunities to better exploit ultrasound to control grain structure in AM-fabricated metal products.",
+      "url": "https://arxiv.org/abs/2008.04485v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. J. Todaro",
+        "M. A. Easton",
+        "D. Qiu",
+        "M. Brandt",
+        "D. H. StJohn",
+        "M. Qian"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-11",
+      "doi": "10.1016/j.addma.2020.101632",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.04485v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Force Controlled Printing for Material Extrusion Additive Manufacturing",
+      "snippet": "In material extrusion additive manufacturing, the extrusion process is commonly controlled in a feed-forward fashion. The amount of material to be extruded at each printing location is pre-computed by a planning software. This approach is inherently unable to adapt the extrusion to external and unexpected disturbances, and the quality of the results strongly depends on a number of modeling and tuning parameters. To overcome these limitations, we propose the first framework for Force Controlled Printing for material extrusion additive manufacturing. We utilize a custom-built extruder to measure",
+      "full_text": "In material extrusion additive manufacturing, the extrusion process is commonly controlled in a feed-forward fashion. The amount of material to be extruded at each printing location is pre-computed by a planning software. This approach is inherently unable to adapt the extrusion to external and unexpected disturbances, and the quality of the results strongly depends on a number of modeling and tuning parameters. To overcome these limitations, we propose the first framework for Force Controlled Printing for material extrusion additive manufacturing. We utilize a custom-built extruder to measure the extrusion force in real time, and use this quantity as feedback to continuously control the material flow in closed-loop. We demonstrate the existence of a strong correlation between extrusion force and line width, which we exploit to deposit lines of desired width in a width range of 33 % up to 233 % of the nozzle diameter. We also show how Force Controlled Printing outperforms conventional feed-forward extrusion in print quality and disturbance rejection, while requiring little tuning and automatically adapting to changes in the hardware settings. With no adaptation, Force Controlled Printing can deposit lines of desired width under severe disturbances in bed leveling, such as at layer heights ranging between 20 % and 200 % of the nominal height.",
+      "url": "https://arxiv.org/abs/2403.16042v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xavier Guidetti",
+        "Nathan Mingard",
+        "Raul Cruz-Oliver",
+        "Yannick Nagel",
+        "Marvin Rueppel",
+        "Alisa Rupenyan",
+        "Efe C. Balta",
+        "John Lygeros"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.16042v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Additive Manufacturing of Fibrous Sound Absorbers",
+      "snippet": "We investigate the possibility of additively manufacturing fibrous sound absorbers using fused deposition modeling. Two methods for 3D printing fibers are proposed. The fiber bridging method involves extruding the filament between two points with no underlying supports. The extrude-and-pull method involves extruding a filament droplet before pulling away the extruder rapidly to generate thin fibers. Both methods can produce fibers with aspect ratios greater than 100. Optical microscopy is used to investigate the effect of various printing parameters on the fiber characteristics. The sound abso",
+      "full_text": "We investigate the possibility of additively manufacturing fibrous sound absorbers using fused deposition modeling. Two methods for 3D printing fibers are proposed. The fiber bridging method involves extruding the filament between two points with no underlying supports. The extrude-and-pull method involves extruding a filament droplet before pulling away the extruder rapidly to generate thin fibers. Both methods can produce fibers with aspect ratios greater than 100. Optical microscopy is used to investigate the effect of various printing parameters on the fiber characteristics. The sound absorption coefficient of samples printed using the two techniques are measured using a two-microphone normal incidence impedance tube setup. Effects of printing parameters and fiber density variables are experimentally studied. The experimental studies are supported by the Johnson-Champoux-Allard semi-empirical analytical model informed using an inverse characterization approach. The analytical model is then utilized to understand the effect of fiber parameters on the acoustical transport parameters. It is observed that the two methods result in individual fibers with distinct characteristics. On average, the fiber bridging method results in thicker fibers, which results in comparatively higher sound absorption. However, the extrude-and-pull method results in fibers with hair-like characteristics (thick base with progressively decreasing thickness) and one may easily incorporate it within existing additive manufacturing routines to add fibers to a base surface, thus opening up a new route towards fiber-enhanced multifunctional structures.",
+      "url": "https://arxiv.org/abs/2101.05114v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "William Johnston",
+        "Bhisham Sharma"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-01-13",
+      "doi": "10.1016/j.addma.2021.101984",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2101.05114v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A gravity-independent powder-based additive manufacturing process tailored for space applications",
+      "snippet": "The future of space exploration missions will rely on technologies increasing their endurance and self-sufficiency, including for manufacturing objects on-demand. We propose a process for handling and additively manufacturing powders that functions independently of the gravitational environment and with no restriction on feedstock powder flowability. Based on a specific sequence of boundary loads applied to the granular packing, powder is transported to the printing zone, homogenized and put under compression to increase the density of the final part. The powder deposition process is validated",
+      "full_text": "The future of space exploration missions will rely on technologies increasing their endurance and self-sufficiency, including for manufacturing objects on-demand. We propose a process for handling and additively manufacturing powders that functions independently of the gravitational environment and with no restriction on feedstock powder flowability. Based on a specific sequence of boundary loads applied to the granular packing, powder is transported to the printing zone, homogenized and put under compression to increase the density of the final part. The powder deposition process is validated by simulations that show the homogeneity and density of deposition to be insensitive to gravity and cohesion forces within the DEM model. We further provide an experimental proof of concept of the process by successfully 3D printing parts on-ground and in weightlessness, on parabolic flight. Powders exhibiting high and low flowability are used as model feedstock material to demonstrate the versatility of the process, opening the way for additive manufacturing of recycled material.",
+      "url": "https://arxiv.org/abs/2102.09815v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Olfa D'Angelo",
+        "Felix Kuthe",
+        "Szu-Jia Liu",
+        "Raphael Wiedey",
+        "Joe M. Bennett",
+        "Martina Meisnar",
+        "Andrew Barnes",
+        "W. Till Kranz",
+        "Thomas Voigtmann",
+        "Andreas Meyer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-02-19",
+      "doi": "10.1016/j.addma.2021.102349",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2102.09815v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Spatiotemporal Graph Transformer for 3D Neighborhood Interaction and Quality Prediction in Metal Additive Manufacturing",
+      "snippet": "Metal additive manufacturing enables the fabrication of complex parts, but achieving consistent build quality remains challenging due to interactions induced by repeated layer-wise melting, solidification, and reheating across the 3D build. Advanced sensing provide a great opportunity to collect rich observations of the actual manufacturing process for real-time quality monitoring and control. Yet, existing methods often have limited ability to represent multi-layer interactions and quantify their contributions to quality. In this paper, we develop a novel spatiotemporal graph transformer for ",
+      "full_text": "Metal additive manufacturing enables the fabrication of complex parts, but achieving consistent build quality remains challenging due to interactions induced by repeated layer-wise melting, solidification, and reheating across the 3D build. Advanced sensing provide a great opportunity to collect rich observations of the actual manufacturing process for real-time quality monitoring and control. Yet, existing methods often have limited ability to represent multi-layer interactions and quantify their contributions to quality. In this paper, we develop a novel spatiotemporal graph transformer for modeling 3D neighborhood interactions and learn their effects on build quality in metal additive manufacturing. Specifically, we first introduce a weighted network representation of the manufacturing process, where fusing locations are modeled as nodes, and their spatial- and process-dependent relationships are encoded as edge weights. This representation also enables the integration of multimodal data (e.g., geometric design, process settings, and in-situ sensing data) into a unified structure for downstream learning tasks. Building on this network, we further design a dual-attention graph transformer that captures both within-node feature dependencies and cross-node neighborhood interactions for quality representation learning. Experimental results show that the proposed framework significantly outperforms image-based, sequence-based, and graph-based models in characterizing process-quality relationships. More importantly, the incorporation of cross-layer interactions is critical for improving quality prediction performance. This framework is broadly applicable to other tasks involving network modeling and graph-based representation learning.",
+      "url": "https://arxiv.org/abs/2606.10227v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Joyce Karen Pelaez",
+        "Siqi Zhang",
+        "Hoo Sang Ko"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-06-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.10227v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unsupervised Learning of Part Similarity for Goal-Guided Accelerated Experiment Design in Metal Additive Manufacturing",
+      "snippet": "Metal additive manufacturing is gaining broad interest and increased use in the industrial and academic fields. However, the quantification and commercialization of standard parts usually require extensive experiments and expensive post-characterization, which impedes the rapid development and adaptation of metal AM technologies. In this work, a similarity-based acceleration (S-acceleration) method for design of experiments is developed to reduce the time and costs associated with unveiling process-property (porosity defects) relationships during manufacturing. With S-acceleration, part semant",
+      "full_text": "Metal additive manufacturing is gaining broad interest and increased use in the industrial and academic fields. However, the quantification and commercialization of standard parts usually require extensive experiments and expensive post-characterization, which impedes the rapid development and adaptation of metal AM technologies. In this work, a similarity-based acceleration (S-acceleration) method for design of experiments is developed to reduce the time and costs associated with unveiling process-property (porosity defects) relationships during manufacturing. With S-acceleration, part semantic features from machine-setting parameters and physics-effects informed characteristics are explored for measuring mutual part similarities. A user-defined simplification rate of experiments is proposed to purposely remove redundant parts before conducting experiments printing without sacrificing information gain as original full factorial experiment design. This S-acceleration design of experiments is demonstrated on a Concept Laser M2 machine for the experimental plan of modeling relationships between process parameters and part porosity defects. The printed part has 2 mm diameter by 4 mm tall pin geometry considering variations in build location and orientation, laser settings and powder feedstock are held constant. In total, 242 parts are measured to create a ground truth data set of porosity levels by using X-ray tomography microscopy. The S-acceleration method is assessed for performance considering 40%, 50%, and 60% of user-defined experiment simplification rates. The repeated experiments are removed without ignoring the minority experiments outlier, assuring a similar process-property relation in the original experiment plan. The experiment number is significantly reduced based on part similarity with minimal compromise of model accuracy and obtained knowledge.",
+      "url": "https://arxiv.org/abs/2308.01524v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rui Liu",
+        "Sen Liu",
+        "Xiaoli Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-08-03",
+      "doi": "10.55092/am20240006",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2308.01524v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3D printing for astronomical mirrors",
+      "snippet": "3D printing, also called additive manufacturing, offers a new vision for optical fabrication in term of achievable optical quality and reduction of weight and cost. In this paper we describe two different ways to use this technique in the fabrication process. The first method makes use of 3D printing in the fabrication of warping harnesses for stress polishing, and we apply that to the fabrication of the WFIRST coronagraph off axis parabolas. The second method considers a proof of concept for 3D printing of lightweight X-Ray mirrors, targeting the next generation of X-rays telescopes. Stress p",
+      "full_text": "3D printing, also called additive manufacturing, offers a new vision for optical fabrication in term of achievable optical quality and reduction of weight and cost. In this paper we describe two different ways to use this technique in the fabrication process. The first method makes use of 3D printing in the fabrication of warping harnesses for stress polishing, and we apply that to the fabrication of the WFIRST coronagraph off axis parabolas. The second method considers a proof of concept for 3D printing of lightweight X-Ray mirrors, targeting the next generation of X-rays telescopes. Stress polishing is well suited for the fabrication of the high quality off axis parabolas required by the coronagraph to image exoplanets.. Here we describe a new design of warping harness which can generate astigmatism and coma with only one actuator. The idea is to incorporate 3D printing in the manufacturing of the warping harness. The method depicted in this paper demonstrates that we reach the tight precision required at the mirrors surface. Moreover the error introduced by the warping harness fabricated by 3D printing does not impact the final error budget. Concerning the proof of concept project, we investigate 3D printing towards lightweight X-ray mirrors. We present the surface metrology of test samples fabricated by stereo lithography (SLA) and Selective Laser Sintering (SLS) with different materials. The lightweighting of the samples is composed of a series of arches. By complementing 3D printing with finite element analysis topology optimization we can simulate a specific optimum shape for the given input parameters and external boundary conditions. The next set of prototypes is designed taking to account the calculation of topology optimisation.",
+      "url": "https://arxiv.org/abs/2011.01000v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Melanie Roulet",
+        "Carolyn Atkins",
+        "Emmanuel Hugot",
+        "Sabri Lemared",
+        "Simona Lombardo",
+        "Marc Ferrari"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-02",
+      "doi": "10.1117/12.2306836",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.01000v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:29+0100",
@@ -2211,5 +3021,53 @@
       "close"
     ],
     "captured_at": "2026-12-08T06:41:02Z"
+  },
+  "second": {
+    "query": "Additive Manufacturing and 3D Printing Technologies metal parts close",
+    "head": "Additive Manufacturing and 3D Printing Technologies",
+    "source": "term",
+    "facet": [
+      "metal",
+      "parts",
+      "close"
+    ],
+    "long_forms": {},
+    "term": "Additive Manufacturing and 3D Printing Technologies",
+    "candidates": [
+      "additive manufacturing",
+      "Additive Manufacturing Materials and Processes",
+      "biocompatibility",
+      "metal additive manufacturing",
+      "patient-specific implants",
+      "stress shielding",
+      "4D printing",
+      "Additive Manufacturing and 3D Printing Technologies",
+      "additive manufacturing process parameters",
+      "alloys",
+      "artificial intelligence",
+      "biodegradability",
+      "biomedical applications",
+      "bone regeneration",
+      "Cellular and Composite Structures",
+      "ceramics",
+      "composite materials",
+      "corrosion resistance",
+      "engineering applications",
+      "fracture fixation",
+      "Innovations in Concrete and Construction Materials",
+      "joint replacement",
+      "metal implants",
+      "near-net-shape parts",
+      "Orthopaedic implants and arthroplasty",
+      "orthopedic implants",
+      "orthopedic surgery",
+      "osseointegration",
+      "personalized medicine",
+      "polymers",
+      "regulatory challenges",
+      "spinal fusion"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:28:50Z"
   }
 }

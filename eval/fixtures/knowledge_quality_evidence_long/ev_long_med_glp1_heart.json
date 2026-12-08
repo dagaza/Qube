@@ -54,6 +54,16 @@
       "europe_pmc": "GLP-1 weekly injections reduce heart attacks diabetes",
       "crossref": "GLP-1 weekly injections reduce heart attacks diabetes",
       "arxiv": "GLP-1 weekly injections reduce heart attacks diabetes"
+    },
+    "second": {
+      "pubmed": "GLP-1 receptor agonists",
+      "cdc": "GLP-1 receptor agonists",
+      "clinicaltrials_gov": "GLP-1 receptor agonists",
+      "openfda": "GLP-1 receptor agonists",
+      "openalex": "GLP-1 receptor agonists",
+      "europe_pmc": "GLP-1 receptor agonists",
+      "crossref": "GLP-1 receptor agonists",
+      "arxiv": "GLP-1 receptor agonists"
     }
   },
   "routes": {
@@ -131,6 +141,31 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -163,6 +198,16 @@
       "europe_pmc": 320.4,
       "crossref": 2217.5,
       "arxiv": 627.8
+    },
+    "second": {
+      "pubmed": 1273.1,
+      "cdc": 777.5,
+      "clinicaltrials_gov": 297.7,
+      "openfda": 1074.6,
+      "openalex": 1270.0,
+      "europe_pmc": 18954.9,
+      "crossref": 4385.9,
+      "arxiv": 453.9
     }
   },
   "adapters_skipped_no_key": {
@@ -173,6 +218,9 @@
       "nice"
     ],
     "topic": [
+      "nice"
+    ],
+    "second": [
       "nice"
     ]
   },
@@ -1903,6 +1951,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2608,6 +2661,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2749,6 +2808,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -3815,6 +3880,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -4614,6 +4684,1762 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Mapping the GLP-1 receptor agonist-female reproductive endocrinology research landscape: a bibliometric analysis of emerging trends and translational frontiers.",
+      "snippet": "GLP-1 receptor agonists (GLP-1RAs) have rapidly expanded from diabetes and obesity care into female reproductive endocrinology, including polycystic ovary syndrome (PCOS), infertility, assisted reproduction, pregnancy safety, and endometrial protection. However, the global research structure, conceptual evolution, and translational maturity of this field remain unmapped. We performed a bibliometric and science mapping analysis of GLP-1RA-related publications in female reproductive endocrinology, indexed in the Web of Science Core Collection and Scopus, from 2006 to May 2026. After deduplicatio",
+      "full_text": "GLP-1 receptor agonists (GLP-1RAs) have rapidly expanded from diabetes and obesity care into female reproductive endocrinology, including polycystic ovary syndrome (PCOS), infertility, assisted reproduction, pregnancy safety, and endometrial protection. However, the global research structure, conceptual evolution, and translational maturity of this field remain unmapped. We performed a bibliometric and science mapping analysis of GLP-1RA-related publications in female reproductive endocrinology, indexed in the Web of Science Core Collection and Scopus, from 2006 to May 2026. After deduplication and relevance refinement, we constructed a two-tier dataset comprising a broad contextual dataset of 1,383 records and a core analytical dataset of 585 records. Using R-bibliometrix and VOSviewer, we analyzed publication growth, bibliometric performance, country and institutional productivity, journal distribution, author productivity, co-authorship networks, keyword co-occurrence, thematic mapping, and thematic evolution. Translational frontiers were interpreted across four prespecified domains: PCOS and metabolic-reproductive outcomes; infertility and assisted reproduction; pregnancy and periconceptional safety; and endometrial protection. Publication output increased by 27.1% per year from 2010 to 2025, with most core publications appearing during 2021-2026. The literature was concentrated in 28 Bradford-core journals, with the United States and China leading by volume. Thematic evolution showed a marked pharmacological transition: semaglutide rose from no author-keyword mentions before 2021 to 37 mentions during 2021-2026, while tirzepatide emerged after 2023. PCOS, obesity, insulin resistance, and metformin formed the mature conceptual core, whereas semaglutide, tirzepatide, in vitro fertilization, pregnancy outcomes, congenital malformations, and endometrial cancer emerged as new research fronts. Domain-level interpretation indicated that PCOS-related metabolic outcomes were the most mature evidence area. In contrast, IVF outcomes, live birth, periconceptional safety, offspring follow-up, and endometrial protection remained comparatively underdeveloped. GLP-1RA research in female reproductive endocrinology has entered a high-growth phase in which bibliometric activity is advancing faster than clinical reproductive evidence. Future research should prioritize adequately powered trials of ovulation, fertility, IVF, and live-birth outcomes; prospective pregnancy and offspring safety registries; and mechanistic studies that clarify the ovarian, endometrial, and placental effects of GLP-1RA exposure. Copyright © 2026 Akşar, Karslı, Civelek, Kızıldemir and Işık Okuyan.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151106/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Akşar, Mustafa",
+        "Karslı, Sezin Eda",
+        "Civelek, Merve",
+        "Kızıldemir, Yusuf Ziya",
+        "Işık Okuyan, Işıl"
+      ],
+      "venue": "Frontiers in endocrinology",
+      "publication_date": "2026",
+      "doi": "10.3389/fendo.2026.1912036",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151106",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cutaneous",
+      "snippet": "Cutaneous",
+      "full_text": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150963/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wang, Bo",
+        "Pretorius, Prieuer"
+      ],
+      "venue": "JAAD case reports",
+      "publication_date": "2027-Jan",
+      "doi": "10.1016/j.jdcr.2026.10.031",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43150963",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Motivations and Experience of GLP-1 Access and Use in Individuals With Eating Disorders in the UK.",
+      "snippet": "Glucagon-like peptide-1 receptor agonists (GLP-1s) are increasingly being prescribed, with little understanding of the impact on those with eating disorders (EDs). The aim of this study was to explore the motivations and experiences of individuals with EDs in accessing and using GLP-1s in the UK. The study included 13 individuals with mixed ED presentations based in the UK who were prescribed and used GLP-1s for weight loss. Individual interviews were conducted online, and data were analysed using reflexive thematic analysis. Participants commented on their pathways to and awareness of GLP-1s,",
+      "full_text": "Glucagon-like peptide-1 receptor agonists (GLP-1s) are increasingly being prescribed, with little understanding of the impact on those with eating disorders (EDs). The aim of this study was to explore the motivations and experiences of individuals with EDs in accessing and using GLP-1s in the UK. The study included 13 individuals with mixed ED presentations based in the UK who were prescribed and used GLP-1s for weight loss. Individual interviews were conducted online, and data were analysed using reflexive thematic analysis. Participants commented on their pathways to and awareness of GLP-1s, which included the cultural normalisation of the medication and a need to seek out online health information and support in the context of stigma, feelings of shame, and an absence of follow-up care. Participants also reflected on the commercialisation of care, including the ease of online prescriptions from some online pharmacies. Participants explained their motivations to start or stop GLP-1s, noting these could shift over time. Finally, participants noted both the risks and benefits of GLP-1s, whether to themselves or to others with an ED. A nuanced approach to GLP-1s in EDs should be adopted. Additional UK-based guidance and regulation around the access and use of GLP-1s in EDs is needed. © 2026 The Author(s). European Eating Disorders Review published by Beat Eating Disorders and John Wiley & Sons Ltd.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150935/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Duffy, Fiona",
+        "Nimbley, Emy",
+        "Pickard, Abigail",
+        "Carroll, Michelle",
+        "Acar, Sukriye",
+        "Bruha, Lauren",
+        "Austin, Amelia",
+        "Sharpe, Helen"
+      ],
+      "venue": "European eating disorders review : the journal of the Eating Disorders Association",
+      "publication_date": "2026-Dec",
+      "doi": "10.1002/erv.70203",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43150935",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Use and informal access to GLP-1 receptor agonists in Switzerland: a national survey.",
+      "snippet": "Use of glucagon-like peptide-1 (GLP-1) receptor agonists for weight management is increasing, but population-level data on uptake and access pathways remain limited. This study investigated prevalence in Switzerland, associated factors, and characteristics of formal, and informal access users. A nationally representative cross-sectional survey of the Swiss population was performed using a probabilistic sampling design with survey weights. Between March and June 2025, 5,818 residents aged ≥ 15 years were surveyed, representing 7.43 million individuals nationally. Self-reported GLP-1 receptor ag",
+      "full_text": "Use of glucagon-like peptide-1 (GLP-1) receptor agonists for weight management is increasing, but population-level data on uptake and access pathways remain limited. This study investigated prevalence in Switzerland, associated factors, and characteristics of formal, and informal access users. A nationally representative cross-sectional survey of the Swiss population was performed using a probabilistic sampling design with survey weights. Between March and June 2025, 5,818 residents aged ≥ 15 years were surveyed, representing 7.43 million individuals nationally. Self-reported GLP-1 receptor agonist use, indications, access pathways, and sociodemographic and weight-related characteristics were collected. Multivariable models estimated national prevalence and identify factors independently associated with use and informal access. In weighted analyses, 2.5% (95% CI 2.1-3.0) of respondents, corresponding to approximately 185,000 individuals nationally, reported GLP-1 receptor agonist use, most commonly semaglutide, primarily for weight loss. Use was independently associated with age, body mass index (BMI) category, and self-reported weight status. Compared with participants reporting normal weight, higher odds were observed among those reporting important overweight (OR 6.94, 95% CI 3.01-16.02) and among those with BMI ≥ 35 kg/m² (OR 8.54, 95% CI 4.34-16.81). Gender was not associated with use. Among users, 7.3% (> 13,500 individuals nationally) reported obtaining medication at least once outside physician-led prescribing pathways or passing it forwards to family and friends. These individuals were younger, more likely to be single and to report normal weight. GLP-1 receptor agonist use in Switzerland is patterned by both BMI and perceived weight. Informal access, particularly among younger adults with lower BMI, warrants clinical and policy attention. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150329/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Buclin, Clement P",
+        "Bonnet, Romain",
+        "Mongin, Denis",
+        "de Marcos, Lola",
+        "Reny, Jean-Luc",
+        "Agoritsas, Thomas",
+        "Courvoisier, Delphine S"
+      ],
+      "venue": "BMC medicine",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s12916-026-05206-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43150329",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dose-Dependent Hepatotoxicity of Semaglutide-Epigallocatechin-3-Gallate Co-Administration in Rats: Biochemical, Histopathological and In Silico Evidence.",
+      "snippet": "Rising obesity and type 2 diabetes have increased the use of GLP-1 receptor agonists such as semaglutide, which are sometimes combined with green tea-based nutraceuticals containing epigallocatechin-3-gallate (EGCG) for weight management. EGCG is a recognized cause of dose-dependent liver injury, yet the hepatic safety of its co-administration with semaglutide has not been evaluated. This study aims to evaluate the hepatotoxic potential of semaglutide-EGCG co-administration in rats, supported by molecular docking. Male Wistar albino rats (n = 6 per group) were allocated to seven groups: normal",
+      "full_text": "Rising obesity and type 2 diabetes have increased the use of GLP-1 receptor agonists such as semaglutide, which are sometimes combined with green tea-based nutraceuticals containing epigallocatechin-3-gallate (EGCG) for weight management. EGCG is a recognized cause of dose-dependent liver injury, yet the hepatic safety of its co-administration with semaglutide has not been evaluated. This study aims to evaluate the hepatotoxic potential of semaglutide-EGCG co-administration in rats, supported by molecular docking. Male Wistar albino rats (n = 6 per group) were allocated to seven groups: normal control, semaglutide, EGCG 50 mg/kg, EGCG 300 mg/kg, semaglutide + EGCG 50 mg/kg, semaglutide + EGCG 300 mg/kg, and paracetamol (1000 mg/kg) as a positive hepatotoxic control. Serum bilirubin, ALT, AST, and ALP were measured in the same animals on Days 1, 14, and 28 (paracetamol group: Day 28 only), and hepatic malondialdehyde (MDA) was measured in liver homogenate on Day 28. Liver histopathology was examined on Day 28. Data are mean ± SEM; each day was analyzed separately by one-way ANOVA with Tukey's post hoc test. EGCG was docked against CYP3A4, cyclophilin D and GLP-1R structures. On Day 1, no serum marker differed among groups. From Day 14, EGCG 300 mg/kg significantly increased serum bilirubin, ALT, AST, and ALP versus normal control (p < 0.001), and on Day 28, it also increased hepatic MDA (p < 0.001), whereas semaglutide alone, EGCG 50 mg/kg, and semaglutide + EGCG 50 mg/kg did not differ from control at any time point. Semaglutide + EGCG 300 mg/kg produced higher serum values than EGCG 300 mg/kg alone on Day 14 (p = 0.008-0.045) and on Day 28 (p ≤ 0.012), with higher hepatic MDA on Day 28 (p < 0.001), and higher values than semaglutide alone (p < 0.001). Histology showed moderate multifocal hepatocellular vacuolar degeneration with inflammatory cell infiltration with EGCG 300 mg/kg and severe injury with the combination, whereas normal control, semaglutide alone and both 50 mg/kg groups showed no abnormality in the animals examined. Docking showed the most favorable EGCG binding to CYP3A4 (-10.2 kcal/mol), followed by cyclophilin D (-9.8) and GLP-1R (-9.4, -8.2). In rats, EGCG caused dose-dependent liver injury, and co-administration with semaglutide at the high EGCG dose produced greater injury than high-dose EGCG alone. The findings call for caution with high-dose green tea extracts rather than indicating risk at ordinary use. Plasma pharmacokinetic and pathway-level data were not generated, so the mechanism remains unconfirmed; future studies combining pharmacokinetics, expanded antioxidant and inflammatory markers, and mechanistic assays are needed. © 2026 John Wiley & Sons Ltd.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149514/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Pawar, Vaishnavi",
+        "Kature, Dattatraya",
+        "Kukade, Vikesh",
+        "Patil, Rajendra"
+      ],
+      "venue": "Journal of applied toxicology : JAT",
+      "publication_date": "2026-Dec",
+      "doi": "10.1002/jat.70530",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43149514",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alzheimer's disease drug repurposing using decentralised electronic health records: a one-shot lossless algorithm for federated target trial emulation (LATTE) and a multisite observational study.",
+      "snippet": "Target trial emulation (TTE) provides a rigorous framework for estimating causal effects from observational real-world data by mimicking key design elements of randomised controlled trials. However, stringent eligibility criteria often yield small analytical cohorts even within large data networks, motivating the need to combine data across health systems. Traditional pooled analyses are frequently constrained by privacy, governance, and technical barriers, particularly for causal inference in non-randomised settings. We aimed to develop and validate a lossless federated framework for multisit",
+      "full_text": "Target trial emulation (TTE) provides a rigorous framework for estimating causal effects from observational real-world data by mimicking key design elements of randomised controlled trials. However, stringent eligibility criteria often yield small analytical cohorts even within large data networks, motivating the need to combine data across health systems. Traditional pooled analyses are frequently constrained by privacy, governance, and technical barriers, particularly for causal inference in non-randomised settings. We aimed to develop and validate a lossless federated framework for multisite TTE and to apply it to identify potential drug-repurposing candidates for preventing progression from mild cognitive impairment to Alzheimer's disease and related dementias (ADRD). We developed a one-shot lossless algorithm for target trial emulation (LATTE), a federated framework that enables collaborative TTE across distributed health systems without sharing individual-level data. LATTE combines site-specific propensity score stratification with conditional generalised linear models to produce treatment effect estimates that are mathematically identical (ie, lossless) to those from pooled analyses in a single round of communication (ie, one-shot). The framework can incorporate negative control outcomes for empirical calibration. We applied LATTE to a multisite drug repurposing study for ADRD using electronic health record data from four large health systems (INSIGHT Clinical Research Network [New York, NY, USA], OneFlorida+ Clinical Research Network [Gainesville, FL, USA], University of Pennsylvania Health System [Philadelphia, PA, USA], and Yale New Haven Health System [New Haven, CT, USA]). After applying a prespecified TTE protocol, 116 686 patients with mild cognitive impairment were included and 167 commonly used drugs were evaluated. In a controlled validation experiment, LATTE produced effect estimates and confidence intervals that were identical to those from pooled individual-level analyses, supporting its lossless property. In the ADRD application, several medication classes were associated with a lower risk of progression from mild cognitive impairment to dementia, including glucagon-like peptide-1 receptor agonists (adjusted risk ratio 0·46 [95% CI 0·27-0·80]), amlodipine (0·85 [0·75-0·96]), methylprednisolone (0·42 [0·24-0·73]), gabapentin (0·54 [0·34-0·85]), and omeprazole (0·63 [0·44-0·91]). Key signals were robust across sensitivity analyses and replicated in an independent health system. LATTE enables rigorous, scalable, and bias-calibrated TTE across data networks. In dementia prevention, LATTE highlighted existing drug classes that might warrant prioritisation for mechanistic studies and prospective trials in patients with mild cognitive impairment. More broadly, by uniting causal inference, federated computation, and empirical calibration, LATTE could advance real-world evidence generation for regulatory and clinical decision making and support continuous safety and effectiveness monitoring. US National Institutes of Health and Patient-Centered Outcomes Research Institute. Copyright © 2026 The Author(s). Published by Elsevier Ltd.. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149471/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Lu",
+        "Wu, Qiong",
+        "Lu, Yiwen",
+        "O'Brien, Kyra S",
+        "Zhang, Bingyu",
+        "Zhou, Ting",
+        "Tong, Jiayi",
+        "Zhang, Dazheng",
+        "Lei, Yuqing",
+        "Tang, Huilin",
+        "Li, Haoyang",
+        "Xu, Zhenxing",
+        "Huang, Yu",
+        "Hu, Yu",
+        "Zhou, Yujia",
+        "Lin, Fongci",
+        "Hong, Na",
+        "Jiang, Ying",
+        "Wang, Fei",
+        "Bian, Jiang",
+        "Xu, Hua",
+        "Chen, Yong",
+        "Williamson, Jeff D",
+        "Wolk, David A",
+        "Lu, Yun",
+        "Asch, David A",
+        "Chen, Yong"
+      ],
+      "venue": "The Lancet. Digital health",
+      "publication_date": "2027-Sep",
+      "doi": "10.1016/j.landig.2026.101034",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43149471",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 receptor agonists in schizophrenia spectrum disorders: data checks before clinical translation.",
+      "snippet": "GLP-1 receptor agonists in schizophrenia spectrum disorders: data checks before clinical translation.",
+      "full_text": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148346/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Cotrik, Ervin",
+        "da Silva, Antônio Geraldo"
+      ],
+      "venue": "European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1016/j.euroneuro.2026.113916",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43148346",
+      "publication_types": [
+        "Letter"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exercise-induced gut microbiota remodeling and incretin signaling: An epigenetic framework linking physical activity to metabolic health.",
+      "snippet": "Physical exercise, the gut microbiota, and incretin hormone signaling are each established regulators of metabolic homeostasis, yet their integration into a single mechanistic framework remains largely unexplored. Evidence from mainly animal and cell-based studies indicates that exercise can reshape the composition of the gut microbiota, and that microbial metabolites, including short-chain fatty acids (SCFAs) and bile acids, can stimulate secretion of glucagon-like peptide-1 (GLP-1), an incretin hormone that regulates postprandial glucose, satiety, and energy balance, from enteroendocrine L-c",
+      "full_text": "Physical exercise, the gut microbiota, and incretin hormone signaling are each established regulators of metabolic homeostasis, yet their integration into a single mechanistic framework remains largely unexplored. Evidence from mainly animal and cell-based studies indicates that exercise can reshape the composition of the gut microbiota, and that microbial metabolites, including short-chain fatty acids (SCFAs) and bile acids, can stimulate secretion of glucagon-like peptide-1 (GLP-1), an incretin hormone that regulates postprandial glucose, satiety, and energy balance, from enteroendocrine L-cells through GPR41/GPR43 and the bile acid receptor TGR5. In one exercise-intervention mouse study, the exercise-induced rise in circulating GLP-1 depended on the gut microbiota; which receptors mediate that response has not been tested. In parallel, exercise-induced myokines, including interleukin-6 (IL-6) and irisin, may influence GLP-1 and β-cell function, although the findings are model dependent and partly contradictory. Separately, butyrate acts as a histone deacetylase (HDAC) inhibitor in muscle cell and rodent models, typically at exposures well above those expected in peripheral blood, and both GLP-1 receptor signaling and acute exercise are associated with DNA methylation changes in different tissues. This review organizes these observations into a hypothesis-generating Exercise-Microbiota-Incretin-Epigenome framework and grades the evidence for each link as directly demonstrated, indirectly supported, or hypothetical. Convergence of the epigenetic routes on shared muscle loci, particularly PGC-1α, is presented as a prediction of the framework rather than an established mechanism, because the supporting data come from different tissues and loci. We discuss implications for exercise prescription and for response variability to GLP-1/GIP receptor agonists, and outline priority directions for human mechanistic and multi-omics research. Copyright © 2026. Published by Elsevier Inc.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148306/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Mbydeen, Mohammad",
+        "Saleh, Mohammed Yakdhan",
+        "Saleh, Ahmed Yakdhan",
+        "Khasanov, Oybek",
+        "Oqboyev, Zairullo",
+        "Al Hiali, Taha",
+        "Mohamed, Ali Falah"
+      ],
+      "venue": "Biochemical and biophysical research communications",
+      "publication_date": "2026-Dec",
+      "doi": "10.1016/j.bbrc.2026.155005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43148306",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prescription Monitoring Program: Prescription Dispensations",
+      "snippet": "This dataset provides the prescription count for controlled substances, non-controlled substances, opioids, benzodiazepine, stimulant, gabapentin, & naloxone dispensations in the state. It only includes dispensations to CT residents reported to the CT Prescription Monitoring & Reporting System (CPMRS). \n\nControlled substances are those that have been categorized as schedule II - V.\n\nOpioid Agonists are generally used to treat moderate to severe pain typically associated with injury, surgery, or various health conditions.\n\nOpioid partial agonists bind to opioid receptor sites and works slowly i",
+      "full_text": "This dataset provides the prescription count for controlled substances, non-controlled substances, opioids, benzodiazepine, stimulant, gabapentin, & naloxone dispensations in the state. It only includes dispensations to CT residents reported to the CT Prescription Monitoring & Reporting System (CPMRS). \n\nControlled substances are those that have been categorized as schedule II - V.\n\nOpioid Agonists are generally used to treat moderate to severe pain typically associated with injury, surgery, or various health conditions.\n\nOpioid partial agonists bind to opioid receptor sites and works slowly in the body to help prevent withdrawals and reduce cravings for opioid drugs. Opiate partial agonists are used to treat opioid use disorder. Prescription opioid partial agonists include buprenorphine, butorphanol, and pentazocine.\n\nBenzodiazepines slow down the central nervous system, and often used to relieve anxiety and muscle spasms, as well as reduce seizures.\n\nStimulants increase alertness and energy, enhancing focus. Stimulants are commonly used to treat attention-deficit hyperactivity disorders (ADHD).\n\nGabapentin is an anticonvulsant or antiepileptic drug, used to treat seizures and relieve pain.\n\nNaloxone is used to quickly reverse an opioid overdose. Naloxone is an opioid antagonist, and works by attaching to opioid receptors, to reverse and block the effects of other opioids.",
+      "url": "https://data.cdc.gov/d/iqsu-irmt",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-01",
+      "document_type": "government_publication",
+      "dataset_id": "iqsu-irmt",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of GABA receptor ligands in experimental spina bifida occulta",
+      "snippet": "Background\n          The pathophysiology behind spina bifida and other neural tube defects (NTDs) is unclear. Folic acid is one variable, but other factors remain. Studies suggest that substances active at the GABA receptor may produce NTDs. To test this hypothesis pregnant rats were exposed to either the GABA a agonist muscimol (1, 2 or 4 mg/kg), the GABA a antagonist bicuculline (.5, 1, or 2 mg/kg), the GABA b agonist baclofen (15, 30, 60 mg/kg), or the GABA b antagonist hydroxysaclofen (1, 3, or 5 mg/kg) during neural tube formation. Normal saline was used as a control and valproic acid (60",
+      "full_text": "Background\n          The pathophysiology behind spina bifida and other neural tube defects (NTDs) is unclear. Folic acid is one variable, but other factors remain. Studies suggest that substances active at the GABA receptor may produce NTDs. To test this hypothesis pregnant rats were exposed to either the GABA a agonist muscimol (1, 2 or 4 mg/kg), the GABA a antagonist bicuculline (.5, 1, or 2 mg/kg), the GABA b agonist baclofen (15, 30, 60 mg/kg), or the GABA b antagonist hydroxysaclofen (1, 3, or 5 mg/kg) during neural tube formation. Normal saline was used as a control and valproic acid (600 mg/kg) as a positive control. The embryos were analyzed for the presence of a spina bifida like NTD.\n        \n        \n          Results\n          After drug administration the pregnancies were allowed to proceed to the 21st day of gestation. Then embryos were removed and skeletons staining and cleared. Vertebral arch closure was measured. Results indicate that the GABAa receptor agonist muscimol, the GABAa receptor antagonist bicuculline, and the GABAb agonist baclofen produced NTDs characterized by widening of the vertebral arch. Oppositely the GABAb antagonist hydroxysaclofen produced narrowing of the vertebral arches.\n        \n        \n          Conclusions\n          The findings indicate that GABA a or b ligands are capable of altering neural formation. GABA may play a greater than appreciated role in neural tube formation and may be important in NTDs. The narrowing of the vertebral arch produced by the GABA b antagonist hydroxysalcofen suggests that GABA b receptor may play an undefined role in neural tube closure that differs from the GABA a receptor.",
+      "url": "https://data.cdc.gov/d/rybf-rvbe",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "rybf-rvbe",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dispensed Prescriptions",
+      "snippet": "This dataset provides the prescription count for controlled substances, non-controlled substances, opioids, benzodiazepine, stimulant, gabapentin, & naloxone dispensations in the state. It only includes dispensations to CT residents reported to the CT Prescription Monitoring & Reporting System (CPMRS). \n\nOpiate Agonists \n\nOpiate partial agonists bind to opioid receptor sites and works slowly in the body to help prevent withdrawals and reduce cravings for opioid drugs. Opiate partial agonists are used to treat opioid use disorder. Prescription opioid partial agonists include buprenorphine, buto",
+      "full_text": "This dataset provides the prescription count for controlled substances, non-controlled substances, opioids, benzodiazepine, stimulant, gabapentin, & naloxone dispensations in the state. It only includes dispensations to CT residents reported to the CT Prescription Monitoring & Reporting System (CPMRS). \n\nOpiate Agonists \n\nOpiate partial agonists bind to opioid receptor sites and works slowly in the body to help prevent withdrawals and reduce cravings for opioid drugs. Opiate partial agonists are used to treat opioid use disorder. Prescription opioid partial agonists include buprenorphine, butorphanol, and pentazocine.\n\nBenzodiazepines slow down the central nervous system, and often used to relieve anxiety and muscle spasms, as well as reduce seizures.\n\nStimulants increase alertness and energy, enhancing focus. Stimulants are commonly used to treat attention-deficit hyperactivity disorders (ADHD).\n\nGabapentin is an anticonvulsant or antiepileptic drug, used to treat seizures and relieve pain.\n\nNaloxone is used to quickly reverse an opioid overdose. Naloxone is an opioid antagonist, and works by attaching to opioid receptors, to reverse and block the effects of other opioids.",
+      "url": "https://data.cdc.gov/d/k37m-fuxq",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-01",
+      "document_type": "government_publication",
+      "dataset_id": "k37m-fuxq",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Benzodiazepine, Opioid Agonist, & Stimulant Prescription Dispensations",
+      "snippet": "This dataset provides the prescription count for controlled substances, non-controlled substances, opioids, benzodiazepine, stimulant, gabapentin, & naloxone dispensations in the state. It only includes dispensations to CT residents reported to the CT Prescription Monitoring & Reporting System (CPMRS). \n\nControlled substances are those that have been categorized as schedule II - V.\n\nOpiate Agonists \n\nOpiate partial agonists bind to opioid receptor sites and works slowly in the body to help prevent withdrawals and reduce cravings for opioid drugs. Opiate partial agonists are used to treat opioi",
+      "full_text": "This dataset provides the prescription count for controlled substances, non-controlled substances, opioids, benzodiazepine, stimulant, gabapentin, & naloxone dispensations in the state. It only includes dispensations to CT residents reported to the CT Prescription Monitoring & Reporting System (CPMRS). \n\nControlled substances are those that have been categorized as schedule II - V.\n\nOpiate Agonists \n\nOpiate partial agonists bind to opioid receptor sites and works slowly in the body to help prevent withdrawals and reduce cravings for opioid drugs. Opiate partial agonists are used to treat opioid use disorder. Prescription opioid partial agonists include buprenorphine, butorphanol, and pentazocine.\n\nBenzodiazepines slow down the central nervous system, and often used to relieve anxiety and muscle spasms, as well as reduce seizures.\n\nStimulants increase alertness and energy, enhancing focus. Stimulants are commonly used to treat attention-deficit hyperactivity disorders (ADHD).\n\nGabapentin is an anticonvulsant or antiepileptic drug, used to treat seizures and relieve pain.\n\nNaloxone is used to quickly reverse an opioid overdose. Naloxone is an opioid antagonist, and works by attaching to opioid receptors, to reverse and block the effects of other opioids.",
+      "url": "https://data.cdc.gov/d/8uyy-jbs5",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-01",
+      "document_type": "government_publication",
+      "dataset_id": "8uyy-jbs5",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "In silico discovery of novel Retinoic Acid Receptor agonist structures",
+      "snippet": "Background\n          Several Retinoic Acid Receptors (RAR) agonists have therapeutic activity against a variety of cancer types; however, unacceptable toxicity profiles have hindered the development of drugs. RAR agonists presenting novel structural and chemical features could therefore open new avenues for the discovery of leads against breast, lung and prostate cancer or leukemia.\n        \n        \n          Results\n          We have analysed the induced fit of the active site residues upon binding of a known ligand. The derived binding site models were used to dock over 150,000 molecules in",
+      "full_text": "Background\n          Several Retinoic Acid Receptors (RAR) agonists have therapeutic activity against a variety of cancer types; however, unacceptable toxicity profiles have hindered the development of drugs. RAR agonists presenting novel structural and chemical features could therefore open new avenues for the discovery of leads against breast, lung and prostate cancer or leukemia.\n        \n        \n          Results\n          We have analysed the induced fit of the active site residues upon binding of a known ligand. The derived binding site models were used to dock over 150,000 molecules in silico (or virtually) to the structure of the receptor with the Internal Coordinates Mechanics (ICM) program. Thirty ligand candidates were tested in vitro.\n        \n        \n          Conclusions\n          Two novel agonists resulting from the predicted receptor model were active at 50 nM. One of them displays novel structural features which may translate into the development of new ligands for cancer therapy.",
+      "url": "https://data.cdc.gov/d/rmf8-qjjt",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "rmf8-qjjt",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Macrophages exposed continuously to lipopolysaccharide and other agonists that act via toll-like receptors exhibit a sustained and additive activation state",
+      "snippet": "Background\n          Macrophages sense microorganisms through activation of members of the Toll-like receptor family, which initiate signals linked to transcription of many inflammation associated genes. In this paper we examine whether the signal from Toll-like receptors [TLRs] is sustained for as long as the ligand is present, and whether responses to different TLR agonists are additive.\n        \n        \n          Results\n          RAW264 macrophage cells were doubly-transfected with reporter genes in which the IL-12p40, ELAM or IL-6 promoter controls firefly luciferase, and the human IL-1β",
+      "full_text": "Background\n          Macrophages sense microorganisms through activation of members of the Toll-like receptor family, which initiate signals linked to transcription of many inflammation associated genes. In this paper we examine whether the signal from Toll-like receptors [TLRs] is sustained for as long as the ligand is present, and whether responses to different TLR agonists are additive.\n        \n        \n          Results\n          RAW264 macrophage cells were doubly-transfected with reporter genes in which the IL-12p40, ELAM or IL-6 promoter controls firefly luciferase, and the human IL-1β promoter drives renilla luciferase. The resultant stable lines provide robust assays of macrophage activation by TLR stimuli including LPS [TLR4], lipopeptide [TLR2], and bacterial DNA [TLR9], with each promoter demonstrating its own intrinsic characteristics. With each of the promoters, luciferase activity was induced over an 8 hr period, and thereafter reached a new steady state. Elevated expression required the continued presence of agonist. Sustained responses to different classes of agonist were perfectly additive. This pattern was confirmed by measuring inducible cytokine production in the same cells. While homodimerization of TLR4 mediates responses to LPS, TLR2 appears to require heterodimerization with another receptor such as TLR6. Transient expression of constitutively active forms of TLR4 or TLR2 plus TLR6 stimulated IL-12 promoter activity. The effect of LPS, a TLR4 agonist, was additive with that of TLR2/6 but not TLR4, whilst that of lipopeptide, a TLR2 agonist, was additive with TLR4 but not TLR2/6. Actions of bacterial DNA were additive with either TLR4 or TLR2/6.\n        \n        \n          Conclusions\n          These findings indicate that maximal activation by any one TLR pathway does not preclude further activation by another, suggesting that common downstream regulatory components are not limiting. Upon exposure to a TLR agonist, macrophages enter a state of sustained activation in which they continuously sense the presence of a microbial challenge.",
+      "url": "https://data.cdc.gov/d/f7aq-s9ed",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "f7aq-s9ed",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Delta-opioid receptor endocytosis in spinal cord after dermenkephalin activation",
+      "snippet": "Background\n          The delta(δ)-opioid receptors belong to the G protein-coupled receptors and in vitro studies have shown that δ-opioid receptors undergo an internalization process in response to agonist stimulation. The immediate consequence is the disappearance of receptors from the plasma membrane. This adaptation process reveals the cell's capacity to desensitize after a strong agonist stimulus. This process, if it occurs in vivo, could contribute to the tolerance phenomenon observed after opiate treatment. To study the mechanisms underlying regulation of the δ-opioid receptors in vivo,",
+      "full_text": "Background\n          The delta(δ)-opioid receptors belong to the G protein-coupled receptors and in vitro studies have shown that δ-opioid receptors undergo an internalization process in response to agonist stimulation. The immediate consequence is the disappearance of receptors from the plasma membrane. This adaptation process reveals the cell's capacity to desensitize after a strong agonist stimulus. This process, if it occurs in vivo, could contribute to the tolerance phenomenon observed after opiate treatment. To study the mechanisms underlying regulation of the δ-opioid receptors in vivo, the effects of an application of the drug dermenkephalin, a potent and selective agonist of the δ-opioid receptor, were analysed in the rat spinal cord.\n        \n        \n          Results\n          Using immunocytochemistry and electron microscopy, we observed in control rats that membrane labelling was strictly localized at the interface between two neurites. Fifteen minutes after dermenkephalin stimulation, the plasma membrane labelling was associated with invaginated areas. Thirty minutes after stimulation, labelled vesicles were found in the cytoplasm confirming the internalization process.\n        \n        \n          Conclusions\n          The present findings support the view that δ-opioid receptors are internalized in response to prolonged exposure to dermenkephalin in vivo and confirm the presynaptic localization of δ-opioid receptors in the dorsal horn of the rat spinal cord.",
+      "url": "https://data.cdc.gov/d/idm7-rmh6",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "idm7-rmh6",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Structural model of nicotinic acetylcholine receptor isotypes bound to acetylcholine and nicotine",
+      "snippet": "Background\n          Nicotine is a psychoactive drug presenting a diverse array of biological activities, some positive, such as enhancement of cognitive performances, others negative, such as addiction liability. Ligands that discriminate between the different isotypes of nicotinic acetylcholine receptors (nAChRs) could present improved pharmacology and toxicity profile.\n        \n        \n          Results\n          Based on the recent crystal structure of a soluble acetylcholine binding protein from snails, we have built atomic models of acetylcholine and nicotine bound to the pocket of four",
+      "full_text": "Background\n          Nicotine is a psychoactive drug presenting a diverse array of biological activities, some positive, such as enhancement of cognitive performances, others negative, such as addiction liability. Ligands that discriminate between the different isotypes of nicotinic acetylcholine receptors (nAChRs) could present improved pharmacology and toxicity profile.\n        \n        \n          Results\n          Based on the recent crystal structure of a soluble acetylcholine binding protein from snails, we have built atomic models of acetylcholine and nicotine bound to the pocket of four different human nAChR subtypes. The structures of the docked ligands correlate with available biochemical data, and reveal that the determinants for isotype selectivity are relying essentially on four residues, providing diversity of the ligand binding pocket both in terms of Van der Waals boundary, and electrostatic potential. We used our models to screen in silico a large compound database and identify a new ligand candidate that could display subtype selectivity.\n        \n        \n          Conclusion\n          The nAChR-agonist models should be useful for the design of nAChR agonists with diverse specificity profiles.",
+      "url": "https://data.cdc.gov/d/mw5j-34he",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "mw5j-34he",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07229170 — Changes in Taste and Eating Habits Associated With GLP-1 Agonists in Weight Loss Patients",
+      "snippet": "RECRUITING. Obesity & Overweight, Taste Alterations, Weight Loss. This observational retrospective study aims to evaluate changes in taste perception, eating habits, and behavioral aspects in adults treated with GLP-1 receptor agonists for weight loss. Participants include adults aged 18-60 receiving treatment at specialized nutrition centers in Italy. Data are collected from clinical records, dietary questionnaires, and metabolic assessments before and after at",
+      "full_text": "This observational retrospective study aims to evaluate changes in taste perception, eating habits, and behavioral aspects in adults treated with GLP-1 receptor agonists for weight loss. Participants include adults aged 18-60 receiving treatment at specialized nutrition centers in Italy. Data are collected from clinical records, dietary questionnaires, and metabolic assessments before and after at least 12 weeks of GLP-1 agonist treatment. The study's primary goal is to understand how these treatments affect food preferences and taste perception. Secondary outcomes include changes in body weight, body composition, gastrointestinal side effects, and treatment adherence. All data are anonymized and collected according to ethical guidelines.",
+      "url": "https://clinicaltrials.gov/study/NCT07229170",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07229170",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Obesity & Overweight",
+        "Taste Alterations",
+        "Weight Loss",
+        "Eating Behavior Changes"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03645421 — Safety and Tolerability Study of MEDI0382 in Japanese Preobese or Obese Subjects With Type 2 Diabetes",
+      "snippet": "COMPLETED. Type 2 Diabetes. This is a Phase 2a study designed to assess the safety and tolerability of MEDI0382 titrated up to a dose level of 100, 200 or 300 µg from 50 µg vs Placebo across 48 days in Japanese subjects.\n\nThe study D5674C00001 can be conducted with a reasonable expectation of safety and tolerability in Japanese T2DM patients. The design of this study has taken into account the known benefits and risks of GLP",
+      "full_text": "This is a Phase 2a study designed to assess the safety and tolerability of MEDI0382 titrated up to a dose level of 100, 200 or 300 µg from 50 µg vs Placebo across 48 days in Japanese subjects.\n\nThe study D5674C00001 can be conducted with a reasonable expectation of safety and tolerability in Japanese T2DM patients. The design of this study has taken into account the known benefits and risks of GLP-1 receptor agonists and glucagon receptor agonists as well as the translatable effects observed in nonclinical studies of MEDI0382.",
+      "url": "https://clinicaltrials.gov/study/NCT03645421",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03645421",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03965130 — The Effect of Glucagon on Rates of Hepatic Mitochondrial Oxidation in Man Assessed by PINTA",
+      "snippet": "COMPLETED. Healthy Participants. It is well established that alterations in the portal vein insulin:glucagon ratio play a major role in the dysregulated hepatic glucose metabolism in type 2 diabetes but the molecular mechanism by which glucagon promotes alterations in hepatic glucose production and mitochondrial oxidation remain poorly understood. This is borne out of the fact that both glucagon agonists and antagonists are being",
+      "full_text": "It is well established that alterations in the portal vein insulin:glucagon ratio play a major role in the dysregulated hepatic glucose metabolism in type 2 diabetes but the molecular mechanism by which glucagon promotes alterations in hepatic glucose production and mitochondrial oxidation remain poorly understood. This is borne out of the fact that both glucagon agonists and antagonists are being developed to treat type 2 diabetes with unclear mechanisms of action.\n\nThis study will directly assess rates of mitochondrial oxidation and pyruvate carboxylase flux for the first time in humans using PINTA analysis as well as the effects of glucagon. The results will have important implications for the possibility of intervening in the pathogenesis of non alcoholic fatty liver and type 2 diabetes via chronic dual GLP-1/glucagon receptor antagonism and provide an important rationale for why a dual agonist may be more efficacious for treatment of non alcoholic fatty liver and T2D than GLP-1 alone.",
+      "url": "https://clinicaltrials.gov/study/NCT03965130",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03965130",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Healthy Participants"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07623148 — GLP-1 RA Cessation and Gastric Ultrasound Findings",
+      "snippet": "COMPLETED. Residual Gastric Contents, Delayed Gastric Emptying. This prospective observational study will evaluate the association between the time interval since the last dose of glucagon-like peptide-1 receptor agonists (GLP-1 RAs) and residual gastric contents before elective surgery. Adult patients receiving GLP-1 RAs and scheduled for elective non-cardiac surgery under general anesthesia will undergo preoperative point-of-care gastric ultrasound. The stud",
+      "full_text": "This prospective observational study will evaluate the association between the time interval since the last dose of glucagon-like peptide-1 receptor agonists (GLP-1 RAs) and residual gastric contents before elective surgery. Adult patients receiving GLP-1 RAs and scheduled for elective non-cardiac surgery under general anesthesia will undergo preoperative point-of-care gastric ultrasound. The study will assess whether longer GLP-1 RA cessation intervals are associated with lower ultrasound-estimated gastric volume and a lower frequency of high-risk gastric contents. Body mass index will also be evaluated as a potential modifier of this association.",
+      "url": "https://clinicaltrials.gov/study/NCT07623148",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07623148",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Residual Gastric Contents",
+        "Delayed Gastric Emptying"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06344247 — Comparison of the Efficacy and Safety of SGLT2i and GLP-1 Receptor Agonists in Obese Patients With Kidney Disease",
+      "snippet": "UNKNOWN. Obesity, Chronic Kidney Diseases. The goal of this clinical trial is to exploring the changes in 24-hour urinary protein and renal function in obese patients with kidney disease after the application of sodium glucose cotransporter 2 inhibitors (SGLT2i) and glucagon like peptide-1 receptor agonists (GLP-1RA).\n\nEligible patients were randomly and non-blindly allocated to four groups in a 1:1:1:1 ratio.The first group is the optimiz",
+      "full_text": "The goal of this clinical trial is to exploring the changes in 24-hour urinary protein and renal function in obese patients with kidney disease after the application of sodium glucose cotransporter 2 inhibitors (SGLT2i) and glucagon like peptide-1 receptor agonists (GLP-1RA).\n\nEligible patients were randomly and non-blindly allocated to four groups in a 1:1:1:1 ratio.The first group is the optimized treatment group, and patients in this group maintain the maximum dose/maximum tolerated dose of RAS blocker therapy.\n\nThe second group is the optimized treatment + SGLT2i group. Participants in this group are titrated to the target dose (10 mg qd) in combination with dapagliflozin on the basis of optimized treatment.\n\nThe third group is the optimized treatment + GLP-1RA group. Participants in this group will be titrated to the target dose (1mg qw) in combination with semaglutide on the basis of optimized treatment.\n\nThe last group is the optimized treatment + SGLT2i + GLP-1RA treatment group, that is, based on the optimized treatment, combined with dapagliflozin titrated to the target dose (10 mg qd) and semaglutide titrated to the target dose (1 mg qw).",
+      "url": "https://clinicaltrials.gov/study/NCT06344247",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06344247",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Obesity",
+        "Chronic Kidney Diseases"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07117240 — Evaluation of the Efficacy and Safety of GLP-1 Receptor Agonist Therapy In Steroid-Induced Diabetes",
+      "snippet": "ENROLLING_BY_INVITATION. Steroid-Induced Diabetes, Steroid-Induced Hyperglycemia, Diabetes. Glucocorticoids are commonly used in the treatment of autoimmune, inflammatory, and neoplastic diseases. Despite their therapeutic efficacy, they are associated with significant metabolic side effects. In the proposed research, the aim is to assess the metabolic efficacy and safety of fixed-ratio combination therapy (basal insulin + GLP-1 receptor agonist) compared to standard insulin therapy in p",
+      "full_text": "Glucocorticoids are commonly used in the treatment of autoimmune, inflammatory, and neoplastic diseases. Despite their therapeutic efficacy, they are associated with significant metabolic side effects. In the proposed research, the aim is to assess the metabolic efficacy and safety of fixed-ratio combination therapy (basal insulin + GLP-1 receptor agonist) compared to standard insulin therapy in patients with SID. In a selected group of patients, a randomised clinical trial would be conducted to assess the potential benefits of GLP-1 receptor agonists in the management of SID.",
+      "url": "https://clinicaltrials.gov/study/NCT07117240",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07117240",
+      "trial_status": "ENROLLING_BY_INVITATION",
+      "conditions": [
+        "Steroid-Induced Diabetes",
+        "Steroid-Induced Hyperglycemia",
+        "Diabetes"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01568125 — Effect of Incretin-related Drugs on Dietary Intake in Japanese Patients With Type 2 Diabetes Mellitus",
+      "snippet": "UNKNOWN. Type 2 Diabetes Mellitus. It is well known that incretin, particular GLP-１enhances satiety and reduces energy intake in controlling appetite and dietary in humans (Flint A, et al. Gutzwiller JP et al.). Recently, incretin-based therapy has been attracted a lot of interest (Hare KJ, Knop FK). However, it is not clear how the incretin-based therapy affects energy and content of dietary intake in patients with type 2 diabetes",
+      "full_text": "It is well known that incretin, particular GLP-１enhances satiety and reduces energy intake in controlling appetite and dietary in humans (Flint A, et al. Gutzwiller JP et al.). Recently, incretin-based therapy has been attracted a lot of interest (Hare KJ, Knop FK). However, it is not clear how the incretin-based therapy affects energy and content of dietary intake in patients with type 2 diabetes mellitus (T2DM). Previously, the investigators reported the amount of energy and content of dietary intake in type 2 diabetic Japanese patients with more than 10 years of long time duration after discovery using questionnaire (Inoue K et al.) and the patients were impaired a secretion of active GLP-1 (Kamoi et al).\n\nThe investigators examine whether the incretin-based therapy effects on the energy and content of dietary intake in the same patients before and one year after administration of incretin-related drugs using the same method previously (Inoue K et al.).",
+      "url": "https://clinicaltrials.gov/study/NCT01568125",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01568125",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02802514 — A Study Comparing the Effect of Albiglutide With Exenatide on Regional Brain Activity Related to Nausea in Healthy Subjects",
+      "snippet": "TERMINATED. Diabetes Mellitus. The drug effects will be studied after a single dose of 50 milligram (mg) albiglutide and a single dose of 10 microgram exenatide, to gain insight into the central mechanisms of nausea associated with Glucagon-like peptide-1 receptor (GLP-1R) agonists. This study will explore the potential differences at the expected time of maximum concentration (Cmax) between a long-acting (albiglutide) and shor",
+      "full_text": "The drug effects will be studied after a single dose of 50 milligram (mg) albiglutide and a single dose of 10 microgram exenatide, to gain insight into the central mechanisms of nausea associated with Glucagon-like peptide-1 receptor (GLP-1R) agonists. This study will explore the potential differences at the expected time of maximum concentration (Cmax) between a long-acting (albiglutide) and short-acting (exenatide) GLP-1R agonist in brain activation of healthy volunteers assessed by magnetic resonance imaging (MRI). This is a phase IV, 2-part, 2-period crossover (session), single dose, randomized, single blind (blinded to both the subject and the imaging evaluators analysing the MRI data), placebo- and active-controlled study in adult healthy volunteers who are susceptible to motion sickness. Part A and Part B are the same in design, both consisting of a screening stage, a dosing/assessment stage, and a follow-up visit. Data from Part A will inform progression, methods, and analysis plan for Part B. Each sequence includes three scanning visits: albiglutide plus scan, exenatide plus scan and an off-therapy -natural history scan with a 6-9 week washout period between the dosing scans. A total of 24 to 28 subjects will be randomized in the study (Part A and Part B). The cross over design is divided into 2 sessions and schedule is as follow, on Day 1 (either Session 1 (S1) or Session 2 (S2) per, if randomized) subject will under go an off-therapy MRI scan, on Day 5 subject will receive a single dose of 50 mg albiglutide or albiglutide placebo, and Day 8 subject will receive a single dose of 10 microgram exenatide or saline placebo followed by a post-dose MRI scan. At each session subject will receive only one active drug (albiglutide or exenatide).",
+      "url": "https://clinicaltrials.gov/study/NCT02802514",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02802514",
+      "trial_status": "TERMINATED",
+      "conditions": [
+        "Diabetes Mellitus"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OZEMPIC",
+      "snippet": "1 INDICATIONS AND USAGE RYBELSUS and OZEMPIC tablets are indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. • to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events. RYBELSUS and OZEMP. WARNING: RISK OF THYROID C-CELL TUMORS • In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether ",
+      "full_text": "1 INDICATIONS AND USAGE RYBELSUS and OZEMPIC tablets are indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. • to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events. RYBELSUS and OZEMPIC tablets are glucagon-like peptide-1 (GLP-1) receptor agonists indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1 ) • to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events. ( 1 )",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20260130",
+      "document_type": "regulatory_label",
+      "brand_names": [
+        "OZEMPIC",
+        "RYBELSUS"
+      ],
+      "generic_names": [
+        "ORAL SEMAGLUTIDE"
+      ],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openfda",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 Receptor Agonists",
+      "snippet": "Glucagon-like peptide-1 (GLP-1) receptor agonists are incretin analogues that promote glucose-mediated insulin release and are used to treat type 2 diabetes mellitus and obesity. GLP-1 receptor agonists and GLP-1 and glucose-dependent insulinotropic peptide agonists have several mechanisms of action, including reduction of gastric emptying, inhibition of glucagon secretion, beneficial changes in the intestinal microbiome, and direct effects on hypothalamic nuclei to enhance satiety (which promotes weight loss). Beyond the impressive effects of GLP-1 receptor agonists on blood glucose levels an",
+      "full_text": "Glucagon-like peptide-1 (GLP-1) receptor agonists are incretin analogues that promote glucose-mediated insulin release and are used to treat type 2 diabetes mellitus and obesity. GLP-1 receptor agonists and GLP-1 and glucose-dependent insulinotropic peptide agonists have several mechanisms of action, including reduction of gastric emptying, inhibition of glucagon secretion, beneficial changes in the intestinal microbiome, and direct effects on hypothalamic nuclei to enhance satiety (which promotes weight loss). Beyond the impressive effects of GLP-1 receptor agonists on blood glucose levels and body weight, large-scale randomized, controlled trials have shown that GLP-1 receptor agonists reduce cardiovascular risk and slow progression to renal failure in persons at high risk and those with type 2 diabetes. Adverse side effects from GLP-1 receptor agonists are mostly gastrointestinal but may also include loss of muscle and bone mass. Questions remain about long-term adherence, weight regain after discontinuation of treatment, and the functional implications of the loss of muscle and bone mass. Recent and ongoing targeted studies suggest the possibility of additional uses for GLP-1 receptor agonists.",
+      "url": "https://openalex.org/W7147201645",
+      "_adapter": "openalex",
+      "authors": [
+        "Clifford james Rosen",
+        "Julie R. Ingelfinger"
+      ],
+      "venue": "New England Journal of Medicine",
+      "publication_date": "2026",
+      "doi": "10.1056/nejmra2500106",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "incretin analogues",
+        "type 2 diabetes",
+        "obesity",
+        "glucose-dependent insulinotropic polypeptide",
+        "insulin secretion",
+        "gastric emptying",
+        "glucagon secretion",
+        "gut microbiota",
+        "satiety",
+        "weight loss",
+        "cardiovascular risk",
+        "renal failure progression",
+        "gastrointestinal adverse effects",
+        "medication adherence",
+        "weight regain"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "SGLT2 inhibitors and GLP-1 receptor agonists: established and emerging indications",
+      "snippet": "SGLT2 inhibitors and GLP-1 receptor agonists: established and emerging indications",
+      "full_text": null,
+      "url": "https://openalex.org/W3173421961",
+      "_adapter": "openalex",
+      "authors": [
+        "Emily E. Brown",
+        "Hiddo J.L. Heerspink",
+        "Daniel James Cuthbertson",
+        "John P.H. Wilding"
+      ],
+      "venue": "The Lancet",
+      "publication_date": "2021",
+      "doi": "10.1016/s0140-6736(21)00536-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "SGLT2 inhibitors",
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "glucose-lowering therapy",
+        "cardiovascular outcomes",
+        "heart failure",
+        "chronic kidney disease",
+        "cardiorenal disease",
+        "diabetic ketoacidosis",
+        "medullary thyroid carcinoma",
+        "pancreatitis",
+        "obesity",
+        "weight loss",
+        "renal protection",
+        "end-stage renal disease",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 Receptor Agonists and the Risk of Thyroid Cancer",
+      "snippet": "OBJECTIVE: To determine whether use of glucagon-like peptide 1 (GLP-1) receptor agonists (RA) is associated with increased risk of thyroid cancer. RESEARCH DESIGN AND METHODS: A nested case-control analysis was performed with use of the French national health care insurance system (SNDS) database. Individuals with type 2 diabetes treated with second-line antidiabetes drugs between 2006 and 2018 were included in the cohort. All thyroid cancers were identified through hospital discharge diagnoses and medical procedures between 2014 and 2018. Exposure to GLP-1 RA was measured within the 6 years p",
+      "full_text": "OBJECTIVE: To determine whether use of glucagon-like peptide 1 (GLP-1) receptor agonists (RA) is associated with increased risk of thyroid cancer. RESEARCH DESIGN AND METHODS: A nested case-control analysis was performed with use of the French national health care insurance system (SNDS) database. Individuals with type 2 diabetes treated with second-line antidiabetes drugs between 2006 and 2018 were included in the cohort. All thyroid cancers were identified through hospital discharge diagnoses and medical procedures between 2014 and 2018. Exposure to GLP-1 RA was measured within the 6 years preceding a 6-month lag-time period and considered as current use and cumulative duration of use based on defined daily dose (≤1, 1 to 3, >3 years). Case subjects were matched with up to 20 control subjects on age, sex, and length of diabetes with the risk-set sampling procedure. Risk of thyroid cancer related to use of GLP-1 RA was estimated with a conditional logistic regression with adjustment for goiter, hypothyroidism, hyperthyroidism, other antidiabetes drugs, and social deprivation index. RESULTS: A total of 2,562 case subjects with thyroid cancers were included in the study and matched with 45,184 control subjects. Use of GLP-1 RA for 1-3 years was associated with increased risk of all thyroid cancer (adjusted hazard ratio [HR] 1.58, 95% CI 1.27-1.95) and medullary thyroid cancer (adjusted HR 1.78, 95% CI 1.04-3.05). CONCLUSIONS: In the current study we found increased risk of all thyroid cancer and medullary thyroid cancer with use of GLP-1 RA, in particular after 1-3 years of treatment.",
+      "url": "https://openalex.org/W4308701204",
+      "_adapter": "openalex",
+      "authors": [
+        "Julien Bezin",
+        "Amandine Gouverneur",
+        "Marine Pénichon",
+        "Clément Mathieu",
+        "R. Garrel",
+        "Dominique Hillaire‐Buys",
+        "Antoine Pariente",
+        "Jean‐Luc Faillie"
+      ],
+      "venue": "Diabetes Care",
+      "publication_date": "2022",
+      "doi": "10.2337/dc22-1148",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "thyroid cancer",
+        "medullary thyroid carcinoma",
+        "type 2 diabetes",
+        "drug safety",
+        "cancer risk",
+        "treatment duration",
+        "Diabetes Treatment and Management",
+        "Thyroid Cancer Diagnosis and Treatment",
+        "Metabolism, Diabetes, and Cancer"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 receptor agonists for individualized treatment of type 2 diabetes mellitus",
+      "snippet": "GLP-1 receptor agonists for individualized treatment of type 2 diabetes mellitus",
+      "full_text": null,
+      "url": "https://openalex.org/W2002757015",
+      "_adapter": "openalex",
+      "authors": [
+        "Juris Jendrik Meier"
+      ],
+      "venue": "Nature Reviews Endocrinology",
+      "publication_date": "2012",
+      "doi": "10.1038/nrendo.2012.140",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "personalized treatment",
+        "exenatide",
+        "lixisenatide",
+        "albiglutide",
+        "dulaglutide",
+        "liraglutide",
+        "incretin-based therapy",
+        "pharmacokinetics",
+        "pharmacodynamics",
+        "gastric emptying",
+        "insulin secretion",
+        "glucagon suppression",
+        "adverse effects",
+        "fasting blood glucose"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 Receptor Agonists and Kidney Protection",
+      "snippet": "Type 2 diabetes mellitus (T2DM) is the leading cause of chronic kidney disease (CKD). Diabetic nephropathy (DN) is determined by specific pathological structural and functional alterations of the kidneys in patients with diabetes, and its clinical manifestations are albuminuria and decline of glomerular filtration rate (GFR). Apart from renin-angiotensin-aldosterone system (RAAS) inhibitors, no other drugs are currently available as therapy for diabetic kidney disease (DKD). Glucagon-like peptide-1 receptor (GLP-1R) agonists are a new class of anti-hyperglycemic drugs which have been demonstra",
+      "full_text": "Type 2 diabetes mellitus (T2DM) is the leading cause of chronic kidney disease (CKD). Diabetic nephropathy (DN) is determined by specific pathological structural and functional alterations of the kidneys in patients with diabetes, and its clinical manifestations are albuminuria and decline of glomerular filtration rate (GFR). Apart from renin-angiotensin-aldosterone system (RAAS) inhibitors, no other drugs are currently available as therapy for diabetic kidney disease (DKD). Glucagon-like peptide-1 receptor (GLP-1R) agonists are a new class of anti-hyperglycemic drugs which have been demonstrated to prevent the onset of macroalbuminuria and reduce the decline of GFR in diabetic patients. These drugs may exert their beneficial actions on the kidneys through blood glucose- and blood pressure (BP)-lowering effects, reduction of insulin levels and weight loss. Clinical benefits of GLP-1R agonists were acknowledged due to data from large randomized phase III clinical trials conducted to assess their cardiovascular(CV) safety. These drugs improved renal biomarkers in placebo-controlled clinical studies, with effects supposed to be independent of the actions on glycemic control. In this review, we will focus on the actions of GLP-1R agonists on glucose metabolism and kidney physiology, and evaluate direct and indirect mechanisms through which these drugs may confer renal protection.",
+      "url": "https://openalex.org/W2947335986",
+      "_adapter": "openalex",
+      "authors": [
+        "Eulalia Greco",
+        "Giuseppina Tiziana Russo",
+        "Annalisa Giandalia",
+        "Francesca Chiara Viazzi",
+        "Roberto Pontremoli",
+        "Salvatore De Cosmo"
+      ],
+      "venue": "Medicina",
+      "publication_date": "2019",
+      "doi": "10.3390/medicina55060233",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "renal protection",
+        "diabetic nephropathy",
+        "type 2 diabetes",
+        "chronic kidney disease",
+        "albuminuria",
+        "glomerular filtration rate decline",
+        "renin-angiotensin-aldosterone system",
+        "blood pressure reduction",
+        "insulin reduction",
+        "weight loss",
+        "renal biomarkers",
+        "cardiovascular safety",
+        "Chronic Kidney Disease and Diabetes",
+        "Diabetes Treatment and Management",
+        "Acute Kidney Injury Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Daily Oral GLP-1 Receptor Agonist Orforglipron for Adults with Obesity",
+      "snippet": "BACKGROUND: Obesity is a major risk factor for many leading causes of illness and death worldwide. Data are needed regarding the efficacy and safety of the nonpeptide glucagon-like peptide-1 (GLP-1) receptor agonist orforglipron as a once-daily oral therapy for weight reduction in adults with obesity. METHODS: In this phase 2, randomized, double-blind trial, we enrolled adults with obesity, or with overweight plus at least one weight-related coexisting condition, and without diabetes. Participants were randomly assigned to receive orforglipron at one of four doses (12, 24, 36, or 45 mg) or pla",
+      "full_text": "BACKGROUND: Obesity is a major risk factor for many leading causes of illness and death worldwide. Data are needed regarding the efficacy and safety of the nonpeptide glucagon-like peptide-1 (GLP-1) receptor agonist orforglipron as a once-daily oral therapy for weight reduction in adults with obesity. METHODS: In this phase 2, randomized, double-blind trial, we enrolled adults with obesity, or with overweight plus at least one weight-related coexisting condition, and without diabetes. Participants were randomly assigned to receive orforglipron at one of four doses (12, 24, 36, or 45 mg) or placebo once daily for 36 weeks. The percentage change from baseline in body weight was assessed at week 26 (primary end point) and at week 36 (secondary end point). RESULTS: A total of 272 participants underwent randomization. At baseline, the mean body weight was 108.7 kg, and the mean body-mass index (the weight in kilograms divided by the square of the height in meters) was 37.9. At week 26, the mean change from baseline in body weight ranged from -8.6% to -12.6% across the orforglipron dose cohorts and was -2.0% in the placebo group. At week 36, the mean change ranged from -9.4% to -14.7% with orforglipron and was -2.3% with placebo. A weight reduction of at least 10% by week 36 occurred in 46 to 75% of the participants who received orforglipron, as compared with 9% who received placebo. The use of orforglipron led to improvement in all prespecified weight-related and cardiometabolic measures. The most common adverse events reported with orforglipron were gastrointestinal events, which were mild to moderate, occurred primarily during dose escalation, and led to discontinuation of orforglipron in 10 to 17% of participants across dose cohorts. The safety profile of orforglipron was consistent with that of the GLP-1 receptor agonist class. CONCLUSIONS: Daily oral orforglipron, a nonpeptide GLP-1 receptor agonist, was associated with weight reduction. Adverse events reported with orforglipron were similar to those with injectable GLP-1 receptor agonists. (Funded by Eli Lilly; GZGI ClinicalTrials.gov number, NCT05051579.).",
+      "url": "https://openalex.org/W4381716537",
+      "_adapter": "openalex",
+      "authors": [
+        "Sean Wharton",
+        "Thomas Blevins",
+        "Lisa E. Connery",
+        "Julio Rosenstock",
+        "Sohini Raha",
+        "Rong Liu",
+        "Xiaosu Ma",
+        "Kieren J. Mather",
+        "Axel Haupt",
+        "Deborah A. Robins",
+        "Edward John Pratt",
+        "Christof M. Kazda",
+        "Маниге Кониг"
+      ],
+      "venue": "New England Journal of Medicine",
+      "publication_date": "2023",
+      "doi": "10.1056/nejmoa2302392",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "orforglipron",
+        "GLP-1 receptor agonists",
+        "obesity",
+        "weight loss",
+        "cardiometabolic risk",
+        "gastrointestinal adverse effects",
+        "dose escalation",
+        "overweight adults",
+        "weight change",
+        "drug safety and efficacy",
+        "weight-related comorbidities",
+        "dose-response relationship",
+        "dose-limiting adverse events",
+        "Pharmacology and Obesity Treatment",
+        "Diabetes Treatment and Management",
+        "Regulation of Appetite and Obesity"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Ocular Safety of GLP-1 Receptor Agonists: A Comprehensive Review.",
+      "snippet": "<h4>Background</h4>Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) provide substantial glycemic and cardiometabolic benefits, but concerns regarding diabetic retinopathy (DR) progression and nonarteritic anterior ischemic optic neuropathy (NAION) have raised questions about their ocular safety. This review critically evaluates current evidence and its clinical implications.<h4>Methods</h4>A structured literature search of PubMed/MEDLINE, Embase, and Scopus was conducted from inception through July 2026. Evidence from randomized trials, observational studies, meta-analyses, pharmacovigila",
+      "full_text": "<h4>Background</h4>Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) provide substantial glycemic and cardiometabolic benefits, but concerns regarding diabetic retinopathy (DR) progression and nonarteritic anterior ischemic optic neuropathy (NAION) have raised questions about their ocular safety. This review critically evaluates current evidence and its clinical implications.<h4>Methods</h4>A structured literature search of PubMed/MEDLINE, Embase, and Scopus was conducted from inception through July 2026. Evidence from randomized trials, observational studies, meta-analyses, pharmacovigilance investigations, clinical guidelines, and regulatory documents was narratively synthesized.<h4>Results</h4>In SUSTAIN-6, semaglutide increased DR complications compared with placebo (3.0% vs. 1.8%; hazard ratio 1.76, 95% confidence interval 1.11-2.78), predominantly among patients with pre-existing retinopathy and substantial early glycemic improvement. However, subsequent trials and meta-analyses did not establish a consistent class-wide increase in retinopathy risk. Early worsening appears more closely associated with rapid glycemic reduction than with established direct retinal toxicity. Observational and pharmacovigilance studies have identified a potential association between GLP-1 RAs and NAION, although conflicting findings, limited event numbers, and residual confounding preclude definitive causal inference.<h4>Conclusions</h4>Current evidence favors individualized ocular risk assessment and targeted ophthalmologic surveillance rather than routine avoidance of GLP-1 RAs. Patients with established retinopathy warrant particular attention during treatment initiation. Prospective studies incorporating standardized ophthalmologic outcomes are essential to clarify unresolved safety signals and optimize clinical monitoring.",
+      "url": "https://doi.org/10.1002/osp4.70205",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Hanna E",
+        "Karam C",
+        "Aad S",
+        "Ali A",
+        "Farah J",
+        "Azzi AS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-15",
+      "doi": "10.1002/osp4.70205",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43041449",
+      "subject_terms": [
+        "Type 2 diabetes mellitus",
+        "Diabetic retinopathy",
+        "Glp‐1 Receptor Agonists",
+        "Semaglutide",
+        "Incretin‐based Therapies",
+        "Non‐arteritic Anterior Ischemic Optic Neuropathy (Naion)"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 receptor agonists in addiction therapy.",
+      "snippet": "Use of GLP-1-based therapies for addiction could provide a bridge toward whole-person health care.",
+      "full_text": "Use of GLP-1-based therapies for addiction could provide a bridge toward whole-person health care.",
+      "url": "https://doi.org/10.1126/science.aej9836",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Volkow ND",
+        "Wargo EM"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-05",
+      "doi": "10.1126/science.aej9836",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42986956",
+      "subject_terms": [
+        "Humans",
+        "Substance-Related Disorders",
+        "Behavior, Addictive",
+        "Glucagon-Like Peptide 1",
+        "Glucagon-Like Peptide-1 Receptor",
+        "Exenatide",
+        "Glucagon-Like Peptide-1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "In brief: New warning for GLP-1 receptor agonists.",
+      "snippet": "In brief: New warning for GLP-1 receptor agonists.",
+      "full_text": null,
+      "url": "https://doi.org/10.58347/tml.2026.1769c",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-01",
+      "doi": "10.58347/tml.2026.1769c",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43111992",
+      "subject_terms": [
+        "Safety",
+        "Adverse effects",
+        "Drug safety",
+        "Exenatide",
+        "Liraglutide",
+        "Victoza",
+        "Dulaglutide",
+        "Semaglutide",
+        "Saxenda",
+        "Ozempic",
+        "Trulicity",
+        "Rybelsus",
+        "Tirzepatide",
+        "Wegovy",
+        "Mounjaro",
+        "Orforglipron"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparative review of the pharmacokinetics and pharmacodynamics of GLP-1 receptor agonists.",
+      "snippet": "<h4>Purpose</h4>To examine why glucagon-like peptide-1 receptor agonists (GLP-1RAs) and next-generation incretin co-agonists produce different glycaemic and weight outcomes despite broadly similar dosing intervals and systemic exposure profiles, and to identify the pharmacokinetic and pharmacodynamic determinants of these differences.<h4>Methods</h4>A structured comparative review was conducted integrating clinical pharmacology studies, population pharmacokinetic modelling, exposure-response analyses and pivotal randomised controlled trials. The review included semaglutide, liraglutide, dulagl",
+      "full_text": "<h4>Purpose</h4>To examine why glucagon-like peptide-1 receptor agonists (GLP-1RAs) and next-generation incretin co-agonists produce different glycaemic and weight outcomes despite broadly similar dosing intervals and systemic exposure profiles, and to identify the pharmacokinetic and pharmacodynamic determinants of these differences.<h4>Methods</h4>A structured comparative review was conducted integrating clinical pharmacology studies, population pharmacokinetic modelling, exposure-response analyses and pivotal randomised controlled trials. The review included semaglutide, liraglutide, dulaglutide, exenatide, tirzepatide, retatrutide and orforglipron. Evidence relating to pharmacokinetic architecture, molecular protraction strategies, receptor signalling, and dose-response relationships was synthesised within a unified PK-PD framework.<h4>Results</h4>Long-acting peptide agonists achieve prolonged exposure primarily through albumin binding or Fc-fusion, resulting in absorption-limited kinetics and extended half-lives, whereas short-acting peptides are characterised by renal clearance-driven elimination. Oral semaglutide has very low absolute bioavailability but maintains efficacy through sustained time-above-threshold receptor engagement, while orforglipron exhibits more conventional high-bioavailability oral kinetics. Across agents, glycaemic response generally follows a saturable Emax relationship, whereas weight reduction shows a broader dynamic range. Dual and triple agonists extend metabolic efficacy beyond selective GLP-1 receptor activation.<h4>Conclusion</h4>Functional receptor engagement, rather than nominal systemic exposure alone, appears to be the principal determinant of therapeutic outcome. Integrating PK, receptor pharmacology and clinical response provides a more informative framework for comparing current and emerging incretin-based therapies.",
+      "url": "https://doi.org/10.1007/s00228-026-04234-0",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Aboelela O",
+        "Hazim C",
+        "Kabalan J",
+        "Macfarlane B",
+        "Ching C",
+        "Palm D",
+        "Jansiz S",
+        "De Rubis G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-05",
+      "doi": "10.1007/s00228-026-04234-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43142442",
+      "subject_terms": [
+        "Pharmacokinetics",
+        "Pharmacodynamics",
+        "Type 2 diabetes",
+        "Incretin-based Therapies",
+        "Glucagon-like Peptide-1 Receptor Agonists",
+        "Animals",
+        "Humans",
+        "Diabetes Mellitus, Type 2",
+        "Blood Glucose",
+        "Hypoglycemic Agents",
+        "Glucagon-Like Peptides",
+        "Incretins",
+        "Glucagon-Like Peptide-1 Receptor",
+        "Tirzepatide",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Probing the many benefits of GLP-1 receptor agonists.",
+      "snippet": "Probing the many benefits of GLP-1 receptor agonists.",
+      "full_text": null,
+      "url": "https://doi.org/10.1038/d41573-026-00161-y",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kingwell K"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": "10.1038/d41573-026-00161-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42834104",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 Receptor Agonists in Adolescents with Severe Obesity.",
+      "snippet": "This commentary examines the role of GLP-1 receptor agonists (GLP-1 RAs) in adolescents with severe obesity, focusing on the intersection between metabolic benefit and mental health vulnerability. Recent trials demonstrate significant reductions in BMI and improvement in cardiometabolic outcomes among adolescents treated with GLP-1's, leading to inclusion in contemporary paediatric obesity guidelines. However, concerns remain regarding long-term psychological and neurodevelopmental effects, particularly as many clinical trials exclude young people with psychiatric comorbidity. Adolescents with",
+      "full_text": "This commentary examines the role of GLP-1 receptor agonists (GLP-1 RAs) in adolescents with severe obesity, focusing on the intersection between metabolic benefit and mental health vulnerability. Recent trials demonstrate significant reductions in BMI and improvement in cardiometabolic outcomes among adolescents treated with GLP-1's, leading to inclusion in contemporary paediatric obesity guidelines. However, concerns remain regarding long-term psychological and neurodevelopmental effects, particularly as many clinical trials exclude young people with psychiatric comorbidity. Adolescents with obesity frequently experience anxiety, depression, weight stigma, disordered eating, and Adverse Childhood Experiences (ACEs), all of which may influence treatment engagement and outcomes. This article highlights the need for careful multidisciplinary assessment prior to initiating pharmacotherapy. We argue that prescribing decisions should extend beyond BMI alone and incorporate psychological wellbeing, eating disorder risk, social context, and family capacity to ensure safe, equitable, and developmentally appropriate obesity care.",
+      "url": "https://europepmc.org/article/MED/42936349",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "AlYaqout D",
+        "Murphy S",
+        "Twohig A",
+        "Walsh O",
+        "Barrett E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-22",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42936349",
+      "subject_terms": [
+        "Humans",
+        "Obesity, Morbid",
+        "Body Mass Index",
+        "Adolescent",
+        "Pediatric Obesity",
+        "Glucagon-Like Peptide-1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical Evidence on the Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Appetite, Food Preferences, and Eating Behavior: A Narrative Review.",
+      "snippet": "<h4>Background</h4>Incretin-based therapies have transformed obesity management, offering new opportunities to improve weight-related and cardiometabolic outcomes. However, their influence on eating behaviors and their core dimensions has not yet been comprehensively analyzed. Therefore, this narrative review aims to discuss the available clinical evidence regarding GLP-1 receptor agonists (GLP-1 RAs) and dual GLP-1/GIP receptor agonists (GIP/GLP-1 RAs) on eating behaviors in adults with obesity, including appetite, food preferences, food cravings, dietary intake, and diet quality.<h4>Methods<",
+      "full_text": "<h4>Background</h4>Incretin-based therapies have transformed obesity management, offering new opportunities to improve weight-related and cardiometabolic outcomes. However, their influence on eating behaviors and their core dimensions has not yet been comprehensively analyzed. Therefore, this narrative review aims to discuss the available clinical evidence regarding GLP-1 receptor agonists (GLP-1 RAs) and dual GLP-1/GIP receptor agonists (GIP/GLP-1 RAs) on eating behaviors in adults with obesity, including appetite, food preferences, food cravings, dietary intake, and diet quality.<h4>Methods</h4>A narrative review of the literature was conducted to identify and analyze clinical studies assessing changes in eating behavior and diet-related outcomes during incretin-based pharmacological treatment for obesity. Studies evaluating GLP-1 RAs (e.g., liraglutide, semaglutide) and dual incretin agonists (tirzepatide) were included. Evidence from randomized clinical trials and observational studies examining appetite, energy intake, food preferences, and dietary behavior-related outcomes published before January 2026 was analyzed.<h4>Results</h4>A total of 17 clinical studies met the eligibility criteria and were included in the narrative review. Available evidence suggests that incretin-based therapies reduced appetite and ad libitum energy intake, decreased cravings for energy-dense foods, and led to changes in food preferences. Some studies also report modifications in taste perception and greater control over eating behavior. Evidence regarding effects on dietary quality and macro- and micronutrient composition remains limited.<h4>Conclusions</h4>GLP-1 RAs and GIP/GLP-1 RAs may affect multiple domains of eating behavior. Understanding these changes is important for optimizing dietary management during pharmacotherapy and for ensuring nutritionally balanced weight-loss strategies. Further research is needed to clarify the long-term effects of GLP-1 RAs and GIP/GLP-1 RAs on dietary habits and nutritional quality.",
+      "url": "https://doi.org/10.3390/nu18223800",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Moszak M",
+        "Pelczyńska M",
+        "Cebula J",
+        "Bogdański P"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-15",
+      "doi": "10.3390/nu18223800",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43092917",
+      "subject_terms": [
+        "Obesity",
+        "Appetite",
+        "Diet quality",
+        "Liraglutide",
+        "Emotional Eating",
+        "Dietary Behavior",
+        "Food Craving",
+        "Semaglutide",
+        "Anti-obesity Medication",
+        "Tirzepatide",
+        "Humans",
+        "Gastric Inhibitory Polypeptide",
+        "Receptors, Gastrointestinal Hormone",
+        "Feeding Behavior",
+        "Food Preferences",
+        "Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Update on the role of bariatric endoscopy in the era of GLP-1 receptor agonists.",
+      "snippet": "<h4>Purpose of review</h4>Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) and dual incretin agonists have transformed obesity care. This review summarizes recent advances in endoscopic bariatric and metabolic therapies (EBMTs) and examines their evolving role alongside incretin-based pharmacotherapy.<h4>Recent findings</h4>Endoscopic sleeve gastroplasty (ESG) has become the most established primary endoscopic bariatric therapy, with durable weight loss now shown through 5 years. Newer approaches target physiology rather than gastric volume: gastric fundal mucosal ablation lowers ghrelin ",
+      "full_text": "<h4>Purpose of review</h4>Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) and dual incretin agonists have transformed obesity care. This review summarizes recent advances in endoscopic bariatric and metabolic therapies (EBMTs) and examines their evolving role alongside incretin-based pharmacotherapy.<h4>Recent findings</h4>Endoscopic sleeve gastroplasty (ESG) has become the most established primary endoscopic bariatric therapy, with durable weight loss now shown through 5 years. Newer approaches target physiology rather than gastric volume: gastric fundal mucosal ablation lowers ghrelin and hunger, duodenal mucosal resurfacing has shown modest benefit over sham, and magnetic duodeno-ileostomy is an emerging intestinal option. Predominantly observational data suggest that combining EBMTs with GLP-1 RAs, particularly when pharmacotherapy is started after the procedure, yields greater weight loss than either alone. Comparative studies indicate that the two approaches are not interchangeable, and early phenotyping data suggest that satiation-based markers may predict response to both.<h4>Summary</h4>EBMTs and GLP-1 RAs are complementary rather than competing therapies. Randomized trials are needed to define optimal sequencing, tolerability and durability, and to test whether phenotype-guided selection can individualize multimodal obesity care.",
+      "url": "https://doi.org/10.1097/mog.0000000000001200",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "El Hayek M",
+        "Wang Y",
+        "Huang Y",
+        "Kumbhari V"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-27",
+      "doi": "10.1097/mog.0000000000001200",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43102895",
+      "subject_terms": [
+        "Glucagon-like Peptide-1 Receptor Agonists",
+        "Bariatric Endoscopy",
+        "Endoscopic Sleeve Gastroplasty",
+        "Endoscopic Bariatric And Metabolic Therapies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 Receptor Agonists and Dual GIP and GLP-1 Receptor Agonists in the Management of Obesity in Dogs and Cats",
+      "snippet": "The expansion of human obesity pharmacotherapy has stimulated interest in incretin therapies for companion animals. However, the commercial association between weight loss and injection devices may obscure differences among molecules, formulations, species and therapeutic objectives. This narrative review examines pharmacological foundations, canine and feline studies, veterinary product development, limitations of extrapolation, and implications for welfare and follow-up. A targeted web-based search was conducted using bibliographic records, scientific articles and institutional documents, up",
+      "full_text": "The expansion of human obesity pharmacotherapy has stimulated interest in incretin therapies for companion animals. However, the commercial association between weight loss and injection devices may obscure differences among molecules, formulations, species and therapeutic objectives. This narrative review examines pharmacological foundations, canine and feline studies, veterinary product development, limitations of extrapolation, and implications for welfare and follow-up. A targeted web-based search was conducted using bibliographic records, scientific articles and institutional documents, updated on November 27, 2026. Clinical trials, pharmacokinetic investigations, development projects, professional documents and conceptual contributions were distinguished. The analysis incorporates AAHA, WSAVA and iCatCare guidance, direct human comparisons and primary veterinary evidence. The literature includes feline studies of exenatide and liraglutide, a canine clinical study of liraglutide, prolonged exenatide delivery systems and veterinary candidates such as AKS-562c and HDM7006. Findings suggest biological activity and therapeutic potential but do not establish drug interchangeability or universal protocols for canine or feline obesity. Small samples, short follow-up and heterogeneous outcomes limit generalizability. Assessment should integrate adiposity, muscle condition, nutritional intake, tolerability, function and quality of life. Clinical implementation requires evidence specific to species and formulation, structured monitoring and a distinction between prescribing authority and evidence-supported indications.",
+      "url": "https://doi.org/10.2139/ssrn.7775240",
+      "_adapter": "crossref",
+      "authors": [
+        "Marcelo Muller"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7775240",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glucagon-Like Peptide-1 Receptor Agonists and Aspiration Risk: A Perioperative Call to Action",
+      "snippet": "Glucagon-Like Peptide-1 Receptor Agonists and Aspiration Risk: A Perioperative Call to Action",
+      "full_text": null,
+      "url": "https://doi.org/10.62830/mmj2-04-12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.62830/mmj2-04-12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "snippet": "Review for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71106/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71106/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 receptor agonists",
+      "snippet": "GLP-1 receptor agonists",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-443-33287-6.00012-0",
+      "_adapter": "crossref",
+      "authors": [
+        "Jens Juul Holst"
+      ],
+      "venue": "The Story of GLP-1",
+      "publication_date": "2026",
+      "doi": "10.1016/b978-0-443-33287-6.00012-0",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "snippet": "Review for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71106/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71106/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "snippet": "Review for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71106/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71106/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessment of Weight Loss by Amylin Receptor Agonists Alone and In Combination with GLP-1 Receptor Agonists: A Model-Based Meta-Analysis",
+      "snippet": "Assessment of Weight Loss by Amylin Receptor Agonists Alone and In Combination with GLP-1 Receptor Agonists: A Model-Based Meta-Analysis",
+      "full_text": null,
+      "url": "https://doi.org/10.70534/gfse7218",
+      "_adapter": "crossref",
+      "authors": [
+        "Sima Ahadieh",
+        "Jae Eun Ahn",
+        "Tina Checchio",
+        "Abhijeet Jakate",
+        "Jing Liu"
+      ],
+      "venue": "Assessment of Weight Loss by Amylin Receptor Agonists Alone and In Combination with GLP-1 Receptor Agonists: A Model-Based Meta-Analysis",
+      "publication_date": "2026",
+      "doi": "10.70534/gfse7218",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "snippet": "Decision letter for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71106/v1/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71106/v1/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Selectivity gain in olfactory receptor neuron at optimal odor concentration",
+      "snippet": "It has been discovered before (arXiv:2306.07676) that for the selectivity gain due to fluctuations in the process of primary odor reception by olfactory receptor neuron (ORN) there exists an optimal concentration of odors at which increased selectivity is mostly manifested. We estimate by means of numerical simulation what could be the gain value at that concentration by modeling ORN as a leaky integrate-and-fire neuron with membrane populated by receptor proteins R which bind and release odor molecules randomly. Each R is modeled as a ligand-gated ion channel, and binding-releasing is modeled",
+      "full_text": "It has been discovered before (arXiv:2306.07676) that for the selectivity gain due to fluctuations in the process of primary odor reception by olfactory receptor neuron (ORN) there exists an optimal concentration of odors at which increased selectivity is mostly manifested. We estimate by means of numerical simulation what could be the gain value at that concentration by modeling ORN as a leaky integrate-and-fire neuron with membrane populated by receptor proteins R which bind and release odor molecules randomly. Each R is modeled as a ligand-gated ion channel, and binding-releasing is modeled as a Markov stochastic process. Possible values for the selectivity gain are calculated for ORN parameters suggested by experimental data. Keywords: ORN, selectivity, receptor proteins, fluctuations, stochastic process, Markov process",
+      "url": "https://arxiv.org/abs/2504.10401v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. K. Vidybida"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-14",
+      "doi": "10.1109/ISOEN61239.2024.10556323",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.10401v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Functioning of the dimeric GABA(B) receptor extracellular domain revealed by glycan wedge scanning",
+      "snippet": "The G-protein-coupled receptor (GPCR) activated by the neurotransmitter GABA is made up of two subunits, GABA(B1) and GABA(B2). GABA(B1) binds agonists, whereas GABA(B2) is required for trafficking GABA(B1) to the cell surface, increasing agonist affinity to GABA(B1), and activating associated G proteins. These subunits each comprise two domains, a Venus flytrap domain (VFT) and a heptahelical transmembrane domain (7TM). How agonist binding to the GABA(B1) VFT leads to GABA(B2) 7TM activation remains unknown. Here, we used a glycan wedge scanning approach to investigate how the GABA(B) VFT dim",
+      "full_text": "The G-protein-coupled receptor (GPCR) activated by the neurotransmitter GABA is made up of two subunits, GABA(B1) and GABA(B2). GABA(B1) binds agonists, whereas GABA(B2) is required for trafficking GABA(B1) to the cell surface, increasing agonist affinity to GABA(B1), and activating associated G proteins. These subunits each comprise two domains, a Venus flytrap domain (VFT) and a heptahelical transmembrane domain (7TM). How agonist binding to the GABA(B1) VFT leads to GABA(B2) 7TM activation remains unknown. Here, we used a glycan wedge scanning approach to investigate how the GABA(B) VFT dimer controls receptor activity. We first identified the dimerization interface using a bioinformatics approach and then showed that introducing an N-glycan at this interface prevents the association of the two subunits and abolishes all activities of GABA(B2), including agonist activation of the G protein. We also identified a second region in the VFT where insertion of an N-glycan does not prevent dimerization, but blocks agonist activation of the receptor. These data provide new insight into the function of this prototypical GPCR and demonstrate that a change in the dimerization interface is required for receptor activation.",
+      "url": "https://arxiv.org/abs/0809.1716v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Philippe Rondard",
+        "Siluo Huang",
+        "Carine Monnier",
+        "Haijun Tu",
+        "Bertrand Blanchard",
+        "Nadia Oueslati",
+        "Fanny Malhaire",
+        "Ying Li",
+        "Eric Trinquet",
+        "Gilles Labesse",
+        "Jean-Philippe Pin",
+        "Jianfeng Liu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-09-10",
+      "doi": "10.1038/emboj.2008.64",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0809.1716v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Communication over the network of binary switches regulates the activation of A$_{2A}$ adenosine receptor",
+      "snippet": "Dynamics and functions of G-protein coupled receptors (GPCRs) are accurately regulated by the type of ligands that bind to the orthosteric or allosteric binding sites. To glean the structural and dynamical origin of ligand-dependent modulation of GPCR activity, we performed total $\\sim$ 5 $μ$sec molecular dynamics simulations of A$_{2A}$ adenosine receptor (A$_{2A}$AR) in its apo, antagonist-bound, and agonist-bound forms in an explicit water and membrane environment, and examined the corresponding dynamics and correlation between the 10 key structural motifs that serve as the allosteric hotsp",
+      "full_text": "Dynamics and functions of G-protein coupled receptors (GPCRs) are accurately regulated by the type of ligands that bind to the orthosteric or allosteric binding sites. To glean the structural and dynamical origin of ligand-dependent modulation of GPCR activity, we performed total $\\sim$ 5 $μ$sec molecular dynamics simulations of A$_{2A}$ adenosine receptor (A$_{2A}$AR) in its apo, antagonist-bound, and agonist-bound forms in an explicit water and membrane environment, and examined the corresponding dynamics and correlation between the 10 key structural motifs that serve as the allosteric hotspots in intramolecular signaling network. We dubbed these 10 structural motifs \"binary switches\" as they display molecular interactions that switch between two distinct states. By projecting the receptor dynamics on these binary switches that yield $2^{10}$ microstates, we show that (i) the receptors in apo, antagonist-bound, and agonist-bound states explore vastly different conformational space; (ii) among the three receptor states the apo state explores the broadest range of microstates; (iii) in the presence of the agonist, the active conformation is maintained through coherent couplings among the binary switches; and (iv) to be most specific, our analysis shows that W246, located deep inside the binding cleft, can serve as both an agonist sensor and actuator of ensuing intramolecular signaling for the receptor activation.Finally, our analysis of multiple trajectories generated by inserting an agonist to the apo state underscores that the transition of the receptor from inactive to active form requires the disruption of ionic-lock in the DRY motif.",
+      "url": "https://arxiv.org/abs/1411.5360v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yoonji Lee",
+        "Sun Choi",
+        "Changbong Hyeon"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-11-19",
+      "doi": "10.1371/journal.pcbi.1004044",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1411.5360v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AskGLP1: A Knowledge Graph LLM Agent for Exploring GLP-1 Experience from Online Patient Narratives",
+      "snippet": "GLP-1 medications are increasingly used for weight management, and many people share their experiences online. These narratives show why people take the drugs and what they experience, but they remain unstructured and disconnected from formal pharmacovigilance. We therefore present AskGLP1, a system that transforms online patient narratives into a knowledge graph (KG) and answers questions about medication experiences. Through an LLM-assisted pipeline grounded in the MedDRA terminology, AskGLP1 screens nearly 8.5 million Reddit posts for medication experiences and distills 163,135 of them, wit",
+      "full_text": "GLP-1 medications are increasingly used for weight management, and many people share their experiences online. These narratives show why people take the drugs and what they experience, but they remain unstructured and disconnected from formal pharmacovigilance. We therefore present AskGLP1, a system that transforms online patient narratives into a knowledge graph (KG) and answers questions about medication experiences. Through an LLM-assisted pipeline grounded in the MedDRA terminology, AskGLP1 screens nearly 8.5 million Reddit posts for medication experiences and distills 163,135 of them, with 2,506 WebMD reviews, into a KG of 385,790 drug-side-effect and drug-purpose relations. We find that GLP-1 experiences are source- and drug-specific. Online narratives share the most common gastrointestinal symptoms with FAERS, but they foreground everyday burdens such as fatigue and food aversion, whereas FAERS reports more often include injection-site reactions and selected serious diagnoses such as pancreatitis. We further find that posts report less nausea and vomiting for tirzepatide than for semaglutide, more fatigue for Wegovy than Ozempic and for Zepbound than Mounjaro. Evaluations show that the agent answers with verifiable evidence and declines requests for medical advice. Our findings reveal gaps between what FAERS captures and what people report online, and they call for patient-centered approaches to pharmacovigilance. Code, prompts, and evaluation questions are available at https://github.com/ZhaoqianXue/AskGLP1.",
+      "url": "https://arxiv.org/abs/2610.34987v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zhaoqian Xue",
+        "Anay Somani",
+        "Siddhartha Singh",
+        "Junting Mu",
+        "Zhongyin Wang",
+        "Haozheng Liu",
+        "Ayesha Khatun",
+        "Yeaeun Kwon",
+        "Renkai Ma",
+        "Siyuan Ma",
+        "Zhe He",
+        "Danxia Yu",
+        "Lingyao Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.34987v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ligand-dependent opening of the multiple AMPA receptor conductance states: a concerted model",
+      "snippet": "Modulation of the properties of AMPA receptors at the post-synaptic membrane is one of the main suggested mechanisms behind synaptic plasticity in the central nervous system of vertebrates. Electrophysiological recordings of single channels stimulated with agonists showed that both recombinant and native AMPA receptors visit multiple conductance states in an agonist concentration dependent manner. We propose an allosteric model of the multiple conductance states based on concerted conformational transitions of the four subunits, as an iris diaphragm. Our model predicts that the thermodynamic b",
+      "full_text": "Modulation of the properties of AMPA receptors at the post-synaptic membrane is one of the main suggested mechanisms behind synaptic plasticity in the central nervous system of vertebrates. Electrophysiological recordings of single channels stimulated with agonists showed that both recombinant and native AMPA receptors visit multiple conductance states in an agonist concentration dependent manner. We propose an allosteric model of the multiple conductance states based on concerted conformational transitions of the four subunits, as an iris diaphragm. Our model predicts that the thermodynamic behaviour of the conductance states upon full and partial agonist stimulations can be described with increased affinity of receptors as they progress to higher conductance states. The model also predicts existence of AMPA receptors in non-liganded conductive substates. However, spontaneous openings probability decreases with increasing conductances. Finally, we predict that the large conductance states are stabilized within the rise phase of a whole-cell EPSC in glutamatergic hippocampal neurons. Our model provides a mechanistic link between ligand concentration and conductance states that can explain thermodynamic and kinetic features of AMPA receptor gating.",
+      "url": "https://arxiv.org/abs/1407.4750v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ranjita Dutta Roy",
+        "Christian Rosenmund",
+        "Stuart J Edelstein",
+        "Nicolas Le Novère"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-07-17",
+      "doi": "10.1371/journal.pone.0116616",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1407.4750v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Temporally Phenotyping GLP-1RA Case Reports with Large Language Models: A Textual Time Series Corpus and Risk Modeling",
+      "snippet": "Type 2 diabetes case reports describe complex clinical courses, but their timelines are often expressed in language that is difficult to reuse in longitudinal modeling. To address this gap, we developed a textual time-series corpus of 136 PubMed Open Access single-patient case reports involving glucagon-like peptide 1 receptor agonists, with clinical events associated with their most probable reference times. We evaluated automated LLM timeline extraction against gold-standard timelines annotated by clinical domain experts, assessing how well systems recovered clinical events and their timings",
+      "full_text": "Type 2 diabetes case reports describe complex clinical courses, but their timelines are often expressed in language that is difficult to reuse in longitudinal modeling. To address this gap, we developed a textual time-series corpus of 136 PubMed Open Access single-patient case reports involving glucagon-like peptide 1 receptor agonists, with clinical events associated with their most probable reference times. We evaluated automated LLM timeline extraction against gold-standard timelines annotated by clinical domain experts, assessing how well systems recovered clinical events and their timings. The best-performing LLM produced high event coverage (GPT5; 0.871) and reliable temporal sequencing across symptoms (GPT5; 0.843), diagnoses, treatments, laboratory tests, and outcomes. As a downstream demonstration, time-to-event analyses in diabetes suggested lower risk of respiratory sequelae among GLP-1 users versus non-users (HR=0.259, p<0.05), consistent with prior reports of improved respiratory outcomes. Temporal annotations and code will be released upon acceptance.",
+      "url": "https://arxiv.org/abs/2604.06197v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sayantan Kumar",
+        "Jeremy C. Weiss"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.06197v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100",
@@ -4631,5 +6457,39 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:35:26Z"
+  },
+  "second": {
+    "query": "GLP-1 receptor agonists",
+    "head": "GLP-1 receptor agonists",
+    "source": "term",
+    "facet": [],
+    "long_forms": {},
+    "term": "GLP-1 receptor agonists",
+    "candidates": [
+      "GLP-1 receptor agonists",
+      "Aged",
+      "Cardiovascular Diseases",
+      "Diabetes Treatment and Management",
+      "Female",
+      "Glucagon-Like Peptides",
+      "Humans",
+      "Male",
+      "Middle Aged",
+      "Obesity",
+      "Semaglutide",
+      "Treatment Outcome",
+      "type 2 diabetes",
+      "cardiovascular disease prevention",
+      "Diabetes Mellitus, Type 2",
+      "Double-Blind Method",
+      "glucagon-like peptide-1",
+      "glucose-dependent insulinotropic polypeptide",
+      "Glycated Hemoglobin",
+      "Hypoglycemic Agents",
+      "Injections, Subcutaneous",
+      "insulin secretion"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:23:27Z"
   }
 }

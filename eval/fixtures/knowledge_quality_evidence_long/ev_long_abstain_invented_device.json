@@ -988,5 +988,10 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:44:04Z"
+  },
+  "second": {
+    "query": null,
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:31:14Z"
   }
 }

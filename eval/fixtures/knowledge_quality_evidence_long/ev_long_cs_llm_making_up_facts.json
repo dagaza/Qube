@@ -3604,5 +3604,10 @@
       "work"
     ],
     "captured_at": "2026-12-08T06:41:11Z"
+  },
+  "second": {
+    "query": null,
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:28:50Z"
   }
 }

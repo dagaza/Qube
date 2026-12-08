@@ -54,6 +54,16 @@
       "uniprot": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
       "pdb": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
       "europe_pmc": "finishes long course antibiotics gut bacteria recover probiotics speed recovery"
+    },
+    "second": {
+      "openalex": "Probiotics and Fermented Foods long course speed",
+      "crossref": "Probiotics and Fermented Foods long course speed",
+      "arxiv": "Probiotics and Fermented Foods long course speed",
+      "pubmed": "Probiotics and Fermented Foods long course speed",
+      "biorxiv": "Probiotics and Fermented Foods long course speed",
+      "uniprot": "Probiotics and Fermented Foods long course speed",
+      "pdb": "Probiotics and Fermented Foods long course speed",
+      "europe_pmc": "Probiotics and Fermented Foods long course speed"
     }
   },
   "routes": {
@@ -119,6 +129,26 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -151,6 +181,16 @@
       "uniprot": 653.3,
       "pdb": 543.6,
       "europe_pmc": 24852.1
+    },
+    "second": {
+      "openalex": 942.3,
+      "crossref": 6620.7,
+      "arxiv": 680.2,
+      "pubmed": 321.7,
+      "biorxiv": 26188.1,
+      "uniprot": 584.2,
+      "pdb": 698.1,
+      "europe_pmc": 27375.7
     }
   },
   "gold_route_discipline": "biology",
@@ -1264,6 +1304,12 @@
           "query": "standalone",
           "adapter": "biorxiv",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "biorxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2077,6 +2123,12 @@
           "query": "standalone",
           "adapter": "europe_pmc",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3154,6 +3206,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3181,6 +3238,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3209,6 +3271,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3265,6 +3332,1064 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Human Milk: Mother Nature's Prototypical Probiotic Food?",
+      "snippet": "Human Milk: Mother Nature's Prototypical Probiotic Food?",
+      "full_text": null,
+      "url": "https://openalex.org/W2138881942",
+      "_adapter": "openalex",
+      "authors": [
+        "Michelle K McGuire",
+        "Mark A McGuire"
+      ],
+      "venue": "Advances in Nutrition",
+      "publication_date": "2015",
+      "doi": "10.3945/an.114.007435",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "breast milk",
+        "probiotics",
+        "human milk microbiome",
+        "breastfeeding",
+        "infant health",
+        "Ilya Mechnikov",
+        "maternal health",
+        "mode of delivery",
+        "antibiotic use",
+        "Infant Nutrition and Health",
+        "Probiotics and Fermented Foods",
+        "Breastfeeding Practices and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microbial Detoxification of Residual Pesticides in Fermented Foods: Current Status and Prospects",
+      "snippet": "The treatment of agricultural areas with pesticides is an indispensable approach to improve crop yields and cannot be avoided in the coming decades. At the same time, significant amounts of pesticides remain in food and their ingestion causes serious damage such as neurological, gastrointestinal, and allergic reactions; cancer; and even death. However, during the fermentation processing of foods, residual amounts of pesticides are significantly reduced thanks to enzymatic degradation by the starter and accompanying microflora. This review concentrates on foods with the highest levels of pestic",
+      "full_text": "The treatment of agricultural areas with pesticides is an indispensable approach to improve crop yields and cannot be avoided in the coming decades. At the same time, significant amounts of pesticides remain in food and their ingestion causes serious damage such as neurological, gastrointestinal, and allergic reactions; cancer; and even death. However, during the fermentation processing of foods, residual amounts of pesticides are significantly reduced thanks to enzymatic degradation by the starter and accompanying microflora. This review concentrates on foods with the highest levels of pesticide residues, such as milk, yogurt, fermented vegetables (pickles, kimchi, and olives), fruit juices, grains, sourdough, and wines. The focus is on the molecular mechanisms of pesticide degradation due to the presence of specific microbial species. They contain a unique genetic pool that confers an appropriate enzymological profile to act as pesticide detoxifiers. The prospects of developing more effective biodetoxification strategies by engaging probiotic lactic acid bacteria are also discussed.",
+      "url": "https://openalex.org/W4323846280",
+      "_adapter": "openalex",
+      "authors": [
+        "Nadya Armenova",
+        "Lidia Tsigoriyna",
+        "Alexander Arsov",
+        "Kaloyan K. Petrov",
+        "Penka M. Petrova"
+      ],
+      "venue": "Foods",
+      "publication_date": "2023",
+      "doi": "10.3390/foods12061163",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pesticide residues",
+        "microbial detoxification",
+        "fermented foods",
+        "enzymatic degradation",
+        "starter cultures",
+        "lactic acid bacteria",
+        "probiotics",
+        "kimchi",
+        "pickles",
+        "olive",
+        "sourdough",
+        "wine",
+        "fruit juice",
+        "grain fermentation",
+        "food safety",
+        "Probiotics and Fermented Foods"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The International Scientific Association for Probiotics and Prebiotics consensus statement on the scope and appropriate use of the term probiotic",
+      "snippet": "Probiotics are widely regarded as live microorganisms that, when administered in sufficient amounts, confer a health benefit, but guidance is needed on the most appropriate use of the term. This Consensus Statement outlines recommendations for the scope and definition of the term 'probiotic' as determined by an expert panel convened by the International Scientific Association for Probiotics and Prebiotics in October 2013. An expert panel was convened in October 2013 by the International Scientific Association for Probiotics and Prebiotics (ISAPP) to discuss the field of probiotics. It is now 1",
+      "full_text": "Probiotics are widely regarded as live microorganisms that, when administered in sufficient amounts, confer a health benefit, but guidance is needed on the most appropriate use of the term. This Consensus Statement outlines recommendations for the scope and definition of the term 'probiotic' as determined by an expert panel convened by the International Scientific Association for Probiotics and Prebiotics in October 2013. An expert panel was convened in October 2013 by the International Scientific Association for Probiotics and Prebiotics (ISAPP) to discuss the field of probiotics. It is now 13 years since the definition of probiotics and 12 years after guidelines were published for regulators, scientists and industry by the Food and Agriculture Organization of the United Nations and the WHO (FAO/WHO). The FAO/WHO definition of a probiotic—“live microorganisms which when administered in adequate amounts confer a health benefit on the host”—was reinforced as relevant and sufficiently accommodating for current and anticipated applications. However, inconsistencies between the FAO/WHO Expert Consultation Report and the FAO/WHO Guidelines were clarified to take into account advances in science and applications. A more precise use of the term 'probiotic' will be useful to guide clinicians and consumers in differentiating the diverse products on the market. This document represents the conclusions of the ISAPP consensus meeting on the appropriate use and scope of the term probiotic.",
+      "url": "https://openalex.org/W2149074973",
+      "_adapter": "openalex",
+      "authors": [
+        "Colin Hill",
+        "Francisco Guarner",
+        "Gregor Reid",
+        "Glenn R. Gibson",
+        "Daniel J. Merenstein",
+        "Bruno Pot",
+        "Lorenzo Morelli",
+        "Roberto Berni Canani",
+        "Harry James Flint",
+        "Seppo Salminen",
+        "Philip C. Calder",
+        "Mary Ellen Sanders"
+      ],
+      "venue": "Nature Reviews Gastroenterology & Hepatology",
+      "publication_date": "2014",
+      "doi": "10.1038/nrgastro.2014.66",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "live microorganisms",
+        "health benefits",
+        "probiotic products",
+        "prebiotics",
+        "Probiotics and Fermented Foods",
+        "Infant Nutrition and Health",
+        "Gut microbiota and health"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A review of biogenic amines in fermented foods: Occurrence and health effects",
+      "snippet": "Biogenic amines (BAs) are low-molecular decarboxylation products of amino acids formed during microbial fermentation. Several fermented foods may contain BAs such as histamine, tyramine, and/or phenylethylamine, at levels above documented toxic doses. Dietary exposure to foods containing high levels of BAs is associated with many adverse health effects, such as migraines, elevated blood pressure, and tachycardia. BA-mediated toxicity may occur at levels a hundred times below regulatory and suggested toxic doses, depending on an individual's sensitivity and factors such as alcohol consumption a",
+      "full_text": "Biogenic amines (BAs) are low-molecular decarboxylation products of amino acids formed during microbial fermentation. Several fermented foods may contain BAs such as histamine, tyramine, and/or phenylethylamine, at levels above documented toxic doses. Dietary exposure to foods containing high levels of BAs is associated with many adverse health effects, such as migraines, elevated blood pressure, and tachycardia. BA-mediated toxicity may occur at levels a hundred times below regulatory and suggested toxic doses, depending on an individual's sensitivity and factors such as alcohol consumption and certain medications. Although BAs occur in a wide variety of fermented foods, food safety and public health professionals are not well informed about the potential health risks and control strategies in these foods. In this review, we highlight the health risks and symptoms linked to BA exposures, the BA levels found in different fermented foods, regulatory and suggested toxic doses, and risk mitigation strategies to inform food industry and public health professionals' practice.",
+      "url": "https://openalex.org/W4391062465",
+      "_adapter": "openalex",
+      "authors": [
+        "Nikita Saha Turna",
+        "Rena Chung",
+        "Lorraine McIntyre"
+      ],
+      "venue": "Heliyon",
+      "publication_date": "2024",
+      "doi": "10.1016/j.heliyon.2024.e24501",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "biogenic amines",
+        "fermented foods",
+        "histamine",
+        "tyramine",
+        "phenylethylamine",
+        "food toxicity",
+        "migraine",
+        "hypertension",
+        "tachycardia",
+        "dietary exposure",
+        "food safety",
+        "risk mitigation strategies",
+        "decarboxylation",
+        "Polyamine Metabolism and Applications",
+        "Fermentation and Sensory Analysis",
+        "Food Nutrient Composition and Product Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ecological control of the gastrointestinal tract. The role of probiotic flora",
+      "snippet": "Ecological control of the gastrointestinal tract. The role of probiotic floraThe \"new\" lifestyle-a threat to health? It is increasingly evident that human diseases are most often related to lifestyle, and should in theory be preventable. The stress of modern life, our reduced physical activity, and our consumption of manipulated and processed foods, and of chemicals-including pharmaceuticals-all contribute to our decreasing resistance to disease. Much evidence supports the fact that our genes, adapted during millions of years to the lifestyle of our prehistoric ancestors, tolerate poorly the d",
+      "full_text": "Ecological control of the gastrointestinal tract. The role of probiotic floraThe \"new\" lifestyle-a threat to health? It is increasingly evident that human diseases are most often related to lifestyle, and should in theory be preventable. The stress of modern life, our reduced physical activity, and our consumption of manipulated and processed foods, and of chemicals-including pharmaceuticals-all contribute to our decreasing resistance to disease. Much evidence supports the fact that our genes, adapted during millions of years to the lifestyle of our prehistoric ancestors, tolerate poorly the dramatic changes in lifestyle that have occurred, especially in food habits during the past 100 years. 1 Changes in food habits in Western countries that no doubt constitute stresses to the human body and that may predispose to inflammatory, infectious, ulcerative, degenerative, and neoplastic diseases include the following: the consumption of 100 lb refined sugar per individual per year; the 10-fold increase in sodium consumption; the fourfold increase in consumption of saturated fat; the doubled consumption of cholesterol; a much reduced consumption of vegetable fibres, and of minerals such as potassium, magnesium, calcium, and chromium; and a considerable reduction in consumption of n-3 fats, membrane lipids, vitamins, and antioxidants. In severe disease, important food ingredients, such as arginine, glutamine, taurine, nucleic acids, vitamins, and antioxidants, such as glutathione, are often not supplied in large enough quantities. Perhaps even more important than the decrease in these food ingredients, is the fact that prehistoric food contained several thousand times more bacteria, mainly the so called probiotic bacteria. Prehistoric methods of food preservation were either drying, or, more commonly, storing in holes dug into the ground, where the food became naturally fermented. This is how Stone Age man learned to produce most of our still common fermented foods, such as beer, wine, green olives, and sauerkraut. Our modern lifestyle has dramatically reduced the availability of foods produced by natural fermentation. After the early identification of microbes, bacteria were regarded mainly as a source of disease, and unwanted in commercially manufactured food. Furthermore, the desire of the food industry to prolong shelf life promoted alternative production methods such as the use of enzymes instead of live bacteria. Combined with extensive hygiene measures practised during delivery and in child care, children in Western societies may have diYculty developing a satisfactory protective indigenous gut flora.][4] Lindeberg 5 recently published a series of studies of an ethnic group in New Guinea with a dramatically diVerent diet to that of people in the Western world. This diet contained no processed foods like butter, margarine, lard, oils, refined sugar, or alcohol. Instead, the group's diet was rich in fibre, water, vitamins, minerals, and n-3 fats such as docosahexaenoic acid (DHA) and eicosapentaenoic acid (EPA). Despite the fact that about 80% of the population smokes and has a heavy consumption of saturated fat from coconut, cerebrocardiovascular diseases are virtually absent and the incidence of diabetes and cancer is very low.",
+      "url": "https://openalex.org/W2149075399",
+      "_adapter": "openalex",
+      "authors": [
+        "Stig Bengmark"
+      ],
+      "venue": "Gut",
+      "publication_date": "1998",
+      "doi": "10.1136/gut.42.1.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotic bacteria",
+        "gut microbiota",
+        "lifestyle and disease",
+        "dietary change",
+        "fermented foods",
+        "processed foods",
+        "Probiotics and Fermented Foods",
+        "Gut microbiota and health",
+        "Gastrointestinal motility and disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Microencapsulation of probiotics for gastrointestinal delivery",
+      "snippet": "Microencapsulation of probiotics for gastrointestinal delivery",
+      "full_text": null,
+      "url": "https://openalex.org/W2055767862",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Thomas Cook",
+        "George Tzortzis",
+        "Dimitris Charalampopoulos",
+        "Vitaliy V. Khutoryanskiy"
+      ],
+      "venue": "Journal of Controlled Release",
+      "publication_date": "2012",
+      "doi": "10.1016/j.jconrel.2012.06.003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "microencapsulation",
+        "gastrointestinal delivery",
+        "probiotic viability",
+        "oral administration",
+        "polymer microcapsules",
+        "controlled release",
+        "nutraceuticals",
+        "bile salts",
+        "gastric acid",
+        "intestinal tract",
+        "Microencapsulation and Drying Processes",
+        "Advanced Drug Delivery Systems",
+        "Probiotics and Fermented Foods"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Evaluation of antiobesogenic properties of fermented foods: In silico insights",
+      "snippet": "Obesity prevalence has steadily increased over the past decades. Standard approaches, such as increased energy expenditure, lifestyle changes, a balanced diet, and the use of specific drugs, are the conventional strategies for preventing or treating the disease and its associated complications. Fermented foods and their subsequent bioactive constituents are now believed to be a novel strategy that can complement already existing approaches for managing and preventing this disease. Recent developments in systems biology and bioinformatics have made it possible to model and simulate compounds an",
+      "full_text": "Obesity prevalence has steadily increased over the past decades. Standard approaches, such as increased energy expenditure, lifestyle changes, a balanced diet, and the use of specific drugs, are the conventional strategies for preventing or treating the disease and its associated complications. Fermented foods and their subsequent bioactive constituents are now believed to be a novel strategy that can complement already existing approaches for managing and preventing this disease. Recent developments in systems biology and bioinformatics have made it possible to model and simulate compounds and disease interactions. The adoption of such in silico models has contributed to the discovery of novel fermented product targets and helped in testing hypotheses regarding the mechanistic impact and underlying functions of fermented food components. From the studies explored, key findings suggest that fermented foods affect adipogenesis, lipid metabolism, appetite regulation, gut microbiota composition, insulin resistance, and inflammation related to obesity, which could lead to new ways to treat these conditions. These outcomes were linked to probiotics, prebiotics, metabolites, and complex bioactive substances produced during fermentation. Overall, fermented foods and their bioactive compounds show promise as innovative tools for obesity management by influencing metabolic pathways and overall gut health.",
+      "url": "https://openalex.org/W4408244263",
+      "_adapter": "openalex",
+      "authors": [
+        "Abdullahi Adekilekun Jimoh",
+        "Janet Adeyinka Adebo"
+      ],
+      "venue": "Journal of Food Science",
+      "publication_date": "2025",
+      "doi": "10.1111/1750-3841.70074",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fermented foods",
+        "obesity",
+        "probiotics",
+        "prebiotics",
+        "bioactive compounds",
+        "adipogenesis",
+        "lipid metabolism",
+        "appetite regulation",
+        "gut microbiota",
+        "insulin resistance",
+        "inflammation",
+        "in silico modeling",
+        "gut health",
+        "Probiotics and Fermented Foods",
+        "Gut microbiota and health",
+        "Microbial Metabolites in Food Biotechnology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kimchi and Other Widely Consumed Traditional Fermented Foods of Korea: A Review",
+      "snippet": "Different types of fermented foods such as chongkukjang, doenjang, ganjang, gochujang, and kimchi are plentifully available and widely consumed in north eastern Asian countries including Korea. Among them, kimchi is one of the most popular Korean traditional food. It is prepared by fermenting the baechu cabbage together with other vegetables and lactic acid bacteria (LAB) with functional potential. Many types of ingredients are added to kimchi to enhance its taste, flavor, nutritional value, texture etc. A number of bacteria are involved in the fermentation of kimchi, but LAB are the dominant ",
+      "full_text": "Different types of fermented foods such as chongkukjang, doenjang, ganjang, gochujang, and kimchi are plentifully available and widely consumed in north eastern Asian countries including Korea. Among them, kimchi is one of the most popular Korean traditional food. It is prepared by fermenting the baechu cabbage together with other vegetables and lactic acid bacteria (LAB) with functional potential. Many types of ingredients are added to kimchi to enhance its taste, flavor, nutritional value, texture etc. A number of bacteria are involved in the fermentation of kimchi, but LAB are the dominant species in the fermentation process. The addition of other sub ingredients and formation of different by-products during fermentation eventually leads to eradication of putrefactive and pathogenic bacteria, and also increase the functionalities, nutritional and nutraceutical potential of kimchi. Kimchi possesses anti-inflammatory, antibacterial, antioxidant, anticancer, antiobesity, probiotic properties, cholesterol reduction, and antiaging properties. In the present review an attempt has been made to review the different types of fermented foods found in the Korean peninsula with detailed scientific research regarding preparation, processing, structure of the microecosystem, and health benefits of kimchi.",
+      "url": "https://openalex.org/W2524751727",
+      "_adapter": "openalex",
+      "authors": [
+        "Jayanta Kumar Patra",
+        "Gitishree Das",
+        "Spiros Paramithiotis",
+        "Han‐Seung Shin"
+      ],
+      "venue": "Frontiers in Microbiology",
+      "publication_date": "2016",
+      "doi": "10.3389/fmicb.2016.01493",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "kimchi",
+        "traditional fermented foods",
+        "lactic acid bacteria",
+        "doenjang",
+        "gochujang",
+        "probiotic properties",
+        "anti-inflammatory activity",
+        "antioxidant activity",
+        "anticancer activity",
+        "anti-obesity",
+        "cholesterol lowering",
+        "anti-aging effects",
+        "Korean fermented foods",
+        "Food Quality and Safety Studies",
+        "Probiotics and Fermented Foods",
+        "Food Nutrient Composition and Product Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Application of Dairy Propionic Acid Bacteria in Fermented Foods and Probiotics",
+      "snippet": "Application of Dairy Propionic Acid Bacteria in Fermented Foods and Probiotics",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/b17912-35",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Beneficial Microbes in Fermented and Functional Foods",
+      "publication_date": "2014",
+      "doi": "10.1201/b17912-35",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Probiotics in Health and Diseases",
+      "snippet": "Probiotics in Health and Diseases",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/b17912-14",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Beneficial Microbes in Fermented and Functional Foods",
+      "publication_date": "2014",
+      "doi": "10.1201/b17912-14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Probiotics from Fermented Foods and Human Health",
+      "snippet": "Probiotics from Fermented Foods and Human Health",
+      "full_text": null,
+      "url": "https://doi.org/10.9734/bpi/mono/978-81-998711-9-9",
+      "_adapter": "crossref",
+      "authors": [
+        "Xin Zhao",
+        "Fang Tan"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.9734/bpi/mono/978-81-998711-9-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Current Research on Probiotics and Fermented Products",
+      "snippet": "The history of probiotics and fermented products has evolved over millennia [...]",
+      "full_text": "The history of probiotics and fermented products has evolved over millennia [...]",
+      "url": "https://doi.org/10.3390/foods13091406",
+      "_adapter": "crossref",
+      "authors": [
+        "Yushi Dong",
+        "Mohan Li",
+        "Xiqing Yue"
+      ],
+      "venue": "Foods",
+      "publication_date": "2024",
+      "doi": "10.3390/foods13091406",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "207Chapter 8 Fermented Foods: Sources of Probiotics and Prebiotics",
+      "snippet": "207Chapter 8 Fermented Foods: Sources of Probiotics and Prebiotics",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783112205150-008",
+      "_adapter": "crossref",
+      "authors": [
+        "Susmitha",
+        "Kalidoss",
+        "Ashwitha Kodaparthi",
+        "Yogananth"
+      ],
+      "venue": "Functional Foods and Gut Microbiome",
+      "publication_date": "2025",
+      "doi": "10.1515/9783112205150-008",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Probiotics: Live Medicines in Human Gut",
+      "snippet": "Probiotics: Live Medicines in Human Gut",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/b17912-30",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Beneficial Microbes in Fermented and Functional Foods",
+      "publication_date": "2014",
+      "doi": "10.1201/b17912-30",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Probiotics and Fermented Foods in Human Nutrition",
+      "snippet": "Fermented foods and probiotics represent complementary yet distinct components of human nutrition. Fermented foods are shaped by biochemical transformations driven by microbial metabolism, whereas probiotics are live microorganisms that may confer health benefits to the host. In both cases, bacteria, yeasts, and filamentous fungi mediate key metabolic activities that generate bioactive compounds and modulate host–microbiota interactions. During fermentation, microbial communities synthesize organic acids, peptides, exopolysaccharides, vitamins, and other metabolites that enhance food safety, s",
+      "full_text": "Fermented foods and probiotics represent complementary yet distinct components of human nutrition. Fermented foods are shaped by biochemical transformations driven by microbial metabolism, whereas probiotics are live microorganisms that may confer health benefits to the host. In both cases, bacteria, yeasts, and filamentous fungi mediate key metabolic activities that generate bioactive compounds and modulate host–microbiota interactions. During fermentation, microbial communities synthesize organic acids, peptides, exopolysaccharides, vitamins, and other metabolites that enhance food safety, sensory attributes, and potential health-promoting properties. Several microbial products, such as bacteriocins, reuterin, hydroxylated fatty acids, and exopolysaccharides, exhibit antimicrobial, immunomodulatory, antioxidant, and cholesterol-lowering activities. Advancing our understanding of microbial metabolism in fermented foods is essential for developing next-generation functional foods and nutraceuticals that leverage microbial biotransformations to support human health. Nonetheless, multiple challenges limit the translation of these advances into commercial products. Inadequately controlled fermentation may introduce microbiological or chemical hazards, regulatory frameworks governing microbial use in foods remain insufficiently defined, and standardized procedures for microbial strain handling and characterization are still lacking. This narrative review integrates current evidence on the nutraceutical properties of fermented foods and probiotics, while also examining the associated safety considerations and the technological factors that influence fermentation processes.",
+      "url": "https://doi.org/10.3390/molecules31081353",
+      "_adapter": "crossref",
+      "authors": [
+        "Irene Dini"
+      ],
+      "venue": "Molecules",
+      "publication_date": "2026",
+      "doi": "10.3390/molecules31081353",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Probiotics and Obesity: Insights from Recent Research",
+      "snippet": "Probiotics and Obesity: Insights from Recent Research",
+      "full_text": null,
+      "url": "https://doi.org/10.9734/bpi/mono/978-81-998711-9-9/ch2",
+      "_adapter": "crossref",
+      "authors": [
+        "Jing ZHANG",
+        "Jianfei MU",
+        "XiXi LI",
+        "Xin ZHAO"
+      ],
+      "venue": "Probiotics from Fermented Foods and Human Health",
+      "publication_date": "2026",
+      "doi": "10.9734/bpi/mono/978-81-998711-9-9/ch2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of Mixing on Flavor and Aroma Development in Fermented Foods",
+      "snippet": "The flavor and aroma development in fermented foods is intricately tied to the mixing dynamics during fermentation. This review explores how variations in mixing influence the physical, chemical, and microbial interactions within fermentation systems, ultimately affecting sensory characteristics such as flavor and aroma. Factors like rheology, shear forces, and fluid flow patterns are critical in mass transfer, microbial activity, and the release of volatile compounds, contributing to fermented products' sensory profile. Examples from common fermented foods -- including bread, yogurt, beer, wi",
+      "full_text": "The flavor and aroma development in fermented foods is intricately tied to the mixing dynamics during fermentation. This review explores how variations in mixing influence the physical, chemical, and microbial interactions within fermentation systems, ultimately affecting sensory characteristics such as flavor and aroma. Factors like rheology, shear forces, and fluid flow patterns are critical in mass transfer, microbial activity, and the release of volatile compounds, contributing to fermented products' sensory profile. Examples from common fermented foods -- including bread, yogurt, beer, wine, and cheese -- highlight how controlled mixing can optimize the release of desirable flavor compounds, improve biosynthesis yields, and reduce technological complexity. Understanding these physical interactions is essential for advancing fermentation processes in the food industry, leading to higher product quality, better flavor retention, and enhanced consumer satisfaction.",
+      "url": "https://arxiv.org/abs/2412.10190v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Azarmidokht Gholamipour-Shirazi",
+        "Endre Joachim Lerheim Mossige"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.10190v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ionization-induced Long-lasting Orientation of Symmetric-top Molecules",
+      "snippet": "We theoretically consider the phenomenon of field-free long-lasting orientation of symmetric-top molecules ionized by two-color laser pulses. The anisotropic ionization produces a significant long-lasting orientation of the surviving neutral molecules. The degree of orientation increases with both the pulse intensity and, counterintuitively, with the rotational temperature. The orientation may be enhanced even further by using multiple delayed two-color pulses. The long-lasting orientation may be probed by even harmonic generation or by Coulomb-explosion-based methods. The effect may enable th",
+      "full_text": "We theoretically consider the phenomenon of field-free long-lasting orientation of symmetric-top molecules ionized by two-color laser pulses. The anisotropic ionization produces a significant long-lasting orientation of the surviving neutral molecules. The degree of orientation increases with both the pulse intensity and, counterintuitively, with the rotational temperature. The orientation may be enhanced even further by using multiple delayed two-color pulses. The long-lasting orientation may be probed by even harmonic generation or by Coulomb-explosion-based methods. The effect may enable the study of relaxation processes in dense molecular gases, and may be useful for molecular guiding and trapping by inhomogeneous fields.",
+      "url": "https://arxiv.org/abs/2211.08795v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Long Xu",
+        "Ilia Tutunnikov",
+        "Yehiam Prior",
+        "Ilya Sh. Averbukh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-16",
+      "doi": "10.1103/PhysRevA.107.023111",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.08795v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-Range Route-planning for Autonomous Vehicles in the Polar Oceans",
+      "snippet": "There is an increasing demand for piloted autonomous underwater vehicles (AUVs) to operate in polar ice conditions. At present, AUVs are deployed from ships and directly human-piloted in these regions, entailing a high carbon cost and limiting the scope of operations. A key requirement for long-term autonomous missions is a long-range route planning capability that is aware of the changing ice conditions. In this paper we address the problem of automating long-range route-planning for AUVs operating in the Southern Ocean. We present the route-planning method and results showing that efficient,",
+      "full_text": "There is an increasing demand for piloted autonomous underwater vehicles (AUVs) to operate in polar ice conditions. At present, AUVs are deployed from ships and directly human-piloted in these regions, entailing a high carbon cost and limiting the scope of operations. A key requirement for long-term autonomous missions is a long-range route planning capability that is aware of the changing ice conditions. In this paper we address the problem of automating long-range route-planning for AUVs operating in the Southern Ocean. We present the route-planning method and results showing that efficient, ice-avoiding, long-distance traverses can be planned.",
+      "url": "https://arxiv.org/abs/2111.00293v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Maria Fox",
+        "Michael Meredith",
+        "J. Alexander Brearley",
+        "Dan Jones",
+        "Derek Long"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2111.00293v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "RGB-D-Inertial SLAM in Indoor Dynamic Environments with Long-term Large Occlusion",
+      "snippet": "This work presents a novel RGB-D-inertial dynamic SLAM method that can enable accurate localisation when the majority of the camera view is occluded by multiple dynamic objects over a long period of time. Most dynamic SLAM approaches either remove dynamic objects as outliers when they account for a minor proportion of the visual input, or detect dynamic objects using semantic segmentation before camera tracking. Therefore, dynamic objects that cause large occlusions are difficult to detect without prior information. The remaining visual information from the static background is also not enough",
+      "full_text": "This work presents a novel RGB-D-inertial dynamic SLAM method that can enable accurate localisation when the majority of the camera view is occluded by multiple dynamic objects over a long period of time. Most dynamic SLAM approaches either remove dynamic objects as outliers when they account for a minor proportion of the visual input, or detect dynamic objects using semantic segmentation before camera tracking. Therefore, dynamic objects that cause large occlusions are difficult to detect without prior information. The remaining visual information from the static background is also not enough to support localisation when large occlusion lasts for a long period. To overcome these problems, our framework presents a robust visual-inertial bundle adjustment that simultaneously tracks camera, estimates cluster-wise dense segmentation of dynamic objects and maintains a static sparse map by combining dense and sparse features. The experiment results demonstrate that our method achieves promising localisation and object segmentation performance compared to other state-of-the-art methods in the scenario of long-term large occlusion.",
+      "url": "https://arxiv.org/abs/2303.13316v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ran Long",
+        "Christian Rauch",
+        "Vladimir Ivan",
+        "Tin Lun Lam",
+        "Sethu Vijayakumar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.13316v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Trusted Multi-view Learning for Long-tailed Classification",
+      "snippet": "Class imbalance has been extensively studied in single-view scenarios; however, addressing this challenge in multi-view contexts remains an open problem, with even scarcer research focusing on trustworthy solutions. In this paper, we tackle a particularly challenging class imbalance problem in multi-view scenarios: long-tailed classification. We propose TMLC, a Trusted Multi-view Long-tailed Classification framework, which makes contributions on two critical aspects: opinion aggregation and pseudo-data generation. Specifically, inspired by Social Identity Theory, we design a group consensus op",
+      "full_text": "Class imbalance has been extensively studied in single-view scenarios; however, addressing this challenge in multi-view contexts remains an open problem, with even scarcer research focusing on trustworthy solutions. In this paper, we tackle a particularly challenging class imbalance problem in multi-view scenarios: long-tailed classification. We propose TMLC, a Trusted Multi-view Long-tailed Classification framework, which makes contributions on two critical aspects: opinion aggregation and pseudo-data generation. Specifically, inspired by Social Identity Theory, we design a group consensus opinion aggregation mechanism that guides decision making toward the direction favored by the majority of the group. In terms of pseudo-data generation, we introduce a novel distance metric to adapt SMOTE for multi-view scenarios and develop an uncertainty-guided data generation module that produces high-quality pseudo-data, effectively mitigating the adverse effects of class imbalance. Extensive experiments on long-tailed multi-view datasets demonstrate that our model is capable of achieving superior performance. The code is released at https://github.com/cncq-tang/TMLC.",
+      "url": "https://arxiv.org/abs/2511.09138v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chuanqing Tang",
+        "Yifei Shi",
+        "Guanghao Lin",
+        "Lei Xing",
+        "Long Shi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-11-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2511.09138v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The protective effect of L-theanine addition to a cryoprotectant on the storage viability of lactic acid bacteria",
+      "snippet": "There is an increase in the prevalence of mental illness owing to Covid-19 and excessive work stress. Many factors influence mental health. Intestinal health is significantly associated with mental health. Probiotics are beneficial for intestinal health; therefore, research on the correlation between lactic acid bacteria and mental health is ongoing. Lactic acid bacteria (LAB) that metabolize sugars to obtain energy and produce a large amount of lactate through the process, are well known for their benefits. However, they can be used in a large-scale only when good storage stability is guarant",
+      "full_text": "There is an increase in the prevalence of mental illness owing to Covid-19 and excessive work stress. Many factors influence mental health. Intestinal health is significantly associated with mental health. Probiotics are beneficial for intestinal health; therefore, research on the correlation between lactic acid bacteria and mental health is ongoing. Lactic acid bacteria (LAB) that metabolize sugars to obtain energy and produce a large amount of lactate through the process, are well known for their benefits. However, they can be used in a large-scale only when good storage stability is guaranteed. The vitality and stability of several LAB strains were effectively protected in this investigation by L-theanine at 1% of the appropriate concentration. ( Lactiplantibacillus plantarum MG5023, Enterococcus faecium MG5232, Lactococcus lactis MG4668, Streptococcus thermophilus MG5140, and Bifidobacterium animalis ssp. lactis MG741). The inclusion of L-theanine as a protective agent significantly enhanced the viability of all strains throughout the freeze-drying process compared to that of the non-coated probiotics. The efficacy of L-theanine in improving bacterial stability and survivability was evaluated using accelerated stability tests, gastrointestinal (GI) tract survivability tests and adhesion assays with intestinal epithelial cells. The cell surface was covered with substances including L-theanine, according to morphological findings, providing efficient defense against a variety of external stresses. Therefore, by exerting anti-freezing and anti-thawing properties, the adoption of L-theanine as a new and efficient protective agent may improve the stability and viability of a variety of probiotics.",
+      "url": "https://doi.org/10.21203/rs.3.rs-3208943/v1",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Kwon H",
+        "Nguyen TH",
+        "Kim J",
+        "Kang C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2023-08-04",
+      "doi": "10.21203/rs.3.rs-3208943/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "biorxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Research Progress Review on the Activation of Bioactive Substances by Targeted Fermentation of Rice Bran.",
+      "snippet": "Rice bran is a nutrient-rich agricultural by-product, and most of the bioactive compounds in it are bound and thus have poor bioavailability. Research has demonstrated that targeted microbial fermentation is a high-efficiency bioprocess for the degradation and modification of complex macromolecules to release phenolic compounds, flavonoids, dietary fibre derivatives and other new biologically active substances. Fermentation can be used to increase the antioxidant, anti-inflammatory and metabolically regulatory effects of rice bran more efficiently by changing its structure and increasing the c",
+      "full_text": "Rice bran is a nutrient-rich agricultural by-product, and most of the bioactive compounds in it are bound and thus have poor bioavailability. Research has demonstrated that targeted microbial fermentation is a high-efficiency bioprocess for the degradation and modification of complex macromolecules to release phenolic compounds, flavonoids, dietary fibre derivatives and other new biologically active substances. Fermentation can be used to increase the antioxidant, anti-inflammatory and metabolically regulatory effects of rice bran more efficiently by changing its structure and increasing the content of active components compared with the conventional extraction method. Although some studies have investigated how to obtain suitable microbial strains and substrates, optimisation of the processing conditions for improving metabolic and functional performance has not been achieved; otherwise, other problems will still arise in the event of industrial-scale application, such as fluctuations in raw material supply, process instability, and high production costs. In the future, the integration of process analytical technology (PAT), artificial intelligence and microbial engineering will build a large-scale intelligent and controllable fermentation system. Therefore, the specific route of fermentation for valorising rice bran into high-value functional ingredients has been identified, and the scientific foundation for developing sustainable foods and nutraceuticals has been established.",
+      "url": "https://doi.org/10.3390/foods15111881",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Liang D",
+        "Wei C",
+        "Liu D",
+        "Liu X",
+        "Xiao S",
+        "Wang Y",
+        "Wang W",
+        "Hao Y",
+        "Zhu Y",
+        "Kong Q"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-26",
+      "doi": "10.3390/foods15111881",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42279668",
+      "subject_terms": [
+        "Bioavailability",
+        "Functional food",
+        "Rice bran",
+        "Bioactive compounds",
+        "Targeted Fermentation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of host and gut microbiota-altering interventions on sarcopenia or its defining parameters: a systematic review and meta-analysis of nutrition-based intervention studies.",
+      "snippet": "<h4>Aim</h4>To investigate effects of host- and gut microbiota (GM)-altering interventions on sarcopenia (parameters).<h4>Methods</h4>Upon PROSPERO registration (CRD42022347363), six databases and one registry were searched until January 5th 2024 and updated on June 10th 2025 for diet, pre-, pro-, or synbiotics mono-interventions in populations with mean age ≥ 50 years. (Standardized) mean differences (SMD) and 95% confidence intervals (CI) were computed using random-effects models if heterogeneity was > 50%. Risk of bias (Rob) & GRADE assessments were carried out to assess the evidence' quali",
+      "full_text": "<h4>Aim</h4>To investigate effects of host- and gut microbiota (GM)-altering interventions on sarcopenia (parameters).<h4>Methods</h4>Upon PROSPERO registration (CRD42022347363), six databases and one registry were searched until January 5th 2024 and updated on June 10th 2025 for diet, pre-, pro-, or synbiotics mono-interventions in populations with mean age ≥ 50 years. (Standardized) mean differences (SMD) and 95% confidence intervals (CI) were computed using random-effects models if heterogeneity was > 50%. Risk of bias (Rob) & GRADE assessments were carried out to assess the evidence' quality and certainty.<h4>Results</h4>The qualitative analysis included 38 diet, 13 prebiotics, 11 probiotics and 1 synbiotics studies, totaling 4842 participants (59%♀), mostly of high RoB. The quantitative analysis included 49 studies. Probiotics improved muscle strength by 1.90 kg and gait speed by 0.08 m/s. Fiber (whole-food)-enriched diets improved muscle strength with 1.25 kg and energy-restricted diets, aimed at weight loss, improved muscle mass if mean age was < 60 years and if the intervention lasted no longer than 12 weeks. High-protein diets improved muscle mass in women and if the intervention lasted at least 12 weeks. Studies involving participants with sarcopenia were only included in the qualitative analysis, since none provided sufficient data to allow a quantitative synthesis.<h4>Discussion</h4>Fiber (whole food)-enriched diets and probiotics improve muscle strength. The latter intervention also improves gait speed. High-protein diets improve muscle mass in women and with intervention durations ≥ 12 weeks. Future studies should include fecal sampling to assess whether GM modulate the observed effects.<h4>Conclusion</h4>Specific diets and probiotics offer potential to improve sarcopenia parameters.",
+      "url": "https://doi.org/10.1007/s40520-025-03216-z",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Lapauw L",
+        "Amini N",
+        "Switsers E",
+        "Dupont J",
+        "Vercauteren L",
+        "Derrien M",
+        "Raes J",
+        "Gielen E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-11-21",
+      "doi": "10.1007/s40520-025-03216-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41269489",
+      "subject_terms": [
+        "Probiotics",
+        "Meta-analysis",
+        "Diets",
+        "Synbiotics",
+        "Prebiotics",
+        "Sarcopenia",
+        "Humans",
+        "Diet",
+        "Aged",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Muscle Strength",
+        "Gastrointestinal Microbiome"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Role of Artificial Intelligence and Machine Learning in Revolutionizing Probiotic Research.",
+      "snippet": "The microbiome, as a vast and dynamic community of microbes, is now recognized as a key regulator of host physiology, profoundly influencing health and susceptibility to disease. Accordingly, probiotics are a mainstay of prevention and treatment. But the individual complexity and dynamic specificity of an individual's microbiome make the previous \"one-size-fits-all\" research model completely invalid. This review systematically analyzes the applications of artificial intelligence (AI) and machine learning (ML) as transformative computational tools necessary to surmount these challenges. In this",
+      "full_text": "The microbiome, as a vast and dynamic community of microbes, is now recognized as a key regulator of host physiology, profoundly influencing health and susceptibility to disease. Accordingly, probiotics are a mainstay of prevention and treatment. But the individual complexity and dynamic specificity of an individual's microbiome make the previous \"one-size-fits-all\" research model completely invalid. This review systematically analyzes the applications of artificial intelligence (AI) and machine learning (ML) as transformative computational tools necessary to surmount these challenges. In this article, we detail how these computational methods have been applied throughout the entire research and development pathway of probiotics, including novel strain identification (through multi-omics analysis), formulation and production optimization, and elucidation of complex mechanisms of action in the host. Furthermore, we highlight the emerging frontier of personalized probiotic therapy, demonstrating how AI/ML can be utilized to predict treatment efficacy based on individual host data. The objective of this article is to provide a detailed discourse on the actual and prospective applications of AI and ML in this process, ultimately delineating their revolutionary potential to inform the design of the next generation of probiotics with unprecedented precision, efficacy, and sustainability.",
+      "url": "https://doi.org/10.3390/microorganisms14092103",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Nori R",
+        "Shariati P"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-19",
+      "doi": "10.3390/microorganisms14092103",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42795682",
+      "subject_terms": [
+        "Artificial intelligence",
+        "Probiotics",
+        "Strain identification",
+        "Machine Learning",
+        "Microbiome",
+        "Personalized Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A one health perspective on the intestinal microbiome's role in COVID-19 outcomes and recovery.",
+      "snippet": "Emerging infectious diseases, particularly zoonotic ones, remain major global health concerns. The Coronavirus Disease 2019 (COVID-19) pandemic, caused by Severe Acute Respiratory Syndrome Coronavirus-2 (SARS-CoV-2), highlights the interconnectedness of human, animal, and environmental health within the One Health framework. The intestinal microbiome plays a central role in host immunity and systemic homeostasis, and its disruption has been linked to altered disease severity and recovery patterns in COVID-19. Evidence suggests that SARS-CoV-2 infection induces intestinal dysbiosis, modifies im",
+      "full_text": "Emerging infectious diseases, particularly zoonotic ones, remain major global health concerns. The Coronavirus Disease 2019 (COVID-19) pandemic, caused by Severe Acute Respiratory Syndrome Coronavirus-2 (SARS-CoV-2), highlights the interconnectedness of human, animal, and environmental health within the One Health framework. The intestinal microbiome plays a central role in host immunity and systemic homeostasis, and its disruption has been linked to altered disease severity and recovery patterns in COVID-19. Evidence suggests that SARS-CoV-2 infection induces intestinal dysbiosis, modifies immune signaling, and affects the microbiota-gut-brain axis (MGBA), contributing to neuropsychiatric and metabolic complications. This review synthesizes current findings on the intestinal microbiome's role in COVID-19 pathophysiology and recovery, explores emerging therapeutic strategies including probiotics, prebiotics, and fecal microbiota transplantation, and emphasizes the importance of integrating microbiome research into pandemic preparedness through a One Health approach.",
+      "url": "https://doi.org/10.3389/fcimb.2026.1763844",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Singh P",
+        "Saravanan A",
+        "Seitz J",
+        "Alkarzon N",
+        "Medugu N"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-19",
+      "doi": "10.3389/fcimb.2026.1763844",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42239536",
+      "subject_terms": [
+        "Intestinal Microbiome",
+        "Gut Dysbiosis",
+        "Sars-cov-2/covid-19",
+        "Microbiota-Gut-Brain Axis (Mgba)",
+        "One Health Framework",
+        "Animals",
+        "Humans",
+        "Probiotics",
+        "Prebiotics",
+        "Pandemics",
+        "Dysbiosis",
+        "Gastrointestinal Microbiome",
+        "Fecal Microbiota Transplantation",
+        "COVID-19",
+        "SARS-CoV-2"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An integrated nutritional and performance monitoring framework for athletes with celiac disease: A structured narrative review.",
+      "snippet": "Celiac disease (CD) is an important yet under-researched condition among athletes, with the potential to disrupt nutritional strategy, recovery, and performance. The purpose of this structured narrative review is to synthesize the current evidence on nutrient deficiencies, dietary management, and performance-monitoring strategies specific to athletes with CD, and to propose an integrated framework for their nutritional and functional assessment. This review was conducted according to the Scale for the Assessment of Narrative Review Articles (SANRA) and compiled from literature published in Pub",
+      "full_text": "Celiac disease (CD) is an important yet under-researched condition among athletes, with the potential to disrupt nutritional strategy, recovery, and performance. The purpose of this structured narrative review is to synthesize the current evidence on nutrient deficiencies, dietary management, and performance-monitoring strategies specific to athletes with CD, and to propose an integrated framework for their nutritional and functional assessment. This review was conducted according to the Scale for the Assessment of Narrative Review Articles (SANRA) and compiled from literature published in PubMed/MEDLINE, Cochrane, BioMed Central, and the BMJ collection up to 2025, and included the following: global prevalence estimates, genetic susceptibility pathways, dietary management of the Gluten-Free Diet (GFD), and monitoring of micronutrients and functional performance. While maintaining a GFD is key to avoiding intestinal damage and to health, it is also challenging given the limitations of the diet and potential for nutritional deficiency. CD has a complex, multi-faceted impact on athletes, including both physiological (iron, vitamin D, calcium, magnesium, zinc, B-vitamin deficiencies) and neurological (systemic, low-grade inflammation, altered gut-brain axis signalling) and psychological (high odds of anxiety (OR: 6.03) and depression (OR: 2.17) compared to healthy controls and social isolation due to dietary restrictions). Comprehensive dietary planning and continual nutritional monitoring are essential to good management. The review highlights specific gaps in awareness among coaches, athletic trainers, and sports dietitians regarding gluten cross-contamination risk, timing-sensitive micronutrient monitoring, and recognition of disordered eating patterns in athletes with CD, and calls for structured CD education within sports-medicine and sports-nutrition curricula. It concludes by identifying three priority research directions: adequately powered, biopsy-confirmed trials stratified by sport type, sex, and mucosal healing status; mechanistic studies of exercise-induced intestinal permeability using biomarkers such as zonulin and I-FABP; and development of a validated athlete-specific CD screening tool alongside an international performance-monitoring registry.",
+      "url": "https://doi.org/10.1016/j.crfs.2026.101568",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Yamani OB",
+        "Alghamdi MM",
+        "Zagzoog AM",
+        "Noorwali EA",
+        "Alotaibi RA",
+        "Alghannam AF",
+        "Aljaloud KS",
+        "Aragon AA",
+        "Elsahoryi NA"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-22",
+      "doi": "10.1016/j.crfs.2026.101568",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42861225",
+      "subject_terms": [
+        "Celiac Disease",
+        "Athletes",
+        "Performance Monitoring",
+        "Gluten-free Diet",
+        "Micronutrient Deficiency",
+        "Sports Nutrition"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Next-generation probiotic delivery: Engineering complex coacervation systems for targeted gut release and bioactive synergy.",
+      "snippet": "Probiotics offer diverse health benefits, yet their efficacy is severely constrained by low viability during food processing, storage, and gastrointestinal transit. Complex coacervation, driven by electrostatic interactions between oppositely charged biopolymers, has emerged as a versatile encapsulation platform, but its recent evolution through integrated engineering strategies and co-delivery architectures has not been systematically reviewed. This review critically examines the design of complex coacervation systems for probiotic survival, analyzing synergistic technologies (drying, tableti",
+      "full_text": "Probiotics offer diverse health benefits, yet their efficacy is severely constrained by low viability during food processing, storage, and gastrointestinal transit. Complex coacervation, driven by electrostatic interactions between oppositely charged biopolymers, has emerged as a versatile encapsulation platform, but its recent evolution through integrated engineering strategies and co-delivery architectures has not been systematically reviewed. This review critically examines the design of complex coacervation systems for probiotic survival, analyzing synergistic technologies (drying, tableting, emulsification, crosslinking, and physical field) and co-delivery systems with bioactive compounds from an engineering perspective, with emphasis on protective mechanisms, formulation-process relationships, and translational bottlenecks. Complex coacervation provides a customizable, pH-responsive barrier that shields probiotics from thermal, oxidative, acidic, and bile stresses. Importantly, the physicochemical properties of coacervate networks, including polymer composition, crosslinking density, permeability, and swelling behavior, also determine gastrointestinal release profiles by allowing protection in the stomach while facilitating probiotic liberation under intestinal conditions. When integrated with complementary technologies, this barrier achieves hierarchical protection-drying for powder stability, tableting for macroscopic shielding, emulsification for multi-compartment architectures, crosslinking for mechanical reinforcement, and low-frequency static magnetic field for clean-label physical modulation. Co-delivery further preserves probiotic viability while enhancing bioactive bioavailability, unlocking synergistic gut-health benefits. Nevertheless, system performance remains highly formulation- and process-dependent, governed by polymer selection, charge balance, crosslinking density, drying regimes, and packaging. Translating these engineered systems into next-generation commercial products requires deeper mechanistic insights, standardized characterization, precise release kinetics, robust <i>in vivo</i> validation, and scalable manufacturing solutions.",
+      "url": "https://doi.org/10.1016/j.crfs.2026.101565",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wu W",
+        "Zhang L",
+        "Chen R",
+        "Li D",
+        "Lai J",
+        "Liao E",
+        "Xu W",
+        "Xu J",
+        "Yuan Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-15",
+      "doi": "10.1016/j.crfs.2026.101565",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42825107",
+      "subject_terms": [
+        "Probiotics",
+        "Complex Coacervation",
+        "Biopolymer Engineering",
+        "Bioactive Co-delivery",
+        "Gut-targeted Delivery",
+        "Synergistic Encapsulation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A review on the ecological niche and functional properties of enterococci in health promotion.",
+      "snippet": "Enterococci are ubiquitous lactic acid bacteria (LAB) that mainly inhabit the gastrointestinal tracts of humans and animals and are also widely present in foods and the environment due to their robust survival capacity. While many studies have focused on their pathogenic potential, increasing attention is being given to their probiotic properties. In this review, we summarized the ecological niches of enterococci in the genus, habitats, and food systems, and comprehensively discuss their functional metabolites, including organic acids, enterocins, exopolysaccharides, and surface layer proteins",
+      "full_text": "Enterococci are ubiquitous lactic acid bacteria (LAB) that mainly inhabit the gastrointestinal tracts of humans and animals and are also widely present in foods and the environment due to their robust survival capacity. While many studies have focused on their pathogenic potential, increasing attention is being given to their probiotic properties. In this review, we summarized the ecological niches of enterococci in the genus, habitats, and food systems, and comprehensively discuss their functional metabolites, including organic acids, enterocins, exopolysaccharides, and surface layer proteins, as well as their roles in fermentation and health promotion, such as inhibiting <i>Listeria monocytogenes</i>, alleviating metabolic disorders, hypercholesterolemia, and cancer development. Importantly, unlike previous reviews that emphasized pathogenesis with only a brief mention of probiotic traits, this review provides an integrated and mechanism-oriented perspective on enterococci as probiotics, and highlights future research directions, including their interactions with food matrices and host gastrointestinal systems, as well as the application of artificial intelligence and machine learning for the rigorous screening of safe enterococcal probiotics.",
+      "url": "https://doi.org/10.1016/j.crfs.2025.101211",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "He Y",
+        "Liu Z",
+        "Huang Y",
+        "Qiu L",
+        "Tao X",
+        "Wei H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-09-25",
+      "doi": "10.1016/j.crfs.2025.101211",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41080796",
+      "subject_terms": [
+        "Enterococci",
+        "Functional Metabolites",
+        "Promotion Effects",
+        "Starter-Cultures",
+        "Biological Niches"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100",
@@ -3286,5 +4411,44 @@
       "speed"
     ],
     "captured_at": "2026-12-08T06:36:36Z"
+  },
+  "second": {
+    "query": "Probiotics and Fermented Foods long course speed",
+    "head": "Probiotics and Fermented Foods",
+    "source": "term",
+    "facet": [
+      "long",
+      "course",
+      "speed"
+    ],
+    "long_forms": {},
+    "term": "Probiotics and Fermented Foods",
+    "candidates": [
+      "Gut microbiota and health",
+      "gut microbiota",
+      "Probiotics and Fermented Foods",
+      "16S rRNA gene profiling",
+      "adhesion",
+      "anti-inflammatory activity",
+      "anti-inflammatory pathways",
+      "Bifidobacterium",
+      "butyrate",
+      "butyrate-producing bacteria",
+      "chemotaxis",
+      "dysbiosis",
+      "Eubacterium",
+      "flagellar motility",
+      "host-microbe interactions",
+      "in vitro intestinal model",
+      "inflammatory bowel disease",
+      "interindividual variability",
+      "intestinal epithelial barrier",
+      "Lactobacillus rhamnosus GG",
+      "older adults",
+      "Roseburia",
+      "simulated gastrointestinal conditions"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:24:31Z"
   }
 }

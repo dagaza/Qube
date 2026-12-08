@@ -42,6 +42,14 @@
       "openalex": "effect tariffs GDP growth",
       "crossref": "effect tariffs GDP growth",
       "arxiv": "effect tariffs GDP growth"
+    },
+    "second": {
+      "repec": "economic growth effect",
+      "world_bank": "economic growth effect",
+      "oecd": "economic growth effect",
+      "openalex": "economic growth effect",
+      "crossref": "economic growth effect",
+      "arxiv": "economic growth effect"
     }
   },
   "routes": {
@@ -59,6 +67,19 @@
       ]
     },
     "topic": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second": {
       "production": [
         "repec",
         "world_bank",
@@ -1723,6 +1744,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1755,6 +1782,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1780,6 +1813,12 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second",
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
@@ -1811,6 +1850,12 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1841,6 +1886,1235 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Solow-Swan Model of Economic Growth with Allee Effect",
+      "snippet": "Solow-Swan Model of Economic Growth with Allee Effect. Journal of Quantitative Economics ; 23.2025, 4, 1259-1278 — 2025 — Economic growth, Solow-Swan model, Allee effect, Capital stock per capita",
+      "full_text": null,
+      "url": "https://www.econstor.eu/bitstream/10419/333232/1/40953_2025_Article_468.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Akhalaya, Kseniya",
+        "Shikhman, Vladimir"
+      ],
+      "venue": "Journal of Quantitative Economics ; 23.2025, 4, 1259-1278",
+      "publication_date": "2025",
+      "doi": "10.1007/s40953-025-00468-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015549777",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bank credit and sectoral growth : evidence from Indian states",
+      "snippet": "Bank credit and sectoral growth : evidence from Indian states. The review of economic and business studies : REBS ; 16.2023, 1, 65-84 — 2023 — Bank credit, Gross value added, Growth effect, Sectoral output, Generalized Method of Moments, Indien",
+      "full_text": null,
+      "url": "http://rebs.feaa.uaic.ro/articles/pdfs/341.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Negi, Gautam",
+        "Mishra, Himanshu"
+      ],
+      "venue": "The review of economic and business studies : REBS ; 16.2023, 1, 65-84",
+      "publication_date": "2023",
+      "doi": "10.47743/rebs-2023-1-0004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10014529443",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Asset bubbles, entrepreneurial risks, and economic growth",
+      "snippet": "Asset bubbles, entrepreneurial risks, and economic growth. Discussion paper series / [School of Economics, Kwansei Gakuin University] ; no. 237 — Apri — asset bubbles, idiosyncratic risks, amplification, growth effect, welfare analysis, Spekulationsblase",
+      "full_text": null,
+      "url": "https://ideas.repec.org/p/kgu/wpaper/237.html",
+      "_adapter": "repec",
+      "authors": [
+        "Hori, Takeo",
+        "Im, Ryonghun"
+      ],
+      "venue": "Discussion paper series / [School of Economics, Kwansei Gakuin University] ; no. 237",
+      "publication_date": "Apri",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": "RePEc:kgu:wpaper:237",
+      "econbiz_id": "10013263071",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Economic growth's catalyzing effect on war",
+      "snippet": "Economic growth's catalyzing effect on war. Defence and peace economics ; 34.2023, 7, 931-962 — 2023 — democracy, economic growth, GDP growth, interstate conflict, levels of analysis, liberalism",
+      "full_text": null,
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/10242694.2022.2073428",
+      "_adapter": "repec",
+      "authors": [
+        "Boehmer, Charles R.",
+        "Sacko, David"
+      ],
+      "venue": "Defence and peace economics ; 34.2023, 7, 931-962",
+      "publication_date": "2023",
+      "doi": "10.1080/10242694.2022.2073428",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10014390190",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Real exchange rate misalignment and economic growth : threshold effect of trade structure",
+      "snippet": "Real exchange rate misalignment and economic growth : threshold effect of trade structure. Applied economics ; 57.2025, 44, 7155-7173 — 2025 — economic growth, Real exchange rate misalignment, threshold effect, trade structure, Kaufkraftparität, Purchasing power parity",
+      "full_text": null,
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/00036846.2024.2387866",
+      "_adapter": "repec",
+      "authors": [
+        "Chen, Chao",
+        "Zhang, Liyuan",
+        "Ling, Jiyuan",
+        "Kim, Yoonbai"
+      ],
+      "venue": "Applied economics ; 57.2025, 44, 7155-7173",
+      "publication_date": "2025",
+      "doi": "10.1080/00036846.2024.2387866",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015472849",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does green finance affect economic performance? : Growth and crowding-out consequences",
+      "snippet": "Does green finance affect economic performance? : Growth and crowding-out consequences. Emerging markets, finance & trade : a journal of the Society for the Study of Emerging Markets ; 60.2024, 14, 3308-3328 — 2024 — crowding-out effect, economic performance, Green finance, growth effect, Wirtschaftswachstum, Economic growth",
+      "full_text": null,
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/1540496X.2024.2345186",
+      "_adapter": "repec",
+      "authors": [
+        "Fan, Wenjing",
+        "Zhang, Chujingwen"
+      ],
+      "venue": "Emerging markets, finance & trade : a journal of the Society for the Study of Emerging Markets ; 60.2024, 14, 3308-3328",
+      "publication_date": "2024",
+      "doi": "10.1080/1540496x.2024.2345186",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015099033",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A survey of sustainable development in economic growth theory : achievements and future directions",
+      "snippet": "A survey of sustainable development in economic growth theory : achievements and future directions. Handbook on energy and economic growth — 2024 — Environmental tax, Pollution permits, Endogenous growth, Growth effect, Energy, Sustainable development",
+      "full_text": null,
+      "url": "https://www.elgaronline.com/downloadpdf/edcollchap/book/9781802204803/book-part-9781802204803-13.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Hamaguchi, Yoshihiro"
+      ],
+      "venue": "Handbook on energy and economic growth",
+      "publication_date": "2024",
+      "doi": "10.4337/9781802204803.00013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015078937",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "111300 — 111300:BALANCE OF EXPENDITURES OF RESIDENTS ABROAD AND EXPENDITURES OF NON-RESIDENTS IN THE ECONOMIC TERRITORY",
+      "snippet": "111300:BALANCE OF EXPENDITURES OF RESIDENTS ABROAD AND EXPENDITURES OF NON-RESIDENTS IN THE ECONOMIC TERRITORY",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/111300",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "111300",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Cel — HOI: Mobile Phone",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Cel",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Cel",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Ele — HOI: Electricity",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Ele",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Ele",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.FPS — HOI: Finished Primary School",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.FPS",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.FPS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Int — HOI: Internet",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Int",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Int",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.all — HOI: Mathematics Proficiency Level 2",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.all",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.all",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.prv — HOI: Mathematics Proficiency Level 2, Private schools",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.prv",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.prv",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.pub — HOI: Mathematics Proficiency Level 2, Public schools",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.pub",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.pub",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_SDG@DF_SDG_G_8 — Sustainable Development Goal 08 - Decent work and economic growth",
+      "snippet": "Sustainable Development Goal 08 - Decent work and economic growth",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_SDG@DF_SDG_G_8&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.WISE.RSB,DSD_SDG@DF_SDG_G_8",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_ECO — Economic statistics - Regions (for 'Developer API')",
+      "snippet": "Economic statistics - Regions (for 'Developer API')",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_ECO&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_ECO",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_EMP — Employment by main economic activity - Regions",
+      "snippet": "Employment by main economic activity - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_EMP&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_EMP",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_GVA — Gross value added by main economic activity - Regions",
+      "snippet": "Gross value added by main economic activity - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_GVA&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_GVA",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_LPR — Labour productivity by main economic activity - Regions",
+      "snippet": "Labour productivity by main economic activity - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_LPR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_LPR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_TYPE_METRO — Economic indicators by access to city typology",
+      "snippet": "Economic indicators by access to city typology",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_TYPE_METRO&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_TYPE_METRO",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_TYPE_RURB — Economic indicators by urban-rural territorial typology",
+      "snippet": "Economic indicators by urban-rural territorial typology",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_TYPE_RURB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_TYPE_RURB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_ECO_ROPI — Economic statistics ROPI-adjusted for inflation - Regions (for 'Developer API')",
+      "snippet": "Economic statistics ROPI-adjusted for inflation - Regions (for 'Developer API')",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_ECO_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_ECO_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Economic Growth Effect of R&D Activity in Korea",
+      "snippet": "One of the most efficient methods to raise competitiveness in an economy for stable and continuous economic growth comes from research and development (R&D) activities. This paper investigates the contribution effect of R&D stock for economic growth using the R&D based Cobb-Douglas production function during the years 1976-2009. In addition to the past literatures, this paper estimates the contribution of two sourced R&D stocks for economic growth. Based on the empirical results, the traditional production factors ? labor and capital ? contribute about 65% to economic growth. Also, the contrib",
+      "full_text": "One of the most efficient methods to raise competitiveness in an economy for stable and continuous economic growth comes from research and development (R&D) activities. This paper investigates the contribution effect of R&D stock for economic growth using the R&D based Cobb-Douglas production function during the years 1976-2009. In addition to the past literatures, this paper estimates the contribution of two sourced R&D stocks for economic growth. Based on the empirical results, the traditional production factors ? labor and capital ? contribute about 65% to economic growth. Also, the contribution ratio of overall R&D stock to economic growth is about 35%. In detail, public and private R&D stocks account for economic growth of about 16% and 19%, respectively.",
+      "url": "https://openalex.org/W1577970056",
+      "_adapter": "openalex",
+      "authors": [
+        "Jin Woong Kim"
+      ],
+      "venue": "Korea and the World Economy",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "R&D capital",
+        "economic growth",
+        "public R&D",
+        "private R&D",
+        "Korean economy",
+        "Economic Growth and Productivity",
+        "Innovation Policy and R&D",
+        "Firm Innovation and Growth"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Economic Growth Effect of Logistics Industry FDI Analysis",
+      "snippet": "Based on the direction of the international FDI changed, from manufacturing to service industries, we should concern about the influence of the introduction of China’s logistics industry FDI to the national economy. The paper sets up regression model to examine logistics FDI and GDP in two aspects of time series and growth rate, we find that the logistics FDI reaches a high correlation with GDP, and logistics FDI is one of the major driving forces of economic development. Therefore, China should expand the introduction of logistics FDI, improve the quality of foreign investment, develop the po",
+      "full_text": "Based on the direction of the international FDI changed, from manufacturing to service industries, we should concern about the influence of the introduction of China’s logistics industry FDI to the national economy. The paper sets up regression model to examine logistics FDI and GDP in two aspects of time series and growth rate, we find that the logistics FDI reaches a high correlation with GDP, and logistics FDI is one of the major driving forces of economic development. Therefore, China should expand the introduction of logistics FDI, improve the quality of foreign investment, develop the positive economic growth effect of logistics FDI and promote the change of China’s economic growth pattern to ensure the development of China’s economy.",
+      "url": "https://openalex.org/W2012057623",
+      "_adapter": "openalex",
+      "authors": [
+        "Yang Wang",
+        "Luqian Wang"
+      ],
+      "venue": "iBusiness",
+      "publication_date": "2010",
+      "doi": "10.4236/ib.2010.24049",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "logistics industry",
+        "foreign direct investment",
+        "economic growth",
+        "gross domestic product",
+        "service sector FDI",
+        "investment quality",
+        "economic growth patterns",
+        "China",
+        "International Business and FDI",
+        "Economic Growth and Productivity",
+        "Global trade and economics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Review of Economic Growth Effect on Rural Infrastructures",
+      "snippet": "The issue of economic growth effect on infrastructures has been studied extensively and deeply by international academic circles since the late 1980s.With an increasing focus on rural economic development and poverty,researches about rural infrastructure are on the rise. In view of important role rural infrastructure plays in rural economic growth,studying economic growth effect on rural infrastructures,apparently,has theoretical and realistic significance.",
+      "full_text": "The issue of economic growth effect on infrastructures has been studied extensively and deeply by international academic circles since the late 1980s.With an increasing focus on rural economic development and poverty,researches about rural infrastructure are on the rise. In view of important role rural infrastructure plays in rural economic growth,studying economic growth effect on rural infrastructures,apparently,has theoretical and realistic significance.",
+      "url": "https://openalex.org/W2369406809",
+      "_adapter": "openalex",
+      "authors": [
+        "Zheng Feng-tian"
+      ],
+      "venue": "Journal of Guizhou College of Finance and Economics",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "economic growth",
+        "rural infrastructure",
+        "rural economic development",
+        "poverty",
+        "infrastructure investment",
+        "Fiscal Policy and Economic Growth",
+        "ICT Impact and Policies",
+        "Economic Growth and Productivity"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECONOMIC GROWTH EFFECT ON POVERTY IN IRAN",
+      "snippet": "Economic growth in addition to the direct income effect on poverty has an indirect distribution effect. The main purpose of this research is to estimate the net economic growth effect on poverty in Iran during the periods 1982-1988, the first socio-economic development plan (1989-1993), the second plan (1995-1999), and a part of the third plan (2000-2001). The results indicate that poverty increased during 1982-1988. Decomposing poverty shows that the reduction in inequality alleviated the level of poverty due to the economic recession. This implies that the reduction in the share of the lower",
+      "full_text": "Economic growth in addition to the direct income effect on poverty has an indirect distribution effect. The main purpose of this research is to estimate the net economic growth effect on poverty in Iran during the periods 1982-1988, the first socio-economic development plan (1989-1993), the second plan (1995-1999), and a part of the third plan (2000-2001). The results indicate that poverty increased during 1982-1988. Decomposing poverty shows that the reduction in inequality alleviated the level of poverty due to the economic recession. This implies that the reduction in the share of the lower income groups were relatively smaller than that of the higher income groups. Although the poverty increased in this period,, the poor has suffered less relative to the rich. In general, throughout the economic plans era, growth has not been pro-poor, except in the third development plan; the increase in the share of higher income groups has always been relatively more than that of the lower income groups.",
+      "url": "https://openalex.org/W2259973583",
+      "_adapter": "openalex",
+      "authors": [
+        "E Abou Nouri",
+        "R Abbasi Ghadi"
+      ],
+      "venue": "DOAJ (DOAJ: Directory of Open Access Journals)",
+      "publication_date": "2007",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "economic growth",
+        "poverty",
+        "income distribution",
+        "pro-poor growth",
+        "income inequality",
+        "poverty decomposition",
+        "economic recession",
+        "Iran",
+        "Income, Poverty, and Inequality",
+        "Economic Theory and Policy",
+        "Regional Public Finance and Local Taxation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Entrepreneurship and economic growth: effect of social capital",
+      "snippet": "This article analyzes the relationship between entrepreneurship and economic growth for a panel of developed and developing countries during the period 1990-2004, as well as the importance of the social capital in the relationship between entrepreneurship and economic growth. Our study will be conducted using the method of static data panel. The main results of this study are, first, the level of social capital and entrepreneurship are significantly and positively correlated, on the other hand, a high level of social capital as an indirect effect on economic growth through its effect on the en",
+      "full_text": "This article analyzes the relationship between entrepreneurship and economic growth for a panel of developed and developing countries during the period 1990-2004, as well as the importance of the social capital in the relationship between entrepreneurship and economic growth. Our study will be conducted using the method of static data panel. The main results of this study are, first, the level of social capital and entrepreneurship are significantly and positively correlated, on the other hand, a high level of social capital as an indirect effect on economic growth through its effect on the entrepreneurial activity. Thus, this article aims to develop elements of theoretical and empirical answers to the effect of a sound institutional environment and adequate capital on enhancing entrepreneurial activity that would have positive effects on investment and economic growth.",
+      "url": "https://openalex.org/W1636416918",
+      "_adapter": "openalex",
+      "authors": [
+        "Chiraz Feki",
+        "Nouri Chtourou"
+      ],
+      "venue": "International journal of innovation and applied studies",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "entrepreneurship",
+        "economic growth",
+        "social capital",
+        "entrepreneurial activity",
+        "institutional environment",
+        "investment",
+        "developed and developing countries",
+        "Entrepreneurship Studies and Influences",
+        "Economic Growth and Productivity",
+        "Culture, Economy, and Development Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Economic-Growth Effect of China's Investment-Oriented Importation",
+      "snippet": "After a comparative analyses of commodity structure of import and export of China since 1992,it is obvious that China's importation is investment-oriented. Taking importation as a kind of re-investment and a part of gross domestic product(GDP),which has been transformed through international market,a theoretic model of multiplier effects on economic growth has been established. The economic-growth effect of China's investment-oriented importation has been supported by empirical research based on time series data of import.",
+      "full_text": "After a comparative analyses of commodity structure of import and export of China since 1992,it is obvious that China's importation is investment-oriented. Taking importation as a kind of re-investment and a part of gross domestic product(GDP),which has been transformed through international market,a theoretic model of multiplier effects on economic growth has been established. The economic-growth effect of China's investment-oriented importation has been supported by empirical research based on time series data of import.",
+      "url": "https://openalex.org/W2352514972",
+      "_adapter": "openalex",
+      "authors": [
+        "Tan Zu-y"
+      ],
+      "venue": "国际商务研究",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "economic growth",
+        "import structure",
+        "commodity structure",
+        "multiplier effect",
+        "import-led growth",
+        "China",
+        "Global trade and economics",
+        "Economic Theory and Policy",
+        "International Business and FDI"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Economic Development of Urbanization:Based on Perspective of Decomposition of the Economic Growth Effect and Spatial Spillover Effect",
+      "snippet": "Based on the theory of urbanization and economic operation,divide city urbanization into Polis,Mart,and urbanization three levels innovatively. Build each of these three levels of the economic growth of urbanization effect measurement model and spatial spillover effect model. By using panel data and the spatial panel data econometrics analysis methods,measure the economic growth effect of urbanization and the spatial spillover effect of urbanization of 35 Chinese vice provincial above cities during 2001-2010 respectively. The results show that those two effects of every level are different,the",
+      "full_text": "Based on the theory of urbanization and economic operation,divide city urbanization into Polis,Mart,and urbanization three levels innovatively. Build each of these three levels of the economic growth of urbanization effect measurement model and spatial spillover effect model. By using panel data and the spatial panel data econometrics analysis methods,measure the economic growth effect of urbanization and the spatial spillover effect of urbanization of 35 Chinese vice provincial above cities during 2001-2010 respectively. The results show that those two effects of every level are different,the spatial spillover effect is more passive urbanization transmitting. So,the economic growth effects and spatial spillover effects of the level of urbanization should be fully aware of,grasp the urbanization effect real play in economic development,finding a targeted way to promote efficiency of urbanization,to promote growth and create space overflow,driving the coordinated development of cities.",
+      "url": "https://openalex.org/W2384478700",
+      "_adapter": "openalex",
+      "authors": [
+        "Qi Xin"
+      ],
+      "venue": "Tongji yu xinxi luntan",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urbanization",
+        "economic growth effects",
+        "spatial spillover effects",
+        "urbanization level",
+        "coordinated urban development",
+        "urbanization efficiency",
+        "Agglomeration and Urban Systems",
+        "China's Socioeconomic Reforms and Governance",
+        "Regional Economic Trends and Sectoral Structure"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Analysis on Economic Growth Effect of Financed Pension System",
+      "snippet": "Based onsavingsand thegolden ruleof economic growth,this paper analyzed the economic growth effect of financed pension system. It considers that the financed pension system would affect people's saving behavior by changing their budget constraints,and it would have impact on the economic growth through the capital. The analysis of economic growth golden rule found that both single pay-you-go scheme and single fully funded plan,the savings rate have no impact on economic growth. This result is hoping to guide the design of the pension system in China.",
+      "full_text": "Based onsavingsand thegolden ruleof economic growth,this paper analyzed the economic growth effect of financed pension system. It considers that the financed pension system would affect people's saving behavior by changing their budget constraints,and it would have impact on the economic growth through the capital. The analysis of economic growth golden rule found that both single pay-you-go scheme and single fully funded plan,the savings rate have no impact on economic growth. This result is hoping to guide the design of the pension system in China.",
+      "url": "https://openalex.org/W2390376048",
+      "_adapter": "openalex",
+      "authors": [
+        "Jing Sun"
+      ],
+      "venue": "Renkou yu jingji",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "economic growth",
+        "saving behavior",
+        "capital accumulation",
+        "budget constraints",
+        "pension system design",
+        "China",
+        "Financial Literacy, Pension, Retirement Analysis",
+        "Economic Policies and Impacts",
+        "Economic Growth and Productivity"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Figure 2.18. Real income growth effect and economic growth",
+      "snippet": "Figure 2.18. Real income growth effect and economic growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933753683",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.1787/888933753683",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Economic Growth on Social Structures",
+      "snippet": "The Effect of Economic Growth on Social Structures",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s1574-0684(05)01027-0",
+      "_adapter": "crossref",
+      "authors": [
+        "François Bourguignon"
+      ],
+      "venue": "Handbook of Economic Growth",
+      "publication_date": "2005",
+      "doi": "10.1016/s1574-0684(05)01027-0",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Recent Literature on Energy and Economic Growth",
+      "snippet": "Recent Literature on Energy and Economic Growth",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315144269-2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Effect of Energy Supply on Economic Growth",
+      "publication_date": "2017",
+      "doi": "10.4324/9781315144269-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How does land finance effect economic growth in China?",
+      "snippet": "How does land finance effect economic growth in China?",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/cfer-2016-050306",
+      "_adapter": "crossref",
+      "authors": [
+        "Yue Shumin",
+        "Lu Yi"
+      ],
+      "venue": "China Finance and Economic Review",
+      "publication_date": "2016",
+      "doi": "10.1515/cfer-2016-050306",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "XVII. Projections of the Effect of Reduced Fertility on Indian Economic Growth",
+      "snippet": "XVII. Projections of the Effect of Reduced Fertility on Indian Economic Growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400878598-021",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Population Growth and Economic Development",
+      "publication_date": "1959",
+      "doi": "10.1515/9781400878598-021",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Social Factors to Economic Growth",
+      "snippet": "Social factors are great drivers of economic growth and it could result to tangible benefits that can trigger sustainable development. This paper argues that social factors can contribute to sustainable economic growth because social development leads to healthy, educated and productive citizens who can bring economic contributions. This paper intends to explore the effect of social factors to economic growth through a time series analysis among 58 countries (n=290 data) over the period 2014 to 2018. By conducting correlation and regression analyses, the study highlights that social factors su",
+      "full_text": "Social factors are great drivers of economic growth and it could result to tangible benefits that can trigger sustainable development. This paper argues that social factors can contribute to sustainable economic growth because social development leads to healthy, educated and productive citizens who can bring economic contributions. This paper intends to explore the effect of social factors to economic growth through a time series analysis among 58 countries (n=290 data) over the period 2014 to 2018. By conducting correlation and regression analyses, the study highlights that social factors such as population, health, education, development, labor force, environment, military, and geography have significant relationships and effect with the economic growth indicators such as GDP, GDP growth, GDP-per-capita, GNI, GNI-per-capita, manufacturing, and tourism.",
+      "url": "https://doi.org/10.31124/advance.19397081",
+      "_adapter": "crossref",
+      "authors": [
+        "GERRY GATAWA"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.31124/advance.19397081",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Social Factors to Economic Growth",
+      "snippet": "Social factors are great drivers of economic growth and it could result to tangible benefits that can trigger sustainable development. This paper argues that social factors can contribute to sustainable economic growth because social development leads to healthy, educated and productive citizens who can bring economic contributions. This paper intends to explore the effect of social factors to economic growth through a time series analysis among 58 countries (n=290 data) over the period 2014 to 2018. By conducting correlation and regression analyses, the study highlights that social factors su",
+      "full_text": "Social factors are great drivers of economic growth and it could result to tangible benefits that can trigger sustainable development. This paper argues that social factors can contribute to sustainable economic growth because social development leads to healthy, educated and productive citizens who can bring economic contributions. This paper intends to explore the effect of social factors to economic growth through a time series analysis among 58 countries (n=290 data) over the period 2014 to 2018. By conducting correlation and regression analyses, the study highlights that social factors such as population, health, education, development, labor force, environment, military, and geography have significant relationships and effect with the economic growth indicators such as GDP, GDP growth, GDP-per-capita, GNI, GNI-per-capita, manufacturing, and tourism.",
+      "url": "https://doi.org/10.31124/advance.19397081.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "GERRY GATAWA"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.31124/advance.19397081.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Casino Development Have a Positive Effect on Economic Growth?",
+      "snippet": "Does Casino Development Have a Positive Effect on Economic Growth?",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/grow.12182",
+      "_adapter": "crossref",
+      "authors": [
+        "Siew Hoon Lim",
+        "Lei Zhang"
+      ],
+      "venue": "Growth and Change",
+      "publication_date": "2017",
+      "doi": "10.1111/grow.12182",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unified Growth Theory Contradicted by the Economic Growth in Europe",
+      "snippet": "Historical economic growth in Western and Eastern Europe is analysed. These regions should have produced the best and the most convincing confirmation of the Unified Growth Theory because they, and in particular Western Europe, were the centre of the Industrial Revolution, which according to Galor was the prime engine of economic growth. However, the data for Western and Eastern Europe show a remarkable disagreement with the Unified Growth Theory. There is no connection, whatever, between the data and the Unified Growth Theory. The data show that there was never a transition from stagnation to",
+      "full_text": "Historical economic growth in Western and Eastern Europe is analysed. These regions should have produced the best and the most convincing confirmation of the Unified Growth Theory because they, and in particular Western Europe, were the centre of the Industrial Revolution, which according to Galor was the prime engine of economic growth. However, the data for Western and Eastern Europe show a remarkable disagreement with the Unified Growth Theory. There is no connection, whatever, between the data and the Unified Growth Theory. The data show that there was never a transition from stagnation to growth because there was no stagnation. Industrial Revolution, which should have the strongest influence in these regions, had absolutely no impact on changing the economic growth trajectories. The alleged remarkable or stunning escape from Malthusian trap did not happen because there was no trap. Unified Growth Theory does not explain the mechanism of the economic growth because its explanations are based on mythical features, which did not exist, the features contradicted by data. This theory needs to be either thoroughly revised or most likely replaced by a theory supported by a professional analysis of economic growth data.",
+      "url": "https://arxiv.org/abs/1512.08067v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ron W Nielsen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-12-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1512.08067v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inequality, mobility and the financial accumulation process: A computational economic analysis",
+      "snippet": "Our computational economic analysis investigates the relationship between inequality, mobility and the financial accumulation process. Extending the baseline model by Levy et al., we characterise the economic process through stylised return structures generating alternative evolutions of income and wealth through time. First, we explore the limited heuristic contribution of one and two factors models comprising one single stock (capital wealth) and one single flow factor (labour) as pure drivers of income and wealth generation and allocation over time. Second, we introduce heuristic modes of t",
+      "full_text": "Our computational economic analysis investigates the relationship between inequality, mobility and the financial accumulation process. Extending the baseline model by Levy et al., we characterise the economic process through stylised return structures generating alternative evolutions of income and wealth through time. First, we explore the limited heuristic contribution of one and two factors models comprising one single stock (capital wealth) and one single flow factor (labour) as pure drivers of income and wealth generation and allocation over time. Second, we introduce heuristic modes of taxation in line with the baseline approach. Our computational economic analysis corroborates that the financial accumulation process featuring compound returns plays a significant role as source of inequality, while institutional arrangements including taxation play a significant role in framing and shaping the aggregate economic process that evolves over socioeconomic space and time.",
+      "url": "https://arxiv.org/abs/1901.03951v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Simone Righi",
+        "Yuri Biondi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-01-13",
+      "doi": "10.1007/s11403-019-00236-7",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1901.03951v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Simulation of a generalized asset exchange model with economic growth and wealth distribution",
+      "snippet": "The agent-based Yard-Sale model of wealth inequality is generalized to incorporate exponential economic growth and its distribution. The distribution of economic growth is nonuniform and is determined by the wealth of each agent and a parameter $λ$. Our numerical results indicate that the model has a critical point at $λ=1$ between a phase for $λ< 1$ with economic mobility and exponentially growing wealth of all agents and a non-stationary phase for $λ\\geq 1$ with wealth condensation and no mobility. We define the energy of the system and show that the system can be considered to be in thermod",
+      "full_text": "The agent-based Yard-Sale model of wealth inequality is generalized to incorporate exponential economic growth and its distribution. The distribution of economic growth is nonuniform and is determined by the wealth of each agent and a parameter $λ$. Our numerical results indicate that the model has a critical point at $λ=1$ between a phase for $λ< 1$ with economic mobility and exponentially growing wealth of all agents and a non-stationary phase for $λ\\geq 1$ with wealth condensation and no mobility. We define the energy of the system and show that the system can be considered to be in thermodynamic equilibrium for $λ< 1$. Our estimates of various critical exponents are consistent with a mean-field theory (see following paper). The exponents do not obey the usual scaling laws unless a combination of parameters that we refer to as the Ginzburg parameter is held fixed as the transition is approached. The model illustrates that both poorer and richer agents benefit from economic growth if its distribution does not favor the richer agents too strongly. This work and the accompanying theory paper contribute to understanding whether the methods of equilibrium statistical mechanics can be applied to economic systems.",
+      "url": "https://arxiv.org/abs/2102.01268v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kang K. L. Liu",
+        "N. Lubbers",
+        "W. Klein",
+        "J. Tobochnik",
+        "B. M. Boghosian",
+        "Harvey Gould"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-02-02",
+      "doi": "10.1103/PhysRevE.104.014150",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2102.01268v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mean-field theory of an asset exchange model with economic growth and wealth distribution",
+      "snippet": "We develop a mean-field theory of the growth, exchange and distribution (GED) model introduced by Kang et al. (preceding paper) that accurately describes the phase transition in the limit that the number of agents $N$ approaches infinity. The GED model is a generalization of the Yard-Sale model in which the additional wealth added by economic growth is nonuniformly distributed to the agents according to their wealth in a way determined by the parameter $λ$. The model was shown numerically to have a phase transition at $λ=1$ and be characterized by critical exponents and critical slowing down. ",
+      "full_text": "We develop a mean-field theory of the growth, exchange and distribution (GED) model introduced by Kang et al. (preceding paper) that accurately describes the phase transition in the limit that the number of agents $N$ approaches infinity. The GED model is a generalization of the Yard-Sale model in which the additional wealth added by economic growth is nonuniformly distributed to the agents according to their wealth in a way determined by the parameter $λ$. The model was shown numerically to have a phase transition at $λ=1$ and be characterized by critical exponents and critical slowing down. Our mean-field treatment of the GED model correctly predicts the existence of the phase transition, critical slowing down, the values of the critical exponents, and introduces an energy whose probability satisfies the Boltzmann distribution for $λ< 1$, implying that the system is in thermodynamic equilibrium in the limit that $N \\to \\infty$. We show that the values of the critical exponents obtained by varying $λ$ for a fixed value of $N$ do not satisfy the usual scaling laws, but do satisfy scaling if a combination of parameters, which we refer to as the Ginzburg parameter, is much greater than one and is held constant. We discuss possible implications of our results for understanding economic systems and the subtle nature of the mean-field limit in systems with both additive and multiplicative noise.",
+      "url": "https://arxiv.org/abs/2102.01274v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "W. Klein",
+        "N. Lubbers",
+        "Kang K. L. Liu",
+        "T. Khouw",
+        "Harvey Gould"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-02-02",
+      "doi": "10.1103/PhysRevE.104.014151",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2102.01274v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -2016,6 +3290,14 @@
       "openalex": 969.8,
       "crossref": 4938.9,
       "arxiv": 852.7
+    },
+    "second": {
+      "repec": 504.2,
+      "world_bank": 91.8,
+      "oecd": 100.6,
+      "openalex": 1248.4,
+      "crossref": 5725.0,
+      "arxiv": 519.3
     }
   },
   "topic": {
@@ -2030,5 +3312,28 @@
       "effect"
     ],
     "captured_at": "2026-12-08T06:48:58Z"
+  },
+  "second": {
+    "query": "economic growth effect",
+    "head": "economic growth",
+    "source": "term",
+    "facet": [
+      "effect"
+    ],
+    "long_forms": {},
+    "term": "economic growth",
+    "candidates": [
+      "Global trade and economics",
+      "economic growth",
+      "Economic Growth and Productivity",
+      "protectionism",
+      "trade policy",
+      "developed and developing countries",
+      "free trade",
+      "Globalization, Economics, and Policies",
+      "trade barriers"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:32:42Z"
   }
 }

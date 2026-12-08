@@ -50,6 +50,16 @@
       "europe_pmc": "EMDR therapy work standard talking PTSD eye movements",
       "crossref": "EMDR therapy work standard talking PTSD eye movements",
       "arxiv": "EMDR therapy work standard talking PTSD eye movements"
+    },
+    "second": {
+      "pubmed": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "cdc": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "clinicaltrials_gov": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "openfda": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "openalex": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "europe_pmc": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "crossref": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+      "arxiv": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking"
     }
   },
   "routes": {
@@ -111,6 +121,27 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -139,6 +170,16 @@
       "europe_pmc": 385.5,
       "crossref": 3172.7,
       "arxiv": 773.2
+    },
+    "second": {
+      "pubmed": 860.2,
+      "cdc": 1945.5,
+      "clinicaltrials_gov": 276.1,
+      "openfda": 1106.8,
+      "openalex": 1014.9,
+      "europe_pmc": 26941.0,
+      "crossref": 6817.7,
+      "arxiv": 760.2
     }
   },
   "adapters_skipped_no_key": {
@@ -146,6 +187,9 @@
       "nice"
     ],
     "topic": [
+      "nice"
+    ],
+    "second": [
       "nice"
     ]
   },
@@ -1778,6 +1822,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2067,6 +2117,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2100,6 +2156,12 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -2141,6 +2203,12 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -2208,6 +2276,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2272,6 +2346,12 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -2597,6 +2677,11 @@
           "query": "topic",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -2636,6 +2721,11 @@
           "query": "topic",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2697,6 +2787,11 @@
           "query": "topic",
           "adapter": "europe_pmc",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -3016,6 +3111,874 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "[Post-traumatic stress disorder in refugees and therapeutic interventions based on cognitive behavioral approach: A systematic review].",
+      "snippet": "Post-Traumatic Stress Disorder (PTSD) is connected with the experience of traumatic events and is significantly related to war and forced displacement. Refugee populations are characterized by a high degree of vulnerability for the development of PTSD, as they are confronted with stressors associated with all three distinct phases of migratory journey. The present article is an attempt to systematic review the therapeutic interventions based on the Cognitive Behavioral Approach and applied to refugees diagnosed with PTSD. For this reason, a review of the international literature was carried ou",
+      "full_text": "Post-Traumatic Stress Disorder (PTSD) is connected with the experience of traumatic events and is significantly related to war and forced displacement. Refugee populations are characterized by a high degree of vulnerability for the development of PTSD, as they are confronted with stressors associated with all three distinct phases of migratory journey. The present article is an attempt to systematic review the therapeutic interventions based on the Cognitive Behavioral Approach and applied to refugees diagnosed with PTSD. For this reason, a review of the international literature was carried out through the electronic databases: Google Scholar, PubMed and Science Direct. Forty (40) studies were identified, of which 16 met the inclusion criteria. According to the results of the review, the most common interventions are Cognitive Behavioral Therapy (CBT), Narrative Exposure Therapy (NET) and Eye Movement Desensitization and Readaptation (EMDR). More specifically, CBT helps the individual to understand and reexamine the negative thoughts and feelings caused by the traumatic event, resulting in a reduction of symptoms and an improvement in quality of life. Following, NET supports that when a person talks about the traumatic events by placing them in a chronological continuity, they can gradually redefine the negative associations and responses related with the trauma. Finally, EMDR focuses on memory and how memories are stored in the brain. Its purpose is to reduce the intensity of the emotions associated with the traumatic event when it is recalled. All of those three approaches appear to have been studied and to yield reliable results. Other forms of therapeutic interventions are limited due to methodological issues as well as due to adopting standardized approaches that do not allow for an in depth understanding of trauma in refugee population. Further investigation of the long-term symptoms of trauma in refugees is suggested, in order to draw firm conclusions.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39342627/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Karvela, Panagiota",
+        "Papathanasiou, Chrysovalantis"
+      ],
+      "venue": "Psychiatrike = Psychiatriki",
+      "publication_date": "2025-Jul",
+      "doi": "10.22365/jpsych.2024.011",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "39342627",
+      "publication_types": [
+        "Systematic Review",
+        "Journal Article",
+        "English Abstract"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Stress Disorders, Post-Traumatic",
+        "Refugees",
+        "Cognitive Behavioral Therapy",
+        "Eye Movement Desensitization Reprocessing",
+        "Implosive Therapy",
+        "Narrative Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04304378 — Trauma Informed Treatment Algorithms for Novel Outcomes",
+      "snippet": "COMPLETED. Post-Traumatic Stress Disorder. This randomized controlled trial (RCT) will examine the feasibility, acceptability, and preliminary efficacy of a beginning treatment for Post-Traumatic Stress Disorder (PTSD) with Behavioral Activation (BA). Cambodian men and women who screen positive for PTSD will be randomized to receive six individually delivered sessions of either: 1) Stabilization Techniques alone (ST); or 2) ST+BA. After tw",
+      "full_text": "This randomized controlled trial (RCT) will examine the feasibility, acceptability, and preliminary efficacy of a beginning treatment for Post-Traumatic Stress Disorder (PTSD) with Behavioral Activation (BA). Cambodian men and women who screen positive for PTSD will be randomized to receive six individually delivered sessions of either: 1) Stabilization Techniques alone (ST); or 2) ST+BA. After two months, all participants who continue to report clinically meaningful elevations in PTSD will receive Eye Movement Desensitization Reprocessing (EMDR). All participants will complete a follow-up assessment at four months post-randomization.",
+      "url": "https://clinicaltrials.gov/study/NCT04304378",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04304378",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Post-Traumatic Stress Disorder"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05244564 — Computer Monitor vs Augmented Reality 3MDR for PTSD PTSD: A Randomized Controlled Trial",
+      "snippet": "RECRUITING. Stress Disorders, Post-Traumatic. This is a prospective randomized controlled trial comparing two ways of delivering Motion-assisted, Multi-modular Memory Desensitization and Reconsolidation (3MDR) therapy for posttraumatic stress disorder (PTSD). The study seeks 60 volunteers who have PTSD and are eligible for care in the Department of Defense healthcare system. There will be 10-14 therapy sessions that are 60-90 minutes long, ab",
+      "full_text": "This is a prospective randomized controlled trial comparing two ways of delivering Motion-assisted, Multi-modular Memory Desensitization and Reconsolidation (3MDR) therapy for posttraumatic stress disorder (PTSD). The study seeks 60 volunteers who have PTSD and are eligible for care in the Department of Defense healthcare system. There will be 10-14 therapy sessions that are 60-90 minutes long, about once a week, and symptoms will be assessed before and after the therapy as well as 3 and 6 months after completing therapy. 3MDR asks you to choose pictures and music that are integrated into a virtual reality environment. You will be walking on a treadmill throughout each therapy session, while the therapist stands next to the treadmill and asks you questions about the pictures you chose.",
+      "url": "https://clinicaltrials.gov/study/NCT05244564",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05244564",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Stress Disorders, Post-Traumatic"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A wait-list controlled pilot study of eye movement desensitization and reprocessing (EMDR) for children with post-traumatic stress disorder (PTSD) symptoms from motor vehicle accidents",
+      "snippet": "The present study investigated the efficacy of four EMDR sessions in comparison to a six-week wait-list control condition in the treatment of 27 children (aged 6 to 12 years) suffering from persistent PTSD symptoms after a motor vehicle accident. An effect for EMDR was identified on primary outcome and process measures including the Child Post-Traumatic Stress-Reaction Index, clinician rated diagnostic criteria for PTSD, Subjective Units of Disturbance and Validity of Cognition scales. All participants initially met two or more PTSD criteria. After EMDR treatment, this decreased to 25% in the ",
+      "full_text": "The present study investigated the efficacy of four EMDR sessions in comparison to a six-week wait-list control condition in the treatment of 27 children (aged 6 to 12 years) suffering from persistent PTSD symptoms after a motor vehicle accident. An effect for EMDR was identified on primary outcome and process measures including the Child Post-Traumatic Stress-Reaction Index, clinician rated diagnostic criteria for PTSD, Subjective Units of Disturbance and Validity of Cognition scales. All participants initially met two or more PTSD criteria. After EMDR treatment, this decreased to 25% in the EMDR group but remained at 100% in the wait-list group. Parent ratings of their child's PTSD symptoms showed no improvement, nor did a range of non-trauma child self-report and parent-reported symptoms. Treatment gains were maintained at three and 12 month follow-up. These findings support the use of EMDR for treating symptoms of PTSD in children, although further replication and comparison studies are required.",
+      "url": "https://openalex.org/W1993539638",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Kemp",
+        "Peter D. Drummond",
+        "BRETT M. McDERMOTT"
+      ],
+      "venue": "Clinical Child Psychology and Psychiatry",
+      "publication_date": "2009",
+      "doi": "10.1177/1359104509339086",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "children",
+        "motor vehicle accidents",
+        "trauma treatment",
+        "waitlist control",
+        "treatment efficacy",
+        "symptom maintenance",
+        "Posttraumatic Stress Disorder Research",
+        "Child Abuse and Trauma",
+        "Child Therapy and Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing (EMDR) and eating disorders: A systematic review.",
+      "snippet": "Objective: Eating disorders (Eds) are considered an emergency from a medical, health and social point of view in all Western countries. Alongside the great attention paid to the subject in public and the social media, EDs are a source of perplexity both for the scientific community, which attempts to study the psychopathogenetic processes and maintenance mechanisms of EDs and to monitor clinical interventions, and for clinicians, who often find themselves with patients who are difficult to deal with, reluctant to change and set up a solid therapeutic alliance, and inclined to drop out. This ar",
+      "full_text": "Objective: Eating disorders (Eds) are considered an emergency from a medical, health and social point of view in all Western countries. Alongside the great attention paid to the subject in public and the social media, EDs are a source of perplexity both for the scientific community, which attempts to study the psychopathogenetic processes and maintenance mechanisms of EDs and to monitor clinical interventions, and for clinicians, who often find themselves with patients who are difficult to deal with, reluctant to change and set up a solid therapeutic alliance, and inclined to drop out. This article aims to study the use of the Eye Movement Desensitization and Reprocessing therapy (EMDR) in the treatment of EDs through a process of systematic revision of the literature, after defining EDs theoretically, underlining a possible traumatic origin for their onset. Method: In order to carry out a systematic analysis of the literature, the following bibliographic databases were used: EMBASE, MEDLINE, PsycINFO and CINAHL. The time criteria were set from the beginning of records to February 2017. Results: Despite noteworthy clinical suggestions, the scarcity thus far of the studies in the literature, and their methodological limitations, do not allow clear conclusions to be drawn with regard to EMDR's efficacy. Conclusions: EMDR appears to be a promising approach, but further scientific evidence in support of its efficacy is required.",
+      "url": "https://openalex.org/W3111893457",
+      "_adapter": "openalex",
+      "authors": [
+        "Marina Balbo",
+        "Maria Zaccagnino",
+        "Martina Cussino",
+        "Cristina Civiiotti"
+      ],
+      "venue": "Institutional Research Information System University of Turin (University of Turin)",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "EMDR",
+        "eating disorders",
+        "trauma",
+        "treatment efficacy",
+        "therapeutic relationship",
+        "dropout",
+        "psychopathogenesis",
+        "Eating Disorders and Behaviors",
+        "Personality Disorders and Psychopathology",
+        "Posttraumatic Stress Disorder Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical and cost‐effectiveness of eye movement desensitization and reprocessing for treatment and prevention of post‐traumatic stress disorder in adults: A systematic review and meta‐analysis",
+      "snippet": "The objective was to provide up-to-date clinical and cost-effectiveness evidence investigating eye movement desensitization and reprocessing (EMDR) for treatment or prevention of adult post-traumatic stress disorder (PTSD). We conducted a systematic review of randomized controlled trials (RCTs) and cost-effectiveness studies assessing PTSD symptoms in adults, published since the NICE 2018 guidelines. EMDR was compared with trauma-focused-cognitive behavioural therapy (TF-CBT), waitlist or usual care. Six databases were searched in September 2023. Risk of bias was assessed. Data synthesis inclu",
+      "full_text": "The objective was to provide up-to-date clinical and cost-effectiveness evidence investigating eye movement desensitization and reprocessing (EMDR) for treatment or prevention of adult post-traumatic stress disorder (PTSD). We conducted a systematic review of randomized controlled trials (RCTs) and cost-effectiveness studies assessing PTSD symptoms in adults, published since the NICE 2018 guidelines. EMDR was compared with trauma-focused-cognitive behavioural therapy (TF-CBT), waitlist or usual care. Six databases were searched in September 2023. Risk of bias was assessed. Data synthesis included Bayesian meta-analyses of standardized mean differences if sufficient data were available from at least three RCTs. From 2038 records, 17 studies met the eligibility criteria. One modelling-based study reported cost-effectiveness, finding EMDR the most cost-effective intervention compared to 10 others, including TF-CBT. Sixteen RCTs (n = 1031) providing clinical PTSD outcome data were identified. Most studies had small sample sizes, and all but one was at high/moderate risk of bias. Additionally, 13 RCTs from NICE 2018 guidelines contributed to meta-analyses. EMDR treatment was generally of shorter duration with a lower burden on patient time. Meta-analyses found EMDR was statistically significantly better than waitlist/usual care. There was no significant difference in treatment effect between EMDR and TF-CBT, both reported significantly improved PTSD symptoms.",
+      "url": "https://openalex.org/W4412055310",
+      "_adapter": "openalex",
+      "authors": [
+        "Emma L. Simpson",
+        "Christopher Carroll",
+        "Anthea Sutton",
+        "Jessica E. Forsyth",
+        "Annabel Rayner",
+        "Shijie Ren",
+        "Matthew K. Franklin",
+        "Emily Wood"
+      ],
+      "venue": "British Journal of Psychology",
+      "publication_date": "2025",
+      "doi": "10.1111/bjop.70005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "trauma-focused cognitive behavioral therapy",
+        "PTSD prevention",
+        "cost-effectiveness",
+        "treatment outcomes",
+        "adults",
+        "waitlist control",
+        "treatment duration",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Sleep and related disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Remote Eye Movement Desensitization and Reprocessing Treatment of Long-COVID- and Post-COVID-Related Traumatic Disorders: An Innovative Approach",
+      "snippet": "Background/Objectives: The COVID-19 pandemic has led to increased mental health issues, particularly among long-COVID patients, who experience persistent symptoms post-recovery, potentially leading to chronic conditions. The psychological impact of long-COVID is still largely unknown, but it may contribute to mental disorders like Post-Traumatic Stress Disorder (PTSD). Given the global rise in anxiety and depression, exploring therapies like Eye Movement Desensitization and Reprocessing (EMDR) for long-COVID traumatic disorders is crucial. This study explores the effectiveness of remote EMDR t",
+      "full_text": "Background/Objectives: The COVID-19 pandemic has led to increased mental health issues, particularly among long-COVID patients, who experience persistent symptoms post-recovery, potentially leading to chronic conditions. The psychological impact of long-COVID is still largely unknown, but it may contribute to mental disorders like Post-Traumatic Stress Disorder (PTSD). Given the global rise in anxiety and depression, exploring therapies like Eye Movement Desensitization and Reprocessing (EMDR) for long-COVID traumatic disorders is crucial. This study explores the effectiveness of remote EMDR therapy for PTSD-like symptoms in long-COVID conditions (LCC), assessing their emergence, the impact of LCC on mental health, and identifying key commonalities. It also examines the potential advantages of an artificial intelligence (AI)-powered platform for EMDR treatments for both therapists and patients, evaluating the response differences between remote and in-person treatment. Methods: We enrolled a total of 160 participants divided into two groups of 80, with the experimental group receiving EMDR treatment for PTSD-like symptoms via a remote AI-powered platform, and the control group receiving traditional in-person therapy. We compared the ANOVA for Subjective Units of Disturbance (SUDs) scores, PTSD Checklist for DSM-5 (PCL-5) scores, and Impact of Event Scale-Revised (IES-R) scores between our two groups for three cases: pre-treatment, post-treatment, and decrement. Results: Statistical significance analysis showed a consistent absence of significant differences between online AI-powered platforms and traditional in-presence sessions. This effectively confirms our hypothesis and highlights that no significant differences were observed between the two groups. Conclusions: The AI-supported remote platform demonstrates comparable efficacy in delivering EMDR therapy, confirming its potential as an effective alternative to traditional in-person methods while providing added advantages in accessibility and adaptability (e.g., remote areas, hikikomori, natural disasters).",
+      "url": "https://openalex.org/W4404854064",
+      "_adapter": "openalex",
+      "authors": [
+        "Samuele Russo",
+        "Francesca Fiani",
+        "Christian Napoli"
+      ],
+      "venue": "Brain Sciences",
+      "publication_date": "2024",
+      "doi": "10.3390/brainsci14121212",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "long COVID",
+        "post-COVID-19 mental health",
+        "post-traumatic stress disorder",
+        "EMDR",
+        "remote therapy",
+        "external beam radiotherapy",
+        "artificial intelligence in psychotherapy",
+        "hikikomori",
+        "access to mental health care",
+        "Posttraumatic Stress Disorder Research",
+        "Long-Term Effects of COVID-19",
+        "COVID-19 and Mental Health"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Revisiting Eye Movement Desensitization and Reprocessing Therapy for Post-traumatic Stress Disorder: A Systematic Review and Discussion of the American Psychological Association’s 2017 Recommendations",
+      "snippet": "This literature review evaluates the efficacy and clinical applications of eye movement desensitization and reprocessing (EMDR) therapy for post-traumatic stress disorder (PTSD). The review highlights the effectiveness of EMDR in reducing PTSD symptoms and explores variations in treatment protocols, populations studied, and outcome measures. We conducted systematic searches of multiple databases, supplemented with manual searches and reference list exploration. The inclusion criteria focused on English-language studies published between January 2000 and June 2023, with a specific emphasis on a",
+      "full_text": "This literature review evaluates the efficacy and clinical applications of eye movement desensitization and reprocessing (EMDR) therapy for post-traumatic stress disorder (PTSD). The review highlights the effectiveness of EMDR in reducing PTSD symptoms and explores variations in treatment protocols, populations studied, and outcome measures. We conducted systematic searches of multiple databases, supplemented with manual searches and reference list exploration. The inclusion criteria focused on English-language studies published between January 2000 and June 2023, with a specific emphasis on adult psychiatric patients with PTSD receiving EMDR treatment. The review utilized Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines for narrative literature reviews. Out of 867 identified studies, 16 met the eligibility criteria. Most studies found that EMDR was superior in relieving PTSD when compared to controls. Eleven of the 16 selected studies demonstrated improvement in PTSD symptoms. An additional three studies noted an improvement in PTSD symptoms when compared to their waitlist control counterparts. One study found EMDR superior in combating depressive symptoms when compared to rapid eye movement desensitization. EMDR therapy is an appropriate treatment for PTSD. Although some studies compared to waitlist controls, and others have a small number of participants, the data supports the use of EMDR for PTSD. Future studies are needed to continue to better understand the mechanism and application in different populations.",
+      "url": "https://openalex.org/W4395013282",
+      "_adapter": "openalex",
+      "authors": [
+        "Sasha Jutta Vereecken",
+        "German Corso"
+      ],
+      "venue": "Cureus",
+      "publication_date": "2024",
+      "doi": "10.7759/cureus.58767",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "treatment efficacy",
+        "depressive symptoms",
+        "trauma-focused psychotherapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing (EMDR) as an Effective Technique for Post Traumatic Disorders in Hearing Impaired Persons",
+      "snippet": "EMDR is an innovative and rapid technique for the reduction of trauma and anxiety disorders. Successfully used with victims of the Oklahoma City bombing, Hurricane Andrew, survivors of Bosnia as well as Vietnam War veterans and victims of rape/sexual abuse, EMDR uses a multimodal approach, which can be particularly effective with deaf clients who may not respond well to verbal psychotherapy due to minimal language skills. In the age of managed care and funding cutbacks, this is a welcome technique that can dramatically reduce the amount of time spent in therapy and retums the client more quick",
+      "full_text": "EMDR is an innovative and rapid technique for the reduction of trauma and anxiety disorders. Successfully used with victims of the Oklahoma City bombing, Hurricane Andrew, survivors of Bosnia as well as Vietnam War veterans and victims of rape/sexual abuse, EMDR uses a multimodal approach, which can be particularly effective with deaf clients who may not respond well to verbal psychotherapy due to minimal language skills. In the age of managed care and funding cutbacks, this is a welcome technique that can dramatically reduce the amount of time spent in therapy and retums the client more quickly to their pre-trauma state.",
+      "url": "https://openalex.org/W2990768323",
+      "_adapter": "openalex",
+      "authors": [
+        "Alison G. Freeman"
+      ],
+      "venue": "JADARA",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "hearing-impaired persons",
+        "deaf patients",
+        "trauma treatment",
+        "anxiety disorders",
+        "multimodal therapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "USING EYE MOVEMENT DESENSITIZATION AND REPROCESSING TO ENHANCE TREATMENT OF COUPLES",
+      "snippet": "Eye Movement Desensitization and Reprocessing (EMDR) as a clinical technique may enhance treatment effectiveness when applied within a couple therapy approach that is emotionally and experientially oriented. Clinical experience indicates that EMDR-based interventions are useful for accessing, activating, tolerating, and reprocessing the intense emotions that often fuel dysfunctional couple interactions. Using EMDR within conjoint sessions to reprocess negative emotions can amplify intimacy, increase connection, and subsequently lead to a change in problematic relationship patterns.",
+      "full_text": "Eye Movement Desensitization and Reprocessing (EMDR) as a clinical technique may enhance treatment effectiveness when applied within a couple therapy approach that is emotionally and experientially oriented. Clinical experience indicates that EMDR-based interventions are useful for accessing, activating, tolerating, and reprocessing the intense emotions that often fuel dysfunctional couple interactions. Using EMDR within conjoint sessions to reprocess negative emotions can amplify intimacy, increase connection, and subsequently lead to a change in problematic relationship patterns.",
+      "url": "https://openalex.org/W1979095546",
+      "_adapter": "openalex",
+      "authors": [
+        "Howard O. Protinsky",
+        "Jennifer Sparks",
+        "Kimberly R. Flemke"
+      ],
+      "venue": "Journal of Marital and Family Therapy",
+      "publication_date": "2001",
+      "doi": "10.1111/j.1752-0606.2001.tb01153.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "couple therapy",
+        "intimacy",
+        "relationship patterns",
+        "experiential therapy",
+        "Psychotherapy Techniques and Applications",
+        "Posttraumatic Stress Disorder Research",
+        "Counseling, Therapy, and Family Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Breaking post-traumatic social withdrawal among harassment victims through eye movement desensitization and reprocessing therapy",
+      "snippet": "Post-traumatic social withdrawal is a common yet underexplored consequence of harassment, often persisting beyond the reduction of core trauma symptoms and substantially impairing social functioning and quality of life. Although Eye Movement Desensitization and Reprocessing (EMDR) therapy has demonstrated effectiveness in treating post-traumatic stress disorder (PTSD), limited empirical evidence has examined its impact on restoring social engagement, particularly within culturally sensitive contexts such as Lebanon, where stigma and social norms may reinforce isolation. This study therefore in",
+      "full_text": "Post-traumatic social withdrawal is a common yet underexplored consequence of harassment, often persisting beyond the reduction of core trauma symptoms and substantially impairing social functioning and quality of life. Although Eye Movement Desensitization and Reprocessing (EMDR) therapy has demonstrated effectiveness in treating post-traumatic stress disorder (PTSD), limited empirical evidence has examined its impact on restoring social engagement, particularly within culturally sensitive contexts such as Lebanon, where stigma and social norms may reinforce isolation. This study therefore investigated the effectiveness of the standard eight-phase EMDR protocol in reducing post-traumatic social withdrawal among harassment victims. A quantitative experimental pre-test–post-test control group design was employed with 100 Lebanese participants who had experienced harassment-related trauma. Participants were assigned to an experimental group receiving EMDR therapy (n = 50) or a control group receiving traditional counseling (n = 50). Social withdrawal was measured using a modified 15-item subscale of post-traumatic isolation, based on well-established approaches to assessing trauma-related avoidance and social functioning, which showed good internal consistency in the current sample (Cronbach's alpha coefficient = 0.77), and the data were analyzed using descriptive statistics, paired-sample and independent-sample t tests, and one-way ANOVA. The findings demonstrated that participants receiving EMDR experienced a substantial reduction in social withdrawal, with mean scores increasing from 1.64 before treatment to 4.09 after treatment (p < .001). Improvements were consistently observed across social openness, trust, self-perception, and interpersonal participation. Compared with traditional counseling, EMDR produced significantly greater improvements in post-traumatic social functioning. Furthermore, Younger adults aged 20–25 years showed a trend toward greater recovery, although the age-related difference did not reach statistical significance. This study extends the literature by demonstrating that EMDR facilitates not only symptom reduction but also meaningful social reintegration after trauma. The findings highlight the potential of EMDR as a comprehensive trauma-focused intervention capable of restoring interpersonal functioning and providing practical implications for clinicians, mental health practitioners, and policymakers seeking culturally responsive approaches to trauma recovery.",
+      "url": "https://openalex.org/W7221191091",
+      "_adapter": "openalex",
+      "authors": [
+        "Ali Khalil Choukeir"
+      ],
+      "venue": "Multidisciplinary Science Journal",
+      "publication_date": "2026",
+      "doi": "10.31893/multiscience.2027337",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "harassment",
+        "EMDR",
+        "post-traumatic stress disorder",
+        "social reintegration",
+        "trauma-focused interventions",
+        "social functioning",
+        "stigma",
+        "culturally sensitive care",
+        "interpersonal functioning",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Child Abuse and Trauma"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Perceived feasibility of group EMDR therapy among disaster-affected adolescents in Turkey: a convergent mixed-methods study.",
+      "snippet": "<h4>Background</h4>Adolescents exposed to natural disasters often develop post-traumatic stress disorder. Despite interest in group-based trauma therapies, the feasibility of the Eye Movement Desensitization and Reprocessing Integrative Group Treatment Protocol among disaster-affected adolescents remains underexplored. This study aimed to evaluate how symptom severity and psychological resilience influence adolescents' perceptions of the feasibility of Eye Movement Desensitization and Reprocessing Integrative Group Treatment Protocol. It also sought to identify key barriers and facilitators af",
+      "full_text": "<h4>Background</h4>Adolescents exposed to natural disasters often develop post-traumatic stress disorder. Despite interest in group-based trauma therapies, the feasibility of the Eye Movement Desensitization and Reprocessing Integrative Group Treatment Protocol among disaster-affected adolescents remains underexplored. This study aimed to evaluate how symptom severity and psychological resilience influence adolescents' perceptions of the feasibility of Eye Movement Desensitization and Reprocessing Integrative Group Treatment Protocol. It also sought to identify key barriers and facilitators affecting adolescents' willingness to participate in such interventions following natural disasters.<h4>Methods</h4>A total of 120 adolescents aged 13 to 18 years from earthquake- and flood-affected regions participated in a convergent mixed-methods study using stratified purposive sampling to ensure diversity in gender, exposure severity, and location. Participants completed the Revised Child Post-Traumatic Stress Disorder Symptom Scale, the Connor-Davidson Resilience Scale, and a 15-item Feasibility Questionnaire for Eye Movement Desensitization and Reprocessing Integrative Group Treatment Protocol. Quantitative data were analyzed using bivariate correlations and linear regression. Qualitative responses to open-ended questions about perceived barriers and facilitators were analyzed using thematic content analysis.<h4>Results</h4>Adolescents with higher levels of post-traumatic stress reported lower feasibility scores (r = -0.47, p < 0.01), while those with higher resilience perceived the intervention as more acceptable (r = 0.35, p < 0.01). Significant differences were found in feasibility and resilience based on PTSD severity groups (p = 0.005 and p = 0.036, respectively). Key barriers included emotional dysregulation, confidentiality concerns, and scheduling difficulties. Facilitators included peer support and the presence of structured preparatory guidance.<h4>Conclusions</h4>Perceived feasibility of group-based Eye Movement Desensitization and Reprocessing is shaped by trauma severity and resilience. Psychoeducational preparation, logistical flexibility, and attention to emotional safety are essential to support adolescent engagement in post-disaster mental health interventions.<h4>Trial registration</h4>This study was not prospectively registered, as it does not constitute a clinical trial. It was conducted as an observational, non-interventional mixed-methods feasibility study assessing adolescents' pre-intervention perceptions of group-based EMDR therapy. No therapeutic outcomes were evaluated, and no participants were assigned to treatment conditions. In accordance with Turkish regulations, observational studies involving human participants require ethical approval but are not subject to mandatory trial registration. Ethical approval was obtained from the Toros University Ethics Committee.",
+      "url": "https://doi.org/10.1186/s12888-026-08163-1",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Cokluk GF"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-03",
+      "doi": "10.1186/s12888-026-08163-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42231256",
+      "subject_terms": [
+        "Trauma",
+        "Feasibility",
+        "Resilience",
+        "Adolescents",
+        "Group Therapy",
+        "Natural Disasters",
+        "Eye Movement Desensitization And Reprocessing",
+        "Humans",
+        "Feasibility Studies",
+        "Stress Disorders, Post-Traumatic",
+        "Psychotherapy, Group",
+        "Disasters",
+        "Adolescent",
+        "Turkey",
+        "Female",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Group EMDR therapy for disaster-affected adolescents: evaluating effectiveness and navigating implementation challenges in PTSD, depression, and anxiety.",
+      "snippet": "<h4>Background</h4>Although not all adolescents experience post-traumatic stress disorder following natural disasters, this population remains highly susceptible to trauma-related symptoms due to developmental and neurobiological vulnerability factors after being exposed to natural disasters.<h4>Objective</h4>The present study aimed to evaluate the effectiveness of Eye Movement Desensitization and Reprocessing (EMDR) group therapy on adolescents affected by the February 6 earthquakes in Hatay, focusing on post-traumatic stress symptoms (PTSD), anxiety disorders, depression, and resilience leve",
+      "full_text": "<h4>Background</h4>Although not all adolescents experience post-traumatic stress disorder following natural disasters, this population remains highly susceptible to trauma-related symptoms due to developmental and neurobiological vulnerability factors after being exposed to natural disasters.<h4>Objective</h4>The present study aimed to evaluate the effectiveness of Eye Movement Desensitization and Reprocessing (EMDR) group therapy on adolescents affected by the February 6 earthquakes in Hatay, focusing on post-traumatic stress symptoms (PTSD), anxiety disorders, depression, and resilience levels.<h4>Methods</h4>A total of 120 adolescents aged 13 and 14 years from earthquake affected regions participated in a convergent mixed-methods study, including 62 participants in the study group and 58 participants in the control group. completed the Revised Child Post-Traumatic Stress Disorder Symptom Scale, the Connor-Davidson Resilience Scale The Revised Child Anxiety and Depression Participants Scale. Quantitative data were analyzed using bivariate correlations and linear regression. Qualitative responses to open-ended questions about perceived barriers and facilitators were analyzed using thematic content analysis.<h4>Results</h4>This study demonstrated that EMDR group therapy was effective in reducing trauma symptoms, alleviating depression and anxiety, and increasing psychological resilience in adolescents experiencing post-earthquake trauma. Quantitative analyses revealed significant reductions in PTSD, anxiety, and depression scores, while qualitative analyses indicated that rebuilding a sense of security, group support, and creative expression (drawing, safe place exercises) played a healing role.<h4>Conclusions</h4>EMDR group therapy plays an effective role in reducing post-traumatic stress and improving emotional regulation skills in post-disaster adolescents. Qualitative data demonstrate that the \"safe place\" exercise and family support play a fundamental role in rebuilding a sense of trust. These results demonstrate the centrality of emotional safety and group-based support mechanisms in the post-disaster psychological recovery process. The findings support the potential of EMDR as a trauma-healing tool not only at the individual but also at the community level.",
+      "url": "https://doi.org/10.3389/fpsyt.2025.1691529",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Filazoglu Cokluk G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-05",
+      "doi": "10.3389/fpsyt.2025.1691529",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41561982",
+      "subject_terms": [
+        "Trauma",
+        "Depression",
+        "Anxiety",
+        "Adolescents",
+        "Group Therapy",
+        "Natural Disasters",
+        "Emdr",
+        "Emdr-igtp"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Art Therapy in the Treatment of Traumatic Stress: A Narrative Review.",
+      "snippet": "Art therapy is a nonverbal form of therapy that can provide individuals with a safe and supportive environment for expression and processing, particularly of trauma-related emotions and memories. For individuals who have experienced trauma, this nonverbal, creative, and tactile modality may serve as a beneficial complement, integrative aspect, or alternative to current gold-standard forms of care, including exposure-based cognitive behavioral therapy, cognitive processing therapy, and pharmacotherapy. In this narrative review, findings across the hierarchy of evidence, from theory and case stu",
+      "full_text": "Art therapy is a nonverbal form of therapy that can provide individuals with a safe and supportive environment for expression and processing, particularly of trauma-related emotions and memories. For individuals who have experienced trauma, this nonverbal, creative, and tactile modality may serve as a beneficial complement, integrative aspect, or alternative to current gold-standard forms of care, including exposure-based cognitive behavioral therapy, cognitive processing therapy, and pharmacotherapy. In this narrative review, findings across the hierarchy of evidence, from theory and case studies to controlled trials and meta-analyses, in both adults and youth, are summarized to explore the benefits and limitations of art therapy to address trauma and related psychopathology. Findings are contextualized within the Expressive Therapies Continuum (ETC). The majority of available evidence comes from case and cohort studies conducted with small samples of one to 30 individuals per study. Systematic reviews and meta-analyses were largely limited by inconsistencies in providers, protocols, and assessments, as well as a lack of long-term follow-up data to understand the persistent effects of art therapy. While a singular narrative review cannot fully reflect the diversity and richness of art therapy or types of traumatic stress in different societies and situations, this article aims to guide future research, with specific design recommendations, prioritization of randomized-controlled trials, and a call for manualized treatment protocols.",
+      "url": "https://doi.org/10.3390/bs16101729",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Al-Nouri J",
+        "Feen-Calligan H",
+        "Grasser LR"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-23",
+      "doi": "10.3390/bs16101729",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42938449",
+      "subject_terms": [
+        "Adults",
+        "Mental health",
+        "children and adolescents",
+        "Ptsd",
+        "psychotherapy",
+        "Narrative Review"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Posttraumatic Stress Disorder Treatment Decision Aid: User-Centered Design Update Approach.",
+      "snippet": "<h4>Background</h4>Posttraumatic stress disorder (PTSD) is associated with significant health and societal economic burdens, making treatment a priority. There are effective treatments, but there is no indication at this point which treatments will work best for which patients. Patient decision aids (DAs) are evidence-based tools designed to support patients and providers in weighing the benefits and risks of different treatment options and in making value-informed choices as one part of shared decision-making. The National Center for PTSD published an online PTSD Treatment DA in 2017.<h4>Obje",
+      "full_text": "<h4>Background</h4>Posttraumatic stress disorder (PTSD) is associated with significant health and societal economic burdens, making treatment a priority. There are effective treatments, but there is no indication at this point which treatments will work best for which patients. Patient decision aids (DAs) are evidence-based tools designed to support patients and providers in weighing the benefits and risks of different treatment options and in making value-informed choices as one part of shared decision-making. The National Center for PTSD published an online PTSD Treatment DA in 2017.<h4>Objective</h4>This paper outlines a collaborative process for significantly updating the PTSD Treatment DA in line with newer clinical practice guidelines and updated technological needs.<h4>Methods</h4>The development and updating process was conducted by a small team in consultation with an expert panel and consumer input. User experience testing with people who screened positive for PTSD focused on the experience of completing specific core tasks such as comparing treatment options using the DA. Field testing included Veterans Administration patients and providers using the DA in clinical appointments to gather feedback about feasibility, satisfaction, acceptability, balance, fidelity, decisional conflict, and decisional self-efficacy.<h4>Results</h4>Pilot field testing suggested that the PTSD Treatment DA was acceptable, satisfactory, balanced, feasible to implement, and associated with improvements in decisional conflict and in decisional self-efficacy in this small sample. Design decisions based on stakeholder feedback are described, including which treatments to include, what design format to use, how to assess preferences, and how to most effectively convey treatment effectiveness information.<h4>Conclusions</h4>The revised PTSD Treatment Decision Aid is freely available online and is consistent with the International Patient Decision Aid Standards.",
+      "url": "https://doi.org/10.2196/89074",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Larsen SE",
+        "Merrick C",
+        "Zisman-Ilani Y",
+        "Eden KB",
+        "Treworgy S",
+        "Hamblen JL"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-10",
+      "doi": "10.2196/89074",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42269166",
+      "subject_terms": [
+        "Treatment",
+        "Posttraumatic Stress Disorder",
+        "Shared Decision-making",
+        "Ptsd",
+        "Patient Decision Aids",
+        "Humans",
+        "Stress Disorders, Post-Traumatic",
+        "Decision Support Techniques",
+        "Adult",
+        "Middle Aged",
+        "Patient Participation",
+        "United States",
+        "Female",
+        "Male",
+        "Decision Making, Shared",
+        "User-Centered Design"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing for Post-Traumatic Stress Disorder",
+      "snippet": "Eye Movement Desensitization and Reprocessing for Post-Traumatic Stress Disorder",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e675642012-001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2012",
+      "doi": "10.1037/e675642012-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Eye movement desensitization and reprocessing efficacy on characteristic post-traumatic stress disorder neurobiological alterations",
+      "snippet": "Eye movement desensitization and reprocessing efficacy on characteristic post-traumatic stress disorder neurobiological alterations",
+      "full_text": null,
+      "url": "https://doi.org/10.26226/morressier.5785edced462b80296c99e6a",
+      "_adapter": "crossref",
+      "authors": [
+        "Claudia Caterini"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.26226/morressier.5785edced462b80296c99e6a",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Inverted EMDR Standard Protocol for Unstable Complex Post-Traumatic Stress Disorder",
+      "snippet": "The Inverted EMDR Standard Protocol for Unstable Complex Post-Traumatic Stress Disorder",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826122452.0027",
+      "_adapter": "crossref",
+      "authors": [
+        "Arne Hofmann"
+      ],
+      "venue": "Eye Movement Desensitization and Reprocessing (EMDR) Scripted Protocols",
+      "publication_date": "2009",
+      "doi": "10.1891/9780826122452.0027",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Peripheral and central mechanisms involved in post-traumatic stress disorder and its treatment by eye-movement desensitization &amp; reprocessing",
+      "snippet": "Mécanismes périphériques et centraux impliqués dans le stress post-traumatique &amp; son traitement Bien que la plupart des personnes soient exposées à un traumatisme au cours de leur vie, toutes ne développent pas de stress-post traumatique (PTSD). La prévalence de vie du PTSD est en effet estimée à 10%. Il peut survenir à la suite d’un événement traumatique tel un accident, agression, deuil, viol ou incendie, mais aussi un désastre naturel (inondation, tremblement de terre…) ou humain (guerre, terrorisme…). En raison de l’augmentation contemporaine des sources traumatiques, les rapports réce",
+      "full_text": "Mécanismes périphériques et centraux impliqués dans le stress post-traumatique &amp; son traitement Bien que la plupart des personnes soient exposées à un traumatisme au cours de leur vie, toutes ne développent pas de stress-post traumatique (PTSD). La prévalence de vie du PTSD est en effet estimée à 10%. Il peut survenir à la suite d’un événement traumatique tel un accident, agression, deuil, viol ou incendie, mais aussi un désastre naturel (inondation, tremblement de terre…) ou humain (guerre, terrorisme…). En raison de l’augmentation contemporaine des sources traumatiques, les rapports récents de l'Organisation Mondiale de la Santé décrivent le PTSD comme un problème de santé mondiale croissant, en raison de sa fréquence, sévérité, comorbidité et de son coût élevé. Un corpus de recherche enquête sur divers aspects du PTSD concernés par les pensées intrusives, l'hypervigilance, les déficits émotionnels, les troubles cognitifs et les problèmes de mémoire.Comme d'autres problèmes de santé mentale, le PTSD est à ce jour assez méconnu. Comme d'autres troubles anxieux, il est surtout marqué par une peur excessive. Il n'est donc pas surprenant que l'hypothèse la plus répandue dans le PTSD soit celle d'un déficit du traitement de la peur. S’il est vrai que la conceptualisation du PTSD comme un trouble de la peur parait phénoménologiquement étroite, elle a été néanmoins pragmatique en permettant l’approfondissement de la recherche translationnelle de l'animal à l’humain, en passant par la paillasse. Les études sur le sujet ont suggéré que les déficiences centrales et périphériques du PTSD tourneraient autour d’altérations du réseau neuronal de la peur. Ceci impliquerait un dérèglement des mécanismes qui sous-tendent le conditionnement à la peur, ainsi que le traitement des émotions et de l'attention, qui sont en effet bouleversés dans le PTSD.",
+      "url": "https://doi.org/10.70675/32e81825z6ab0z4c41za737z8d6cd28442f4",
+      "_adapter": "crossref",
+      "authors": [
+        "Myriam El-Khoury"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.70675/32e81825z6ab0z4c41za737z8d6cd28442f4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Dismantling Eye Movement Desensitization (EMD) in Post-traumatic Stress Disorder",
+      "snippet": "We aimed to investigate the effects of EMs in the eye movement desensitization (EMD) process, as important part of EMDR, in reducing stress reactivity, PTSD symptoms, anxiety-depression symptoms, and improving quality of life and neurocognitive function, as compared to a retrieval-only condition, which involved the same procedures as EMD but excluded EMs, in Indonesian PTSD patients. Our research was a dismantling study that specifically examined the essential EMs component of EMDR. We followed the EMDR protocol when carrying out the EMD procedure. EMD is the initial stage of EMDR that does no",
+      "full_text": "We aimed to investigate the effects of EMs in the eye movement desensitization (EMD) process, as important part of EMDR, in reducing stress reactivity, PTSD symptoms, anxiety-depression symptoms, and improving quality of life and neurocognitive function, as compared to a retrieval-only condition, which involved the same procedures as EMD but excluded EMs, in Indonesian PTSD patients. Our research was a dismantling study that specifically examined the essential EMs component of EMDR. We followed the EMDR protocol when carrying out the EMD procedure. EMD is the initial stage of EMDR that does not involve the installation phase. We omitted the installation phase to achieve precise EMs effects during retrieval of traumatic memories. The results of our systematic review indicated that psychological treatment for PTSD did not affect most neurocognitive functions, except memory outcomes. The RCT, as presented in Chapters 4, 5, and 6, investigated the effect of EMD on the reduction of stress reactivity, PTSD symptoms, anxiety or depression symptoms, and the improvement of neurocognitive function in PTSD patients in comparison with retrieval-only conditions. We conducted a comparison of EMD with a retrieval-only control condition, which involved the same procedures as EMD but excluded EMs. Data collection occurred at baseline (T0), one week post-treatment (T1), one month (T2), and three months post-treatment (T3), with the exception of psychophysiological measures obtained at T0 and T1. In Chapter 4, it was described that no significant differences in stress reactivity between EMD and retrieval-only participants were found, as both groups showed a decreased HRV reactivity and accelerated HRV recovery at post- treatment in response to trauma scripts compared to neutral scripts. The study also did not find significant differences between EMD and retrieval-only in other physiological variables, such as HR, PEP, and circadian cortisol levels (area under the curve; AUC), and the cortisol awakening response (CAR) after treatment. In general, the physiological data indicated that EMs did not have an additive beneficial effect on the reduction of stress responses or the acceleration of recovery responses to traumatic memories in PTSD when compared to retrieval-only. There was one exception: a significant acceleration in HR recovery in response to the trauma script after treatment was found in the EMD condition, but not in the retrieval-only condition. Furthermore, in chapter 5, we reported no significant differences between the two groups in symptoms of PTSD, anxiety and depression and in quality of life. Finally, in chapter 6, the findings of our study indicated that there was no significant difference between the EMD and the retrieval-only conditions in terms of neurocognitive function. Our study findings did not support the hypothesis that EMs were more effective than retrieval-only in improving stress reactivity and stress response in PTSD patients, nor were EMs more effective in reducing PTSD symptoms, anxiety and depression symptoms, or in improving quality of life and neurocognitive functioning. Against expectations, the study's findings did not provide evidence to support the theory thatEMs have additional effects on the effectiveness of EMDR. Therefore, this studyconcludes that both EMD and retrieval-only interventions can be used to reduce stress reactivity, PTSD symptoms, and improve neurocognitive function in PTSD patients.",
+      "url": "https://doi.org/10.5463/thesis.1409",
+      "_adapter": "crossref",
+      "authors": [
+        "Eka Susanty"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.5463/thesis.1409",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effectiveness of eye movement desensitization and reprocessing (EMDR) 2.0 and the Flash technique with post-traumatic stress disorder (PTSD) patients",
+      "snippet": "The effectiveness of eye movement desensitization and reprocessing (EMDR) 2.0 and the Flash technique with post-traumatic stress disorder (PTSD) patients",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/isrctn13100019",
+      "_adapter": "crossref",
+      "authors": [
+        "Suzy Matthijssen",
+        "Valentijn Alting van Geusau"
+      ],
+      "venue": "http://isrctn.com/",
+      "publication_date": "2022",
+      "doi": "10.1186/isrctn13100019",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "PS265. Augmenting Pharmacotherapy-resistant Post-traumatic Stress Disorder with Eye Movement Desensitization and Reprocessing (EMDR) Therapy",
+      "snippet": "PS265. Augmenting Pharmacotherapy-resistant Post-traumatic Stress Disorder with Eye Movement Desensitization and Reprocessing (EMDR) Therapy",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/ijnp/pyw043.265",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "International Journal of Neuropsychopharmacology",
+      "publication_date": "2016",
+      "doi": "10.1093/ijnp/pyw043.265",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Protocol for Releasing Stuck Negative Cognitions in Childhood-Onset Complex Post-Traumatic Stress Disorder (C-PTSD)",
+      "snippet": "Protocol for Releasing Stuck Negative Cognitions in Childhood-Onset Complex Post-Traumatic Stress Disorder (C-PTSD)",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826122452.0032",
+      "_adapter": "crossref",
+      "authors": [
+        "Denise Gelinas"
+      ],
+      "venue": "Eye Movement Desensitization and Reprocessing (EMDR) Scripted Protocols",
+      "publication_date": "2009",
+      "doi": "10.1891/9780826122452.0032",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Novel Stochastic Transformer-based Approach for Post-Traumatic Stress Disorder Detection using Audio Recording of Clinical Interviews",
+      "snippet": "Post-traumatic stress disorder (PTSD) is a mental disorder that can be developed after witnessing or experiencing extremely traumatic events. PTSD can affect anyone, regardless of ethnicity, or culture. An estimated one in every eleven people will experience PTSD during their lifetime. The Clinician-Administered PTSD Scale (CAPS) and the PTSD Check List for Civilians (PCL-C) interviews are gold standards in the diagnosis of PTSD. These questionnaires can be fooled by the subject's responses. This work proposes a deep learning-based approach that achieves state-of-the-art performances for PTSD ",
+      "full_text": "Post-traumatic stress disorder (PTSD) is a mental disorder that can be developed after witnessing or experiencing extremely traumatic events. PTSD can affect anyone, regardless of ethnicity, or culture. An estimated one in every eleven people will experience PTSD during their lifetime. The Clinician-Administered PTSD Scale (CAPS) and the PTSD Check List for Civilians (PCL-C) interviews are gold standards in the diagnosis of PTSD. These questionnaires can be fooled by the subject's responses. This work proposes a deep learning-based approach that achieves state-of-the-art performances for PTSD detection using audio recordings during clinical interviews. Our approach is based on MFCC low-level features extracted from audio recordings of clinical interviews, followed by deep high-level learning using a Stochastic Transformer. Our proposed approach achieves state-of-the-art performances with an RMSE of 2.92 on the eDAIC dataset thanks to the stochastic depth, stochastic deep learning layers, and stochastic activation function.",
+      "url": "https://arxiv.org/abs/2403.19441v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mamadou Dia",
+        "Ghazaleh Khodabandelou",
+        "Alice Othmani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-28",
+      "doi": "10.1109/CBMS58004.2023.00303",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.19441v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PTSD in the Wild: A Video Database for Studying Post-Traumatic Stress Disorder Recognition in Unconstrained Environments",
+      "snippet": "POST-traumatic stress disorder (PTSD) is a chronic and debilitating mental condition that is developed in response to catastrophic life events, such as military combat, sexual assault, and natural disasters. PTSD is characterized by flashbacks of past traumatic events, intrusive thoughts, nightmares, hypervigilance, and sleep disturbance, all of which affect a person's life and lead to considerable social, occupational, and interpersonal dysfunction. The diagnosis of PTSD is done by medical professionals using self-assessment questionnaire of PTSD symptoms as defined in the Diagnostic and Stat",
+      "full_text": "POST-traumatic stress disorder (PTSD) is a chronic and debilitating mental condition that is developed in response to catastrophic life events, such as military combat, sexual assault, and natural disasters. PTSD is characterized by flashbacks of past traumatic events, intrusive thoughts, nightmares, hypervigilance, and sleep disturbance, all of which affect a person's life and lead to considerable social, occupational, and interpersonal dysfunction. The diagnosis of PTSD is done by medical professionals using self-assessment questionnaire of PTSD symptoms as defined in the Diagnostic and Statistical Manual of Mental Disorders (DSM). In this paper, and for the first time, we collected, annotated, and prepared for public distribution a new video database for automatic PTSD diagnosis, called PTSD in the wild dataset. The database exhibits \"natural\" and big variability in acquisition conditions with different pose, facial expression, lighting, focus, resolution, age, gender, race, occlusions and background. In addition to describing the details of the dataset collection, we provide a benchmark for evaluating computer vision and machine learning based approaches on PTSD in the wild dataset. In addition, we propose and we evaluate a deep learning based approach for PTSD detection in respect to the given benchmark. The proposed approach shows very promising results. Interested researcher can download a copy of PTSD-in-the wild dataset from: http://www.lissi.fr/PTSD-Dataset/",
+      "url": "https://arxiv.org/abs/2209.14085v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Moctar Abdoul Latif Sawadogo",
+        "Furkan Pala",
+        "Gurkirat Singh",
+        "Imen Selmi",
+        "Pauline Puteaux",
+        "Alice Othmani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.14085v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:17:51+0100",
@@ -3035,5 +3998,68 @@
       "talking"
     ],
     "captured_at": "2026-12-08T06:41:40Z"
+  },
+  "second": {
+    "query": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder standard talking",
+    "head": "Eye Movement Desensitization and Reprocessing Post-traumatic stress disorder",
+    "source": "acronym",
+    "facet": [
+      "standard",
+      "talking"
+    ],
+    "long_forms": {
+      "EMDR": "Eye Movement Desensitization and Reprocessing",
+      "PTSD": "Post-traumatic stress disorder"
+    },
+    "term": null,
+    "candidates": [
+      "Posttraumatic Stress Disorder Research",
+      "Psychotherapy Techniques and Applications",
+      "Eye Movement Desensitization Reprocessing",
+      "post-traumatic stress disorder",
+      "Psychoanalysis and Psychopathology Research",
+      "trauma-focused psychotherapy",
+      "active listening",
+      "adaptive information processing",
+      "Adult",
+      "Adult Psychiatry",
+      "attachment theory",
+      "children and adolescents",
+      "Clinical Trial",
+      "compassion-focused therapy",
+      "Cost-Benefit Analysis",
+      "Critical illness",
+      "disgust",
+      "Equivalence Trials as Topic",
+      "evolutionary psychology",
+      "Family And Social Support",
+      "Feasibility Studies",
+      "Female",
+      "guilt",
+      "Humans",
+      "Impact of Event Scale",
+      "Intellectual Disability",
+      "Intensive care units",
+      "Male",
+      "memory retrieval",
+      "Mental health",
+      "Multicenter Studies as Topic",
+      "Post-traumatic",
+      "Posttraumatic Stress Disorder",
+      "Quality of Life",
+      "Randomized Controlled Trials as Topic",
+      "Resilience Promotion",
+      "self-blame",
+      "self-hatred",
+      "shame",
+      "Single-Blind Method",
+      "state anxiety",
+      "Stress Disorders",
+      "Stress Disorders, Post-Traumatic",
+      "Survivors",
+      "trauma treatment"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:29:51Z"
   }
 }

@@ -133,6 +133,19 @@ def plan_scientific_topic_query(query: str) -> ScientificQueryPlan | None:
     )
 
 
+def plan_scientific_second_query(second_query: str) -> ScientificQueryPlan | None:
+    """Plan S51 (D130): every source gets the second search's query as built
+    (``core.knowledge.field_terms.second_search``), sanitised for the APIs.
+
+    None for an empty query. Not used by the pipeline yet;
+    ``tools/capture_knowledge_fixture.py --second-arm`` captures it.
+    """
+    text = sanitize_api_query(" ".join(str(second_query or "").split()))
+    if not text:
+        return None
+    return ScientificQueryPlan(keyword_query=text, semantic_query=text)
+
+
 def adapter_query_for(plan: ScientificQueryPlan, adapter_id: str) -> str:
     """Keyword adapters use stripped entity/keyword query; OpenAlex keeps semantic query."""
     if adapter_id in {"pubmed", "arxiv", "biorxiv", "pubchem", "repec", "inspire_hep"}:

@@ -46,6 +46,14 @@
       "repec": "UBI experiments work unconditional monthly cash",
       "world_bank": "UBI experiments work unconditional monthly cash",
       "oecd": "UBI experiments work unconditional monthly cash"
+    },
+    "second": {
+      "openalex": "universal basic income work",
+      "crossref": "universal basic income work",
+      "arxiv": "universal basic income work",
+      "repec": "universal basic income work",
+      "world_bank": "universal basic income work",
+      "oecd": "universal basic income work"
     }
   },
   "routes": {
@@ -102,6 +110,24 @@
         "oecd",
         "openalex"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -128,6 +154,14 @@
       "repec": 170.9,
       "world_bank": 94.1,
       "oecd": 106.8
+    },
+    "second": {
+      "openalex": 978.7,
+      "crossref": 4902.3,
+      "arxiv": 704.0,
+      "repec": 184.9,
+      "world_bank": 100.2,
+      "oecd": 99.1
     }
   },
   "gold_route_discipline": "economics",
@@ -1593,6 +1627,12 @@
           "adapter": "oecd",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2124,6 +2164,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -2255,6 +2300,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -2394,6 +2444,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2422,6 +2477,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2504,6 +2564,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3050,6 +3115,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3302,6 +3372,12 @@
           "adapter": "oecd",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3327,6 +3403,12 @@
           "adapter": "oecd",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3351,6 +3433,12 @@
           "query": "topic",
           "adapter": "oecd",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -3406,6 +3494,1053 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Could Universal Basic Income work",
+      "snippet": "Could Universal Basic Income work",
+      "full_text": null,
+      "url": "https://openalex.org/W2793162057",
+      "_adapter": "openalex",
+      "authors": [
+        "Jennie Shields"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "feasibility",
+        "economic policy",
+        "income redistribution",
+        "automation",
+        "Social Policy and Reform Studies",
+        "Labor market dynamics and wage inequality",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Could the idea of a universal basic income work in Australia?",
+      "snippet": "Could the idea of a universal basic income work in Australia?",
+      "full_text": null,
+      "url": "https://openalex.org/W4413651068",
+      "_adapter": "openalex",
+      "authors": [
+        "Mark Liddiard"
+      ],
+      "venue": "The Conversation",
+      "publication_date": "2016",
+      "doi": "10.64628/aa.mwdf37p9f",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "basic income policy",
+        "Australia",
+        "economic policy",
+        "welfare reform",
+        "Social Policy and Reform Studies",
+        "Labor market dynamics and wage inequality",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Making universal basic income work: the incremental approach",
+      "snippet": "‘“Starting small” through an incremental approach has many benefits. Such an approach is grounded in reality. By building on the existing system, it offers an incremental, phased approach to reform, … [and] reduces the risks of reform, while offering flexibility for gradual improvements over time.’ Now that there is growing momentum behind the idea of a UBI, the debate is turning to implementation and to the practical questions of how to make UBI a reality. Two of the big issues are whether it is affordable and whether it could deliver a more progressive system of social protection that reduce",
+      "full_text": "‘“Starting small” through an incremental approach has many benefits. Such an approach is grounded in reality. By building on the existing system, it offers an incremental, phased approach to reform, … [and] reduces the risks of reform, while offering flexibility for gradual improvements over time.’ Now that there is growing momentum behind the idea of a UBI, the debate is turning to implementation and to the practical questions of how to make UBI a reality. Two of the big issues are whether it is affordable and whether it could deliver a more progressive system of social protection that reduces poverty. Some critics say it would fail these two tests: as Emran Mian in the Independent has put it, ‘the utopia it promises is a deceit’. An affordable UBI, it is claimed, would not pay enough to be worth the bother of change, while one which paid a decent rate would be much too expensive. To find out if ‘deceit’ is at work, we have modelled two different approaches to implementation for the progressive pressure group Compass. The first tested a ‘full UBI scheme’, one which replaces most, though not all, benefits including most means-tested benefits. The second tested a ‘modified scheme’, one which leaves most of the existing system, including means-tested benefits, in place. This second approach can be seen as a first step towards the gradual implementation of a fuller scheme. Both approaches have been evaluated according to the net cost, the number and pattern of gainers and losers and the impact on poverty and on inequality. These simulations show that a full and generous scheme, one that swept away most of the existing system of income support in one go – a ‘big bang’ approach – would be either too expensive, or create too many losers among lower income households, thus raising poverty levels. This is because the current benefits system, partly due to its reliance on means testing, is able to deliver large sums to some groups. These problems suggest that a full scheme structured in these ways is not feasible in the current circumstances. An incremental approach However, the study also found that a ‘modified’ scheme, one that still provided a universal and unconditional income, albeit at a moderate starting level, and that initially left much of the existing system intact, would be feasible.",
+      "url": "https://openalex.org/W4254575351",
+      "_adapter": "openalex",
+      "authors": [
+        "Stewart Lansley",
+        "Howard Robert Reed"
+      ],
+      "venue": "Bristol University Press eBooks",
+      "publication_date": "2018",
+      "doi": "10.46692/9781447343912.032",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "incremental reform",
+        "social protection",
+        "means-tested benefits",
+        "poverty reduction",
+        "income inequality",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality",
+        "Poverty, Education, and Child Welfare"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "30. Making universal basic income work: the incremental approach",
+      "snippet": "30. Making universal basic income work: the incremental approach",
+      "full_text": null,
+      "url": "https://openalex.org/W4396972236",
+      "_adapter": "openalex",
+      "authors": [
+        "Stewart Lansley",
+        "Howard Robert Reed"
+      ],
+      "venue": "Policy Press eBooks",
+      "publication_date": "2018",
+      "doi": "10.56687/9781447343912-034",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "incrementalism",
+        "policy implementation",
+        "social policy reform",
+        "welfare state",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Universal Basic Income work for disabled people? An examination of existing UK organisational and academic positions",
+      "snippet": "Universal Basic Income (UBI) has been proposed as a means of addressing a range of issues relating to welfare systems, including by removing disincentives to economic, social and physical activity. However, UK disability organisations and figures have expressed concerns about whether UBI could lead to unintended consequences for people who currently receive support conditional on needs, means and/or behaviour. In this article, we outline prominent positions regarding disabled people in the literature on UBI and welfare reforms. We find that while there are reservations about the intentions and",
+      "full_text": "Universal Basic Income (UBI) has been proposed as a means of addressing a range of issues relating to welfare systems, including by removing disincentives to economic, social and physical activity. However, UK disability organisations and figures have expressed concerns about whether UBI could lead to unintended consequences for people who currently receive support conditional on needs, means and/or behaviour. In this article, we outline prominent positions regarding disabled people in the literature on UBI and welfare reforms. We find that while there are reservations about the intentions and designs of UBI, there are means of securing positive outcomes and collaboration between its supporters and disability organisations. We also attempted a consultation but were unable to obtain a significant response. This was sometimes due to an expressed inability to respond meaningfully. This serves as a call for organisations to engage with UBI as a key issue of interest to disabled people.",
+      "url": "https://openalex.org/W4384343377",
+      "_adapter": "openalex",
+      "authors": [
+        "Elliott Johnson",
+        "Howard Robert Reed",
+        "Matthew Johnson"
+      ],
+      "venue": "Disability & Society",
+      "publication_date": "2023",
+      "doi": "10.1080/09687599.2023.2233688",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "people with disabilities",
+        "disability organizations",
+        "welfare reform",
+        "disability advocacy",
+        "stakeholder consultation",
+        "Social Policy and Reform Studies",
+        "Disability Rights and Representation",
+        "Healthcare innovation and challenges"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Basic Income and Work",
+      "snippet": "Examines one of the most contentious quandaries and concerns among policy makers—the interface between universal basic income (UBI) and work—critically reviewing and discussing the arguments and evidence on the links between UBI and four work-related outcomes: (1) participation and hours in paid work; (2) the conditions of paid work (e.g., whether a UBI would strengthen bargaining power); (3) the recognition, valuation, and distribution of unpaid work; and (4) formal and informal employment. Recent UBI debates and experiments have drawn attention to fundamental questions about the nature and v",
+      "full_text": "Examines one of the most contentious quandaries and concerns among policy makers—the interface between universal basic income (UBI) and work—critically reviewing and discussing the arguments and evidence on the links between UBI and four work-related outcomes: (1) participation and hours in paid work; (2) the conditions of paid work (e.g., whether a UBI would strengthen bargaining power); (3) the recognition, valuation, and distribution of unpaid work; and (4) formal and informal employment. Recent UBI debates and experiments have drawn attention to fundamental questions about the nature and value of work and to the role and objectives of social and labor market policy. The renewed interest in UBI has also (re)ignited important discussions on the specifics of whether and how basic income schemes could address the limitations and unintended effects of existing social protection policies and on the role of cash transfer policy design and implementation details in shaping work outcomes.",
+      "url": "https://openalex.org/W2995730472",
+      "_adapter": "openalex",
+      "authors": [
+        "Francesca Bastagli"
+      ],
+      "venue": "World Bank, Washington, DC eBooks",
+      "publication_date": "2019",
+      "doi": "10.1596/978-1-4648-1458-7_ch3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "labor supply",
+        "work participation",
+        "working hours",
+        "bargaining power",
+        "unpaid work",
+        "informal employment",
+        "cash transfers",
+        "social protection",
+        "labour market policy",
+        "value of work",
+        "Social Policy and Reform Studies",
+        "Labor market dynamics and wage inequality",
+        "Gender, Labor, and Family Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Work, Domination, and the False Hope of Universal Basic Income",
+      "snippet": "Universal basic income (UBI) is increasingly proposed as a simple answer to the problem of domination at work—one policy whose knock-on effects will transform the balance of power between workers and employers. I argue against such ‘UBI-first’ approaches. Compared to UBI proposals for other purposes, a UBI sufficient or near-sufficient for minimising domination at work would be especially demanding in two ways. First, the level of the grant would be more demanding compared to UBIs suitable for other purposes, in order for workers to be able to credibly threaten to leave their jobs. Secondly, t",
+      "full_text": "Universal basic income (UBI) is increasingly proposed as a simple answer to the problem of domination at work—one policy whose knock-on effects will transform the balance of power between workers and employers. I argue against such ‘UBI-first’ approaches. Compared to UBI proposals for other purposes, a UBI sufficient or near-sufficient for minimising domination at work would be especially demanding in two ways. First, the level of the grant would be more demanding compared to UBIs suitable for other purposes, in order for workers to be able to credibly threaten to leave their jobs. Secondly, the maintenance of the grant must also meet strict criteria. The demanding level of the grant must be effectively secured against reduction, allowing workers to plan on its long-term acceptability; and in order to avoid increased state domination it must assume the status of an entitlement rather than a gift that may be withdrawn, through stabilisation against political change or some other means. These difficulties render UBI-first approaches doubtful at best, and an unhelpful distraction from other, more fruitful strategies at worst.",
+      "url": "https://openalex.org/W3094470519",
+      "_adapter": "openalex",
+      "authors": [
+        "Orlando Lazar"
+      ],
+      "venue": "Res Publica",
+      "publication_date": "2020",
+      "doi": "10.1007/s11158-020-09487-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "labor power",
+        "worker bargaining power",
+        "employer-worker relations",
+        "state domination",
+        "Political Philosophy and Ethics",
+        "Social Policy and Reform Studies",
+        "Labor Law and Work Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Basic Income and the Good of Work",
+      "snippet": "This chapter looks at the defending proposals particularly with respect to how they intersect with working life, and seeks to defend them against two primary concerns: universal basic would undermine motivation to work, and providing a universal basic income conflicts with a social duty to work. It reviews the many advantages of a universal basic income, and also looks at outstanding issues concerning work, including lingering issues of who will do the bad work that is integral in social functioning, if everyone enjoys an income that is not conditional upon willingness to work. A basic income ",
+      "full_text": "This chapter looks at the defending proposals particularly with respect to how they intersect with working life, and seeks to defend them against two primary concerns: universal basic would undermine motivation to work, and providing a universal basic income conflicts with a social duty to work. It reviews the many advantages of a universal basic income, and also looks at outstanding issues concerning work, including lingering issues of who will do the bad work that is integral in social functioning, if everyone enjoys an income that is not conditional upon willingness to work. A basic income would not only ameliorate problems of poverty and hunger that persist even amid affluence, but lessen social problems that are consequent to poverty, such as ill health, exploitation, violence, and lack of real opportunity for education. Proponents of a universal basic income do face the question of how communities will motivate people to work, if people enjoy an income sufficient for a decent life.",
+      "url": "https://openalex.org/W2960941774",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrea Veltman"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2019",
+      "doi": "10.4324/9780429455902-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "employee motivation",
+        "poverty",
+        "hunger",
+        "exploitation",
+        "access to education",
+        "work and well-being",
+        "Political Philosophy and Ethics",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The work of women and universal basic income",
+      "snippet": "The work of women and universal basic income",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781351106139-5",
+      "_adapter": "crossref",
+      "authors": [
+        "Brian McDonough",
+        "Jessie Bustillos Morales"
+      ],
+      "venue": "Universal Basic Income",
+      "publication_date": "2019",
+      "doi": "10.4324/9781351106139-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Basic Income and the Democratisation of Work",
+      "snippet": "Basic Income and the Democratisation of Work",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/jj.11033254.16",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Unconditional Freedom",
+      "publication_date": "2024",
+      "doi": "10.2307/jj.11033254.16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Making universal basic income work:",
+      "snippet": "Making universal basic income work:",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt21kk256.36",
+      "_adapter": "crossref",
+      "authors": [
+        "Stewart Lansley",
+        "Howard Reed"
+      ],
+      "venue": "It’s Basic Income",
+      "publication_date": "2018",
+      "doi": "10.2307/j.ctt21kk256.36",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Basic Income",
+      "snippet": "Universal Basic Income",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/obo/9780195389678-0279",
+      "_adapter": "crossref",
+      "authors": [
+        "James P Mulvale"
+      ],
+      "venue": "Oxford Bibliographies in Social Work",
+      "publication_date": "2020",
+      "doi": "10.1093/obo/9780195389678-0279",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Insuring uninsurable income",
+      "snippet": "We study dynamic mechanism design in a pure-exchange economy with privately observed idiosyncratic income. In the standard infinitely lived hidden-income benchmark of Green (1987) and Thomas-Worrall (1990), constrained-efficient allocations exhibit immiseration. We propose a simple recursive mechanism -- adapted from Marcet-Marimon (1992) -- that shifts each income shock forward by one period, keeps promised utilities in a bounded set, and, under a transparent ``moderate risk-aversion'' condition, delivers sequential efficiency. In a stationary \\emph{overlapping-generations} setting, we furthe",
+      "full_text": "We study dynamic mechanism design in a pure-exchange economy with privately observed idiosyncratic income. In the standard infinitely lived hidden-income benchmark of Green (1987) and Thomas-Worrall (1990), constrained-efficient allocations exhibit immiseration. We propose a simple recursive mechanism -- adapted from Marcet-Marimon (1992) -- that shifts each income shock forward by one period, keeps promised utilities in a bounded set, and, under a transparent ``moderate risk-aversion'' condition, delivers sequential efficiency. In a stationary \\emph{overlapping-generations} setting, we further show that under additional symmetry and curvature assumptions, a second-order approximation yields a sufficient condition for period-by-period budget balance; early cohorts pre-fund later transfers; for suitable initial promises, all cohorts are better off than under autarky. Our analysis uses a single state (promised utility), closed-form transfers, and a Bellman verification.",
+      "url": "https://arxiv.org/abs/2204.00347v16",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michiko Ogaku"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-04-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2204.00347v16",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "encointer -- Local Community Cryptocurrencies with Universal Basic Income",
+      "snippet": "Encointer proposes a blockchain platform for local community cryptocurrencies. Individuals can claim a universal basic income through issuance of fresh money. Money supply is kept in proportion to population size through the use of demurrage. Sybil attacks are prevented by regular, concurrent and randomized pseudonym key signing parties to obtain a proof-of-personhood. Encointer features privacy by design and purchasing-power adjusted transaction fees.",
+      "full_text": "Encointer proposes a blockchain platform for local community cryptocurrencies. Individuals can claim a universal basic income through issuance of fresh money. Money supply is kept in proportion to population size through the use of demurrage. Sybil attacks are prevented by regular, concurrent and randomized pseudonym key signing parties to obtain a proof-of-personhood. Encointer features privacy by design and purchasing-power adjusted transaction fees.",
+      "url": "https://arxiv.org/abs/1912.12141v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alain Brenzikofer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.12141v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Are Fairness Perceptions Shaped by Income Inequality? Evidence from Latin America",
+      "snippet": "A common assumption in the literature is that the level of income inequality shapes individuals' beliefs about whether the income distribution is fair (``fairness views,'' for short). However, individuals do not directly observe income inequality (which often leads to large misperceptions), nor do they consider all inequities to be unfair. In this paper, we empirically assess the link between objective measures of income inequality and fairness views in a context of high but decreasing income inequality. We combine opinion poll data with harmonized data from household surveys of 18 Latin Ameri",
+      "full_text": "A common assumption in the literature is that the level of income inequality shapes individuals' beliefs about whether the income distribution is fair (``fairness views,'' for short). However, individuals do not directly observe income inequality (which often leads to large misperceptions), nor do they consider all inequities to be unfair. In this paper, we empirically assess the link between objective measures of income inequality and fairness views in a context of high but decreasing income inequality. We combine opinion poll data with harmonized data from household surveys of 18 Latin American countries from 1997--2015. We report three main findings. First, we find a strong and statistically significant relationship between income inequality and unfairness views across countries and over time. Unfairness views evolved in the same direction as income inequality for 17 out of the 18 countries in our sample. Second, individuals who are older, unemployed, and left-wing are, on average, more likely to perceive the income distribution as very unfair. Third, fairness views and income inequality have predictive power for individuals' self-reported propensity to mobilize and protest independent of each other, suggesting that these two variables capture different channels through which changes in the income distribution can affect social unrest.",
+      "url": "https://arxiv.org/abs/2202.04591v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Leonardo Gasparini",
+        "Germán Reyes"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-02-09",
+      "doi": "10.1007/s10888-022-09526-w",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2202.04591v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Basic Income and Work in Catholic Social Thought",
+      "snippet": "Universal Basic Income and Work in Catholic Social Thought. The American Journal of Economics and Sociology ; 79.2020, 4, 1271-1306 — 2020",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/ajes.12353",
+      "_adapter": "repec",
+      "authors": [
+        "Ward, Kate"
+      ],
+      "venue": "The American Journal of Economics and Sociology ; 79.2020, 4, 1271-1306",
+      "publication_date": "2020",
+      "doi": "10.1111/ajes.12353",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10012408483",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "An allocative efficiency rationale for a Universal Basic Income",
+      "snippet": "An allocative efficiency rationale for a Universal Basic Income. Tinbergen Institute discussion paper / VII ; TI 2026, 058 — 2026 — Allocative efficiency, Basic income, Income taxation, Social goods, Civil society, Grundeinkommen",
+      "full_text": null,
+      "url": "https://papers.tinbergen.nl/26058.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Dur, Robert A. J.",
+        "Schöttner, Anja"
+      ],
+      "venue": "Tinbergen Institute discussion paper / VII ; TI 2026, 058",
+      "publication_date": "2026",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10016072865",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "An allocative efficiency rationale for a Universal Basic Income",
+      "snippet": "An allocative efficiency rationale for a Universal Basic Income. Tinbergen Institute Discussion Paper ; TI 2026-058/VII — 2026 — Allocative efficiency, Basic income, Income taxation, Social goods, Civil society",
+      "full_text": null,
+      "url": "https://www.econstor.eu/bitstream/10419/345042/1/1982263016.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Dur, Robert A. J.",
+        "Schöttner, Anja"
+      ],
+      "venue": "Tinbergen Institute Discussion Paper ; TI 2026-058/VII",
+      "publication_date": "2026",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10016167035",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Basic Income, Work Incentives and Job Search Behaviour : Bridging Theory and Practice in European Contexts",
+      "snippet": "Basic Income, Work Incentives and Job Search Behaviour : Bridging Theory and Practice in European Contexts. Exploring the Basic Income Guarantee — 2025 — Basic Income and Job Search Behavior, Making sense of work in the context of universal basic income, Rethinking work incentives in welfare policy, Exploring the Basic Income Guarantee, Basic income book, Simon Henry Watkins",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-031-99197-4",
+      "_adapter": "repec",
+      "authors": [
+        "Watkins, Simon"
+      ],
+      "venue": "Exploring the Basic Income Guarantee",
+      "publication_date": "2025",
+      "doi": "10.1007/978-3-031-99197-4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015446495",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Care & gender - potentials & risks of universal basic income (UBI) : proceedings of the FRIBIS Annual Conference 2023",
+      "snippet": "Care & gender - potentials & risks of universal basic income (UBI) : proceedings of the FRIBIS Annual Conference 2023. Studien des Freiburger Instituts für Grundeinkommensstudien (FRIBIS) an der Albert-Ludwigs-Universität Freiburg ; Band 5 — 2024 — Grundeinkommen, Basic income, Care-Arbeit, Care work, Geschlechterdiskriminierung, Gender discrimination",
+      "full_text": null,
+      "url": "https://doi.org/10.52038/9783643916693",
+      "_adapter": "repec",
+      "authors": [
+        "Neumärker, Bernhard",
+        "Schulz, Jessica"
+      ],
+      "venue": "Studien des Freiburger Instituts für Grundeinkommensstudien (FRIBIS) an der Albert-Ludwigs-Universität Freiburg ; Band 5",
+      "publication_date": "2024",
+      "doi": "10.52038/9783643916693",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015084512",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "UBI from idea to reality : a blueprint for basic income in Korea",
+      "snippet": "UBI from idea to reality : a blueprint for basic income in Korea. Exploring the basic income guarantee — 2026 — Social security and public pensions, basic income guarantee, basic income in Korea, universal basic income, Government expenditures and welfare programs, Personal Income and Other Nonbusiness Taxes and Subsidies",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-032-26200-4",
+      "_adapter": "repec",
+      "authors": [
+        "You, Jong-sung",
+        "Kang, Nam-hoon",
+        "Lee, Seungju"
+      ],
+      "venue": "Exploring the basic income guarantee",
+      "publication_date": "2026",
+      "doi": "10.1007/978-3-032-26200-4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10016062399",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal basic income universally welcomed? : relevance of socio-demographic and psychological variables for acceptance in Germany",
+      "snippet": "Universal basic income universally welcomed? : relevance of socio-demographic and psychological variables for acceptance in Germany. Basic income studies : BIS ; an international journal on basic income research ; 19.2024, 1, 51-84 — 2024 — acceptance, economic crisis, future of work, psychology, technological unemployment, universal basic income (UBI)",
+      "full_text": null,
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/bis-2023-0023/pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Sureth, Antonia",
+        "Gierke, Lioba A.",
+        "Nachtwei, Jens",
+        "Ziegler, Matthias",
+        "Decker, Oliver",
+        "Zenger, Markus",
+        "Brähler, Elmar"
+      ],
+      "venue": "Basic income studies : BIS ; an international journal on basic income research ; 19.2024, 1, 51-84",
+      "publication_date": "2024",
+      "doi": "10.1515/bis-2023-0023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10014578539",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Determining the value of universal basic income : political feasibility, ecological impact, economic realities, and research methodologies",
+      "snippet": "Determining the value of universal basic income : political feasibility, ecological impact, economic realities, and research methodologies. Exploring the basic income guarantee — 2026 — Universal Basic Income, Exploring the Basic Income Guarantee, Feasability of UBI, Economics of basic income, Research methods for universal basic income, Unconditional basic income",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-032-04004-6",
+      "_adapter": "repec",
+      "authors": [
+        "Merrill, Roberto",
+        "Neves, Catarina"
+      ],
+      "venue": "Exploring the basic income guarantee",
+      "publication_date": "2026",
+      "doi": "10.1007/978-3-032-04004-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015624396",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "repec",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_AFG.BAS.AID.CIDA — International aid disbursed to basic education, CIDA to Afghanistan (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_AFG.BAS.AID.CIDA",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_AFG.BAS.AID.CIDA",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_ALB.BAS.AID.WB — International aid disbursed to basic education, World Bank to Albania (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_ALB.BAS.AID.WB",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_ALB.BAS.AID.WB",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_BFA.BAS.AID.CIDA — International aid disbursed to basic education, CIDA to Burkina Faso (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_BFA.BAS.AID.CIDA",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_BFA.BAS.AID.CIDA",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_CAF.BAS.AID.GPE — International aid disbursed to total education, Global Partnership for Education to Central African Republic (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_CAF.BAS.AID.GPE",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_CAF.BAS.AID.GPE",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_CIV.BAS.AID.AFDB — International aid disbursed to basic education, AfDB to Côte d'Ivoire (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_CIV.BAS.AID.AFDB",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_CIV.BAS.AID.AFDB",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_CMR.BAS.AID.BAD — International aid disbursed to basic education, AfDB to Cameroun (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_CMR.BAS.AID.BAD",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_CMR.BAS.AID.BAD",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_DJI.BAS.AID.WB — International aid disbursed to basic education, World Bank (IDA) to Djibouti (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_DJI.BAS.AID.WB",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_DJI.BAS.AID.WB",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.2.1_ETH.BAS.AID.ADB — International aid disbursed to basic education, ADB to Ethiopia (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the basic education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.2.1_ETH.BAS.AID.ADB",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.2.1_ETH.BAS.AID.ADB",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRCCSA — Effective tax rates on taking up work when claiming minimum income and using childcare services",
+      "snippet": "Effective tax rates on taking up work when claiming minimum income and using childcare services",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRCCSA&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRCCSA",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRSA — Effective tax rates on taking up work when claiming minimum income benefits",
+      "snippet": "Effective tax rates on taking up work when claiming minimum income benefits",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRSA&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRSA",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_SOC@DF_INCOME_INEQ — Income inequality - Regions",
+      "snippet": "Income inequality - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_SOC@DF_INCOME_INEQ&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_SOC@DF_INCOME_INEQ",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_SNG_WOFI@DF_SOCIO — SNG-WOFI: Basic socio-economic indicators",
+      "snippet": "SNG-WOFI: Basic socio-economic indicators",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_SNG_WOFI@DF_SOCIO&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.RDG,DSD_SNG_WOFI@DF_SOCIO",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:19:21+0100",
@@ -3423,5 +4558,44 @@
       "work"
     ],
     "captured_at": "2026-12-08T06:41:59Z"
+  },
+  "second": {
+    "query": "universal basic income work",
+    "head": "universal basic income",
+    "source": "acronym",
+    "facet": [
+      "work"
+    ],
+    "long_forms": {
+      "UBI": "universal basic income"
+    },
+    "term": null,
+    "candidates": [
+      "universal basic income",
+      "Social Policy and Reform Studies",
+      "Poverty, Education, and Child Welfare",
+      "bargaining power",
+      "Basti",
+      "cash transfers",
+      "community organizing",
+      "crowding out",
+      "deservingness",
+      "effort task",
+      "Experimental Behavioral Economics Studies",
+      "gender differences",
+      "Innovation and Socioeconomic Development",
+      "Labor market dynamics and wage inequality",
+      "participation fees",
+      "reciprocity",
+      "slum communities",
+      "state employment service",
+      "taxation",
+      "unemployment",
+      "urban poverty",
+      "well-being",
+      "work disincentives"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:09Z"
   }
 }

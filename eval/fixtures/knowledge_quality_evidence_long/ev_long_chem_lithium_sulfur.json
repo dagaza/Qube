@@ -50,6 +50,15 @@
       "chembl": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
       "chemrxiv": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
       "pubmed": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles"
+    },
+    "second": {
+      "openalex": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "crossref": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "arxiv": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "pubchem": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "chemrxiv": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "pubmed": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "chembl": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds"
     }
   },
   "routes": {
@@ -112,6 +121,26 @@
         "openalex",
         "pubmed"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -141,6 +170,15 @@
       "chembl": 1974.4,
       "chemrxiv": 47989.4,
       "pubmed": 477.8
+    },
+    "second": {
+      "openalex": 1137.6,
+      "crossref": 4731.8,
+      "arxiv": 655.2,
+      "pubchem": 9181.4,
+      "chembl": 11907.8,
+      "chemrxiv": 9455.7,
+      "pubmed": 334.0
     }
   },
   "adapters_skipped_no_key": {
@@ -151,6 +189,9 @@
       "epo_espacenet"
     ],
     "topic": [
+      "epo_espacenet"
+    ],
+    "second": [
       "epo_espacenet"
     ]
   },
@@ -1153,6 +1194,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -1954,6 +2000,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -2469,6 +2520,12 @@
           "adapter": "chembl",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2507,6 +2564,12 @@
           "adapter": "chembl",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2544,6 +2607,12 @@
           "query": "topic",
           "adapter": "chembl",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -2995,6 +3064,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -3030,6 +3104,867 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Reactivity at the Lithium–Metal Anode Surface of Lithium–Sulfur Batteries",
+      "snippet": "Due to their high energy density and reduced cost, lithium–sulfur batteries are promising alternatives for applications such as electrical vehicles. However, a number of technical challenges need to be overcome in order to make them feasible for commercial uses. These challenges arise from the battery highly interconnected chemistry, which besides the electrochemical reactions includes side reactions at both electrodes and migration of soluble polysulfide (PS) species produced at the cathode to the anode side. The presence of such PS species alters the already complex reactivity of the Li anod",
+      "full_text": "Due to their high energy density and reduced cost, lithium–sulfur batteries are promising alternatives for applications such as electrical vehicles. However, a number of technical challenges need to be overcome in order to make them feasible for commercial uses. These challenges arise from the battery highly interconnected chemistry, which besides the electrochemical reactions includes side reactions at both electrodes and migration of soluble polysulfide (PS) species produced at the cathode to the anode side. The presence of such PS species alters the already complex reactivity of the Li anode. In this work, interfacial reactions occurring at the surface of Li metal anodes due to electrochemical instability of the electrolyte components and PS species are investigated with density functional theory and ab initio molecular dynamics methods. It is found that the bis(trifluoromethane)sulfonimide lithium salt reacts very fast when in contact with the Li surface, and anion decomposition precedes salt dissociation. The anion decomposition mechanisms are fully elucidated. Two of the typical solvents used in Li–S technology, 1,3-dioxolane and 1,2-dimethoxyethane, are found stable during the entire simulation length, in contrast with the case of ethylene carbonate that is rapidly decomposed by sequential 2- or 4-electron mechanisms. On the other hand, the fast reactivity of the soluble PS species alters the side reactions because the PS totally decomposes before any of the electrolyte components forming Li 2 S on the anode surface.",
+      "url": "https://openalex.org/W2287448044",
+      "_adapter": "openalex",
+      "authors": [
+        "Luis Eduardo Camacho-Forero",
+        "Taylor W. Smith",
+        "Samuel Bertolini",
+        "Perla B. Balbuena"
+      ],
+      "venue": "The Journal of Physical Chemistry C",
+      "publication_date": "2015",
+      "doi": "10.1021/acs.jpcc.5b08254",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "lithium metal anode",
+        "1,3-dioxolane",
+        "1,2-dimethoxyethane",
+        "Li2S formation",
+        "electrolyte stability",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lithium Batteries and the Solid Electrolyte Interphase (SEI)—Progress and Outlook",
+      "snippet": "Interfacial dynamics within chemical systems such as electron and ion transport processes have relevance in the rational optimization of electrochemical energy storage materials and devices. Evolving the understanding of fundamental electrochemistry at interfaces would also help in the understanding of relevant phenomena in biological, microbial, pharmaceutical, electronic, and photonic systems. In lithium‐ion batteries, the electrochemical instability of the electrolyte and its ensuing reactive decomposition proceeds at the anode surface within the Helmholtz double layer resulting in a buildu",
+      "full_text": "Interfacial dynamics within chemical systems such as electron and ion transport processes have relevance in the rational optimization of electrochemical energy storage materials and devices. Evolving the understanding of fundamental electrochemistry at interfaces would also help in the understanding of relevant phenomena in biological, microbial, pharmaceutical, electronic, and photonic systems. In lithium‐ion batteries, the electrochemical instability of the electrolyte and its ensuing reactive decomposition proceeds at the anode surface within the Helmholtz double layer resulting in a buildup of the reductive products, forming the solid electrolyte interphase (SEI). This review summarizes relevant aspects of the SEI including formation, composition, dynamic structure, and reaction mechanisms, focusing primarily on the graphite anode with insights into the lithium metal anode. Furthermore, the influence of the electrolyte and electrode materials on SEI structure and properties is discussed. An update is also presented on state‐of‐the‐art approaches to quantitatively characterize the structure and changing properties of the SEI. Lastly, a framework evaluating the standing problems and future research directions including feasible computational, machine learning, and experimental approaches are outlined.",
+      "url": "https://openalex.org/W4317387800",
+      "_adapter": "openalex",
+      "authors": [
+        "Henry Adenusi",
+        "Gregory Adam Chass",
+        "Stefano Passerini",
+        "Kun Viviana Tian",
+        "GuanHua Chen"
+      ],
+      "venue": "Advanced Energy Materials",
+      "publication_date": "2023",
+      "doi": "10.1002/aenm.202203307",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solid electrolyte interphase",
+        "lithium-ion batteries",
+        "SEI formation",
+        "graphite anode",
+        "lithium metal anode",
+        "electrolyte decomposition",
+        "Helmholtz double layer",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lithium Metal Anodes with Nonaqueous Electrolytes",
+      "snippet": "High-energy rechargeable lithium (Li) metal batteries (LMBs) with Li metal anode (LMA) were first developed in the 1970s, but their practical applications have been hindered by the safety and low-efficiency concerns related to LMA. Recently, a worldwide effort on LMA-based rechargeable LMBs has been revived to replace graphite-based, Li-ion batteries because of the much higher energy density that can be achieved with LMBs. This review focuses on the recent progress on the stabilization of LMA with nonaqueous electrolytes and reveals the fundamental mechanisms behind this improved stability. Va",
+      "full_text": "High-energy rechargeable lithium (Li) metal batteries (LMBs) with Li metal anode (LMA) were first developed in the 1970s, but their practical applications have been hindered by the safety and low-efficiency concerns related to LMA. Recently, a worldwide effort on LMA-based rechargeable LMBs has been revived to replace graphite-based, Li-ion batteries because of the much higher energy density that can be achieved with LMBs. This review focuses on the recent progress on the stabilization of LMA with nonaqueous electrolytes and reveals the fundamental mechanisms behind this improved stability. Various strategies that can enhance the stability of LMA in practical conditions and perspectives on the future development of LMA are also discussed. These strategies include the use of novel electrolytes such as superconcentrated electrolytes, localized high-concentration electrolytes, and highly fluorinated electrolytes, surface coatings that can form a solid electrolyte interphase with a high interfacial energy and self-healing capabilities, development of \"anode-free\" Li batteries to minimize the interaction between LMA and electrolyte, approaches to enable operation of LMA in practical conditions, etc. Combination of these strategies ultimately will lead us closer to the large-scale application of LMBs which often is called the \"Holy Grail\" of energy storage systems.",
+      "url": "https://openalex.org/W3106249981",
+      "_adapter": "openalex",
+      "authors": [
+        "Ji‐Guang Zhang",
+        "Wu Xu",
+        "Jie Xiao",
+        "Xia Cao",
+        "Jun Liu"
+      ],
+      "venue": "Chemical Reviews",
+      "publication_date": "2020",
+      "doi": "10.1021/acs.chemrev.0c00275",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium metal anode",
+        "lithium metal batteries",
+        "non-aqueous electrolytes",
+        "anode-electrolyte interface",
+        "solid electrolyte interphase",
+        "superconcentrated electrolytes",
+        "localized high-concentration electrolytes",
+        "fluorinated electrolytes",
+        "self-healing coatings",
+        "lithium dendrite suppression",
+        "energy density",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The critical role of lithium nitrate in the gas evolution of lithium–sulfur batteries",
+      "snippet": "The polysulfide shuttle suppressing additive LiNO 3 significantly reduces, but does not completely eliminate gassing in lithium–sulfur batteries.",
+      "full_text": "The polysulfide shuttle suppressing additive LiNO 3 significantly reduces, but does not completely eliminate gassing in lithium–sulfur batteries.",
+      "url": "https://openalex.org/W2413726566",
+      "_adapter": "openalex",
+      "authors": [
+        "Anna Jozwiuk",
+        "Balázs B. Berkes",
+        "Thomas M. Weiss",
+        "Heino Sommer",
+        "Jürgen Janek",
+        "Torsten Brezesinski"
+      ],
+      "venue": "Energy & Environmental Science",
+      "publication_date": "2016",
+      "doi": "10.1039/c6ee00789a",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium nitrate",
+        "lithium-sulfur batteries",
+        "polysulfide shuttle effect",
+        "gas evolution",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A review of flexible lithium–sulfur and analogous alkali metal–chalcogen rechargeable batteries",
+      "snippet": "Flexible energy storage systems are imperative for emerging flexible devices that are revolutionizing our life. Lithium-ion batteries, the current main power sources, are gradually approaching their theoretical limitation in terms of energy density. Therefore, alternative battery chemistries are urgently required for next-generation flexible power sources with high energy densities, low cost, and inherent safety. Flexible lithium-sulfur (Li-S) batteries and analogous flexible alkali metal-chalcogen batteries are of paramount interest owing to their high energy densities endowed by multielectro",
+      "full_text": "Flexible energy storage systems are imperative for emerging flexible devices that are revolutionizing our life. Lithium-ion batteries, the current main power sources, are gradually approaching their theoretical limitation in terms of energy density. Therefore, alternative battery chemistries are urgently required for next-generation flexible power sources with high energy densities, low cost, and inherent safety. Flexible lithium-sulfur (Li-S) batteries and analogous flexible alkali metal-chalcogen batteries are of paramount interest owing to their high energy densities endowed by multielectron chemistry. In this review, we summarized the recent progress of flexible Li-S and analogous batteries. A brief introduction to flexible energy storage systems and general Li-S batteries has been provided first. Progress in flexible materials for flexible Li-S batteries are reviewed subsequently, with a detailed classification of flexible sulfur cathodes as those based on carbonaceous (e.g., carbon nanotubes, graphene, and carbonized polymers) and composite (polymers and inorganics) materials and an overview of flexible lithium anodes and flexible solid-state electrolytes. Advancements in other flexible alkali metal-chalcogen batteries are then introduced. In the next part, we emphasize the importance of cell packaging and flexibility evaluation, and two special flexible battery prototypes of foldable and cable-type Li-S batteries are highlighted. In the end, existing challenges and future development of flexible Li-S and analogous alkali metal-chalcogen batteries are summarized and prospected.",
+      "url": "https://openalex.org/W2744496034",
+      "_adapter": "openalex",
+      "authors": [
+        "Hong‐Jie Peng",
+        "Jia‐Qi Huang",
+        "Qiang Zhang"
+      ],
+      "venue": "Chemical Society Reviews",
+      "publication_date": "2017",
+      "doi": "10.1039/c7cs00139h",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "flexible energy storage",
+        "carbon nanotubes",
+        "graphene",
+        "energy density",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding Solid-Electrolyte Interphase Formation at the Lithium Metal Anode of Lithium-Sulfur Batteries",
+      "snippet": "Lithium-sulfur (Li-S) batteries are one of the most promising chemistries for the next generation of energy storage devices. In a standard Li-S cell, the metallic lithium anode is an essential component of the battery due to its low density, extremely high theoretical specific capacity, and very low negative electrochemical potential. However, several challenges related to the use of Li metal have prevented this battery technology from becoming commercially available. For instance, Li-anodes are highly reactive, which results in the continuous decomposition of the electrolyte and the formation",
+      "full_text": "Lithium-sulfur (Li-S) batteries are one of the most promising chemistries for the next generation of energy storage devices. In a standard Li-S cell, the metallic lithium anode is an essential component of the battery due to its low density, extremely high theoretical specific capacity, and very low negative electrochemical potential. However, several challenges related to the use of Li metal have prevented this battery technology from becoming commercially available. For instance, Li-anodes are highly reactive, which results in the continuous decomposition of the electrolyte and the formation of the solid-electrolyte interphase (SEI) layer. This, combined with the non-uniform deposition of Liions during plating at the anode surface, can seriously affect the performance, cycling, and safety of the battery. In addition, it has been suggested that a controlled SEI formation at the metallic Li anode can yield enhanced battery performance. Hence, a comprehensive understanding of how the SEI layer is formed can help elucidate improvements in this battery technology. In this work, the formation of the SEI layer in Li-S batteries is investigated using density functional theory (DFT) and ab initio molecular dynamics (AIMD) simulations. The stability of liquid organic-based electrolyte components, salt concentration, electron-rich environments, and the use of inorganic solid-state electrolyte (SSE) materials are explored in order to provide molecular-level fundamental insights into how the nature and composition of the electrolyte can alter the initial stages of the SEI formation. The products of electrolyte decomposition and electro-/chemical reaction pathways of liquid electrolyte component such as solvent and salts are predicted from AIMD simulations of electrolyte-anode interfaces. Energetics of reactions from DFT ground-state optimizations are also presented to confirm the decomposition mechanisms. Some significant differences are then drawn regarding the use of low and high salt concentrations. Simulations under electron-rich environments show additional multielectron electrochemical reactions of solvent and salt decomposition taking place due to the excess of electrons and the presence of radical anions in the solution. Finally, the initial stages of formation, stability, and main constituents of interfaces between Li-metal and Sbased electrodes with sulfide-based SSEs are characterized in detail.",
+      "url": "https://openalex.org/W4226301394",
+      "_adapter": "openalex",
+      "authors": [
+        "Luis Eduardo Camacho-Forero"
+      ],
+      "venue": "OakTrust (Texas A&M University Libraries)",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "solid electrolyte interphase",
+        "lithium metal anode",
+        "electrolyte decomposition",
+        "anode-electrolyte interface",
+        "salt effects",
+        "radical anions",
+        "lithium plating",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review—Emerging Trends in the Design of Electrolytes for Lithium and Post-Lithium Batteries",
+      "snippet": "More powerful, durable, safer, greener and cheaper batteries are needed to fulfil the compelling requirements of automotive and grid applications. Addressing most of these requirements passes through the development of new-generation electrolytes able to overcome the issues of the state-of-the-art liquid ones, which are based on highly volatile and flammable organic solvents. At the same time, the quest for new electrolytes is strictly related to the attempt of replacing the graphite anode with lithium metal, so opening the way to full exploitation of new post-lithium chemistries, e.g. Li–air ",
+      "full_text": "More powerful, durable, safer, greener and cheaper batteries are needed to fulfil the compelling requirements of automotive and grid applications. Addressing most of these requirements passes through the development of new-generation electrolytes able to overcome the issues of the state-of-the-art liquid ones, which are based on highly volatile and flammable organic solvents. At the same time, the quest for new electrolytes is strictly related to the attempt of replacing the graphite anode with lithium metal, so opening the way to full exploitation of new post-lithium chemistries, e.g. Li–air and Li–sulfur. Here, we critically review some original concepts which were recently proposed as routes for the development of liquid and quasi-solid electrolytes with improved performances in terms of safety, chemical and electrochemical stability, and capability to sustain high current densities. Attention will be devoted to the problem of lithium dendrites formation, and to the electrolyte families able to eliminate/control their development. Finally, the most promising research directions will be outlined.",
+      "url": "https://openalex.org/W3004060295",
+      "_adapter": "openalex",
+      "authors": [
+        "Eliana Quartarone",
+        "Piercarlo Mustarelli"
+      ],
+      "venue": "Journal of The Electrochemical Society",
+      "publication_date": "2020",
+      "doi": "10.1149/1945-7111/ab63c4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "battery electrolytes",
+        "lithium batteries",
+        "post-lithium batteries",
+        "quasi-solid-state electrolyte",
+        "solid electrolytes",
+        "lithium dendrite suppression",
+        "lithium-oxygen batteries",
+        "lithium metal anode",
+        "electrochemical stability",
+        "battery safety",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lithium-Metal Growth Kinetics on LLZO Garnet-Type Solid Electrolytes",
+      "snippet": "Lithium-Metal Growth Kinetics on LLZO Garnet-Type Solid Electrolytes",
+      "full_text": null,
+      "url": "https://openalex.org/W2956006083",
+      "_adapter": "openalex",
+      "authors": [
+        "Thorben Krauskopf",
+        "Rabea Dippel",
+        "Hannah Hartmann",
+        "Klaus Peppler",
+        "Boris Mogwitz",
+        "Felix Herrmann Richter",
+        "Wolfgang G. Zeier",
+        "Jürgen Janek"
+      ],
+      "venue": "Joule",
+      "publication_date": "2019",
+      "doi": "10.1016/j.joule.2019.06.013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium metal anode",
+        "LLZO",
+        "garnet solid electrolyte",
+        "lithium penetration",
+        "solid-state batteries",
+        "growth kinetics",
+        "microkinetics",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Advancements in Solid Oxide Fuel Cells"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Solid electrolytes for lithium-sulfur batteries",
+      "snippet": "Solid electrolytes for lithium-sulfur batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-819676-2.00008-6",
+      "_adapter": "crossref",
+      "authors": [
+        "Eleni Temeche",
+        "Richard M. Laine"
+      ],
+      "venue": "Lithium-Sulfur Batteries",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-12-819676-2.00008-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Future prospects for lithium-sulfur batteries: The criticality of solid electrolytes",
+      "snippet": "Future prospects for lithium-sulfur batteries: The criticality of solid electrolytes",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-819676-2.00002-5",
+      "_adapter": "crossref",
+      "authors": [
+        "Patrick Bonnick",
+        "John Muldoon"
+      ],
+      "venue": "Lithium-Sulfur Batteries",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-12-819676-2.00002-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Electrolytes for Lithium-Sulfur Batteries",
+      "snippet": "Electrolytes for Lithium-Sulfur Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003050933-10",
+      "_adapter": "crossref",
+      "authors": [
+        "Maciej Marczewski"
+      ],
+      "venue": "Designing Electrolytes for Lithium-Ion and Post-Lithium Batteries",
+      "publication_date": "2021",
+      "doi": "10.1201/9781003050933-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Synthesis of Fluorine-Doped Lithium Argyrodite Solid Electrolytes for Solid-State Lithium Metal Batteries",
+      "snippet": "Synthesis of Fluorine-Doped Lithium Argyrodite Solid Electrolytes for Solid-State Lithium Metal Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.1c24468.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.1021/acsami.1c24468.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Electrolytes for lithium–sulfur batteries",
+      "snippet": "Electrolytes for lithium–sulfur batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-91934-0.00026-0",
+      "_adapter": "crossref",
+      "authors": [
+        "Dheeraj Kumar Maurya",
+        "Subramania Angaiah"
+      ],
+      "venue": "Lithium-Sulfur Batteries",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-323-91934-0.00026-0",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Deep Eutectic Electrolytes for Lithium-Sulfur Batteries with a Quasi-Solid Mechanism",
+      "snippet": "Electrolytes eutectiques profonds pour les accumulateurs lithium-soufre au mécanisme quasi-solide Les accumulateurs lithium-soufre (Li–S) sont parmi les systèmes de stockage électrochimique à haute densité d'énergie les plus prometteurs, en raison de la capacité spécifique élevée du soufre (1672 mAh g⁻¹) et du son faible, étant un sous-produit du raffinage pétrolier. Cependant, les cellules Li–S traditionnelles, reposant sur la dissolution des polysulfures de lithium (LiPs), présentent plusieurs limitations majeures : effet navette des polysulfures, corrosion de l’anode lithium, cinétique lent",
+      "full_text": "Electrolytes eutectiques profonds pour les accumulateurs lithium-soufre au mécanisme quasi-solide Les accumulateurs lithium-soufre (Li–S) sont parmi les systèmes de stockage électrochimique à haute densité d'énergie les plus prometteurs, en raison de la capacité spécifique élevée du soufre (1672 mAh g⁻¹) et du son faible, étant un sous-produit du raffinage pétrolier. Cependant, les cellules Li–S traditionnelles, reposant sur la dissolution des polysulfures de lithium (LiPs), présentent plusieurs limitations majeures : effet navette des polysulfures, corrosion de l’anode lithium, cinétique lente et, surtout, nécessité de grands volumes d’électrolyte pour dissoudre la matière active. Ce ratio électrolyte/soufre élevé pénalise la densité d'énergie effective, freinant l'industrialisation de cette technologie.Pour remédier à ces contraintes, des recherches récentes s’oriente vers le mécanisme « quasi-solide » (QS), qui vise à limiter la solubilité des polysulfures et à décorréler la conversion du soufre du volume d’électrolyte. Ce comportement a pu être obtenu par nanostructuration de la cathode ou conception d'électrolytes spécifiques (faiblement solvatants, concentrations localement élevées, etc.), mais les mécanismes impliqués restent discutés et la gamme d’électrolytes compatibles demeure restreinte.Dans ce contexte, cette thèse s’intéresse aux électrolytes eutectiques profonds (DEE), formés par un sel de lithium et un donneur d’hydrogène (HBD), comme solution pour promouvoir le conversion QS. Les DEE combinent une sécurité intrinsèque (ininflammabilité, faible volatilité) et des propriétés de solvatation modulables. S’appuyant par une analyse de la littérature sur les accumulateurs Li-ion/Li-métal, une série de DEE à base d’amides et d’urées, formulés avec du LiTFSI, a été sélectionnée et analysée, puis comparée de façon systématique aux électrolytes de référence (conventionnels et peut solvatants). Les tests incluaient la compatibilité avec le lithium métal, la caractérisation physico-chimique, et l’évaluation électrochimique.Les DEE à base de N-méthylacétamide (MAc) se sont révélés les plus prometteurs pour le mécanisme QS, avec une dissolution réduite des LiPs et des profils de décharge à plateau unique. La seconde partie du travail a ainsi porté sur l’effet de la concentration de sel dans ces DEE à base d’amide, afin de comprendre son impact sur la solvatation, la stabilité interfaciale et les mécanismes électrochimiques.En parallèle, la préparation fiable de cathodes Li–S a été restaurée dans le laboratoire. Cette étape s’est avérée essentielle pour garantir la reproductibilité et adapter la cathode à l'évaluation de nouveaux électrolytes. De plus, le développement de cellules souples a été mené, étant plus représentatives des applications réelles que les cellules bouton, et constituant une étape clé vers l’industrialisation de la technologie Li–S. Ces cellules ont servi de plateforme pour des analyses operando UV–Vis et Raman : bien que les résultats restent préliminaires, ils apportent des premiers éléments sur la spéciation du soufre et soulignent à la fois les potentialités et les défis techniques liés à l’utilisation des DEE dans des conditions réalistes.Ce travail positionne ainsi les DEE à base d’amides comme des candidats crédibles pour les accumulateurs Li–S au mécanisme QS. Bien que leur structure s’écarte des critères QS classiques (nombres donneurs élevés), ces électrolytes offrent des environnements de solvatation originaux dont l'optimisation pourrait concilier suppression des LiPS et transport efficace du Li⁺. Cette étude met donc en lumière leur potentiel, tout en confirmant la nécessité d’approfondir la compréhension mécanistique des DEE appliqués à la chimie Li–S.",
+      "url": "https://doi.org/10.70675/c2f510d2zdf28z4f85z991dzffdbe7750542",
+      "_adapter": "crossref",
+      "authors": [
+        "Marius Jenny"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.70675/c2f510d2zdf28z4f85z991dzffdbe7750542",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Taming Polysulfide Shuttle and Lithium Dendrites in Lithium-Sulfur Batteries via All- / Quasi- Solid-State Electrolytes: Recent Progress and Future Prospects\"",
+      "snippet": "Review for \"Taming Polysulfide Shuttle and Lithium Dendrites in Lithium-Sulfur Batteries via All- / Quasi- Solid-State Electrolytes: Recent Progress and Future Prospects\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta06038a/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5ta06038a/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lithium-Metal Batteries Using Sustainable Electrolyte Media and Various Cathode Chemistries",
+      "snippet": "Lithium-metal batteries employing concentrated glyme-based electrolytes and different cathode chemistries are herein evaluated in view of a safe use of the highly energetic alkali-metal anode. Indeed, diethylene-glycol dimethyl-ether (DEGDME) and triethylene-glycol dimethyl-ether (TREGDME) dissolving lithium bis(trifluoromethanesulfonyl)imide (LiTFSI) and lithium nitrate (LiNO3) in concentration approaching the solvents saturation limit are used in lithium batteries employing either a conversion sulfur-tin composite (S:Sn 80:20 w/w) or a Li+ (de-)insertion LiFePO4 cathode. Cyclic voltammetry (",
+      "full_text": "Lithium-metal batteries employing concentrated glyme-based electrolytes and different cathode chemistries are herein evaluated in view of a safe use of the highly energetic alkali-metal anode. Indeed, diethylene-glycol dimethyl-ether (DEGDME) and triethylene-glycol dimethyl-ether (TREGDME) dissolving lithium bis(trifluoromethanesulfonyl)imide (LiTFSI) and lithium nitrate (LiNO3) in concentration approaching the solvents saturation limit are used in lithium batteries employing either a conversion sulfur-tin composite (S:Sn 80:20 w/w) or a Li+ (de-)insertion LiFePO4 cathode. Cyclic voltammetry (CV) and electrochemical impedance spectroscopy (EIS) clearly show the suitability of the concentrated electrolytes in terms of process reversibility and low interphase resistance, particularly upon a favorable activation. Galvanostatic measurements performed in the lithium-sulfur (Li/S) batteries reveal promising capacities at room temperature (25 °C) and a value as high as 1300 mAh gS-1 for DEGDME-based electrolyte at 35 °C. On the other hand, the lithium-LiFePO4 (Li/LFP) cells exhibit satisfactory cycling behavior, in particular when employing an additional reduction step at low voltage cutoff (i.e., 1.2 V) during the first discharge to consolidate the solid electrolyte interphase (SEI). This procedure allows a coulombic efficiency near 100 %, a capacity approaching 160 mAh g-1 and relevant retention particularly for the cell using TREGDME-based electrolyte. Therefore, this work suggests the use of concentrated glyme-based electrolytes, the fine tuning of the operative conditions, and the careful selection of active materials chemistry as significant steps to achieve practical and safe lithium-metal batteries.",
+      "url": "https://arxiv.org/abs/2107.04446v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vittorio Marangon",
+        "Luca Minnetti",
+        "Matteo Adami",
+        "Alberto Barlini",
+        "Jusef Hassoun"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-07-09",
+      "doi": "10.1021/acs.energyfuels.1c00927",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2107.04446v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Stable artificial solid electrolyte interfaces for lithium batteries",
+      "snippet": "A rechargeable lithium metal battery (LMB), which uses metallic lithium at the anode, is among the most promising technologies for next generation electrochemical energy storage devices due to its high energy density, particularly when Li is paired with energetic conversion cathodes such as sulfur, oxygen/air, and carbon dioxide. Practical LMBs in any of these designs remain elusive due to multiple stubborn problems, including parasitic reactions of Li metal with liquid electrolytes, unstable/dendritic electrodeposition at the anode during cell recharge, and chemical reaction of dissolved cath",
+      "full_text": "A rechargeable lithium metal battery (LMB), which uses metallic lithium at the anode, is among the most promising technologies for next generation electrochemical energy storage devices due to its high energy density, particularly when Li is paired with energetic conversion cathodes such as sulfur, oxygen/air, and carbon dioxide. Practical LMBs in any of these designs remain elusive due to multiple stubborn problems, including parasitic reactions of Li metal with liquid electrolytes, unstable/dendritic electrodeposition at the anode during cell recharge, and chemical reaction of dissolved cathode conversion products with the Li anode. The solid electrolyte interface (SEI) formed between lithium metal and liquid electrolytes plays a critical role in all of these processes. We report on the chemistry and interfacial properties of artificial SEI films created by in-situ reaction of a strong Lewis Acid AlI3 additive, Li metal, and aprotic liquid electrolytes. We find that these SEI films impart exceptional interfacial stability to a Li metal anode. We further show that the improvements come from at least three processes: (i) in-situ formation of Li-Al alloy, (ii) formation of a LiI salt layer on Li, and (iii) creation of a stable polymer thin film on the lithium metal anode.",
+      "url": "https://arxiv.org/abs/1604.04200v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lin Ma",
+        "Mun Sek Kim",
+        "Lynden A. Archer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-04-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1604.04200v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glyme-based electrolytes: suitable solutions for next-generation lithium batteries",
+      "snippet": "The concept of green in a battery involves the chemical nature of electrodes and electrolytes as well as the economic sustainability of the cell. Although these aspects are typically discussed separately, they are deeply interconnected: indeed, a new electrolyte can allow the use of different cathodes with higher energy, lower cost or more pronounced environmental compatibility. We focus on alternative class of electrolyte solutions for lithium batteries formed by dissolving LiX salts in glyme solvents, i.e., organic ethers with the molecular formula CH3O[CH2CH2O]nCH3 differing by chain length",
+      "full_text": "The concept of green in a battery involves the chemical nature of electrodes and electrolytes as well as the economic sustainability of the cell. Although these aspects are typically discussed separately, they are deeply interconnected: indeed, a new electrolyte can allow the use of different cathodes with higher energy, lower cost or more pronounced environmental compatibility. We focus on alternative class of electrolyte solutions for lithium batteries formed by dissolving LiX salts in glyme solvents, i.e., organic ethers with the molecular formula CH3O[CH2CH2O]nCH3 differing by chain length. The advantages of these electrolytes are illustrated in terms of flammability, stability, toxicity, environmental compatibility, cell performances and economic impact. A particular light is shed on the stability of these systems, particularly in the polymer state, and in various environments including oxygen, sulfur and high-energy lithium metal. The most relevant studies on the chemical-physical features, the characteristic structures, the favorable properties, and the electrochemical behavior of the glyme-based solutions are discussed, and the most recent technological achievements in terms of cell design and battery performance are described. The use of glyme-based electrolytes in high-energy cells arranged by coupling the lithium-metal anode with conventional insertion cathodes as well as in alternative and new batteries exploiting the Li-S and Li-O2 conversion processes are described in detail. The paragraphs reveal bonuses, including safety, low cost and sustainability, that can be achieved by employing the glyme-based electrolytes with respect to the commercially available ones, in particular taking into account future and alternative applications. Particular relevance is given by the glymes with long chain that reveal a remarkable stability, high safety and very low toxicity.",
+      "url": "https://arxiv.org/abs/2202.04373v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniele Di Lecce",
+        "Vittorio Marangon",
+        "Hun-Gi Jung",
+        "Yoichi Tominaga",
+        "Steve Greenbaum",
+        "Jusef Hassoun"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-02-09",
+      "doi": "10.1039/d1gc03996b",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2202.04373v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Modern Solid Electrolytes for All-Solid-State Batteries: Materials Chemistry, Structure, and Transport",
+      "snippet": "In this review, from crystallographic symmetry to amorphous local polyhedra arrangement and combinations, we examine inorganic solid state electrolytes through the lens of structure property relationships, with oxides, sulfides, and halides representing three major framework chemistries. Halide solid electrolytes and their derivatives, including mixed anion halides and antiperovskite related materials, have expanded this landscape further by introducing new ways to regulate local coordination chemistry, defect populations, and transport active frameworks. Across these families, fast ion conduc",
+      "full_text": "In this review, from crystallographic symmetry to amorphous local polyhedra arrangement and combinations, we examine inorganic solid state electrolytes through the lens of structure property relationships, with oxides, sulfides, and halides representing three major framework chemistries. Halide solid electrolytes and their derivatives, including mixed anion halides and antiperovskite related materials, have expanded this landscape further by introducing new ways to regulate local coordination chemistry, defect populations, and transport active frameworks. Across these families, fast ion conduction depends not simply on composition or crystallographic diffusion pathways, but on the coupled effects of framework topology, site energy distribution, defect chemistry, bottleneck response, and local anion flexibility. Oxides illustrate transport within chemically robust but geometrically constrained frameworks. Sulfides demonstrate that a soft, easily polarizable lattice can broaden the array of low energy migration pathways. Halides occupy an intermediate state, in which the closely packed anion sublattices, an approximately degenerate lithium environment, and mixed anion coordination enable effective transport while simultaneously enhancing oxidation stability and compatibility with cathodes. Building on these comparisons, we argue that long range ion transport is increasingly understood not as motion along a single idealized pathway, but as the macroscopic outcome of statistically connected low barrier local migration events distributed across the structure. We further discuss the experimental and computational approaches required to establish such multiscale structure property relationships and outline future strategies for designing transport active frameworks in which conductivity, stability, and processability are optimized together.",
+      "url": "https://arxiv.org/abs/2604.17380v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Denys Butenko",
+        "Mustafa Khan",
+        "Liusuo Wu",
+        "Jinlong Zhu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.17380v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Defect Engineered Hexagonal-Boron Nitride Enables Ionic Conduction for Lithium Metal Batteries",
+      "snippet": "The practical implementation of lithium-metal anodes has been hindered by uncontrollable dendrite formation and interfacial instability. This study presents a defect-engineering approach of a chemically stable and electrically insulating interfacial layer of hexagonal boron nitride (h-BN) that markedly enhances ionic conductivity through argon ion irradiation. Initially, the electrochemical performance from commercially available, large-area chemical vapor deposition (CVD)-grown h-BN films with industrial-scale argon ion implantation motivated our subsequent detailed investigations using lab-s",
+      "full_text": "The practical implementation of lithium-metal anodes has been hindered by uncontrollable dendrite formation and interfacial instability. This study presents a defect-engineering approach of a chemically stable and electrically insulating interfacial layer of hexagonal boron nitride (h-BN) that markedly enhances ionic conductivity through argon ion irradiation. Initially, the electrochemical performance from commercially available, large-area chemical vapor deposition (CVD)-grown h-BN films with industrial-scale argon ion implantation motivated our subsequent detailed investigations using lab-scale exfoliated single-crystal h-BN flakes. Integration of these exfoliated flakes into a hybrid microfluidic-microelectronic chip provided direct evidence that controlled vacancy defects transform h-BN into an efficient lithium-ion conductor while preserving its intrinsic electrical insulation. Experimental validation confirmed improved lithium-metal anode stability, achieving dendrite-free cycling with Li plating/stripping Coulombic efficiencies exceeding 99.5% about 1000 cycles. Further assemble of irradiated h-BN in lithium-sulfur batteries effectively mitigates the polysulfide shuttle effect, sustaining over 97% specific capacity around 300 cycles. These results establish a robust, scalable interface-engineering route for next-generation lithium-metal batteries that combine high ionic transport with excellent electrical insulation.",
+      "url": "https://arxiv.org/abs/2510.27021v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yecun Wu",
+        "Yan-Kai Tzeng",
+        "Hao Chen",
+        "Kun Xu",
+        "Gangbin Yan",
+        "Takashi Taniguchi",
+        "Kenji Watanabe",
+        "Arun Majumdar",
+        "Yi Cui",
+        "Steven Chu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-10-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2510.27021v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Patchouli alcohol (CID 10955174)",
+      "snippet": "Molecular formula: C15H26O\nMolecular weight: 222.37\nIUPAC name: (1R,3R,6S,7S,8S)-2,2,6,8-tetramethyltricyclo[5.3.1.03,8]undecan-3-ol",
+      "full_text": "Molecular formula: C15H26O\nMolecular weight: 222.37\nIUPAC name: (1R,3R,6S,7S,8S)-2,2,6,8-tetramethyltricyclo[5.3.1.03,8]undecan-3-ol",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10955174",
+      "_adapter": "pubchem",
+      "authors": [
+        "PubChem"
+      ],
+      "venue": "PubChem",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "compound_record",
+      "pubchem_cid": 10955174,
+      "molecular_formula": "C15H26O",
+      "molecular_weight": "222.37",
+      "iupac_name": "(1R,3R,6S,7S,8S)-2,2,6,8-tetramethyltricyclo[5.3.1.03,8]undecan-3-ol",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3891157",
+      "snippet": "CHEMBL3891157. Small molecule; C4H5LiO3; MW 108.02 SMILES: CC(=O)CC(=O)[O-].[Li+]",
+      "full_text": "CHEMBL3891157. Small molecule; C4H5LiO3; MW 108.02 SMILES: CC(=O)CC(=O)[O-].[Li+]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3891157",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3891157",
+      "molecular_formula": "C4H5LiO3",
+      "molecular_weight": "108.02",
+      "canonical_smiles": "CC(=O)CC(=O)[O-].[Li+]",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LITHIUM ION",
+      "snippet": "LITHIUM ION. Small molecule; Li+; MW 6.94 SMILES: [Li+]",
+      "full_text": "LITHIUM ION. Small molecule; Li+; MW 6.94 SMILES: [Li+]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1234004",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1234004",
+      "molecular_formula": "Li+",
+      "molecular_weight": "6.94",
+      "canonical_smiles": "[Li+]",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LITHIUM CITRATE",
+      "snippet": "LITHIUM CITRATE. Small molecule; C6H13Li3O11; MW 281.98; phase 4.0 SMILES: O.O.O.O.O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-].[Li+].[Li+].[Li+]",
+      "full_text": "LITHIUM CITRATE. Small molecule; C6H13Li3O11; MW 281.98; phase 4.0 SMILES: O.O.O.O.O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-].[Li+].[Li+].[Li+]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2103738",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2103738",
+      "molecular_formula": "C6H13Li3O11",
+      "molecular_weight": "281.98",
+      "canonical_smiles": "O.O.O.O.O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-].[Li+].[Li+].[Li+]",
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL4303212",
+      "snippet": "CHEMBL4303212. Small molecule; C6H8Li3O7; MW 212.95 SMILES: O=C(O)CC(O)(CC(=O)O)C(=O)O.[Li].[Li].[Li]",
+      "full_text": "CHEMBL4303212. Small molecule; C6H8Li3O7; MW 212.95 SMILES: O=C(O)CC(O)(CC(=O)O)C(=O)O.[Li].[Li].[Li]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL4303212",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL4303212",
+      "molecular_formula": "C6H8Li3O7",
+      "molecular_weight": "212.95",
+      "canonical_smiles": "O=C(O)CC(O)(CC(=O)O)C(=O)O.[Li].[Li].[Li]",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LITHIUM NARCISTATIN",
+      "snippet": "LITHIUM NARCISTATIN. Small molecule; C14H11LiNO9P; MW 375.15 SMILES: O=C1N[C@@H]2C(=C[C@H](O)[C@H]3OP(=O)([O-])O[C@H]32)c2cc3c(c(O)c21)OCO3.[Li+]",
+      "full_text": "LITHIUM NARCISTATIN. Small molecule; C14H11LiNO9P; MW 375.15 SMILES: O=C1N[C@@H]2C(=C[C@H](O)[C@H]3OP(=O)([O-])O[C@H]32)c2cc3c(c(O)c21)OCO3.[Li+]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL451980",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL451980",
+      "molecular_formula": "C14H11LiNO9P",
+      "molecular_weight": "375.15",
+      "canonical_smiles": "O=C1N[C@@H]2C(=C[C@H](O)[C@H]3OP(=O)([O-])O[C@H]32)c2cc3c(c(O)c21)OCO3.[Li+]",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T16:17:46+0100",
@@ -3051,5 +3986,32 @@
       "hundreds"
     ],
     "captured_at": "2026-12-08T06:40:13Z"
+  },
+  "second": {
+    "query": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+    "head": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+    "source": "term",
+    "facet": [
+      "quickly",
+      "last",
+      "hundreds"
+    ],
+    "long_forms": {},
+    "term": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+    "candidates": [
+      "Battery Modeling and Management",
+      "energy density",
+      "Lithium- and Sodium-Ion Battery Electrodes",
+      "battery commercialization",
+      "lithium dendrite growth",
+      "lithium metal anode",
+      "mechanical engineering applications",
+      "polysulfide shuttle effect",
+      "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+      "sulfur volume expansion",
+      "sustainable energy storage"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:27:58Z"
   }
 }

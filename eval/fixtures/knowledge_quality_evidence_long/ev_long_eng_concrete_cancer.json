@@ -53,6 +53,17 @@
       "crossref": "causes concrete cancer old bridges repair stop returning",
       "arxiv": "causes concrete cancer old bridges repair stop returning",
       "ietf_rfc": "causes concrete cancer old bridges repair stop returning"
+    },
+    "second": {
+      "pubmed": "bridge deck repair stop returning",
+      "cdc": "bridge deck repair stop returning",
+      "clinicaltrials_gov": "bridge deck repair stop returning",
+      "openfda": "bridge deck repair stop returning",
+      "openalex": "bridge deck repair stop returning",
+      "europe_pmc": "bridge deck repair stop returning",
+      "crossref": "bridge deck repair stop returning",
+      "arxiv": "bridge deck repair stop returning",
+      "ietf_rfc": "bridge deck repair stop returning"
     }
   },
   "routes": {
@@ -120,6 +131,29 @@
         "arxiv",
         "openalex"
       ]
+    },
+    "second": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -150,6 +184,17 @@
       "crossref": 5492.3,
       "arxiv": 746.5,
       "ietf_rfc": 686.1
+    },
+    "second": {
+      "pubmed": 320.8,
+      "cdc": 1652.1,
+      "clinicaltrials_gov": 259.7,
+      "openfda": 1118.9,
+      "openalex": 637.6,
+      "europe_pmc": 23034.0,
+      "crossref": 4190.4,
+      "arxiv": 514.2,
+      "ietf_rfc": 659.7
     }
   },
   "adapters_skipped_no_key": {
@@ -163,6 +208,11 @@
       "epo_espacenet"
     ],
     "topic": [
+      "nice",
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "second": [
       "nice",
       "ieee_xplore",
       "epo_espacenet"
@@ -1621,6 +1671,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2180,6 +2236,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -2386,6 +2447,12 @@
           "adapter": "crossref",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -2508,6 +2575,1168 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "National Bridge Inventory (NBI)",
+      "snippet": "The National Bridge Inventory (NBI) tracks the status, location, and structural health of all bridges on public roads in the U.S. Transportation agencies use the NBI to monitor infrastructure health, prioritize repairs and replacements, allocate Federal funding, and ensure public safety through standardized inspections. The links below provide highway bridges for all States in single annual files.  The files are comma separated, and the text qualifier is a single quote.",
+      "full_text": "The National Bridge Inventory (NBI) tracks the status, location, and structural health of all bridges on public roads in the U.S. Transportation agencies use the NBI to monitor infrastructure health, prioritize repairs and replacements, allocate Federal funding, and ensure public safety through standardized inspections. The links below provide highway bridges for all States in single annual files.  The files are comma separated, and the text qualifier is a single quote.",
+      "url": "https://data.cdc.gov/d/uack-gist",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-03",
+      "document_type": "government_publication",
+      "dataset_id": "uack-gist",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Bridge Inventory",
+      "snippet": "The National Bridge Inventory (NBI) tracks the status, location, and structural health of all bridges on public roads in the U.S. Transportation agencies use the NBI to monitor infrastructure health, prioritize repairs and replacements, allocate Federal funding, and ensure public safety through standardized inspections.",
+      "full_text": "The National Bridge Inventory (NBI) tracks the status, location, and structural health of all bridges on public roads in the U.S. Transportation agencies use the NBI to monitor infrastructure health, prioritize repairs and replacements, allocate Federal funding, and ensure public safety through standardized inspections.",
+      "url": "https://data.cdc.gov/d/pced-83j4",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-02",
+      "document_type": "government_publication",
+      "dataset_id": "pced-83j4",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sea Ports",
+      "snippet": "Contains physical information on commercial facilities at the principal U.S. Coastal and Inland Ports. The data consists of listings of port area's waterfront facilities, including information on berthing, cranes, transit sheds, grain elevators, marine repair plants, fleeting areas, and docking and storage facilities. Collection of data is performed on a rotational basis to ensure on-site accuracy at each facility. This dataset contains facilities located in the State of Maryland.",
+      "full_text": "Contains physical information on commercial facilities at the principal U.S. Coastal and Inland Ports. The data consists of listings of port area's waterfront facilities, including information on berthing, cranes, transit sheds, grain elevators, marine repair plants, fleeting areas, and docking and storage facilities. Collection of data is performed on a rotational basis to ensure on-site accuracy at each facility. This dataset contains facilities located in the State of Maryland.",
+      "url": "https://data.cdc.gov/d/ri3i-89wy",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-06-26",
+      "document_type": "government_publication",
+      "dataset_id": "ri3i-89wy",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sandy DOT Master Data",
+      "snippet": "This is a report for all the relevant columns of DOT - The Amount Allocated, Obligated and Paid broken down by federal agency, program, site, rouite, location, county, and municipality. It also includes Description of repair being done.",
+      "full_text": "This is a report for all the relevant columns of DOT - The Amount Allocated, Obligated and Paid broken down by federal agency, program, site, rouite, location, county, and municipality. It also includes Description of repair being done.",
+      "url": "https://data.cdc.gov/d/5ray-pv63",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-10-05",
+      "document_type": "government_publication",
+      "dataset_id": "5ray-pv63",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sea Ports",
+      "snippet": "Contains physical information on commercial facilities at the principal U.S. Coastal and Inland Ports. The data consists of listings of port area's waterfront facilities, including information on berthing, cranes, transit sheds, grain elevators, marine repair plants, fleeting areas, and docking and storage facilities. Collection of data is performed on a rotational basis to ensure on-site accuracy at each facility. This dataset contains facilities located in the State of Maryland.",
+      "full_text": "Contains physical information on commercial facilities at the principal U.S. Coastal and Inland Ports. The data consists of listings of port area's waterfront facilities, including information on berthing, cranes, transit sheds, grain elevators, marine repair plants, fleeting areas, and docking and storage facilities. Collection of data is performed on a rotational basis to ensure on-site accuracy at each facility. This dataset contains facilities located in the State of Maryland.",
+      "url": "https://data.cdc.gov/d/hygw-jrux",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-06-17",
+      "document_type": "government_publication",
+      "dataset_id": "hygw-jrux",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Traffic Control Device Inventory",
+      "snippet": "The New York State Department of Transportation (NYSDOT) traffic control devices data set is a list of all of the traffic devices that are either owned or maintained by NYSDOT. The devices included are of various types such as traffic signals, street lights, beacons, flashers, navigational lights, Intelligent Transportation Systems (ITS), etc.  Devices in the 5 boroughs of New York City are not owned or maintained by NYSDOT and therefore not represented in this dataset",
+      "full_text": "The New York State Department of Transportation (NYSDOT) traffic control devices data set is a list of all of the traffic devices that are either owned or maintained by NYSDOT. The devices included are of various types such as traffic signals, street lights, beacons, flashers, navigational lights, Intelligent Transportation Systems (ITS), etc.  Devices in the 5 boroughs of New York City are not owned or maintained by NYSDOT and therefore not represented in this dataset",
+      "url": "https://data.cdc.gov/d/8fht-3ajj",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-04-16",
+      "document_type": "government_publication",
+      "dataset_id": "8fht-3ajj",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Uniform Code Annual Report Submissions: Beginning 2007",
+      "snippet": "The Division of Building Standards and Codes (BSC) administers the mandatory statewide Uniform Fire Prevention and Building Code (Uniform Code) and State Energy Conservation Construction Code (Energy Code).  The Division provides technical assistance, administers variances, delivers educational courses, oversees the enforcement practices of local governments and serves as secretariat to the State Fire Prevention and Building Code Council.  The Division program was created by Chapter 707 of the Laws of 1981.  The New York Legislature enacted Article 18 of the Executive Law, directing the formul",
+      "full_text": "The Division of Building Standards and Codes (BSC) administers the mandatory statewide Uniform Fire Prevention and Building Code (Uniform Code) and State Energy Conservation Construction Code (Energy Code).  The Division provides technical assistance, administers variances, delivers educational courses, oversees the enforcement practices of local governments and serves as secretariat to the State Fire Prevention and Building Code Council.  The Division program was created by Chapter 707 of the Laws of 1981.  The New York Legislature enacted Article 18 of the Executive Law, directing the formulation of a Uniform Fire Prevention and Building Code (Uniform Code).  The Uniform Code is designed to cover new construction, building rehabilitation, fire safety, and housing maintenance. \n\nThis dataset provides annually reported data on administration and enforcement of the Uniform Code in each local government jurisdiction pursuant to 19 NYCRR 1203.",
+      "url": "https://data.cdc.gov/d/kpkx-452i",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-10-01",
+      "document_type": "government_publication",
+      "dataset_id": "kpkx-452i",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alternative Fuel Stations in New York",
+      "snippet": "Go to https://afdc.energy.gov/stations/#/find/nearest to access the full database of alternative fuel station locations nationwide, collected and maintained by the U.S. Department of Energy National Renewable Energy Laboratory.  A station appears as one point in the data and on the map, regardless of the number of fuel dispensers or charging outlets at that location.  For EV charging stations for example, the data includes the number of number of charging ports available at the specific station.\n\nThe New York State Energy Research and Development Authority (NYSERDA) offers objective informatio",
+      "full_text": "Go to https://afdc.energy.gov/stations/#/find/nearest to access the full database of alternative fuel station locations nationwide, collected and maintained by the U.S. Department of Energy National Renewable Energy Laboratory.  A station appears as one point in the data and on the map, regardless of the number of fuel dispensers or charging outlets at that location.  For EV charging stations for example, the data includes the number of number of charging ports available at the specific station.\n\nThe New York State Energy Research and Development Authority (NYSERDA) offers objective information and analysis, innovative programs, technical expertise, and support to help New Yorkers increase energy efficiency, save money, use renewable energy, and reduce reliance on fossil fuels. To learn more about NYSERDA’s programs, visit https://nyserda.ny.gov or follow us on X, Facebook, YouTube, or Instagram.",
+      "url": "https://data.cdc.gov/d/bpkx-gmh7",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-07",
+      "document_type": "government_publication",
+      "dataset_id": "bpkx-gmh7",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Control and Repair of Bridge Deck Cracking",
+      "snippet": "Cracking of bridge decks poses a significant threat to the lifespan of our nation’s bridges. Cracking has been shown to occur in various climates and geographical areas and can be seen on various types of superstructures. Often these cracks appear before or shortly after opening the bridge to live loads. Cracks in the deck create a path for water and deicing salts to reach the steel, often leading to corrosion of the reinforcement, greatly reducing the durability of the deck. Measures must be taken during design and construction to control bridge deck cracking and prolong the lifespan of bridg",
+      "full_text": "Cracking of bridge decks poses a significant threat to the lifespan of our nation’s bridges. Cracking has been shown to occur in various climates and geographical areas and can be seen on various types of superstructures. Often these cracks appear before or shortly after opening the bridge to live loads. Cracks in the deck create a path for water and deicing salts to reach the steel, often leading to corrosion of the reinforcement, greatly reducing the durability of the deck. Measures must be taken during design and construction to control bridge deck cracking and prolong the lifespan of bridges. In addition, there is a need to develop effective methods to repair cracks in existing bridge decks. This project consisted of four phases of research to investigate methods to control and repair deck cracking. The first phase of the study was a field investigation of a new bridge that is experiencing significant deck cracking. The second phase was an evaluation of previous recommendations regarding curing and concrete mix design and their effect on the control of deck cracking. The third phase of the study evaluated the effectiveness of a variety of commercially available crack repair products. The fourth phase evaluated the influence of the design and layout of the deck reinforcement in controlling crack widths. Based on the findings of this study, inadequate deck reinforcement and poor construction practices, particularly deck casting during poor weather conditions, were identified as major causes of bridge deck cracking for the structure investigated. Recommendations are provided for the design and construction of new bridge decks as well as for the repair of existing bridge decks. In particular, a minimum 7 day minimum wet cure is recommended along with alterations to the concrete mix to reduce bridge deck cracking through the reduction of concrete shrinkage. Recommendations are also provided regarding the amount of reinforcement required to optimally control crack widths and improve the durability of bridge decks. Finally, guidance is provided regarding both the selection and application of deck repair materials.",
+      "url": "https://openalex.org/W1490954348",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert Frosch",
+        "Sergio Gutierrez",
+        "Jacob Hoffman"
+      ],
+      "venue": "Purdue e-Pubs (Purdue University System)",
+      "publication_date": "2011",
+      "doi": "10.5703/1288284314267",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bridge deck cracking",
+        "crack control",
+        "crack repair",
+        "concrete shrinkage",
+        "water curing",
+        "concrete mix design",
+        "crack width",
+        "reinforcement corrosion",
+        "bridge durability",
+        "Civil and Structural Engineering Research",
+        "Concrete Properties and Behavior",
+        "Structural Engineering and Materials Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Damage detection and repair methods for GFRP bridge decks.",
+      "snippet": "BDK75 977-17",
+      "full_text": "BDK75 977-17",
+      "url": "https://openalex.org/W7233656161",
+      "_adapter": "openalex",
+      "authors": [
+        "H. R. (Trey) Hamilton",
+        "Jeff R. Brown",
+        "Rafael Asencio",
+        "Terra Fox",
+        "Philip Hallam",
+        "University of Florida. Dept. of Civil and Coastal Engineering"
+      ],
+      "venue": "ROSA P",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "damage detection",
+        "repair strategies",
+        "glass fiber",
+        "composite bridge deck",
+        "structural health monitoring",
+        "Structural Behavior of Reinforced Concrete",
+        "Mechanical Behavior of Composites",
+        "Structural Health Monitoring Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cracking in Concrete Bridge Decks",
+      "snippet": "The causes of cracking in concrete bridge decks are investigated, and procedures are recommended to alleviate the problem. Forty continuous steel girder bridges, thirty-seven composite and three noncomposite, from northeast Kansas (KDOT District I) are evaluated. Field surveys conducted to document cracking patterns and to determine the crack density of each bridge are described. Information collected from construction documents, field books, and weather data logs is presented and compared to the observed levels of cracking to identify correlations between cracking and the variables studied. T",
+      "full_text": "The causes of cracking in concrete bridge decks are investigated, and procedures are recommended to alleviate the problem. Forty continuous steel girder bridges, thirty-seven composite and three noncomposite, from northeast Kansas (KDOT District I) are evaluated. Field surveys conducted to document cracking patterns and to determine the crack density of each bridge are described. Information collected from construction documents, field books, and weather data logs is presented and compared to the observed levels of cracking to identify correlations between cracking and the variables studied. Thirty-one variables are considered. These include material properties, site conditions, construction procedures, and design specifications, as well as age and traffic volume. Based on the research reported herein, cracking in monolithic bridge decks increases with increasing values of concrete slump, percent volume of water and cement, water content, cement content, and compressive strength, and decreasing values of air content (especially below 6.0% ). Bridge deck overlays placed with zero slump concrete exhibit consistently high levels of cracking. Cracking in overlays also increases as placement lengths increase. High maximum air temperatures and large changes in air temperature on the day of casting aggravate cracking in monolithic bridge decks. High average air temperatures and large changes in air temperature similarly aggravate cracking in bridge deck overlays. Both monolithic and two-layer bridges with fixed-ended girders exhibit increased cracking near the abutments compared to those with pin-ended girders.",
+      "url": "https://openalex.org/W562794537",
+      "_adapter": "openalex",
+      "authors": [
+        "Tony R. Schmitt",
+        "David Darwin"
+      ],
+      "venue": "KU ScholarWorks (The University of Kansas)",
+      "publication_date": "1995",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bridge deck overlays",
+        "concrete slump",
+        "water-cement ratio",
+        "cement content",
+        "air content",
+        "compressive strength",
+        "ambient temperature effects",
+        "crack density",
+        "Civil and Structural Engineering Research",
+        "Concrete Properties and Behavior",
+        "Structural Engineering and Materials Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Rapid repair of bridge beams and decks with prefabricated FRP panels",
+      "snippet": "Typical repair techniques for bridge girders and decks are often time-consuming and require long periods of traffic control that add significantly to the project cost. In some projects, where the bridge is crossing a body of water, the low headroom below the bridge can make these repairs even more challenging. The introduction of Fiber Reinforced Polymer (FRP) products in recent years has shortened repair times in many cases. However, even when conventional FRP products are used, repairs can still be time-consuming and difficult. This paper presents a recent type of FRP laminate developed by t",
+      "full_text": "Typical repair techniques for bridge girders and decks are often time-consuming and require long periods of traffic control that add significantly to the project cost. In some projects, where the bridge is crossing a body of water, the low headroom below the bridge can make these repairs even more challenging. The introduction of Fiber Reinforced Polymer (FRP) products in recent years has shortened repair times in many cases. However, even when conventional FRP products are used, repairs can still be time-consuming and difficult. This paper presents a recent type of FRP laminate developed by the author. These laminates consist of flat panels, typically 900mm wide by any length. The laminates are flat on one face but have protruding T profiles on the other face. That face is also grit-coated for improved bonding to concrete. These panels can be cut to desired width and length and connected to the bottom and sides of a beam or slab, creating an annular space between the panels and the host structure. The annular spaced is filled with non-shrink grout or concrete. The T profiles act as reinforcing bars that are permanently attached to the panel, making the panel behave as a stay-place-form that includes reinforcing bars. In most cases, the tensile strength of the flat panel and the T profiles add sufficient strength to eliminate the need for any additional reinforcing bars. The panels are non-corroding, ensuring a long service life for the repaired structure. Moreover, the panels act as an impervious barrier, keeping moisture and oxygen away and significantly reducing the corrosion rate of the host structure. The repairs are ideal for projects with limited access or when long delays in traffic are deemed unacceptable. A case study using a similar solution at the Port of Galveston will also be presented.",
+      "url": "https://openalex.org/W4402479806",
+      "_adapter": "openalex",
+      "authors": [
+        "M. Ehsani"
+      ],
+      "venue": "CRC Press eBooks",
+      "publication_date": "2024",
+      "doi": "10.1201/9781003483755-474",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bridge repair",
+        "fiber-reinforced polymer laminates",
+        "bridge girders",
+        "bridge deck",
+        "corrosion protection",
+        "traffic disruption reduction",
+        "Structural Behavior of Reinforced Concrete",
+        "Civil and Structural Engineering Research",
+        "Structural Engineering and Materials Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Development of an autonomous bridge deck inspection robotic system",
+      "snippet": "The threat to safety of aging bridges has been recognized as a critical concern to the general public due to the poor condition of many bridges in the United States. Currently, the bridge inspection is conducted manually, and it is not efficient to identify bridge condition deterioration in order to facilitate implementation of appropriate maintenance or rehabilitation procedures. In this paper, we report a new development of the autonomous mobile robotic system for bridge deck inspection and evaluation. The robot is integrated with several nondestructive evaluation (NDE) sensors and a navigat",
+      "full_text": "The threat to safety of aging bridges has been recognized as a critical concern to the general public due to the poor condition of many bridges in the United States. Currently, the bridge inspection is conducted manually, and it is not efficient to identify bridge condition deterioration in order to facilitate implementation of appropriate maintenance or rehabilitation procedures. In this paper, we report a new development of the autonomous mobile robotic system for bridge deck inspection and evaluation. The robot is integrated with several nondestructive evaluation (NDE) sensors and a navigation control algorithm to allow it to accurately and autonomously maneuver on the bridge deck to collect visual images and conduct NDE measurements. The developed robotic system can reduce the cost and time of the bridge deck data collection and inspection. For efficient bridge deck monitoring, the crack detection algorithm to build the deck crack map is presented in detail. The impact‐echo (IE), ultrasonic surface waves (USW), and electrical resistivity (ER) data collected by the robot are analyzed to generate the delamination, concrete elastic modulus, corrosion maps of the bridge deck, respectively. The presented robotic system has been successfully deployed to inspect numerous bridges in more than ten different states in the United States.",
+      "url": "https://openalex.org/W2607589938",
+      "_adapter": "openalex",
+      "authors": [
+        "Hung Manh La",
+        "Nenad Gucunski",
+        "Kristin Dana",
+        "Seong‐Hoon Kee"
+      ],
+      "venue": "Journal of Field Robotics",
+      "publication_date": "2017",
+      "doi": "10.1002/rob.21725",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bridge deck inspection",
+        "autonomous mobile robots",
+        "non-destructive testing",
+        "crack detection",
+        "impact echo",
+        "ultrasonic surface waves",
+        "electrical resistivity",
+        "delamination",
+        "concrete modulus of elasticity",
+        "corrosion mapping",
+        "aging bridges",
+        "bridge condition assessment",
+        "Infrastructure Maintenance and Monitoring",
+        "Structural Engineering and Materials Analysis",
+        "Structural Health Monitoring Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Illzach Bridge: Innovative Repair of Orthotropic Deck Using Ultra-High-Performance Fibre-Reinforced Concrete—Return After 5 Years",
+      "snippet": "Built in 1970, the Illzach bridge is located near Mulhouse in eastern France. It is a single 106 m span bridge carrying two traffic lanes, with two lateral steel trusses and an orthotropic slab with transverse cross-beams. After the detection of numerous cracks in the deck welds in 2009, a repair solution, based on the replacement of the asphalt layer by a thin slab of ultra-high-performance fibre-reinforced concrete (UHPFRC), with local connection to the orthotropic steel deck, was adopted. The strengthening technique, called Orthodalle®, was designed as a result of the Orthoplus national res",
+      "full_text": "Built in 1970, the Illzach bridge is located near Mulhouse in eastern France. It is a single 106 m span bridge carrying two traffic lanes, with two lateral steel trusses and an orthotropic slab with transverse cross-beams. After the detection of numerous cracks in the deck welds in 2009, a repair solution, based on the replacement of the asphalt layer by a thin slab of ultra-high-performance fibre-reinforced concrete (UHPFRC), with local connection to the orthotropic steel deck, was adopted. The strengthening technique, called Orthodalle®, was designed as a result of the Orthoplus national research project (2007–2011) and the works were performed during summer 2011. After introducing the bridge and its problems, this paper presents the design, implementation, monitoring and tests of this innovative repair solution. In the following parts, the paper describes the numerous monitoring and testing operations conducted during the 5 years after the repair, and the calculations made for the bridge. The studies and monitoring show that using the UHPFRC slab to repair the orthotropic steel deck plate has stopped the cracking.",
+      "url": "https://openalex.org/W2970119146",
+      "_adapter": "openalex",
+      "authors": [
+        "Damien Champenoy",
+        "Grégory Généreux",
+        "Ziad Hajar",
+        "Alain Simon",
+        "Sébastien Fyon"
+      ],
+      "venue": "Structural Engineering International",
+      "publication_date": "2019",
+      "doi": "10.1080/10168664.2019.1646109",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "orthotropic steel deck",
+        "ultra-high performance fiber-reinforced concrete",
+        "bridge repair",
+        "steel truss bridge",
+        "crack prevention",
+        "long-term monitoring",
+        "bridge strengthening",
+        "Innovative concrete reinforcement materials",
+        "Structural Engineering and Materials Analysis",
+        "Structural Behavior of Reinforced Concrete"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Evaluation of an earth heated bridge deck.",
+      "snippet": "DTFH61-80-C-00053",
+      "full_text": "DTFH61-80-C-00053",
+      "url": "https://openalex.org/W2885635957",
+      "_adapter": "openalex",
+      "authors": [
+        "John E. Nydahl",
+        "Kynric M. Pell",
+        "Ronald Demos Lee",
+        "John T. Sackos"
+      ],
+      "venue": "ROSA P",
+      "publication_date": "1984",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "thermal insulation",
+        "Geothermal Energy Systems and Applications",
+        "Geotechnical and construction materials studies",
+        "Civil and Structural Engineering Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ruptures as Imagined and Theorized: Symbolic Resources for Dealing With the Unexpected.",
+      "snippet": "What is the relationship between our theories of rupture (which view it as a basis for learning and development) and narratives of rupture (myths, novels, films, etc.)? On the one hand there are striking convergences. Both entail a variant of the following sequence: steady state, breach, crisis, and resolution or transformation. But, on the other hand, there are important differences. Narratives are multi-functional: they allow us to approach our fears, be entertained, pre-imagine crises, and they can become symbolic resources within crises, helping us to navigate ruptures. We argue that, rath",
+      "full_text": "What is the relationship between our theories of rupture (which view it as a basis for learning and development) and narratives of rupture (myths, novels, films, etc.)? On the one hand there are striking convergences. Both entail a variant of the following sequence: steady state, breach, crisis, and resolution or transformation. But, on the other hand, there are important differences. Narratives are multi-functional: they allow us to approach our fears, be entertained, pre-imagine crises, and they can become symbolic resources within crises, helping us to navigate ruptures. We argue that, rather than being mirrors of rupture, narratives of rupture are help us to navigate ruptures. This is formalized in model that shows how narratives enable us to pre-imagine ruptures, identify the early warning signs of a rupture, support our problem-solving, and subsequently narrate our rupture experiences. The model emphasizes the limits of narratives as symbolic resources within ruptures. Narrative guidance can fail, canalizing and constraining semiotic mediation in unhelpful ways. Due to inherent limitations of narratives as resources for ruptures, we propose that narratives also often provide meta-cultural guidance to ignore cultural guidance.",
+      "url": "https://doi.org/10.1007/s12124-025-09966-9",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Gillespie A",
+        "Zittoun T"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-12-10",
+      "doi": "10.1007/s12124-025-09966-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41369827",
+      "subject_terms": [
+        "Theory",
+        "Rupture",
+        "Narrative",
+        "Crisis",
+        "Symbolic Resources",
+        "Humans",
+        "Narration",
+        "Imagination"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tripping over my EGO: how a starving cell taught me to survive",
+      "snippet": "Tripping over my EGO: how a starving cell taught me to survive",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13248869",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Trehalose metabolism",
+        "Growth Control",
+        "Nutrient Sensing",
+        "Torc1",
+        "Rim15",
+        "Ego Complex",
+        "Rag Gtpase",
+        "Cellular Quiescence",
+        "Vacuole Saccharomyces Cerevisiae"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Developing a resilience assessment model for critical infrastructures: The case of port in tackling the impacts posed by the Covid-19 pandemic.",
+      "snippet": "Developing a resilience assessment model for critical infrastructures: The case of port in tackling the impacts posed by the Covid-19 pandemic.",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.ocecoaman.2022.106240",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Panahi R",
+        "Sadeghi Gargari N",
+        "Lau YY",
+        "Ng AKY"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2022-06-20",
+      "doi": "10.1016/j.ocecoaman.2022.106240",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "35757816",
+      "subject_terms": [
+        "Covid-19, Coronavirus",
+        "Bbn, Bayesian Belief Network",
+        "Infrastructure, Infrastructure",
+        "Port, Port",
+        "Resilience, Resilience"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "JAK-Inhibitors Beyond the Label: Emerging Applications in Dermatology.",
+      "snippet": "<i>Background and Objectives:</i> Oral Janus kinase (JAK) inhibitors have become an important therapeutic class in dermatology, with approved indications including atopic dermatitis and alopecia areata. Owing to their broad immunomodulatory effects and rapid onset of action, these agents are increasingly used off label for a variety of inflammatory skin disorders that are often refractory to standard therapies. The objective of this review was to provide a comprehensive overview of the published literature on the off-label dermatologic use of oral JAK inhibitors, summarizing clinical outcomes,",
+      "full_text": "<i>Background and Objectives:</i> Oral Janus kinase (JAK) inhibitors have become an important therapeutic class in dermatology, with approved indications including atopic dermatitis and alopecia areata. Owing to their broad immunomodulatory effects and rapid onset of action, these agents are increasingly used off label for a variety of inflammatory skin disorders that are often refractory to standard therapies. The objective of this review was to provide a comprehensive overview of the published literature on the off-label dermatologic use of oral JAK inhibitors, summarizing clinical outcomes, safety profiles and treatment durations reported in real-world settings. <i>Materials and Methods:</i> A literature search was conducted in PubMed to identify case reports and case series describing off-label dermatologic use of baricitinib, abrocitinib, upadacitinib, and ritlecitinib. Extracted data included authorship and year, article type, treatment regimen, treatment duration and follow-up, prior systemic therapies, clinical outcomes, and reported adverse events. <i>Results:</i> A total of 136 articles were included, comprising 45 articles on abrocitinib (63 patients), 55 on upadacitinib (94 patients), 35 on baricitinib (45 patients), and 2 on ritlecitinib (2 patients). Across a wide spectrum of dermatological conditions, oral JAK inhibitors showed consistent clinical efficacy. Responses were frequently rapid and disease control was often maintained over several months of treatment. In many cases, dose reduction or treatment discontinuation did not lead to immediate relapse. Overall tolerability was favorable, with adverse events reported in a minority of patients and predominantly described as mild and transient. <i>Conclusions:</i> Although our data is limited to case-based literature, this review highlights the broad off-label therapeutic potential of oral JAK inhibitors in dermatology. Their rapid onset of action, sustained clinical responses, frequent maintenance of remission after dose tapering or discontinuation and generally acceptable safety profile support their consideration as treatment options in selected patients.",
+      "url": "https://doi.org/10.3390/medicina62010190",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Foggi G",
+        "D'Oria F",
+        "Falcidia C",
+        "Bianco M",
+        "Ibba L",
+        "Narcisi A",
+        "Costanzo A",
+        "Gargiulo L"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-16",
+      "doi": "10.3390/medicina62010190",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41597476",
+      "subject_terms": [
+        "Baricitinib",
+        "Upadacitinib",
+        "Jak-inhibitors",
+        "Abrocitinib",
+        "Ritlecitinib",
+        "Humans",
+        "Dermatitis, Atopic",
+        "Skin Diseases",
+        "Alopecia Areata",
+        "Benzamides",
+        "Sulfonamides",
+        "Nitriles",
+        "Azetidines",
+        "Pyrazoles",
+        "Pyrimidines",
+        "Purines"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Welfare of small ruminants during transport.",
+      "snippet": "In the framework of its Farm to Fork Strategy, the Commission is undertaking a comprehensive evaluation of animal welfare legislation. The present Opinion deals with the protection of small ruminants (sheep and goats) during transport. The main focus is on welfare of sheep during transport by road but other means of transport and concerns for welfare of goats during transport are also covered. Current practices related to transport of sheep during the different stages (preparation, loading and unloading, transit and journey breaks) are described. Overall, 11 welfare consequences were identifie",
+      "full_text": "In the framework of its Farm to Fork Strategy, the Commission is undertaking a comprehensive evaluation of animal welfare legislation. The present Opinion deals with the protection of small ruminants (sheep and goats) during transport. The main focus is on welfare of sheep during transport by road but other means of transport and concerns for welfare of goats during transport are also covered. Current practices related to transport of sheep during the different stages (preparation, loading and unloading, transit and journey breaks) are described. Overall, 11 welfare consequences were identified as being highly relevant for the welfare of sheep during transport based on severity, duration and frequency of occurrence: group stress, handling stress, heat stress, injuries, motion stress, predation stress, prolonged hunger, prolonged thirst, restriction of movement, resting problems and sensory overstimulation. These welfare consequences and their animal-based measures are described. A wide variety of hazards, mainly relating to inappropriate or aggressive handling of animals, structural deficiencies of vehicles and facilities, unfavourable microclimatic and environmental conditions and poor husbandry practices, leading to these welfare consequences were identified. The Opinion contains general and specific conclusions in relation to the different stages of transport. Recommendations to prevent hazards and to correct or mitigate welfare consequences have been developed. Recommendations were also developed to define quantitative thresholds for microclimatic conditions within the means of transport and spatial thresholds (minimum space allowance). The development of welfare consequences over time were assessed in relation to maximum journey time. The Opinion covers specific animal transport scenarios identified by the European Commission relating to the export of sheep by livestock vessels, export of sheep by road, roll-on-roll-off vessels and 'special health status animals', and lists welfare concerns associated with these.",
+      "url": "https://doi.org/10.2903/j.efsa.2022.7404",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Nielsen SS",
+        "Alvarez J",
+        "Bicout DJ",
+        "Calistri P",
+        "Canali E",
+        "Drewe JA",
+        "Garin-Bastuji B",
+        "Gonzales Rojas JL",
+        "Gortázar Schmidt C",
+        "Michel V",
+        "Miranda Chueca MÁ",
+        "Padalino B",
+        "Pasquali P",
+        "Roberts HC",
+        "Spoolder H",
+        "Stahl K",
+        "Velarde A",
+        "Viltrop A",
+        "Winckler C",
+        "Earley B",
+        "Edwards S",
+        "Faucitano L",
+        "Marti S",
+        "Miranda de La Lama GC",
+        "Nanni Costa L",
+        "Thomsen PT",
+        "Ashe S",
+        "Mur L",
+        "Van der Stede Y",
+        "Herskin M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2022-09-07",
+      "doi": "10.2903/j.efsa.2022.7404",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "36092764",
+      "subject_terms": [
+        "Sheep",
+        "Transport",
+        "Goats",
+        "Hazards",
+        "Small Ruminants",
+        "Animal Welfare Assessment",
+        "Quantitative Thresholds",
+        "Animal‐based Measures",
+        "Farm To Fork Strategy",
+        "Welfare Consequences"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Maintenance Resource Management for Technical Operations",
+      "snippet": "Maintenance Resource Management for Technical Operations",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/7150112",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2019-01-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Interpersonal Trust",
+        "Safety Culture",
+        "Return-on-investment",
+        "Safety Management System",
+        "Dirty Dozen",
+        "Maintenance Resource Management",
+        "Event Analysis Tools",
+        "Aviation Safety Action Programs"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Supplement.",
+      "snippet": "Supplement.",
+      "full_text": null,
+      "url": "https://doi.org/10.4085/1938-162x-58.6s.s-1",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2023-06-13",
+      "doi": "10.4085/1938-162x-58.6s.s-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "40827134",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Abstracts from the 57th European Society of Human Genetics (ESHG) Conference: Hybrid Posters",
+      "snippet": "Abstracts from the 57th European Society of Human Genetics (ESHG) Conference: Hybrid Posters",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/11627200",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2024-11-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Case 16 Deck repair",
+      "snippet": "Case 16 Deck repair",
+      "full_text": null,
+      "url": "https://doi.org/10.1680/cbsar.36031.0016",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Concrete Bridge Strengthening and Repair",
+      "publication_date": "2009",
+      "doi": "10.1680/cbsar.36031.0016",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Rapid bridge deck joint repair investigation - Phase III",
+      "snippet": "Rapid bridge deck joint repair investigation - Phase III",
+      "full_text": null,
+      "url": "https://doi.org/10.31274/etd-180810-6050",
+      "_adapter": "crossref",
+      "authors": [
+        "David Andres Morandeira-Alonso"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.31274/etd-180810-6050",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Case 18 Opening deck joint",
+      "snippet": "Case 18 Opening deck joint",
+      "full_text": null,
+      "url": "https://doi.org/10.1680/cbsar.36031.0018",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Concrete Bridge Strengthening and Repair",
+      "publication_date": "2009",
+      "doi": "10.1680/cbsar.36031.0018",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Case 19 Dropped deck bearing",
+      "snippet": "Case 19 Dropped deck bearing",
+      "full_text": null,
+      "url": "https://doi.org/10.1680/cbsar.36031.0019",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Concrete Bridge Strengthening and Repair",
+      "publication_date": "2009",
+      "doi": "10.1680/cbsar.36031.0019",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Delay Calculation for Undercapacity Flow at a Typical Signalized Work Zone for Bridge Deck Repair Work",
+      "snippet": "Delay Calculation for Undercapacity Flow at a Typical Signalized Work Zone for Bridge Deck Repair Work",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-802069-2.00008-8",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Highway Bridge Maintenance Planning and Scheduling",
+      "publication_date": "2016",
+      "doi": "10.1016/b978-0-12-802069-2.00008-8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessment of Bridge Deck Repairs by a Non-Destructive Technique",
+      "snippet": "Assessment of Bridge Deck Repairs by a Non-Destructive Technique",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-2153-5_17",
+      "_adapter": "crossref",
+      "authors": [
+        "A. G. Davis",
+        "B. H. E. Hertlein"
+      ],
+      "venue": "Bridge Evaluation, Repair and Rehabilitation",
+      "publication_date": "1990",
+      "doi": "10.1007/978-94-009-2153-5_17",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Development of An Autonomous Bridge Deck Inspection Robotic System",
+      "snippet": "The threat to safety of aging bridges has been recognized as a critical concern to the general public due to the poor condition of many bridges in the U.S. Currently, the bridge inspection is conducted manually, and it is not efficient to identify bridge condition deterioration in order to facilitate implementation of appropriate maintenance or rehabilitation procedures. In this paper, we report a new development of the autonomous mobile robotic system for bridge deck inspection and evaluation. The robot is integrated with several nondestructive evaluation (NDE) sensors and a navigation contro",
+      "full_text": "The threat to safety of aging bridges has been recognized as a critical concern to the general public due to the poor condition of many bridges in the U.S. Currently, the bridge inspection is conducted manually, and it is not efficient to identify bridge condition deterioration in order to facilitate implementation of appropriate maintenance or rehabilitation procedures. In this paper, we report a new development of the autonomous mobile robotic system for bridge deck inspection and evaluation. The robot is integrated with several nondestructive evaluation (NDE) sensors and a navigation control algorithm to allow it to accurately and autonomously maneuver on the bridge deck to collect visual images and conduct NDE measurements. The developed robotic system can reduce the cost and time of the bridge deck data collection and inspection. For efficient bridge deck monitoring, the crack detection algorithm to build the deck crack map is presented in detail. The impact-echo (IE), ultrasonic surface waves (USW) and electrical resistivity (ER) data collected by the robot are analyzed to generate the delamination, concrete elastic modulus, corrosion maps of the bridge deck, respectively. The presented robotic system has been successfully deployed to inspect numerous bridges in more than ten different states in the U.S.",
+      "url": "https://arxiv.org/abs/1704.07400v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hung M. La",
+        "Nenad Gucunski",
+        "Kristin Dana",
+        "Seong-Hoon Kee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-04-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1704.07400v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An orthotropic plate model for decks of suspension bridges",
+      "snippet": "The main purpose of the present paper is to compare two different kinds of approaches in modeling the deck of a suspension bridge: in the first approach we look at the deck as a rectangular plate and in the second one we look at the deck as a beam for vertical deflections and as a rod for torsional deformations. Throughout this paper we will refer to the model corresponding to the second approach as the \\textit{beam-rod model}. In our discussion, we observe that the beam-rod model has more \\textit{degrees of freedom} if compared with the isotropic plate model. For this reason the beam-rod mode",
+      "full_text": "The main purpose of the present paper is to compare two different kinds of approaches in modeling the deck of a suspension bridge: in the first approach we look at the deck as a rectangular plate and in the second one we look at the deck as a beam for vertical deflections and as a rod for torsional deformations. Throughout this paper we will refer to the model corresponding to the second approach as the \\textit{beam-rod model}. In our discussion, we observe that the beam-rod model has more \\textit{degrees of freedom} if compared with the isotropic plate model. For this reason the beam-rod model is supposed to be more appropiate to describe the behavior of the deck of a real suspension bridge. A possible strategy to make the plate model more efficient could be to relax the isotropy condition with a more general condition of orthotropy, which is expected to increase the degrees of freedom in view of the larger number of elastic parameters. In this new setting, a comparison between the two approaches becomes now possible. Basic results are proved for the suggested problem, from existence and uniqueness of solutions to spectral properties. We suggest realistic values for the elastic parameters thus obtaining with both approaches similar responses in the static and dynamic behavior of the deck. This can be considered as a preliminary article since many work has still to be done with the perspective of formulating models for a complete suspension bridge which take into account not only the deck but also the action on it of cables and hangers. With this perspective, a section is devoted to possible future developments.",
+      "url": "https://arxiv.org/abs/2109.07223v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alberto Ferrero"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-09-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2109.07223v4",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exchange, obligation, accountability: Moral orders of technology repair in Kampala, Uganda",
+      "snippet": "This chapter develops the concept of moral orders of repair, defined as the specific norms, rules, values, and expectations that structure and support joint work and exchange in repair worlds and other spheres of collaborative practice. Drawing on ethnographic fieldwork in mobile phone and computing repair markets in Kampala, Uganda, we identify three key dimensions of moral orders: fair exchange, collaboration across hierarchy, and relational accountability. We show how moral orders provide a detailed specification of informal rules gestured as implicit in moral economies, and how these rules",
+      "full_text": "This chapter develops the concept of moral orders of repair, defined as the specific norms, rules, values, and expectations that structure and support joint work and exchange in repair worlds and other spheres of collaborative practice. Drawing on ethnographic fieldwork in mobile phone and computing repair markets in Kampala, Uganda, we identify three key dimensions of moral orders: fair exchange, collaboration across hierarchy, and relational accountability. We show how moral orders provide a detailed specification of informal rules gestured as implicit in moral economies, and how these rules inform the practical and ethical work of repair.",
+      "url": "https://arxiv.org/abs/2604.10279v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Mwesigwa",
+        "Steven J. Jackson"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.10279v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Implicit Recursive Characteristics of STOP",
+      "snippet": "The most important notations of Communicating Sequential Process(CSP) are the process and the prefix (event)$\\rightarrow$(process) operator. While we can formally apply the $\\rightarrow$ operator to define a live process's behavior, the STOP process, which usually resulted from deadlock, starving or livelock, is lack of formal description, defined by most literatures as \"doing nothing but halt\". In this paper, we argue that the STOP process should not be considered as a black box, it should follow the prefix $\\rightarrow$ schema and the same inference rules so that a unified and consistent pro",
+      "full_text": "The most important notations of Communicating Sequential Process(CSP) are the process and the prefix (event)$\\rightarrow$(process) operator. While we can formally apply the $\\rightarrow$ operator to define a live process's behavior, the STOP process, which usually resulted from deadlock, starving or livelock, is lack of formal description, defined by most literatures as \"doing nothing but halt\". In this paper, we argue that the STOP process should not be considered as a black box, it should follow the prefix $\\rightarrow$ schema and the same inference rules so that a unified and consistent process algebra model can be established. In order to achieve this goal, we introduce a special event called \"nil\" that any process can take. This nil event will do nothing meaningful and leave nothing on a process's observable record. With the nil event and its well-defined rules, we can successfully use the $\\rightarrow$ operator to formally describe a process's complete behavior in its whole life circle. More interestingly, we can use prefix $\\rightarrow$ and nil event to fully describe the STOP process's internal behavior and conclude that the STOP's formal equation can be given as simple as STOP$_{αX} = μ$ X. nil $\\rightarrow$ X.",
+      "url": "https://arxiv.org/abs/1908.06601v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mike H. Ji"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-08-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1908.06601v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ASAP-Repair: API-Specific Automated Program Repair Based on API Usage Graphs",
+      "snippet": "Modern software development relies on the reuse of code via Application Programming Interfaces (APIs). Such reuse relieves developers from learning and developing established algorithms and data structures anew, enabling them to focus on their problem at hand. However, there is also the risk of misusing an API due to a lack of understanding or proper documentation. While many techniques target API misuse detection, only limited efforts have been put into automatically repairing API misuses. In this paper, we present our advances on our technique API-Specific Automated Program Repair (ASAP-Repa",
+      "full_text": "Modern software development relies on the reuse of code via Application Programming Interfaces (APIs). Such reuse relieves developers from learning and developing established algorithms and data structures anew, enabling them to focus on their problem at hand. However, there is also the risk of misusing an API due to a lack of understanding or proper documentation. While many techniques target API misuse detection, only limited efforts have been put into automatically repairing API misuses. In this paper, we present our advances on our technique API-Specific Automated Program Repair (ASAP-Repair). ASAP-Repair is intended to fix API misuses based on API Usage Graphs (AUGs) by leveraging API usage templates of state-of-the-art API misuse detectors. We demonstrate that ASAP-Repair is in principle applicable on an established API misuse dataset. Moreover, we discuss next steps and challenges to evolve ASAP-Repair towards a full-fledged Automatic Program Repair (APR) technique.",
+      "url": "https://arxiv.org/abs/2402.07542v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sebastian Nielebock",
+        "Paul Blockhaus",
+        "Jacob Krüger",
+        "Frank Ortmeier"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-12",
+      "doi": "10.1145/3643788.3648011",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.07542v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flutter stability of twin-box bridge decks",
+      "snippet": "The present paper reports on wind tunnel tests and analyses carried out to investigate the effect of the static angle of attack on the aerodynamic stability of a twin-box bridge deck section. It is found that the critical wind speed for onset of flutter increases with increasing positive static angles (nose-up) and that this effect relates mainly to a decrease in the loss of aerodynamic stiffness. A simplified flutter analysis, linking the slope of the static moment coefficient to the increase of flutter stability for increasing positive angles of attack. It is concluded that it is desirable t",
+      "full_text": "The present paper reports on wind tunnel tests and analyses carried out to investigate the effect of the static angle of attack on the aerodynamic stability of a twin-box bridge deck section. It is found that the critical wind speed for onset of flutter increases with increasing positive static angles (nose-up) and that this effect relates mainly to a decrease in the loss of aerodynamic stiffness. A simplified flutter analysis, linking the slope of the static moment coefficient to the increase of flutter stability for increasing positive angles of attack. It is concluded that it is desirable to design twin-box bridge deck sections to have a positive moment coefficient at zero angle of attack and a positive, decreasing moment slope for increasing nose-up angles. With these requirements fulfilled, the present study show that the critical wind speeds for onset of flutter increase with increasing angles, and ensures that the elastically supported deck will always meet the wind at ever increasing angles for increasing wind speeds.",
+      "url": "https://arxiv.org/abs/2410.17097v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Maja Rønne",
+        "Allan Larsen",
+        "Jens H. Walther",
+        "Søren V. Larsen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-10-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2410.17097v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Proof Repair and (Co)algebra Equivalences",
+      "snippet": "Maintaining formal proofs in response to breaking changes in their dependencies is a major challenge of proof engineering. Proof repair is a kind of proof automation that lessens the burden of this challenge by automatically adapting proofs in response to those changes. While proof repair is well understood through an algorithmic lens, it has, until now, been poorly understood through a theoretical lens. We address this gap by giving the first foundational treatment of proof repair, focusing in particular on type-theoretic proof repair in response to changes in datatypes. Our key insight is th",
+      "full_text": "Maintaining formal proofs in response to breaking changes in their dependencies is a major challenge of proof engineering. Proof repair is a kind of proof automation that lessens the burden of this challenge by automatically adapting proofs in response to those changes. While proof repair is well understood through an algorithmic lens, it has, until now, been poorly understood through a theoretical lens. We address this gap by giving the first foundational treatment of proof repair, focusing in particular on type-theoretic proof repair in response to changes in datatypes. Our key insight is that the core component of a proof repair algorithm---a ``configuration''---is exactly an algebra isomorphism. We formalize and prove this insight, answering open questions from prior work. We then take this one step further and show that, by taking the dual of this representation, we obtain proof repair over coinductive types. All of our results are formalized in Agda.",
+      "url": "https://arxiv.org/abs/2610.36669v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "E. G Plante",
+        "Eric Paul",
+        "Cosmo Viola",
+        "G. A. Kavvos",
+        "Talia Ringer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.36669v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:11+0100",
@@ -2527,5 +3756,42 @@
       "returning"
     ],
     "captured_at": "2026-12-08T06:40:57Z"
+  },
+  "second": {
+    "query": "bridge deck repair stop returning",
+    "head": "bridge deck repair",
+    "source": "term",
+    "facet": [
+      "stop",
+      "returning"
+    ],
+    "long_forms": {},
+    "term": "bridge deck repair",
+    "candidates": [
+      "Asphalt Pavement Performance Evaluation",
+      "bridge deck repair",
+      "bridge demolition",
+      "bridge renovation",
+      "Civil and Structural Engineering Research",
+      "compressive strength",
+      "concrete pavement repair",
+      "Construction Engineering and Safety",
+      "construction safety",
+      "elastic modulus",
+      "employee health",
+      "freeze-thaw resistance",
+      "Geotechnical and construction materials studies",
+      "highway bridges",
+      "mass change",
+      "material specifications",
+      "Occupational Health and Safety in Workplaces",
+      "Occupational Health and Safety Research",
+      "occupational safety",
+      "Ohio Department of Transportation",
+      "shrinkage",
+      "ultrasonic pulse velocity"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:28:44Z"
   }
 }

@@ -54,6 +54,16 @@
       "clinicaltrials_gov": "treatments lazy eye work older children adults toddlers",
       "openfda": "treatments lazy eye work older children adults toddlers",
       "europe_pmc": "treatments lazy eye work older children adults toddlers"
+    },
+    "second": {
+      "openalex": "amblyopia work older children",
+      "crossref": "amblyopia work older children",
+      "arxiv": "amblyopia work older children",
+      "pubmed": "amblyopia work older children",
+      "cdc": "amblyopia work older children",
+      "clinicaltrials_gov": "amblyopia work older children",
+      "openfda": "amblyopia work older children",
+      "europe_pmc": "amblyopia work older children"
     }
   },
   "routes": {
@@ -123,6 +133,27 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -155,6 +186,16 @@
       "clinicaltrials_gov": 263.6,
       "openfda": 859.1,
       "europe_pmc": 279.8
+    },
+    "second": {
+      "openalex": 941.7,
+      "crossref": 4246.2,
+      "arxiv": 508.0,
+      "pubmed": 984.6,
+      "cdc": 1356.5,
+      "clinicaltrials_gov": 248.5,
+      "openfda": 862.7,
+      "europe_pmc": 6396.8
     }
   },
   "adapters_skipped_no_key": {
@@ -165,6 +206,9 @@
       "nice"
     ],
     "topic": [
+      "nice"
+    ],
+    "second": [
       "nice"
     ]
   },
@@ -1536,6 +1580,18 @@
           "query": "standalone",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -1846,6 +1902,12 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1923,6 +1985,12 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -2809,6 +2877,11 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -2834,6 +2907,11 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -2861,6 +2939,11 @@
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -2888,6 +2971,11 @@
           "adapter": "crossref",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -3017,6 +3105,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3054,6 +3147,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3082,6 +3180,11 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -3155,6 +3258,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3927,6 +4035,1331 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "A Reconsideration of Amblyopia Screening and Stereopsis",
+      "snippet": "A Reconsideration of Amblyopia Screening and Stereopsis",
+      "full_text": null,
+      "url": "https://openalex.org/W2006068239",
+      "_adapter": "openalex",
+      "authors": [
+        "Kurt Simons",
+        "Robert Reinecke"
+      ],
+      "venue": "American Journal of Ophthalmology",
+      "publication_date": "1974",
+      "doi": "10.1016/s0002-9394(14)76310-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "amblyopia screening",
+        "stereopsis",
+        "prevalence",
+        "preschool children",
+        "children's eye health",
+        "Ophthalmology and Visual Impairment Studies",
+        "Ocular Disorders and Treatments",
+        "Ophthalmology and Eye Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "‘It’s too late’. Is it really? Considerations for amblyopia treatment in older children",
+      "snippet": "In recent years, media coverage has demonstrated instances in which families of children aged 7 and older, newly diagnosed with strabismic and/or anisometropic amblyopia through community eyecare services, were told it was 'too late' for their child to effectively respond to conventional amblyopia treatment (occlusion or atropine penalisation). Formal guidance pertaining to binocular vision anomalies from eyecare professional bodies does not specifically make reference to a child's age, beyond stating the importance of early diagnosis and treatment of strabismus/amblyopia. However, there have ",
+      "full_text": "In recent years, media coverage has demonstrated instances in which families of children aged 7 and older, newly diagnosed with strabismic and/or anisometropic amblyopia through community eyecare services, were told it was 'too late' for their child to effectively respond to conventional amblyopia treatment (occlusion or atropine penalisation). Formal guidance pertaining to binocular vision anomalies from eyecare professional bodies does not specifically make reference to a child's age, beyond stating the importance of early diagnosis and treatment of strabismus/amblyopia. However, there have been many changes in the way we view the recovery period for amblyopia, and it is well demonstrated both within literature and clinical practice that conventional treatment can improve amblyopic eye visual acuity in children beyond the age of 7 years. The occurrence of these media described cases within the community eyecare sphere would suggest it is worthwhile revisiting the literature on the subject of amblyopia treatment in older children (aged 7+ years), to address misconceptions and place in the spotlight current considerations facing clinicians when treating newly diagnosed amblyopia within this age group. This perspective review provides an evidence-based update covering the various considerations associated with treatment of amblyopia in older children, along with recent amblyopia treatment advances that could have an impact on treatment prospects for this patient group. Considerations include the risks, benefits and efficacy of treating newly diagnosed amblyopia in older children, monitoring density of suppression to mitigate intractable diplopia risk, and recent findings regarding binocular treatments for amblyopia.",
+      "url": "https://openalex.org/W2949966498",
+      "_adapter": "openalex",
+      "authors": [
+        "Marianne E. F. Piano",
+        "Anita Jane Simmers"
+      ],
+      "venue": "Therapeutic Advances in Ophthalmology",
+      "publication_date": "2019",
+      "doi": "10.1177/2515841419857379",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "strabismic amblyopia",
+        "anisometropic amblyopia",
+        "older children",
+        "occlusion therapy",
+        "binocular vision therapy",
+        "visual acuity recovery",
+        "Ophthalmology and Visual Impairment Studies",
+        "Visual perception and processing mechanisms",
+        "Ophthalmology and Eye Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amblyopia Prevalence and Risk Factors in Australian Preschool Children",
+      "snippet": "Amblyopia Prevalence and Risk Factors in Australian Preschool Children",
+      "full_text": null,
+      "url": "https://openalex.org/W2032358287",
+      "_adapter": "openalex",
+      "authors": [
+        "Amy Shih-I Pai",
+        "Kathryn Ailsa Rose",
+        "Jody Fay Leone",
+        "Sharimawati H Sharbini",
+        "George Burlutsky",
+        "Rohit Varma",
+        "Tien Yin Wong",
+        "Paul Mitchell"
+      ],
+      "venue": "Ophthalmology",
+      "publication_date": "2011",
+      "doi": "10.1016/j.ophtha.2011.06.024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "prevalence",
+        "risk factors",
+        "preschool children",
+        "hyperopia",
+        "astigmatism",
+        "anisometropia",
+        "strabismus",
+        "visual axis obstruction",
+        "refractive error",
+        "visual acuity",
+        "Ophthalmology and Visual Impairment Studies",
+        "Ocular Disorders and Treatments",
+        "Retinopathy of Prematurity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Rethinking amblyopia 2020",
+      "snippet": "Rethinking amblyopia 2020",
+      "full_text": null,
+      "url": "https://openalex.org/W3082088809",
+      "_adapter": "openalex",
+      "authors": [
+        "Dennis Michael Levi"
+      ],
+      "venue": "Vision Research",
+      "publication_date": "2020",
+      "doi": "10.1016/j.visres.2020.07.014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "amblyopia treatment",
+        "occlusion therapy",
+        "patching",
+        "neuroplasticity",
+        "critical period",
+        "perceptual learning",
+        "video game training",
+        "binocular vision",
+        "stereopsis",
+        "binocular fusion",
+        "interocular inhibition",
+        "adult amblyopia",
+        "Visual perception and processing mechanisms",
+        "Ophthalmology and Visual Impairment Studies",
+        "Reading and Literacy Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Eye–Hand Coordination Skills in Children with and without Amblyopia",
+      "snippet": "PURPOSE: To investigate whether binocular information provides benefits for programming and guidance of reach-to-grasp movements in normal children and whether these eye-hand coordination skills are impaired in children with amblyopia and abnormal binocularity. METHODS: Reach-to-grasp performance of the preferred hand in binocular versus monocular (dominant or nondominant eye occluded) conditions to different objects (two sizes, three locations, and two to three repetitions) was quantified by using a 3D motion-capture system. The participants were 36 children (age, 5-11 years) and 11 adults wh",
+      "full_text": "PURPOSE: To investigate whether binocular information provides benefits for programming and guidance of reach-to-grasp movements in normal children and whether these eye-hand coordination skills are impaired in children with amblyopia and abnormal binocularity. METHODS: Reach-to-grasp performance of the preferred hand in binocular versus monocular (dominant or nondominant eye occluded) conditions to different objects (two sizes, three locations, and two to three repetitions) was quantified by using a 3D motion-capture system. The participants were 36 children (age, 5-11 years) and 11 adults who were normally sighted and 21 children (age, 4-8 years) who had strabismus and/or anisometropia. Movement kinematics and error rates were compared for each viewing condition within and between subject groups. RESULTS: The youngest control subjects used a mainly programmed (ballistic) strategy and collided with the objects more often when viewing with only one eye, while older children progressively incorporated visual feedback to guide their reach and, eventually, their grasp, resulting in binocular advantages for both movement components resembling those of adult performance. Amblyopic children were the worst performers under all viewing conditions, even when using the dominant eye. They spent almost twice as long in the final approach to the objects and made many (1.5-3 times) more errors in reach direction and grip positioning than their normal counterparts, these impairments being most marked in those with the poorest binocularity, regardless of the severity or cause of their amblyopia. CONCLUSIONS: The importance of binocular vision for eye-hand coordination normally increases with age and use of online movement guidance. Restoring binocularity in children with amblyopia may improve their poor hand action control.",
+      "url": "https://openalex.org/W1991114425",
+      "_adapter": "openalex",
+      "authors": [
+        "Catherine Suttle",
+        "Dean R. Melmoth",
+        "Alison L. Finlay",
+        "John J. Sloper",
+        "Simon Grant"
+      ],
+      "venue": "Investigative Ophthalmology & Visual Science",
+      "publication_date": "2011",
+      "doi": "10.1167/iovs.10-6341",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "eye-hand coordination",
+        "reach-to-grasp",
+        "binocular vision",
+        "strabismus",
+        "anisometropia",
+        "movement kinematics",
+        "visual feedback",
+        "children",
+        "Ophthalmology and Visual Impairment Studies",
+        "Visual perception and processing mechanisms",
+        "Motor Control and Adaptation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Amblyopia in astigmatic children: Patterns of deficits",
+      "snippet": "Amblyopia in astigmatic children: Patterns of deficits",
+      "full_text": null,
+      "url": "https://openalex.org/W2164219263",
+      "_adapter": "openalex",
+      "authors": [
+        "Erin M. Harvey",
+        "Velma Dobson",
+        "Joseph Michael Miller",
+        "Candice E. Clifford-Donaldson"
+      ],
+      "venue": "Vision Research",
+      "publication_date": "2006",
+      "doi": "10.1016/j.visres.2006.11.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "astigmatism",
+        "children",
+        "grating acuity",
+        "vernier acuity",
+        "contrast sensitivity",
+        "stereoacuity",
+        "letter acuity",
+        "visual development",
+        "best-corrected visual acuity",
+        "Ophthalmology and Visual Impairment Studies",
+        "Visual perception and processing mechanisms",
+        "Reading and Literacy Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Stereopsis and amblyopia: A mini-review",
+      "snippet": "Stereopsis and amblyopia: A mini-review",
+      "full_text": null,
+      "url": "https://openalex.org/W2039406936",
+      "_adapter": "openalex",
+      "authors": [
+        "Dennis Michael Levi",
+        "David C. Knill",
+        "Daphné Bavelier"
+      ],
+      "venue": "Vision Research",
+      "publication_date": "2015",
+      "doi": "10.1016/j.visres.2015.01.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "amblyopia",
+        "stereopsis",
+        "stereoscopic depth perception",
+        "stereoacuity",
+        "strabismic amblyopia",
+        "anisometropic amblyopia",
+        "visual development",
+        "neuroplasticity",
+        "critical period",
+        "amblyopia treatment",
+        "patching",
+        "perceptual learning",
+        "video games",
+        "visuomotor performance",
+        "Visual perception and processing mechanisms",
+        "Ophthalmology and Visual Impairment Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Monocular and binocular reading performance in children with microstrabismic amblyopia",
+      "snippet": "AIM: To evaluate if functionally relevant deficits in reading performance exist in children with essential microstrabismic amblyopia by comparing the monocular and binocular reading performance with the reading performance of normal sighted children with full visual acuity in both eyes. METHODS: The reading performance of 40 children (mean age 11.6 (SD 1.4) years) was evaluated monocularly and binocularly in randomised order, using standardised reading charts for the simultaneous determination of reading acuity and speed. 20 of the tested children were under treatment for unilateral microstrab",
+      "full_text": "AIM: To evaluate if functionally relevant deficits in reading performance exist in children with essential microstrabismic amblyopia by comparing the monocular and binocular reading performance with the reading performance of normal sighted children with full visual acuity in both eyes. METHODS: The reading performance of 40 children (mean age 11.6 (SD 1.4) years) was evaluated monocularly and binocularly in randomised order, using standardised reading charts for the simultaneous determination of reading acuity and speed. 20 of the tested children were under treatment for unilateral microstrabismic amblyopia (visual acuity in the amblyopic eyes: logMAR 0.19 (0.15); fellow eyes -0.1 (0.07)); the others were normal sighted controls (visual acuity in the right eyes -0.04 (0.15); left eyes -0.08 (0.07)). RESULTS: In respect of the binocular maximum reading speed (MRS), significant differences were found between the children with microstrabismic amblyopia and the normal controls (p = 0.03): whereas the controls achieved a binocular MRS of 200.4 (11) wpm (words per minute), the children with unilateral amblyopia achieved only a binocular MRS of 172.9 (43.9) wpm. No significant differences between the two groups were found in respect of the binocular logMAR visual acuity and reading acuity (p>0.05). For the monocular reading performance, significant impairment was found in the amblyopic eyes, whereas no significant differences were found between the sound fellow eyes of the amblyopic children and the control group. CONCLUSION: In binocular MRS, significant differences could be found between children with microstrabismic amblyopia and normal controls. This result indicates the presence of a functionally relevant reading impairment, even though the binocular visual acuity and reading acuity were both comparable with the control group.",
+      "url": "https://openalex.org/W2148834015",
+      "_adapter": "openalex",
+      "authors": [
+        "Eva Stifter",
+        "G Burggasser",
+        "E Hirmann",
+        "A Thaler",
+        "W Radner"
+      ],
+      "venue": "British Journal of Ophthalmology",
+      "publication_date": "2005",
+      "doi": "10.1136/bjo.2005.066688",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "reading achievement",
+        "reading speed",
+        "children",
+        "reading acuity",
+        "visual acuity",
+        "strabismus",
+        "amblyopia",
+        "Ophthalmology and Visual Impairment Studies",
+        "Reading and Literacy Development",
+        "Visual perception and processing mechanisms"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Amblyopia Therapy in Older Children",
+      "snippet": "Amblyopia (lazy eye) is a common problem affecting 1-5% of children, it is a unilateral or bilateral reduction of best corrected visual acuity that cannot be attributed directly to any structural abnormality of the eye or the posterior visual pathway. A prospective study of tow years done on thirty child all of them older than seven years age presented with uni or bilateral amlyopia; visual acuity, ocular motility, Hurshberg taste, slit lump biomicroscopy, fundoscopy, and cycloplegic refraction, treatment with correction of the refractive error, full time occlusion, part time occlusion, and pe",
+      "full_text": "Amblyopia (lazy eye) is a common problem affecting 1-5% of children, it is a unilateral or bilateral reduction of best corrected visual acuity that cannot be attributed directly to any structural abnormality of the eye or the posterior visual pathway. A prospective study of tow years done on thirty child all of them older than seven years age presented with uni or bilateral amlyopia; visual acuity, ocular motility, Hurshberg taste, slit lump biomicroscopy, fundoscopy, and cycloplegic refraction, treatment with correction of the refractive error, full time occlusion, part time occlusion, and penalization according to the severity. Most of children gets an improvement in there visual acuity Most of new studies in amblyopia in agreement with our results, while the old opinion limiting the critical period at 6-7 years old. So we should try for treatment of amblyopia in older children while giving a full explanation to the child's family about the poorer results of treatment, for medico legal purposes.",
+      "url": "https://doi.org/10.28922/qmj.2012.8.14.26-31",
+      "_adapter": "crossref",
+      "authors": [
+        "Furkaan Majied Hamied"
+      ],
+      "venue": "AL-QADISIYAH MEDICAL JOURNAL",
+      "publication_date": "2017",
+      "doi": "10.28922/qmj.2012.8.14.26-31",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Occlusion therapy in older children with amblyopia",
+      "snippet": "Occlusion therapy in older children with amblyopia",
+      "full_text": null,
+      "url": "https://doi.org/10.4103/2320-3897.183657",
+      "_adapter": "crossref",
+      "authors": [
+        "V Kavitha",
+        "S Chaitra",
+        "MallikarjunM Heralgi"
+      ],
+      "venue": "Journal of Clinical Ophthalmology and Research",
+      "publication_date": "2016",
+      "doi": "10.4103/2320-3897.183657",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Part-time occlusion therapy for amblyopia in older children",
+      "snippet": "Part-time occlusion therapy for amblyopia in older children",
+      "full_text": null,
+      "url": "https://doi.org/10.4103/0301-4738.43365",
+      "_adapter": "crossref",
+      "authors": [
+        "GagandeepS Brar",
+        "Inderpreet Singh",
+        "Nishant Sachdev",
+        "Sushmita Kaushik"
+      ],
+      "venue": "Indian Journal of Ophthalmology",
+      "publication_date": "2008",
+      "doi": "10.4103/0301-4738.43365",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Findings of Anisometropic Amblyopia in Children",
+      "snippet": "Findings of Anisometropic Amblyopia in Children",
+      "full_text": null,
+      "url": "https://doi.org/10.21275/v4i11.nov151691",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "International Journal of Science and Research (IJSR)",
+      "publication_date": "2015",
+      "doi": "10.21275/v4i11.nov151691",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Attitudes of Children with Autism towards Robots: An Exploratory Study",
+      "snippet": "In this exploratory study we assessed how attitudes of children with autism spectrum disorder (ASD) towards robots together with children's autism-related social impairments are linked to indicators of children's preference of an interaction with a robot over an interaction with a person. We found that children with ASD have overall positive attitudes towards robots and that they often prefer interacting with a robot than with a person. Several of children's attitudes were linked to children's longer gazes towards a robot compared to a person. Autism-related social impairments were linked to m",
+      "full_text": "In this exploratory study we assessed how attitudes of children with autism spectrum disorder (ASD) towards robots together with children's autism-related social impairments are linked to indicators of children's preference of an interaction with a robot over an interaction with a person. We found that children with ASD have overall positive attitudes towards robots and that they often prefer interacting with a robot than with a person. Several of children's attitudes were linked to children's longer gazes towards a robot compared to a person. Autism-related social impairments were linked to more repetitive and stereotyped behaviors and to a shorter gaze duration in the interaction with the robot compared to the person. These preliminary results contribute to better understand factors that might help determine sub-groups of children with ASD for whom robots could be particularly useful.",
+      "url": "https://arxiv.org/abs/1806.07805v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andreia Costa",
+        "Tonie Schweich",
+        "Louise Charpiot",
+        "Georges Steffgen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1806.07805v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Data Augmentation For Children's Speech Recognition -- The \"Ethiopian\" System For The SLT 2021 Children Speech Recognition Challenge",
+      "snippet": "This paper presents the \"Ethiopian\" system for the SLT 2021 Children Speech Recognition Challenge. Various data processing and augmentation techniques are proposed to tackle children's speech recognition problem, especially the lack of the children's speech recognition training data issue. Detailed experiments are designed and conducted to show the effectiveness of each technique, across different speech recognition toolkits and model architectures. Step by step, we explain how we come up with our final system, which provides the state-of-the-art results in the SLT 2021 Children Speech Recogni",
+      "full_text": "This paper presents the \"Ethiopian\" system for the SLT 2021 Children Speech Recognition Challenge. Various data processing and augmentation techniques are proposed to tackle children's speech recognition problem, especially the lack of the children's speech recognition training data issue. Detailed experiments are designed and conducted to show the effectiveness of each technique, across different speech recognition toolkits and model architectures. Step by step, we explain how we come up with our final system, which provides the state-of-the-art results in the SLT 2021 Children Speech Recognition Challenge, with 21.66% CER on the Track 1 evaluation set (4th place overall), and 16.53% CER on the Track 2 evaluation set (1st place overall). Post-challenge analysis shows that our system actually achieves 18.82% CER on the Track 1 evaluation set, but we submitted the wrong version to the challenge organizer for Track 1.",
+      "url": "https://arxiv.org/abs/2011.04547v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Guoguo Chen",
+        "Xingyu Na",
+        "Yongqing Wang",
+        "Zhiyong Yan",
+        "Junbo Zhang",
+        "Sifan Ma",
+        "Yujun Wang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.04547v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Deep Learning-based automated classification of Chinese Speech Sound Disorders",
+      "snippet": "This article describes a system for analyzing acoustic data to assist in the diagnosis and classification of children's speech sound disorders (SSDs) using a computer. The analysis concentrated on identifying and categorizing four distinct types of Chinese SSDs. The study collected and generated a speech corpus containing 2540 stopping, backing, final consonant deletion process (FCDP), and affrication samples from 90 children aged 3--6 years with normal or pathological articulatory features. Each recording was accompanied by a detailed diagnostic annotation by two speech-language pathologists ",
+      "full_text": "This article describes a system for analyzing acoustic data to assist in the diagnosis and classification of children's speech sound disorders (SSDs) using a computer. The analysis concentrated on identifying and categorizing four distinct types of Chinese SSDs. The study collected and generated a speech corpus containing 2540 stopping, backing, final consonant deletion process (FCDP), and affrication samples from 90 children aged 3--6 years with normal or pathological articulatory features. Each recording was accompanied by a detailed diagnostic annotation by two speech-language pathologists (SLPs). Classification of the speech samples was accomplished using three well-established neural network models for image classification. The feature maps were created using three sets of Mel-frequency cepstral coefficients (MFCC) parameters extracted from speech sounds and aggregated into a three-dimensional data structure as model input. We employed six techniques for data augmentation to augment the available dataset while avoiding overfitting. The experiments examine the usability of four different categories of Chinese phrases and characters. Experiments with different data subsets demonstrate the system's ability to accurately detect the analyzed pronunciation disorders. The best multi-class classification using a single Chinese phrase achieves an accuracy of 74.4~percent.",
+      "url": "https://arxiv.org/abs/2205.11748v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yao-Ming Kuo",
+        "Shanq-Jang Ruan",
+        "Yu-Chin Chen",
+        "Ya-Wen Tu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-05-24",
+      "doi": "10.3390/children9070996",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2205.11748v4",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Investigating Mental Representations about Robots in Preschool Children",
+      "snippet": "This paper refers to an observational research that investigates preschool children's mental representations of robots. Our hypotheses were that: a) three to six years-old children think about robots as human-like entities, concerning to both the physical and the conceptual nature of human beings, and b) they do not understand the concept of the software programming behind the operation of a robot. The study is based on two different data collection systems: an individual-based system and a group-based one. In both cases, the investigation uses a complex and multimodal research structure that ",
+      "full_text": "This paper refers to an observational research that investigates preschool children's mental representations of robots. Our hypotheses were that: a) three to six years-old children think about robots as human-like entities, concerning to both the physical and the conceptual nature of human beings, and b) they do not understand the concept of the software programming behind the operation of a robot. The study is based on two different data collection systems: an individual-based system and a group-based one. In both cases, the investigation uses a complex and multimodal research structure that combines a drawing-based approach with a conversational-discursive methodology. This paper focuses on the individual based data collection (348 drawings and 118 interviews). Preliminary results show that the human-like representation of robots is not the only one, even though it is present in about 64%of the drawings, and that this percentage decreases after the interview about robotics. Moreover, in several cases children refer to some concepts related to programming (e.g. the presence of sensors or human beings that make robots do things).",
+      "url": "https://arxiv.org/abs/1806.03248v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Camilla Monaco",
+        "Ornella Mich",
+        "Tiziana Ceol",
+        "Alessandra Potrich"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1806.03248v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Incidence and Risk Factors for Consecutive Esotropia Following Exotropia Surgery in Children: A Systematic Review and Meta-Analysis.",
+      "snippet": "Exotropia is an outward eye deviation. Surgery is considered for children, often after age four, if misalignment is frequent or large. While small, planned overcorrection is beneficial, a complication called consecutive esotropia (CE) leads to persistent inward deviation. Risk factors for CE include large immediate postoperative overcorrection, age, and larger preoperative deviation. This meta-analysis is the first to examine CE incidence and risk factors in children undergoing exotropia surgery. We searched for relevant articles up to September 2025 from PubMed, Scopus, and Web of Science. Tw",
+      "full_text": "Exotropia is an outward eye deviation. Surgery is considered for children, often after age four, if misalignment is frequent or large. While small, planned overcorrection is beneficial, a complication called consecutive esotropia (CE) leads to persistent inward deviation. Risk factors for CE include large immediate postoperative overcorrection, age, and larger preoperative deviation. This meta-analysis is the first to examine CE incidence and risk factors in children undergoing exotropia surgery. We searched for relevant articles up to September 2025 from PubMed, Scopus, and Web of Science. Two independent reviewers extracted data from the selected studies, including baseline study details, patient demographics, surgical data, and information on CE incidence and its associated risk factors, into a shared spreadsheet for analysis. Across the included studies, the reported mean or median age at surgery ranged from 2.9 to 10.3 years, and the age ranges reported by individual studies spanned 1.4 to 17.2 years. All data analyses were performed using R version 4.3.3. We screened 1989 unique records after the removal of 2527 duplicates and assessed 43 full-text articles, of which 15 studies comprising 14,210 patients were eligible for inclusion in our review. Based on a pooled analysis, the incidence of CE after exotropia surgery was 7% (95% CI 4% to 11%). Bilateral lateral rectus recession (BLR) was a significant risk factor, increasing the odds of CE more than fourfold (OR 4.35, 95% CI 1.96 to 9.66, p=0.0003). Male sex was not significantly associated with CE (OR 0.74, 95% CI 0.44 to 1.24), and age at surgery did not differ significantly between patients with and without CE in the pooled analysis (mean difference -1.69 years, 95% CI -4.13 to 0.75), although several individual studies reported significantly lower odds of CE in older children. Significant preoperative risk factors reported by individual studies included high myopia (p=0.013), amblyopia (p=0.008), and a larger preoperative angle (p=0.004). The most consistent operative predictor was immediate postoperative overcorrection; an initial postoperative esodeviation ≥20 PD was a highly significant predictor of CE (p<0.001). A BLR surgical dose ≥15 mm increased the odds of CE eightfold (OR 8.0, p=0.01). This analysis found a 7% pooled incidence of consecutive esotropia after exotropia surgery. The most important procedural risk factor is the type of operation, with BLR carrying more than four times the odds of CE compared with other procedures, principally unilateral recess-resect. Larger recession amounts further increase this risk. © 2026 Hadrawi et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43101779/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Hadrawi, Manal Taha",
+        "Danish, Enam",
+        "Almhmoudi, Faeeqah Hassan",
+        "Hijazi, Hassan Tariq",
+        "Almalki, Hussam A",
+        "Mogharbel, Adeeb Mohammed",
+        "Alzubaidi, Rzan Bilqasim",
+        "Alamoudi, Renad Mohammed",
+        "Baghdadi, Ebtihal Sameer"
+      ],
+      "venue": "Clinical ophthalmology (Auckland, N.Z.)",
+      "publication_date": "2026",
+      "doi": "10.2147/OPTH.S623303",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43101779",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Association of Age and Spherical Equivalent With Differences in Cycloplegic Refractive Effects Between Cyclopentolate and Atropine.",
+      "snippet": "Amblyopia and strabismus are common visual impairments linked to functional and social consequences in children. In this retrospective study, we compared the cycloplegic effects of two cycloplegic eye drops, cyclopentolate and atropine, and examined whether age and initial spherical equivalent (SE) influenced these effects. We retrospectively reviewed electronic medical records from Kozawa Eye Hospital and Diabetes Center between 2001 and 2021. The primary outcome was the difference in SE between atropine and cyclopentolate (atropine minus cyclopentolate). As both eyes from the same patient co",
+      "full_text": "Amblyopia and strabismus are common visual impairments linked to functional and social consequences in children. In this retrospective study, we compared the cycloplegic effects of two cycloplegic eye drops, cyclopentolate and atropine, and examined whether age and initial spherical equivalent (SE) influenced these effects. We retrospectively reviewed electronic medical records from Kozawa Eye Hospital and Diabetes Center between 2001 and 2021. The primary outcome was the difference in SE between atropine and cyclopentolate (atropine minus cyclopentolate). As both eyes from the same patient could be included, multivariable generalized estimating equations (GEE) with an exchangeable working correlation structure clustered by patient identifier were used. Additional analyses included the Wilcoxon signed-rank test, Bland-Altman analysis, and Yeo-Johnson transformation of the outcome before multivariable modeling. The analysis included 186 eyes from 93 patients (median age, 6.00 years). Median SE was 2.47 D under cyclopentolate and 2.75 D under atropine, with a significant paired difference (Wilcoxon signed-rank test, p < 0.001). Bland-Altman analysis showed a mean difference of +0.42 D, with 95% limits of agreement from -0.44 to +1.28 D, and no significant proportional bias (slope = -0.016, p = 0.300). In the multivariable GEE model, older age was associated with a smaller atropine-cyclopentolate difference (β = -0.034, 95% confidence interval (CI): -0.065 to -0.003, p = 0.031), and higher initial SE was also associated with a smaller difference (β = -0.032, 95% CI: -0.060 to -0.004, p = 0.023). Sex and eye laterality were not significantly associated with the difference. Atropine produced a stronger refractive effect than cyclopentolate in this pediatric cohort. The atropine-cyclopentolate difference was smaller in older patients and in eyes with higher initial SE, supporting consideration of age and baseline refractive status when selecting cycloplegic agents in pediatric patients. Copyright © 2026, Kawanobe et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42835265/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Kawanobe, Toru",
+        "Goseki, Toshiaki",
+        "Takahashi, Shinya",
+        "Noda, Shingo",
+        "Ikeda, Yasuhito",
+        "Ishikawa, Eri",
+        "Tanaka, Yuichiro",
+        "Kozawa, Tadahiko"
+      ],
+      "venue": "Cureus",
+      "publication_date": "2026-Sep",
+      "doi": "10.7759/cureus.115799",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42835265",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "HOTV Vision Test Compared With Tumbling E for Pediatric Vision Screening.",
+      "snippet": "Accurate assessment of uncorrected visual acuity (UCVA) is fundamental to pediatric vision screening. Although the HOTV letter-matching test is recommended for pediatric vision screening, the tumbling E test remains widely used globally despite its higher cognitive demands for young children. Evidence directly comparing UCVA outcomes between the 2 tests across pediatric age groups is limited. To compare UCVA outcomes from HOTV and tumbling E vision tests and evaluate their suitability for pediatric vision screening. In this cross-sectional observational study, each participant underwent UCVA t",
+      "full_text": "Accurate assessment of uncorrected visual acuity (UCVA) is fundamental to pediatric vision screening. Although the HOTV letter-matching test is recommended for pediatric vision screening, the tumbling E test remains widely used globally despite its higher cognitive demands for young children. Evidence directly comparing UCVA outcomes between the 2 tests across pediatric age groups is limited. To compare UCVA outcomes from HOTV and tumbling E vision tests and evaluate their suitability for pediatric vision screening. In this cross-sectional observational study, each participant underwent UCVA testing with both HOTV and tumbling E logMAR charts in a randomized sequence, with a 30-minute rest period between tests to minimize fatigue. The study was conducted in Shanghai as part of a national multicenter cohort study in China. Participants included 995 children aged 3 to 15 years who completed both vision tests, cycloplegic refraction, and comprehensive ophthalmic examinations. These data were analyzed from January 2025 to June 2026. UCVA assessments using HOTV and tumbling E logMAR tests. The primary outcome was mean UCVA (logMAR). Secondary outcomes included referral rates for reduced UCVA, screening performance for amblyopia and refractive errors, testability, and time required for vision test. Overall, mean (SD) UCVA was 0.15 (0.22) (20/25) with HOTV and 0.20 (0.20) (20/32) with tumbling E (95% CI, -0.07 to -0.02; P < .001). The difference between the 2 tests decreased with age, initially 1 logMAR line in children aged 3 to younger than 4 years, more than 3 letters in those younger than 8 years, and reducing to 1 or less letters by age 8 years or older. Among 183 preschool children, HOTV test showed a lower referral rate (n = 34 [18.6%]) than tumbling E (n = 57 [31.2%]) (mean difference, -12.6%; 95% CI, -19.2% to -5.9%; P < .001), along with a higher true positive rate (0.68 vs 0.44; P < .001) and better specificity (0.93 vs 0.79; P < .001), with similar measures in older children. These findings support the use of the HOTV test for children younger than 8 years. Its use could reduce unnecessary referrals, especially in the context of growing global emphasis on pediatric vision screening and early detection of myopia. ClinicalTrials.gov Identifier: NCT05770661.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42658504/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wu, Haotian",
+        "Wang, Yanjiao",
+        "Ni, Zihan",
+        "Liu, Yuhe",
+        "Liu, Zhenglin",
+        "Chen, Jun",
+        "Zou, Haidong",
+        "Morgan, Ian G",
+        "Xu, Xun",
+        "Rose, Kathryn A",
+        "He, Xiangui"
+      ],
+      "venue": "JAMA ophthalmology",
+      "publication_date": "2026-Oct",
+      "doi": "10.1001/jamaophthalmol.2026.3425",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42658504",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study",
+        "Comparative Study",
+        "Observational Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Visual Acuity",
+        "Vision Screening",
+        "Cross-Sectional Studies",
+        "Child, Preschool",
+        "Child",
+        "Female",
+        "Male",
+        "Adolescent",
+        "Refractive Errors",
+        "Vision Tests",
+        "Amblyopia",
+        "Refraction, Ocular",
+        "Reproducibility of Results"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Application of the 2021 AAPOS Guidelines in Clinics with Revision and Validation of SPOT Referral Criteria.",
+      "snippet": "This study aims to validate and revise the Spot Vision Screener referral criteria for detecting amblyopia risk factors (ARFs), visually significant refractive error (VSRE), and amblyopia. In clinics, we gathered data from children aged 12 months to 7 years. The validity of the cut-off values was assessed using receiver operating characteristic (ROC) curves, with cycloplegic retinoscopy serving as a reference. These results were compared to the age-based 2021 AAPOS diagnostic thresholds. Additionally, this study validated previously reported referral criteria within its population. The study in",
+      "full_text": "This study aims to validate and revise the Spot Vision Screener referral criteria for detecting amblyopia risk factors (ARFs), visually significant refractive error (VSRE), and amblyopia. In clinics, we gathered data from children aged 12 months to 7 years. The validity of the cut-off values was assessed using receiver operating characteristic (ROC) curves, with cycloplegic retinoscopy serving as a reference. These results were compared to the age-based 2021 AAPOS diagnostic thresholds. Additionally, this study validated previously reported referral criteria within its population. The study involved 1103 children (347 below four years; 756 aged four years and above). We established optimal cut-off points for hyperopia, myopia, astigmatism, and anisometropia: +2.13D, -2.88D, -2.88D, and 0.88D for children under four years; +1.88D, -1.88D, -2.13D, and 0.88D for those four years and older, forming the \"Nanjing Referral Criteria\". The Youden index for several existing referral criteria ranged from 0.08 to 0.53 in detecting ARFs & VSRE and from 0.08 to 0.48 for ARFs, VSRE, and amblyopia. The study proposes the \"Nanjing Referral Criteria\" and its modified version with enhanced specificity for the Spot Vision Screener to optimize vision screening in children. Vision screening programs can utilize this validated data to select referral criteria best suited to their local context. © 2025 Li et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39882394/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Rui",
+        "Yan, Qi",
+        "Lin, Xiao",
+        "Wu, Zhujian",
+        "Zhu, Hui",
+        "Guo, Wei",
+        "Zhang, Peibin",
+        "Zuo, Feidi",
+        "Wu, Ziyan",
+        "Liu, Hu",
+        "Huang, Dan"
+      ],
+      "venue": "Clinical ophthalmology (Auckland, N.Z.)",
+      "publication_date": "2025",
+      "doi": "10.2147/OPTH.S488084",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "39882394",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Knowledge and Awareness of Parents and the General Population Living in Riyadh About Amblyopia.",
+      "snippet": "Introduction Amblyopia is a neurodevelopmental disorder of the visual cortex that usually occurs due to abnormal visual development early in life. The clinical importance of amblyopia is that it is a significant cause of visual loss in the pediatric population. Knowing and understanding amblyopia plays a crucial role in management since the earlier the intervention, the better the results. Aim This study aimed to assess the knowledge and awareness of amblyopia among the general population in Saudi Arabia. Subject and methods This cross-sectional study was conducted among the general population",
+      "full_text": "Introduction Amblyopia is a neurodevelopmental disorder of the visual cortex that usually occurs due to abnormal visual development early in life. The clinical importance of amblyopia is that it is a significant cause of visual loss in the pediatric population. Knowing and understanding amblyopia plays a crucial role in management since the earlier the intervention, the better the results. Aim This study aimed to assess the knowledge and awareness of amblyopia among the general population in Saudi Arabia. Subject and methods This cross-sectional study was conducted among the general population in Riyadh, Saudi Arabia. A self-administered Arabic questionnaire was distributed to the general population through social media using Google Forms. The questionnaire includes sociodemographic characteristics (e.g., age, gender, marital status, etc.) and questions to assess the knowledge about amblyopia, including its definition, etiologies, and treatment. Results Of the 488 participants, 57.4% were females, and 38.3% were aged between 26 and 39 years old. Of the participants, 46.5% have heard of amblyopia. The overall mean knowledge score was 16.9 (SD 3.09) out of 32 points. In terms of knowledge, 64.5% had moderate knowledge, 1.8% had good knowledge, and 33.6% had poor knowledge levels. Factors associated with increased knowledge were being older, female gender, married, having children, having a family history of eye disease, and hearing of amblyopia. Conclusion Consistent with the literature, this study finds a need for more knowledge about amblyopia among the general population. Significant predictors of increased knowledge include younger age group, female gender, having children, family history of eye disease, and ever heard of amblyopia. Copyright © 2024, Aldihan et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39184774/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Aldihan, Faisal A",
+        "Alamer, Nawaf M",
+        "Alhejji, Abdullah",
+        "Al Dihan, Fahad A",
+        "Alshahrani, Faisal A",
+        "Alawad, Nawaf K",
+        "Alnahedh, Taghreed",
+        "Taha, Mohammed"
+      ],
+      "venue": "Cureus",
+      "publication_date": "2024-Jul",
+      "doi": "10.7759/cureus.65451",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "39184774",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Leveraging neural plasticity for the treatment of amblyopia.",
+      "snippet": "Amblyopia is a form of visual cortical impairment that arises from abnormal visual experience early in life. Most often, amblyopia is a unilateral visual impairment that can develop as a result of strabismus, anisometropia, or a combination of these conditions that result in discordant binocular experience. Characterized by reduced visual acuity and impaired binocular function, amblyopia places a substantial burden on the developing child. Although frontline treatment with glasses and patching can improve visual acuity, residual amblyopia remains for most children. Newer binocular-based therap",
+      "full_text": "Amblyopia is a form of visual cortical impairment that arises from abnormal visual experience early in life. Most often, amblyopia is a unilateral visual impairment that can develop as a result of strabismus, anisometropia, or a combination of these conditions that result in discordant binocular experience. Characterized by reduced visual acuity and impaired binocular function, amblyopia places a substantial burden on the developing child. Although frontline treatment with glasses and patching can improve visual acuity, residual amblyopia remains for most children. Newer binocular-based therapies can elicit rapid recovery of visual acuity and may also improve stereoacuity in some children. Nevertheless, for both treatment modalities full recovery is elusive, recurrence of amblyopia is common, and improvements are negligible when treatment is administered at older ages. Insights derived from animal models about the factors that govern neural plasticity have been leveraged to develop innovative treatments for amblyopia. These novel therapies exhibit efficacy to promote recovery, and some are effective even at ages when conventional treatments fail to yield benefit. Approaches for enhancing visual system plasticity and promoting recovery from amblyopia include altering the balance between excitatory and inhibitory mechanisms, reversing the accumulation of proteins that inhibit plasticity, and harnessing the principles of metaplasticity. Although these therapies have exhibited promising results in animal models, their safety and ability to remediate amblyopia need to be evaluated in humans. Copyright © 2024 Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38763223/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Birch, Eileen E",
+        "Duffy, Kevin R"
+      ],
+      "venue": "Survey of ophthalmology",
+      "publication_date": "2024",
+      "doi": "10.1016/j.survophthal.2024.04.006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "38763223",
+      "publication_types": [
+        "Journal Article",
+        "Review",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "mesh_terms": [
+        "Amblyopia",
+        "Neuronal Plasticity",
+        "Humans",
+        "Visual Acuity",
+        "Vision, Binocular",
+        "Sensory Deprivation",
+        "Visual Cortex",
+        "Animals"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prevalence of anisometropia and associated factors in Shandong school-aged children.",
+      "snippet": "To investigate anisometropia's prevalence and associated factors in school-aged children. A cross-sectional school-based study was conducted in Shandong Province, China, including children aged 4 to 17 from 9 schools. Anisometropia was defined as the differences between the two eyes in spherical equivalent (SE) or cylinder degree of 1.00 diopter (D) or more [SE or cylindrical (CYL) difference ≥ 1.00 D] after cycloplegic autorefraction. The Generalized Linear Model (GLM) was used to analyze the effects of ocular parameters [the differences between eyes in axial length (AL), habitual visual acui",
+      "full_text": "To investigate anisometropia's prevalence and associated factors in school-aged children. A cross-sectional school-based study was conducted in Shandong Province, China, including children aged 4 to 17 from 9 schools. Anisometropia was defined as the differences between the two eyes in spherical equivalent (SE) or cylinder degree of 1.00 diopter (D) or more [SE or cylindrical (CYL) difference ≥ 1.00 D] after cycloplegic autorefraction. The Generalized Linear Model (GLM) was used to analyze the effects of ocular parameters [the differences between eyes in axial length (AL), habitual visual acuity (HVA), and corneal astigmatism (CA)] and lifestyle parameters (time spent indoor near work and outdoor activities) on anisometropia. Total 4,198 (93.4%) of the 4,494 children were included in the statistical analysis. The mean difference in inter-eye SE was 0.42 ± 0.61 D. The prevalence of anisometropia was 13.2% (95%CI: 12.1 to 14.2%) (SE anisometropia's prevalence:10.3%; CYL anisometropia's prevalence: 4.1%), increased with older age (OR = 1.10, P = 0.002), the worse myopic eye (myopia vs. premyopia, OR = 1.87, P = 0.002), the worse hyperopic eye (hyperopia vs. premyopia, OR = 1.77, P = 0.013), larger difference in inter-eye AL (0.1-0.3 vs. ≤ 0.1, OR = 1.67, P = 0.008; >0.3 vs. ≤ 0.1, OR = 28.61, P < 0.001), HVA (>0.2 vs. ≤ 0.2, OR = 3.01, P < 0.001), CA (OR = 6.24, P < 0.001), the worse stereoacuity (>100 vs. ≤ 100, OR = 1.59, P = 0.001), longer indoor near work time per day on weekends (4-8 vs. <4, OR = 1.41, P = 0.038; ≥8 vs. <4, OR = 1.40, P = 0.131), and shorter outdoor activity time per day on weekdays (≥1 vs. <1, OR = 0.75, P = 0.046) in multivariable analysis. In the SE anisometropia group, the difference in inter-eye AL (>0.3 vs. ≤ 0.1, β: 0.556, 95%CI: 0.050 to 1.063), HVA (>0.2 vs. ≤ 0.2, β: 0.511, 95%CI: 0.312 to 0.710), and CA (β: 0.488, 95%CI: 0.289 to 0.688), stereoacuity (>100 vs. ≤ 100, β: 0.299, 95%CI: 0.110 to 0.488) had a positive impact on the difference in inter-eye SE. Ocular parameters and lifestyle parameters are associated with the occurrence of anisometropia in children aged 4 to 17 years, including the difference in inter-eye AL, HVA, CA, stereoacuity, indoor near work time, and outdoor activity time. Preventing myopia and early treating anisometropic amblyopia may be effective ways to reduce the prevalence of anisometropia. Copyright © 2022 Xu, Wu, Wen, Ding, Sun, Wang, Shao, Liu, Yu, Liu, Hu and Bi.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36620276/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Xu, Zihang",
+        "Wu, Ziyun",
+        "Wen, Ying",
+        "Ding, Meihua",
+        "Sun, Wei",
+        "Wang, Yirong",
+        "Shao, Zhen",
+        "Liu, Yi",
+        "Yu, Mingkun",
+        "Liu, Guoyong",
+        "Hu, Yuanyuan",
+        "Bi, Hongsheng"
+      ],
+      "venue": "Frontiers in public health",
+      "publication_date": "2022",
+      "doi": "10.3389/fpubh.2022.1072574",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "36620276",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Child",
+        "Anisometropia",
+        "Prevalence",
+        "Cross-Sectional Studies",
+        "Amblyopia",
+        "Astigmatism",
+        "Myopia"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "1980 Census Detailed Census Tract Data",
+      "snippet": "detailed 1980 characteristics of people and housing for individual 2010 census tract portions inside or outside KCMO",
+      "full_text": "detailed 1980 characteristics of people and housing for individual 2010 census tract portions inside or outside KCMO",
+      "url": "https://data.cdc.gov/d/7a8x-yc4j",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2021-11-12",
+      "document_type": "government_publication",
+      "dataset_id": "7a8x-yc4j",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2010 Census/ACS Detailed Block Group Data",
+      "snippet": "detailed characteristics of people and housing for individual 2010 census block groups",
+      "full_text": "detailed characteristics of people and housing for individual 2010 census block groups",
+      "url": "https://data.cdc.gov/d/9q2f-atb4",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2021-11-12",
+      "document_type": "government_publication",
+      "dataset_id": "9q2f-atb4",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2013-2017 American Community Survey Detailed Census Tract Data",
+      "snippet": "DETAILED CHARACTERISTICS OF PEOPLE AND HOUSING FOR INDIVIDUAL 2010 CENSUS TRACT PORTIONS INSIDE OR OUTSIDE KCMO - Some demographic data are from the 2010 Census while other data are from the 2013-2017 American Community Survey (ACS). The ACS replaces what until 2000 was the Long Form of the census; both have been based on surveys of a partial sample of people. The ACS sample is so small that surveys from five years must be combined to be reliable. The 2013-2017 ACS is the most recent grouping of 5 years of data. ACS data have been proportioned to conform with 2010 Census total population and t",
+      "full_text": "DETAILED CHARACTERISTICS OF PEOPLE AND HOUSING FOR INDIVIDUAL 2010 CENSUS TRACT PORTIONS INSIDE OR OUTSIDE KCMO - Some demographic data are from the 2010 Census while other data are from the 2013-2017 American Community Survey (ACS). The ACS replaces what until 2000 was the Long Form of the census; both have been based on surveys of a partial sample of people. The ACS sample is so small that surveys from five years must be combined to be reliable. The 2013-2017 ACS is the most recent grouping of 5 years of data. ACS data have been proportioned to conform with 2010 Census total population and total households.",
+      "url": "https://data.cdc.gov/d/2mcy-ub6y",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2023-03-24",
+      "document_type": "government_publication",
+      "dataset_id": "2mcy-ub6y",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2015-2019 American Community Survey Detailed Census Tract Data",
+      "snippet": "DETAILED CHARACTERISTICS OF PEOPLE AND HOUSING FOR INDIVIDUAL 2010 CENSUS TRACT PORTIONS INSIDE OR OUTSIDE KCMO - Some demographic data are from the 2010 Census while other data are from the 2015-2019 American Community Survey (ACS). The ACS replaces what until 2000 was the Long Form of the census; both have been based on surveys of a partial sample of people. The ACS sample is so small that surveys from five years must be combined to be reliable. The 2015-2019 ACS is the most recent grouping of 5 years of data. ACS data have been proportioned to conform with 2010 Census total population and t",
+      "full_text": "DETAILED CHARACTERISTICS OF PEOPLE AND HOUSING FOR INDIVIDUAL 2010 CENSUS TRACT PORTIONS INSIDE OR OUTSIDE KCMO - Some demographic data are from the 2010 Census while other data are from the 2015-2019 American Community Survey (ACS). The ACS replaces what until 2000 was the Long Form of the census; both have been based on surveys of a partial sample of people. The ACS sample is so small that surveys from five years must be combined to be reliable. The 2015-2019 ACS is the most recent grouping of 5 years of data. ACS data have been proportioned to conform with 2010 Census total population and total households.",
+      "url": "https://data.cdc.gov/d/79rp-kx8w",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2023-03-24",
+      "document_type": "government_publication",
+      "dataset_id": "79rp-kx8w",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2010 Census/ACS Basic Block Group Data",
+      "snippet": "basic characteristics of people and housing for individual 2010 census block groups",
+      "full_text": "basic characteristics of people and housing for individual 2010 census block groups",
+      "url": "https://data.cdc.gov/d/7pir-7yfx",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2021-11-12",
+      "document_type": "government_publication",
+      "dataset_id": "7pir-7yfx",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "American Community Survey 5-Year Estimates by Neighborhood: Socio-Economic Characteristics",
+      "snippet": "This dataset provides socio-economic information for Cambridge neighborhoods, based on 2020-2024 American Community Survey estimates.\n\nBecause the U.S. Census Bureau does not publish data at the geographic level of Cambridge neighborhoods, 2020 Census block groups were aggregated to approximate neighborhood boundaries. In most cases, block group boundaries align closely with neighborhood boundaries; however, there are notable discrepancies - especially in neighborhoods 10 (West Cambridge), 12 (Cambridge Highlands), and 13 (Strawberry Hill). For these neighborhoods in particular, the geographic",
+      "full_text": "This dataset provides socio-economic information for Cambridge neighborhoods, based on 2020-2024 American Community Survey estimates.\n\nBecause the U.S. Census Bureau does not publish data at the geographic level of Cambridge neighborhoods, 2020 Census block groups were aggregated to approximate neighborhood boundaries. In most cases, block group boundaries align closely with neighborhood boundaries; however, there are notable discrepancies - especially in neighborhoods 10 (West Cambridge), 12 (Cambridge Highlands), and 13 (Strawberry Hill). For these neighborhoods in particular, the geographic boundary differences are significant, so interpret the aggregated data with extra caution.",
+      "url": "https://data.cdc.gov/d/m9gy-vc6p",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-02-06",
+      "document_type": "government_publication",
+      "dataset_id": "m9gy-vc6p",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07554131 — Evaluation of Echothiophate in Pediatric Patients With Refractory Amblyopia",
+      "snippet": "NOT_YET_RECRUITING. Refractory Amblyopia. The goal of this clinical trial is to see if a medicine called echothiophate iodide (Phospholine Iodide) can help treat children with refractory amblyopia. Amblyopia (also called lazy eye) is when one eye doesn't see as well as it should because the brain isn't using that eye correctly. Refractory amblyopia means a lazy eye that's very difficult to treat and it doesn't improve even after using com",
+      "full_text": "The goal of this clinical trial is to see if a medicine called echothiophate iodide (Phospholine Iodide) can help treat children with refractory amblyopia. Amblyopia (also called lazy eye) is when one eye doesn't see as well as it should because the brain isn't using that eye correctly. Refractory amblyopia means a lazy eye that's very difficult to treat and it doesn't improve even after using common treatments, such as putting atropine eye drops in the stronger eye to encourage use of the weaker eye.\n\nThe main questions this study aims to answer are:\n\n* Can adding echothiophate iodide eye drops help children who stopped improving with atropine alone start making progress again?\n* Does using atropine and echothiophate iodide eye drops together work better for older children and adolescents who typically do not respond well to atropine alone?\n* Besides improving eyesight, can echothiophate iodide eye drops also help with things like depth perception, seeing in crowded spaces, or noticing motion\n\nParticipants will be asked to:\n\n* Participate in the study for a total of 14 weeks\n* Attend four clinic visits\n* Use atropine drops in the stronger eye nightly for a total 12 weeks\n* Use of echothiophate iodide eye drops in the weaker eye in addition to atropine use in the stronger eye, if vision does not improve after 4 weeks of use of atropine alone in the stronger eye\n* Upload weekly photos of the eyes\n* Have a slit lamp exam performed at each visit\n* Have Best Corrected Visual Acuity (BCVA) eye measurements taken at each visit.\n* Have Optical Coherence Tomography Angiography (OCTA) images taken at at each visit.",
+      "url": "https://clinicaltrials.gov/study/NCT07554131",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07554131",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "Refractory Amblyopia"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00097162 — Visual Cortex Stimulation in Patients With Amblyopia",
+      "snippet": "COMPLETED. Amblyopia, Anisometropic Ambyopia, Amblyopia, Suppression. This study will examine whether direct current (DC) polarization (electrical stimulation) of the visual cortex can cause a temporary improvement of vision in an amblyopic eye of an adult. Amblyopia (also called lazy eye) is reduced vision in an eye, caused by abnormal brain processing of visual information. In amblyopia, the visual cortex (the part of the brain that processes visual information) f",
+      "full_text": "This study will examine whether direct current (DC) polarization (electrical stimulation) of the visual cortex can cause a temporary improvement of vision in an amblyopic eye of an adult. Amblyopia (also called lazy eye) is reduced vision in an eye, caused by abnormal brain processing of visual information. In amblyopia, the visual cortex (the part of the brain that processes visual information) favors the other eye and suppresses the image from the amblyopic eye.\n\nAmblyopia in children is treated by patching or blurring the good eye, which forces the child to use the amblyopic eye and overcome suppression by the brain. This treatment only works in children 8 years old and younger, however. Electrical stimulation of the brain can temporarily change the function of the visual cortex in adults with good vision, but its influence on the visual function of people with amblyopia is unknown. If DC polarization can improve vision in amblyopic eyes in adults, it would show that the visual cortex is still plastic, and it might help researchers develop a treatment for adults with amblyopia in the future.\n\nPatients 18 years of age and older with amblyopia caused by crossing in or turning out of the eyes in childhood or by a difference in near- or farsightedness between the eyes may be eligible for this study. Candidates are screened with a medical history and complete eye examination, including a glaucoma screening and checks of vision, in- or out-turning of the eyes, depth perception, need for glasses, and the interior structures of the eyes.\n\nParticipants undergo two study sessions, scheduled at least 24 hours apart, involving the following procedures:\n\n* Examination: Before each session, the patients' distance vision, contrast sensitivity (ability to see fading letters), and ability to read small print are checked in both eyes.\n* DC polarization: Patients receive either 20 minutes of electrical stimulation or 20 minutes of sham stimulation (each patient will receive both electrical and sham stimulation on different days).\n* Repeat examination: Immediately after the stimulation and again 20 minutes later, patients undergo repeat visual function testing. Those who show any differences in visual function 20 minutes after the stimulation are examined again 1 hour after the stimulation. Patients in whom the effect continues after 1 hour are examined again after 1 week.",
+      "url": "https://clinicaltrials.gov/study/NCT00097162",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00097162",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Amblyopia",
+        "Anisometropic Ambyopia",
+        "Amblyopia, Suppression"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Factors Associated with Amblyopia Among the Elderly in the CA Medicare Population.",
+      "snippet": "<i>Background and Objectives</i>: Amblyopia is traditionally considered a pediatric condition; however, it may persist into adulthood and remain underrecognized. We examined the associations between sociodemographic and systemic factors and claims-documented amblyopia prevalence in the 2019 California (CA) Medicare population. <i>Materials and Methods</i>: This cross-sectional study used 2019 CA Medicare claims data for 2,649,107 beneficiaries aged ≥65 years, with Part A and B coverage, and valid ZIP codes for Social Vulnerability Index (SVI) values. Amblyopia was identified using ICD-10-CM di",
+      "full_text": "<i>Background and Objectives</i>: Amblyopia is traditionally considered a pediatric condition; however, it may persist into adulthood and remain underrecognized. We examined the associations between sociodemographic and systemic factors and claims-documented amblyopia prevalence in the 2019 California (CA) Medicare population. <i>Materials and Methods</i>: This cross-sectional study used 2019 CA Medicare claims data for 2,649,107 beneficiaries aged ≥65 years, with Part A and B coverage, and valid ZIP codes for Social Vulnerability Index (SVI) values. Amblyopia was identified using ICD-10-CM diagnosis codes (H53.0x) in Medicare claims. Exposures included age, sex, race and ethnicity, systemic disease burden measured by Charlson Comorbidity Index (CCI) score, and Centers for Disease Control and Prevention SVI quartile. Logistic regression assessed associations between these factors and amblyopia diagnosis; descriptive statistics characterized refractive error and strabismus distribution by amblyopia status. <i>Results</i>: Amblyopia was present in 8460 (0.3%) beneficiaries. The largest proportions were aged 65-69 (n = 737,527; 27.8%), identified as female (n = 1,509,401; 57.0%), and were non-Hispanic White (n = 1,660,167; 62.7%). In adjusted models, increased odds of amblyopia were associated with ages 70-84 years, with the highest odds at ages 75-79 (age 75-79 vs. 65-69 adjusted odds ratio [aOR]: 1.42, 95% CI: 1.33-1.51), female sex (aOR: 1.10, 95% CI: 1.05-1.15), and a higher CCI score (CCI score ≥ 5 vs. 0 aOR: 1.30, 95% CI: 1.21-1.40). Decreased odds were associated with age ≥ 85 years (aOR: 0.88, 95% CI: 0.81-0.95), racial and ethnic minoritization (Black vs. Non-Hispanic White aOR: 0.51, 95% CI: 0.44-0.59), and a higher SVI quartile (Q4 vs. Q1 aOR: 0.67, 95% CI: 0.62-0.71). <i>Conclusions</i>: Ages 70-84 years, female sex, and higher systemic disease burden were associated with increased likelihood of amblyopia, while age ≥ 85 years, racially and ethnically minoritized groups, and those with higher social vulnerability had a decreased likelihood of documented amblyopia. Further research is needed to examine factors affecting amblyopia screening, diagnosis, and treatment in conjunction with comorbid ocular diseases in the elderly, including whether these differences reflect disparities in healthcare access and diagnostic coding rather than true differences in prevalence.",
+      "url": "https://doi.org/10.3390/medicina62101956",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Oregon Guzman R",
+        "Tseng VL",
+        "Kitayama K",
+        "Yu F",
+        "Coleman AL"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-10",
+      "doi": "10.3390/medicina62101956",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42942487",
+      "subject_terms": [
+        "Amblyopia",
+        "Elderly Population",
+        "Health Disparities",
+        "Medicare",
+        "Social Vulnerability Index",
+        "Humans",
+        "Prevalence",
+        "Logistic Models",
+        "Risk Factors",
+        "Cross-Sectional Studies",
+        "Aged",
+        "Aged, 80 and over",
+        "United States",
+        "California",
+        "Female",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Evaluation of digital binocular therapies for amblyopia after refractive adaptation in treatment-naive children aged 3-13 years: A systematic review and meta-analysis of randomised controlled trials.",
+      "snippet": "<h4>Background</h4>Patching has been the mainstay of unilateral amblyopia treatment, but adherence is challenging. Digital binocular therapies have emerged as a novel approach; however, evidence in treatment-naive children remains limited, as existing studies have predominantly included previously treated children.<h4>Objective</h4>To evaluate the effectiveness of digital binocular therapies versus patching for improving visual acuity in treatment-naive children aged 3-13 years with unilateral amblyopia following refractive adaptation.<h4>Design</h4>A systematic review and meta-analysis of ran",
+      "full_text": "<h4>Background</h4>Patching has been the mainstay of unilateral amblyopia treatment, but adherence is challenging. Digital binocular therapies have emerged as a novel approach; however, evidence in treatment-naive children remains limited, as existing studies have predominantly included previously treated children.<h4>Objective</h4>To evaluate the effectiveness of digital binocular therapies versus patching for improving visual acuity in treatment-naive children aged 3-13 years with unilateral amblyopia following refractive adaptation.<h4>Design</h4>A systematic review and meta-analysis of randomised controlled trials was conducted in accordance with PRISMA 2020 guidelines and registered in PROSPERO (CRD420261278100). Comprehensive literature searches were conducted from January 2000 to December 2025. Two independent reviewers screened and selected studies, extracted data, and assessed risk of bias using the Cochrane RoB 2 tool. The primary outcome was change in best-corrected visual acuity. Data were pooled using a random-effects model. The GRADE approach was used to rate the certainty of evidence.<h4>Results</h4>Five RCTs (n = 225) were included in the primary analysis. Digital binocular therapies showed no statistically significant difference in visual acuity compared with patching using a random-effects model (MD 0.00 logMAR, 95% CI -0.09 to 0.10; I2 = 50.2%). Sensitivity analysis including two additional RCTs judged to be at high risk of bias, one of which compared digital binocular therapy plus spectacles with spectacles alone (7 RCTs; n = 292), yielded similar results (MD 0.04 logMAR, 95% CI -0.03 to 0.10; I2 = 75.2%). The certainty of evidence for visual acuity was moderate, downgraded for inconsistency.<h4>Conclusion</h4>Digital binocular therapies may serve as adjunctive treatment options when adherence to patching is challenging. However, current evidence does not demonstrate superiority over patching in treatment-naive children with unilateral amblyopia. The evidence remains limited by the small number of RCTs and modest sample sizes.<h4>Registration</h4>This systematic review and meta-analysis was registered in the International Prospective Register of Systematic Reviews (PROSPERO) under registration number CRD420261278100 on 4 January 2026.",
+      "url": "https://doi.org/10.1371/journal.pone.0361102",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Narayanan AT",
+        "Robinson DG",
+        "Woodhouse JM"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-29",
+      "doi": "10.1371/journal.pone.0361102",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42956068",
+      "subject_terms": [
+        "Humans",
+        "Amblyopia",
+        "Treatment Outcome",
+        "Vision, Binocular",
+        "Visual Acuity",
+        "Adolescent",
+        "Child",
+        "Child, Preschool",
+        "Randomized Controlled Trials as Topic"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Vision screening programmes for school-aged children in select high-income countries: a scoping review protocol.",
+      "snippet": "Vision screening programmes for school-aged children in select high-income countries: a scoping review protocol.",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/bmjopen-2026-120924",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Rathod S",
+        "Findlay R",
+        "Black J",
+        "Edlin R",
+        "Silwal PR"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-30",
+      "doi": "10.1136/bmjopen-2026-120924",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42963100",
+      "subject_terms": [
+        "Ophthalmology",
+        "Public Health",
+        "Community Child Health"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Refractive Errors, Amblyopia Risk, and Prenatal Factors in Children with Autism Spectrum Disorder: A Cross-Sectional Study.",
+      "snippet": "<h4>Purpose</h4>This study aims to investigate the prevalence of ocular features, particularly refractive errors and amblyopia risk factors (ARFs), in children diagnosed with Autism Spectrum Disorder (ASD). Additionally, it seeks to explore their associations with selected prenatal factors.<h4>Methods</h4>This cross-sectional study included 436 children diagnosed with ASD and 508 typically developing controls, all aged between 2 and 9 years from the Tianjin region. Refractive status was measured using the Spot Vision Screener, while ARFs were determined following the guidelines set by the Amer",
+      "full_text": "<h4>Purpose</h4>This study aims to investigate the prevalence of ocular features, particularly refractive errors and amblyopia risk factors (ARFs), in children diagnosed with Autism Spectrum Disorder (ASD). Additionally, it seeks to explore their associations with selected prenatal factors.<h4>Methods</h4>This cross-sectional study included 436 children diagnosed with ASD and 508 typically developing controls, all aged between 2 and 9 years from the Tianjin region. Refractive status was measured using the Spot Vision Screener, while ARFs were determined following the guidelines set by the American Academy of Pediatric Ophthalmology and Strabismus. Information on prenatal variables, such as the mode of delivery, maternal weight gain, and self-reported maternal emotional symptoms was gathered via parental surveys. The data were analyzed statistically using SPSS version 27.0.<h4>Results</h4>The results showed that 42.7% of children with ASD presented refractive errors, a rate notably higher than the 36.8% observed in the control group, with hyperopia and astigmatism being the most prevalent conditions. 15.4% of children with ASD were identified as having ARFs, compared to 8.3% in the control group (P <0.05). Notably, 90% of the children with ASD had refractive errors that required correction but were left uncorrected. Prenatal factors, including cesarean delivery (OR = 2.298, P < 0.05) and self-reported maternal emotional symptoms (OR = 5.150, P < 0.05), were found to be significantly associated with both ASD and the presence of refractive errors and amblyopia in this cross-sectional analysis.<h4>Conclusion</h4>Children with ASD exhibit a higher incidence of refractive errors and ARFs, with prenatal influences playing a significant role. Additionally, the high rate of uncorrected refractive errors in this population highlights a critical gap in visual care. Early diagnosis and treatment, along with targeted management of prenatal risk factors, are critical for improving both visual health and overall developmental outcomes in this group.<h4>Trial registration</h4>Registration number: ClinicalTrials.gov ID NCT06122519. Registration date: October 2023.",
+      "url": "https://doi.org/10.2147/ijgm.s620724",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Liu M",
+        "Wang J",
+        "Ren L",
+        "Shi J",
+        "Cheng Y",
+        "Guo Y",
+        "Pan X",
+        "Zhang Z",
+        "Wang C",
+        "Zhang W"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-04",
+      "doi": "10.2147/ijgm.s620724",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42572738",
+      "subject_terms": [
+        "Amblyopia",
+        "Refractive Errors",
+        "Autism Spectrum Disorder",
+        "Prenatal"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A Descriptive Study of the Pattern of Refractive Errors, Amblyopia Burden, and Effective Refractive Error Coverage Among Children Attending a Tertiary Hospital in Northern Sri Lanka.",
+      "snippet": "<h4>Background</h4>Visual impairment affects children's learning, development, and quality of life. Refractive errors (REs) are the most prevalent form of VI among ocular conditions, especially in children. They often begin in childhood and can progress significantly if left uncorrected, leading to complications such as amblyopia or long-term visual disability. Thus, this study was conducted to describe the patterns of REs, examine demographic and behavioral characteristics, and assess the burden of amblyopia and effective RE coverage among schoolchildren with REs attending the Ophthalmology U",
+      "full_text": "<h4>Background</h4>Visual impairment affects children's learning, development, and quality of life. Refractive errors (REs) are the most prevalent form of VI among ocular conditions, especially in children. They often begin in childhood and can progress significantly if left uncorrected, leading to complications such as amblyopia or long-term visual disability. Thus, this study was conducted to describe the patterns of REs, examine demographic and behavioral characteristics, and assess the burden of amblyopia and effective RE coverage among schoolchildren with REs attending the Ophthalmology Unit of Teaching Hospital Jaffna, Sri Lanka.<h4>Methodology</h4>This hospital-based prospective cross-sectional study was conducted at the Ophthalmology Unit of Teaching Hospital Jaffna. Data were collected over two months among schoolchildren aged 6-18 years with REs. A total of 253 participants were recruited using systematic random sampling. Data on demographic factors, family history, outdoor activities, screen exposure, spectacle use, visual acuity, and RE patterns were collected using an interviewer-administered questionnaire and medical records from routine eye examinations. Visual assessments and refraction were performed according to standard ophthalmic procedures. Data were analyzed using IBM SPSS Statistics version 25.0 (IBM Corp., Armonk, NY, USA) with descriptive statistics.<h4>Results</h4>A total of 253 schoolchildren with REs were included, with a mean age of 11.7±3.6 years; 138 (54.5%) were female. Astigmatism was the most common RE (118, 46.6%), followed by myopic astigmatism (66, 26.1%) and myopia (58, 22.9%). A family history of RE was present in 33.2% (n=84) of participants. The effective RE coverage was 18.6%. Among children previously prescribed spectacles, only 47 (33.3%) were current users, with lack of information (58, 61.7%) and affordability (20, 21.3%) being the main barriers to spectacle use. Amblyopia was present in 152 (60.1%) participants and was most common among children with hyperopic astigmatism (5, 100%) and hyperopia (5, 83.3%).<h4>Discussion</h4>Astigmatism was the most common RE among children attending a tertiary eye care center in Northern Sri Lanka, followed by myopic astigmatism and myopia. A high burden of amblyopia and very low effective RE coverage were observed, indicating inadequate utilization of refractive services despite spectacle prescriptions; the high amblyopia burden likely reflects the tertiary referral-based study population rather than the general community. Lack of information and affordability were the main barriers to spectacle use. These findings highlight the need to strengthen early vision screening, improve awareness of spectacle compliance, and enhance access to affordable eye care services for children in Northern Sri Lanka.<h4>Conclusion</h4>As the first hospital-based evidence of its kind from Northern Sri Lanka, these findings provide a starting point for local eye care planning while highlighting the broader need for community-based research to establish the true population burden. Strengthening screening pathways, support for spectacle compliance, and the affordability of eye care should be prioritized as immediate steps toward reducing preventable childhood VI in this region.",
+      "url": "https://doi.org/10.7759/cureus.114006",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Muthusamy M",
+        "Jeyaratnam T",
+        "Thirunavukarasu K",
+        "Kumaran S",
+        "Uruthirakumar P",
+        "Kanmanirajah J",
+        "Kumutharanjan A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-05",
+      "doi": "10.7759/cureus.114006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42559230",
+      "subject_terms": [
+        "Myopia",
+        "Astigmatism",
+        "Refractive Error",
+        "School Children",
+        "Low- And Middle-income Countries",
+        "Effective Spectacles Coverage"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100",
@@ -3946,5 +5379,35 @@
       "children"
     ],
     "captured_at": "2026-12-08T06:35:08Z"
+  },
+  "second": {
+    "query": "amblyopia work older children",
+    "head": "amblyopia",
+    "source": "term",
+    "facet": [
+      "work",
+      "older",
+      "children"
+    ],
+    "long_forms": {},
+    "term": "amblyopia",
+    "candidates": [
+      "amblyopia",
+      "autorefraction",
+      "contrast sensitivity",
+      "Lea symbols",
+      "Ophthalmology and Visual Health Research",
+      "Ophthalmology and Visual Impairment Studies",
+      "preschool vision screening",
+      "screening program implementation",
+      "screening validity",
+      "St. John's, Newfoundland",
+      "stereoacuity",
+      "Teller Acuity Cards",
+      "visual acuity",
+      "Visual perception and processing mechanisms"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:22:59Z"
   }
 }

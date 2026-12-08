@@ -38,6 +38,12 @@
       "crossref": "galaxy ruled MOND alternative dark matter hold",
       "arxiv": "galaxy ruled MOND alternative dark matter hold",
       "inspire_hep": "galaxy ruled MOND alternative dark matter hold"
+    },
+    "second": {
+      "openalex": "Dark Matter and Cosmic Phenomena hold",
+      "crossref": "Dark Matter and Cosmic Phenomena hold",
+      "arxiv": "Dark Matter and Cosmic Phenomena hold",
+      "inspire_hep": "Dark Matter and Cosmic Phenomena hold"
     }
   },
   "routes": {
@@ -94,6 +100,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +138,12 @@
       "crossref": 3106.8,
       "arxiv": 1201.9,
       "inspire_hep": 255.0
+    },
+    "second": {
+      "openalex": 1070.3,
+      "crossref": 4337.4,
+      "arxiv": 704.4,
+      "inspire_hep": 641.3
     }
   },
   "gold_route_discipline": "physics",
@@ -1489,6 +1519,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1597,6 +1632,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1658,6 +1698,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1713,6 +1758,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1912,6 +1962,658 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "Dark matter and cosmic structure",
+      "snippet": "The current standard model for the evolution of cosmic structure is reviewed, tracing its development over the last forty years and focussing specifically on the role played by numerical simulations and on aspects related to the nature of dark matter.",
+      "full_text": "The current standard model for the evolution of cosmic structure is reviewed, tracing its development over the last forty years and focussing specifically on the role played by numerical simulations and on aspects related to the nature of dark matter.",
+      "url": "https://openalex.org/W2111438709",
+      "_adapter": "openalex",
+      "authors": [
+        "Carlos Silvestre Frenk",
+        "S. D. M. White"
+      ],
+      "venue": "Annalen der Physik",
+      "publication_date": "2012",
+      "doi": "10.1002/andp.201200212",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "structure formation",
+        "LambdaCDM model",
+        "numerical simulation",
+        "large-scale structure",
+        "galaxy formation",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New physics from the polarized light of the cosmic microwave background",
+      "snippet": "New physics from the polarized light of the cosmic microwave background",
+      "full_text": null,
+      "url": "https://openalex.org/W4280535916",
+      "_adapter": "openalex",
+      "authors": [
+        "Eiichiro Komatsu"
+      ],
+      "venue": "Nature Reviews Physics",
+      "publication_date": "2022",
+      "doi": "10.1038/s42254-022-00452-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CMB polarization",
+        "cosmic birefringence",
+        "parity violation",
+        "dark matter",
+        "dark energy",
+        "primordial gravitational waves",
+        "cosmic inflation",
+        "early universe",
+        "CMB polarization rotation",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Noncommutative and Quantum Gravity Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Indirect dark matter searches in gamma and cosmic rays",
+      "snippet": "Indirect dark matter searches in gamma and cosmic rays",
+      "full_text": null,
+      "url": "https://openalex.org/W2594203908",
+      "_adapter": "openalex",
+      "authors": [
+        "Jan Conrad",
+        "Olaf Reimer"
+      ],
+      "venue": "Nature Physics",
+      "publication_date": "2017",
+      "doi": "10.1038/nphys4049",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "indirect dark matter detection",
+        "dark matter annihilation",
+        "dark matter decay",
+        "WIMPs",
+        "gamma-ray observations",
+        "cosmic rays",
+        "positrons",
+        "antiprotons",
+        "neutrinos",
+        "antinuclei",
+        "Dark Matter and Cosmic Phenomena",
+        "Astrophysics and Cosmic Phenomena",
+        "Particle physics theoretical and experimental studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cosmic Visions Dark Energy: Science",
+      "snippet": "Cosmic surveys provide crucial information about high energy physics including strong evidence for dark energy, dark matter, and inflation. Ongoing and upcoming surveys will start to identify the underlying physics of these new phenomena, including tight constraints on the equation of state of dark energy, the viability of modified gravity, the existence of extra light species, the masses of the neutrinos, and the potential of the field that drove inflation. Even after the Stage IV experiments, DESI and LSST, complete their surveys, there will still be much information left in the sky. This ad",
+      "full_text": "Cosmic surveys provide crucial information about high energy physics including strong evidence for dark energy, dark matter, and inflation. Ongoing and upcoming surveys will start to identify the underlying physics of these new phenomena, including tight constraints on the equation of state of dark energy, the viability of modified gravity, the existence of extra light species, the masses of the neutrinos, and the potential of the field that drove inflation. Even after the Stage IV experiments, DESI and LSST, complete their surveys, there will still be much information left in the sky. This additional information will enable us to understand the physics underlying the dark universe at an even deeper level and, in case Stage IV surveys find hints for physics beyond the current Standard Model of Cosmology, to revolutionize our current view of the universe. There are many ideas for how best to supplement and aid DESI and LSST in order to access some of this remaining information and how surveys beyond Stage IV can fully exploit this regime. These ideas flow to potential projects that could start construction in the 2020's.",
+      "url": "https://openalex.org/W4301483273",
+      "_adapter": "openalex",
+      "authors": [
+        "Scott Dodelson",
+        "Katrin Heitmann",
+        "Christopher M. Hirata",
+        "K. Honscheid",
+        "Aaron J. Roodman",
+        "Uroš Seljak",
+        "Anže Slosar",
+        "Mark Trodden"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016",
+      "doi": "10.48550/arxiv.1604.07626",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark energy",
+        "dark matter",
+        "dark energy equation of state",
+        "modified gravity",
+        "neutrino mass",
+        "inflation (cosmology)",
+        "DESI",
+        "LSST",
+        "Stage IV surveys",
+        "beyond the Standard Model",
+        "cosmology",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "History of dark matter",
+      "snippet": "The standard model of modern cosmology is unthinkable without dark matter, although direct detections are still missing. A broad perspective of how dark matter was postulated and became accepted is presented, from prehistory, over observations of galaxy clusters, galaxy rotation curves, the search for baryonic dark matter, possible alternative explanations via modified gravity, up to the hunt for dark matter particles. The interplay is described between observational discoveries and theoretical arguments which led finally to the adoption of this paradigm.",
+      "full_text": "The standard model of modern cosmology is unthinkable without dark matter, although direct detections are still missing. A broad perspective of how dark matter was postulated and became accepted is presented, from prehistory, over observations of galaxy clusters, galaxy rotation curves, the search for baryonic dark matter, possible alternative explanations via modified gravity, up to the hunt for dark matter particles. The interplay is described between observational discoveries and theoretical arguments which led finally to the adoption of this paradigm.",
+      "url": "https://openalex.org/W2403089519",
+      "_adapter": "openalex",
+      "authors": [
+        "Gianfranco Bertone",
+        "Dan Hooper"
+      ],
+      "venue": "Reviews of Modern Physics",
+      "publication_date": "2018",
+      "doi": "10.1103/revmodphys.90.045002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "galaxy rotation curves",
+        "galaxy clusters",
+        "baryonic dark matter",
+        "modified gravity",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter",
+      "snippet": "We review observational, experimental and theoretical results related to Dark Matter.",
+      "full_text": "We review observational, experimental and theoretical results related to Dark Matter.",
+      "url": "https://openalex.org/W4399404957",
+      "_adapter": "openalex",
+      "authors": [
+        "Marco Cirelli",
+        "Алессандро Струмиа",
+        "Jure Zupan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2406.01705",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark matter",
+        "observational cosmology",
+        "dark matter detection",
+        "dark matter theory",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark matter properties through cosmic history",
+      "snippet": "We perform the first test of dark matter (DM) stress-energy evolution through cosmic history, using cosmic microwave background measurements supplemented with baryon acoustic oscillation data and the Hubble Space Telescope key project data. We constrain the DM equation of state (EoS) in 8 redshift bins, and its sound speed and (shear) viscosity in 9 redshift bins, finding no convincing evidence for non-$\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ values in any of the redshift bins. Despite this enlarged parameter space, the sound speed and viscosity are constrained relatively well at late times",
+      "full_text": "We perform the first test of dark matter (DM) stress-energy evolution through cosmic history, using cosmic microwave background measurements supplemented with baryon acoustic oscillation data and the Hubble Space Telescope key project data. We constrain the DM equation of state (EoS) in 8 redshift bins, and its sound speed and (shear) viscosity in 9 redshift bins, finding no convincing evidence for non-$\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ values in any of the redshift bins. Despite this enlarged parameter space, the sound speed and viscosity are constrained relatively well at late times (due to the inclusion of CMB lensing), whereas the EoS is most strongly constrained around recombination. These results constrain for the first time the level of ``coldness'' required of DM across various cosmological epochs at both the background and perturbative levels. We show that simultaneously allowing time dependence for both the EoS and sound speed parameters shifts the posterior of the DM abundance before recombination to a higher value, while keeping the present day DM abundance similar to the $\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ value. This shifts the posterior for the present day Hubble constant compared to $\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$, suggesting that DM with time-dependent parameters is well-suited to explore possible solutions to persistent tensions within the $\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ model. We perform a detailed comparison with our previous study involving a vanishing sound speed and viscosity using the same datasets in order to explain the physical mechanism behind these shifts.",
+      "url": "https://openalex.org/W3020039832",
+      "_adapter": "openalex",
+      "authors": [
+        "S. Ilić",
+        "Michael Kopp",
+        "Constantinos Skordis",
+        "Daniel B. Thomas"
+      ],
+      "venue": "Physical review. D/Physical review. D.",
+      "publication_date": "2021",
+      "doi": "10.1103/physrevd.104.043520",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter equation of state",
+        "dark matter abundance",
+        "Hubble tension",
+        "CMB lensing",
+        "baryon acoustic oscillations",
+        "recombination epoch",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter Signals In Cosmic Rays?",
+      "snippet": "The flux of the diffuse gamma-ray background radiation (GBR) does not confirm that the excess in the flux of cosmic ray electrons between 300-800 GeV, which was measured locally with the ATIC instrument in balloon flights over Antartica, is universal as expected from dark matter annihilation. Neither does the increase with energy of the fraction of positrons in the cosmic ray flux of electrons in the 10-100 GeV range that was measured by PAMELA imply a dark matter origin: It is consistent with that expected from the sum of the two major sources of Galactic cosmic rays, non relativistic spheric",
+      "full_text": "The flux of the diffuse gamma-ray background radiation (GBR) does not confirm that the excess in the flux of cosmic ray electrons between 300-800 GeV, which was measured locally with the ATIC instrument in balloon flights over Antartica, is universal as expected from dark matter annihilation. Neither does the increase with energy of the fraction of positrons in the cosmic ray flux of electrons in the 10-100 GeV range that was measured by PAMELA imply a dark matter origin: It is consistent with that expected from the sum of the two major sources of Galactic cosmic rays, non relativistic spherical ejecta and highly relativistic jets from supernova explosions.",
+      "url": "https://openalex.org/W3027991389",
+      "_adapter": "openalex",
+      "authors": [
+        "S. Dado",
+        "Arnon Dar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009",
+      "doi": "10.48550/arxiv.0903.0165",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark matter annihilation",
+        "cosmic ray electrons",
+        "gamma-ray background",
+        "positron fraction",
+        "PAMELA",
+        "galactic cosmic rays",
+        "supernova ejecta",
+        "cosmic ray origin",
+        "Dark Matter and Cosmic Phenomena",
+        "Astrophysics and Cosmic Phenomena",
+        "Particle physics theoretical and experimental studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark matter phenomena",
+      "snippet": "Dark matter phenomena",
+      "full_text": null,
+      "url": "https://doi.org/10.22323/1.236.0014",
+      "_adapter": "crossref",
+      "authors": [
+        "Marco Cirelli"
+      ],
+      "venue": "Proceedings of The 34th International Cosmic Ray Conference  — PoS(ICRC2015)",
+      "publication_date": "2016",
+      "doi": "10.22323/1.236.0014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Investigating dark matter with cosmic gamma rays",
+      "snippet": "Investigating dark matter with cosmic gamma rays",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/978-1-6817-4269-4ch3",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrea Albert"
+      ],
+      "venue": "Searching for Dark Matter with Cosmic Gamma Rays",
+      "publication_date": "2016",
+      "doi": "10.1088/978-1-6817-4269-4ch3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Five. What Is Dark Matter?",
+      "snippet": "Five. What Is Dark Matter?",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-006",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afterword: Dark Stars",
+      "snippet": "Afterword: Dark Stars",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-011",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "snippet": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075",
+      "_adapter": "crossref",
+      "authors": [
+        "Katherine Freese"
+      ],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SEARCHES FOR DARK MATTER PARTICLES THROUGH COSMIC RAY MEASUREMENTS",
+      "snippet": "SEARCHES FOR DARK MATTER PARTICLES THROUGH COSMIC RAY MEASUREMENTS",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789812776808_0019",
+      "_adapter": "crossref",
+      "authors": [
+        "PIERO ULLIO"
+      ],
+      "venue": "Matter, Anti-Matter and Dark Matter",
+      "publication_date": "2002",
+      "doi": "10.1142/9789812776808_0019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Seven. The Experimental Hunt for Dark Matter Particles",
+      "snippet": "Seven. The Experimental Hunt for Dark Matter Particles",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-008",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-008",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Frontmatter",
+      "snippet": "Frontmatter",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-fm",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-fm",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter in the Coming Decade: Complementary Paths to Discovery and Beyond",
+      "snippet": "In this report we summarize the many dark matter searches currently being pursued through four complementary approaches: direct detection, indirect detection, collider experiments, and astrophysical probes. The essential features of broad classes of experiments are described, each with their own strengths and weaknesses. The complementarity of the different dark matter searches is discussed qualitatively and illustrated quantitatively in two simple theoretical frameworks. Our primary conclusion is that the diversity of possible dark matter candidates requires a balanced program drawing from al",
+      "full_text": "In this report we summarize the many dark matter searches currently being pursued through four complementary approaches: direct detection, indirect detection, collider experiments, and astrophysical probes. The essential features of broad classes of experiments are described, each with their own strengths and weaknesses. The complementarity of the different dark matter searches is discussed qualitatively and illustrated quantitatively in two simple theoretical frameworks. Our primary conclusion is that the diversity of possible dark matter candidates requires a balanced program drawing from all four approaches.",
+      "url": "https://arxiv.org/abs/1305.1605v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Bauer",
+        "James Buckley",
+        "Matthew Cahill-Rowley",
+        "Randel Cotta",
+        "Alex Drlica-Wagner",
+        "Jonathan L. Feng",
+        "Stefan Funk",
+        "JoAnne Hewett",
+        "Dan Hooper",
+        "Ahmed Ismail",
+        "Manoj Kaplinghat",
+        "Alexander Kusenko",
+        "Konstantin Matchev",
+        "Daniel McKinsey",
+        "Tom Rizzo",
+        "William Shepherd",
+        "Tim M. P. Tait",
+        "Alexander M. Wijangco",
+        "Matthew Wood"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-05-07",
+      "doi": "10.1016/j.dark.2015.04.001",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1305.1605v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ultrahigh energy cosmic rays from dark matter annihilation",
+      "snippet": "Annihilation of clumped superheavy dark matter provides an interesting explanation for the origin of ultrahigh energy cosmic rays. The predicted anisotropy signal provides a unique signature for this scenario.",
+      "full_text": "Annihilation of clumped superheavy dark matter provides an interesting explanation for the origin of ultrahigh energy cosmic rays. The predicted anisotropy signal provides a unique signature for this scenario.",
+      "url": "https://arxiv.org/abs/astro-ph/0205158v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "R. Dick",
+        "P. Blasi",
+        "E. W. Kolb"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2002-05-10",
+      "doi": "10.1016/S0920-5632(03)02106-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0205158v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-wavelength Searches for Particle Dark Matter",
+      "snippet": "If dark matter particles pair annihilate into stable Standard Model particles, a population of energetic, non-thermal electrons and positrons is necessarily produced. The secondary radiation resulting from the energy losses of this non-standard population (including synchrotron and inverse Compton up-scattering of background radiation photons) in turn produces a peculiar multi-wavelength spectrum, extending from radio to gamma-ray frequencies. We give here an overview of multi-wavelength searches for dark matter, including the expected injection spectrum and production rate of electrons and po",
+      "full_text": "If dark matter particles pair annihilate into stable Standard Model particles, a population of energetic, non-thermal electrons and positrons is necessarily produced. The secondary radiation resulting from the energy losses of this non-standard population (including synchrotron and inverse Compton up-scattering of background radiation photons) in turn produces a peculiar multi-wavelength spectrum, extending from radio to gamma-ray frequencies. We give here an overview of multi-wavelength searches for dark matter, including the expected injection spectrum and production rate of electrons and positrons from dark matter annihilation, the computation of the effects of propagation and energy losses and the actual multi-wavelength emission. We then outline the application of this general framework to the case of galaxy clusters (specifically Coma, 1E 0657-56 - the so-called Bullet cluster - and Ophiuchus) and of dwarf spheroidal galaxies (including Draco, Fornax, Ursa Minor and Carina). We also review the application of multi-wavelength search strategies to our own Milky Way, and more specifically to the Galactic center environment, to dark galactic mini-halos and to the so-called WMAP haze and other radio data. We argue that multi-wavelength observations will complement gamma-ray observations as probes of particle dark matter, since the expected luminosities at different frequencies are generically comparable. The indirect search for dark matter with astronomical observations at various frequencies is therefore a crucial and indispensable element in the quest for the fundamental nature of dark matter.",
+      "url": "https://arxiv.org/abs/1001.4086v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stefano Profumo",
+        "Piero Ullio"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-01-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1001.4086v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Indirect Dark Matter Signatures in the Cosmic Dark Ages I. Generalizing the Bound on s-wave Dark Matter Annihilation from Planck",
+      "snippet": "Recent measurements of the cosmic microwave background (CMB) anisotropies by Planck provide a sensitive probe of dark matter annihilation during the cosmic dark ages, and specifically constrain the annihilation parameter $f_\\mathrm{eff} \\langle σv \\rangle/m_χ$. Using new results (Paper II) for the ionization produced by particles injected at arbitrary energies, we calculate and provide $f_\\mathrm{eff}$ values for photons and $e^+e^-$ pairs injected at keV-TeV energies; the $f_\\mathrm{eff}$ value for any dark matter model can be obtained straightforwardly by weighting these results by the spect",
+      "full_text": "Recent measurements of the cosmic microwave background (CMB) anisotropies by Planck provide a sensitive probe of dark matter annihilation during the cosmic dark ages, and specifically constrain the annihilation parameter $f_\\mathrm{eff} \\langle σv \\rangle/m_χ$. Using new results (Paper II) for the ionization produced by particles injected at arbitrary energies, we calculate and provide $f_\\mathrm{eff}$ values for photons and $e^+e^-$ pairs injected at keV-TeV energies; the $f_\\mathrm{eff}$ value for any dark matter model can be obtained straightforwardly by weighting these results by the spectrum of annihilation products. This result allows the sensitive and robust constraints on dark matter annihilation presented by the Planck Collaboration to be applied to arbitrary dark matter models with $s$-wave annihilation. We demonstrate the validity of this approach using principal component analysis. As an example, we integrate over the spectrum of annihilation products for a range of Standard Model final states to determine the CMB bounds on these models as a function of dark matter mass, and demonstrate that the new limits generically exclude models proposed to explain the observed high-energy rise in the cosmic ray positron fraction. We make our results publicly available at http://nebel.rc.fas.harvard.edu/epsilon.",
+      "url": "https://arxiv.org/abs/1506.03811v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tracy R. Slatyer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-06-11",
+      "doi": "10.1103/PhysRevD.93.023527",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1506.03811v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:17+0100",
@@ -1930,5 +2632,32 @@
       "hold"
     ],
     "captured_at": "2026-12-08T06:40:24Z"
+  },
+  "second": {
+    "query": "Dark Matter and Cosmic Phenomena hold",
+    "head": "Dark Matter and Cosmic Phenomena",
+    "source": "term",
+    "facet": [
+      "hold"
+    ],
+    "long_forms": {},
+    "term": "Dark Matter and Cosmic Phenomena",
+    "candidates": [
+      "Cosmology and Gravitation Theories",
+      "Dark Matter and Cosmic Phenomena",
+      "Galaxies: Formation, Evolution, Phenomena",
+      "cosmology",
+      "galaxy rotation curves",
+      "cluster dynamics",
+      "cold dark matter",
+      "dwarf spheroidal galaxies",
+      "modified gravity",
+      "scalar-tensor gravity",
+      "structure formation",
+      "superclusters",
+      "Tully-Fisher relation"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:28:05Z"
   }
 }

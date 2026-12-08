@@ -54,6 +54,16 @@
       "clinicaltrials_gov": "chronic migraines preventive therapies trials cut number headache days month",
       "openfda": "chronic migraines preventive therapies trials cut number headache days month",
       "europe_pmc": "chronic migraines preventive therapies trials cut number headache days month"
+    },
+    "second": {
+      "openalex": "migraine prophylaxis cut number month",
+      "crossref": "migraine prophylaxis cut number month",
+      "arxiv": "migraine prophylaxis cut number month",
+      "pubmed": "migraine prophylaxis cut number month",
+      "cdc": "migraine prophylaxis cut number month",
+      "clinicaltrials_gov": "migraine prophylaxis cut number month",
+      "openfda": "migraine prophylaxis cut number month",
+      "europe_pmc": "migraine prophylaxis cut number month"
     }
   },
   "routes": {
@@ -123,6 +133,27 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -155,6 +186,16 @@
       "clinicaltrials_gov": 267.4,
       "openfda": 1079.8,
       "europe_pmc": 628.7
+    },
+    "second": {
+      "openalex": 1036.9,
+      "crossref": 3185.6,
+      "arxiv": 654.5,
+      "pubmed": 1191.8,
+      "cdc": 9386.0,
+      "clinicaltrials_gov": 416.8,
+      "openfda": 1136.6,
+      "europe_pmc": 3255.1
     }
   },
   "adapters_skipped_no_key": {
@@ -165,6 +206,9 @@
       "nice"
     ],
     "topic": [
+      "nice"
+    ],
+    "second": [
       "nice"
     ]
   },
@@ -2630,6 +2674,11 @@
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3597,6 +3646,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3712,6 +3766,12 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -4023,6 +4083,1682 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Adherence with Migraine Prophylaxis in Clinical Practice",
+      "snippet": "OBJECTIVE: To characterize adherence with antidepressants, antiepileptic drugs, and beta blockers as prophylaxis against migraine in typical clinical practice. METHODS: Using a large US health insurance claims database (calendar years 2003 to 2005), we identified all patients with migraine who began prophylaxis with selected antidepressants, antiepileptic drugs, or beta blockers (\"study agents\"). Patients not continuously enrolled for 6 months prior to start of prophylaxis (\"pretreatment\") and for 6 months subsequently (\"follow-up\") were excluded. Treatment cohorts were constituted based on th",
+      "full_text": "OBJECTIVE: To characterize adherence with antidepressants, antiepileptic drugs, and beta blockers as prophylaxis against migraine in typical clinical practice. METHODS: Using a large US health insurance claims database (calendar years 2003 to 2005), we identified all patients with migraine who began prophylaxis with selected antidepressants, antiepileptic drugs, or beta blockers (\"study agents\"). Patients not continuously enrolled for 6 months prior to start of prophylaxis (\"pretreatment\") and for 6 months subsequently (\"follow-up\") were excluded. Treatment cohorts were constituted based on the type of prophylaxis received. Adherence with migraine prophylaxis was examined by type of agent received using medication possession ratios (MPRs), defined as total days with medication divided by total follow-up days. MPR < 0.80 was considered indicative of nonadherence. RESULTS: A total of 4,634 patients met all entry criteria and received antidepressants (n = 1,803), antiepileptics (n = 1,896), or beta blockers (n = 935) on their index date. Over the next 6 months, the mean (SD) number of prescriptions for study agents was 2.7 (1.9) for antidepressants, 2.9 (2.0) for antiepileptics, and 2.8 (2.0) for beta blockers, totaling 91.0 (71.4), 98.7 (75.6), and 96.7 (73.0) therapy-days, respectively. Mean MPR at 6 months was 0.48 for antidepressants, 0.51 for antiepileptics, and 0.51 for beta blockers. By the end of the follow-up, 73.4%, 70.2%, and 67.6% of patients who initiated migraine prophylaxis with antidepressants, antiepileptics, and beta blockers, respectively, were designated nonadherent (ie, MPR < 0.80). CONCLUSION: Our findings suggest that many patients who begin migraine prophylaxis with antidepressants, antiepileptics, or beta blockers are no longer taking these medications at 6 months.",
+      "url": "https://openalex.org/W1897338340",
+      "_adapter": "openalex",
+      "authors": [
+        "Ariel Berger",
+        "Lisa M. Bloudek",
+        "Sepideh F. Varon",
+        "Gerry Oster"
+      ],
+      "venue": "Pain Practice",
+      "publication_date": "2012",
+      "doi": "10.1111/j.1533-2500.2012.00530.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine prophylaxis",
+        "medication adherence",
+        "antidepressants",
+        "antiepileptic drugs",
+        "beta-blockers",
+        "medication possession ratio",
+        "health insurance claims data",
+        "clinical practice",
+        "Migraine and Headache Studies",
+        "Medication Adherence and Compliance",
+        "Musculoskeletal pain and rehabilitation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparison of flunarizine and topiramate for the prophylaxis of pediatric migraines",
+      "snippet": "Comparison of flunarizine and topiramate for the prophylaxis of pediatric migraines",
+      "full_text": null,
+      "url": "https://openalex.org/W2083108538",
+      "_adapter": "openalex",
+      "authors": [
+        "Hunmin Kim",
+        "Sung Hwan Byun",
+        "Jon Soo Kim",
+        "Byung Chan Lim",
+        "Jong‐Hee Chae",
+        "Jieun Choi",
+        "Ki Joong Kim",
+        "Yong Seung Hwang",
+        "Hee Young Hwang"
+      ],
+      "venue": "European Journal of Paediatric Neurology",
+      "publication_date": "2012",
+      "doi": "10.1016/j.ejpn.2012.10.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "flunarizine",
+        "topiramate",
+        "pediatric migraine",
+        "migraine prophylaxis",
+        "migraine with aura",
+        "migraine without aura",
+        "treatment efficacy",
+        "tolerability",
+        "treatment retention",
+        "adverse events",
+        "Migraine and Headache Studies",
+        "Temporomandibular Joint Disorders",
+        "Intracranial Aneurysms: Treatment and Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The sense of stopping migraine prophylaxis",
+      "snippet": "INTRODUCTION: Migraine prophylactic therapy has changed over recent years with the development and approval of monoclonal antibodies (mAbs) targeting the calcitonin gene-related peptide (CGRP) pathway. As new therapies emerged, leading headache societies have been providing guidelines on the initiation and escalation of such therapies. However, there is a lack of robust evidence looking at the duration of successful prophylaxis and the effects of therapy discontinuation. In this narrative review we explore both the biological and clinical rationale for prophylactic therapy discontinuation to p",
+      "full_text": "INTRODUCTION: Migraine prophylactic therapy has changed over recent years with the development and approval of monoclonal antibodies (mAbs) targeting the calcitonin gene-related peptide (CGRP) pathway. As new therapies emerged, leading headache societies have been providing guidelines on the initiation and escalation of such therapies. However, there is a lack of robust evidence looking at the duration of successful prophylaxis and the effects of therapy discontinuation. In this narrative review we explore both the biological and clinical rationale for prophylactic therapy discontinuation to provide a basis for clinical decision-making. METHODS: Three different literature search strategies were conducted for this narrative review. These include i) stopping rules in comorbidities of migraine in which overlapping preventives are prescribed, notably depression and epilepsy; ii) stopping rules of oral treatment and botox; iii) stopping rules of antibodies targeting the CGRP (receptor). Keywords were utilized in the following databases: Embase, Medline ALL, Web of Science Core collection, Cochran Central Register of Controlled Trials, and Google Scholar. DISCUSSION: Reasons to guide decision-making in stopping prophylactic migraine therapies include adverse events, efficacy failure, drug holiday following long-term administration, and patient-specific reasons. Certain guidelines contain both positive and negative stopping rules. Following withdrawal of migraine prophylaxis, migraine burden may return to pre-treatment level, remain unchanged, or lie somewhere in-between. The current suggestion to discontinue CGRP(-receptor) targeted mAbs after 6 to 12 months is based on expert opinion, as opposed to robust scientific evidence. Current guidelines advise the clinician to assess the success of CGRP(-receptor) targeted mAbs after three months. Based on excellent tolerability data and the absence of scientific data, we propose if no other reasons apply, to stop the use of mAbs when the number of migraine days decreases to four or fewer migraine days per month. There is a higher likelihood of developing side effects with oral migraine preventatives, and so we suggest stopping these drugs according to the national guidelines if they are well tolerated. CONCLUSION: Translational and basic studies are warranted to investigate the long-term effects of a preventive drug after its discontinuation, starting from what is known about the biology of migraine. In addition, observational studies and, eventually, clinical trials focusing on the effect of discontinuation of migraine prophylactic therapies, are essential to substantiate evidence-based recommendations on stopping rules for both oral preventives and CGRP(-receptor) targeted therapies in migraine.",
+      "url": "https://openalex.org/W4320892135",
+      "_adapter": "openalex",
+      "authors": [
+        "Linda Al‐Hassany",
+        "Hannah Lyons",
+        "Deirdre M. Boucherie",
+        "Fatemeh Farham",
+        "Kristin Sophie Lange",
+        "Karol Marschollek",
+        "Dilara Onan",
+        "Umberto Pensato",
+        "Elisabeth Storch",
+        "Torrente Angelo",
+        "Marta Waliszewska‐Prosół",
+        "Uwe Reuter"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2023",
+      "doi": "10.1186/s10194-023-01539-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine prophylaxis",
+        "prophylaxis discontinuation",
+        "stopping rules",
+        "monoclonal antibodies",
+        "CGRP receptor antagonists",
+        "calcitonin gene-related peptide",
+        "botulinum toxin",
+        "drug holidays",
+        "adverse events",
+        "migraine burden",
+        "comorbid depression",
+        "epilepsy",
+        "Migraine and Headache Studies",
+        "Intracranial Aneurysms: Treatment and Complications",
+        "Temporomandibular Joint Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Pharmacological interventions for prophylaxis of vestibular migraine",
+      "snippet": "BACKGROUND: Vestibular migraine is a form of migraine where one of the main features is recurrent attacks of vertigo. These episodes are often associated with other features of migraine, including headache and sensitivity to light or sound. These unpredictable and severe attacks of vertigo can lead to a considerable reduction in quality of life. The condition is estimated to affect just under 1% of the population, although many people remain undiagnosed. A number of pharmacological interventions have been used or proposed to be used as prophylaxis for this condition, to help reduce the frequen",
+      "full_text": "BACKGROUND: Vestibular migraine is a form of migraine where one of the main features is recurrent attacks of vertigo. These episodes are often associated with other features of migraine, including headache and sensitivity to light or sound. These unpredictable and severe attacks of vertigo can lead to a considerable reduction in quality of life. The condition is estimated to affect just under 1% of the population, although many people remain undiagnosed. A number of pharmacological interventions have been used or proposed to be used as prophylaxis for this condition, to help reduce the frequency of the attacks. These are predominantly based on treatments that are in use for headache migraine, with the belief that the underlying pathophysiology of these conditions is similar. OBJECTIVES: To assess the benefits and harms of pharmacological treatments used for prophylaxis of vestibular migraine. SEARCH METHODS: The Cochrane ENT Information Specialist searched the Cochrane ENT Register; Central Register of Controlled Trials (CENTRAL); Ovid MEDLINE; Ovid Embase; Web of Science; ClinicalTrials.gov; ICTRP and additional sources for published and unpublished trials. The date of the search was 23 September 2022. SELECTION CRITERIA: We included randomised controlled trials (RCTs) and quasi-RCTs in adults with definite or probable vestibular migraine comparing beta-blockers, calcium channel blockers, antiepileptics, antidepressants, diuretics, monoclonal antibodies against calcitonin gene-related peptide (or its receptor), botulinum toxin or hormonal modification with either placebo or no treatment. We excluded studies with a cross-over design, unless data from the first phase of the study could be identified. DATA COLLECTION AND ANALYSIS: We used standard Cochrane methods. Our primary outcomes were: 1) improvement in vertigo (assessed as a dichotomous outcome - improved or not improved), 2) change in vertigo (assessed as a continuous outcome, with a score on a numerical scale) and 3) serious adverse events. Our secondary outcomes were: 4) disease-specific health-related quality of life, 5) improvement in headache, 6) improvement in other migrainous symptoms and 7) other adverse effects. We considered outcomes reported at three time points: < 3 months, 3 to < 6 months, > 6 to 12 months. We used GRADE to assess the certainty of evidence for each outcome. MAIN RESULTS: We included three studies with a total of 209 participants. One evaluated beta-blockers and the other two evaluated calcium channel blockers. We did not identify any evidence for the remaining interventions of interest. Beta-blockers versus placebo One study (including 130 participants, 61% female) evaluated the use of 95 mg metoprolol once daily for six months, compared to placebo. The proportion of people who reported improvement in vertigo was not assessed in this study. Some data were reported on the frequency of vertigo attacks at six months and the occurrence of serious adverse effects. However, this is a single, small study and for all outcomes the certainty of evidence was low or very low. We are unable to draw meaningful conclusions from the numerical results. Calcium channel blockers versus no treatment Two studies, which included a total of 79 participants (72% female), assessed the use of 10 mg flunarizine once daily for three months, compared to no intervention. All of the evidence for this comparison was of very low certainty. Most of our outcomes were only reported by a single study, therefore we were unable to conduct any meta-analysis. Some data were reported on improvement in vertigo and change in vertigo, but no information was available regarding serious adverse events. We are unable to draw meaningful conclusions from the numerical results, as these data come from single, small studies and the certainty of the evidence was very low. AUTHORS CONCLUSIONS: There is very limited evidence from placebo-controlled randomised trials regarding the efficacy and po",
+      "url": "https://openalex.org/W4365150208",
+      "_adapter": "openalex",
+      "authors": [
+        "Katie E Webster",
+        "Afrose Dor",
+        "Kevin Galbraith",
+        "Luma Haj Kassem",
+        "Natasha A Harrington-Benton",
+        "Owen Judd",
+        "Diego N. Kaski",
+        "Otto R Maarsingh",
+        "Samuel A. C. MacKeith",
+        "Jaydip Ray",
+        "Vincent Alexander van Vugt",
+        "Martin J Burton"
+      ],
+      "venue": "Cochrane Database of Systematic Reviews",
+      "publication_date": "2022",
+      "doi": "10.1002/14651858.cd015187.pub2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "vestibular migraine",
+        "migraine prophylaxis",
+        "vertigo",
+        "beta-blockers",
+        "calcium channel blockers",
+        "antiepileptic drugs",
+        "antidepressants",
+        "diuretics",
+        "botulinum toxin",
+        "hormone therapy",
+        "health-related quality of life",
+        "headache",
+        "adverse events",
+        "migraine pathophysiology",
+        "treatment efficacy and safety",
+        "migraine misdiagnosis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A combination of coenzyme Q10, feverfew and magnesium for migraine prophylaxis: a prospective observational study",
+      "snippet": "BACKGROUND: Feverfew (Tanacetum parthenium L.), magnesium and coenzyme Q10 are frequently used for migraine prophylaxis. Supplementation with a fixed combination of these three agents (Antemig®, PiLeJe) was investigated in an observational study. METHODS: Adult patients suffering from migraine according to the criteria of the International Headache Society were enrolled by general practitioners (≥2 migraine attacks during previous month; exclusion of chronic migraine and medication overuse) and after a one-month baseline phase, supplemented with one tablet of 100 mg feverfew, 100 mg coenzyme Q",
+      "full_text": "BACKGROUND: Feverfew (Tanacetum parthenium L.), magnesium and coenzyme Q10 are frequently used for migraine prophylaxis. Supplementation with a fixed combination of these three agents (Antemig®, PiLeJe) was investigated in an observational study. METHODS: Adult patients suffering from migraine according to the criteria of the International Headache Society were enrolled by general practitioners (≥2 migraine attacks during previous month; exclusion of chronic migraine and medication overuse) and after a one-month baseline phase, supplemented with one tablet of 100 mg feverfew, 100 mg coenzyme Q10 and 112.5 mg magnesium per day for 3 months. RESULTS: Supplementation significantly reduced the number of days with migraine headache during third month of supplementation compared to baseline phase (1.3 days ±1.5 versus 4.9 days ±2.6, p < 0.0001; n = 68 intention to treat; primary criterion). The decrease was progressive over the period of supplementation and significant from first month (1st month: -2.5 days ±3.1, p < 0.0001; 2nd month: -3 days ±2.8, p < 0.0001). The proportion of patients with a reduction of at least 50% in the number of days with migraine headache was 75% (51/68) after 3 months, with a progressive increase over the period of supplementation (63.2% [43/68] after 1 month and 70.6% [48/68] after 2 months). The proportion of patients with anxiety and depressive symptoms (Hospital Anxiety and Depression Scale) decreased between baseline phase and third month of supplementation from 61.9% (39/63 patients with information available) to 35% (21/60) for depression and from 52.4% (33/63) to 30% (18/60) for anxiety. An improvement of quality of life (Qualité de Vie et Migraine questionnaire) was also observed. The combination was well tolerated. CONCLUSIONS: Results suggest that the proprietary supplement containing feverfew, coenzyme Q10 and magnesium assessed could be beneficial and safe for the prevention of migraine in adult patients and merits further study. TRIAL REGISTRATION: ClinicalTrials.gov: NCT02901756 , retrospectively registered on August 24, 2016.",
+      "url": "https://openalex.org/W2751953026",
+      "_adapter": "openalex",
+      "authors": [
+        "Angèle Guilbot",
+        "Marie Bangratz",
+        "Samira Ait Abdellah",
+        "Christian Lucas"
+      ],
+      "venue": "BMC Complementary and Alternative Medicine",
+      "publication_date": "2017",
+      "doi": "10.1186/s12906-017-1933-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine prophylaxis",
+        "coenzyme Q10",
+        "feverfew",
+        "magnesium supplementation",
+        "migraine days",
+        "anxiety",
+        "depression",
+        "quality of life",
+        "tolerability",
+        "primary headache",
+        "general practitioners",
+        "complementary therapy",
+        "herbal medicine",
+        "nutraceuticals",
+        "Migraine and Headache Studies",
+        "Complementary and Alternative Medicine Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Controlled trial of demigran in the prophylaxis of migraine.",
+      "snippet": "and Conclusions A trial to assess the best method of preparing suitable material for the routine infusion treatment of coagulation disorders is reported. The following conclusions have been reached:1. Cryoprecipitate is an extremely valuable therapeutic material for the treatment of haemophilia, particularly where high levels of factor VIII need to be reached and maintained; in young patients ; and for patients with incipient congestive cardiac failure. From many points of view it is the therapeutic material of choice.2. Fresh-frozen plasma in plastic bags is effective provided that the factor",
+      "full_text": "and Conclusions A trial to assess the best method of preparing suitable material for the routine infusion treatment of coagulation disorders is reported. The following conclusions have been reached:1. Cryoprecipitate is an extremely valuable therapeutic material for the treatment of haemophilia, particularly where high levels of factor VIII need to be reached and maintained; in young patients ; and for patients with incipient congestive cardiac failure. From many points of view it is the therapeutic material of choice.2. Fresh-frozen plasma in plastic bags is effective provided that the factor VIII level to be attained need not be higher than 20-25 %, and provided that the volume to be infused can be tolerated. It has the added advantage that it can be used for the treatment of Christmas disease and other factor deficiencies as well as for haemophilia.3. \" Fresh Frozen Plasma \" as supplied to some hospitals in glass bottles is often unsuitable for the treatment of haemophilia. It can be used for the treatment of patients with serum-factor deficiencies.A change-over on a national scale from glass bottles to the closed plastic-bag system offers a solution to the problem of providing adequate therapeutic material for the treatment of haemophilia. Apart from providing material rich in factor VIII, the method also yields other useful blood components. We acknowledge with thanks the preliminary work of Dr.",
+      "url": "https://openalex.org/W1977943550",
+      "_adapter": "openalex",
+      "authors": [
+        "Peter Hudgson",
+        "John Burt Foster",
+        "David J. Newell"
+      ],
+      "venue": "BMJ",
+      "publication_date": "1967",
+      "doi": "10.1136/bmj.2.5544.91",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine prophylaxis",
+        "migraine",
+        "coagulopathy",
+        "cryoprecipitate",
+        "fresh frozen plasma",
+        "hemophilia",
+        "factor VIII",
+        "hemophilia B",
+        "factor deficiency",
+        "infusion therapy",
+        "blood component storage",
+        "Migraine and Headache Studies",
+        "Hemophilia Treatment and Research",
+        "Platelet Disorders and Treatments"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Therapeutic Applications of rTMS in Migraine Prophylaxis",
+      "snippet": "Migraine is one of the main causes of neurological disability, especially in young adults. Recent developments in preventive migraine therapies have improved outcomes for many patients, while highlighting the need for additional therapeutic options for those who remain refractory to pharmacological prophylaxis. Repetitive Transcranial Magnetic Stimulation (rTMS) has emerged as a promising neuromodulatory tool. We searched published literature for articles describing the efficacy of different rTMS protocols in the treatment of migraine. The literature search was conducted using PubMed and Scopu",
+      "full_text": "Migraine is one of the main causes of neurological disability, especially in young adults. Recent developments in preventive migraine therapies have improved outcomes for many patients, while highlighting the need for additional therapeutic options for those who remain refractory to pharmacological prophylaxis. Repetitive Transcranial Magnetic Stimulation (rTMS) has emerged as a promising neuromodulatory tool. We searched published literature for articles describing the efficacy of different rTMS protocols in the treatment of migraine. The literature search was conducted using PubMed and Scopus for articles published up to March 26, 2026. Twenty-four articles were categorized based on cortical targets (primary motor cortex [M1], dorsolateral prefrontal cortex (DLPFC), Vertex, Visual Cortex or Multifocal). High-frequency rTMS (HF-rTMS) targeting either the M1 or the left DLPFC demonstrated potential efficacy for specific goals such as reducing monthly migraine days, pain intensity, and medication intake. According to studies using neurophysiological data (obtained via transcranial magnetic stimulation-electroencephalography (TMS-EEG)), clinical improvement correlates with enhanced frontotemporal network connectivity and restored cortical plasticity. Guided rTMS stimulation through functional connectivity between the DLPFC and the pregenual cingulate cortex (PGC) may increase the precision of pain processing network modulation. Low-frequency rTMS (LF-rTMS) protocols also show potential benefits, including reductions in headache frequency, intensity, disability and medication use, although the supporting evidence is limited and derived primarily from small and uncontrolled studies. Multifocal rTMS paradigms showed promising efficacy in episodic migraine. Considerable heterogeneity in study design, stimulation protocols, and outcome measures limited the ability to draw reliable conclusions. Frequency and localization may be important determinants of clinical success. Future research should focus on network-based, personalized stimulation protocols to potentially increase long-term therapeutic benefit.",
+      "url": "https://openalex.org/W7214778750",
+      "_adapter": "openalex",
+      "authors": [
+        "Vasileios Siokas",
+        "Chrysoula Marogianni",
+        "Ioannis Liampas",
+        "Maria Sokratous",
+        "Daniil Tsirelis",
+        "Stavroula Dardioti",
+        "Antonia Tsika",
+        "Polyxeni Stamati",
+        "Efthimios Dardiotis"
+      ],
+      "venue": "Journal of Integrative Neuroscience",
+      "publication_date": "2026",
+      "doi": "10.31083/jin52992",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "repetitive transcranial magnetic stimulation",
+        "migraine prophylaxis",
+        "high-frequency rTMS",
+        "low-frequency rTMS",
+        "dorsolateral prefrontal cortex",
+        "primary motor cortex",
+        "episodic migraine",
+        "cortical plasticity",
+        "TMS-EEG",
+        "functional connectivity",
+        "medication overuse",
+        "Migraine and Headache Studies",
+        "Transcranial Magnetic Stimulation Studies",
+        "Temporomandibular Joint Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "4CPS-053 Galcanezumab in prophylaxis of refractory high-frequency episodic migraine in clinical practice",
+      "snippet": "Background and importance High-frecuency episodic migraine (HFEM) represents an important health problem due to its high prevalence and to the loss of quality of life. The therapeutic approach is based on prophylactic and symptomatic treatment. Galcanezumab has been authorised by the European Medicines Agency (EMA) for the prophylaxis of migraine in adults with at least 4 days of migraine per month (MDM). Aim and objectives To study the effectiveness and safety of galcanezumab in the prophylaxis of HFEM in real-life clinical practice. Material and methods Observational, retrospective study of ",
+      "full_text": "Background and importance High-frecuency episodic migraine (HFEM) represents an important health problem due to its high prevalence and to the loss of quality of life. The therapeutic approach is based on prophylactic and symptomatic treatment. Galcanezumab has been authorised by the European Medicines Agency (EMA) for the prophylaxis of migraine in adults with at least 4 days of migraine per month (MDM). Aim and objectives To study the effectiveness and safety of galcanezumab in the prophylaxis of HFEM in real-life clinical practice. Material and methods Observational, retrospective study of patients with HFEM who initiated treatment with galcanezumab between June 2020 and June 2021. Demographic data, number of prophylactic treatments received, date of diagnosis, mean MDM, and HIT-6 scale score at baseline and 3 months after treatment initiation were collected from the electronic medical record. Results In the study period, 48 patients (81%, 39 women) with HFEM started treatment with galcanezumab. The median age was 47 (24–68) years. The time since diagnosis was 71 months. 52% had received more than five prophylactic drugs. Topiramate was used in 90% (43) of the patients, and was contraindicated in the remainder; it was discontinued in 56% (27) of the cases due to lack of response and in 33% (16) due to poor tolerance. Other treatments used were: amitriptyline (79%, 38); off-label botulinum toxin (77%, 37), flunarizine (75%, 36), propranolol (46%, 22), metoprolol (33%, 16) or valproic acid (38%, 18). Three-month follow-up was carried out in 94% (25) of the patients. The median MDM at baseline was 10.5; and after treatment, 4; implying a median reduction in MDM of 58%. The median HIT-6 score at baseline was 68 (56–79). Variation in HIT-6 could not be assessed due to lack of data. The median treatment duration at cut-off was 8 (3–15) months. Treatment was discontinued in 6 cases due to lack of response (3), adverse effects (2) or the patient’s decision (1). Adverse effects were reported in 23% (11) of the patients, the most frequent being dizziness and instability (4) and constipation (2). Conclusion and relevance Galcanezumab appears to be an effective treatment in patients with multidrug-refractory HFEM. Further studies are needed to assess these results in the long term. Galcanezumab has an acceptable safety profile, with the incidence of dizziness and constipation being higher than described in clinical trials, but rarely leading to treatment discontinuation. References and/or acknowledgements Conflict of interest No conflict of interest",
+      "url": "https://openalex.org/W4293230176",
+      "_adapter": "openalex",
+      "authors": [
+        "Lola Macía Rivas",
+        "Lucia Velasco-Roces",
+        "Clara Luz Fernández-Laguna",
+        "Cristina Álvarez-Asteinza",
+        "M Maray",
+        "Sergio Fernández Lastras",
+        "DLFV Irene",
+        "Laína Oyague López",
+        "Mateo Eiroa Osoro",
+        "Ana Lozano Blázquez"
+      ],
+      "venue": "European Journal of Hospital Pharmacy",
+      "publication_date": "2022",
+      "doi": "10.1136/ejhpharm-2022-eahp.95",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "galcanezumab",
+        "high-frequency episodic migraine",
+        "migraine prophylaxis",
+        "real-world effectiveness",
+        "treatment safety",
+        "HIT-6",
+        "topiramate",
+        "amitriptyline",
+        "botulinum toxin",
+        "refractory migraine",
+        "treatment discontinuation",
+        "quality of life",
+        "migraine days per month",
+        "CGRP monoclonal antibodies",
+        "clinical experience",
+        "adverse events"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Flunarizine and cinnarizine in the prophylaxis of vestibular migraine and migraine-associated menière’s disease: An 8-month retrospective study",
+      "snippet": "Flunarizine and cinnarizine in the prophylaxis of vestibular migraine and migraine-associated menière’s disease: An 8-month retrospective study",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s00405-026-10537-w",
+      "_adapter": "crossref",
+      "authors": [
+        "Leonardo Scotto di Santillo",
+        "L. Califano"
+      ],
+      "venue": "European Archives of Oto-Rhino-Laryngology",
+      "publication_date": "2026",
+      "doi": "10.1007/s00405-026-10537-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Correction: Flunarizine and cinnarizine in the prophylaxis of vestibular migraine and migraine-associated menière’s disease: An 8-month retrospective study",
+      "snippet": "Correction: Flunarizine and cinnarizine in the prophylaxis of vestibular migraine and migraine-associated menière’s disease: An 8-month retrospective study",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s00405-026-10671-5",
+      "_adapter": "crossref",
+      "authors": [
+        "Leonardo Scotto di Santillo",
+        "L. Califano"
+      ],
+      "venue": "European Archives of Oto-Rhino-Laryngology",
+      "publication_date": "2026",
+      "doi": "10.1007/s00405-026-10671-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Medical prophylaxis in childhood migraine",
+      "snippet": "Medical prophylaxis in childhood migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9780203212950-43",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Headache and Migraine in Childhood and Adolescence",
+      "publication_date": "2001",
+      "doi": "10.3109/9780203212950-43",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Levetiracetam in the Prophylaxis of Migraine With Aura",
+      "snippet": "Levetiracetam in the Prophylaxis of Migraine With Aura",
+      "full_text": null,
+      "url": "https://doi.org/10.1097/01.wnf.0000236766.08409.03",
+      "_adapter": "crossref",
+      "authors": [
+        "Filippo Brighina",
+        "Antonio Palermo",
+        "Antonina Aloisio",
+        "Margherita Francolini",
+        "Giuseppe Giglia",
+        "Brigida Fierro"
+      ],
+      "venue": "Clinical Neuropharmacology",
+      "publication_date": "2006",
+      "doi": "10.1097/01.wnf.0000236766.08409.03",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Valproic acid in prophylaxis of refractory migraine",
+      "snippet": "Valproic acid in prophylaxis of refractory migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.1034/j.1600-0404.2000.102006354.x",
+      "_adapter": "crossref",
+      "authors": [
+        "A. Kemal Erdemoglu",
+        "S. Ozbakır"
+      ],
+      "venue": "Acta Neurologica Scandinavica",
+      "publication_date": "2000",
+      "doi": "10.1034/j.1600-0404.2000.102006354.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "126 Chronic migraine prophylaxis; choice after three failures",
+      "snippet": "126 Chronic migraine prophylaxis; choice after three failures",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/jnnp-2025-abn.126",
+      "_adapter": "crossref",
+      "authors": [
+        "Khan Rafi",
+        "Dorsey Sophie",
+        "Khalil Modar",
+        "Ahmed Fayyaz"
+      ],
+      "venue": "126 Chronic migraine prophylaxis; choice after three failures",
+      "publication_date": "2025",
+      "doi": "10.1136/jnnp-2025-abn.126",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine Headaches: A Historical Prospective, a Glimpse into the Future, and Migraine Epidemiology",
+      "snippet": "Migraine Headaches: A Historical Prospective, a Glimpse into the Future, and Migraine Epidemiology",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.disamonth.2006.09.002",
+      "_adapter": "crossref",
+      "authors": [
+        "Jeff Unger"
+      ],
+      "venue": "Disease-a-Month",
+      "publication_date": "2006",
+      "doi": "10.1016/j.disamonth.2006.09.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Noncanonical number systems in the integers",
+      "snippet": "The well known binary and decimal representations of the integers, and other similar number systems, admit many generalisations. Here, we investigate whether still every integer could have a finite expansion on a given integer base b, when we choose a digit set that does not contain 0. We prove that such digit sets exist and we provide infinitely many examples for every base b with |b|\\ge 4, and for b=-2. For the special case b=-2, we give a full characterisation of all valid digit sets.",
+      "full_text": "The well known binary and decimal representations of the integers, and other similar number systems, admit many generalisations. Here, we investigate whether still every integer could have a finite expansion on a given integer base b, when we choose a digit set that does not contain 0. We prove that such digit sets exist and we provide infinitely many examples for every base b with |b|\\ge 4, and for b=-2. For the special case b=-2, we give a full characterisation of all valid digit sets.",
+      "url": "https://arxiv.org/abs/0804.2190v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Christiaan van de Woestijne"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-04-14",
+      "doi": "10.1016/j.jnt.2008.02.012",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0804.2190v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "$a$-Numbers of Cyclic Degree $p^2$ Covers of the Projective Line",
+      "snippet": "We investigate the $a$-numbers of $\\mathbb{Z}/p^2\\mathbb{Z}$-covers in characteristic $p>2$ and extend a technique originally introduced by Farnell and Pries for $\\mathbb{Z}/p\\mathbb{Z}$-covers. As an application of our approach, we demonstrate that the $a$-numbers of ``minimal'' $\\mathbb{Z}/9\\mathbb{Z}$-covers can be deduced from the associated branching datum.",
+      "full_text": "We investigate the $a$-numbers of $\\mathbb{Z}/p^2\\mathbb{Z}$-covers in characteristic $p>2$ and extend a technique originally introduced by Farnell and Pries for $\\mathbb{Z}/p\\mathbb{Z}$-covers. As an application of our approach, we demonstrate that the $a$-numbers of ``minimal'' $\\mathbb{Z}/9\\mathbb{Z}$-covers can be deduced from the associated branching datum.",
+      "url": "https://arxiv.org/abs/2309.12153v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Huy Dang",
+        "Steven R. Groen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-21",
+      "doi": "10.1016/j.jnt.2025.05.016",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.12153v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Diophantine avoidance and small-height primitive elements in ideals of number fields",
+      "snippet": "Let $K$ be a number field of degree $d$. Then every ideal $I$ in the ring of integers ${\\mathcal O}_K$ contains infinitely many primitive elements, i.e. elements of degree $d$. A bound on smallest height of such an element in $I$ follows from some recent developments in the direction of a 1998 conjecture of W. Ruppert. We prove a very explicit bound like this in the case of quadratic fields. Further, we consider primitive elements in an ideal outside of a finite union of other ideals and prove a bound on the height of a smallest such element. Our main tool is a result on points of small norm i",
+      "full_text": "Let $K$ be a number field of degree $d$. Then every ideal $I$ in the ring of integers ${\\mathcal O}_K$ contains infinitely many primitive elements, i.e. elements of degree $d$. A bound on smallest height of such an element in $I$ follows from some recent developments in the direction of a 1998 conjecture of W. Ruppert. We prove a very explicit bound like this in the case of quadratic fields. Further, we consider primitive elements in an ideal outside of a finite union of other ideals and prove a bound on the height of a smallest such element. Our main tool is a result on points of small norm in a lattice outside of an algebraic hypersurface and a finite union of sublattices of finite index, which we prove by blending two previous Diophantine avoidance results. We also obtain an avoidance result like this for lattice points in the positive orthant in $\\mathbb{R}^d$ and use it to obtain a small-height totally positive primitive element in an ideal of a totally real number field outside of a finite union of other ideals. Additionally, we use our avoidance method to prove a bound on the Mahler measure of a generating non-sparse polynomial for a given number field. Finally, we produce a bound on the height of a smallest primitive generator for a principal ideal in a quadratic number field.",
+      "url": "https://arxiv.org/abs/2312.10853v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lenny Fukshansky",
+        "Sehun Jeong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-18",
+      "doi": "10.2140/cnt.2024.13.333",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.10853v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the number of even values of an eta-quotient",
+      "snippet": "The goal of this note is to provide a general lower bound on the number of even values of the Fourier coefficients of an arbitrary eta-quotient $F$, over any arithmetic progression. Namely, if $g_{a,b}(x)$ denotes the number of even coefficients of $F$ in degrees $n\\equiv b$ (mod $a$) such that $n\\le x$, then we show that $g_{a,b}(x) / \\sqrt{x}$ is unbounded for $x$ large. Note that our result is very close to the best bound currently known even in the special case of the partition function $p(n)$ (namely, $\\sqrt{x}\\log \\log x$, proven by Bellaïche and Nicolas in 2016). Our argument substantia",
+      "full_text": "The goal of this note is to provide a general lower bound on the number of even values of the Fourier coefficients of an arbitrary eta-quotient $F$, over any arithmetic progression. Namely, if $g_{a,b}(x)$ denotes the number of even coefficients of $F$ in degrees $n\\equiv b$ (mod $a$) such that $n\\le x$, then we show that $g_{a,b}(x) / \\sqrt{x}$ is unbounded for $x$ large. Note that our result is very close to the best bound currently known even in the special case of the partition function $p(n)$ (namely, $\\sqrt{x}\\log \\log x$, proven by Bellaïche and Nicolas in 2016). Our argument substantially relies upon, and generalizes, Serre's classical theorem on the number of even values of $p(n)$, combined with a recent modular-form result by Cotron \\emph{et al.} on the lacunarity modulo 2 of certain eta-quotients. Interestingly, even in the case of $p(n)$ first shown by Serre, no elementary proof is known of this bound. At the end, we propose an elegant problem on quadratic representations, whose solution would finally yield a modular form-free proof of Serre's theorem.",
+      "url": "https://arxiv.org/abs/2210.09451v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Fabrizio Zanello"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.09451v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The étale cohomology ring of the ring of integers of a number field",
+      "snippet": "We compute the étale cohomology ring $H^*(\\text{Spec } \\mathcal{O}_K,\\mathbb{Z}/n\\mathbb{Z})$ where $\\mathcal{O}_K$ is the ring of integers of a number field $K.$ As an application, we give a non-vanishing formula for an invariant defined by Minhyong Kim.",
+      "full_text": "We compute the étale cohomology ring $H^*(\\text{Spec } \\mathcal{O}_K,\\mathbb{Z}/n\\mathbb{Z})$ where $\\mathcal{O}_K$ is the ring of integers of a number field $K.$ As an application, we give a non-vanishing formula for an invariant defined by Minhyong Kim.",
+      "url": "https://arxiv.org/abs/1803.08437v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Eric Ahlqvist",
+        "Magnus Carlson"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-03-22",
+      "doi": "10.1007/s40993-023-00467-5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1803.08437v5",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Squares in arithmetic progression over quadratic extensions of number fields",
+      "snippet": "We study arithmetic progressions of squares over quadratic extensions of number fields. Using a method inspired by an approach of Mordell, we characterize such progressions as quadratic points on a genus $5$ curve. Specifically, we determine the set of $K$-quadratic points on this curve under certain conditions on the base field $K$. Our main results rely on the algebraic properties of specific elliptic curves after performing a base change to suitable number fields. As a consequence, we establish that, under appropriate assumptions, any non-elementary arithmetic progression of five or six squ",
+      "full_text": "We study arithmetic progressions of squares over quadratic extensions of number fields. Using a method inspired by an approach of Mordell, we characterize such progressions as quadratic points on a genus $5$ curve. Specifically, we determine the set of $K$-quadratic points on this curve under certain conditions on the base field $K$. Our main results rely on the algebraic properties of specific elliptic curves after performing a base change to suitable number fields. As a consequence, we establish that, under appropriate assumptions, any non-elementary arithmetic progression of five or six squares properly defined over a quadratic extension of $K$ must be of a specific form. Moreover, we prove the non-existence of such progressions of length greater than six under these assumptions.",
+      "url": "https://arxiv.org/abs/2602.03251v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Enrique González-Jiménez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-02-03",
+      "doi": "10.1142/S1793042126500612",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2602.03251v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Asthma is a risk factor for new onset chronic migraine: Results from the American migraine prevalence and prevention study.",
+      "snippet": "To test the hypothesis that in persons with episodic migraine (EM), asthma is a risk factor for the onset of chronic migraine (CM). Migraine and asthma are comorbid chronic disorders with episodic attacks thought to involve inflammatory and neurological mechanisms. Herein, we assess the influence of asthma on the clinical course of EM. To be eligible for this observational cohort study, AMPP Study participants had to meet criteria for EM in 2008, complete the validated six-item asthma questionnaire from the European Community Respiratory Health Survey (ECRHS) in 2008, and provide follow-up dat",
+      "full_text": "To test the hypothesis that in persons with episodic migraine (EM), asthma is a risk factor for the onset of chronic migraine (CM). Migraine and asthma are comorbid chronic disorders with episodic attacks thought to involve inflammatory and neurological mechanisms. Herein, we assess the influence of asthma on the clinical course of EM. To be eligible for this observational cohort study, AMPP Study participants had to meet criteria for EM in 2008, complete the validated six-item asthma questionnaire from the European Community Respiratory Health Survey (ECRHS) in 2008, and provide follow-up data in 2009. Using the ECRHS, we defined asthma as a binary variable (present or absent) based on an empirical cut score and developed a Respiratory Symptom Severity Score (RSSS) based on the number of positive responses (no severity = 0 positive responses, low severity = 1-2 positive responses, moderate severity = 3-4 positive responses, high severity = 5-6 positive responses). Chronic migraine was the primary outcome measure and was defined as those with ≥15 headache days per month on the 2009 AMPP Study survey. We used logistic regression in separate models to assess the influence of asthma as a binary variable (Model 1) and RSSS score categories (Model 2 using no respiratory symptoms as the reference) on CM onset after adjusting for sociodemographic factors, headache day frequency, migraine preventive medication use, and medication overuse. The eligible sample for this study included 4446 individuals with EM in 2008 of whom 17% had asthma. This group had a mean age of 50.4 and was 80.8% female. In 2009, new onset CM developed in 2.9% (131/4446) of the 2008 EM cohort, including 5.4% (40/746) of the asthma subgroup and 2.5% (91/3700) of the non-asthma subgroup. In comparison to those without asthma, the adjusted odds for individuals with asthma and EM in 2008 to develop CM in 2009 were greater than two (adjusted odds ratio [aOR] 2.1; 95% CI: 1.4-3.1). Using the RSSS, the aOR for CM onset increased with the number of asthma symptoms, but only those in the high RSSS category showed a statistically significant increase in the odds of chronic migraine onset in comparison with the no RSSS reference group (aOR 3.3; 95% CI 1.7-6.2). Asthma is associated with an increased risk of new onset CM 1 year later among individuals with EM, with the highest risk being among those with the greatest number of respiratory symptoms. The exact mechanisms underlying this association are unknown, but could suggest mast cell degranulation, autonomic dysfunction, or shared genetic or environmental factors. © 2015 American Headache Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26581563/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Martin, Vincent T",
+        "Fanning, Kristina M",
+        "Serrano, Daniel",
+        "Buse, Dawn C",
+        "Reed, Michael L",
+        "Lipton, Richard B"
+      ],
+      "venue": "Headache",
+      "publication_date": "2016-Jan",
+      "doi": "10.1111/head.12731",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "26581563",
+      "publication_types": [
+        "Journal Article",
+        "Observational Study",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Adult",
+        "Asthma",
+        "Chronic Disease",
+        "Cohort Studies",
+        "Demography",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Migraine Disorders",
+        "Outcome Assessment, Health Care",
+        "Prevalence",
+        "Risk Factors",
+        "Severity of Illness Index",
+        "Surveys and Questionnaires",
+        "United States",
+        "Young Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine features in migraineurs with and without anxiety-depression symptoms: a hospital-based study.",
+      "snippet": "Migraine, anxiety and depression often coexist. A \"neurolimbic\" model of migraine has been recently proposed accounting for a dynamic influence of pain, mood and anxiety on the migraine disease. However, very few data exist concerning clinical migraine features in patients reporting anxiety-depression symptoms. Aim of our study was to test differences in clinical migraine features between migraineurs with anxiety-depression symptoms and migraineurs without ones. We recruited 200 consecutive migraineurs. Other primary headaches comorbidity and migraine prophylaxis were exclusion criteria. Each ",
+      "full_text": "Migraine, anxiety and depression often coexist. A \"neurolimbic\" model of migraine has been recently proposed accounting for a dynamic influence of pain, mood and anxiety on the migraine disease. However, very few data exist concerning clinical migraine features in patients reporting anxiety-depression symptoms. Aim of our study was to test differences in clinical migraine features between migraineurs with anxiety-depression symptoms and migraineurs without ones. We recruited 200 consecutive migraineurs. Other primary headaches comorbidity and migraine prophylaxis were exclusion criteria. Each patient was interviewed following a structured questionnaire including general features about migraine, triggers, allodynia. Anxiety and depression symptoms were evaluated in each patient by two brief self-reported scales: the generalized anxiety disorder 7-item scale (GAD-7) and the Patient Health Questionnaire 9-item scale (PHQ-9). A cut-off of 5 in both the GAD-7 and the PHQ-9 was considered positive for the presence of anxiety-depressive symptoms. One hundred and one patients (51.5%) had anxiety-depression symptoms (GAD-7 and PHQ-9 ≥ 5). They reported a more headaches/month (p = 0.004), higher number of triggers (p < 0.001), and were more allodynic (p = 0.005). In a binary logistic regression model triggers and allodynia made a unique statistical contribution on reporting anxiety-depression symptoms. Our results showed that the presence of anxiety-depression symptoms affects migraine clinical presentation. They are associated with enhanced migraine triggers susceptibility, more ictal allodynic symptoms as well as more headaches/month. An altered sensation in migraineurs with anxiety-depression symptoms could be a result of a lower pain threshold and an increased cortical excitability in a broader context of a neurolimbic dysfunction. Copyright © 2015 Elsevier B.V. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25804622/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Baldacci, Filippo",
+        "Lucchesi, Cinzia",
+        "Cafalli, Martina",
+        "Poletti, Michele",
+        "Ulivi, Martina",
+        "Vedovello, Marcella",
+        "Giuntini, Martina",
+        "Mazzucchi, Sonia",
+        "Del Prete, Eleonora",
+        "Vergallo, Andrea",
+        "Nuti, Angelo",
+        "Gori, Sara"
+      ],
+      "venue": "Clinical neurology and neurosurgery",
+      "publication_date": "2015-May",
+      "doi": "10.1016/j.clineuro.2015.02.017",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "25804622",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Adolescent",
+        "Adult",
+        "Aged",
+        "Anxiety",
+        "Comorbidity",
+        "Cross-Sectional Studies",
+        "Depression",
+        "Female",
+        "Humans",
+        "Hyperalgesia",
+        "Male",
+        "Middle Aged",
+        "Migraine Disorders",
+        "Pain Measurement",
+        "Psychiatric Status Rating Scales",
+        "Surveys and Questionnaires",
+        "Young Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fair Entry Subsidy Assistance Management System",
+      "snippet": "Fair Entry is an application process for City subsidized programs and services. This process assesses an applicant’s income eligibility and Calgary residency in order for low-income Calgarians to access multiple City programs with one application. The Fair Entry dataset uses data from the Subsidy Assistance Management System (SAMS), a centralized database that stores personal information of Calgarians applying to The City of Calgary's subsidy programs and services. For more information, please visit: <a href=\"https://www.calgary.ca/CSPS/CNS/Pages/Neighbourhood-Services/Programs-and-services-fo",
+      "full_text": "Fair Entry is an application process for City subsidized programs and services. This process assesses an applicant’s income eligibility and Calgary residency in order for low-income Calgarians to access multiple City programs with one application. The Fair Entry dataset uses data from the Subsidy Assistance Management System (SAMS), a centralized database that stores personal information of Calgarians applying to The City of Calgary's subsidy programs and services. For more information, please visit: <a href=\"https://www.calgary.ca/CSPS/CNS/Pages/Neighbourhood-Services/Programs-and-services-for-low-income-calgarians.aspx\">calgary.ca/fairentry</a> or call 311.",
+      "url": "https://data.cdc.gov/d/qgzu-cewh",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-08",
+      "document_type": "government_publication",
+      "dataset_id": "qgzu-cewh",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New York City Work and Family Leave Survey (WFLS) 2014",
+      "snippet": "The New York City Work and Family Leave Survey (WFLS), conducted in March 2016, was a telephone survey of New York City residents who gave birth in 2014. Its goal was to improve understanding about the availability and accessibility of paid family leave to working parents. The WFLS also sought to describe the role that paid family leave policies play in achieving health equity for parents and children.  The WFLS was made possible through funding by the U.S. Department of Labor Women’s Bureau.",
+      "full_text": "The New York City Work and Family Leave Survey (WFLS), conducted in March 2016, was a telephone survey of New York City residents who gave birth in 2014. Its goal was to improve understanding about the availability and accessibility of paid family leave to working parents. The WFLS also sought to describe the role that paid family leave policies play in achieving health equity for parents and children.  The WFLS was made possible through funding by the U.S. Department of Labor Women’s Bureau.",
+      "url": "https://data.cdc.gov/d/grnn-mvqe",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2022-05-09",
+      "document_type": "government_publication",
+      "dataset_id": "grnn-mvqe",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Max Pave II",
+      "snippet": "An interactive map of these locations is available at: https://gis.nola.gov/apps/MaxPave\n\nA listing of all locations to be paved during the Max Pave II project, an approximately nine-month program to repave some of the long-standing service cuts around the city, left over from repairs and/or new service connections.",
+      "full_text": "An interactive map of these locations is available at: https://gis.nola.gov/apps/MaxPave\n\nA listing of all locations to be paved during the Max Pave II project, an approximately nine-month program to repave some of the long-standing service cuts around the city, left over from repairs and/or new service connections.",
+      "url": "https://data.cdc.gov/d/umyg-h5q3",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2023-10-13",
+      "document_type": "government_publication",
+      "dataset_id": "umyg-h5q3",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kansas City Crime (NIBRS) Summary",
+      "snippet": "In response to law enforcement’s need for more flexible, in-depth data, the Uniform Crime Reports (UCR) Program formulated the National Incident-Based Reporting System (NIBRS). NIBRS presents comprehensive, detailed information about crime incidents to law enforcement, researchers, governmental planners, students of crime, and the general public. A NIBRS fact sheet, written by the FBI can be found at http://www.fbi.gov/about-us/cjis/ucr/frequently-asked-questions/nibrs_faqs. \r\n\r\nThis data set contains Group A Offenses for the entire City. Please visit http://www.fbi.gov/about-us/cjis/ucr/nibrs",
+      "full_text": "In response to law enforcement’s need for more flexible, in-depth data, the Uniform Crime Reports (UCR) Program formulated the National Incident-Based Reporting System (NIBRS). NIBRS presents comprehensive, detailed information about crime incidents to law enforcement, researchers, governmental planners, students of crime, and the general public. A NIBRS fact sheet, written by the FBI can be found at http://www.fbi.gov/about-us/cjis/ucr/frequently-asked-questions/nibrs_faqs. \r\n\r\nThis data set contains Group A Offenses for the entire City. Please visit http://www.fbi.gov/about-us/cjis/ucr/nibrs to learn more about NIBRS. The \"Data Collection Guidelines\" outlines how this data is structured and provides the exact definitions and methodology behind this data set.",
+      "url": "https://data.cdc.gov/d/6wc4-sd7p",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2023-12-29",
+      "document_type": "government_publication",
+      "dataset_id": "6wc4-sd7p",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ACT HTS - 03 Time of travel (2022)",
+      "snippet": "<B>This spreadsheet replicates selected data tables from the ACT & Queanbeyan Household Travel Survey dashboard.</B>\nPlease refer to the attached spreadsheet on this page.\n\n<B>About the Time of Travel theme</B>\nTime of travel shows the number of people moving around the transport network at specific (half-hourly) time points across the day.\n\nAn area analysis is not possible for this theme as the sample size is limited for each time point (particularly outside of the peak periods). Furthermore, the location of the person at each time point is not known - only that they were travelling. A spatia",
+      "full_text": "<B>This spreadsheet replicates selected data tables from the ACT & Queanbeyan Household Travel Survey dashboard.</B>\nPlease refer to the attached spreadsheet on this page.\n\n<B>About the Time of Travel theme</B>\nTime of travel shows the number of people moving around the transport network at specific (half-hourly) time points across the day.\n\nAn area analysis is not possible for this theme as the sample size is limited for each time point (particularly outside of the peak periods). Furthermore, the location of the person at each time point is not known - only that they were travelling. A spatial cut based on 'home region' could therefore misrepresent the location of the travel peaks.\nNote that the tables provided represent a small subset of data available. Use of the dashboard or raw survey datasets allow more complex descriptions of travel to be developed. \n\n<B>Source data</B>\nThe data shown is not a Census of travel, but a large survey of several thousand households from across the ACT and Queanbeyan. As with any survey there will be some variability in the accuracy of the results, and how well they reflect the movement of the entire population. For instance, if the survey were to be completed on another day, or with a different subset of households, the results would be slightly different. \nInterpretations of the data should keep this variability in mind: these are estimates of the broad shape of travel only. Even for the same person, travel behaviour will vary according to many factors: day of week, month of year, season, weather, school holidays, illness, family responsibilities, work from home opportunities, etc. Again, by summarising the travel of many different people, the data provides a view of average weekday patterns.\n\nIn interpreting the data, it is worth noting the following points:\n-    A zero cell does not necessarily mean the travel is never made, but rather that the survey participants did not make this travel on their particular survey day.\n-    Values are rounded, and may not sum to the totals shown.\nTrip time periods are assigned using the mid point of travel:\n-   AM peak (8am to 9am), PM peak (5pm to 6pm), Interpeak (9am to 5pm), Off-peak (after 6pm)\n\nThe survey is described on the Transport Canberra and City Services' website:\n<a href=\"https://www.transport.act.gov.au/planning-for-the-future/household-travel-survey\">[Household Travel Survey homepage]</a>\n\n<B>Cell annotations and notes</B>\nSome cells have annotations added to them, as follows:\n*    : Statistically significant difference across survey years (at the 95% confidence level). Confidence intervals indicate where the true measure would typically fall if the survey were repeated multiple times (i.e., 95 times out of 100), recognising that each survey iteration may produce slightly different outcomes.\n~    : Unreliable estimate (small sample or wide confidence interval)\n\n<B>Additional information</B>\n<a href=\"https://www.sift.group/\">Analysis by Sift Research, March 2025.</a>\n<I>Contact research@sift.group for further information.</I>\nEnclosed data tables shared under a 'CC BY' Creative Commons licence. This enables users to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use.\n<a href=\"https://creativecommons.org/licenses/by/4.0/\">[>More information about CC BY]</a>",
+      "url": "https://data.cdc.gov/d/cnu8-gvab",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-05-13",
+      "document_type": "government_publication",
+      "dataset_id": "cnu8-gvab",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Crash Incident Details CY 1997 - Current Annual County Transportation",
+      "snippet": "Crash data reported to the Pennsylvania Department of Transportation.  Includes data involving drivers, passengers, and motor vehicles for researching highway safety.  This data can be used to investigate traffic crashes, fatalities and injuries statewide and in specific counties or municipalities. \nAn incident that occurs on a highway or traffic way that is open to the public by right or custom and involved\nat least one motor vehicle in transport. An incident is reportable if it involves:\nInjury to or death of any person, or\nDamage to any vehicle to the extent that it cannot be driven under i",
+      "full_text": "Crash data reported to the Pennsylvania Department of Transportation.  Includes data involving drivers, passengers, and motor vehicles for researching highway safety.  This data can be used to investigate traffic crashes, fatalities and injuries statewide and in specific counties or municipalities. \nAn incident that occurs on a highway or traffic way that is open to the public by right or custom and involved\nat least one motor vehicle in transport. An incident is reportable if it involves:\nInjury to or death of any person, or\nDamage to any vehicle to the extent that it cannot be driven under its own power in its\ncustomary manner without further damage or hazard to the vehicle, other traffic elements, or\nthe roadway, and therefore requires towing.\nCrash data does not include non-reportable crashes or near misses\nCrash data may not contain complete information, some elements may be unknown\n\nData fields that may help with CODE4PA 2018 event Leveraging Data to help Fight the Opioid Epidemic \nDRUG_RELATED \tAt least one Driver or Pedestrian with Drugs reported or suspected \tNUMBER \nThis is a flag that defines whether the crash involved a driver or pedestrian was suspected of using drugs or was actually tested and had drugs in their system.  If a driver or pedestrian is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nDRUGGED_DRIVER \tAt least one Driver with Drugs reported or suspected \tNUMBER \nThis flag is similar to drug_related, but it only applies to drivers.  It defines whether the crash involved a driver suspected of using drugs or was actually tested and had drugs in their system.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nILLEGAL_DRUG_RELATED \tAt Least 1 Driver or Pedestrian had reported or suspected Illegal Drug Use \tNUMBER \nThis flag is similar to drug_related, but it only applies to illegal drugs.  It defines whether the crash involved a driver or pedestrian suspected of using illegal drugs.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nIMPAIRED_DRIVER \tAt least One Driver was Impaired by Drugs or Alcohol \tNUMBER \nThis flag is similar to drug_related, but it includes both alcohol and drugs and it only applies to drivers.  It defines whether the crash involved a driver suspected of using drugs or alcohol or was actually tested and had drugs or alcohol in their system.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n* For additional information please review the Crash Data Information pdf attachment in the About This Dataset section of the Primer on this dataset.",
+      "url": "https://data.cdc.gov/d/dc5b-gebx",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-08-12",
+      "document_type": "government_publication",
+      "dataset_id": "dc5b-gebx",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "E-scooters - December 2020 - Edmonton Insight Community",
+      "snippet": "This was one single topic from the E-scooter Survey. To view the survey questions, click the following link:\n\nhttps://www.edmontoninsightcommunity.ca/c/a/5W8Wd1mFR0WFqytbpcY4rR?t=1\n\nOpen from December 9-20, 2020. \n\nAt the time the survey was launched survey invitations were sent to 1830 Insight Community Members who opted in to receive the survey in the November 2020 Mixed topic Survey. The survey was also posted on Edmonton.ca/Surveys for any person to access and fill out. 1553 respondents completed the survey, 1269 from the Edmonton Insight Community and 284 from the Open Link which represen",
+      "full_text": "This was one single topic from the E-scooter Survey. To view the survey questions, click the following link:\n\nhttps://www.edmontoninsightcommunity.ca/c/a/5W8Wd1mFR0WFqytbpcY4rR?t=1\n\nOpen from December 9-20, 2020. \n\nAt the time the survey was launched survey invitations were sent to 1830 Insight Community Members who opted in to receive the survey in the November 2020 Mixed topic Survey. The survey was also posted on Edmonton.ca/Surveys for any person to access and fill out. 1553 respondents completed the survey, 1269 from the Edmonton Insight Community and 284 from the Open Link which represents a completion rate of 73.46%.",
+      "url": "https://data.cdc.gov/d/9r7c-qftq",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2022-06-03",
+      "document_type": "government_publication",
+      "dataset_id": "9r7c-qftq",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05484349 — TIzanidine for the Preventive Treatment of Episodic MigrainE （TIME）",
+      "snippet": "UNKNOWN. Migraine Without Aura, Migraine With Aura. In this study,189 adult migraine patients aged 18-65 years (diagnosed with migraine without aura and/or migraine with aura, with at least a 1-year history)will be collected to evaluate the efficacy, safety and tolerability of Tizanidine Hydrochloride in preventing migraine attacks in episodic migraine in adults.",
+      "full_text": "In this study,189 adult migraine patients aged 18-65 years (diagnosed with migraine without aura and/or migraine with aura, with at least a 1-year history)will be collected to evaluate the efficacy, safety and tolerability of Tizanidine Hydrochloride in preventing migraine attacks in episodic migraine in adults.",
+      "url": "https://clinicaltrials.gov/study/NCT05484349",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05484349",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Migraine Without Aura",
+        "Migraine With Aura"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04899336 — A Study of Vaccination With 9-valent Extraintestinal Pathogenic Escherichia Coli Vaccine (ExPEC9V) in the Prevention of Invasive Extraintestinal Pathogenic Escherichia Coli Disease in Adults Aged 60 Years And Older With a History of Urinary Tract Infection in the Past 2 Years",
+      "snippet": "TERMINATED. Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention. The purpose of this study is to demonstrate the efficacy of 9-valent extraintestinal pathogenic Escherichia coli vaccine (ExPEC9V) compared to placebo in the prevention of the first invasive extraintestinal pathogenic Escherichia coli disease (IED) event caused by ExPEC9V O-serotypes.",
+      "full_text": "The purpose of this study is to demonstrate the efficacy of 9-valent extraintestinal pathogenic Escherichia coli vaccine (ExPEC9V) compared to placebo in the prevention of the first invasive extraintestinal pathogenic Escherichia coli disease (IED) event caused by ExPEC9V O-serotypes.",
+      "url": "https://clinicaltrials.gov/study/NCT04899336",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04899336",
+      "trial_status": "TERMINATED",
+      "conditions": [
+        "Invasive Extraintestinal Pathogenic Escherichia Coli Disease (IED) Prevention"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04968093 — Mindfulness for Adolescents for CM and HFEM",
+      "snippet": "COMPLETED. Migraine in Children, Migraine With Aura. Chronic Migraine (CM) and High Frequency Episodic Migraine (HFEM) without Aura affect adolescents' lives in terms of reduced health, reduced ability to perform daily chores and reduced quality of life. The use of pharmacological prophylaxis in these patients warrants caution, whereas the use of behavioral treatments is gaining support in literature.\n\nThe main aim of MINDKIDS trial is to test the e",
+      "full_text": "Chronic Migraine (CM) and High Frequency Episodic Migraine (HFEM) without Aura affect adolescents' lives in terms of reduced health, reduced ability to perform daily chores and reduced quality of life. The use of pharmacological prophylaxis in these patients warrants caution, whereas the use of behavioral treatments is gaining support in literature.\n\nThe main aim of MINDKIDS trial is to test the effect of a seven weekly group sessions of guided mindfulness-based meditation program on 12-month headache frequency reduction, medications intake, disability, anxiety, depression, catastrophizing, and caregivers' burden.\n\nThis is a single-arm study. All patients will participate to seven weekly guided sessions (60 minutes each) of guided mindfulness meditation, which is aimed to teach and make direct practice with skills intended to enhance sustained, non-judgmental present moment awareness. The intervention's main topics are: posture education; breath use and control; guided body scan; work with sounds; tension release; guided imagery; decentralization of thoughts. Each session is conducted by a neurologist and a psychologist expert in mindfulness practice. During the sessions, patients are asked to close their eyes and focus their attention on the breathing so that they can concentrate on the present moment and on all the sensations.\n\nPatients were educated to promote a healthy lifestyle: regular physical activity, avoiding skipping meals, hydration, maintain a regular sleep/wake pattern at least 7-8 hours per night.",
+      "url": "https://clinicaltrials.gov/study/NCT04968093",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04968093",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Migraine in Children",
+        "Migraine With Aura"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05528081 — Longitudinal Study of the Patients With Medication-overuse Headache or Migraine That Completed Baseline MRI",
+      "snippet": "UNKNOWN. Migraine Disorders, Medication-overuse Headache. This is a phone interview research study for patients with migraine or medication-overuse headache (MOH) who have completed baseline MRI scans. Participants will be interviewed by phone at 3, 12, 24 months after the baseline MRI scans.\n\nThe purpose of this study is to potentially identify the baseline brain functional or structural signatures (functional connectivity, regional homogeneity, amplitu",
+      "full_text": "This is a phone interview research study for patients with migraine or medication-overuse headache (MOH) who have completed baseline MRI scans. Participants will be interviewed by phone at 3, 12, 24 months after the baseline MRI scans.\n\nThe purpose of this study is to potentially identify the baseline brain functional or structural signatures (functional connectivity, regional homogeneity, amplitude of low frequency fluctuation, and so such) that are predictive of the short- and long- term outcomes as well as treatment response of migraine and MOH patients.",
+      "url": "https://clinicaltrials.gov/study/NCT05528081",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05528081",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Migraine Disorders",
+        "Medication-overuse Headache"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06728345 — The Real-world Study of Rimegepant Treatment in Female Migraine Patients of China",
+      "snippet": "NOT_YET_RECRUITING. Migraine, Migraine Prophylaxis. The goal of this observational study is to learn about the effects and safety of Rimegepant in women, especially young and middle-aged women, who take Rimegepant to treat their migraine in the real world. Participants already taking Rimegepant (75mg QOD) as their regular preventive treatment of migraine for 12 weeks will be evaluated as the followings :\n\n1. To evaluate the change from baseline in ",
+      "full_text": "The goal of this observational study is to learn about the effects and safety of Rimegepant in women, especially young and middle-aged women, who take Rimegepant to treat their migraine in the real world. Participants already taking Rimegepant (75mg QOD) as their regular preventive treatment of migraine for 12 weeks will be evaluated as the followings :\n\n1. To evaluate the change from baseline in the mean number of migraine days per month during weeks 1-12\n2. To evaluate the number of participants that have least a 50% reduction from baseline in the mean number of migraine days per month during weeks 1-12",
+      "url": "https://clinicaltrials.gov/study/NCT06728345",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06728345",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "Migraine",
+        "Migraine Prophylaxis"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03461874 — ACT Therapy for HF Migraine",
+      "snippet": "COMPLETED. Migraine Without Aura. The aim is to compare the effectiveness of a behavioral treatment, the Acceptance and Commitment Therapy, provided as an add-on to the prophylactic treatment (treatment as usual-TaU) against TaU only on the reduction of monthly headaches frequency over 12 months in a sample of patients with high-frequency migraine without aura (i.e. reporting 9-14 days with headache per month in the previous three",
+      "full_text": "The aim is to compare the effectiveness of a behavioral treatment, the Acceptance and Commitment Therapy, provided as an add-on to the prophylactic treatment (treatment as usual-TaU) against TaU only on the reduction of monthly headaches frequency over 12 months in a sample of patients with high-frequency migraine without aura (i.e. reporting 9-14 days with headache per month in the previous three months).\n\nACT will be provided in small groups (5-7 patients each) by specifically trained therapists. The ACT consists in 6 weekly sessions, 90 minutes each, and 2 supplementary \"booster\" sessions, at two and four weeks after the conclusion of the weekly session. The main focus of the six ACT session will be the following: 1) Creative helplessness: the problem of control; 2) Identifying values: introduction to Mindfulness; 3) Actions guided by values: working with thought; 4) Working with Acceptance and Willingness; 5) Committed Actions: self-as-context; 6) Integration: working with obstacles - wrap-up. The booster session starts with a mindfulness exercise, followed by a review of the contents covered across the ACT program.\n\nTaU will consist of education of patients, followed by pharmacological prophylaxis. Prophylaxis is prescribed based on patients' profile, such as previous failures, contraindications and so on by a neurologist with expertise in headache treatments and limited to Topiramate, Propanolol, Amytriptiline or Calcium channel blockers.\n\nThe study will be a Phase II Trial; randomized, Open-Label; Multicenter study. Patients will be randomized 1:1 to the two groups: 64 patients (32 per group) will be enrolled to detect an absolute difference of at least 2 migraine days/month in the experimental group (assuming alfa 5%, power 95%, up to 15% loss to follow-up).",
+      "url": "https://clinicaltrials.gov/study/NCT03461874",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03461874",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Migraine Without Aura"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05416476 — Anisodine Hydrobromide For The Preventive Treatment Of Episodic Migraine",
+      "snippet": "UNKNOWN. Migraine Without Aura, Migraine With Aura. In this study,288 adult migraine patients aged 18-65 years (diagnosed with migraine without aura and/or migraine with aura, with at least a 1-year history)will be collected to evaluate the efficacy, safety and tolerability of Anisodine Hydrobromide in preventing migraine attacks in episodic migraine in adults.",
+      "full_text": "In this study,288 adult migraine patients aged 18-65 years (diagnosed with migraine without aura and/or migraine with aura, with at least a 1-year history)will be collected to evaluate the efficacy, safety and tolerability of Anisodine Hydrobromide in preventing migraine attacks in episodic migraine in adults.",
+      "url": "https://clinicaltrials.gov/study/NCT05416476",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05416476",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Migraine Without Aura",
+        "Migraine With Aura"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06173661 — Fremanezumab Treatment of Migraine in Women With Menstrual Migraine Ages 18-45",
+      "snippet": "COMPLETED. Migraine, Menstrual Migraine, Menstrually Related Migraine. The goal of this clinical trial is to learn about how a migraine prevention medicine works for people who have migraines/headaches with their menstrual period. The study includes people ages 18 to 45 who have been diagnosed with migraine and who have a migraine with their menstrual period or those who have migraines with their menstrual period and at other times of the month as well.\n\nThe main que",
+      "full_text": "The goal of this clinical trial is to learn about how a migraine prevention medicine works for people who have migraines/headaches with their menstrual period. The study includes people ages 18 to 45 who have been diagnosed with migraine and who have a migraine with their menstrual period or those who have migraines with their menstrual period and at other times of the month as well.\n\nThe main question the study aims to answer are:\n\n• Does fremanazemab, an injectable calcitonin gene-related peptide (CGRP) pathway targeting therapy, decrease migraines associated with menstruation?\n\nParticipants will\n\n* have an evaluation and examination by a headache specialist physician\n* will receive the study medicine or inactive substitute every three months for two treatments\n* fill out diaries about their migraines\n* have tests on saliva to measure hormone levels\n\nResearchers will compare the people who get the medicine to those who get the inactive substitute to see if there are differences in response.",
+      "url": "https://clinicaltrials.gov/study/NCT06173661",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06173661",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Migraine",
+        "Menstrual Migraine",
+        "Menstrually Related Migraine"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Preliminary study on the cerebral blood flow regulation function in migraine patients using transcranial Doppler ultrasound.",
+      "snippet": "<h4>Objective</h4>To assess the cerebral blood flow regulation function in migraine patients using transcranial Doppler (TCD), and to explore the potential mechanism behind the increased risk of cerebral infarction in migraine patients.<h4>Methods</h4>Compare cerebral blood flow regulation function between migraine patients and healthy volunteers. Compare cerebral blood flow regulation function among migraine patient groups with different grades of right-left shunt (RLS). Screen the influencing factors of cerebral blood flow regulation function in migraine patients.<h4>Results</h4>Migraine pat",
+      "full_text": "<h4>Objective</h4>To assess the cerebral blood flow regulation function in migraine patients using transcranial Doppler (TCD), and to explore the potential mechanism behind the increased risk of cerebral infarction in migraine patients.<h4>Methods</h4>Compare cerebral blood flow regulation function between migraine patients and healthy volunteers. Compare cerebral blood flow regulation function among migraine patient groups with different grades of right-left shunt (RLS). Screen the influencing factors of cerebral blood flow regulation function in migraine patients.<h4>Results</h4>Migraine patients exhibited decreased phase difference and breath-holding index (BHI), and increased gain (all <i>p</i> < 0.05). Migraine patients with large amount of RLS showed decreased phase difference (right side) and BHI compared to those without RLS (all <i>p</i> < 0.05). Age was negatively correlated with gain and positively correlated with phase difference (left side) in migraine patients; RLS grade was negatively correlated with phase difference (right side) and BHI; onset age was negatively correlated with gain and positively correlated with phase difference (all <i>p</i> < 0.05). Onset age was a positive moderator of phase difference (right) and a negative moderator of gain (left); RLS grade was a negative moderator of BHI (all <i>p</i> < 0.05).<h4>Conclusion</h4>The cerebral blood flow regulation function is impaired in migraine patients. Migraine patients with large amount of RLS exhibit more severe impairment of cerebral blood flow regulation compared to those without RLS. Younger age at onset and a higher RLS flow rate may be risk factors for impaired cerebral blood flow regulation in migraine patients. Impaired cerebral blood flow regulation function may be a potential mechanism underlying the increased risk of cerebral infarction in migraine patients.",
+      "url": "https://doi.org/10.3389/fneur.2026.1832591",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zhang Y",
+        "Zhao H",
+        "Li F",
+        "Tao J",
+        "Pan X",
+        "Liu S",
+        "Dong W"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-15",
+      "doi": "10.3389/fneur.2026.1832591",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42813012",
+      "subject_terms": [
+        "Migraine",
+        "Cerebral infarction",
+        "Cerebrovascular Reactivity",
+        "Dynamic Cerebral Autoregulation",
+        "Cerebral Blood Flow Regulation",
+        "Humans",
+        "Ultrasonography, Doppler, Transcranial",
+        "Cerebrovascular Circulation",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Young Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Middle Meningeal Artery Embolization Using Non-Adhesive Liquid Embolic Agents for Chronic Resistant Migraine: Interim Feasibility and Safety Analysis of a Prospective Single-Arm Trial.",
+      "snippet": "<b>Background/Objectives</b>: Chronic resistant migraine responds poorly to multiple classes of preventive therapy. The middle meningeal artery (MMA), along which nociceptive trigeminal fibers run, has been proposed as an interventional target. We report an interim feasibility and safety analysis of the first 10 patients in an ongoing prospective trial of MMA embolization with non-adhesive liquid embolic agents. <b>Methods</b>: Single-arm, open-label, multicenter, investigator-initiated trial at two centers (ClinicalTrials.gov NCT06848166; registered retrospectively). Of 318 patients assessed ",
+      "full_text": "<b>Background/Objectives</b>: Chronic resistant migraine responds poorly to multiple classes of preventive therapy. The middle meningeal artery (MMA), along which nociceptive trigeminal fibers run, has been proposed as an interventional target. We report an interim feasibility and safety analysis of the first 10 patients in an ongoing prospective trial of MMA embolization with non-adhesive liquid embolic agents. <b>Methods</b>: Single-arm, open-label, multicenter, investigator-initiated trial at two centers (ClinicalTrials.gov NCT06848166; registered retrospectively). Of 318 patients assessed for eligibility, 16 (5.0%) met European Headache Federation criteria for resistant migraine and 10 were treated between October 2024 and November 2025; data cut-off was 5 September 2026. This interim analysis was not prespecified. Its main outcome, defined post hoc, was technical success-grade III or higher on the investigator-developed Saint Petersburg Arterial Dural Embolization Scale (SPADES)-reported per branch on an intention-to-treat basis and per patient (all four target branches); the registered primary efficacy endpoint, change in monthly migraine days at 12 weeks, is reported descriptively. <b>Results</b>: Of forty target branches, thirty were catheterized directly, six were filled retrogradely, and four were not embolized. Grade III or higher was achieved in 29 of 40 branches (72.5%; 95% CI 56.1-85.4) and in all four branches in four of ten patients (40%). The level reached by the catheter was related to branch tortuosity, and catheterizability of the parietal branch to the Adachi configuration. Anastomoses with the ophthalmic artery were present in 14 of 19 assessable arteries (73.7%). The embolic agent extended into the dural venous drainage in eight of ten patients without entering a sinus lumen. No serious procedure-related adverse event occurred (zero of ten; 95% CI 0-30.8); post-embolization headache lasting a median of 15 days occurred in nine patients, and all patients remained at modified Rankin Scale 0. Median monthly migraine days fell from 20.5 (IQR 18.0-22.5) at baseline to 8.0 (IQR 0.2-17.0) at 12 weeks, with a reduction of at least 50% in six of ten patients (60%; 95% CI 26-88); acute medication days fell in parallel. <b>Conclusions</b>: Bilateral MMA embolization with non-adhesive liquid embolic agents was technically feasible in this small series, which demonstrates initial procedural feasibility but cannot establish safety or efficacy. The clinical changes are uncontrolled and unblinded, cannot be separated from a placebo response, regression to the mean or reduced medication use, and require a sham-controlled trial.",
+      "url": "https://doi.org/10.3390/jcm15208151",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Petrov A",
+        "Sharshebaev R",
+        "Biialieva G",
+        "Ermakov S",
+        "Ivanov A",
+        "Samorukova E",
+        "Petrova A",
+        "Suvorova J",
+        "Akhunbaev S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-20",
+      "doi": "10.3390/jcm15208151",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42941670",
+      "subject_terms": [
+        "Dura mater",
+        "Middle meningeal artery",
+        "Embolization",
+        "Feasibility Study",
+        "Ethylene Vinyl Alcohol Copolymer",
+        "Chronic Migraine",
+        "Trigeminovascular System",
+        "Resistant Migraine",
+        "Non-Adhesive Liquid Embolic Agent"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Targeted liquid chromatography-tandem mass spectrometry profiling of arginine and histidine derivatives in chronic migraine: Discriminatory performance and changes after onabotulinumtoxinA therapy.",
+      "snippet": "<h4>Objective</h4>This study was conducted to characterize plasma arginine, histidine, 1-methylhistidine, and 3-methylhistidine in chronic migraine and to evaluate their discriminatory ability and association with early clinical response to onabotulinumtoxinA (BoNT-A).<h4>Background</h4>Alterations in nitric oxide- and histamine-related metabolic pathways may contribute to chronic migraine biology and may provide circulating biomarkers for disease stratification and treatment monitoring. Targeted liquid chromatography-tandem mass spectrometry profiling enables precise quantification of candida",
+      "full_text": "<h4>Objective</h4>This study was conducted to characterize plasma arginine, histidine, 1-methylhistidine, and 3-methylhistidine in chronic migraine and to evaluate their discriminatory ability and association with early clinical response to onabotulinumtoxinA (BoNT-A).<h4>Background</h4>Alterations in nitric oxide- and histamine-related metabolic pathways may contribute to chronic migraine biology and may provide circulating biomarkers for disease stratification and treatment monitoring. Targeted liquid chromatography-tandem mass spectrometry profiling enables precise quantification of candidate amino acids and derivatives implicated in these pathways.<h4>Methods</h4>This retrospective secondary analysis was conducted as a case-control study with an embedded uncontrolled pre-post analysis and included 30 adults with chronic migraine receiving BoNT-A and 30 age- and sex-matched healthy controls from Istanbul Atlas University Hospital, based on clinical and laboratory data collected between May 15, 2023, and December 15, 2024. Plasma arginine, histidine, 1-methylhistidine, and 3-methylhistidine were quantified by liquid chromatography-tandem mass spectrometry. In the chronic migraine group, pain intensity (visual analog scale [VAS]) and monthly migraine attack frequency were assessed at baseline and 1 month after BoNT-A. Between-group comparisons and within-subject pre-post comparisons were performed, and exploratory analyses evaluated relationships between metabolite levels and clinical outcomes.<h4>Results</h4>At baseline, compared with controls, patients with chronic migraine had higher plasma arginine (57.3 ± 13.8 vs. 35.9 ± 10.1 μmol/L; p < 0.001) and 3-methylhistidine (1.0 ± 0.4 vs. 0.7 ± 0.4 μmol/L; p = 0.004), and lower histidine (51.7 ± 10.2 vs. 61.5 ± 6.8 μmol/L; p < 0.001); 1-methylhistidine did not differ significantly (p = 0.217). After BoNT-A, median VAS decreased from 8.0 (7.0-9.0) to 2.0 (0.0-3.0) (p < 0.001) and median monthly migraine attack frequency decreased from 11.0 (6.0-14.8) to 1.0 (0.0-1.8) (p < 0.001). Histidine increased from 54.10 μmol/L (45.27-59.81) to 60.23 μmol/L (57.87-64.45); p = 0.003) whereas 3-methylhistidine decreased from 0.85 μmol/L (0.69-1.23) to 0.66 μmol/L (0.59-0.83); p < 0.001). 1-Methylhistidine did not change significantly, with median values of 5.39 μmol/L (3.41-14.28) at baseline and 6.84 μmol/L (3.36-15.33) at month 1 (p = 0.658). Arginine also did not change significantly with median values of 56.74 μmol/L (46.56-65.95) at baseline and 52.83 μmol/L (44.22-66.30) at month 1 (p = 0.248). Change in histidine was not associated with ΔVAS, and exploratory regression analyses did not identify a robust independent association between baseline variables and pain reduction. In receiver operating characteristic analyses, histidine (area under the curve [AUC] = 0.79) and 3-methylhistidine (AUC = 0.71) showed moderate discrimination, whereas arginine showed higher apparent discrimination (AUC = 0.91). An exploratory combined biomarker model incorporating arginine, histidine, and 3-methylhistidine showed higher apparent discrimination (AUC = 0.94; leave-one-out cross-validated AUC = 0.92).<h4>Conclusion</h4>Chronic migraine is associated with an arginine-histidine metabolic signature characterized by elevated arginine and 3-methylhistidine and reduced histidine. Early response to BoNT-A is accompanied by substantial clinical improvement and selective modulation of histidine-related metabolites. Histidine and 3-methylhistidine may have value as candidate biomarkers within a broader chronic migraine stratification framework, warranting validation in larger prospective cohorts.",
+      "url": "https://doi.org/10.1111/head.70179",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dumur S",
+        "Diarra K",
+        "Sewidan J",
+        "Kalmoni JJ",
+        "Aygun D",
+        "Konukoglu D",
+        "Uzun H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-15",
+      "doi": "10.1111/head.70179",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42454602",
+      "subject_terms": [
+        "Arginine",
+        "Biomarkers",
+        "Onabotulinumtoxina",
+        "Chronic Migraine",
+        "Liquid Chromatography–tandem Mass Spectrometry",
+        "3‐Methylhistidine",
+        "Humans",
+        "Chronic Disease",
+        "Histidine",
+        "Methylhistidines",
+        "Chromatography, Liquid",
+        "Case-Control Studies",
+        "Retrospective Studies",
+        "Adult",
+        "Middle Aged",
+        "Female"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Peptides whose levels change during the attack period in episodic migraine: NETRIN-1 and amylin.",
+      "snippet": "<h4>Objectives</h4>The role of neuroinflammation in the pathophysiology of migraine is becoming increasingly important. The aim of this study was to evaluate serum netrin-1 and amylin levels in patients with episodic migraine.<h4>Methods</h4>The study included 60 patients diagnosed with episodic migraine and 30 healthy controls. Patients were evaluated during an ictal (<i>n</i> = 25) or interictal (<i>n</i> = 35) period. They were further categorized based on the presence of aura (migraine with aura, <i>n</i> = 25; migraine without aura, <i>n</i> = 35).<h4>Results</h4>Serum netrin-1 levels wer",
+      "full_text": "<h4>Objectives</h4>The role of neuroinflammation in the pathophysiology of migraine is becoming increasingly important. The aim of this study was to evaluate serum netrin-1 and amylin levels in patients with episodic migraine.<h4>Methods</h4>The study included 60 patients diagnosed with episodic migraine and 30 healthy controls. Patients were evaluated during an ictal (<i>n</i> = 25) or interictal (<i>n</i> = 35) period. They were further categorized based on the presence of aura (migraine with aura, <i>n</i> = 25; migraine without aura, <i>n</i> = 35).<h4>Results</h4>Serum netrin-1 levels were markedly lower in the migraine group compared to the control group (492.7 ± 638.0 pg/mL vs. 744.8 ± 754.7 pg./mL, <i>p</i> = 0.038). Although amylin levels were also lower in migraine patients (324.9 ± 451.7 ng/mL vs. 453.7 ± 490.2 ng/mL), this difference did not reach statistical significance (<i>p</i> = 0.141). No significant differences in netrin-1 and amylin levels were observed between patients with and without aura, nor between ictal and interictal periods. In the ROC analysis, netrin-1 levels demonstrated significant diagnostic performance in distinguishing migraine patients from controls (AUC = 0.635; 95% CI: 0.512-0.758; <i>p</i> = 0.031). The ROC analysis for amylin was not significant (AUC = 0.596, <i>p</i> = 0.133), and the combined model yielded an AUC of 0.636 (<i>p</i> = 0.036).<h4>Conclusion</h4>Serum netrin-1 levels were markedly lower in patients with episodic migraine compared with healthy controls, while amylin levels also showed a decreasing trend. Further large-scale studies are needed to elucidate the clinical significance and pathophysiological roles of these biomarkers in migraine.",
+      "url": "https://doi.org/10.3389/fneur.2026.1932356",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kocoğlu AI",
+        "Altas M",
+        "Akdag T",
+        "Bugrul A",
+        "Uyar M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-03",
+      "doi": "10.3389/fneur.2026.1932356",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42755650",
+      "subject_terms": [
+        "Amylin",
+        "neuroinflammation",
+        "Migraine With Aura",
+        "Netrin-1",
+        "Episodic Migraine",
+        "Humans",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Migraine without Aura",
+        "Young Adult",
+        "Islet Amyloid Polypeptide",
+        "Biomarkers"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Eptinezumab to prevent difficult-to-treat migraine: prospective, six-month, real-world multicenter evidence from the GRASP study group.",
+      "snippet": "OBJECTIVE: The objective of this multicenter, real-world study, designed by the Greek Research Alliance for the Study of headache and Pain (GRASP), was to prospectively evaluate the 6-month effectiveness and safety of eptinezumab 100 mg for migraine prophylaxis in difficult-to-treat patients. METHODS: A total of 142 participants (81% female; aged 46.1 ± 12.2 years) with either high-frequency episodic migraine (HFEM) or chronic migraine (CM) were consecutively recruited and received eptinezumab 100 mg quarterly for 6 months (2 cycles). The primary outcome was the proportion of patients who achi",
+      "full_text": "OBJECTIVE: The objective of this multicenter, real-world study, designed by the Greek Research Alliance for the Study of headache and Pain (GRASP), was to prospectively evaluate the 6-month effectiveness and safety of eptinezumab 100 mg for migraine prophylaxis in difficult-to-treat patients. METHODS: A total of 142 participants (81% female; aged 46.1 ± 12.2 years) with either high-frequency episodic migraine (HFEM) or chronic migraine (CM) were consecutively recruited and received eptinezumab 100 mg quarterly for 6 months (2 cycles). The primary outcome was the proportion of patients who achieved > 50% response at month 3 (T1) and 6 (T2), post-treatment. Secondary outcomes included the changes in monthly migraine/headache days (MMDs/MHDs); monthly days with moderate/severe peak headache intensity; monthly acute medication intake; MIDAS HIT-6 and EQ-5D VAS scores at T2, compared with baseline. Safety was also assessed. RESULTS: The percentage of patients obtaining > 50% reduction in MMDs was 67.4% at T1 (first course) and 73.5% at T2 (second course) for HFEM. For CM the corresponding percentages were 55.9% at T1 and 57.6% at T2. At T2, MMDs were reduced with a significant effect by a median of 9 days from baseline in HFEM, whereas MHDs dropped by a median of 16.5 days in CM patients. A clinically-meaningful improvement in all other effectiveness and disability outcomes was observed at T2, compared to baseline. Quality of life improved by + 87.5% in HFEM and by + 133.3% in CM patients. Response rates favored CGRP-naïve patients in HFEM but not in CM, where outcomes were similar between naïve individuals and prior non-responders. Eptinezumab was generally safe and well-tolerated. CONCLUSIONS: Eptinezumab 100 mg demonstrated a favorable benefit/risk profile during the 6-month observation period.",
+      "url": "https://doi.org/10.1186/s10194-026-02275-5",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dermitzakis EV",
+        "Argyriou AA",
+        "Chondrogianni M",
+        "Foska A",
+        "Rikos D",
+        "Athanasopoulos D",
+        "Tsironis C",
+        "Soldatos P",
+        "Koutsokera M",
+        "Tsitsaras N",
+        "Litsardopoulos P",
+        "Mavraki E",
+        "Vikelis M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-23",
+      "doi": "10.1186/s10194-026-02275-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41578184",
+      "subject_terms": [
+        "Monoclonal antibodies",
+        "CGRP",
+        "Migraine",
+        "Prophylaxis",
+        "6-Month",
+        "Eptinezumab",
+        "Effectiveness/safety",
+        "Humans",
+        "Treatment Outcome",
+        "Prospective Studies",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Antibodies, Monoclonal, Humanized"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Consultation Lag and Early Improvement in Pediatric Daily Headache: A Retrospective Observational Study.",
+      "snippet": "<h4>Background</h4>Pediatric daily headaches are refractory and disabling. However, the influence of the interval between daily headache onset and initial specialist consultation on clinical outcomes remains unknown.<h4>Methods</h4>This retrospective observational study included 51 children and adolescents presenting with daily headaches. Consultation lag was defined as the interval between the date when the headache first became daily and the initial consultation. The primary outcome was headache improvement (≥50% reduction in monthly headache days) at 3-4 months, and the secondary outcome wa",
+      "full_text": "<h4>Background</h4>Pediatric daily headaches are refractory and disabling. However, the influence of the interval between daily headache onset and initial specialist consultation on clinical outcomes remains unknown.<h4>Methods</h4>This retrospective observational study included 51 children and adolescents presenting with daily headaches. Consultation lag was defined as the interval between the date when the headache first became daily and the initial consultation. The primary outcome was headache improvement (≥50% reduction in monthly headache days) at 3-4 months, and the secondary outcome was improvement at 6-7 months. Multivariate logistic regression and receiver operating characteristic curve analyses were performed.<h4>Results</h4>Improvements were observed in 41.2% of patients at 3-4 months and 60.0% at 6-7 months. Each additional week of consultation lag was associated with a 12% decrease in the odds of a 3-4-month improvement (adjusted odds ratio, 0.875; 95% confidence interval [CI], 0.783-0.979; <i>p</i> = 0.020). Receiver operating characteristic curve analysis identified an exploratory 5-week threshold (area under the curve, 0.837; 95% CI, 0.711-0.963), with markedly lower odds of early improvement when exceeding this threshold in this cohort (adjusted odds ratio, 0.040; 95% CI, 0.007-0.238; <i>p</i> < 0.001). Comorbid postural orthostatic tachycardia syndrome was associated with the absence of 3-4-month improvement (<i>p</i> = 0.003), whereas other comorbidities were not.<h4>Conclusions</h4>A shorter consultation lag was independently associated with early improvement in pediatric daily headaches regardless of comorbidities. Patients presenting within this exploratory 5-week window were substantially more likely to improve early in this cohort; however, this threshold requires prospective external validation before it can inform clinical decision-making. These findings support consideration of prompt specialist referral following the onset of daily headache in children.",
+      "url": "https://doi.org/10.3390/medsci14040441",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Tokunaga S",
+        "Shimomura H",
+        "Terasaki E",
+        "Taniguchi N",
+        "Yoshitake S",
+        "Usami A",
+        "Iwamoto S",
+        "Takeshima Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-27",
+      "doi": "10.3390/medsci14040441",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42646575",
+      "subject_terms": [
+        "Prognostic factors",
+        "Clinical Outcomes",
+        "Daily Headache",
+        "Pediatric Headache",
+        "Referral Timing",
+        "Consultation Lag",
+        "Humans",
+        "Headache",
+        "Treatment Outcome",
+        "Retrospective Studies",
+        "ROC Curve",
+        "Adolescent",
+        "Child",
+        "Referral and Consultation",
+        "Female",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Beyond symptom: Exploring the analgesic properties of vomiting in patients with migraine.",
+      "snippet": "<h4>Objective</h4>This study was conducted to characterize the prevalence, temporal patterns, and the degree of vomiting-induced migraine pain relief (VIMPR).<h4>Background</h4>Although data in the literature and anecdotal patient reports indicate the occurrence of VIMPR, its detailed characterization remains unstudied. Knowledge gaps are present regarding the extent and the temporal dynamics of pain relief upon vomiting in patients with migraine.<h4>Methods</h4>We conducted an explorative, cross-sectional, questionnaire-based study on patients with migraine referring at the Headache Center of",
+      "full_text": "<h4>Objective</h4>This study was conducted to characterize the prevalence, temporal patterns, and the degree of vomiting-induced migraine pain relief (VIMPR).<h4>Background</h4>Although data in the literature and anecdotal patient reports indicate the occurrence of VIMPR, its detailed characterization remains unstudied. Knowledge gaps are present regarding the extent and the temporal dynamics of pain relief upon vomiting in patients with migraine.<h4>Methods</h4>We conducted an explorative, cross-sectional, questionnaire-based study on patients with migraine referring at the Headache Center of Careggi University Hospital, Florence, Italy (June-December 2023). We assessed vomiting frequency, number of episodes, pain intensity (numerical rating scale [0-10]) for attacks with and without vomiting, temporal relationship between vomiting and VIMPR, pain recurrence patterns, as well as vomiting induction behaviors.<h4>Results</h4>Among 106 patients with migraine, 82 of 106 (77.4%; 95% confidence interval [CI], 68.5%-84.3%) reported vomiting during attacks. Attacks with vomiting were significantly more painful than those without (median, 9.0 vs. 7.0, Wilcoxon signed-rank test, V = 70, p < 0.001, r = 0.77). VIMPR occurred in 45 of 82 patients (54.9%; 95% CI, 44.1%-65.2%), with 12 of 82 (14.6%) experiencing complete attack cessation whereas 33 of 82 (40.2%) only temporary reduction. Of the 45 patients experiencing VIMPR, onset of pain relief occurred within seconds in 13 of 45 (28.9%), within minutes in 18 of 45 (40.0%), and within hours in 14 of 45 (31.1%). For those with pain recurrence, 57.6% experienced reduced intensity compared to pre-vomiting levels. Voluntary vomiting induction was reported by 22 of 82 patients (26.8%; 95% CI, 18.4%-37.3%) and was more common among those who had experienced VIMPR (18 of 45, 40.0%) compared to those without VIMPR (4 of 37, 10.8%; χ<sup>2</sup>(1) = 7.39, p = 0.007).<h4>Conclusions</h4>Vomiting seems to provide pain relief and/or pain freedom in more than half of patients with migraine. Although the cross-sectional, self-reported nature of our data does not allow definitive conclusions regarding underlying mechanisms, the rapid onset of VIMPR reported by patients and the learned behavior of voluntary vomiting induction are consistent with the involvement of endogenous antinociceptive pathways. Future studies employing neuroimaging techniques, prospective designs, along with the consistent documentation of acute medication use, are needed to elucidate whether VIMPR represents a genuine endogenous neurobiological mechanism and to characterize the potential underlying pathways.",
+      "url": "https://doi.org/10.1111/head.70106",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Munafò A",
+        "Burgalassi A",
+        "Vigani G",
+        "Iannone LF",
+        "De Cesaris F",
+        "Chiarugi A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-27",
+      "doi": "10.1111/head.70106",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42199046",
+      "subject_terms": [
+        "Migraine",
+        "Endogenous Analgesia",
+        "Self‐medication Behavior",
+        "Vomiting‐induced Pain Relief",
+        "Humans",
+        "Vomiting",
+        "Analgesics",
+        "Pain Measurement",
+        "Cross-Sectional Studies",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Young Adult",
+        "Surveys and Questionnaires"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Diagnosis and Management of Patients with Patent Foramen Ovale: Current Evidence and Future Perspective.",
+      "snippet": "Patent foramen ovale (PFO) is a condition present in 20-25% of the general population and can rarely be associated with clinical conditions such as stroke, decompression sickness, desaturation, and migraine with aura. Screening for PFO for primary prevention is not recommended. Several trials have been published demonstrating the efficacy of percutaneous PFO closure in patients under 60 years of age with embolic stroke of unknown etiology. Such evidence has not been achieved in other patient groups, such as those with migraine with aura or decompression sickness. There is also a subset of pati",
+      "full_text": "Patent foramen ovale (PFO) is a condition present in 20-25% of the general population and can rarely be associated with clinical conditions such as stroke, decompression sickness, desaturation, and migraine with aura. Screening for PFO for primary prevention is not recommended. Several trials have been published demonstrating the efficacy of percutaneous PFO closure in patients under 60 years of age with embolic stroke of unknown etiology. Such evidence has not been achieved in other patient groups, such as those with migraine with aura or decompression sickness. There is also a subset of patients, such as pregnant women or patients undergoing laparoscopic non-cardiac surgery, in whom an increased risk of paradoxical embolism requires preoperative stratification. In all cases, it is necessary to characterize the PFO based on the size of the shunt and the anatomy (e.g., the presence of a large tunnel, prominent Eustachian valve, atrial septal aneurysm), all factors that can increase the risk of paradoxical embolism. This review summarizes the current view on diagnostic and therapeutic work-up of PFO in light of the most recent international guidelines.",
+      "url": "https://doi.org/10.3390/jcdd13080359",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Formisano T",
+        "Bottino R",
+        "D'Elia S",
+        "Franzese R",
+        "Molinari D",
+        "Carbone A",
+        "Castaldo P",
+        "Orlandi M",
+        "Sperlongano S",
+        "Palladino A",
+        "Barbareschi C",
+        "Cimmino G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-01",
+      "doi": "10.3390/jcdd13080359",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42645830",
+      "subject_terms": [
+        "Migraine",
+        "Stroke",
+        "Decompression sickness"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100",
@@ -4044,5 +5780,25 @@
       "month"
     ],
     "captured_at": "2026-12-08T06:34:59Z"
+  },
+  "second": {
+    "query": "migraine prophylaxis cut number month",
+    "head": "migraine prophylaxis",
+    "source": "term",
+    "facet": [
+      "cut",
+      "number",
+      "month"
+    ],
+    "long_forms": {},
+    "term": "migraine prophylaxis",
+    "candidates": [
+      "Migraine and Headache Studies",
+      "Temporomandibular Joint Disorders",
+      "migraine prophylaxis",
+      "refractory migraine"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:22:43Z"
   }
 }

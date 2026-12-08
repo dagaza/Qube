@@ -34,6 +34,11 @@
       "openalex": "small gaps consecutive prime numbers infinitely twin conjecture",
       "crossref": "small gaps consecutive prime numbers infinitely twin conjecture",
       "arxiv": "small gaps consecutive prime numbers infinitely twin conjecture"
+    },
+    "second": {
+      "openalex": "infinitude of twin primes small",
+      "crossref": "infinitude of twin primes small",
+      "arxiv": "infinitude of twin primes small"
     }
   },
   "routes": {
@@ -87,6 +92,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -104,6 +126,11 @@
       "openalex": 834.0,
       "crossref": 4786.9,
       "arxiv": 750.9
+    },
+    "second": {
+      "openalex": 941.1,
+      "crossref": 3231.4,
+      "arxiv": 720.2
     }
   },
   "gold_route_discipline": "general_science",
@@ -960,6 +987,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -992,6 +1024,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2034,6 +2071,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2065,6 +2107,620 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "The Twin Prime Formula and the Infinitude of Twin Primes",
+      "snippet": "I introduce the Twin prime detector formula D(p), a closed-form expression involving ratios of Gamma function products that evaluates to 1 if and only if (p,p+2) is a twin prime pair. By applying the Gauss Multiplication Formula to simplify the MAF to 〖(2π)〗^((p+2 -(σ(p)+σ(p+2))/2)), I establish an exact equivalence between the twin prime condition and the vanishing of an arithmetic exponent involving the sum-of-divisors function σ. Building on this characterisation, I construct a GMF-weighted Dirichlet series L(s) whose double pole of order 2 at s = 1 encodes the twin prime distribution. I de",
+      "full_text": "I introduce the Twin prime detector formula D(p), a closed-form expression involving ratios of Gamma function products that evaluates to 1 if and only if (p,p+2) is a twin prime pair. By applying the Gauss Multiplication Formula to simplify the MAF to 〖(2π)〗^((p+2 -(σ(p)+σ(p+2))/2)), I establish an exact equivalence between the twin prime condition and the vanishing of an arithmetic exponent involving the sum-of-divisors function σ. Building on this characterisation, I construct a GMF-weighted Dirichlet series L(s) whose double pole of order 2 at s = 1 encodes the twin prime distribution. I derive the nonvanishing of the Hardy-Littlewood constant C₂ directly from the GMF local correction factors, establish the sieve dimension κ = 2 as a structural consequence of the two-product GMF architecture, and obtain a Bombieri-Vinogradov-type remainder bound through a GMF-derived zero-free region. Assembling these components, I prove π_2 (x)∼2C_2 Li_2 (x)∼(2C_2 x)/ln^2⁡x →∞, establishing the infinitude of twin primes.",
+      "url": "https://openalex.org/W7151014412",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Mark Anthony"
+      ],
+      "venue": "Preprints.org",
+      "publication_date": "2026",
+      "doi": "10.20944/preprints202604.0369.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin primes",
+        "infinitude of twin primes",
+        "sum of divisors function",
+        "Dirichlet series",
+        "Bombieri-Vinogradov theorem",
+        "zero-free regions",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Advanced Mathematical Theories and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Proof of the Infinitude of Twin Primes",
+      "snippet": "A Proof of the Infinitude of Twin Primes",
+      "full_text": null,
+      "url": "https://openalex.org/W7227661860",
+      "_adapter": "openalex",
+      "authors": [
+        "Redouane belfakih"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.24226724",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin primes",
+        "infinitude of twin primes",
+        "prime numbers",
+        "twin prime conjecture",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Infinitude of Twin Primes",
+      "snippet": "The twin prime conjecture inquires whether there are infinitely many prime (p) pairs of the form (p, p+2). This longstanding problem remains unresolved in number theory. Although the infinitude of prime numbers has been rigorously established, the question of infinitely many twin prime pairs has proven considerably more challenging as numerous proposed proofs have been refuted upon closer examination. In this paper, twin primes are classified into three categories according to their final digit. Patterns arising within each category are analyzed, and a proof addressing the infinitude of twin p",
+      "full_text": "The twin prime conjecture inquires whether there are infinitely many prime (p) pairs of the form (p, p+2). This longstanding problem remains unresolved in number theory. Although the infinitude of prime numbers has been rigorously established, the question of infinitely many twin prime pairs has proven considerably more challenging as numerous proposed proofs have been refuted upon closer examination. In this paper, twin primes are classified into three categories according to their final digit. Patterns arising within each category are analyzed, and a proof addressing the infinitude of twin primes is presented.",
+      "url": "https://openalex.org/W7217120413",
+      "_adapter": "openalex",
+      "authors": [
+        "Kipkirui Rono",
+        "Michael Munywoki"
+      ],
+      "venue": "International Journal of Modern Developments in Engineering and Science",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "twin prime conjecture",
+        "twin primes",
+        "infinitude of primes",
+        "prime pairs",
+        "prime number distribution",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Probabilistic method of proving twin primes' infinitude",
+      "snippet": "Statistical distribution of the primes in an arithmetic progression is considered. The estimation of prime numbers is given and combinatorial methods are used to calculate the twin primes on the available interval. The distribution and estimation of the number of primes on the twin primes rows are obtained. A new method of twin prime infinity is proposed.",
+      "full_text": "Statistical distribution of the primes in an arithmetic progression is considered. The estimation of prime numbers is given and combinatorial methods are used to calculate the twin primes on the available interval. The distribution and estimation of the number of primes on the twin primes rows are obtained. A new method of twin prime infinity is proposed.",
+      "url": "https://openalex.org/W3157106388",
+      "_adapter": "openalex",
+      "authors": [
+        "Нурлан Наркенович Ташатов",
+        "A. Turginbayeva",
+        "Serik Altynbek"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019",
+      "doi": "10.48550/arxiv.1902.10532",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin primes",
+        "infinitude of twin primes",
+        "probabilistic number theory",
+        "twin prime conjecture",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Probability and Statistical Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the Infinitude of Twin Primes via Primorial Goldbach Structures",
+      "snippet": "We establish a conditional proof of the infinitude of twin primes, assuming theElliott-Halberstam conjecture with level of distribution θ > 1/2. The argumentexploits the structure of primorial numbers Pk = 3 · 5 · 7 · · · pk and the forcedinheritance of Goldbach representations to neighboring even integers. We showthat for Nk = 2Pk, the abundance of representations forces the existence of primesp such that p−2 or p+2 is prime. This provides a new bridge between the Goldbachand twin prime conjectures, reducing the twin prime problem to a distributionalestimate for primes in arithmetic progressi",
+      "full_text": "We establish a conditional proof of the infinitude of twin primes, assuming theElliott-Halberstam conjecture with level of distribution θ > 1/2. The argumentexploits the structure of primorial numbers Pk = 3 · 5 · 7 · · · pk and the forcedinheritance of Goldbach representations to neighboring even integers. We showthat for Nk = 2Pk, the abundance of representations forces the existence of primesp such that p−2 or p+2 is prime. This provides a new bridge between the Goldbachand twin prime conjectures, reducing the twin prime problem to a distributionalestimate for primes in arithmetic progressions.",
+      "url": "https://openalex.org/W7168132449",
+      "_adapter": "openalex",
+      "authors": [
+        "Torregrosa Alejandro"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.21342851",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "infinitude of twin primes",
+        "primorial numbers",
+        "Goldbach representations",
+        "Goldbach conjecture",
+        "Elliott-Halberstam conjecture",
+        "level of distribution",
+        "primes in arithmetic progressions",
+        "conditional proof",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinatorial Proof of Goldbach's Conjecture and the Infinitude of Twin Primes",
+      "snippet": "Combinatorial Proof of Goldbach's Conjecture and the Infinitude of Twin Primes",
+      "full_text": null,
+      "url": "https://openalex.org/W7115010967",
+      "_adapter": "openalex",
+      "authors": [
+        "SOUZA DE ASSIS, ALTAIR"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2025",
+      "doi": "10.5281/zenodo.17914538",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Goldbach conjecture",
+        "twin primes",
+        "infinitude of twin primes",
+        "combinatorial proof",
+        "prime numbers",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Advanced Combinatorial Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Anchor Generation Framework for the Infinitude of Twin Primes",
+      "snippet": "This document presents a fundamentally revised, purely algebraic generation framework for the Twin Prime Conjecture. Unlike classical analytic number theory—which relies on probabilistic sieve methods (e.g., Brun/Selberg) and is constrained by the \"Parity Problem\" and error terms—this framework shifts the perspective to a microscopic, deterministic congruence structure. By introducing a dynamic anchor \\(A = \\frac{p^2-1}{4}\\) uniquely generated by each prime \\(p\\), the framework strictly classifies eliminators into two categories: **internal eliminators** (which perform targeted clearance at fi",
+      "full_text": "This document presents a fundamentally revised, purely algebraic generation framework for the Twin Prime Conjecture. Unlike classical analytic number theory—which relies on probabilistic sieve methods (e.g., Brun/Selberg) and is constrained by the \"Parity Problem\" and error terms—this framework shifts the perspective to a microscopic, deterministic congruence structure. By introducing a dynamic anchor \\(A = \\frac{p^2-1}{4}\\) uniquely generated by each prime \\(p\\), the framework strictly classifies eliminators into two categories: **internal eliminators** (which perform targeted clearance at fixed residue classes) and **external eliminators** (which are bound by quadratic Diophantine constraints). By completely discarding probability density and utilizing the algebraic rigidity of quadratic residues and the Diophantine discreteness of large primes, the framework demonstrates the \"incompleteness of small prime elimination\" and the \"algebraic fracture in large prime covering.\" This report traces the entire reasoning path: constructing the anchor for absolute immunity, proving the existence of algebraic gaps in finite windows, establishing the Diophantine rigidity in single windows, and finally extending to global natural partitions via a proof by contradiction. The framework is heuristic in nature; strict analytic proofs of the remaining global asymptotic steps are explicitly left for future work. This submission includes both the English and Chinese manuscripts, accompanied by large-scale numerical verification up to 22 billion anchors (with zero empty windows). Version Notes for V3: This version integrates both the English and Chinese manuscripts into a single comprehensive document. Added a crucial new Lemma (Lemma 3.6) proving the rigidity of elimination spacing (Δj≡1/3(modq)), which rigorously locks the two killing points of any external prime q. Corrected and standardized the numerical verification table, confirming the anchor intervals up to 2.25×1010 (over 22 billion) with zero empty windows.",
+      "url": "https://openalex.org/W7211973229",
+      "_adapter": "openalex",
+      "authors": [
+        "Qiuhuang Yin"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.22662392",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "twin primes",
+        "quadratic residues",
+        "congruence classes",
+        "parity problem",
+        "prime gaps",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Unified Framework for Proving Infinitude of Twin Primes and Prime Pairs with Arbitrary Even Difference: Adjacent Prime Square Intervals + Symmetric Sieve",
+      "snippet": "Abstract This paper presents an elementary, self-consistent structural proof for the infinitude of prime pairs with arbitrary even difference 2h. Core mechanism: Within adjacent prime square intervals I_n = [p_n^2, p_{n+1}^2], using the symmetric structure of center 6k+c and candidate pairs 6k+c±h, together with the inverse-element symmetry of deletion classes m ≡ ±h (mod r), we prove: (1) small prime sieving balances strictly left-right; (2) covariance of residual deviations cancels exactly via dual-track symmetry + square interval symmetry; (3) sieve residual main term K_n/ln^2 p_n strictly ",
+      "full_text": "Abstract This paper presents an elementary, self-consistent structural proof for the infinitude of prime pairs with arbitrary even difference 2h. Core mechanism: Within adjacent prime square intervals I_n = [p_n^2, p_{n+1}^2], using the symmetric structure of center 6k+c and candidate pairs 6k+c±h, together with the inverse-element symmetry of deletion classes m ≡ ±h (mod r), we prove: (1) small prime sieving balances strictly left-right; (2) covariance of residual deviations cancels exactly via dual-track symmetry + square interval symmetry; (3) sieve residual main term K_n/ln^2 p_n strictly dominates fluctuations; (4) residual candidate pairs must be prime pairs with difference 2h. Consequently every sufficiently large interval I_n contains a prime pair of difference 2h, proving infinitude. No reference to Hardy-Littlewood conjecture or Bombieri-Vinogradov theorem; only elementary congruence, Dirichlet's theorem on arithmetic progressions, Mertens' theorem, and interval symmetry are used. Examples: h=1 gives twin primes (difference 2) h=2 gives cousin primes (difference 4) h=3 gives sexy primes (difference 6) h=4 gives difference-8 prime pairs, etc.",
+      "url": "https://openalex.org/W7221443677",
+      "_adapter": "openalex",
+      "authors": [
+        "Junhui liu"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.23296531",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin primes",
+        "cousin primes",
+        "congruence classes",
+        "elementary number theory",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "&lt;p&gt;A Fractal Streaming Algorithm, Prime Patterning and the Infinitude of Twin Primes&lt;/p&gt;",
+      "snippet": "&lt;p&gt;A Fractal Streaming Algorithm, Prime Patterning and the Infinitude of Twin Primes&lt;/p&gt;",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5899303",
+      "_adapter": "crossref",
+      "authors": [
+        "Birke Heeren"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.5899303",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Infinitude of Primes",
+      "snippet": "The Infinitude of Primes",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-0-8176-4541-0_3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Number Theory",
+      "publication_date": "2007",
+      "doi": "10.1007/978-0-8176-4541-0_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Group Theoretic proof of infinitude of primes.",
+      "snippet": "A short proof using group theoretical idea.",
+      "full_text": "A short proof using group theoretical idea.",
+      "url": "https://doi.org/10.33774/coe-2021-8v5q2",
+      "_adapter": "crossref",
+      "authors": [
+        "Nazrul Haque"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.33774/coe-2021-8v5q2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Group Theoretic proof of infinitude of primes.",
+      "snippet": "A short proof using group theoretical idea.",
+      "full_text": "A short proof using group theoretical idea.",
+      "url": "https://doi.org/10.33774/coe-2021-8v5q2-v2",
+      "_adapter": "crossref",
+      "authors": [
+        "Nazrul Haque"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.33774/coe-2021-8v5q2-v2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Short Proof of the Infinitude of Primes",
+      "snippet": "A Short Proof of the Infinitude of Primes",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5127538",
+      "_adapter": "crossref",
+      "authors": [
+        "Siyabend Turgut"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5127538",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Group Theoretic proof of infinitude of primes.",
+      "snippet": "A short proof using group theoretical idea.",
+      "full_text": "A short proof using group theoretical idea.",
+      "url": "https://doi.org/10.33774/coe-2021-8v5q2-v3",
+      "_adapter": "crossref",
+      "authors": [
+        "Nazrul Haque"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.33774/coe-2021-8v5q2-v3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Infinitude Condition for Mersenne and Sophie Germain Primes",
+      "snippet": "This paper explores both Mersenne primes of the form where, is a prime. By extension, the paper also explores Perfect numbers and Sophie primes. Botgh these special primes have a special relationship for “perfectitude”. An insight into these numbers is explored using novel methods that involve the trigonometric functions with integer factorable arguments. Rational functions play a part in the behavior of many functions including regular primes, Mersenne Primes, and Perfect numbers. The paper first determines relationships for primes, and then procedes to show how Perfect number relations can b",
+      "full_text": "This paper explores both Mersenne primes of the form where, is a prime. By extension, the paper also explores Perfect numbers and Sophie primes. Botgh these special primes have a special relationship for “perfectitude”. An insight into these numbers is explored using novel methods that involve the trigonometric functions with integer factorable arguments. Rational functions play a part in the behavior of many functions including regular primes, Mersenne Primes, and Perfect numbers. The paper first determines relationships for primes, and then procedes to show how Perfect number relations can be derived from trigonometric relations. The relationships of trigomentric functions involving the sum of divisors, provide a novel approach to prove that that the analytic structure of cot(x), when split into Mersenne and non-Mersenne classes through the Bernoulli framework, forces a coupling between the two infinite subsets of integers and the contradiction (negative ratio despite all positive terms) is a proof of necessity for infinite balance between both classes. This paper also explores Sophie Germain primes of the form where, is a prime. By extension, the paper also explores other properties of prime numbers. I derive a trigonometric product identity that isolates the condition for a prime p to form a Sophie Germain prime pair, i.e. such that is also prime. The analysis shows that the classical tangent–sine product expansion, when modified by the divisor-sum function, sigma(n), reproduces a constant equality only under this primality constraint.",
+      "url": "https://doi.org/10.20944/preprints202510.1280.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael Anthony"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20944/preprints202510.1280.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On Problems Related to Primes: Some Ideas",
+      "snippet": "We present some new ideas on important problems related to primes. The topics of our discussion are: simple formulae for primes, twin primes, Sophie Germain primes, prime tuples less than or equal to a predefined number, and their infinitude; establishment of a kind of similarity between natural numbers and numbers that appear in an arithmetic progression, similar formulae for primes and the so called generalized twin primes in an arithmetic progression and their infinitude; generalization of Bertrand postulate and a Bertrand like postulate for twin primes; some elementary implications of a si",
+      "full_text": "We present some new ideas on important problems related to primes. The topics of our discussion are: simple formulae for primes, twin primes, Sophie Germain primes, prime tuples less than or equal to a predefined number, and their infinitude; establishment of a kind of similarity between natural numbers and numbers that appear in an arithmetic progression, similar formulae for primes and the so called generalized twin primes in an arithmetic progression and their infinitude; generalization of Bertrand postulate and a Bertrand like postulate for twin primes; some elementary implications of a simple primality test, the use of Chinese remainder theorem in a possible proof of the Goldbach conjecture; Schinzel Sierpinski conjecture; and the Mersenne primes and composites, Fermat primes and their infinitude. Lastly we define other twin primes and provide a simple argument in support of their infinitude.",
+      "url": "https://arxiv.org/abs/math/0510277v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dhananjay P. Mehendale"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-10-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0510277v5",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Euclid's theorem on the infinitude of primes: a historical survey of its proofs (300 B.C.--2022) and another new proof",
+      "snippet": "{\\bf In the fourth extended version of this article, we provide a comprehensive historical survey of 200 different proofs of famous Euclid's theorem on the infinitude of prime numbers (300 {\\small B.C.}--2022)}. The author is trying to collect almost all the known proofs on infinitude of primes, including some proofs that can be easily obtained as consequences of some known problems or divisibility properties. Furthermore, here are listed numerous elementary proofs of the infinitude of primes in different arithmetic progressions. All the references concerning the proofs of Euclid's theorem tha",
+      "full_text": "{\\bf In the fourth extended version of this article, we provide a comprehensive historical survey of 200 different proofs of famous Euclid's theorem on the infinitude of prime numbers (300 {\\small B.C.}--2022)}. The author is trying to collect almost all the known proofs on infinitude of primes, including some proofs that can be easily obtained as consequences of some known problems or divisibility properties. Furthermore, here are listed numerous elementary proofs of the infinitude of primes in different arithmetic progressions. All the references concerning the proofs of Euclid's theorem that use similar methods and ideas are exposed subsequently. Namely, presented proofs are divided into the first five subsections of Section 2 in dependence of the methods that are used in them. 14 proofs which are proved from 2012 to 2017 are given in Subsection 2.9, and 18 recent proofs from 2018 to 2022 are presented in Subsection 2.10. In Section 3, we mainly survey elementary proofs of the infinitude of primes in different arithmetic progressions. Presented proofs are special cases of Dirichlet's theorem. In Section 4, we give a new simple ''Euclidean's proof'' of the infinitude of primes.",
+      "url": "https://arxiv.org/abs/1202.3670v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Romeo Meštrović"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-02-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1202.3670v4",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Three theorems on twin primes",
+      "snippet": "For earlier considered our sequence A166944 in [4] we prove three statements of its connection with twin primes. We also give a sufficient condition for the infinity of twin primes and pose several new conjectures; among them we propose a very simple conjectural algorithm of constructing a pair $(p,\\enskip p+2)$ of twin primes over arbitrary given integer $m\\geq4$ such that $p+2\\geq m.$",
+      "full_text": "For earlier considered our sequence A166944 in [4] we prove three statements of its connection with twin primes. We also give a sufficient condition for the infinity of twin primes and pose several new conjectures; among them we propose a very simple conjectural algorithm of constructing a pair $(p,\\enskip p+2)$ of twin primes over arbitrary given integer $m\\geq4$ such that $p+2\\geq m.$",
+      "url": "https://arxiv.org/abs/0911.5478v11",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vladimir Shevelev"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009-11-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0911.5478v11",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Distribution law for twin primes amongst naturals",
+      "snippet": "A hypothesis is put forward regarding the function $π_2(x)$ which describes the distribution of twin primes in the set of natural numbers. The function $π_2(x)$ is tested by evaluation and an empirical $π_2^{\\ast}(x)$ is arrived at, which is shown to be highly accurate. Several other questions are also addressed.",
+      "full_text": "A hypothesis is put forward regarding the function $π_2(x)$ which describes the distribution of twin primes in the set of natural numbers. The function $π_2(x)$ is tested by evaluation and an empirical $π_2^{\\ast}(x)$ is arrived at, which is shown to be highly accurate. Several other questions are also addressed.",
+      "url": "https://arxiv.org/abs/1108.0105v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Boris B. Benyaminov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-07-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1108.0105v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Spectral Methods And Prime Numbers Counting Problems",
+      "snippet": "A recent heuristic argument based on basic concepts in spectral analysis showed that the twin prime conjecture and a few other related primes counting problems are valid. A rigorous version of the spectral method, and a proof of the more general dePolignac conjecture on the existence of infinitely many primes pairs p and p + 2k, k => 1, is proposed in this note.",
+      "full_text": "A recent heuristic argument based on basic concepts in spectral analysis showed that the twin prime conjecture and a few other related primes counting problems are valid. A rigorous version of the spectral method, and a proof of the more general dePolignac conjecture on the existence of infinitely many primes pairs p and p + 2k, k => 1, is proposed in this note.",
+      "url": "https://arxiv.org/abs/1509.00457v8",
+      "_adapter": "arxiv",
+      "authors": [
+        "N. A. Carella"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-08-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1509.00457v8",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:17:09+0100",
@@ -2084,5 +2740,29 @@
       "small"
     ],
     "captured_at": "2026-12-08T06:41:27Z"
+  },
+  "second": {
+    "query": "infinitude of twin primes small",
+    "head": "infinitude of twin primes",
+    "source": "term",
+    "facet": [
+      "small"
+    ],
+    "long_forms": {},
+    "term": "infinitude of twin primes",
+    "candidates": [
+      "Analytic Number Theory Research",
+      "Limits and Structures in Graph Theory",
+      "prime number distribution",
+      "Algebraic Geometry and Number Theory",
+      "infinitude of twin primes",
+      "lower bounds",
+      "natural numbers",
+      "numerical series",
+      "Probability and Statistical Research",
+      "Smarandache Functions and Recreational Number Theory"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:29:07Z"
   }
 }

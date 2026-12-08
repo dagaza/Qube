@@ -19410,5 +19410,10 @@
       "settle"
     ],
     "captured_at": "2026-12-08T06:40:19Z"
+  },
+  "second": {
+    "query": null,
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:27:58Z"
   }
 }

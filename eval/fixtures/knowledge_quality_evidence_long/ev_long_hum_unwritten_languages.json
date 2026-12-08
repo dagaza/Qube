@@ -34,6 +34,11 @@
       "openalex": "linguists work languages written pronounced thousands years ago reconstructions",
       "crossref": "linguists work languages written pronounced thousands years ago reconstructions",
       "arxiv": "linguists work languages written pronounced thousands years ago reconstructions"
+    },
+    "second": {
+      "openalex": "historical linguistics methodology written years ago",
+      "crossref": "historical linguistics methodology written years ago",
+      "arxiv": "historical linguistics methodology written years ago"
     }
   },
   "routes": {
@@ -87,6 +92,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -104,6 +126,11 @@
       "openalex": 648.5,
       "crossref": 2476.8,
       "arxiv": 817.5
+    },
+    "second": {
+      "openalex": 972.6,
+      "crossref": 4062.0,
+      "arxiv": 3809.2
     }
   },
   "gold_route_discipline": "general_science",
@@ -2499,6 +2526,747 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Historical Linguistics: Theory and Application",
+      "snippet": "Historical linguistics is a subfield of linguistics in which an investigation of the history of languages is used to learn about how languages are related, how languages change, and what languages were like hundreds and even thousands of years ago. In this study Lingual expert examine how changes come in particular language and how society, Time and Space works in this lingual process. In this article, we tries to find how even before written records of a language are related to historical studies of language. In this article, we tries to examine the role of historical linguistics in the proce",
+      "full_text": "Historical linguistics is a subfield of linguistics in which an investigation of the history of languages is used to learn about how languages are related, how languages change, and what languages were like hundreds and even thousands of years ago. In this study Lingual expert examine how changes come in particular language and how society, Time and Space works in this lingual process. In this article, we tries to find how even before written records of a language are related to historical studies of language. In this article, we tries to examine the role of historical linguistics in the process of language development. According to historical linguistics one language can be changed in the same process as particular lingually connected phonetic, Phonemes and semantic effects each other. In this article, we used qualitative research methodology to examine the situation. Primary sources from Urdu and English literature is used, which are mentioned in the references.",
+      "url": "https://openalex.org/W7219538514",
+      "_adapter": "openalex",
+      "authors": [
+        "Muhammad Imran Azfar"
+      ],
+      "venue": "Negotiations",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "historical linguistics",
+        "language change",
+        "language history",
+        "language relations",
+        "phonetic change",
+        "phonemes",
+        "semantics",
+        "language development",
+        "Urdu language",
+        "English language",
+        "Linguistics and language evolution",
+        "Historical Linguistics and Language Studies",
+        "Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Corpora and historical linguistics",
+      "snippet": "The present article aims to survey and assess the current state of electronic historical corpora and corpus methodology, and attempts to look into possible future developments. It highlights the fact that within the wide spectrum of corpus linguistic methodology, historical corpus linguistics has emerged as a vibrant field that has significantly added to the appeal felt for the study of language history and change. In fact, according to a historical linguist with more than fifty years of experience, \"[w]e could even go as far as to say that without the support and new impetus provided by corpo",
+      "full_text": "The present article aims to survey and assess the current state of electronic historical corpora and corpus methodology, and attempts to look into possible future developments. It highlights the fact that within the wide spectrum of corpus linguistic methodology, historical corpus linguistics has emerged as a vibrant field that has significantly added to the appeal felt for the study of language history and change. In fact, according to a historical linguist with more than fifty years of experience, \"[w]e could even go as far as to say that without the support and new impetus provided by corpora, evidence-based historical linguistics would have been close to the end of its life-span in these days of rapid-changing life and research, increasing competition on the academic career track and the methodological attractions offered to young scholars\" (RISSANEN, forthcoming). Historical corpora and other electronic resources have also made the study of language history attractive: working on them engages students in an individual and interactive way that they find appealing (CURZAN 2000, p. 81).",
+      "url": "https://openalex.org/W1610125115",
+      "_adapter": "openalex",
+      "authors": [
+        "Merja Kytö"
+      ],
+      "venue": "Revista Brasileira de Lingüística Aplicada",
+      "publication_date": "2011",
+      "doi": "10.1590/s1984-63982011000200007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "historical corpora",
+        "historical corpus linguistics",
+        "electronic corpora",
+        "corpus-based approach",
+        "language change",
+        "language history",
+        "Historical Linguistics and Language Studies",
+        "Digital Humanities and Scholarship",
+        "Linguistics and language evolution"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Trask's Historical Linguistics",
+      "snippet": "Trask’s Historical Linguistics provides an accessible introduction to historical linguistics – the study of language change over time. This engaging book is illustrated with language examples from all six continents, and covers the fundamental concepts of language change, methods for historical linguistics, linguistic reconstruction, sociolinguistic aspects of language change, language contact, the birth and death of languages, language and prehistory, and the issue of very remote relations. The fourth edition of this renowned textbook is fully revised and updated and covers the most recent de",
+      "full_text": "Trask’s Historical Linguistics provides an accessible introduction to historical linguistics – the study of language change over time. This engaging book is illustrated with language examples from all six continents, and covers the fundamental concepts of language change, methods for historical linguistics, linguistic reconstruction, sociolinguistic aspects of language change, language contact, the birth and death of languages, language and prehistory, and the issue of very remote relations. The fourth edition of this renowned textbook is fully revised and updated and covers the most recent developments in historical linguistics, including: A thorough reworking of sections on morphological and syntactic change, incorporating progress in areas such as grammaticalization and the discussion of the Indo-European ‘homeland’ Discussion and analysis of ‘folk’ historical linguistics and its connection with some of the more eccentric views of professional linguists An expanded discussion of language contact, historical sociolinguistics, and language planning, including a discussion of contemporary competing views on the genesis and nature of creoles, and their importance in our understanding of radical linguistic change Updated support material including suggestions for essay questions and a larger number of supporting examples of the phenomena described in the book Trask’s Historical Linguistics is essential reading for advanced undergraduate and postgraduate students of historical linguistics as well as any student looking for a grounded introduction to the English language.",
+      "url": "https://openalex.org/W4361198104",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert McColl Millar",
+        "R.L. Trask"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2023",
+      "doi": "10.4324/9781003125136",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "historical linguistics",
+        "language change",
+        "language reconstruction",
+        "language contact",
+        "language death",
+        "language planning",
+        "creole languages",
+        "grammaticalization",
+        "morphological changes",
+        "syntactic change",
+        "Indo-European homeland",
+        "Linguistics and language evolution",
+        "Historical Linguistics and Language Studies",
+        "Linguistics, Language Diversity, and Identity"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Linguistics in applied linguistics : a historical overview",
+      "snippet": "This paper looks at some of the underlying reasons which might explain the uncertainty surrounding applied linguistics as an academic enquiry. The opening section traces the emergence of the field through its professional associations and publications and identifies second and foreign language (L2) teaching as its primary activity. The succeeding section examines the extent to which L2 pedagogy, as a branch of applied linguistics, is conceived within a theoretical linguistic framework and how this might have changed during a historical period that gave rise to Chomskyan linguistics and the not",
+      "full_text": "This paper looks at some of the underlying reasons which might explain the uncertainty surrounding applied linguistics as an academic enquiry. The opening section traces the emergence of the field through its professional associations and publications and identifies second and foreign language (L2) teaching as its primary activity. The succeeding section examines the extent to which L2 pedagogy, as a branch of applied linguistics, is conceived within a theoretical linguistic framework and how this might have changed during a historical period that gave rise to Chomskyan linguistics and the notion of communicative competence. The concluding remarks offer explanations to account for the persistence of linguistic parameters to define applied linguistics",
+      "url": "https://openalex.org/W31543697",
+      "_adapter": "openalex",
+      "authors": [
+        "Tony Harris"
+      ],
+      "venue": "The Journal of English Studies",
+      "publication_date": "2002",
+      "doi": "10.18172/jes.72",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "applied linguistics",
+        "history of applied linguistics",
+        "second language teaching",
+        "L2 pedagogy",
+        "Chomskyan linguistics",
+        "communicative competence",
+        "linguistic theory",
+        "professional associations",
+        "disciplinary identity",
+        "Historical Linguistics and Language Studies",
+        "EFL/ESL Teaching and Learning",
+        "Linguistics and Language Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Historical linguistics and molecular anthropology",
+      "snippet": "Historical linguistics and molecular anthropology",
+      "full_text": null,
+      "url": "https://openalex.org/W2494469679",
+      "_adapter": "openalex",
+      "authors": [
+        "Brigitte Pakendorf"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2015",
+      "doi": "10.4324/9781315794013.ch29",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "historical linguistics",
+        "molecular anthropology",
+        "language evolution",
+        "human evolution",
+        "Linguistics and language evolution",
+        "Language and cultural evolution",
+        "Forensic and Genetic Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Historical Linguistics and Archaeology: An Uneasy Alliance",
+      "snippet": "Historical linguistics and archaeology have a proven record of useful collaborative work. However, the distinctively different nature of the raw material of each discipline can easily lead researchers in the two disciplines toward different conclusions. It is important to recognise that this is perhaps inevitable, but that divergence between the conclusions of the two fields is sometimes the result of over interpretation of negative evidence, a methodological flaw that lies behind some archaeological arguments relating to the prehistory of Island Southeast Asia. Both linguistic and archaeologi",
+      "full_text": "Historical linguistics and archaeology have a proven record of useful collaborative work. However, the distinctively different nature of the raw material of each discipline can easily lead researchers in the two disciplines toward different conclusions. It is important to recognise that this is perhaps inevitable, but that divergence between the conclusions of the two fields is sometimes the result of over interpretation of negative evidence, a methodological flaw that lies behind some archaeological arguments relating to the prehistory of Island Southeast Asia. Both linguistic and archaeological records will always be fragmentary, and where inferences drawn from them differ dramatically from one another, the most rational evaluation metric is the strength of each argument in terms of how successfully it competes against alternative explanations within its own discipline, not a prioritisation of the evidence of one academic discipline as against another.--. 2012. Whence the East Polynesians? Further linguistic evidence for a Northern Outlier source.",
+      "url": "https://openalex.org/W2603529608",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert A. Blust"
+      ],
+      "venue": "ANU Press eBooks",
+      "publication_date": "2017",
+      "doi": "10.22459/ta45.03.2017.16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "interdisciplinary collaboration",
+        "negative evidence",
+        "overinterpretation",
+        "Polynesian origins",
+        "language reconstruction",
+        "methodological critique",
+        "Pacific and Southeast Asian Studies",
+        "Linguistics and language evolution",
+        "Language and cultural evolution"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Historical linguistics in Australia: trees, networks and their implications",
+      "snippet": "This paper presents an overview of the current state of historical linguistics in Australian languages. Australian languages have been important in theoretical debates about the nature of language change and the possibilities for reconstruction and classification in areas of intensive diffusion. Here are summarized the most important outstanding questions for Australian linguistic prehistory; I also present a case study of the Karnic subgroup of Pama-Nyungan, which illustrates the problems for classification in Australian languages and potential approaches using phylogenetic methods.",
+      "full_text": "This paper presents an overview of the current state of historical linguistics in Australian languages. Australian languages have been important in theoretical debates about the nature of language change and the possibilities for reconstruction and classification in areas of intensive diffusion. Here are summarized the most important outstanding questions for Australian linguistic prehistory; I also present a case study of the Karnic subgroup of Pama-Nyungan, which illustrates the problems for classification in Australian languages and potential approaches using phylogenetic methods.",
+      "url": "https://openalex.org/W2162467781",
+      "_adapter": "openalex",
+      "authors": [
+        "Claire Bowern"
+      ],
+      "venue": "Philosophical Transactions of the Royal Society B Biological Sciences",
+      "publication_date": "2010",
+      "doi": "10.1098/rstb.2010.0013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Aboriginal Australian languages",
+        "historical linguistics",
+        "language classification",
+        "language change",
+        "diffusion",
+        "phylogenetic methods",
+        "phylogenetic networks",
+        "linguistic prehistory",
+        "language reconstruction",
+        "Australian Indigenous Culture and History",
+        "Linguistics and language evolution",
+        "Language and cultural evolution"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Etymological notes on Aleut (III). With methodological notes on (Eskimo-Aleut) historical linguistics",
+      "snippet": "The goal of this contribution is twofold: on the one hand, to review two relatively recent contributions in the field of Eskimo-Aleut historical linguistics in which it is proposed that Eskimo-Aleut languages are related genealogically to Wakashan (Holst 2004) and?/or Nostratic (Krougly-Enke 2008). These contributions can be characterized by saying that their authors have taken little care to be diligent and responsible in the application of the comparative method, and that their familiarity with the languages involved is insufficient. Eskimo-Aleut languages belong to a very exclusive group of",
+      "full_text": "The goal of this contribution is twofold: on the one hand, to review two relatively recent contributions in the field of Eskimo-Aleut historical linguistics in which it is proposed that Eskimo-Aleut languages are related genealogically to Wakashan (Holst 2004) and?/or Nostratic (Krougly-Enke 2008). These contributions can be characterized by saying that their authors have taken little care to be diligent and responsible in the application of the comparative method, and that their familiarity with the languages involved is insufficient. Eskimo-Aleut languages belong to a very exclusive group of language families that have been (and still are) used, sometimes compulsively, in the business of so-called \"long-range comparisons\". Those carrying out such studies are very often unaware of the most basic facts regarding the philological and linguistic traditions of those languages, as a result of what mountains of very low quality works with almost no-relevancy for the specialist grow every year to the desperation of the scientific community, whose attitude toward them ranges from the most profound indifference to the toughest (and most explicit) critical tone. Since Basque also belongs to this group of \"compare-with-everything-you-come-across\" languages, it is my intention to provide the Basque readership with a sort of \"pedagogical case\" to show that little known languages, far from underrepresented in the field, already have a very long tradition in historical and comparative linguistics, i.e. nobody can approach them without previous acquaintance with the acquaintance with the materials. Studies dealing with the methodological inappropriateness of the Moscow School's Nostratic hypothesis or the incorrectness of many of the proposed new taxonomic Amerindian subfamilies (several of them involving the aforementioned Wakashan languages), that is to say, the frameworks on which Krougly-Enke and Holst work, respectively, are plenty (i.a. Campbell 1997: 260-329, Campbell & Poser 2008: 234-96), therefore there is no reason to insist once more on the very same point. This is the reason why I will not discuss per se Eskimo-Aleut–Wakashan or Eskimo-Aleut–Nostratic. On the contrary, I will focus attention upon very concrete aspects of Krougly-Enke and Holst ́s proposals, i.e. when they work on \"less ambitious\" problems, for example, dealing with the minutiae of internal facts or analyzing certain words from the sole perspective of Eskimo-Aleut materials (in other words, those cases in which even they do not invoke the ad hoc help of Nostratic stuff). I will try to explain why some of their proposals are wrong, demonstrate where the problem lies, and fix it if possible. In doing so, I will propose new etymologies in an attempt at showing how we may proceed. The main difference between this and handbook examples lies in the reality of what we are doing: this is a pure etymological exercise from beginning to end. I will try to throw a bit of light on a couple of problematic questions regarding Aleut historical phonology, demonstrating how much work should be done at the lowest level of the Eskimo-Aleut pyramid; it is technically impossible to reach the peak of the pyramid without having completed the base. As far as Aleut is regarded, I will mainly profit not only from the use of the traditional philological analysis of Aleut (and, eventually, of Eskimo) materials, but also of diachronic typology, bringing into discussion what in my opinion seems useful, and in some cases I think decisive, parallels. It is worth noting that this paper makes up yet another part of a series of exploratory works dealing with etymological aspects of the reconstruction of Proto-Eskimo-Aleut, with special emphasis on Aleut (vid. i.a. Alonso de la Fuente 2006/2007, 2008a, 2008b, 2010a), whose main goal is to become the solid basis for an etymological dictionary of the Aleut language, currently in progress.",
+      "url": "https://openalex.org/W2233389856",
+      "_adapter": "openalex",
+      "authors": [
+        "José Andrés Alonso de la Fuente"
+      ],
+      "venue": "Anuario del Seminario de Filología Vasca Julio de Urquijo",
+      "publication_date": "2011",
+      "doi": "10.1387/asju.12573",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Aleut language",
+        "etymology",
+        "Eskimo-Aleut languages",
+        "Wakashan languages",
+        "Nostratic hypothesis",
+        "comparative analysis",
+        "Holst",
+        "language classification",
+        "historical linguistics methodology",
+        "Basque philology",
+        "Linguistics and language evolution",
+        "Historical Linguistics and Language Studies",
+        "Turkic and Altaic Linguistics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "SECTION FOUR. Historical Linguistics: Diachronic Phonology and Morphology",
+      "snippet": "SECTION FOUR. Historical Linguistics: Diachronic Phonology and Morphology",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110816631.203",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Selected Papers in Structural Linguistics",
+      "publication_date": "1982",
+      "doi": "10.1515/9783110816631.203",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A new methodology for quantitative historical linguistics",
+      "snippet": "<p>Chapter 7 summarizes the book and discusses how the proposed framework provides researchers with the methodological guidance to answer new questions, as well as answering existing questions in new ways. A section summarizes the core steps of the quantitative research process based on the principles and best practices of Chapter 2. The importance of open data and open research processes for transparent research is highlighted. An extended case study on morphological change in early modern English is used to exemplify a research process that includes exploratory data analysis and different ty",
+      "full_text": "<p>Chapter 7 summarizes the book and discusses how the proposed framework provides researchers with the methodological guidance to answer new questions, as well as answering existing questions in new ways. A section summarizes the core steps of the quantitative research process based on the principles and best practices of Chapter 2. The importance of open data and open research processes for transparent research is highlighted. An extended case study on morphological change in early modern English is used to exemplify a research process that includes exploratory data analysis and different types of multivariate statistical techniques. The case study highlights that quantitative studies still require interpretation, and that judgements must be made about the adequacy of the statistical models, an important point that is not always sufficiently emphasized in existing methodological introductions. The chapter ends with a summary locating the framework of the book in the historical linguistics landscape.</p>",
+      "url": "https://doi.org/10.1093/oso/9780198718178.003.0007",
+      "_adapter": "crossref",
+      "authors": [
+        "Gard B. Jenset",
+        "Barbara McGillivray"
+      ],
+      "venue": "Oxford Scholarship Online",
+      "publication_date": "2017",
+      "doi": "10.1093/oso/9780198718178.003.0007",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The use of written records",
+      "snippet": "The use of written records",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203416433-11",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Historical Linguistics",
+      "publication_date": "2013",
+      "doi": "10.4324/9780203416433-11",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Condemned to Extinction: Molise Slavic 100 Years Ago and Now",
+      "snippet": "Condemned to Extinction: Molise Slavic 100 Years Ago and Now",
+      "full_text": null,
+      "url": "https://doi.org/10.3726/978-3-653-04359-4/12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "New Insights into Slavic Linguistics",
+      "publication_date": "2016",
+      "doi": "10.3726/978-3-653-04359-4/12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The West-Brit syndrome—twelve hundred years ago!",
+      "snippet": "The West-Brit syndrome—twelve hundred years ago!",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctv1rr6d4k.7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "How linguistics can help the historian",
+      "publication_date": "2021",
+      "doi": "10.2307/j.ctv1rr6d4k.7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Indians of Huron County, Ohio : 100 years ago /",
+      "snippet": "The Indians of Huron County, Ohio : 100 years ago /",
+      "full_text": null,
+      "url": "https://doi.org/10.5962/bhl.title.141691",
+      "_adapter": "crossref",
+      "authors": [
+        "Charles R. Green",
+        "Firelands Historical Society."
+      ],
+      "venue": null,
+      "publication_date": "1905",
+      "doi": "10.5962/bhl.title.141691",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2008 Session in Lisbon on The Oral, the Written, and Cultural Memory",
+      "snippet": "2008 Session in Lisbon on The Oral, the Written, and Cultural Memory",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9780567680587.ch-009",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Even God Cannot Change the Past",
+      "publication_date": "2018",
+      "doi": "10.5040/9780567680587.ch-009",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Methodology and aims",
+      "snippet": "Methodology and aims",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/cbo9780511720130.004",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Socio-Historical Linguistics",
+      "publication_date": "1982",
+      "doi": "10.1017/cbo9780511720130.004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Historical Ink: Semantic Shift Detection for 19th Century Spanish",
+      "snippet": "This paper explores the evolution of word meanings in 19th-century Spanish texts, with an emphasis on Latin American Spanish, using computational linguistics techniques. It addresses the Semantic Shift Detection (SSD) task, which is crucial for understanding linguistic evolution, particularly in historical contexts. The study focuses on analyzing a set of Spanish target words. To achieve this, a 19th-century Spanish corpus is constructed, and a customizable pipeline for SSD tasks is developed. This pipeline helps find the senses of a word and measure their semantic change between two corpora u",
+      "full_text": "This paper explores the evolution of word meanings in 19th-century Spanish texts, with an emphasis on Latin American Spanish, using computational linguistics techniques. It addresses the Semantic Shift Detection (SSD) task, which is crucial for understanding linguistic evolution, particularly in historical contexts. The study focuses on analyzing a set of Spanish target words. To achieve this, a 19th-century Spanish corpus is constructed, and a customizable pipeline for SSD tasks is developed. This pipeline helps find the senses of a word and measure their semantic change between two corpora using fine-tuned BERT-like models with old Spanish texts for both Latin American and general Spanish cases. The results provide valuable insights into the cultural and societal shifts reflected in language changes over time.",
+      "url": "https://arxiv.org/abs/2407.12852v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tony Montes",
+        "Laura Manrique-Gómez",
+        "Rubén Manrique"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.12852v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Statistical methods for linguistic research: Foundational Ideas - Part II",
+      "snippet": "We provide an introductory review of Bayesian data analytical methods, with a focus on applications for linguistics, psychology, psycholinguistics, and cognitive science. The empirically oriented researcher will benefit from making Bayesian methods part of their statistical toolkit due to the many advantages of this framework, among them easier interpretation of results relative to research hypotheses, and flexible model specification. We present an informal introduction to the foundational ideas behind Bayesian data analysis, using, as an example, a linear mixed models analysis of data from a",
+      "full_text": "We provide an introductory review of Bayesian data analytical methods, with a focus on applications for linguistics, psychology, psycholinguistics, and cognitive science. The empirically oriented researcher will benefit from making Bayesian methods part of their statistical toolkit due to the many advantages of this framework, among them easier interpretation of results relative to research hypotheses, and flexible model specification. We present an informal introduction to the foundational ideas behind Bayesian data analysis, using, as an example, a linear mixed models analysis of data from a typical psycholinguistics experiment. We discuss hypothesis testing using the Bayes factor, and model selection using cross-validation. We close with some examples illustrating the flexibility of model specification in the Bayesian framework. Suggestions for further reading are also provided.",
+      "url": "https://arxiv.org/abs/1602.00245v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bruno Nicenboim",
+        "Shravan Vasishth"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-01-31",
+      "doi": "10.1111/lnc3.12207",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1602.00245v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Statistical methods for linguistic research: Foundational Ideas - Part I",
+      "snippet": "We present the fundamental ideas underlying statistical hypothesis testing using the frequentist framework. We begin with a simple example that builds up the one-sample t-test from the beginning, explaining important concepts such as the sampling distribution of the sample mean, and the iid assumption. Then we examine the p-value in detail, and discuss several important misconceptions about what a p-value does and does not tell us. This leads to a discussion of Type I, II error and power, and Type S and M error. An important conclusion from this discussion is that one should aim to carry out a",
+      "full_text": "We present the fundamental ideas underlying statistical hypothesis testing using the frequentist framework. We begin with a simple example that builds up the one-sample t-test from the beginning, explaining important concepts such as the sampling distribution of the sample mean, and the iid assumption. Then we examine the p-value in detail, and discuss several important misconceptions about what a p-value does and does not tell us. This leads to a discussion of Type I, II error and power, and Type S and M error. An important conclusion from this discussion is that one should aim to carry out appropriately powered studies. Next, we discuss two common issues we have encountered in psycholinguistics and linguistics: running experiments until significance is reached, and the \"garden-of-forking-paths\" problem discussed by Gelman and others, whereby the researcher attempts to find statistical significance by analyzing the data in different ways. The best way to use frequentist methods is to run appropriately powered studies, check model assumptions, clearly separate exploratory data analysis from confirmatory hypothesis testing, and always attempt to replicate results.",
+      "url": "https://arxiv.org/abs/1601.01126v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shravan Vasishth",
+        "Bruno Nicenboim"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-01-06",
+      "doi": "10.1111/lnc3.12201",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1601.01126v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neo-Classic: A Benchmark for Evaluating Linguistic-Aesthetic Reasoning in Classical Chinese Poetry",
+      "snippet": "While Large Language Models (LLMs) achieve high accuracy on established Classical Chinese Poetry benchmarks, it remains challenging to distinguish transferable Linguistic-Aesthetic Reasoning from reliance on familiar pre-training patterns. To address this issue, we introduce Neo-Classic, an evaluation benchmark that combines a constructionist Out-of-Sample (OOS) dataset with a suite of reverse understanding probes. Unlike traditional benchmarks that rely on verification or generation over historical corpora, Neo-Classic comprises strictly metrical poetry authored by contemporary experts, reduc",
+      "full_text": "While Large Language Models (LLMs) achieve high accuracy on established Classical Chinese Poetry benchmarks, it remains challenging to distinguish transferable Linguistic-Aesthetic Reasoning from reliance on familiar pre-training patterns. To address this issue, we introduce Neo-Classic, an evaluation benchmark that combines a constructionist Out-of-Sample (OOS) dataset with a suite of reverse understanding probes. Unlike traditional benchmarks that rely on verification or generation over historical corpora, Neo-Classic comprises strictly metrical poetry authored by contemporary experts, reducing the possibility of direct retrieval. We evaluate state-of-the-art models, including Qwen3-Max, Gemini-3-Pro, and DeepSeek-V3.2, across five behavioral probes designed to test hierarchical constraint satisfaction. Our results reveal two primary limitations. First, a performance gap of 20 to 50 percent emerges when models transition from historical to contemporary texts. Second, models exhibit substantial difficulties in discourse-level ordering tasks, with standard accuracy remaining low (0 to 13 percent). Although expert-level guidance improves the performance of reasoning-enhanced models to 36 percent, a notable gap with human experts persists. These findings suggest that while current LLMs capture local formal patterns, they struggle with global hierarchical planning required for robust Linguistic-Aesthetic Reasoning.",
+      "url": "https://arxiv.org/abs/2609.19154v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Han Zhang",
+        "Zihan Gu",
+        "Zhiyuan Wang",
+        "Tianyi Ma",
+        "Jiacheng Lu",
+        "Xinyan Zhang",
+        "Yuhao Wei",
+        "Cheng Hua"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-22",
+      "doi": "10.18653/v1/2026.acl-long.1266",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.19154v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Linguistics Olympiads: Towards a New Corpus for Linguistics Research?",
+      "snippet": "Linguistics olympiad problems (LOPs) are a category of self-sufficient puzzles consisting of a scaled-down corpus representative of certain linguistic phenomena, from which the solver must deduce a primitive set of rules of the language and then translate a new set of elements. The linguistics olympiads (LOs) have become a worldwide phenomenon with 43 different territories taking part in the International Linguistics Olympiad (IOL) 2025. While the typology and solving strategies of LOPs have been analysed, their scientific facet and connections to academic linguistics have yet to be explored. ",
+      "full_text": "Linguistics olympiad problems (LOPs) are a category of self-sufficient puzzles consisting of a scaled-down corpus representative of certain linguistic phenomena, from which the solver must deduce a primitive set of rules of the language and then translate a new set of elements. The linguistics olympiads (LOs) have become a worldwide phenomenon with 43 different territories taking part in the International Linguistics Olympiad (IOL) 2025. While the typology and solving strategies of LOPs have been analysed, their scientific facet and connections to academic linguistics have yet to be explored. LOPs are directly connected to many linguistic fields, e.g., linguistic typology, linguistic relativity, and linguistics fieldwork. Recently, LOPs have become a research focus as benchmarks for large language models, thus highlighting their usefulness in computational linguistics. Nevertheless, they have not yet been integrated into mainstream linguistics research. This paper attempts to open new directions of including this particular type of puzzle in academic research by offering a structured evaluation of LOPs as linguistic data sources and proposes criteria for their responsible use in academic research. Starting from a set of over 1800 LOPs, this study critically examines the potential of LOPs as a novel corpus for linguistics research by discussing their strengths and limitations as tools, as well as the areas of linguistics into which these problems could fit. This work forms the foundation for a broader initiative aimed at bridging the gap between LOs and academic linguistics, by establishing a robust theoretical framework for LOPs.",
+      "url": "https://arxiv.org/abs/2606.14257v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vlad A. Neacsu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-06-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.14257v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Computational Historical Linguistics",
+      "snippet": "Computational approaches to historical linguistics have been proposed since half a century. Within the last decade, this line of research has received a major boost, owing both to the transfer of ideas and software from computational biology and to the release of several large electronic data resources suitable for systematic comparative work. In this article, some of the central research topic of this new wave of computational historical linguistics are introduced and discussed. These are automatic assessment of genetic relatedness, automatic cognate detection, phylogenetic inference and ance",
+      "full_text": "Computational approaches to historical linguistics have been proposed since half a century. Within the last decade, this line of research has received a major boost, owing both to the transfer of ideas and software from computational biology and to the release of several large electronic data resources suitable for systematic comparative work. In this article, some of the central research topic of this new wave of computational historical linguistics are introduced and discussed. These are automatic assessment of genetic relatedness, automatic cognate detection, phylogenetic inference and ancestral state reconstruction. They will be demonstrated by means of a case study of automatically reconstructing a Proto-Romance word list from lexical data of 50 modern Romance languages and dialects.",
+      "url": "https://arxiv.org/abs/1805.08099v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gerhard Jäger"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.08099v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Computational linguistics and Natural Language Processing",
+      "snippet": "This chapter provides an introduction to computational linguistics methods, with focus on their applications to the practice and study of translation. It covers computational models, methods and tools for collection, storage, indexing and analysis of linguistic data in the context of translation, and discusses the main methodological issues and challenges in this field. While an exhaustive review of existing computational linguistics methods and tools is beyond the scope of this chapter, we describe the most representative approaches, and illustrate them with descriptions of typical applicatio",
+      "full_text": "This chapter provides an introduction to computational linguistics methods, with focus on their applications to the practice and study of translation. It covers computational models, methods and tools for collection, storage, indexing and analysis of linguistic data in the context of translation, and discusses the main methodological issues and challenges in this field. While an exhaustive review of existing computational linguistics methods and tools is beyond the scope of this chapter, we describe the most representative approaches, and illustrate them with descriptions of typical applications.",
+      "url": "https://arxiv.org/abs/2206.07026v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Saturnino Luz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-06-14",
+      "doi": "10.4324/9781315158945",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2206.07026v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Natural Language Processing RELIES on Linguistics",
+      "snippet": "Large Language Models (LLMs) have become capable of generating highly fluent text in certain languages, without modules specially designed to capture grammar or semantic coherence. What does this mean for the future of linguistic expertise in NLP? We highlight several aspects in which NLP (still) relies on linguistics, or where linguistic thinking can illuminate new directions. We argue our case around the acronym RELIES that encapsulates six major facets where linguistics contributes to NLP: Resources, Evaluation, Low-resource settings, Interpretability, Explanation, and the Study of language",
+      "full_text": "Large Language Models (LLMs) have become capable of generating highly fluent text in certain languages, without modules specially designed to capture grammar or semantic coherence. What does this mean for the future of linguistic expertise in NLP? We highlight several aspects in which NLP (still) relies on linguistics, or where linguistic thinking can illuminate new directions. We argue our case around the acronym RELIES that encapsulates six major facets where linguistics contributes to NLP: Resources, Evaluation, Low-resource settings, Interpretability, Explanation, and the Study of language. This list is not exhaustive, nor is linguistics the main point of reference for every effort under these themes; but at a macro level, these facets highlight the enduring importance of studying machine systems vis-à-vis systems of human language.",
+      "url": "https://arxiv.org/abs/2405.05966v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Juri Opitz",
+        "Shira Wein",
+        "Nathan Schneider"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-09",
+      "doi": "10.1162/coli_a_00560",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.05966v5",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:21:33+0100",
@@ -2519,5 +3287,32 @@
       "ago"
     ],
     "captured_at": "2026-12-08T06:42:57Z"
+  },
+  "second": {
+    "query": "historical linguistics methodology written years ago",
+    "head": "historical linguistics methodology",
+    "source": "term",
+    "facet": [
+      "written",
+      "years",
+      "ago"
+    ],
+    "long_forms": {},
+    "term": "historical linguistics methodology",
+    "candidates": [
+      "creolization",
+      "historical linguistics methodology",
+      "language contact",
+      "lexical borrowing",
+      "Linguistics and language evolution",
+      "Linguistics, Language Diversity, and Identity",
+      "Magyars",
+      "pidgins",
+      "Proto-Uralic",
+      "Turkic and Altaic Linguistics",
+      "Uralic languages"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:31:14Z"
   }
 }

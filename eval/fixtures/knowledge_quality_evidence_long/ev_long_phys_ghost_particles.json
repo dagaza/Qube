@@ -38,6 +38,12 @@
       "crossref": "catch ghost particles pass Earth detectors",
       "arxiv": "catch ghost particles pass Earth detectors",
       "inspire_hep": "catch ghost particles pass Earth detectors"
+    },
+    "second": {
+      "openalex": "Particle Detector Development and Performance catch pass Earth",
+      "crossref": "Particle Detector Development and Performance catch pass Earth",
+      "arxiv": "Particle Detector Development and Performance catch pass Earth",
+      "inspire_hep": "Particle Detector Development and Performance catch pass Earth"
     }
   },
   "routes": {
@@ -94,6 +100,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +138,12 @@
       "crossref": 3171.8,
       "arxiv": 803.7,
       "inspire_hep": 185.0
+    },
+    "second": {
+      "openalex": 786.7,
+      "crossref": 4192.6,
+      "arxiv": 1029.4,
+      "inspire_hep": 342.5
     }
   },
   "gold_route_discipline": "physics",
@@ -600,6 +630,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -1327,6 +1362,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1362,6 +1402,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1395,6 +1440,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1455,6 +1505,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1487,6 +1542,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -1955,6 +2015,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2258,6 +2323,11 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2282,6 +2352,11 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2304,6 +2379,11 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second",
           "adapter": "crossref",
           "rank": 2
         }
@@ -2508,6 +2588,486 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Diagnostics of Short Electron Bunches with THz Detectors in Particle Accelerators",
+      "snippet": "Several novel diagnostic systems based on the detection of coherent THz radiation are presented. The investigation of the photon beam properties allow for bunch-by-bunch and turn-by-turn diagnostics of the emitting electron bunches in the accelerator. It is used for time-resolved studies of the micro-bunching instability. Accompanying simulations with Inovesa show a good agreement with the measurement which enhances the knowledge of the physics behind the micro-bunching instability.",
+      "full_text": "Several novel diagnostic systems based on the detection of coherent THz radiation are presented. The investigation of the photon beam properties allow for bunch-by-bunch and turn-by-turn diagnostics of the emitting electron bunches in the accelerator. It is used for time-resolved studies of the micro-bunching instability. Accompanying simulations with Inovesa show a good agreement with the measurement which enhances the knowledge of the physics behind the micro-bunching instability.",
+      "url": "https://openalex.org/W2928974887",
+      "_adapter": "openalex",
+      "authors": [
+        "Johannes Leonard Steinmann"
+      ],
+      "venue": "Repository KITopen (Karlsruhe Institute of Technology)",
+      "publication_date": "2019",
+      "doi": "10.5445/ksp/1000090017",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "short electron bunches",
+        "terahertz detectors",
+        "time-resolved diagnostics",
+        "Particle Accelerators and Free-Electron Lasers",
+        "Particle accelerators and beam dynamics",
+        "Gyrotron and Vacuum Electronics Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relating 137Cs and sediment yield from uncultivated catchments: the role of particle size composition of soil and sediment in calculating soil erosion rates at the catchment scale",
+      "snippet": "Purpose Soil loss is considered one of the most important consequences of land degradation as it affects the production of agricultural and forested areas, and the natural equilibrium of aquatic ecosystems downstream. For these reasons, the availability of tools and techniques able to identify areas at risk of land degradation is essential. Over the last 3–4 decades, theoretical models, based on the use of 137 Cs, an anthropogenic radiotracer, proved to be very effective for this purpose. However, these models require specific information on soil and sediment particle size to provide estimates",
+      "full_text": "Purpose Soil loss is considered one of the most important consequences of land degradation as it affects the production of agricultural and forested areas, and the natural equilibrium of aquatic ecosystems downstream. For these reasons, the availability of tools and techniques able to identify areas at risk of land degradation is essential. Over the last 3–4 decades, theoretical models, based on the use of 137 Cs, an anthropogenic radiotracer, proved to be very effective for this purpose. However, these models require specific information on soil and sediment particle size to provide estimates of soil erosion or deposition and this information is summarised by a particle size correction factor ‘ P ’. Empirical methods of calculation of this factor assume the basic hypothesis that a particle size selectivity takes place in erosion processes and this results in a general enrichment of the fine component in sediments and a corresponding higher radionuclide activity. In this contribution, we demonstrate that this hypothesis is not valid everywhere, and consequently, the P factor cannot be estimated using traditional approaches. Materials and methods A long-term experiment, conducted in Southern Italy and based on two small experimental catchments (approximately 1.5 ha in size), for which measurements of sediment yield are available for the period 1978–2020, is used in this work. More specifically, 137 Cs measurements carried out within the catchments and on a reference area provided the basis to obtain long-term estimates of soil erosion rate in these sites. Combined measurements of 137 Cs activity and particle size on both soils and sediments, obtained for 46 events, were also carried out to explore possible particle size effects on the final estimates of soil loss. Results and discussion Particle size analyses of soil and sediments showed that there is evidence of a general enrichment of the eroded soil in the finer size fractions. Conversely, radiometric analyses revealed that 137 Cs activity in sediments is generally lower than that in surface soil. These results reflect both the decreasing 137 Cs activity associated with depth in undisturbed soils and the higher specific surface area of the deeper horizon in these soils. These findings preclude the application of the available empirical models to calculate P, and suggest the opportunity to use, for long-term estimates of soil erosion, a particle size correction factor P = 1. This assumption and an uncertainty analysis associated with the spatial variability of the 137 Cs reference value were incorporated into the Diffusion and Migration Model (DMM) to obtain estimates of soil erosion rates for the study catchments. Conclusions The final estimates of soil erosion provided by the DMM showed values very close to the measurements of sediment yield obtained for the two catchments during the study period. The overall results demonstrated that the DMM, if properly calibrated using specific information of particle size and of 137 Cs reference value, can be considered a useful tool to individuate areas more prone to risks of land degradation and to identify appropriate strategies able to reduce soil loss in forested sites.",
+      "url": "https://openalex.org/W4318595394",
+      "_adapter": "openalex",
+      "authors": [
+        "Paolo Porto",
+        "Giovanni Callegari"
+      ],
+      "venue": "Journal of Soils and Sediments",
+      "publication_date": "2023",
+      "doi": "10.1007/s11368-023-03432-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "cesium-137",
+        "sediment yield",
+        "soil erosion rate",
+        "particle size selectivity",
+        "soil particle size",
+        "sediment grain size",
+        "soil loss",
+        "land degradation",
+        "spatial variability",
+        "watershed",
+        "soil depth",
+        "specific surface area",
+        "uncertainty analysis",
+        "erosion risk mapping",
+        "Southern Italy",
+        "Soil erosion and sediment transport"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Particle telescope aboard FORESAIL-1: Simulated performance",
+      "snippet": "Particle telescope aboard FORESAIL-1: Simulated performance",
+      "full_text": null,
+      "url": "https://openalex.org/W2989653429",
+      "_adapter": "openalex",
+      "authors": [
+        "P. Oleynik",
+        "Rami Vainio",
+        "Hannu‐Pekka Hedman",
+        "Arttu Punkkinen",
+        "Risto Punkkinen",
+        "Lassi Salomaa",
+        "Tero Säntti",
+        "Jarno Tuominen",
+        "Pasi Virtanen",
+        "Alexandre Bosser",
+        "Pekka Janhunen",
+        "Emilia K. J. Kilpua",
+        "Minna Palmroth",
+        "Jaan Praks",
+        "Andris Slavinskis",
+        "Syed Rameez Ullah Kakakhel",
+        "Juhani Peltonen",
+        "Juha Plosila",
+        "J. Tammi",
+        "Hannu Tenhunen",
+        "Tomi Westerlund"
+      ],
+      "venue": "Advances in Space Research",
+      "publication_date": "2019",
+      "doi": "10.1016/j.asr.2019.11.010",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CubeSat",
+        "electron precipitation",
+        "radiation belts",
+        "energetic neutral atoms",
+        "solar flares",
+        "energetic electrons",
+        "high-energy protons",
+        "pitch angle distribution",
+        "Geant4 simulation",
+        "instrument sensitivity",
+        "Particle Detector Development and Performance",
+        "Spacecraft Design and Technology",
+        "Ionosphere and magnetosphere dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Performance of Active Vibration Isolation in the Advanced LIGO Detectors",
+      "snippet": "The second generation of LIGO detectors has finished construction and the commissioning effort is pushing the instruments towards their designed sensitivity. Around the world similar undertakings are underway, and soon a global network capable of astrophysical observation will be operational. The first sentences are being written in an important chapter of terrestrial gravitational wave detection, an entire century after the theoretical foundations of general relativity were laid, and after decades of calculation, design, proposals, plans, and laboratory work. In order to make sensitive measur",
+      "full_text": "The second generation of LIGO detectors has finished construction and the commissioning effort is pushing the instruments towards their designed sensitivity. Around the world similar undertakings are underway, and soon a global network capable of astrophysical observation will be operational. The first sentences are being written in an important chapter of terrestrial gravitational wave detection, an entire century after the theoretical foundations of general relativity were laid, and after decades of calculation, design, proposals, plans, and laboratory work. In order to make sensitive measurements, the detector must be well isolated from the vibrations of the ground, and much of this thesis describes the effectiveness of active control platforms used to mitigate the transmission of seismic motions to the test masses. This work was performed both during the last science run of the first generation LIGO detector and as part of the commissioning of the second generation instrument.",
+      "url": "https://openalex.org/W2341817755",
+      "_adapter": "openalex",
+      "authors": [
+        "Ryan T. DeRosa"
+      ],
+      "venue": "Louisiana State University",
+      "publication_date": "2014",
+      "doi": "10.31390/gradschool_dissertations.3464",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "active vibration isolation",
+        "gravitational wave detectors",
+        "Advanced LIGO",
+        "seismic isolation",
+        "active control",
+        "detector commissioning",
+        "Pulsars and Gravitational Waves Research",
+        "Vibration Control and Rheological Fluids",
+        "Geophysics and Sensor Technology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Graph neural networks in particle physics",
+      "snippet": "Particle physics is a branch of science aiming at discovering the fundamental laws of matter and forces. Graph neural networks are trainable functions which operate on graphs—sets of elements and their pairwise relations—and are a central method within the broader field of geometric deep learning. They are very expressive and have demonstrated superior performance to other classical deep learning approaches in a variety of domains. The data in particle physics are often represented by sets and graphs and as such, graph neural networks offer key advantages. Here we review various applications o",
+      "full_text": "Particle physics is a branch of science aiming at discovering the fundamental laws of matter and forces. Graph neural networks are trainable functions which operate on graphs—sets of elements and their pairwise relations—and are a central method within the broader field of geometric deep learning. They are very expressive and have demonstrated superior performance to other classical deep learning approaches in a variety of domains. The data in particle physics are often represented by sets and graphs and as such, graph neural networks offer key advantages. Here we review various applications of graph neural networks in particle physics, including different graph constructions, model architectures and learning objectives, as well as key open problems in particle physics for which graph neural networks are promising.",
+      "url": "https://openalex.org/W3045164669",
+      "_adapter": "openalex",
+      "authors": [
+        "Jonathan Shlomi",
+        "Peter Battaglia",
+        "Jean-Roch Vlimant"
+      ],
+      "venue": "Machine Learning Science and Technology",
+      "publication_date": "2021",
+      "doi": "10.1088/2632-2153/abbf9a",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "graph neural networks",
+        "particle physics",
+        "geometric deep learning",
+        "graph construction",
+        "graph neural network architectures",
+        "learning objectives",
+        "Particle physics theoretical and experimental studies",
+        "Advanced Graph Neural Networks",
+        "Particle Detector Development and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Particle Swarm Optimization: A Comprehensive Survey",
+      "snippet": "Particle swarm optimization (PSO) is one of the most well-regarded swarm-based algorithms in the literature. Although the original PSO has shown good optimization performance, it still severely suffers from premature convergence. As a result, many researchers have been modifying it resulting in a large number of PSO variants with either slightly or significantly better performance. Mainly, the standard PSO has been modified by four main strategies: modification of the PSO controlling parameters, hybridizing PSO with other well-known meta-heuristic algorithms such as genetic algorithm (GA) and ",
+      "full_text": "Particle swarm optimization (PSO) is one of the most well-regarded swarm-based algorithms in the literature. Although the original PSO has shown good optimization performance, it still severely suffers from premature convergence. As a result, many researchers have been modifying it resulting in a large number of PSO variants with either slightly or significantly better performance. Mainly, the standard PSO has been modified by four main strategies: modification of the PSO controlling parameters, hybridizing PSO with other well-known meta-heuristic algorithms such as genetic algorithm (GA) and differential evolution (DE), cooperation and multi-swarm techniques. This paper attempts to provide a comprehensive review of PSO, including the basic concepts of PSO, binary PSO, neighborhood topologies in PSO, recent and historical PSO variants, remarkable engineering applications of PSO, and its drawbacks. Moreover, this paper reviews recent studies that utilize PSO to solve feature selection problems. Finally, eight potential research directions that can help researchers further enhance the performance of PSO are provided.",
+      "url": "https://openalex.org/W4205129187",
+      "_adapter": "openalex",
+      "authors": [
+        "Tareq M. Shami",
+        "Ayman A. El‐Saleh",
+        "Mohammed Alswaitti",
+        "Qasem Al-Tashi",
+        "Mhd Amen Summakieh",
+        "Seyedali Mirjalili"
+      ],
+      "venue": "IEEE Access",
+      "publication_date": "2022",
+      "doi": "10.1109/access.2022.3142859",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "particle swarm optimization",
+        "swarm intelligence",
+        "premature convergence",
+        "PSO variants",
+        "hybrid metaheuristic",
+        "genetic algorithm hybridization",
+        "neighborhood topology",
+        "feature selection",
+        "engineering applications",
+        "Metaheuristic Optimization Algorithms Research",
+        "Antenna Design and Optimization",
+        "Distributed Control Multi-Agent Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Please Pass the Catch-up The Relative Performance of Chinese and Foreign Firms in Chinese Exports",
+      "snippet": "Please Pass the Catch-up The Relative Performance of Chinese and Foreign Firms in Chinese Exports",
+      "full_text": null,
+      "url": "https://doi.org/10.3386/w13376",
+      "_adapter": "crossref",
+      "authors": [
+        "Bruce Blonigen",
+        "Alyson Ma"
+      ],
+      "venue": null,
+      "publication_date": "2007",
+      "doi": "10.3386/w13376",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Particle Flow Performance And Detector Optimization",
+      "snippet": "Particle Flow Performance And Detector Optimization",
+      "full_text": null,
+      "url": "https://doi.org/10.1063/1.2396995",
+      "_adapter": "crossref",
+      "authors": [
+        "Predrag Krstonosic"
+      ],
+      "venue": "AIP Conference Proceedings",
+      "publication_date": "2006",
+      "doi": "10.1063/1.2396995",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Development of a Focusing DIRC Detector for Particle Identification",
+      "snippet": "Development of a Focusing DIRC Detector for Particle Identification",
+      "full_text": null,
+      "url": "https://doi.org/10.2172/1123441",
+      "_adapter": "crossref",
+      "authors": [
+        "Alan J. Schwartz"
+      ],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.2172/1123441",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Development of High Pass Electron Detector for Low-energy Backscattered Electron Detector in SEM",
+      "snippet": "Development of High Pass Electron Detector for Low-energy Backscattered Electron Detector in SEM",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/mam/ozaf048.231",
+      "_adapter": "crossref",
+      "authors": [
+        "Yuto Yanagihara",
+        "Yuanzhao Yao",
+        "Hayata Yamamoto",
+        "Takashi Sekiguchi"
+      ],
+      "venue": "Microscopy and Microanalysis",
+      "publication_date": "2025",
+      "doi": "10.1093/mam/ozaf048.231",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Performance and Development of the ATLAS Inner Detector Trigger",
+      "snippet": "Performance and Development of the ATLAS Inner Detector Trigger",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789814603164_0053",
+      "_adapter": "crossref",
+      "authors": [
+        "Zara Grout",
+        "on behalf of the ATLAS Collaboration"
+      ],
+      "venue": "Astroparticle, Particle, Space Physics and Detectors for Physics Applications",
+      "publication_date": "2014",
+      "doi": "10.1142/9789814603164_0053",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Roadmap for ILC Detector R&D Test Beams",
+      "snippet": "This document provides a roadmap for ILC detector test beam needs in the next 3 - 5 years. In this period, detector Letters of Intent are expected by fall 2008, the ILC Engineering Design Report to be submitted in ILC and its detectors in 2012. ILC detectors are required to have unprecedented precision to be able to elucidate new physics discoveries at TeV energies from the LHC and ILC machines, and to fully exploit experimental investifation at the electrweak unification energy scale. Ahieving this requires significant investment for detector test beam activities to complete the R&D needed, t",
+      "full_text": "This document provides a roadmap for ILC detector test beam needs in the next 3 - 5 years. In this period, detector Letters of Intent are expected by fall 2008, the ILC Engineering Design Report to be submitted in ILC and its detectors in 2012. ILC detectors are required to have unprecedented precision to be able to elucidate new physics discoveries at TeV energies from the LHC and ILC machines, and to fully exploit experimental investifation at the electrweak unification energy scale. Ahieving this requires significant investment for detector test beam activities to complete the R&D needed, to test prototypes and (later) to qualify final detector system desgns, including integated system tess. This roadmap document describes the need for significant increases in resources for ILC test beam activities. It should be used by test beam facility managers and the worldwide ILC leadership to assure that the necessary resources and facilities are made available to meet the needs in time.",
+      "url": "https://arxiv.org/abs/0710.3353v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Worldwide ILC Detector Community"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-10-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0710.3353v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Astrotourism for Development: An Overview of Resources from the IAU Office of Astronomy for Development",
+      "snippet": "Astrotourism has emerged as a powerful cross sectoral tool to promote science education, sustainable economic development, and cultural exchange. Recognising its potential, the International Astronomical Union's Office of Astronomy for Development (IAU OAD) has developed a suite of openly accessible resources to support individuals and institutions interested in implementing astrotourism initiatives globally. These resources also encourage individuals and existing businesses to broaden their offerings to include activities that use the night sky as a backdrop, such as food experiences, wellnes",
+      "full_text": "Astrotourism has emerged as a powerful cross sectoral tool to promote science education, sustainable economic development, and cultural exchange. Recognising its potential, the International Astronomical Union's Office of Astronomy for Development (IAU OAD) has developed a suite of openly accessible resources to support individuals and institutions interested in implementing astrotourism initiatives globally. These resources also encourage individuals and existing businesses to broaden their offerings to include activities that use the night sky as a backdrop, such as food experiences, wellness practices, and cultural exploration. This paper offers a comprehensive summary of these resources, available on the OAD's Astrotourism Portal, and situates them within the broader context of astronomy for development work. The paper is targeted at educators, policymakers, tourism operators, grassroots organisers, and entrepreneurs, providing guidance on how they can foster inclusive, locally grounded, and sustainable astrotourism efforts, particularly in underresourced or emerging contexts.",
+      "url": "https://arxiv.org/abs/2507.15827v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Joyful E. Mdhluli",
+        "IAU Office of Astronomy for Development"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-07-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2507.15827v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Barrel Imaging Calorimeter of the ePIC detector at the Electron-Ion Collider",
+      "snippet": "The Electron-Ion Collider (EIC) is a next-generation facility expected to address fundamental open questions in nuclear physics, including the structure and dynamics of gluons in nucleons and nuclei. The Barrel Imaging Calorimeter (BIC) is the electromagnetic calorimeter of the ePIC detector, designed to meet the stringent performance requirements of the EIC, providing precise measurements and particle identification of scattered electrons, photons, and neutral mesons. The BIC is a high-granularity sampling calorimeter based on lead absorbers interleaved with scintillating fibers, complemented",
+      "full_text": "The Electron-Ion Collider (EIC) is a next-generation facility expected to address fundamental open questions in nuclear physics, including the structure and dynamics of gluons in nucleons and nuclei. The Barrel Imaging Calorimeter (BIC) is the electromagnetic calorimeter of the ePIC detector, designed to meet the stringent performance requirements of the EIC, providing precise measurements and particle identification of scattered electrons, photons, and neutral mesons. The BIC is a high-granularity sampling calorimeter based on lead absorbers interleaved with scintillating fibers, complemented by pixelated imaging layers based on the AstroPix monolithic active pixel sensor. This hybrid design enables both accurate energy and position measurements, as well as three-dimensional shower reconstruction, making it a key component for realizing the full physics potential of the EIC. The BIC has successfully completed its Preliminary Design Review last year and is currently progressing toward the Final Design Review. In this talk, I will present an overview of the BIC concept and focus on its current status and performance results from bench tests, system integration studies, and recent beam tests.",
+      "url": "https://arxiv.org/abs/2611.23457v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bobae Kim",
+        "for the ePIC Barrel Imaging Calorimeter",
+        "Detector Subsystem Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.23457v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:43+0100",
@@ -2525,5 +3085,31 @@
       "Earth"
     ],
     "captured_at": "2026-12-08T06:40:30Z"
+  },
+  "second": {
+    "query": "Particle Detector Development and Performance catch pass Earth",
+    "head": "Particle Detector Development and Performance",
+    "source": "term",
+    "facet": [
+      "catch",
+      "pass",
+      "Earth"
+    ],
+    "long_forms": {},
+    "term": "Particle Detector Development and Performance",
+    "candidates": [
+      "Distributed and Parallel Computing Systems",
+      "GPU computing",
+      "LHCb",
+      "massively parallel computers",
+      "parallel algorithms",
+      "Parallel Computing and Optimization Techniques",
+      "Particle Detector Development and Performance",
+      "real-time event processing",
+      "track reconstruction",
+      "trigger system"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:28:11Z"
   }
 }

@@ -54,6 +54,16 @@
       "uniprot": "fungus ants climb plants kills control behaviour",
       "pdb": "fungus ants climb plants kills control behaviour",
       "europe_pmc": "fungus ants climb plants kills control behaviour"
+    },
+    "second": {
+      "openalex": "fungus-growing ants climb kills control",
+      "crossref": "fungus-growing ants climb kills control",
+      "arxiv": "fungus-growing ants climb kills control",
+      "pubmed": "fungus-growing ants climb kills control",
+      "biorxiv": "fungus-growing ants climb kills control",
+      "uniprot": "fungus-growing ants climb kills control",
+      "pdb": "fungus-growing ants climb kills control",
+      "europe_pmc": "fungus-growing ants climb kills control"
     }
   },
   "routes": {
@@ -116,6 +126,26 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -148,6 +178,16 @@
       "uniprot": 317.5,
       "pdb": 362.4,
       "europe_pmc": 34858.1
+    },
+    "second": {
+      "openalex": 666.0,
+      "crossref": 3476.0,
+      "arxiv": 1001.0,
+      "pubmed": 352.4,
+      "biorxiv": 32443.5,
+      "uniprot": 409.5,
+      "pdb": 375.4,
+      "europe_pmc": 46860.7
     }
   },
   "gold_route_discipline": "biology",
@@ -699,6 +739,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -765,6 +810,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1700,6 +1750,12 @@
           "adapter": "pubmed",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -2216,6 +2272,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2253,6 +2314,11 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second",
           "adapter": "openalex",
           "rank": 1
         }
@@ -2338,6 +2404,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2383,6 +2454,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -2742,6 +2818,12 @@
           "adapter": "europe_pmc",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2785,6 +2867,757 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "A new workerless inquiline in the Lower Attini (Hymenoptera: Formicidae), with a discussion of social parasitism in fungus‐growing ants",
+      "snippet": "Ant inquilines are obligate social parasites, usually lacking a sterile worker caste, which are dependent on their hosts for survival and reproduction. Social parasites are rare among the fungus‐gardening ants (Myrmicinae: tribe Attini) and only four species are known until now, all being inquilines from the Higher Attini. We describe Mycocepurus castrator sp.n., the first inquiline social parasite to be discovered in the Lower Attini. Our study of the parasite's behaviour and life history supports the conclusion drawn from external morphology: Mycocepurus castrator is an evolutionarily derive",
+      "full_text": "Ant inquilines are obligate social parasites, usually lacking a sterile worker caste, which are dependent on their hosts for survival and reproduction. Social parasites are rare among the fungus‐gardening ants (Myrmicinae: tribe Attini) and only four species are known until now, all being inquilines from the Higher Attini. We describe Mycocepurus castrator sp.n., the first inquiline social parasite to be discovered in the Lower Attini. Our study of the parasite's behaviour and life history supports the conclusion drawn from external morphology: Mycocepurus castrator is an evolutionarily derived inquiline parasite of Mycocepurus goeldii. Inquilines are of great interest to evolutionary biology because it is debated if they originated via sympatric or allopatric speciation. We discuss the life history evolution, behaviour and morphology of socially parasitic, fungus‐growing ants.",
+      "url": "https://openalex.org/W1980446910",
+      "_adapter": "openalex",
+      "authors": [
+        "Christian Rabeling",
+        "Maurício Bacci"
+      ],
+      "venue": "Systematic Entomology",
+      "publication_date": "2010",
+      "doi": "10.1111/j.1365-3113.2010.00533.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social parasitism",
+        "fungus-growing ants",
+        "new species description",
+        "life history evolution",
+        "speciation",
+        "ant behavior",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny",
+        "Animal Behavior and Reproduction"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ants and their control in California /",
+      "snippet": "Ants have occupied the attention of man from early times because of their almost universal distribution, their interesting habits of life, and their general economic importance in the field and home. They are found everywhere on land, from the highest mountains to areas below sea level, from deserts to dense forests. In total numbers they far exceed any other group of terrestrial animals. Like the social bees, termites, and wasps, individual ants cannot survive alone but must live in association so they can profit by the extraordinary adaptability of the entire population to changes in the ext",
+      "full_text": "Ants have occupied the attention of man from early times because of their almost universal distribution, their interesting habits of life, and their general economic importance in the field and home. They are found everywhere on land, from the highest mountains to areas below sea level, from deserts to dense forests. In total numbers they far exceed any other group of terrestrial animals. Like the social bees, termites, and wasps, individual ants cannot survive alone but must live in association so they can profit by the extraordinary adaptability of the entire population to changes in the external environment. Unlike the other social insects, however, the ants have so specialized their mode of living as to become responsive to changing conditions and less dependent upon a definite habitation. They do not require complex materials with which to build their nests nor specially fabricated compartments in which to rear their young. Their nests may be found in the open ground, under stones or wood, in decaying trees, or in any structure that affords the desired protection. They can transport their eggs, larvae, or pupae (figs.1, 2, 3, and 4) from one place to a more favorable location at a moment's notice and thus are not bound to any particular situation. Ants have another distinct advantage in that the span of life of the individual is much greater than for most social insects, extending over years instead of only a few weeks or months. They are also comparatively free of enemies, their greatest menace being other species of their own family.",
+      "url": "https://openalex.org/W4297717540",
+      "_adapter": "openalex",
+      "authors": [
+        "John Edward Eckert",
+        "Arnold Mallis"
+      ],
+      "venue": "University of California, College of Agriculture, Agricultural Experiment Station, eBooks",
+      "publication_date": "1941",
+      "doi": "10.5962/bhl.title.59682",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ants",
+        "ant control",
+        "ant behavior",
+        "social insects",
+        "ant nests",
+        "California",
+        "Insect and Arachnid Ecology and Behavior",
+        "Insect Pest Control Strategies",
+        "Insect behavior and control techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Argentine ant",
+      "snippet": "The Argentine ant is an imported pest of great importance. It is unique among injurious insects of this country in the diversity of the damage that it causes. It is not only a household pest of the first rank, but it affects materially the interests of sugar planters, orange growers, and others. The territory infested by this ant is being rapidly extended. For all of these reasons it is important that there be placed on record a full account of the studies that have been conducted regarding it. The work upon which this manuscript is based was begun by Mr. Newell as secretary of the Louisiana S",
+      "full_text": "The Argentine ant is an imported pest of great importance. It is unique among injurious insects of this country in the diversity of the damage that it causes. It is not only a household pest of the first rank, but it affects materially the interests of sugar planters, orange growers, and others. The territory infested by this ant is being rapidly extended. For all of these reasons it is important that there be placed on record a full account of the studies that have been conducted regarding it. The work upon which this manuscript is based was begun by Mr. Newell as secretary of the Louisiana State Crop Pest Commission. Later Mr.",
+      "url": "https://openalex.org/W1856595111",
+      "_adapter": "openalex",
+      "authors": [
+        "Wilmon Newell",
+        "Thomas Caldwell Barber"
+      ],
+      "venue": "Govt. Print. Off. eBooks",
+      "publication_date": "1913",
+      "doi": "10.5962/bhl.title.109851",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Linepithema humile",
+        "imported pests",
+        "sugar plantations",
+        "orange groves",
+        "agricultural losses",
+        "crop pests",
+        "Insect and Arachnid Ecology and Behavior",
+        "Insect behavior and control techniques",
+        "Insect Pest Control Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Malaria Mosquitoes Attracted by Fatal Fungus",
+      "snippet": "Insect-killing fungi such as Beauveria bassiana are being evaluated as possible active ingredients for use in novel biopesticides against mosquito vectors that transmit malaria. Fungal pathogens infect through contact and so applications of spores to surfaces such as walls, nets, or other resting sites provide possible routes to infect mosquitoes in and around domestic dwellings. However, some insects can detect and actively avoid fungal spores to reduce infection risk. If true for mosquitoes, such behavior could render the biopesticide approach ineffective. Here we find that the spores of B. ",
+      "full_text": "Insect-killing fungi such as Beauveria bassiana are being evaluated as possible active ingredients for use in novel biopesticides against mosquito vectors that transmit malaria. Fungal pathogens infect through contact and so applications of spores to surfaces such as walls, nets, or other resting sites provide possible routes to infect mosquitoes in and around domestic dwellings. However, some insects can detect and actively avoid fungal spores to reduce infection risk. If true for mosquitoes, such behavior could render the biopesticide approach ineffective. Here we find that the spores of B. bassiana are highly attractive to females of Anopheles stephensi, a major anopheline mosquito vector of human malaria in Asia. We further find that An. stephensi females are preferentially attracted to dead and dying caterpillars infected with B. bassiana, landing on them and subsequently becoming infected with the fungus. Females are also preferentially attracted to cloth sprayed with oil-formulated B. bassiana spores, with 95% of the attracted females becoming infected after a one-minute visit on the cloth. This is the first report of an insect being attracted to a lethal fungal pathogen. The exact mechanisms involved in this behavior remain unclear. Nonetheless, our results indicate that biopesticidal formulations comprising B. bassiana spores will be conducive to attraction and on-source visitation by malaria vectors.",
+      "url": "https://openalex.org/W1967990998",
+      "_adapter": "openalex",
+      "authors": [
+        "Justin George",
+        "Nina E. Jenkins",
+        "Simon Blanford",
+        "Matthew Brian Thomas",
+        "Thomas Charles Baker"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2013",
+      "doi": "10.1371/journal.pone.0062632",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Beauveria bassiana",
+        "Anopheles stephensi",
+        "malaria vectors",
+        "entomopathogenic fungi",
+        "biopesticides",
+        "insect behavior",
+        "malaria control",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Malaria Research and Control",
+        "Insect Pest Control Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mutualistic Fungi Control Crop Diversity in Fungus-Growing Ants",
+      "snippet": "Leaf-cutting ants rear clonal fungi for food and transmit the fungi from mother to daughter colonies so that symbiont mixing and conflict, which result from competition between genetically different clones, are avoided. Here we show that despite millions of years of predominantly vertical transmission, the domesticated fungi actively reject mycelial fragments from neighboring colonies, and that the strength of these reactions are in proportion to the overall genetic difference between these symbionts. Fungal incompatibility compounds remain intact during ant digestion, so that fecal droplets, ",
+      "full_text": "Leaf-cutting ants rear clonal fungi for food and transmit the fungi from mother to daughter colonies so that symbiont mixing and conflict, which result from competition between genetically different clones, are avoided. Here we show that despite millions of years of predominantly vertical transmission, the domesticated fungi actively reject mycelial fragments from neighboring colonies, and that the strength of these reactions are in proportion to the overall genetic difference between these symbionts. Fungal incompatibility compounds remain intact during ant digestion, so that fecal droplets, which are used for manuring newly grown fungus, elicit similar hostile reactions when applied to symbionts from other colonies. Symbiont control over new mycelial growth by manurial imprinting prevents the rearing of multiple crops in fungus gardens belonging to the same colony.",
+      "url": "https://doi.org/10.1126/science.1106688",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael Poulsen",
+        "Jacobus J. Boomsma"
+      ],
+      "venue": "Science",
+      "publication_date": "2005",
+      "doi": "10.1126/science.1106688",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter: Reconstructing the functions of endosymbiotic Mollicutes in fungus-growing ants",
+      "snippet": "Decision letter: Reconstructing the functions of endosymbiotic Mollicutes in fungus-growing ants",
+      "full_text": null,
+      "url": "https://doi.org/10.7554/elife.39209.036",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.7554/elife.39209.036",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Imaging with Mass Spectrometry of Bacteria on the Exoskeleton of Fungus-Growing Ants",
+      "snippet": "Imaging with Mass Spectrometry of Bacteria on the Exoskeleton of Fungus-Growing Ants",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acschembio.7b00038.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acschembio.7b00038.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An introduction to the fungus-growing ants, Attini",
+      "snippet": "Abstract Although the modern Formicidae are typically opportunist omnivores, the diets of most species, like those of their carnivorous ancestors, still contain a large proportion of nutritionally rich, animal protein. The subfamily Myrmicinae contains some notable exceptions, including the granivorous ants of arid regions for which seeds constitute a major component of the diet. Completely herbivorous ants appear to he confined to the 12 genera of the Myrmicine tribe Attini, all of which are obligate symbionts with fungi, that are cultivated on substrates of vegetal origin. The fungus serves ",
+      "full_text": "Abstract Although the modern Formicidae are typically opportunist omnivores, the diets of most species, like those of their carnivorous ancestors, still contain a large proportion of nutritionally rich, animal protein. The subfamily Myrmicinae contains some notable exceptions, including the granivorous ants of arid regions for which seeds constitute a major component of the diet. Completely herbivorous ants appear to he confined to the 12 genera of the Myrmicine tribe Attini, all of which are obligate symbionts with fungi, that are cultivated on substrates of vegetal origin. The fungus serves as the sole larval food and probably as a principal part of the adult diet for primitive attines, although workers of those species that cut leaves from living plants also drink sap directly. There are approximately 190 species of attines (Weber 1972) distributed in the Nearctic and Neotropical hiogeographical regions between latitudes of approximately 40°N and 40°S.",
+      "url": "https://doi.org/10.1093/oso/9780198546399.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "D J Stradling"
+      ],
+      "venue": "Ant-Plant Interactions",
+      "publication_date": "1991",
+      "doi": "10.1093/oso/9780198546399.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The metapleural glands of fungus-growing and non-fungus-growing ants: Ultrastructural study",
+      "snippet": "The metapleural glands are considered an autapomorphic structure to ants and probable have an antibiotic or antifungal function. The present study was aimed at investigating the ultrastructural morphology of the metapleural glands in ants which have different feeding types: from fungus-growing ants, the higher and lower attine, and non-fungus-growing ants from the tribes Blepharidattini and Ectatommini analyzed by transmission electron microscopy. Plasma membrane invaginations in secretory cells of both fungus-growing and non-fungus-growing ants facilitate absorption of extracellular material ",
+      "full_text": "The metapleural glands are considered an autapomorphic structure to ants and probable have an antibiotic or antifungal function. The present study was aimed at investigating the ultrastructural morphology of the metapleural glands in ants which have different feeding types: from fungus-growing ants, the higher and lower attine, and non-fungus-growing ants from the tribes Blepharidattini and Ectatommini analyzed by transmission electron microscopy. Plasma membrane invaginations in secretory cells of both fungus-growing and non-fungus-growing ants facilitate absorption of extracellular material from hemolymph. Higher and lower attines differed slightly from non-fungus-growing ants, by the presence of oval secretory cells and well-developed RER in the metapleural glands, which indicates a higher production of secretion in attines. Also, well-developed Golgi regions in the leaf-cutting ants and Ectatommini probably modify the secretions, produced by the secretory cell or coming of the hemolymph, into pheromone or antimicrobial compounds, the latter mainly in leaf-cutting ants. Still, the secretory cells of the metapleural gland of leaf-cutting ants exhibited several mitochondria near microvilli of the intracytoplasmic portion of the canaliculus, indicating an important role of the metapleural gland in the production and transport of secretion in metapleural gland of leaf-cutting ants. Thus, our work corroborates other findings, however our results add that the slight ultrastructural difference in the metapleural glands of leaf-cutting ants can be due to the feeding type (fungus-growing ants), resulting in greater secretory capacity and antimicrobial properties to combat pathogens (for example, micro-fungi parasites Escovopsis ).",
+      "url": "https://doi.org/10.1163/15707563-00002446",
+      "_adapter": "crossref",
+      "authors": [
+        "Alexsandro Santana Vieira",
+        "Odair Correa Bueno",
+        "Maria Izabel Camargo-Mathias"
+      ],
+      "venue": "Animal Biology",
+      "publication_date": "2014",
+      "doi": "10.1163/15707563-00002446",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Morphophysiological Differences between the Metapleural Glands of Fungus-Growing and Non–Fungus-Growing Ants (Hymenoptera, Formicidae)",
+      "snippet": "Morphophysiological Differences between the Metapleural Glands of Fungus-Growing and Non–Fungus-Growing Ants (Hymenoptera, Formicidae)",
+      "full_text": null,
+      "url": "https://doi.org/10.1371/journal.pone.0043570",
+      "_adapter": "crossref",
+      "authors": [
+        "Alexsandro Santana Vieira",
+        "Odair Correa Bueno",
+        "Maria Izabel Camargo-Mathias"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2012",
+      "doi": "10.1371/journal.pone.0043570",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ecological Similarities of Fungus-growing Ants (Attini) and Termites (Macrotermitinae)",
+      "snippet": "Ecological Similarities of Fungus-growing Ants (Attini) and Termites (Macrotermitinae)",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004630765_024",
+      "_adapter": "crossref",
+      "authors": [
+        "Deborah A. Waller"
+      ],
+      "venue": "Advances in Myrmecology",
+      "publication_date": "1988",
+      "doi": "10.1163/9789004630765_024",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Control of a Rigid Wing Pumping Airborne Wind Energy System in all Operational Phases",
+      "snippet": "The control design of an airborne wind energy system with rigid aircraft, vertical take-off and landing, and pumping operation is described. A hierarchical control structure is implemented, in order to address all operational phases: take-off, transition to power generation, pumping energy generation cycles, transition to hovering, and landing. Control design at all hierarchical levels is described. The design approach is conceived and developed with real-world applicability as main driver. Aircraft design considerations in light of system maneuverability are presented, too, as well as three p",
+      "full_text": "The control design of an airborne wind energy system with rigid aircraft, vertical take-off and landing, and pumping operation is described. A hierarchical control structure is implemented, in order to address all operational phases: take-off, transition to power generation, pumping energy generation cycles, transition to hovering, and landing. Control design at all hierarchical levels is described. The design approach is conceived and developed with real-world applicability as main driver. Aircraft design considerations in light of system maneuverability are presented, too, as well as three possible alternative strategies for the retraction phase of the pumping cycle. The automatic control approach is assessed in simulation with a realistic model of the overall system, and the results yield a comparison among the three retraction strategies, clearly indicating the most efficient one. The presented results allow one to simulate the dynamical behavior of an AWE system in all operational phases, enabling further studies on all-round system automation, towards fully autonomous and reliable operation.",
+      "url": "https://arxiv.org/abs/2006.11141v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Davide Todeschini",
+        "Lorenzo Fagiano",
+        "Claudio Micheli",
+        "Aldo Cattano"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-19",
+      "doi": "10.1016/j.conengprac.2021.104794",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.11141v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Safe Control Synthesis via Input Constrained Control Barrier Functions",
+      "snippet": "This paper introduces the notion of an Input Constrained Control Barrier Function (ICCBF), as a method to synthesize safety-critical controllers for non-linear control affine systems with input constraints. The method identifies a subset of the safe set of states, and constructs a controller to render the subset forward invariant. The feedback controller is represented as the solution to a quadratic program, which can be solved efficiently for real-time implementation. Furthermore, we show that ICCBFs are a generalization of Higher Order Control Barrier Functions, and thus are applicable to sy",
+      "full_text": "This paper introduces the notion of an Input Constrained Control Barrier Function (ICCBF), as a method to synthesize safety-critical controllers for non-linear control affine systems with input constraints. The method identifies a subset of the safe set of states, and constructs a controller to render the subset forward invariant. The feedback controller is represented as the solution to a quadratic program, which can be solved efficiently for real-time implementation. Furthermore, we show that ICCBFs are a generalization of Higher Order Control Barrier Functions, and thus are applicable to systems of non-uniform relative degree. Simulation results are presented for the adaptive cruise control problem, and a spacecraft rendezvous problem.",
+      "url": "https://arxiv.org/abs/2104.01704v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Devansh Agrawal",
+        "Dimitra Panagou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-04-04",
+      "doi": "10.1109/CDC45484.2021.9682938",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2104.01704v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exponential input-to-state stabilization of a class of diagonal boundary control systems with delay boundary control",
+      "snippet": "This paper deals with the exponential input-to-state stabilization with respect to boundary disturbances of a class of diagonal infinite-dimensional systems via delay boundary control. The considered input delays are uncertain and time-varying. The proposed control strategy consists of a constant-delay predictor feedback controller designed on a truncated finite-dimensional model capturing the unstable modes of the original infinite-dimensional system. We show that the resulting closed-loop system is exponentially input-to-state stable with fading memory of both additive boundary input perturb",
+      "full_text": "This paper deals with the exponential input-to-state stabilization with respect to boundary disturbances of a class of diagonal infinite-dimensional systems via delay boundary control. The considered input delays are uncertain and time-varying. The proposed control strategy consists of a constant-delay predictor feedback controller designed on a truncated finite-dimensional model capturing the unstable modes of the original infinite-dimensional system. We show that the resulting closed-loop system is exponentially input-to-state stable with fading memory of both additive boundary input perturbations and disturbances in the computation of the predictor feedback.",
+      "url": "https://arxiv.org/abs/2003.05711v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hugo Lhachemi",
+        "Robert Shorten",
+        "Christophe Prieur"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-03-12",
+      "doi": "10.1016/j.sysconle.2020.104651",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2003.05711v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On $\\ell_2$-performance of weakly-hard real-time control systems",
+      "snippet": "This paper considers control systems with failures in the feedback channel, that occasionally lead to loss of the control input signal. A useful approach for modeling such failures is to consider window-based constraints on possible loss sequences, for example that at least r control attempts in every window of s are successful. A powerful framework to model such constraints are weakly-hard real-time constraints. Various approaches for stability analysis and the synthesis of stabilizing controllers for such systems have been presented in the past. However, existing results are mostly limited t",
+      "full_text": "This paper considers control systems with failures in the feedback channel, that occasionally lead to loss of the control input signal. A useful approach for modeling such failures is to consider window-based constraints on possible loss sequences, for example that at least r control attempts in every window of s are successful. A powerful framework to model such constraints are weakly-hard real-time constraints. Various approaches for stability analysis and the synthesis of stabilizing controllers for such systems have been presented in the past. However, existing results are mostly limited to asymptotic stability and rarely consider performance measures such as the resulting $\\ell_2$-gain. To address this problem, we adapt a switched system description where the switching sequence is constrained by a graph that captures the loss information. We present an approach for $\\ell_2$-performance analysis involving linear matrix inequalities (LMI). Further, leveraging a system lifting method, we propose an LMI-based approach for synthesizing state-feedback controllers with guaranteed $\\ell_2$-performance. The results are illustrated by a numerical example.",
+      "url": "https://arxiv.org/abs/2305.07875v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marc Seidel",
+        "Simon Lang",
+        "Frank Allgöwer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-13",
+      "doi": "10.1016/j.ejcon.2024.101056",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.07875v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Data-Driven Control of Nonlinear Systems: Beyond Polynomial Dynamics",
+      "snippet": "In this paper, we present a data-driven controller design method for continuous-time nonlinear systems, using no model knowledge but only measured data affected by noise. While most existing approaches focus on systems with polynomial dynamics, our approach allows to design controllers for unknown systems with rational or general non-polynomial dynamics. We first derive a data-driven parametrization of unknown nonlinear systems with rational dynamics. By applying robust control techniques to this parametrization, we obtain sum-of-squares based criteria for designing controllers with closed-loo",
+      "full_text": "In this paper, we present a data-driven controller design method for continuous-time nonlinear systems, using no model knowledge but only measured data affected by noise. While most existing approaches focus on systems with polynomial dynamics, our approach allows to design controllers for unknown systems with rational or general non-polynomial dynamics. We first derive a data-driven parametrization of unknown nonlinear systems with rational dynamics. By applying robust control techniques to this parametrization, we obtain sum-of-squares based criteria for designing controllers with closed-loop robust stability and performance guarantees for all systems which are consistent with the measured data and the assumed noise bound. We then apply this approach to control systems whose dynamics are linear in general non-polynomial basis functions by transforming them into polynomial systems. Finally, we apply the developed approaches to numerical examples.",
+      "url": "https://arxiv.org/abs/2011.11355v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Robin Strässer",
+        "Julian Berberich",
+        "Frank Allgöwer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-23",
+      "doi": "10.1109/CDC45484.2021.9683211",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.11355v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Geometric Programming-Based Control for Nonlinear, DAE-Constrained Water Distribution Networks",
+      "snippet": "Control of water distribution networks (WDNs) can be represented by an optimization problem with hydraulic models describing the nonlinear relationship between head loss, water flow, and demand. The problem is difficult to solve due to the non-convexity in the equations governing water flow. Previous methods used to obtain WDN controls (i.e., operational schedules for pumps and valves) have adopted simplified hydraulic models. One common assumption found in the literature is the modification of WDN topology to exclude loops and assume a known water flow direction. In this paper, we present a n",
+      "full_text": "Control of water distribution networks (WDNs) can be represented by an optimization problem with hydraulic models describing the nonlinear relationship between head loss, water flow, and demand. The problem is difficult to solve due to the non-convexity in the equations governing water flow. Previous methods used to obtain WDN controls (i.e., operational schedules for pumps and valves) have adopted simplified hydraulic models. One common assumption found in the literature is the modification of WDN topology to exclude loops and assume a known water flow direction. In this paper, we present a new geometric programming-based model predictive control approach, designed to solve the water flow equations and obtain WDN controls. The paper considers the nonlinear difference algebraic equation (DAE) form of the WDN dynamics, and the GP approach amounts to solving a series of convex optimization problems and requires neither the knowledge of water flow direction nor does it restrict the water network topology. A case study is presented to illustrate the performance of the proposed method.",
+      "url": "https://arxiv.org/abs/1902.06026v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shen Wang",
+        "Ahmad F. Taha",
+        "Nikolaos Gatsis",
+        "Marcio Giacomoni"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-02-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1902.06026v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parasitism by Entomopathogenic Fungi and Insect Host Defense Strategies.",
+      "snippet": "Entomopathogenic fungi, a group of insect pathogens, are characterized by high insecticidal efficacy and minimal environmental impact. They are commonly used as biopesticides for pest control due to their significant practical value. We here classify entomopathogenic fungi according to the process of fungal infection in hosts, changes in host behavior during infection, and mechanisms of spore transmission, and review the strategies employed by insects to resist infection, including physical barrier defenses, immune system defenses, and behavioral avoidance of fungal pathogens. This review also",
+      "full_text": "Entomopathogenic fungi, a group of insect pathogens, are characterized by high insecticidal efficacy and minimal environmental impact. They are commonly used as biopesticides for pest control due to their significant practical value. We here classify entomopathogenic fungi according to the process of fungal infection in hosts, changes in host behavior during infection, and mechanisms of spore transmission, and review the strategies employed by insects to resist infection, including physical barrier defenses, immune system defenses, and behavioral avoidance of fungal pathogens. This review also discusses the pathogenic mechanisms of fungi on insects and the closely linked co-evolution between fungal pathogens and insect defenses. In conclusion, a perspective on future research is provided, emphasizing the impact of insect population density and spore concentration in the environment on disease outbreaks.",
+      "url": "https://doi.org/10.3390/microorganisms13020283",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zhang D",
+        "Qi H",
+        "Zhang F"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-01-27",
+      "doi": "10.3390/microorganisms13020283",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40005650",
+      "subject_terms": [
+        "Immune response",
+        "Co-evolution",
+        "Disease Dynamics",
+        "Infection Mechanisms",
+        "Insect Defense Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mind Control: How Parasites Manipulate Cognitive Functions in Their Insect Hosts.",
+      "snippet": "Neuro-parasitology is an emerging branch of science that deals with parasites that can control the nervous system of the host. It offers the possibility of discovering how one species (the parasite) modifies a particular neural network, and thus particular behaviors, of another species (the host). Such parasite-host interactions, developed over millions of years of evolution, provide unique tools by which one can determine how neuromodulation up-or-down regulates specific behaviors. In some of the most fascinating manipulations, the parasite taps into the host brain neuronal circuities to mani",
+      "full_text": "Neuro-parasitology is an emerging branch of science that deals with parasites that can control the nervous system of the host. It offers the possibility of discovering how one species (the parasite) modifies a particular neural network, and thus particular behaviors, of another species (the host). Such parasite-host interactions, developed over millions of years of evolution, provide unique tools by which one can determine how neuromodulation up-or-down regulates specific behaviors. In some of the most fascinating manipulations, the parasite taps into the host brain neuronal circuities to manipulate hosts cognitive functions. To name just a few examples, some worms induce crickets and other terrestrial insects to commit suicide in water, enabling the exit of the parasite into an aquatic environment favorable to its reproduction. In another example of behavioral manipulation, ants that consumed the secretions of a caterpillar containing dopamine are less likely to move away from the caterpillar and more likely to be aggressive. This benefits the caterpillar for without its ant bodyguards, it is more likely to be predated upon or attacked by parasitic insects that would lay eggs inside its body. Another example is the parasitic wasp, which induces a guarding behavior in its ladybug host in collaboration with a viral mutualist. To exert long-term behavioral manipulation of the host, parasite must secrete compounds that act through secondary messengers and/or directly on genes often modifying gene expression to produce long-lasting effects.",
+      "url": "https://doi.org/10.3389/fpsyg.2018.00572",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Libersat F",
+        "Kaiser M",
+        "Emanuel S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2018-05-01",
+      "doi": "10.3389/fpsyg.2018.00572",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "29765342",
+      "subject_terms": [
+        "Brain",
+        "Insects",
+        "Cognition",
+        "Hosts",
+        "parasites",
+        "parasitoids",
+        "Behavioral Manipulation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Robust manipulation of the behavior of <i>Drosophila melanogaster</i> by a fungal pathogen in the laboratory.",
+      "snippet": "Many microbes induce striking behavioral changes in their animal hosts, but how they achieve this is poorly understood, especially at the molecular level. Mechanistic understanding has been largely constrained by the lack of an experimental system amenable to molecular manipulation. We recently discovered a strain of the behavior-manipulating fungal pathogen <i>Entomophthora muscae</i> infecting wild <i>Drosophila</i>, and established methods to infect <i>D. melanogaster</i> in the lab. Lab-infected flies manifest the moribund behaviors characteristic of <i>E. muscae</i> infection: hours befor",
+      "full_text": "Many microbes induce striking behavioral changes in their animal hosts, but how they achieve this is poorly understood, especially at the molecular level. Mechanistic understanding has been largely constrained by the lack of an experimental system amenable to molecular manipulation. We recently discovered a strain of the behavior-manipulating fungal pathogen <i>Entomophthora muscae</i> infecting wild <i>Drosophila</i>, and established methods to infect <i>D. melanogaster</i> in the lab. Lab-infected flies manifest the moribund behaviors characteristic of <i>E. muscae</i> infection: hours before death, they climb upward, extend their proboscides, affixing in place, then raise their wings, clearing a path for infectious spores to launch from their abdomens. We found that <i>E. muscae</i> invades the nervous system, suggesting a direct means by which the fungus could induce behavioral changes. Given the vast molecular toolkit available for <i>D. melanogaster</i>, we believe this new system will enable rapid progress in understanding how <i>E. muscae</i> manipulates host behavior.",
+      "url": "https://doi.org/10.7554/elife.34414",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Elya C",
+        "Lok TC",
+        "Spencer QE",
+        "McCausland H",
+        "Martinez CC",
+        "Eisen M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2018-07-26",
+      "doi": "10.7554/elife.34414",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "30047862",
+      "subject_terms": [
+        "Microbiology",
+        "Infectious disease",
+        "Behavior manipulation",
+        "D. Melanogaster",
+        "Entomopathogen",
+        "Entomophthora Muscae",
+        "Zombie Flies",
+        "Animals",
+        "Drosophila melanogaster",
+        "Gene Expression Profiling",
+        "Behavior, Animal",
+        "Female",
+        "Male",
+        "Host-Pathogen Interactions",
+        "Transcriptome"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Gene expression during zombie ant biting behavior reflects the complexity underlying fungal parasitic behavioral manipulation.",
+      "snippet": "<h4>Background</h4>Adaptive manipulation of animal behavior by parasites functions to increase parasite transmission through changes in host behavior. These changes can range from slight alterations in existing behaviors of the host to the establishment of wholly novel behaviors. The biting behavior observed in Carpenter ants infected by the specialized fungus Ophiocordyceps unilateralis s.l. is an example of the latter. Though parasitic manipulation of host behavior is generally assumed to be due to the parasite's gene expression, few studies have set out to test this.<h4>Results</h4>We exper",
+      "full_text": "<h4>Background</h4>Adaptive manipulation of animal behavior by parasites functions to increase parasite transmission through changes in host behavior. These changes can range from slight alterations in existing behaviors of the host to the establishment of wholly novel behaviors. The biting behavior observed in Carpenter ants infected by the specialized fungus Ophiocordyceps unilateralis s.l. is an example of the latter. Though parasitic manipulation of host behavior is generally assumed to be due to the parasite's gene expression, few studies have set out to test this.<h4>Results</h4>We experimentally infected Carpenter ants to collect tissue from both parasite and host during the time period when manipulated biting behavior is experienced. Upon observation of synchronized biting, samples were collected and subjected to mixed RNA-Seq analysis. We also sequenced and annotated the O. unilateralis s.l. genome as a reference for the fungal sequencing reads.<h4>Conclusions</h4>Our mixed transcriptomics approach, together with a comparative genomics study, shows that the majority of the fungal genes that are up-regulated during manipulated biting behavior are unique to the O. unilateralis s.l. genome. This study furthermore reveals that the fungal parasite might be regulating immune- and neuronal stress responses in the host during manipulated biting, as well as impairing its chemosensory communication and causing apoptosis. Moreover, we found genes up-regulated during manipulation that putatively encode for proteins with reported effects on behavioral outputs, proteins involved in various neuropathologies and proteins involved in the biosynthesis of secondary metabolites such as alkaloids.",
+      "url": "https://doi.org/10.1186/s12864-015-1812-x",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "de Bekker C",
+        "Ohm RA",
+        "Loreto RG",
+        "Sebastian A",
+        "Albert I",
+        "Merrow M",
+        "Brachmann A",
+        "Hughes DP"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2015-08-19",
+      "doi": "10.1186/s12864-015-1812-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "26285697",
+      "subject_terms": [
+        "Animals",
+        "Ants",
+        "Saccharomycetales",
+        "Gene Expression Profiling",
+        "Sequence Analysis, RNA",
+        "Behavior, Animal",
+        "Phylogeny",
+        "Gene Expression Regulation",
+        "Genome, Fungal",
+        "Genome, Insect",
+        "Host-Pathogen Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Ecology of Eating Systems",
+      "snippet": "The Ecology of Eating Systems",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/7122605",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Brüssow H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2007-01-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Domoic acid",
+        "Harbor Seal",
+        "Bluefin Tuna",
+        "Killer Whale",
+        "Eating System"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pathogens and parasites: strategies and challenges.",
+      "snippet": "The threat of emerging infections grows with the swelling tide of the human population and the continued disregard for the health of the environment. One of our most urgent challenges in public health is to understand the evolution and natural history of pathogens and parasites and how a sudden shift in virulence or in targeted host population may occur without warning. Viruses call for especially close watching. They are mostly genes and have mastered the art of manipulating other genes. Some are planktonic in the world's oceans, numbering 10 billion per liter of seawater; some are planktonic",
+      "full_text": "The threat of emerging infections grows with the swelling tide of the human population and the continued disregard for the health of the environment. One of our most urgent challenges in public health is to understand the evolution and natural history of pathogens and parasites and how a sudden shift in virulence or in targeted host population may occur without warning. Viruses call for especially close watching. They are mostly genes and have mastered the art of manipulating other genes. Some are planktonic in the world's oceans, numbering 10 billion per liter of seawater; some are planktonic in our blood; some lie low inside cells; some take over a cell's replication machinery and explode the cell with new copies of themselves; and some splice their genes seamlessly into our chromosomes. The twin themes of genetic diversity and natural selection are explored in this review, with their relevance to viruses, the vertebrate immune system, virulence, and communicable disease epidemiology.",
+      "url": "https://doi.org/10.1080/08998280.2000.11927638",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dimijian GG"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2000-01-01",
+      "doi": "10.1080/08998280.2000.11927638",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "16389321",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:27:07+0100",
@@ -2803,5 +3636,37 @@
       "control"
     ],
     "captured_at": "2026-12-08T06:37:33Z"
+  },
+  "second": {
+    "query": "fungus-growing ants climb kills control",
+    "head": "fungus-growing ants",
+    "source": "term",
+    "facet": [
+      "climb",
+      "kills",
+      "control"
+    ],
+    "long_forms": {},
+    "term": "fungus-growing ants",
+    "candidates": [
+      "Insect and Arachnid Ecology and Behavior",
+      "Animal Behavior and Reproduction",
+      "fungus-growing ants",
+      "Hymenoptera taxonomy and phylogeny",
+      "ant farming",
+      "ant-fungus mutualism",
+      "Apterostigma",
+      "attine ants",
+      "coevolution",
+      "diet composition",
+      "forage harvesting",
+      "insect frass",
+      "leaf-cutting ants",
+      "nectar",
+      "selective breeding",
+      "substrate preparation"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:25:56Z"
   }
 }

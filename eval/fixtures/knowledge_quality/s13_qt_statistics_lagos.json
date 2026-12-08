@@ -39,6 +39,11 @@
       "openalex": "Population estimate Lagos census",
       "crossref": "Population estimate Lagos census",
       "arxiv": "Population estimate Lagos census"
+    },
+    "second": {
+      "openalex": "AMMA",
+      "crossref": "AMMA",
+      "arxiv": "AMMA"
     }
   },
   "routes": {
@@ -55,6 +60,18 @@
       ]
     },
     "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second": {
       "production": [
         "openalex",
         "crossref",
@@ -1158,6 +1175,820 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "AMMA-Model Intercomparison Project",
+      "snippet": "The African Monsoon Multidisciplinary Analyses-Model Intercomparison Project (AMMA-MIP) was developed within the framework of the AMMA project. It is a relatively light intercomparison and evaluation exercise of both global and regional atmospheric models, focused on the study of the seasonal and intraseasonal variations of the climate and rainfall over the Sahel. Taking advantage of the relative zonal symmetry of the West African climate, one major target of the exercise is the documentation of a meridional cross section made of zonally averaged (10°W–10°E) outputs. This paper presents the mo",
+      "full_text": "The African Monsoon Multidisciplinary Analyses-Model Intercomparison Project (AMMA-MIP) was developed within the framework of the AMMA project. It is a relatively light intercomparison and evaluation exercise of both global and regional atmospheric models, focused on the study of the seasonal and intraseasonal variations of the climate and rainfall over the Sahel. Taking advantage of the relative zonal symmetry of the West African climate, one major target of the exercise is the documentation of a meridional cross section made of zonally averaged (10°W–10°E) outputs. This paper presents the motivations and design of the exercise, and it discusses preliminary results and further extensions of the project.",
+      "url": "https://openalex.org/W2007851745",
+      "_adapter": "openalex",
+      "authors": [
+        "F. Hourdin",
+        "Ionela Musat",
+        "Françoise Guichard",
+        "Paolo Michele Ruti",
+        "Florence Favot",
+        "M.‐A. Filiberti",
+        "Maï Pham",
+        "Jean‐Yves Grandpeix",
+        "Jan Polcher‬",
+        "Pascal Marquet",
+        "Aaron Anthony Boone",
+        "Jean‐Philippe Lafore",
+        "Jean‐Luc Redelsperger",
+        "Alessandro Dell’Aquila",
+        "Teresa Losada",
+        "Abdoul Khadre Traoré",
+        "Hubert Gallée"
+      ],
+      "venue": "Bulletin of the American Meteorological Society",
+      "publication_date": "2009",
+      "doi": "10.1175/2009bams2791.1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "model intercomparison",
+        "Sahel climate",
+        "West African monsoon",
+        "rainfall variability",
+        "intraseasonal variability",
+        "seasonal climate variability",
+        "regional climate model",
+        "global climate models",
+        "model evaluation",
+        "Climate variability and models",
+        "Meteorological Phenomena and Simulations",
+        "Atmospheric aerosols and clouds"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AMMA-CATCH studies in the Sahelian region of West-Africa: An overview",
+      "snippet": "AMMA-CATCH studies in the Sahelian region of West-Africa: An overview",
+      "full_text": null,
+      "url": "https://openalex.org/W2082040229",
+      "_adapter": "openalex",
+      "authors": [
+        "Thierry Lebel",
+        "B. Cappelaere",
+        "Sylvie Galle",
+        "Niall P. Hanan",
+        "Laurent Kergoat",
+        "Samuel Levis",
+        "Baxter E. Vieux",
+        "Luc Descroix",
+        "Marielle Gosset",
+        "É. Mougin",
+        "Christophe Peugeot",
+        "Luc Séguis"
+      ],
+      "venue": "Journal of Hydrology",
+      "publication_date": "2009",
+      "doi": "10.1016/j.jhydrol.2009.03.020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "AMMA",
+        "West African monsoon",
+        "Sahel",
+        "land-atmosphere interactions",
+        "soil moisture",
+        "evapotranspiration",
+        "surface-atmosphere exchange",
+        "vegetation dynamics",
+        "rainfall variability",
+        "water cycle",
+        "land use change",
+        "biogeochemical dynamics",
+        "Mali",
+        "Niger",
+        "Benin",
+        "Climate variability and models"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reflections of Amma: Devotees in a Global Embrace",
+      "snippet": "Globally known as Amma, meaning \"Mother,\" Mata Amritanandamayi has developed a massive transnational humanitarian organization based in hugs. She is familiar to millions as the \"hugging saint,\" a moniker that derives from her elaborate darshan programs wherein nearly every day ten thousand people are embraced by the guru one at a time, events that routinely last ten to twenty hours without any rest for her. Although she was born in 1953 as a low-caste girl in a South Indian fishing village, today millions revere her as guru and goddess, a living embodiment of the divine on earth. Reflections o",
+      "full_text": "Globally known as Amma, meaning \"Mother,\" Mata Amritanandamayi has developed a massive transnational humanitarian organization based in hugs. She is familiar to millions as the \"hugging saint,\" a moniker that derives from her elaborate darshan programs wherein nearly every day ten thousand people are embraced by the guru one at a time, events that routinely last ten to twenty hours without any rest for her. Although she was born in 1953 as a low-caste girl in a South Indian fishing village, today millions revere her as guru and goddess, a living embodiment of the divine on earth. Reflections of Amma focuses on communities of Amma’s devotees in the United States, showing how they endeavor to mirror their guru’s behaviors and transform themselves to emulate the ethos of the movement. This study argues that \"inheritors\" and \"adopters\" of Hindu traditions differently interpret Hindu goddesses, Amma, and her relation to feminism and women’s empowerment because of their inherited religious, cultural, and political dispositions. In this insightful ethnographic analysis, Amanda J. Lucia discovers how the politics of American multiculturalism reifies these cultural differences in \"de facto congregations,\" despite the fact that Amma’s embrace attempts to erase communal boundaries in favor of global unity.",
+      "url": "https://openalex.org/W4242677893",
+      "_adapter": "openalex",
+      "authors": [
+        "Amanda J. Lucia"
+      ],
+      "venue": "University of California Press eBooks",
+      "publication_date": "2014",
+      "doi": "10.1525/9780520958074",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "AMMA",
+        "guru-disciple relationship",
+        "Darshan",
+        "hugging",
+        "Hindu devotional movement",
+        "transnational religious organizations",
+        "Hindu goddesses",
+        "feminism",
+        "women's empowerment",
+        "multiculturalism",
+        "religious conversion",
+        "Religious Studies and Spiritual Practices",
+        "Diaspora, migration, transnational identity",
+        "Indian and Buddhist Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amma’s Daughters: A Memoir",
+      "snippet": "As a precocious young girl, Surekha knew very little about the details of her mother Amma’s unusual past and that of Babu, her mysterious and sometimes absent father. The tense, uncertain family life created by her parents’ distant and fractious marriage and their separate ambitions informs her every action and emotion. Then one evening, in a moment of uncharacteristic transparency and vulnerability, Amma tells Surekha and her older sister Didi of the family tragedy that changed the course of her life. Finally, her daughters begin to understand the source of their mother’s deep commitment to t",
+      "full_text": "As a precocious young girl, Surekha knew very little about the details of her mother Amma’s unusual past and that of Babu, her mysterious and sometimes absent father. The tense, uncertain family life created by her parents’ distant and fractious marriage and their separate ambitions informs her every action and emotion. Then one evening, in a moment of uncharacteristic transparency and vulnerability, Amma tells Surekha and her older sister Didi of the family tragedy that changed the course of her life. Finally, her daughters begin to understand the source of their mother’s deep commitment to the Indian nationalist movement and her seemingly unending willingness to sacrifice in the name of that pursuit. In this re-memory based on the published and unpublished work of Amma and Surekha, Meenal Shrivastava, Surekha’s daughter, uncovers the history of the female foot soldiers of Gandhi’s national movement in the early twentieth century. As Meenal weaves these written accounts together with archival research and family history, she gives voice and honour to the hundreds of thousands of largely forgotten or unacknowledged women who, threatened with imprisonment for treason and sedition, relentlessly and selflessly gave toward the revolution.",
+      "url": "https://openalex.org/W2888137691",
+      "_adapter": "openalex",
+      "authors": [
+        "Meenal Shrivastava"
+      ],
+      "venue": "Athabasca University Press eBooks",
+      "publication_date": "2018",
+      "doi": "10.15215/aupress/9781771991957.01",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "AMMA",
+        "Indian independence movement",
+        "Mahatma Gandhi",
+        "women activists",
+        "family history",
+        "mother-daughter relationships",
+        "women's sacrifice",
+        "South Asian Studies and Diaspora",
+        "Autobiographical and Biographical Writing",
+        "Indian History and Philosophy"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impacts of Assimilating AMMA Soundings on ECMWF Analyses and Forecasts",
+      "snippet": "The field experiment of the African Monsoon Multidisciplinary Analysis (AMMA) project during the 2006 wet monsoon season provided an unprecedented amount of radiosonde/dropsonde data over the West African region. This paper explores the usage and impacts of this invaluable dataset in the European Centre for Medium-Range Weather Forecasts analyses and forecasts. These soundings are the only source of data that can provide 3D information on the thermodynamic and dynamic structures of the lower troposphere over continental West Africa. They are particularly important for the Sahel region located ",
+      "full_text": "The field experiment of the African Monsoon Multidisciplinary Analysis (AMMA) project during the 2006 wet monsoon season provided an unprecedented amount of radiosonde/dropsonde data over the West African region. This paper explores the usage and impacts of this invaluable dataset in the European Centre for Medium-Range Weather Forecasts analyses and forecasts. These soundings are the only source of data that can provide 3D information on the thermodynamic and dynamic structures of the lower troposphere over continental West Africa. They are particularly important for the Sahel region located between 12° and 20°N, which is characterized by large gradients in temperature and moisture in the lower troposphere. An assimilation experiment comparison between the pre-AMMA and AMMA radiosonde networks shows that the extra AMMA soundings have a significant analysis impact on the low-level temperature over the Sahel and on the structure of the African easterly jet. However, the impacts of the extra AMMA data on the forecast disappear after 24 h. The soundings reveal large model biases in boundary layer temperature over the northern and eastern Sahel, which are consistent with the well-known model biases in cloud, rainfall, and radiation. Large analysis increments in temperature lead to increments in divergence and subsidence, which act to suppress convection. Thus, the analysis increments appear to have an undesirable feedback on the cloud and temperature model biases. The impact of the AMMA soundings on the African easterly jet is to enhance and extend the jet streak to 15°E, that is, toward the eastern part of the Sahel. No observations are assimilated east of 15°E at the level of the African easterly jet to support the jet enhancement farther east. Comparisons with independent atmospheric cloud motion vectors indicate that the African easterly jet in the analysis is too weak over this data-sparse region. This could have implications for the development of African easterly waves in the model forecast. Further experimentation by assimilating atmospheric motion vectors—currently not used—could address this problem.",
+      "url": "https://openalex.org/W2109903882",
+      "_adapter": "openalex",
+      "authors": [
+        "Anna Agustí‐Panareda",
+        "Anton C. M. Beljaars",
+        "Carla Cardinali",
+        "Iliana S. Genkova",
+        "Chris D. Thorncroft"
+      ],
+      "venue": "Weather and Forecasting",
+      "publication_date": "2010",
+      "doi": "10.1175/2010waf2222370.1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "AMMA",
+        "dropsondes",
+        "Sahel",
+        "African Easterly Jet",
+        "jet streaks",
+        "convection suppression",
+        "atmospheric motion vectors",
+        "West African monsoon",
+        "African easterly waves",
+        "Meteorological Phenomena and Simulations",
+        "Oceanographic and Atmospheric Processes",
+        "Climate variability and models"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amma",
+      "snippet": "Samina Najmi details the stories and latter life of her grandmother, whom she calls Amma. With encouragement from a family friend, Amma writes her stories down, creating a detailed account of living in Pakistan not long after the country was created. A detailed account of an extraordinary woman that lived a life worth writing down.",
+      "full_text": "Samina Najmi details the stories and latter life of her grandmother, whom she calls Amma. With encouragement from a family friend, Amma writes her stories down, creating a detailed account of living in Pakistan not long after the country was created. A detailed account of an extraordinary woman that lived a life worth writing down.",
+      "url": "https://openalex.org/W4232998554",
+      "_adapter": "openalex",
+      "authors": [
+        "Samina Najmi"
+      ],
+      "venue": "The Massachusetts Review",
+      "publication_date": "2018",
+      "doi": "10.1353/mar.2018.0144",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "grandmother",
+        "oral history",
+        "women's lives",
+        "family memoirs",
+        "storytelling",
+        "women's writing",
+        "generational memory",
+        "Autobiographical and Biographical Writing",
+        "South Asian Studies and Diaspora",
+        "Oral History, Memory, Narrative Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The AMMA field campaigns: multiscale and multidisciplinary observations in the West African region",
+      "snippet": "AMMA—the African Monsoon Multidisciplinary Analysis—is the biggest programme of research into environment and climate ever attempted in Africa. AMMA has involved a comprehensive field experiment bringing together ocean, land and atmospheric measurements, on time‐scales ranging from hourly and daily variability up to the changes in seasonal activity over a number of years. Many of the publications in this special issue make use of subsets of the AMMA measurements, collected from a diverse set of sensors. As a general introduction to the special issue, this paper provides a comprehensive overvie",
+      "full_text": "AMMA—the African Monsoon Multidisciplinary Analysis—is the biggest programme of research into environment and climate ever attempted in Africa. AMMA has involved a comprehensive field experiment bringing together ocean, land and atmospheric measurements, on time‐scales ranging from hourly and daily variability up to the changes in seasonal activity over a number of years. Many of the publications in this special issue make use of subsets of the AMMA measurements, collected from a diverse set of sensors. As a general introduction to the special issue, this paper provides a comprehensive overview of the AMMA observational programme, and summarises the scientific strategy which has defined the field deployment. The relationship between the existing observational monitoring networks of the region and the new sensors deployed for AMMA, and for the future, is described. Making use of regional and sub‐regional maps, the main groups of sensors are described in terms of their deployment periods and their spatial co‐ordination. The key linkages between different groups of measurements are also outlined, in terms of the strategy for their combined use and in terms of their interdependence. Some brief summaries of conditions sampled during the three years of the AMMA Extended Observing Period are also given. Copyright © 2009 Royal Meteorological Society and Crown Copyright",
+      "url": "https://openalex.org/W2040267327",
+      "_adapter": "openalex",
+      "authors": [
+        "Thierry Lebel",
+        "Douglas J. Parker",
+        "Cyrille N. Flamant",
+        "Bernard Bourlès",
+        "Béatrice Marticorena",
+        "É. Mougin",
+        "Christophe Peugeot",
+        "Arona Diédhiou",
+        "Jim Haywood",
+        "Jean‐Blaise Ngamini",
+        "Jan Polcher‬",
+        "Jean‐Luc Redelsperger",
+        "Chris D. Thorncroft"
+      ],
+      "venue": "Quarterly Journal of the Royal Meteorological Society",
+      "publication_date": "2010",
+      "doi": "10.1002/qj.486",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "AMMA",
+        "West African monsoon",
+        "multi-scale monitoring",
+        "sensor deployment",
+        "observing strategy",
+        "climate variability",
+        "Climate variability and models",
+        "Meteorological Phenomena and Simulations",
+        "Atmospheric aerosols and clouds"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amma",
+      "snippet": "Amma and Nandu are the main characters in this chapter. Set in southern India, this chapter uses drama and memoir to capture the intricate undercurrents that emerge when a mother wants her daughter to have the opportunities that she could not—opportunities that tradition did not afford this parent—while also wanting her offspring to embody traditional expectations of the ideal female child.",
+      "full_text": "Amma and Nandu are the main characters in this chapter. Set in southern India, this chapter uses drama and memoir to capture the intricate undercurrents that emerge when a mother wants her daughter to have the opportunities that she could not—opportunities that tradition did not afford this parent—while also wanting her offspring to embody traditional expectations of the ideal female child.",
+      "url": "https://openalex.org/W4388289284",
+      "_adapter": "openalex",
+      "authors": [
+        "Nandita Dinesh"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2023",
+      "doi": "10.4324/9781032685823-25",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mother-daughter relationships",
+        "gender roles",
+        "tradition",
+        "opportunity",
+        "memoirs",
+        "drama",
+        "South India",
+        "South Asian Studies and Diaspora",
+        "Short Stories in Global Literature",
+        "Literature: history, themes, analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Darko, Amma",
+      "snippet": "Darko, Amma",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/acref/9780195301731.013.48594",
+      "_adapter": "crossref",
+      "authors": [
+        "Vincent Odamtten"
+      ],
+      "venue": "African American Studies Center",
+      "publication_date": "2011",
+      "doi": "10.1093/acref/9780195301731.013.48594",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "La photo du n° AMMA",
+      "snippet": "La photo du n° AMMA",
+      "full_text": null,
+      "url": "https://doi.org/10.4267/2042/48126",
+      "_adapter": "crossref",
+      "authors": [
+        "Françoise Guichard",
+        "Laurent Kergoat"
+      ],
+      "venue": "La Météorologie",
+      "publication_date": "2012",
+      "doi": "10.4267/2042/48126",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amma",
+      "snippet": "Amma",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/1574-9347_dnp_e117920",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Der Neue Pauly",
+      "publication_date": "2015",
+      "doi": "10.1163/1574-9347_dnp_e117920",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amma",
+      "snippet": "Amma",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/1574-9347_bnp_e117920",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Brill’s New Pauly",
+      "publication_date": "2014",
+      "doi": "10.1163/1574-9347_bnp_e117920",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amma Aççıgıya",
+      "snippet": "Amma Aççıgıya",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/1573-3912_ei3_com_27255",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopaedia of Islam, THREE",
+      "publication_date": "2017",
+      "doi": "10.1163/1573-3912_ei3_com_27255",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "amma, n.¹",
+      "snippet": "amma, n.¹",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/oed/9174110138",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Oxford English Dictionary",
+      "publication_date": "2025",
+      "doi": "10.1093/oed/9174110138",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "amma, n.²",
+      "snippet": "amma, n.²",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/oed/3110781799",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Oxford English Dictionary",
+      "publication_date": "2023",
+      "doi": "10.1093/oed/3110781799",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Introduction. Situating Amma as Female Guru in the Context of North American Multiculturalism",
+      "snippet": "Introduction. Situating Amma as Female Guru in the Context of North American Multiculturalism",
+      "full_text": null,
+      "url": "https://doi.org/10.1525/9780520958074-004",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Reflections of Amma",
+      "publication_date": "2019",
+      "doi": "10.1525/9780520958074-004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The AMMA mulid network for aerosol characterization in West Africa",
+      "snippet": "Three ground based portable low power consumption microlidars (MULID) have been built and deployed at three remote sites in Banizoumbou (Niger), Cinzana (Mali) and M'Bour (Senegal) in the framework of the African Monsoon Multidisciplinary Analyses (AMMA) project for the characterization of aerosols optical properties. A description of the instrument and a discussion of the data inversion method, including a careful analysis of measurement uncertainties (systematic and statistical errors) are presented. Some case studies of typical lidar profiles observed over the Banizoumbou site during 2006 a",
+      "full_text": "Three ground based portable low power consumption microlidars (MULID) have been built and deployed at three remote sites in Banizoumbou (Niger), Cinzana (Mali) and M'Bour (Senegal) in the framework of the African Monsoon Multidisciplinary Analyses (AMMA) project for the characterization of aerosols optical properties. A description of the instrument and a discussion of the data inversion method, including a careful analysis of measurement uncertainties (systematic and statistical errors) are presented. Some case studies of typical lidar profiles observed over the Banizoumbou site during 2006 are shown and discussed with respect to the AERONET 7-day back-trajectories and the biomass burning emissions from the Combustion Emission database for the AMMA campaign.",
+      "url": "https://arxiv.org/abs/1011.3655v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Olga Cavalieri",
+        "Guido Di Donfrancesco",
+        "Francesco Cairo",
+        "Federico Fierli",
+        "Marcel Snels",
+        "Maurizio Viterbini",
+        "Francesco Cardillo",
+        "Bernadette Chatenet",
+        "Paola Formenti",
+        "Beatrice Marticorena",
+        "Jean Louis Rajot"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-11-16",
+      "doi": "10.1080/01431161.2010.502156",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1011.3655v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AMMA: A Multi-Chiplet Memory-Centric Architecture for Low-Latency 1M Context Attention Serving",
+      "snippet": "All current LLM serving systems place the GPU at the center, from production-level attention-FFN disaggregation to NVIDIA's Rubin GPU-LPU heterogeneous platform. Even academic PIM/PNM proposals still treat the GPU as the central hub for cross-device communication. Yet the GPU's compute-rich architecture is fundamentally mismatched with the memory-bound nature of decode-phase attention, inflating serving latency while wasting power and die area on idle compute units. The problem is compounded as reasoning and agentic workloads push context lengths toward one million tokens, making attention lat",
+      "full_text": "All current LLM serving systems place the GPU at the center, from production-level attention-FFN disaggregation to NVIDIA's Rubin GPU-LPU heterogeneous platform. Even academic PIM/PNM proposals still treat the GPU as the central hub for cross-device communication. Yet the GPU's compute-rich architecture is fundamentally mismatched with the memory-bound nature of decode-phase attention, inflating serving latency while wasting power and die area on idle compute units. The problem is compounded as reasoning and agentic workloads push context lengths toward one million tokens, making attention latency the primary user-facing bottleneck. To address these inefficiencies, we present AMMA, a multi-chiplet, memory-centric architecture for low-latency long-context attention. AMMA replaces GPU compute dies with HBM-PNM cubes, roughly doubling the available memory bandwidth to better serve memory-bound attention workloads. To translate this bandwidth into proportional performance gains, we introduce (i) a logic-die microarchitecture that fully exploits per-cube internal bandwidth for decode attention under a minimal power and area budget, (ii) a two-level hybrid parallelism scheme, and (iii) a reordered collective flow that reduces intra-chip die-to-die communication overhead. We further conduct a design-space exploration over per-cube compute power and intra-chip D2D link bandwidth, providing actionable guidance for hardware designers. Evaluations show that AMMA achieves 15.5X lower attention latency and 6.9X lower energy consumption compared with the NVIDIA H100.",
+      "url": "https://arxiv.org/abs/2604.26103v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zhongkai Yu",
+        "Haotian Ye",
+        "Chenyang Zhou",
+        "Ohm Rishabh Venkatachalam",
+        "Zaifeng Pan",
+        "Zhengding Hu",
+        "Junsung Kim",
+        "Won Woo Ro",
+        "Po-An Tsai",
+        "Shuyi Pei",
+        "Yangwook Kang",
+        "Yufei Ding"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.26103v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-Agent Reinforcement Learning for Dynamic Pricing: Balancing Profitability,Stability and Fairness",
+      "snippet": "Dynamic pricing in competitive retail markets requires strategies that adapt to fluctuating demand and competitor behavior. In this work, we present a systematic empirical evaluation of multi-agent reinforcement learning (MARL) approaches-specifically MAPPO and MADDPG-for dynamic price optimization under competition. Using a simulated marketplace environment derived from real-world retail data, we benchmark these algorithms against an Independent DDPG (IDDPG) baseline, a widely used independent learner in MARL literature. We evaluate profit performance, stability across random seeds, fairness,",
+      "full_text": "Dynamic pricing in competitive retail markets requires strategies that adapt to fluctuating demand and competitor behavior. In this work, we present a systematic empirical evaluation of multi-agent reinforcement learning (MARL) approaches-specifically MAPPO and MADDPG-for dynamic price optimization under competition. Using a simulated marketplace environment derived from real-world retail data, we benchmark these algorithms against an Independent DDPG (IDDPG) baseline, a widely used independent learner in MARL literature. We evaluate profit performance, stability across random seeds, fairness, and training efficiency. Our results show that MAPPO consistently achieves the highest average returns with low variance, offering a stable and reproducible approach for competitive price optimization, while MADDPG achieves slightly lower profit but the fairest profit distribution among agents. These findings demonstrate that MARL methods-particularly MAPPO-provide a scalable and stable alternative to independent learning approaches for dynamic retail pricing.",
+      "url": "https://arxiv.org/abs/2603.16888v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Krishna Kumar Neelakanta Pillai Santha Kumari Amma"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-02-28",
+      "doi": "10.21275/SR25927034247",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.16888v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Graph-Attentive MAPPO for Dynamic Retail Pricing",
+      "snippet": "Dynamic pricing in retail requires policies that adapt to shifting demand while coordinating decisions across related products. We present a systematic empirical study of multi-agent reinforcement learning for retail price optimization, comparing a strong MAPPO baseline with a graph-attention-augmented variant (MAPPO+GAT) that leverages learned interactions among products. Using a simulated pricing environment derived from real transaction data, we evaluate profit, stability across random seeds, fairness across products, and training efficiency under a standardized evaluation protocol. The res",
+      "full_text": "Dynamic pricing in retail requires policies that adapt to shifting demand while coordinating decisions across related products. We present a systematic empirical study of multi-agent reinforcement learning for retail price optimization, comparing a strong MAPPO baseline with a graph-attention-augmented variant (MAPPO+GAT) that leverages learned interactions among products. Using a simulated pricing environment derived from real transaction data, we evaluate profit, stability across random seeds, fairness across products, and training efficiency under a standardized evaluation protocol. The results indicate that MAPPO provides a robust and reproducible foundation for portfolio-level price control, and that MAPPO+GAT further enhances performance by sharing information over the product graph without inducing excessive price volatility. These results indicate that graph-integrated MARL provides a more scalable and stable solution than independent learners for dynamic retail pricing, offering practical advantages in multi-product decision-making.",
+      "url": "https://arxiv.org/abs/2511.00039v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Krishna Kumar Neelakanta Pillai Santha Kumari Amma"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-10-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2511.00039v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sim2Real Instance-Level Style Transfer for 6D Pose Estimation",
+      "snippet": "In recent years, synthetic data has been widely used in the training of 6D pose estimation networks, in part because it automatically provides perfect annotation at low cost. However, there are still non-trivial domain gaps, such as differences in textures/materials, between synthetic and real data. These gaps have a measurable impact on performance. To solve this problem, we introduce a simulation to reality (sim2real) instance-level style transfer for 6D pose estimation network training. Our approach transfers the style of target objects individually, from synthetic to real, without human in",
+      "full_text": "In recent years, synthetic data has been widely used in the training of 6D pose estimation networks, in part because it automatically provides perfect annotation at low cost. However, there are still non-trivial domain gaps, such as differences in textures/materials, between synthetic and real data. These gaps have a measurable impact on performance. To solve this problem, we introduce a simulation to reality (sim2real) instance-level style transfer for 6D pose estimation network training. Our approach transfers the style of target objects individually, from synthetic to real, without human intervention. This improves the quality of synthetic data for training pose estimation networks. We also propose a complete pipeline from data collection to the training of a pose estimation network and conduct extensive evaluation on a real-world robotic platform. Our evaluation shows significant improvement achieved by our method in both pose estimation performance and the realism of images adapted by the style transfer.",
+      "url": "https://arxiv.org/abs/2203.02069v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Takuya Ikeda",
+        "Suomi Tanishige",
+        "Ayako Amma",
+        "Michael Sudano",
+        "Hervé Audren",
+        "Koichi Nishiwaki"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-03-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2203.02069v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Local thickness and composition measurements from scanning convergent-beam electron diffraction of a binary non-crystalline material obtained by a pixelated detector",
+      "snippet": "We measured the local composition and thickness of SiO2-based glass material from diffraction. By using four dimensional scanning transmission electron microscopy (4D-STEM), we obtained diffraction at each scanning point. Comparing the obtained diffraction with simulated diffraction patterns, we try to measure the local composition and thickness. Although this method requires some constraints, this method measured local composition and thickness with 1/10 or less electron dose of EELS.",
+      "full_text": "We measured the local composition and thickness of SiO2-based glass material from diffraction. By using four dimensional scanning transmission electron microscopy (4D-STEM), we obtained diffraction at each scanning point. Comparing the obtained diffraction with simulated diffraction patterns, we try to measure the local composition and thickness. Although this method requires some constraints, this method measured local composition and thickness with 1/10 or less electron dose of EELS.",
+      "url": "https://arxiv.org/abs/2005.09337v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "K. Nakazawa",
+        "K. Mitsuishi",
+        "K. Shibata",
+        "S. Amma",
+        "T. Mizoguchi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-05-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2005.09337v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ZeroGrasp: Zero-Shot Shape Reconstruction Enabled Robotic Grasping",
+      "snippet": "Robotic grasping is a cornerstone capability of embodied systems. Many methods directly output grasps from partial information without modeling the geometry of the scene, leading to suboptimal motion and even collisions. To address these issues, we introduce ZeroGrasp, a novel framework that simultaneously performs 3D reconstruction and grasp pose prediction in near real-time. A key insight of our method is that occlusion reasoning and modeling the spatial relationships between objects is beneficial for both accurate reconstruction and grasping. We couple our method with a novel large-scale sy",
+      "full_text": "Robotic grasping is a cornerstone capability of embodied systems. Many methods directly output grasps from partial information without modeling the geometry of the scene, leading to suboptimal motion and even collisions. To address these issues, we introduce ZeroGrasp, a novel framework that simultaneously performs 3D reconstruction and grasp pose prediction in near real-time. A key insight of our method is that occlusion reasoning and modeling the spatial relationships between objects is beneficial for both accurate reconstruction and grasping. We couple our method with a novel large-scale synthetic dataset, which comprises 1M photo-realistic images, high-resolution 3D reconstructions and 11.3B physically-valid grasp pose annotations for 12K objects from the Objaverse-LVIS dataset. We evaluate ZeroGrasp on the GraspNet-1B benchmark as well as through real-world robot experiments. ZeroGrasp achieves state-of-the-art performance and generalizes to novel real-world objects by leveraging synthetic data.",
+      "url": "https://arxiv.org/abs/2504.10857v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shun Iwase",
+        "Zubair Irshad",
+        "Katherine Liu",
+        "Vitor Guizilini",
+        "Robert Lee",
+        "Takuya Ikeda",
+        "Ayako Amma",
+        "Koichi Nishiwaki",
+        "Kris Kitani",
+        "Rares Ambrus",
+        "Sergey Zakharov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.10857v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SL(C)AMma: Simultaneous Localisation, (Calibration) and Mapping With a Magnetometer Array",
+      "snippet": "Indoor localisation techniques suffer from attenuated Global Navigation Satellite System (GNSS) signals and from the accumulation of unbounded drift by integration of proprioceptive sensors. Magnetic field-based Simultaneous Localisation and Mapping (SLAM) reduces drift through loop closures by revisiting previously seen locations, but extended exploration of unseen areas remains challenging. Recently, magnetometer arrays have demonstrated significant benefits over single magnetometers, as they can directly estimate the odometry. However, inconsistencies between magnetometer measurements negat",
+      "full_text": "Indoor localisation techniques suffer from attenuated Global Navigation Satellite System (GNSS) signals and from the accumulation of unbounded drift by integration of proprioceptive sensors. Magnetic field-based Simultaneous Localisation and Mapping (SLAM) reduces drift through loop closures by revisiting previously seen locations, but extended exploration of unseen areas remains challenging. Recently, magnetometer arrays have demonstrated significant benefits over single magnetometers, as they can directly estimate the odometry. However, inconsistencies between magnetometer measurements negatively affect odometry estimates and complicate loop closure detection. We propose two filtering algorithms: The first focuses on magnetic field-based SLAM using a magnetometer array (SLAMma). The second extends this to jointly estimate the magnetometer calibration parameters (SLCAMma). We demonstrate, using Monte Carlo simulations, that the calibration parameters can be accurately estimated when there is sufficient orientation excitation, and that magnetometers achieve inter-sensor measurement consistency regardless of the type of motion. Experimental validation on ten datasets confirms these results, and we demonstrate that in cases where single magnetometer SLAM fails, SLAMma and SLCAMma provide good trajectory estimates with, more than 80% drift reduction compared to integration of proprioceptive sensors.",
+      "url": "https://arxiv.org/abs/2604.19946v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Thomas Edridge",
+        "Manon Kok"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.19946v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-11-25T01:02:38+0100",
@@ -1166,6 +1997,11 @@
       "openalex": 925.2,
       "crossref": 2295.0,
       "arxiv": 520.4
+    },
+    "second": {
+      "openalex": 618.4,
+      "crossref": 3695.9,
+      "arxiv": 317.6
     }
   },
   "topic": {
@@ -1179,5 +2015,28 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:49:18Z"
+  },
+  "second": {
+    "query": "AMMA",
+    "head": "AMMA",
+    "source": "term",
+    "facet": [],
+    "long_forms": {},
+    "term": "AMMA",
+    "candidates": [
+      "AMMA",
+      "Atmospheric and Environmental Gas Dynamics",
+      "Atmospheric chemistry and aerosols",
+      "boundary layer height",
+      "carbon monoxide",
+      "fuel evaporation",
+      "megacity air pollution",
+      "natural gas emissions",
+      "nitrogen oxides",
+      "Vehicle emissions and performance",
+      "volatile organic compounds"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:32:46Z"
   }
 }

@@ -3299,5 +3299,10 @@
       "add"
     ],
     "captured_at": "2026-12-08T06:41:56Z"
+  },
+  "second": {
+    "query": null,
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:02Z"
   }
 }
