@@ -31,6 +31,11 @@ from core.discourse_patterns import (
 from core.discourse_prompt_rewrite import score_rewrite_anchor
 from core.discourse_query_rewrite import ResolvedUserQuery, resolve_ambiguous_user_query
 from core.discourse_referent_policy import fallback_referent
+from core.discourse_retry import (
+    is_retry_after_failure,
+    is_retry_request,
+    previous_reply_failed,
+)
 from core.discourse_state import DiscourseState, is_deictic_topic_phrase
 from core.memory_filters import detect_hard_explicit_web_request
 
@@ -363,8 +368,16 @@ def is_deictic_meta_web_request(prompt: str, *, web_tool_attached: bool = False)
 def prior_substantive_user_query(
     history: list[dict[str, Any]] | None,
     current_prompt: str,
+    *,
+    skip_retries_after_failure: bool = False,
 ) -> str | None:
-    """Last prior user turn with real prompt text (skips meta-web and token-only sends)."""
+    """Last prior user turn with real prompt text.
+
+    Skips meta-web requests, token-only sends and retries ("Try again."),
+    none of which name a question of their own. With
+    ``skip_retries_after_failure``, also skips "How about now?" and the other
+    phrasings that are a retry only after a failed reply.
+    """
     if not history:
         return None
     current = (current_prompt or "").strip()
@@ -377,10 +390,33 @@ def prior_substantive_user_query(
         if is_deictic_meta_web_request(content):
             continue
         substantive = substantive_composer_prompt(content)
-        if not substantive:
+        if not substantive or is_retry_request(substantive):
+            continue
+        if skip_retries_after_failure and is_retry_after_failure(substantive):
             continue
         return substantive
     return None
+
+
+def resolve_retry_question(
+    history: list[dict[str, Any]] | None,
+    prompt: str,
+) -> str | None:
+    """The earlier question a retry ("Try again.") stands for, or ``None``.
+
+    "How about now?" and similar phrasings count only when the latest
+    assistant reply failed. ``None`` when the turn is not a retry or no
+    earlier question exists. ``history`` may end with the current turn.
+    """
+    text = substantive_composer_prompt(prompt or "") or ""
+    if not (
+        is_retry_request(text)
+        or (is_retry_after_failure(text) and previous_reply_failed(history))
+    ):
+        return None
+    return prior_substantive_user_query(
+        history, prompt, skip_retries_after_failure=True
+    )
 
 
 def _expand_query_with_discourse_anchor(

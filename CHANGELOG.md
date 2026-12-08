@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Fixed
+- **Web search:** "Try again." now repeats your previous question, as do "Retry", "Search again", "Go again", "Redo it" and "I turned it on, try now". Right after a reply that couldn't search or found nothing, "How about now?", "Any luck?" and "It should work now" do too; after an ordinary answer they keep their usual meaning ("What about now?" after a question about 1900 still asks about today). Before, Qube took the phrase itself as the question: with the **Web** button on it searched the web for "Try again." and answered about a song of that name, and right after you switched on **Hybrid Internet Mode** it didn't search at all and said again that it couldn't go online. A retry is now routed, searched and answered as the question it repeats.
+- **Web search:** When a question needs live information (weather, news, prices) and internet search is off, the reply now tells you how to turn it on in Qube: **Hybrid Internet Mode** in the tools panel or in **Settings → Privacy & data**, or the **Web** button above the message box. Before, it told you to check a browser, an app or a website instead.
+
 ## [1.4.4] - 2026-12-08
 
 ### Added

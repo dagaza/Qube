@@ -207,6 +207,7 @@ from core.discourse_query import (
     ResolvedRetrievalQuery,
     SearchTargetResult,
     build_resolved_retrieval_query,
+    resolve_retry_question,
     should_veto_ungrounded_web_follow_up,
     web_query_rewrite_failed,
 )
@@ -2417,6 +2418,16 @@ class LLMWorker(QThread):
             and is_web_composer_tool(str(getattr(_primary_attachment, "id", "") or ""))
         )
 
+        # A retry ("Try again.", "I turned it on, try now") names no subject:
+        # route, search and answer it as the earlier question. Live-web intent
+        # and the other prompt checks below read ``clean_prompt``.
+        retry_question = (
+            resolve_retry_question(history, self.prompt) if discourse_enabled else None
+        )
+        if retry_question:
+            clean_prompt = retry_question.lower().strip()
+            logger.info("[Discourse] retry of earlier question %r", retry_question[:120])
+
         if discourse_enabled:
             prior = (
                 self._discourse_by_session.get(str(self.session_id))
@@ -2427,11 +2438,19 @@ class LLMWorker(QThread):
             if self.session_id:
                 self._discourse_by_session[str(self.session_id)] = discourse_state
             follow_up = classify_follow_up(self.prompt, history, discourse_state)
+            if retry_question:
+                # The turn is the earlier question asked again, not a
+                # follow-up to expand or veto.
+                follow_up = FollowUpClassification(
+                    FollowUpKind.NONE, 0.0, ("retry_prior_question",)
+                )
             resolved_query = resolve_ambiguous_user_query(
                 self.prompt, discourse_state, follow_up
             )
             inference_user_text = original_query
-            if health_policy.allow_query_rewrite and resolved_query.succeeded:
+            if retry_question:
+                inference_user_text = retry_question
+            elif health_policy.allow_query_rewrite and resolved_query.succeeded:
                 inference_user_text = resolved_query.resolved
                 log_discourse_query_rewrite(
                     original=resolved_query.original,
@@ -2451,6 +2470,7 @@ class LLMWorker(QThread):
                 follow_up=follow_up,
                 discourse=discourse_state,
                 allow_rewrite=health_policy.allow_discourse_rewrite,
+                retry_question=retry_question,
             )
             self._turn_prompt_rewrite = prompt_rewrite
             if (
@@ -3952,14 +3972,20 @@ class LLMWorker(QThread):
                     gate_mode = _web_outcome.relevance_diag.get(
                         "web_relevance_gate_mode", "strict"
                     )
+                    _min_overlap = _web_outcome.relevance_diag.get(
+                        "web_relevance_min_overlap"
+                    )
+                    _min_overlap_log = (
+                        f"{_min_overlap:.2f}"
+                        if _min_overlap is not None
+                        else "n/a"
+                    )
                     logger.info(
                         "[WebPipeline] relevance_gate kept=%d dropped=%d "
-                        "min_overlap=%.2f mode=%s",
+                        "min_overlap=%s mode=%s",
                         kept,
                         dropped,
-                        _web_outcome.relevance_diag.get(
-                            "web_relevance_min_overlap", 0.15
-                        ),
+                        _min_overlap_log,
                         gate_mode,
                     )
                     logger.info(
@@ -3993,12 +4019,18 @@ class LLMWorker(QThread):
                         kept,
                     )
                 else:
+                    _min_overlap = web_audit_rel_diag.get("web_relevance_min_overlap")
+                    _min_overlap_log = (
+                        f"{_min_overlap:.2f}"
+                        if _min_overlap is not None
+                        else "n/a"
+                    )
                     logger.info(
                         "[WebPipeline] relevance_gate kept=%d dropped=%d "
-                        "min_overlap=%.2f mode=%s",
+                        "min_overlap=%s mode=%s",
                         kept,
                         dropped,
-                        web_audit_rel_diag.get("web_relevance_min_overlap", 0.15),
+                        _min_overlap_log,
                         gate_mode,
                     )
                 if isinstance(decision, dict):
