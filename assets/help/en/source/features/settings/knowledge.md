@@ -39,7 +39,7 @@ It controls **how hard and how fast** Qube searches when any knowledge path runs
 | Fan-out & budgets | Parallel adapter calls, max results, latency caps |
 | Cache | More aggressive SERP caching on **Fast** |
 | Web fetch depth | **Fast**, **Evidence-first** and **Local-first** = search snippets only; **Balanced** / **Thorough** = read up to two / three result pages, the best-matching first |
-| Ordering hints | **Local-first** prefers local connectors; **Evidence-first** favors citation quality |
+| Ordering hints | **Local-first** prefers local connectors; in **My knowledge** presets, **Evidence-first** ranks papers with a DOI or peer review higher |
 
 **Profiles:** **Fast**, **Balanced**, **Thorough**, **Evidence-first**, **Local-first**.
 
@@ -52,6 +52,8 @@ Open **Settings → Knowledge → Retrieval profile**. The Conversations tools p
 **Relevance reranker for knowledge sources** (on the **Search quality** card) scores web and knowledge sources, Library passages and saved memories against your question with a small local model, so off-topic results can be dropped. English questions use one model (~87 MB). Questions in other languages use a multilingual model (~136 MB), which downloads by itself the first time such a question is asked, or from **Download multilingual reranker**; until it is ready, those questions are ranked as before. Both run on your device; nothing leaves it.
 
 On the web, when no result matches well enough but some come close, **Balanced** and **Thorough** read the closest results' pages. They use a page only if part of it answers your question and it mentions the specific names you asked about, such as a product model. **Fast** never reads pages.
+
+On **Evidence**, an English question is also scored by its topic: the question without the words that only say how it's asked, with any acronym spelled out as the papers spell it. A paper is kept if either score is high enough, so a long question no longer loses papers that answer it only because its full wording scores them low. A paper kept on the topic alone must mention the uncommon words and names in your question.
 
 ## Library Pro depth (Pro license)
 
