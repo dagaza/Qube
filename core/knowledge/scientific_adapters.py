@@ -5,6 +5,7 @@ from __future__ import annotations
 from core.knowledge.adapters.arxiv_api import ADAPTER_ID as ARXIV_ID
 from core.knowledge.adapters.biorxiv import ADAPTER_ID as BIORXIV_ID
 from core.knowledge.adapters.crossref import ADAPTER_ID as CROSSREF_ID
+from core.knowledge.adapters.europe_pmc import ADAPTER_ID as EUROPE_PMC_ID
 from core.knowledge.adapters.inspire_hep import ADAPTER_ID as INSPIRE_HEP_ID
 from core.knowledge.adapters.openalex import ADAPTER_ID as OPENALEX_ID
 from core.knowledge.adapters.pubchem import ADAPTER_ID as PUBCHEM_ID
@@ -13,6 +14,7 @@ from core.knowledge.scientific_discipline import (
     SCIENTIFIC_DISCIPLINE_BIOMEDICAL,
     SCIENTIFIC_DISCIPLINE_BIOLOGY,
     SCIENTIFIC_DISCIPLINE_CHEMISTRY,
+    SCIENTIFIC_DISCIPLINE_MEDICINE,
     SCIENTIFIC_DISCIPLINE_POLITICAL_SCIENCE,
     SCIENTIFIC_DISCIPLINE_PHYSICS,
     SCIENTIFIC_DISCIPLINE_PSYCHOLOGY,
@@ -41,6 +43,19 @@ _PUBMED_ELIGIBLE = frozenset(
     }
 )
 
+# Plan S53 (D135). OpenAlex and Crossref find nearly every relevant row on S49's
+# long and short questions, whatever the discipline, so every route searches
+# both, except the biomedical route: there Crossref brought rows on the asked
+# facet that name no invented subject, and an abstain case kept them (V205,
+# V206). PubMed and OpenAlex are that route's broad indexes.
+BROAD_INDEXES: tuple[str, ...] = (OPENALEX_ID, CROSSREF_ID)
+_NO_BROAD_INDEXES = frozenset({SCIENTIFIC_DISCIPLINE_BIOMEDICAL, SCIENTIFIC_DISCIPLINE_MEDICINE})
+# Europe PMC answered in a median of about 20 s on three capture days, past
+# every profile's wait, and its late calls count against its host's circuit
+# breaker (V207). No route searches it first; a composer or preset that names
+# it still does (``resolve_service_adapters``).
+FIRST_SEARCH_EXCLUDED = frozenset({EUROPE_PMC_ID})
+
 
 def discipline_ordered_adapters(
     enabled: tuple[str, ...],
@@ -63,7 +78,12 @@ def discipline_ordered_adapters(
     pool = enabled
     if disc not in _PUBMED_ELIGIBLE:
         pool = tuple(aid for aid in enabled if aid != PUBMED_ID)
+    return _finish_route(_discipline_route(pool, disc, preferred), pool, disc)
 
+
+def _discipline_route(
+    pool: tuple[str, ...], disc: str, preferred: tuple[str, ...]
+) -> tuple[str, ...]:
     ordered = [aid for aid in preferred if aid in pool]
     if ordered:
         return tuple(ordered)
@@ -84,6 +104,18 @@ def discipline_ordered_adapters(
     if disc == SCIENTIFIC_DISCIPLINE_PHYSICS:
         return _fallback_from_enabled(pool, _PHYSICS_ADAPTERS)
     return _fallback_from_enabled(pool, _SCHOLARLY_ADAPTERS)
+
+
+def _finish_route(route: tuple[str, ...], pool: tuple[str, ...], disc: str) -> tuple[str, ...]:
+    """S53 (D135): the broad indexes added at the end, Europe PMC left out.
+
+    Only enabled sources are added. A route left with no source once Europe PMC
+    is out keeps it: the user enabled nothing else.
+    """
+    out = [aid for aid in route if aid not in FIRST_SEARCH_EXCLUDED] or list(route)
+    if disc not in _NO_BROAD_INDEXES:
+        out += [aid for aid in BROAD_INDEXES if aid in pool and aid not in out]
+    return tuple(out)
 
 
 def apply_scientific_adapter_policy(
