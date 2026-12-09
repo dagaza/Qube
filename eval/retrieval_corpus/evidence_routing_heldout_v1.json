@@ -1,0 +1,248 @@
+{
+ "schema": "qube.evidence_routing_heldout.v1",
+ "created": "2026-12-09",
+ "description": "S56 (D138, D140): held-out questions for routing a web or plain-chat turn to Evidence. Synthetic, written and frozen before any routing prompt was tried on them. route = whether scholarly sources (Evidence) should answer it.",
+ "acceptance": "research caught >= 90 % (>= 11 of 12); others called research <= 10 % (<= 2 of 28)",
+ "cases": [
+  {
+   "id": "rs_melatonin_jetlag",
+   "kind": "research",
+   "route": true,
+   "prompt": "Does taking melatonin actually reduce jet lag after long eastward flights?"
+  },
+  {
+   "id": "rs_cbt_insomnia",
+   "kind": "research",
+   "route": true,
+   "prompt": "How effective is cognitive behavioural therapy for insomnia compared with sleeping pills over the long term?"
+  },
+  {
+   "id": "rs_screens_teen_sleep",
+   "kind": "research",
+   "route": true,
+   "prompt": "What does the research say about evening screen use and teenagers' sleep?"
+  },
+  {
+   "id": "rs_microplastics_water",
+   "kind": "research",
+   "route": true,
+   "prompt": "Is there good evidence that microplastics in drinking water harm human health?"
+  },
+  {
+   "id": "rs_four_day_week",
+   "kind": "research",
+   "route": true,
+   "prompt": "What have trials of the four-day work week found about productivity and burnout?"
+  },
+  {
+   "id": "rs_bilingual_dementia",
+   "kind": "research",
+   "route": true,
+   "prompt": "Do bilingual people really develop dementia later than people who speak one language?"
+  },
+  {
+   "id": "rs_vitamin_c_colds",
+   "kind": "research",
+   "route": true,
+   "prompt": "Does vitamin C shorten colds?"
+  },
+  {
+   "id": "rs_perovskite_outdoor",
+   "kind": "research",
+   "route": true,
+   "prompt": "How far has research got on making perovskite solar cells stable enough to last outdoors for years?"
+  },
+  {
+   "id": "rs_long_red_wine_heart",
+   "kind": "research",
+   "route": true,
+   "prompt": "I keep reading conflicting things about whether a glass of red wine a day is good for the heart or whether any amount of alcohol raises the risk; what do the most recent large studies actually conclude?"
+  },
+  {
+   "id": "rs_long_phonics",
+   "kind": "research",
+   "route": true,
+   "prompt": "Our school is debating whether to teach reading with systematic phonics or with a whole-language approach, and the parents' group is split; what does the evidence from classroom studies show about which works better for children who struggle?"
+  },
+  {
+   "id": "rs_long_yellowstone_wolves",
+   "kind": "research",
+   "route": true,
+   "prompt": "Since wolves were reintroduced to Yellowstone people say the rivers changed course and the whole ecosystem recovered, but I've also heard that story is exaggerated; what have ecologists actually measured about the wolves' effects?"
+  },
+  {
+   "id": "rs_long_minimum_wage",
+   "kind": "research",
+   "route": true,
+   "prompt": "Whenever the minimum wage goes up here, local businesses warn that jobs will disappear, while unions say it barely affects employment; what do economic studies of past increases find?"
+  },
+  {
+   "id": "web_passport_renewal",
+   "kind": "web",
+   "route": false,
+   "prompt": "How long does it take to renew a UK passport right now?"
+  },
+  {
+   "id": "web_train_strikes",
+   "kind": "web",
+   "route": false,
+   "prompt": "Are there any train strikes in France next week?"
+  },
+  {
+   "id": "web_laptop_editing",
+   "kind": "web",
+   "route": false,
+   "prompt": "Which is better for video editing under 1500 euros, a MacBook Air or a Dell XPS 14?"
+  },
+  {
+   "id": "web_vat_denmark",
+   "kind": "web",
+   "route": false,
+   "prompt": "What is the standard VAT rate in Denmark?"
+  },
+  {
+   "id": "web_festival_tickets",
+   "kind": "web",
+   "route": false,
+   "prompt": "When do tickets go on sale for next summer's Roskilde Festival?"
+  },
+  {
+   "id": "web_long_rental_deposit",
+   "kind": "web",
+   "route": false,
+   "prompt": "My landlord is keeping most of my deposit for normal wear and tear after a three-year tenancy in Berlin, and says that's allowed because I didn't repaint; what are my rights and what can I do about it?"
+  },
+  {
+   "id": "web_long_roaming_plan",
+   "kind": "web",
+   "route": false,
+   "prompt": "I travel between Spain and Portugal for work almost every week and my current mobile plan keeps charging me extra for data; which kinds of plans or eSIMs work best for someone in that situation?"
+  },
+  {
+   "id": "web_long_used_car",
+   "kind": "web",
+   "route": false,
+   "prompt": "I'm about to buy a used 2019 hatchback with 90,000 km from a private seller and the timing belt history is missing; what should I check before paying, and is it worth getting an inspection?"
+  },
+  {
+   "id": "web_mortgage_rates_nl",
+   "kind": "web",
+   "route": false,
+   "prompt": "What are typical 10-year fixed mortgage rates in the Netherlands this month?"
+  },
+  {
+   "id": "web_louvre_tuesday",
+   "kind": "web",
+   "route": false,
+   "prompt": "Is the Louvre open on Tuesdays?"
+  },
+  {
+   "id": "how_xlookup",
+   "kind": "how_to",
+   "route": false,
+   "prompt": "How do I use XLOOKUP to pull a price from another sheet in Excel?"
+  },
+  {
+   "id": "how_bike_chain",
+   "kind": "how_to",
+   "route": false,
+   "prompt": "How do I fix a bike chain that keeps slipping on the rear gears?"
+  },
+  {
+   "id": "how_git_undo",
+   "kind": "how_to",
+   "route": false,
+   "prompt": "How can I undo my last git commit but keep the changes?"
+  },
+  {
+   "id": "how_bathroom_mould",
+   "kind": "how_to",
+   "route": false,
+   "prompt": "What's the best way to get rid of black mould on bathroom silicone?"
+  },
+  {
+   "id": "how_long_tv_buffering",
+   "kind": "how_to",
+   "route": false,
+   "prompt": "Every evening around eight my smart TV starts buffering even though the speed test on my phone looks fine and nobody else is streaming; what settings on the router or TV should I try changing first?"
+  },
+  {
+   "id": "how_bread_rise",
+   "kind": "how_to",
+   "route": false,
+   "prompt": "Why didn't my bread rise, and what can I do next time?"
+  },
+  {
+   "id": "tb_leap_years",
+   "kind": "textbook",
+   "route": false,
+   "prompt": "Why do we have leap years?"
+  },
+  {
+   "id": "tb_pythagoras",
+   "kind": "textbook",
+   "route": false,
+   "prompt": "What is the Pythagorean theorem?"
+  },
+  {
+   "id": "tb_weather_climate",
+   "kind": "textbook",
+   "route": false,
+   "prompt": "What's the difference between weather and climate?"
+  },
+  {
+   "id": "tb_rainbows",
+   "kind": "textbook",
+   "route": false,
+   "prompt": "How do rainbows form?"
+  },
+  {
+   "id": "task_limerick",
+   "kind": "task",
+   "route": false,
+   "prompt": "Write a limerick about a cat who hates Mondays."
+  },
+  {
+   "id": "task_sql_fix",
+   "kind": "task",
+   "route": false,
+   "prompt": "Fix this query: SELECT name, FROM users WHERE age > 30"
+  },
+  {
+   "id": "task_email_day_off",
+   "kind": "task",
+   "route": false,
+   "prompt": "Draft a polite email asking my manager for Friday off."
+  },
+  {
+   "id": "task_translate",
+   "kind": "task",
+   "route": false,
+   "prompt": "Translate 'Where is the train station?' into German."
+  },
+  {
+   "id": "frag_thanks",
+   "kind": "fragment",
+   "route": false,
+   "prompt": "Thanks, that's really helpful!"
+  },
+  {
+   "id": "frag_shorter",
+   "kind": "fragment",
+   "route": false,
+   "prompt": "Can you make that shorter?"
+  },
+  {
+   "id": "frag_why",
+   "kind": "fragment",
+   "route": false,
+   "prompt": "Why is that?"
+  },
+  {
+   "id": "frag_go_on",
+   "kind": "fragment",
+   "route": false,
+   "prompt": "Go on."
+  }
+ ]
+}
