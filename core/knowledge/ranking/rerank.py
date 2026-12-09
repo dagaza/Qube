@@ -499,18 +499,27 @@ def rerank_texts(
     texts: Sequence[str],
     *,
     calibration: str = CALIBRATION_SCIENTIFIC,
+    model: str | None = None,
 ) -> RerankResult | None:
     """Score ``texts`` against ``question``; ``None`` when unavailable or failed.
 
     ``calibration`` names the path whose map puts the multilingual model's
     scores on MiniLM-L-6's scale (``rerank_calibration``); MiniLM-L-6's own
     scores are returned as they are.
+
+    ``model`` (S52, V195) scores with that model and skips the language and
+    content checks: a caller that scores a keyword wording of a question
+    passes the model the question itself was routed to.
     """
     if not texts:
         return None
-    model, reason = _route(question)
-    if reason is not None or model is None:
-        return None
+    if model is not None:
+        if model not in (MODEL_ENGLISH, MODEL_MULTILINGUAL) or _model_unavailable(model) is not None:
+            return None
+    else:
+        model, reason = _route(question)
+        if reason is not None or model is None:
+            return None
     docs = [str(t or "") for t in texts]
     started = time.perf_counter()
     try:
@@ -552,17 +561,18 @@ def rerank_rows(
     text_chars: int = DEFAULT_TEXT_CHARS,
     max_rows: int = DEFAULT_MAX_ROWS,
     calibration: str = CALIBRATION_SCIENTIFIC,
+    model: str | None = None,
 ) -> RerankResult | None:
     """Score the first ``max_rows`` rows (input order). ``None`` when unavailable.
 
     ``len(result.scores) == min(len(rows), max_rows)``; rows past the cap are
-    not scored (callers treat them as unscored).
+    not scored (callers treat them as unscored). ``model`` as in ``rerank_texts``.
     """
     capped = [r for r in list(rows)[: max(0, int(max_rows))] if isinstance(r, dict)]
     if len(capped) != min(len(rows), max(0, int(max_rows))):
         return None
     texts = [rerank_row_text(r, text_chars=text_chars) for r in capped]
-    result = rerank_texts(question, texts, calibration=calibration)
+    result = rerank_texts(question, texts, calibration=calibration, model=model)
     if result is None:
         return None
     return RerankResult(
