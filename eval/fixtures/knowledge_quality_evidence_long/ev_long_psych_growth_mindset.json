@@ -44,6 +44,12 @@
       "crossref": "teacher influence days teaching students",
       "arxiv": "teacher influence days teaching students",
       "pubmed": "teacher influence days teaching students"
+    },
+    "second_production": {
+      "openalex": "Education, Achievement, and Giftedness days teaching students",
+      "crossref": "Education, Achievement, and Giftedness days teaching students",
+      "arxiv": "Education, Achievement, and Giftedness days teaching students",
+      "pubmed": "Education, Achievement, and Giftedness days teaching students"
     }
   },
   "routes": {
@@ -114,6 +120,23 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -140,6 +163,12 @@
       "crossref": 3985.3,
       "arxiv": 815.1,
       "pubmed": 1103.4
+    },
+    "second_production": {
+      "openalex": 1007.5,
+      "crossref": 3490.9,
+      "arxiv": 1007.1,
+      "pubmed": 320.5
     }
   },
   "gold_route_discipline": "psychology",
@@ -19853,6 +19882,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -19882,6 +19916,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -20002,6 +20041,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -20445,6 +20489,689 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Is Gifted Education a Bright Idea? Assessing the Impact of Gifted and Talented Programs on Achievement",
+      "snippet": "In this paper we determine how the receipt of gifted and talented (GT) services affects student outcomes. We identify the causal relationship by exploiting a discontinuity in eligibility requirements and find that for students on the margin there is no discernable impact on achievement even though peers improve substantially. We then use randomized lotteries to examine the impact of attending a GT magnet program relative to GT programs in other schools and find that, despite being exposed to higher quality teachers and peers that are one standard deviation higher achieving, only science achiev",
+      "full_text": "In this paper we determine how the receipt of gifted and talented (GT) services affects student outcomes. We identify the causal relationship by exploiting a discontinuity in eligibility requirements and find that for students on the margin there is no discernable impact on achievement even though peers improve substantially. We then use randomized lotteries to examine the impact of attending a GT magnet program relative to GT programs in other schools and find that, despite being exposed to higher quality teachers and peers that are one standard deviation higher achieving, only science achievement improves. We argue that these results are consistent with an invidious comparison model of peer effects offsetting other benefits. Evidence of large reductions in course grades and rank relative to peers in both regression discontinuity and lottery models are consistent with this explanation.",
+      "url": "https://openalex.org/W3123139664",
+      "_adapter": "openalex",
+      "authors": [
+        "Sa A. Bui",
+        "Steven G. Craig",
+        "Scott Andrew Imberman"
+      ],
+      "venue": "National Bureau of Economic Research",
+      "publication_date": "2011",
+      "doi": "10.3386/w17089",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "gifted education",
+        "gifted education programs",
+        "academic performance",
+        "peer effects",
+        "comparison model",
+        "magnet schools",
+        "school choice",
+        "lottery assignment",
+        "regression discontinuity design",
+        "science achievement",
+        "course grades",
+        "student ranking",
+        "School Choice and Performance",
+        "Education, Achievement, and Giftedness",
+        "Early Childhood Education and Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Agriculture Teacher Attitudes Regarding Gifted Education and Teaching Gifted Students in the Agriculture Classroom",
+      "snippet": "Agriculture teachers are responsible for a wide variety of students in their classrooms. It was unclear before this research how much preservice teacher instruction agriculture teachers were receiving to prepare them to teach students identified as gifted. This research aimed to measure teacher attitudes, characterization of gifted students, professional development needs, and related demographic information. Of the agriculture teachers who completed a traditional teacher preparation program, 54.50% felt that they were adequately prepared to meet the needs of gifted students in their classroom",
+      "full_text": "Agriculture teachers are responsible for a wide variety of students in their classrooms. It was unclear before this research how much preservice teacher instruction agriculture teachers were receiving to prepare them to teach students identified as gifted. This research aimed to measure teacher attitudes, characterization of gifted students, professional development needs, and related demographic information. Of the agriculture teachers who completed a traditional teacher preparation program, 54.50% felt that they were adequately prepared to meet the needs of gifted students in their classroom. Participants characterized gifted agriculture students as outstanding problem solvers, quick to memorize information, and excellent in science. They did not characterize this group of students as excellent entrepreneurs, very active in FFA, and excellent leaders. These characteristics have implications for how to work with this population of students, such as using problem-based learning and integrating more science content into the classroom. By analyzing results of the importance and ability needs assessment, professional development is needed in creating challenging classroom content, differentiating instruction, and teaching problem solving skills specifically to teach gifted students in their classrooms.",
+      "url": "https://openalex.org/W2997909466",
+      "_adapter": "openalex",
+      "authors": [
+        "Olivia Hile"
+      ],
+      "venue": "Digital Commons - USU (Utah State University)",
+      "publication_date": "2019",
+      "doi": "10.26076/1c40-44b7",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "gifted education",
+        "agriculture teachers",
+        "teacher attitudes",
+        "initial teacher education",
+        "gifted students",
+        "professional training needs",
+        "FFA",
+        "problem-based learning",
+        "differentiated instruction",
+        "problem-solving skills",
+        "science integration",
+        "Diverse Educational Innovations Studies",
+        "Education, Achievement, and Giftedness",
+        "Agricultural Extension and Farmer Empowerment"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Study of Achievement and Underachievement among Gifted, Potentially Gifted, and Average African-American Students.",
+      "snippet": "A Study of Achievement and Underachievement among Gifted, Potentially Gifted, and Average African-American Students.",
+      "full_text": null,
+      "url": "https://openalex.org/W188683235",
+      "_adapter": "openalex",
+      "authors": [
+        "Donna Y. Ford"
+      ],
+      "venue": null,
+      "publication_date": "1995",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gifted students",
+        "academic performance",
+        "underachievement",
+        "African American students",
+        "racial inequality in education",
+        "Education, Achievement, and Giftedness",
+        "School Choice and Performance",
+        "Critical Race Theory in Education"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Questioning Strategies for Teaching the Gifted",
+      "snippet": "In order to stimulate creative development among gifted students, the use of questioning techniques has proven to be a successful strategy for encouraging purposeful inquiry. Students need to learn to generate alternatives to solving real-world problems, and teachers can help them do this by regularly incorporating divergent questions in the classroom. Teachers can incorporate questions effectively by knowing the various purposes, types, and intended outcomes and by establishing a classroom climate that promotes active engagement, exploration, and inquiry to further student achievement. Learn ",
+      "full_text": "In order to stimulate creative development among gifted students, the use of questioning techniques has proven to be a successful strategy for encouraging purposeful inquiry. Students need to learn to generate alternatives to solving real-world problems, and teachers can help them do this by regularly incorporating divergent questions in the classroom. Teachers can incorporate questions effectively by knowing the various purposes, types, and intended outcomes and by establishing a classroom climate that promotes active engagement, exploration, and inquiry to further student achievement. Learn to generate classroom or small group discussions that challenge students to think critically and creatively. Elizabeth Shaunessy offers classroom-tested strategies for developing questions and activities that challenge students to think in new ways. Create a mutually respectful classroom climate and design appropriate questions to elicit higher level thinking from your students. This is one of the books in Prufrock Press' popular Practical Strategies Series in Gifted Education. This series offers a unique collection of tightly focused books that provide a concise, practical introduction to important topics concerning the education of gifted children. The guides offer a perfect beginner's introduction to key information about gifted and talented education. Educational Resource",
+      "url": "https://openalex.org/W2941578762",
+      "_adapter": "openalex",
+      "authors": [
+        "Elizabeth Shaunessy"
+      ],
+      "venue": "Digital Commons - University of South Florida (University of South Florida)",
+      "publication_date": "2005",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "questioning strategies",
+        "gifted students",
+        "divergent thinking",
+        "creativity development",
+        "higher-order thinking skills",
+        "classroom climate",
+        "small group discussion",
+        "critical thinking",
+        "inquiry-based learning",
+        "gifted education",
+        "Education, Achievement, and Giftedness",
+        "Education and Critical Thinking Development",
+        "Creativity in Education and Neuroscience"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teaching Mathematically Gifted Students in Israel: The State of the Art",
+      "snippet": "This paper summarizing the situation of teaching mathematics to the gifted elementary- and high school student in Israel. It surveys the various frames of learning: formal learning in the regular and in the gifted class, and the learning of math in the enrichment programs for the gifted – both in the Hebrew an in the Arab sectors. The second part of this paper summarizes all the existing non-formal programs – acceleration as well as enrichment – for the mathematically gifted child and adolescent. It includes descriptions of these programs, their target audience, the subject learnt in them and ",
+      "full_text": "This paper summarizing the situation of teaching mathematics to the gifted elementary- and high school student in Israel. It surveys the various frames of learning: formal learning in the regular and in the gifted class, and the learning of math in the enrichment programs for the gifted – both in the Hebrew an in the Arab sectors. The second part of this paper summarizes all the existing non-formal programs – acceleration as well as enrichment – for the mathematically gifted child and adolescent. It includes descriptions of these programs, their target audience, the subject learnt in them and the level of studying, the prerequisites – if any, and the contribution to the students In terms of contents as well as certificates or diplomas. The third part of the paper deals with the contradiction between the well-developed are of learning high level mathematics for gifted students on one side and the comparatively low achievements of Israeli best students in the International examinations- TIMSS and PISA – on the other.",
+      "url": "https://openalex.org/W2927985554",
+      "_adapter": "openalex",
+      "authors": [
+        "Hanna David"
+      ],
+      "venue": "Journal for the Education of Gifted Young Scientists",
+      "publication_date": "2019",
+      "doi": "10.17478/jegys.466451",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mathematically gifted students",
+        "gifted education",
+        "mathematics education",
+        "gifted classes",
+        "enrichment programs",
+        "acceleration",
+        "non-formal education",
+        "TIMSS",
+        "PISA",
+        "achievement gap",
+        "primary and secondary school students",
+        "Arab students",
+        "Education, Achievement, and Giftedness",
+        "Mathematics Education and Pedagogy",
+        "Mathematics Education and Teaching Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "“We Want to Be Educated!” A Thematic Analysis of Gifted Students’ Views on Education in Norway",
+      "snippet": "Norwegian educational policy focuses on inclusive, equivalent, and adapted education for all. We followed procedures for an inductive thematic approach to explore the educational experiences of seventeen gifted students (age twelve – fifteen). The inductive thematic analysis revealed three key themes: the educational system, the joy of learning, and problematic issues concerning school and learning. Our results are discussed in light of educational policy and Gagné’s Differentiated Model of Giftedness and Talent, and indicate that the Norwegian educational system does not meet these gifted stu",
+      "full_text": "Norwegian educational policy focuses on inclusive, equivalent, and adapted education for all. We followed procedures for an inductive thematic approach to explore the educational experiences of seventeen gifted students (age twelve – fifteen). The inductive thematic analysis revealed three key themes: the educational system, the joy of learning, and problematic issues concerning school and learning. Our results are discussed in light of educational policy and Gagné’s Differentiated Model of Giftedness and Talent, and indicate that the Norwegian educational system does not meet these gifted students’ needs at either the individual or systemic levels. This study is vital for gaining a better understanding of the Norwegian perspective as well as the wider Nordic setting.",
+      "url": "https://openalex.org/W3197796717",
+      "_adapter": "openalex",
+      "authors": [
+        "Astrid Knutsdatter Lenvik",
+        "Elisabeth Hesjedal",
+        "Lise Øen Jones"
+      ],
+      "venue": "Nordic Studies in Education",
+      "publication_date": "2021",
+      "doi": "10.23865/nse.v41.2621",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gifted students",
+        "gifted education",
+        "student perceptions",
+        "Norwegian education system",
+        "education policy",
+        "inclusive education",
+        "adapted education",
+        "joyful learning",
+        "giftedness",
+        "Nordic education",
+        "Education, Achievement, and Giftedness",
+        "School Choice and Performance",
+        "Learning Styles and Cognitive Differences"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Research On and Activities For Mathematically Gifted Students",
+      "snippet": "This Topical Survey offers a brief overview of the current state of research on and activities for mathematically gifted students around the world. This is of interest to a broad readership, including educational researchers, research mathematicians, mathematics teachers, teacher educators, curriculum designers, doctoral students, and other stakeholders. It first discusses research concerning the nature of mathematical giftedness, including theoretical frameworks and methodologies that are helpful in identifying and/or creating mathematically gifted students, which is described in this section",
+      "full_text": "This Topical Survey offers a brief overview of the current state of research on and activities for mathematically gifted students around the world. This is of interest to a broad readership, including educational researchers, research mathematicians, mathematics teachers, teacher educators, curriculum designers, doctoral students, and other stakeholders. It first discusses research concerning the nature of mathematical giftedness, including theoretical frameworks and methodologies that are helpful in identifying and/or creating mathematically gifted students, which is described in this section. It also focuses on research on and the development of mathematical talent and innovation in students, including connections between cognitive, social and affective aspects of mathematically gifted students. Exemplary teaching and learning practices, curricula and a variety of programs that contribute to the development of mathematical talent, gifts, and passion are described as well as the pedagogy and mathematics content suitable for educating pre-service and in-service teachers of mathematically gifted students. The final section provides a brief summary of the paper along with suggestions for the research, activities, and resources that should be available to support mathematically gifted students and their teachers, parents, and other stakeholders.",
+      "url": "https://openalex.org/W4302778179",
+      "_adapter": "openalex",
+      "authors": [
+        "Florence Mihaela Singer",
+        "Linda Jensen Sheffield",
+        "Viktor Freiman",
+        "Matthias Brandl"
+      ],
+      "venue": "ICME-13 topical surveys",
+      "publication_date": "2016",
+      "doi": "10.1007/978-3-319-39450-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mathematically gifted students",
+        "mathematical giftedness",
+        "gifted identification",
+        "talent development",
+        "mathematical innovation",
+        "teaching and learning practices",
+        "pre-service and in-service teacher education",
+        "mathematics pedagogy",
+        "Education, Achievement, and Giftedness",
+        "Mathematics Education and Pedagogy",
+        "Mathematics Education and Teaching Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Research On and Activities For Mathematically Gifted Students",
+      "snippet": "The aim of this Topical Survey is to give a brief overview of the current state of research on and activities for mathematically gifted students around the world, being of interest to educational researchers, research mathematicians, mathematics teachers, teacher educators, curriculum designers, doctoral students, and other stakeholders. The focal topics include empirical, theoretical and methodological issues related to the following themes: Nature of Mathematical Giftedness; Mathematical Promise in Students of Various Ages; Pedagogy and Programs that contribute to the development of mathemat",
+      "full_text": "The aim of this Topical Survey is to give a brief overview of the current state of research on and activities for mathematically gifted students around the world, being of interest to educational researchers, research mathematicians, mathematics teachers, teacher educators, curriculum designers, doctoral students, and other stakeholders. The focal topics include empirical, theoretical and methodological issues related to the following themes: Nature of Mathematical Giftedness; Mathematical Promise in Students of Various Ages; Pedagogy and Programs that contribute to the development of mathematical talent, gifts and passion; and Teacher Education. Current and historical research and suggestions for new research paths are included in each category.",
+      "url": "https://openalex.org/W2495816228",
+      "_adapter": "openalex",
+      "authors": [
+        "Florence Mihaela Singer",
+        "Linda Jensen Sheffield",
+        "Viktor Freiman",
+        "Matthias Brandl"
+      ],
+      "venue": "ICME-13 topical surveys",
+      "publication_date": "2016",
+      "doi": "10.1007/978-3-319-39450-3_1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mathematical giftedness",
+        "mathematically gifted students",
+        "gifted education programs",
+        "mathematics education research",
+        "Education, Achievement, and Giftedness",
+        "Mathematics Education and Pedagogy",
+        "Mathematics Education and Teaching Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Teaching quality and teaching practices on PISA 2012 Mathematics Achievement of Turkish Students",
+      "snippet": "The purpose of this research is to explore the relationship mathematics teaching qualification and teaching activities with mathematics scores of 8th grade Turkish students who participated in PISA (Program for International Student Assessment) 2012 using Hierarchical Linear Modeling. PISA 2012 mathematics literacy test and student questionnaire were used to collect data and these were obtained from the official website of PISA. In this study, random effects one-way ANOVA and random coefficient regression model were developed to analyze the data. The results of the research show that there are",
+      "full_text": "The purpose of this research is to explore the relationship mathematics teaching qualification and teaching activities with mathematics scores of 8th grade Turkish students who participated in PISA (Program for International Student Assessment) 2012 using Hierarchical Linear Modeling. PISA 2012 mathematics literacy test and student questionnaire were used to collect data and these were obtained from the official website of PISA. In this study, random effects one-way ANOVA and random coefficient regression model were developed to analyze the data. The results of the research show that there are significant differences in terms of mathematics literacy between schools. It also indicates that while the increase in the student-centered instructions within the context of classroom activities decreased students’ mathematics literacy scores, teachers’ frequency of activating cognitive processes and a good disciplined environment increased students’ mathematics literacy skill. The impacts of significant variables were discussed and implications for further research were provided.",
+      "url": "https://doi.org/10.21449/ijate.463409",
+      "_adapter": "crossref",
+      "authors": [
+        "Safiye Bilican Demir"
+      ],
+      "venue": "International Journal of Assessment Tools in Education",
+      "publication_date": "2018",
+      "doi": "10.21449/ijate.463409",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of Self-Teaching Strategy on Students’ Mathematics Achievement",
+      "snippet": "Effect of Self-Teaching Strategy on Students’ Mathematics Achievement",
+      "full_text": null,
+      "url": "https://doi.org/10.7176/jep/13-28-04",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Journal of Education and Practice",
+      "publication_date": "2022",
+      "doi": "10.7176/jep/13-28-04",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Meta-Analysis of the Effects of Realistic Mathematics Education-based Teaching on Mathematical Achievement of Students in Turkey",
+      "snippet": "The aim of the current study is to determine the effect of realistic mathematics education-based teaching on students' mathematics achievement. For this purpose, a meta-analysis method, which allows combining the results of a series of studies on a subject, was used in the study. A total of 40 scientific publications, 27 thesis and 13 articles, which are suitable for the research problem, were included in the sample of the study. The publications conducted on mathematics achievement in 2020 and earlier in Turkey were used in the study. Process effectiveness method of meta-analysis was employed",
+      "full_text": "The aim of the current study is to determine the effect of realistic mathematics education-based teaching on students' mathematics achievement. For this purpose, a meta-analysis method, which allows combining the results of a series of studies on a subject, was used in the study. A total of 40 scientific publications, 27 thesis and 13 articles, which are suitable for the research problem, were included in the sample of the study. The publications conducted on mathematics achievement in 2020 and earlier in Turkey were used in the study. Process effectiveness method of meta-analysis was employed in the analysis of data and Hedges’s g was used in the calculation of effect size of the study. In determination of the publication bias of the studies included in the meta-analysis, the funnel plot and Rosenthal’s Fail-Safe N-FSN statistics were examined together. In order to determine whether the distribution of the effect sizes is homogenous or not, the results of Q statistic were investigated. As a result, the effect sizes are homogeneously distributed. Therefore, fixed effect model was used. As stated in the fixed effects model, the overall effect size value is 0.760 with a 0.041 level of standard error. As a result of the study, the effect of teaching activities based on realistic mathematics education on mathematical achievement is at a positive medium level.",
+      "url": "https://doi.org/10.18009/jcer.844906",
+      "_adapter": "crossref",
+      "authors": [
+        "Sedat TURGUT"
+      ],
+      "venue": "Journal of Computer and Education Research",
+      "publication_date": "2021",
+      "doi": "10.18009/jcer.844906",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teaching skills, students' emotions, perceived control and academic achievement in university students: A SEM approach",
+      "snippet": "Teaching skills, students' emotions, perceived control and academic achievement in university students: A SEM approach",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.tate.2017.05.013",
+      "_adapter": "crossref",
+      "authors": [
+        "Adrià Muntaner-Mas",
+        "Josep Vidal-Conti",
+        "Albert Sesé",
+        "Pere Palou"
+      ],
+      "venue": "Teaching and Teacher Education",
+      "publication_date": "2017",
+      "doi": "10.1016/j.tate.2017.05.013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Elementary School Teachers' and Counselors’ Decisions on Referring Students for  Evaluation: The Impact of ADHD Traits, Achievement, and Giftedness",
+      "snippet": "<title>Abstract</title>\n        <p>The present study examined the effect of ADHD-related traits, academic-achievement level, and giftedness label on elementary school teachers’ and counselors’ referral recommendations for assessment. 532 teachers and counselors were presented with one of 12 vignettes describing a hypothetical pupil. Participants were asked to report the likelihood they would refer the pupil for ADHD diagnosis and address them during a high-level interdisciplinary school-team meeting (HISTM). High ADHD-related traits (effect size 0.359) and low academic-achievement (effect size",
+      "full_text": "<title>Abstract</title>\n        <p>The present study examined the effect of ADHD-related traits, academic-achievement level, and giftedness label on elementary school teachers’ and counselors’ referral recommendations for assessment. 532 teachers and counselors were presented with one of 12 vignettes describing a hypothetical pupil. Participants were asked to report the likelihood they would refer the pupil for ADHD diagnosis and address them during a high-level interdisciplinary school-team meeting (HISTM). High ADHD-related traits (effect size 0.359) and low academic-achievement (effect size 0.070) and their interaction were significantly related to higher likelihood of referral. Further analysis revealed that lower academic achievement was related to higher likelihood of referral only when ADHD-related traits were not indicated (p &lt; .005). Status of giftedness label was not found to be significant (p &gt; .05). These findings indicate that mainly ADHD-related traits and to a lesser degree low academic-achievement, influence teachers' decisions to refer pupils for ADHD diagnosis and address them in HISTM.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-4872808/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Avital Tamsut"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.21203/rs.3.rs-4872808/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Giftedness, Talent, Expertise, and Creative Achievement",
+      "snippet": "Giftedness, Talent, Expertise, and Creative Achievement",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/cbo9780511610455.006",
+      "_adapter": "crossref",
+      "authors": [
+        "John F. Feldhusen"
+      ],
+      "venue": "Conceptions of Giftedness",
+      "publication_date": "2005",
+      "doi": "10.1017/cbo9780511610455.006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Enrichment Programs on the Academic Achievement of Gifted and Talented Students",
+      "snippet": "Effects of Enrichment Programs on the Academic Achievement of Gifted and Talented Students",
+      "full_text": null,
+      "url": "https://doi.org/10.17478/jeysg.201429018",
+      "_adapter": "crossref",
+      "authors": [
+        "Suhail Mahmoud AL-ZOUBI"
+      ],
+      "venue": "Journal for the Education of the Young Scientist and Giftedness",
+      "publication_date": "2014",
+      "doi": "10.17478/jeysg.201429018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effects of Two Teaching Styles on College Students’ Achievement of Selected Physical Education Outcomes",
+      "snippet": "The purpose of this study was to investigate the influence of Mosston and Ashworth’s (1986) practice (Style B) and inclusion (Style E) styles of teaching or class composition on college students’ achievement of selected physical education outcomes. Achievement was measured by the use of a soccer-ball-juggle test and a written knowledge test. One hundred and twenty college students were pretested on the soccer-ball juggle. Students who scored in the upper and lower 25% were placed in a group labeled heterogeneous; students scoring in the middle 50% were placed in a group labeled homogeneous. Su",
+      "full_text": "The purpose of this study was to investigate the influence of Mosston and Ashworth’s (1986) practice (Style B) and inclusion (Style E) styles of teaching or class composition on college students’ achievement of selected physical education outcomes. Achievement was measured by the use of a soccer-ball-juggle test and a written knowledge test. One hundred and twenty college students were pretested on the soccer-ball juggle. Students who scored in the upper and lower 25% were placed in a group labeled heterogeneous; students scoring in the middle 50% were placed in a group labeled homogeneous. Subsequent to the pretest, a 30-minute lesson on soccer-ball juggling was provided to students by members of the college physical education staff using the assigned teaching style, followed by the posttest and the written knowledge test. All teaching was observed and coded by the researcher to determine teacher and student behavior. Results on soccer-ball juggling yielded significant gains between pretest and posttest for both styles; a retention test verified improvement was retained in both styles. No significant differences between teaching style or class composition were uncovered on the motor task. However, significant differences on the written knowledge test were revealed: Students in Style E produced higher scores than students in Style B.",
+      "url": "https://doi.org/10.1123/jtpe.10.2.153",
+      "_adapter": "crossref",
+      "authors": [
+        "Keith D. Beckett"
+      ],
+      "venue": "Journal of Teaching in Physical Education",
+      "publication_date": "1991",
+      "doi": "10.1123/jtpe.10.2.153",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Creating Experience value to build student satisfaction in higher education",
+      "snippet": "Higher education products or services received by students are experiential values. The purpose of this study is how to create the values of student experience so that student satisfaction arises. Higher education should now focus on students by creating strong ties with students and alumni. This research was conducted with a survey confirmatory approach. The survey was conducted at 32 universities in South Sumatra Province, Indonesia with a total sample of 357 students. The sampling technique used was stratified random sampling and data analysis using structural equation modeling (SEM) analys",
+      "full_text": "Higher education products or services received by students are experiential values. The purpose of this study is how to create the values of student experience so that student satisfaction arises. Higher education should now focus on students by creating strong ties with students and alumni. This research was conducted with a survey confirmatory approach. The survey was conducted at 32 universities in South Sumatra Province, Indonesia with a total sample of 357 students. The sampling technique used was stratified random sampling and data analysis using structural equation modeling (SEM) analysis. The results showed that the values of experience in HE were formed through increased cocreation in HE, where students were directly involved in various campus activities. High co-creation shows that there is a stronger attachment of students to HE and a higher value of student experience. Co-creation does not directly affect student satisfaction, but it does indirectly affect experience value. If the value of experience is higher, student satisfaction will also be higher.",
+      "url": "https://arxiv.org/abs/2006.09846v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Muji Gunarto",
+        "Ratih Hurriyati"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-13",
+      "doi": "10.31933/dijemss.v1i3.166",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.09846v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Are Educational Escape Rooms More Effective Than Traditional Lectures for Teaching Software Engineering? A Randomized Controlled Trial",
+      "snippet": "Contribution: This article analyzes the learning effectiveness of a virtual educational escape room for teaching software engineering and compares this activity with traditional teaching through a randomized controlled trial. Background: Educational escape rooms have been used across a wide variety of disciplines at all levels of education and they are becoming increasingly popular among teachers. Nevertheless, there is a clear general need for more robust empirical evidence on the learning effectiveness of these novel activities and, particularly, on their application in software engineering ",
+      "full_text": "Contribution: This article analyzes the learning effectiveness of a virtual educational escape room for teaching software engineering and compares this activity with traditional teaching through a randomized controlled trial. Background: Educational escape rooms have been used across a wide variety of disciplines at all levels of education and they are becoming increasingly popular among teachers. Nevertheless, there is a clear general need for more robust empirical evidence on the learning effectiveness of these novel activities and, particularly, on their application in software engineering education. Research Questions: Is game-based learning using educational escape rooms more effective than traditional lectures for teaching software engineering? What are the perceptions of software engineering students toward game-based learning using educational escape rooms? Methodology: The study presented in this article is a randomized controlled trial with a pre-and post-test design that was completed by a total of 326 software engineering students. The 164 students belonging to the experimental group learned software modeling by playing an educational escape room whereas the 162 students belonging to the control group learned the same subject matter through a traditional lecture. Findings: The results of the randomized controlled trial show that the students who learned software modeling through the educational escape room had very positive perceptions toward this activity, significantly increased their knowledge, and outperformed those students who learned through a traditional lecture in terms of knowledge acquisition.",
+      "url": "https://arxiv.org/abs/2407.12355v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Aldo Gordillo",
+        "Daniel López-Fernández"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-17",
+      "doi": "10.1109/TE.2024.3403913",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.12355v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Popular Science Writing Instruction on General Education Student Attitudes Towards Science: A Case Study in Astronomy",
+      "snippet": "For many students, introductory college science courses are often the only opportunity in their formal higher education to be exposed to science, shaping their view of the subject, their scientific literacy, and their attitudes towards their own ability in STEM. While science writing instruction has been demonstrated to impact attitudes and outlooks of STEM majors in their coursework, this instructional strategy has yet to be explored for non-majors. In this work, we investigate student attitudes towards STEM before and after taking a writing-intensive introductory astronomy course. We find th",
+      "full_text": "For many students, introductory college science courses are often the only opportunity in their formal higher education to be exposed to science, shaping their view of the subject, their scientific literacy, and their attitudes towards their own ability in STEM. While science writing instruction has been demonstrated to impact attitudes and outlooks of STEM majors in their coursework, this instructional strategy has yet to be explored for non-majors. In this work, we investigate student attitudes towards STEM before and after taking a writing-intensive introductory astronomy course. We find that students cite writing about science as beneficial to their learning, deepening their understanding of science topics and their perspective on science as a field and finding writing to be a \"bridge\" between STEM content and their focus on humanities in their majors. Students also report increased perceptions of their own ability and confidence in engaging with STEM across multiple metrics, leaving the course more prepared to be informed, engaged, and science literate citizens.",
+      "url": "https://arxiv.org/abs/2209.02852v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Briley L. Lewis",
+        "K. Supriya",
+        "Graham H. Read",
+        "Kaitlin L. Ingraham Dixie",
+        "Rachel Kennison",
+        "Anthony R. Friscia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-06",
+      "doi": "10.32374/AEJ.2023.3.1.049ra",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.02852v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cinema, Fermi Problems, & General Education",
+      "snippet": "During the past several years the authors have developed a new approach to the teaching of Physical Science, a general education course typically found in the curricula of nearly every college and university. This approach, called `Physics in Films', uses scenes from popular movies to illustrate physical principles and has excited student interest and improved student performance. The analyses of many of the scenes in `Physics in Films' are a direct application of Fermi calculations -- estimates and approximations designed to make solutions of complex and seemingly intractable problems underst",
+      "full_text": "During the past several years the authors have developed a new approach to the teaching of Physical Science, a general education course typically found in the curricula of nearly every college and university. This approach, called `Physics in Films', uses scenes from popular movies to illustrate physical principles and has excited student interest and improved student performance. The analyses of many of the scenes in `Physics in Films' are a direct application of Fermi calculations -- estimates and approximations designed to make solutions of complex and seemingly intractable problems understandable to the student non-specialist. The intent of this paper is to provide instructors with examples they can use to develop skill in recognizing Fermi problems and making Fermi calculations in their own courses.",
+      "url": "https://arxiv.org/abs/physics/0608058v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. J. Efthimiou",
+        "R. Llewellyn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-08-05",
+      "doi": "10.1088/0031-9120/42/3/003",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0608058v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A review of problem- and team-based methods for teaching statistics in Higher Education",
+      "snippet": "The teaching of statistics in higher education in the UK is still largely lecture-based. This is despite recommendations such as those given by the American Statistical Association's GAISE report that more emphasis should be placed on active learning strategies where students take more responsibility for their own learning. One possible model is that of collaborative learning, where students learn in groups through carefully crafted `problems', which has long been suggested as a strategy for teaching statistics. In this article, we review two specific approaches that fall under the collaborati",
+      "full_text": "The teaching of statistics in higher education in the UK is still largely lecture-based. This is despite recommendations such as those given by the American Statistical Association's GAISE report that more emphasis should be placed on active learning strategies where students take more responsibility for their own learning. One possible model is that of collaborative learning, where students learn in groups through carefully crafted `problems', which has long been suggested as a strategy for teaching statistics. In this article, we review two specific approaches that fall under the collaborative learning model: problem- and team-based learning. We consider the evidence for changing to this model of teaching in statistics, as well as give practical suggestions on how this could be implemented in typical statistics classes in Higher Education.",
+      "url": "https://arxiv.org/abs/1910.00256v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elinor Jones",
+        "Tom Palmer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-10-01",
+      "doi": "10.1093/teamat/hrab002",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1910.00256v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:18:07+0100",
@@ -20486,5 +21213,22 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:29:58Z"
+  },
+  "second_production": {
+    "query": "Education, Achievement, and Giftedness days teaching students",
+    "head": "Education, Achievement, and Giftedness",
+    "source": "term",
+    "facet": [
+      "days",
+      "teaching",
+      "students"
+    ],
+    "long_forms": {},
+    "term": "Education, Achievement, and Giftedness",
+    "candidates": [
+      "Education, Achievement, and Giftedness"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:30:36Z"
   }
 }

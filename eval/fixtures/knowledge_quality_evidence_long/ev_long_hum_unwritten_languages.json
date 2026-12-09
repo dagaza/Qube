@@ -39,6 +39,11 @@
       "openalex": "historical linguistics methodology written years ago",
       "crossref": "historical linguistics methodology written years ago",
       "arxiv": "historical linguistics methodology written years ago"
+    },
+    "second_production": {
+      "openalex": "historical linguistics methodology written years ago",
+      "crossref": "historical linguistics methodology written years ago",
+      "arxiv": "historical linguistics methodology written years ago"
     }
   },
   "routes": {
@@ -109,6 +114,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -131,6 +153,11 @@
       "openalex": 972.6,
       "crossref": 4062.0,
       "arxiv": 3809.2
+    },
+    "second_production": {
+      "openalex": 701.2,
+      "crossref": 4200.4,
+      "arxiv": 842.1
     }
   },
   "gold_route_discipline": "general_science",
@@ -2563,6 +2590,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -2598,6 +2630,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -2643,6 +2680,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -2683,6 +2725,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2716,6 +2763,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 4
         }
@@ -2753,6 +2805,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 5
         }
@@ -2793,6 +2850,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 6
         }
@@ -2836,6 +2898,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -2858,6 +2925,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 0
         }
@@ -2887,6 +2959,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -2909,6 +2986,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2
         }
@@ -2935,6 +3017,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2957,6 +3044,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 4
         }
@@ -2986,6 +3078,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3010,6 +3107,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -3032,6 +3134,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 7
         }
@@ -3063,6 +3170,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3091,6 +3203,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3117,6 +3234,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2
         }
@@ -3153,6 +3275,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3178,6 +3305,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -3207,6 +3339,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -3232,6 +3369,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -3261,6 +3403,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 7
         }
@@ -3314,5 +3461,32 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:31:14Z"
+  },
+  "second_production": {
+    "query": "historical linguistics methodology written years ago",
+    "head": "historical linguistics methodology",
+    "source": "term",
+    "facet": [
+      "written",
+      "years",
+      "ago"
+    ],
+    "long_forms": {},
+    "term": "historical linguistics methodology",
+    "candidates": [
+      "creolization",
+      "historical linguistics methodology",
+      "language contact",
+      "lexical borrowing",
+      "Linguistics and language evolution",
+      "Linguistics, Language Diversity, and Identity",
+      "Magyars",
+      "pidgins",
+      "Proto-Uralic",
+      "Turkic and Altaic Linguistics",
+      "Uralic languages"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:39Z"
   }
 }

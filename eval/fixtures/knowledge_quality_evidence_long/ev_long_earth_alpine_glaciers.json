@@ -54,6 +54,14 @@
       "ipcc": "glacier shrinkage fast twenty years ago end century",
       "copernicus_cds": "glacier shrinkage fast twenty years ago end century",
       "usgs": "glacier shrinkage fast twenty years ago end century"
+    },
+    "second_production": {
+      "openalex": "Alpine Convention fast twenty years ago end century",
+      "crossref": "Alpine Convention fast twenty years ago end century",
+      "arxiv": "Alpine Convention fast twenty years ago end century",
+      "ipcc": "Alpine Convention fast twenty years ago end century",
+      "copernicus_cds": "Alpine Convention fast twenty years ago end century",
+      "usgs": "Alpine Convention fast twenty years ago end century"
     }
   },
   "routes": {
@@ -132,6 +140,25 @@
         "usgs",
         "arxiv"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "ipcc",
+        "copernicus_cds",
+        "usgs",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -166,6 +193,14 @@
       "ipcc": 1260.9,
       "copernicus_cds": 1768.2,
       "usgs": 681.1
+    },
+    "second_production": {
+      "openalex": 785.9,
+      "crossref": 5323.4,
+      "arxiv": 692.7,
+      "ipcc": 1493.4,
+      "copernicus_cds": 2349.7,
+      "usgs": 673.3
     }
   },
   "gold_route_discipline": "earth_environment",
@@ -367,6 +402,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -407,6 +447,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2531,6 +2576,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2661,6 +2711,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -3178,6 +3233,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3205,6 +3265,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 1
         }
@@ -3265,6 +3330,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3296,6 +3366,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3325,6 +3400,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 4
         }
@@ -3384,6 +3464,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3422,6 +3507,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3548,6 +3638,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3580,6 +3675,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -3648,6 +3748,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3708,6 +3813,12 @@
           "query": "second",
           "adapter": "ipcc",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -3883,6 +3994,12 @@
           "adapter": "ipcc",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3911,6 +4028,12 @@
         },
         {
           "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "copernicus_cds",
           "rank": 1,
           "route_added": true
@@ -3945,6 +4068,12 @@
           "adapter": "copernicus_cds",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3976,6 +4105,12 @@
           "adapter": "copernicus_cds",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4004,6 +4139,12 @@
         },
         {
           "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "copernicus_cds",
           "rank": 4,
           "route_added": true
@@ -4367,6 +4508,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -4402,6 +4548,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -4457,6 +4608,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -4544,6 +4700,12 @@
           "adapter": "ipcc",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4622,6 +4784,12 @@
           "adapter": "ipcc",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4644,6 +4812,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "copernicus_cds",
           "rank": 0,
           "route_added": true
@@ -4672,6 +4846,12 @@
           "adapter": "copernicus_cds",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4694,6 +4874,518 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Poetics of Remote Transmission: Considering the Sublime in the Twenty-first Century",
+      "snippet": "Within a short space of time, the spread of the Internet has completely altered the world in which we live. In our high tech, real-time streaming society, Michel Foucault’s panopticon has been realised within the digital realm (Foucault [1975] 1991). It is easy to get lost in this frenetic, consumerist—and, at times, tyrannical— computerised environment. However, as film theorist Andrew Utterson has observed, the “webcam’s intermittent streams of visuals encourage in the spectator/user a distinct sense of reverie” (2003, 197). This reverie generates an alternative space, a place of imagination",
+      "full_text": "Within a short space of time, the spread of the Internet has completely altered the world in which we live. In our high tech, real-time streaming society, Michel Foucault’s panopticon has been realised within the digital realm (Foucault [1975] 1991). It is easy to get lost in this frenetic, consumerist—and, at times, tyrannical— computerised environment. However, as film theorist Andrew Utterson has observed, the “webcam’s intermittent streams of visuals encourage in the spectator/user a distinct sense of reverie” (2003, 197). This reverie generates an alternative space, a place of imagination where one may lose themselves, where new landscapes can be visited, and where endless horizons traversed (if only in a virtual manner). Informed by this concept, this doctoral research project explores the transportive capabilities of outdoor streaming webcams, not only in regard to vicarious travel but also in the manner that the spaces of the imagination and the virtual can overlap and interweave. Specifically, I have investigated the aesthetics of pixelated scenes in relation to the ‘sublime’, both as a multi-faceted, evolving, philosophical concept and as a visual, codified, art-historical trope. This research contends that the webcam belongs to the lineage of the panorama and other optical devices of the eighteenth and nineteenth centuries that enabled the viewer to escape into another world, relating it to our enduring desire to see beyond the horizon.",
+      "url": "https://openalex.org/W2782177643",
+      "_adapter": "openalex",
+      "authors": [
+        "Alannah Margaret Gunter"
+      ],
+      "venue": "Griffith Research Online",
+      "publication_date": "2016",
+      "doi": "10.25904/1912/1254",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sublime",
+        "webcam",
+        "panopticon",
+        "panorama",
+        "optical instruments",
+        "virtual space",
+        "imagination",
+        "horizon",
+        "Visual Culture and Art Theory",
+        "Art, Aesthetics, and Perception",
+        "Art, Technology, and Culture"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Climate change impacts on the Alpine ecosystem: an overview with focus on the soil",
+      "snippet": "The Alpine ecosystem is very sensitive to climatic changes, which have an influence on glaciers, snow, vegetation and soils. The aim of this review is to illustrate the effects of global change on the Alpine soil ecosystem, which is an optimal marker to record them. The manuscript enhances our understanding of the global change effect on the Alpine environment: on morphology, on ice, on vegetation and points out how the cycles of soil nutrients equilibrium have been changed with a direct effect on soils that support plant species. The changes in cryosphere, glacier reduction and periglacial en",
+      "full_text": "The Alpine ecosystem is very sensitive to climatic changes, which have an influence on glaciers, snow, vegetation and soils. The aim of this review is to illustrate the effects of global change on the Alpine soil ecosystem, which is an optimal marker to record them. The manuscript enhances our understanding of the global change effect on the Alpine environment: on morphology, on ice, on vegetation and points out how the cycles of soil nutrients equilibrium have been changed with a direct effect on soils that support plant species. The changes in cryosphere, glacier reduction and periglacial environment as glaciers retreat, decrease in the snow cover extent and earlier snowmelt, determine an effect on soils (on the structure, organic matter and humus forms, soil processes and soil types) from the top of the Alpine horizon to the bottom. The processes induced by climate change (such as erosion and tree line shifting) have a direct effect on water balance that can be observed on soil profile characters with an effect on upward migration, change in phenology, extensive losses of species. The equilibrium of the biogeochemical cycles has been changed and this has a direct effect on soils that support plant species.",
+      "url": "https://openalex.org/W2473742735",
+      "_adapter": "openalex",
+      "authors": [
+        "Silvia Chersich",
+        "Klement Rejšek",
+        "Valerie Vranová",
+        "Massimiliano Bordoni",
+        "Claudia Meisina"
+      ],
+      "venue": "Journal of Forest Science",
+      "publication_date": "2015",
+      "doi": "10.17221/47/2015-jfs",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "climate change impacts",
+        "alpine soils",
+        "soil ecosystems",
+        "glacier retreat",
+        "cryosphere",
+        "snow cover",
+        "periglacial environments",
+        "soil organic matter",
+        "soil structure",
+        "soil erosion",
+        "treeline shift",
+        "water balance",
+        "phenology",
+        "species extinction",
+        "biogeochemical cycles",
+        "vegetation change"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Changing resource uses, changing Alpine communities",
+      "snippet": "Local knowledge in the Alps about traditional crops and local varieties: Examples from Eastern Tyrol (Lienz district), Austria Bernard Pecqueur Territorial resources and sustainability: What does post-Fordism have to offer? Davide Pettenella Branding of natural products and the mountain regions Workshop 1.1 Valorisation of natural and cultural heritage for local development 1.2 How to better use and conserve the Alpine geoheritage resource?1.3 Alpine branding and mountain branding: Preliminary research and good practices in food and non-food mountain products 1.4The role of mountain cultural a",
+      "full_text": "Local knowledge in the Alps about traditional crops and local varieties: Examples from Eastern Tyrol (Lienz district), Austria Bernard Pecqueur Territorial resources and sustainability: What does post-Fordism have to offer? Davide Pettenella Branding of natural products and the mountain regions Workshop 1.1 Valorisation of natural and cultural heritage for local development 1.2 How to better use and conserve the Alpine geoheritage resource?1.3 Alpine branding and mountain branding: Preliminary research and good practices in food and non-food mountain products 1.4The role of mountain cultural and landscape heritage in economic development and quality of life 1.5 Feeding the Alps: An intangible heritage and a cultural asset to be preserved 1.6 Walking and dreaming in \"minority\" Alpine valleys: Proposals for an emotional tourism before Expo 2015 and beyond (Emozion-Alpi) 1.7 Abstract not available --1.8The management of architectural heritage: The co-evolution of landscape and society in the contemporary Alps Session 2 The use of Alpine resources: From past to present Aleksander Panjek Natural resource use in the Alps: A historical perspective Valentina Porcellana Changing resource uses, changing Alpine communities Andreas Rigling Future paths of Alpine regions: Lessons from the Mountland-Project Workshop 2.1 Small ski resorts: Conditions for remaining competitive in a mature market 2.2 Natural assets in the Alps: Social and environmental sustainability of communities of the past 2.3 Social diversity and resilience in Alpine regions 2.4 The recorded state and fate of Alpine glaciers in the archives of the Alpine Clubs 2.5 Water in Valle Camonica: The Oglio River from the Middle Ages to the present 2.6 Abstract not available --2.7 Unique tradition, possible modernity Session 3 Governance of Alpine Resources Stéphane Nahrath Institutional Resource Regimes: A new approach for a more sustainable management of Alpine resources Mojca Golobic Participation: Do we still have to talk about it -and why? Stefan Marzelli Regional governance of Alpine environmental resources -perspectives and a capitalisation approach for sustainable spatial development projects Workshop 3.1 Drawing on mountain policy experiences in the Alps: How to shape common strategies?3.2 Learning lessons the easy way -improving access to and transferring project results in the Alpine Space: Experiences from the WIKIAlps project Contents 3.3 Alpine added value in resource management and environmental governance 3.4 Good governance and the role of public participation in the Alpine Region 3.5 Energy efficiency in Alpine communities 3.6 New approaches and perspectives for managing hydrogeological risks and soil erosion in mountain areas Session 4 The use of Alpine resources from present to future Stefan Lauber AlpFUTUR -Prospects for Alpine summer farming Arne Arnberger Alpine landscapes as resources for human health and well-being: Research results and potentials for sustainable development",
+      "url": "https://openalex.org/W2460120651",
+      "_adapter": "openalex",
+      "authors": [
+        "Valentina Porcellana",
+        "Fassio Giulia",
+        "Roberta Clara Zanini",
+        "Pier Paolo Viazzo"
+      ],
+      "venue": "Institutional Research Information System University of Turin (University of Turin)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "alpine communities",
+        "resource utilization (natural resources)",
+        "local knowledge",
+        "traditional crops",
+        "post-Fordism",
+        "natural heritage",
+        "cultural heritage",
+        "intangible cultural heritage",
+        "mountain tourism",
+        "architectural heritage",
+        "landscape heritage",
+        "glaciers",
+        "Oglio River",
+        "water management",
+        "mountain policy",
+        "citizen participation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twenty-Five Years of Progress in Sea Floor Mapping by Satellite Altimetry",
+      "snippet": "Although ships equipped with deep-water multi-beam echo-sounding (MBES) swath mapping systems and satellite (GPS) navigation have been around for the last 25 years, they rarely collect data in unexplored ocean areas. The most accurate and detailed sea floor sounding data are mostly confined to shallow coastal areas around developed countries, and a few deepwater areas that have been the focus of particular efforts (such as the search for the missing Malasia Airlines flight MH370 aircraft). Almost all the global ocean floor area lies more than a few hundred kilometers from the nearest GPS-navig",
+      "full_text": "Although ships equipped with deep-water multi-beam echo-sounding (MBES) swath mapping systems and satellite (GPS) navigation have been around for the last 25 years, they rarely collect data in unexplored ocean areas. The most accurate and detailed sea floor sounding data are mostly confined to shallow coastal areas around developed countries, and a few deepwater areas that have been the focus of particular efforts (such as the search for the missing Malasia Airlines flight MH370 aircraft). Almost all the global ocean floor area lies more than a few hundred kilometers from the nearest GPS-navigated MBES data, and global ocean floor depth models must rely on older, low-tech single-wide-beam echo soundings recorded on analog scrolls and often positioned with only celestial navigation (most of the available data in the remote oceans was collected prior to 1965). If the ocean floor area is divided into squares one nautical mile (1.85 km) on a side, and all data, both GPS-MBES and old, low-tech data, are combined, only 8 percent of squares have any data at all. For this reason, global ocean floor mapping relies on satellite altimetry to guide the interpolation of gaps in unmapped areas. The largest variations in sea surface topography are time-invariant and exhibit geoid height anomalies produced by the Earth's gravity field. At high wavenumber (full wavelengths approximately 10 to 160 km) these anomalies are usually correlated with sea floor topography, but can also arise from sub-seafloor tectonic structure buried beneath seafloor sediment. Resolving anomalies at this scale requires satellite altimeter profiles of sea surface height along a dense network of ground tracks, so that the inter-track spacing adequately samples scales as short as 5 km or less. The first altimeter mission to yield a dense network of tracks was the European Space Agency's ERS-1 mission, completed in March of 1995. Marine gravity maps made from these data were exhibited at the Spring 1995 Americal Geophysical Union meeting, and this may have prompted the U.S. Navy to release the Geosat dense track data, collected in 1985-86 but classified Secret until July 1995. Some southern ocean Geosat data had been previously released in 1990 and 1992, allowing algorithm development for bathymetric estimation from dense track altimetry. After the 1990s there was a long period with no new dense-track altimetry, and so seafloor mapping made incremental improvements as geodesists learned to improve the along-track resolution at high wavenumber using specialized retrackers and high-data-rate filters designed to extract the seafloor topography signal. With CryoSat-2 in a long-repeat orbit since 2010, and the Jason-1, Jason-2, and SARAL/AltiKa missions also going into dense-track orbits at the end of their primary missions, there is now a rennaissance in seafloor mapping. Efforts are underway to see how many previously uncharted seamounts may be found, and how much resolution may be squeezed out of the newer mission data.",
+      "url": "https://openalex.org/W3158972447",
+      "_adapter": "openalex",
+      "authors": [
+        "Walter H. F. Smith",
+        "David T. Sandwell",
+        "Karen M. Marks",
+        "Ole Andersen"
+      ],
+      "venue": "Technical University of Denmark, DTU Orbit (Technical University of Denmark, DTU)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "seafloor mapping",
+        "satellite altimetry",
+        "bathymetry",
+        "marine gravity",
+        "Geosat",
+        "ERS-1",
+        "GPS navigation",
+        "multibeam echo sounding",
+        "bathymetric interpolation",
+        "sea surface height",
+        "gravity field",
+        "Southern Ocean",
+        "Geophysics and Gravity Measurements",
+        "Underwater Acoustics Research",
+        "Oceanographic and Atmospheric Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alpine Resources - Use, valorisation and management from local to macro-regional scale",
+      "snippet": "Now in its eleventh edition, ForumAlpinum 2014, a biennial international scientific conference, focused its debate on the use, development and management of Alpine resources at local and macro-regional levels. The background to the discussion was the creation of a macro-regional strategy that meets the challenge of the future management of such resources. ForumAlpinum 2014 provided a platform for dialogue between the worlds of politics and science through the participation of policy-makers from the Alpine Countries and regions, who debated prospects for the integration of policies relating to ",
+      "full_text": "Now in its eleventh edition, ForumAlpinum 2014, a biennial international scientific conference, focused its debate on the use, development and management of Alpine resources at local and macro-regional levels. The background to the discussion was the creation of a macro-regional strategy that meets the challenge of the future management of such resources. ForumAlpinum 2014 provided a platform for dialogue between the worlds of politics and science through the participation of policy-makers from the Alpine Countries and regions, who debated prospects for the integration of policies relating to Alpine resources.",
+      "url": "https://openalex.org/W4249612964",
+      "_adapter": "openalex",
+      "authors": [
+        "Giorgi Anna &#x2013",
+        "Borsdorf Axel &#x2013",
+        "Köck Günter &#x2013",
+        "Scheurer Thomas &#x2013",
+        "Adobati Fulvio &#x2013",
+        "Agnelli Guido &#x2013",
+        "Angelini Paolo &#x2013",
+        "Arnberger Arne&#x2013",
+        "Ballnus Florian &#x2013",
+        "Bischetti Gian Battista &#x2013",
+        "Bocchi Stefano &#x2013",
+        "Bolzoni Luciano &#x2013",
+        "Böni Rosa &#x2013",
+        "Philippe Bourdeau",
+        "Jean‐Jacques Brun",
+        "Busatta Maurizio &#x2013",
+        "Busin Cristina &#x2013",
+        "Castellazzi Aldo &#x2013",
+        "Cetara Luca &#x2013",
+        "Colombo Daniele &#x2013",
+        "Coratza Paola &#x2013",
+        "Corradini Giulia &#x2013",
+        "Corsi Stefano &#x2013",
+        "Cottini Andrea &#x2013",
+        "Dax Thomas &#x2013",
+        "Di Bella Elena &#x2013",
+        "Diolaiuti Guglielmina Adele &#x2013",
+        "Duglio Stefano",
+        "Eder Renate &#x2013",
+        "Eggenberger Peter &#x2013",
+        "Fassio Giulia &#x2013",
+        "Federici Maurizio &#x2013",
+        "Ferrario Viviana &#x2013",
+        "Ferrazzi Giovanni &#x2013",
+        "Fischer Andrea &#x2013",
+        "Freppaz Michele &#x2013",
+        "Galli Stefano Bruno &#x2013",
+        "Gasparotti Claudio &#x2013",
+        "Gloersen Erik &#x2013",
+        "Golobic Mojca &#x2013",
+        "Gretter Alessandro &#x2013",
+        "Herzog Felix",
+        "Robert Huber",
+        "Hurni Hans &#x2013",
+        "Kupper Patrick &#x2013",
+        "Lauber Stefan &#x2013",
+        "Lorenzetti Luigi &#x2013",
+        "Lozzia Giuseppe Carlo &#x2013",
+        "Macchiavelli Andrea &#x2013",
+        "Machold Ingrid &#x2013",
+        "Maino Federica &#x2013",
+        "Marchetti Marco &#x2013",
+        "Marelli Beatrice &#x2013",
+        "Marzelli Stefan &#x2013",
+        "Mattiucci Cristina &#x2013",
+        "Meazza Renata &#x2013",
+        "Nahrath Stéphane &#x2013",
+        "Panjek Aleksander &#x2013",
+        "Anthony Patt",
+        "Pecci Massimo &#x2013",
+        "Pecher Caroline &#x2013",
+        "Bernard Pecqueur",
+        "Petitta Marcello &#x2013",
+        "Pettenella Davide &#x2013",
+        "Pfefferkorn Wolfgang &#x2013",
+        "Pietta Antonella &#x2013",
+        "Porcellana Valentina &#x2013",
+        "Raja Raffaele &#x2013",
+        "Regolini Géraldine &#x2013",
+        "Emmanuel Reynard",
+        "Andreas Rigling",
+        "Ruoss Engelbert &#x2013",
+        "Salletmaier Christian &#x2013",
+        "Scolozzi Rocco &#x2013",
+        "Seidl Irmi &#x2013",
+        "Signaroli Simone &#x2013",
+        "Silveri Luana &#x2013",
+        "Staniscia Stefania &#x2013",
+        "Stare Eva &#x2013",
+        "Strobl Margit &#x2013",
+        "Udovc Andrej &#x2013",
+        "Urbanc Mimi &#x2013",
+        "Vaninetti Franesco",
+        "Viazzo Pier Paolo &#x2013",
+        "Vogl Christian R. &#x2013",
+        "Vogl-Lukasser Brigitte &#x2013",
+        "Vrevc Simona &#x2013",
+        "Vuillermoz Elisa Maria &#x2013",
+        "Zanini Roberta Clara &#x2013",
+        "Zecca Oreste"
+      ],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.1553/forumalpinum2014s1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "resource management",
+        "macro-regional strategies",
+        "local governance",
+        "policy integration",
+        "Alpine countries",
+        "natural resource use",
+        "science-policy dialogue",
+        "Ecology, Conservation, and Geographical Studies",
+        "Cross-Border Cooperation and Integration",
+        "Forest Management and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nineteenth-Century Theatrical Adaptations of Nineteenth-Century Literature",
+      "snippet": "The theatre in the nineteenth century was a source of entertainment similar in popularity to today's film culture, but critics, of both that age and today, often look down on nineteenth-century theatre as lacking in aesthetic merit. Just as many of the films now being produced in Hollywood are adapted from popular or classic literature, many theatrical productions in the early 1800s were based on popular literary works, and it is in that practice of adaptation that value in nineteenth-century theatre can be discerned. The abundance of theatrical adaptations during the nineteenth century expand",
+      "full_text": "The theatre in the nineteenth century was a source of entertainment similar in popularity to today's film culture, but critics, of both that age and today, often look down on nineteenth-century theatre as lacking in aesthetic merit. Just as many of the films now being produced in Hollywood are adapted from popular or classic literature, many theatrical productions in the early 1800s were based on popular literary works, and it is in that practice of adaptation that value in nineteenth-century theatre can be discerned. The abundance of theatrical adaptations during the nineteenth century expanded the arena in which the public could experience and interact with the great popular literature produced during the period. Additionally, theatrical adaptations afforded audiences the opportunity of considering how the medium of theatre functions artistically, since a story on stage is communicated differently than a story in print. Studying theatrical work as adaptation – especially when we focus on the manner in which the subject is communicated rather than on alterations in the subject itself – reminds us that the theatrical medium is not constituted of the same formal elements as literature and should not be judged according to the same criteria. The stage of the early nineteenth century, perhaps more than in any other age, was defined by its appeal to the sense of sight rather than by attempts to be literary by using literary devices on the stage. Instead, theatre of this age found ways of communicating the subject material of popular literature in an entirely new \"language\" system, with varying degrees of success. Considering adaptation as a process of translation from one aesthetic language to another reveals that some creative minds were more attuned to the unique aesthetic capabilities of each medium than others. Two case studies of theatrical adaptations produced in nineteenth-century England apply this model of adaptation while considering the unique stage conventions, expectations, and culture of the day. These analyses reveal differing degrees of sensitivity to the mode of communication in literature and theatre.",
+      "url": "https://openalex.org/W792376567",
+      "_adapter": "openalex",
+      "authors": [
+        "Kathryn Hartvigsen"
+      ],
+      "venue": "ScholarsArchive  (Brigham Young University)",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "stage adaptation",
+        "19th-century theatre",
+        "literary adaptation",
+        "popular literature",
+        "theatrical conventions",
+        "English theatre",
+        "nineteenth-century England",
+        "19th-century literature",
+        "Shakespeare, Adaptation, and Literary Criticism",
+        "Theatre and Performance Studies",
+        "Theater, Performance, and Music History"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Palaeolithic occupation of Britain 850,000 to 11,500 years ago",
+      "snippet": "The Palaeolithic occupation of Britain 850,000 to 11,500 years ago",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780429445521-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Paul Pettitt",
+        "Mark White"
+      ],
+      "venue": "The Archaeology of Britain",
+      "publication_date": "2025",
+      "doi": "10.4324/9780429445521-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "legli/GeoKur_UseCase1: v1.0.0",
+      "snippet": "No description provided.",
+      "full_text": "No description provided.",
+      "url": "https://zenodo.org/api/records/7380760",
+      "_adapter": "ipcc",
+      "authors": [
+        "Stefano Della Chiesa",
+        "legli"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-11-30",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.7380760",
+      "zenodo_id": "7380760",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "KST v1.0.2",
+      "snippet": "<p>Update the readme file with</p>",
+      "full_text": "<p>Update the readme file with</p>",
+      "url": "https://zenodo.org/api/records/7016217",
+      "_adapter": "ipcc",
+      "authors": [
+        "Stefano Della Chiesa"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-08-23",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.7016217",
+      "zenodo_id": "7016217",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "euracresearch/browser: v2.3.0",
+      "snippet": "What's Changed\n<ul>\n<li>go: upgrade dependencies <a href=\"https://github.com/euracresearch/browser/pull/46\">https://github.com/euracresearch/browser/pull/46</a></li>\n<li>internal/influx: add new maintenance parameters <a href=\"https://github.com/euracresearch/browser/pull/47\">https://github.com/euracresearch/browser/pull/47</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0\">https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0</a></p>",
+      "full_text": "What's Changed\n<ul>\n<li>go: upgrade dependencies <a href=\"https://github.com/euracresearch/browser/pull/46\">https://github.com/euracresearch/browser/pull/46</a></li>\n<li>internal/influx: add new maintenance parameters <a href=\"https://github.com/euracresearch/browser/pull/47\">https://github.com/euracresearch/browser/pull/47</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0\">https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0</a></p>",
+      "url": "https://zenodo.org/api/records/8012614",
+      "_adapter": "ipcc",
+      "authors": [
+        "Martin Palma",
+        "Giulio Genova",
+        "lucacattani-euracedu",
+        "Stefano Della Chiesa"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2023-06-07",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.8012614",
+      "zenodo_id": "8012614",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reference to an Unusual Case Occurring Twenty Years Ago:",
+      "snippet": "n/a",
+      "full_text": "n/a",
+      "url": "https://zenodo.org/api/records/2495289",
+      "_adapter": "ipcc",
+      "authors": [
+        "Benedict, Samuel R."
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "1915-01-01",
+      "document_type": "assessment_report",
+      "doi": "10.1097/00007611-191509010-00031",
+      "zenodo_id": "2495289",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "multi-origin-igcc-climate-change-indicators — Indicators of global climate change (IGCC) from 1750 to present",
+      "snippet": "This dataset provides annual updates of eleven headline indicators of the state of the climate system\nand of the human influence on it. The indicators combine several origins: emission inventories, in situ and satellite\nobservations (such as surface temperature, ocean heat content, sea level and sea surface temperature records),\nthe ERA5 reanalysis, and established statistical and model-based methods used to estimate radiative forcing,\nto attribute the observed warming to human activity and to derive the remaining carbon budget. The indicators follow the chain from cause to effect: greenhouse ",
+      "full_text": "This dataset provides annual updates of eleven headline indicators of the state of the climate system\nand of the human influence on it. The indicators combine several origins: emission inventories, in situ and satellite\nobservations (such as surface temperature, ocean heat content, sea level and sea surface temperature records),\nthe ERA5 reanalysis, and established statistical and model-based methods used to estimate radiative forcing,\nto attribute the observed warming to human activity and to derive the remaining carbon budget. The indicators follow the chain from cause to effect: greenhouse gas\nemissions, atmospheric greenhouse gas concentrations, effective radiative forcing, the Earth energy\nimbalance, observed global temperature, human-induced warming (temperature attribution), the remaining\ncarbon budget (CO2 budget), and a set of climatic impact-drivers comprising sea level rise, marine\nheatwaves, land temperature extremes and land precipitation. For each indicator, the dataset includes\nthe assessed synthesis and, where relevant, the individual input datasets and attribution methods on\nwhich it is based, so that both the headline values and the underlying estimates are available.\nThe dataset is the data record of the Indicators of Global Climate Change (IGCC) initiative, which each\nyear updates the key indicators assessed by the Intergovernmental Panel on Climate Change (IPCC) Sixth\nAssessment Report (AR6), bridging the gap between IPCC reporting cycles. It is aimed at policymakers,\nscientists and the public who need authoritative, traceable estimates of how far and how fast the\nclimate is changing, and of the human contribution to that change. It is intended to inform international\nclimate policy and is an assessment built on existing records rather than a primary climate observation record.\nThe indicators are produced with methods directly traceable to those of AR6. Most are annual time\nseries extending from the pre-industrial period or the start of the observational record to the latest\ncomplete year; temperature and sea level indicators are expressed as anomalies relative to clearly\nstated baseline periods, and uncertainty is provided either as percentile ranges or as explicit\nuncertainty variables accompanying the central estimate.\nThe dataset complements other annual climate assessments, such as the World Meteorological Organization\n(WMO) State of the Global Climate, through the process-level estimates it provides: effective radiative\nforcing, attributed human-induced warming and the remaining carbon budget.\nThe indicators are produced by the IGCC author team, an international group of scientists including many\nIPCC authors, coordinated by the University of Leeds, and are updated annually following publication of\nthe peer-reviewed IGCC assessment.",
+      "url": "https://cds.climate.copernicus.eu/datasets/multi-origin-igcc-climate-change-indicators",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "multi-origin-igcc-climate-change-indicators",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second_production",
           "adapter": "copernicus_cds",
           "rank": 7,
           "route_added": true
@@ -4753,5 +5445,35 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:58Z"
+  },
+  "second_production": {
+    "query": "Alpine Convention fast twenty years ago end century",
+    "head": "Alpine Convention",
+    "source": "term",
+    "facet": [
+      "fast",
+      "twenty",
+      "years",
+      "ago",
+      "end",
+      "century"
+    ],
+    "long_forms": {},
+    "term": "Alpine Convention",
+    "candidates": [
+      "Alpine Convention",
+      "alpine water resources",
+      "Environmental and Sediment Control",
+      "Integrated Water Resources Management",
+      "mountainous terrain",
+      "snow and ice",
+      "Transboundary Water Resource Management",
+      "water balance",
+      "Water Framework Directive",
+      "water management",
+      "water resource protection"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:33Z"
   }
 }

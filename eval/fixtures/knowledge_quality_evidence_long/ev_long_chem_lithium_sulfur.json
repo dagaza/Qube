@@ -59,6 +59,15 @@
       "chemrxiv": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
       "pubmed": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
       "chembl": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds"
+    },
+    "second_production": {
+      "openalex": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "crossref": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "arxiv": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "pubchem": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "chembl": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "pubmed": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+      "chemrxiv": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds"
     }
   },
   "routes": {
@@ -141,6 +150,26 @@
         "openalex",
         "pubmed"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -179,6 +208,15 @@
       "chembl": 11907.8,
       "chemrxiv": 9455.7,
       "pubmed": 334.0
+    },
+    "second_production": {
+      "openalex": 895.9,
+      "crossref": 10495.6,
+      "arxiv": 840.3,
+      "pubchem": 9346.6,
+      "chembl": 5679.2,
+      "chemrxiv": 20326.9,
+      "pubmed": 338.9
     }
   },
   "adapters_skipped_no_key": {
@@ -192,6 +230,9 @@
       "epo_espacenet"
     ],
     "second": [
+      "epo_espacenet"
+    ],
+    "second_production": [
       "epo_espacenet"
     ]
   },
@@ -1199,6 +1240,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -2005,6 +2051,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -2526,6 +2577,12 @@
           "adapter": "chembl",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2570,6 +2627,12 @@
           "adapter": "chembl",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2611,6 +2674,12 @@
         },
         {
           "query": "second",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 2,
           "route_added": true
@@ -3069,6 +3138,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -3140,6 +3214,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -3180,6 +3259,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -3228,6 +3312,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3268,6 +3357,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -3305,6 +3399,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -3344,6 +3443,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -3384,6 +3488,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 6
         }
@@ -3431,6 +3540,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3456,6 +3570,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 0
         }
@@ -3485,6 +3604,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -3511,6 +3635,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -3533,6 +3662,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 3
         }
@@ -3562,6 +3696,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -3588,6 +3727,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -3610,6 +3754,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 6
         }
@@ -3643,6 +3792,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3670,6 +3824,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2
         }
@@ -3704,6 +3863,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -3732,6 +3896,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -3770,6 +3939,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3798,6 +3972,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "pubchem",
           "rank": 0,
           "route_added": true
@@ -3833,6 +4013,12 @@
           "adapter": "chembl",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3862,6 +4048,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 4,
           "route_added": true
@@ -3897,6 +4089,12 @@
           "adapter": "chembl",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3929,6 +4127,12 @@
           "adapter": "chembl",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3958,6 +4162,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 7,
           "route_added": true
@@ -4013,5 +4223,33 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:27:58Z"
+  },
+  "second_production": {
+    "query": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries quickly last hundreds",
+    "head": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+    "source": "term",
+    "facet": [
+      "quickly",
+      "last",
+      "hundreds"
+    ],
+    "long_forms": {},
+    "term": "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+    "candidates": [
+      "Lithium- and Sodium-Ion Battery Electrodes",
+      "battery safety",
+      "battery commercialization",
+      "Battery Modeling and Management",
+      "energy density",
+      "lithium dendrite growth",
+      "lithium metal anode",
+      "mechanical engineering applications",
+      "polysulfide shuttle effect",
+      "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+      "sulfur volume expansion",
+      "sustainable energy storage"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:28:39Z"
   }
 }

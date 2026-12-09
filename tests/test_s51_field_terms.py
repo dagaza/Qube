@@ -7,7 +7,10 @@ against the question, plus the topic's facet words. Nothing is wired into
 retrieval: ``tools/capture_knowledge_fixture.py --second-arm`` captures the
 search as arm ``second``. D132 adds a guard: no second search when a subject
 word the word list does not know is named by no first-pool row. The capture
-(2026-12-08) and its labels are pinned below. No test makes a live call.
+(2026-12-08) and its labels are pinned below, and so is the capture of the
+second search drawn from production's own first pool (arm
+``second_production``, 2026-12-09); D133 keeps the search out of production.
+No test makes a live call.
 """
 
 from __future__ import annotations
@@ -330,6 +333,105 @@ class S51CaptureTests(unittest.TestCase):
             "ev_long_hum_bronze_age_collapse": ["civilisations"],
             "sci_abstain_fictional_drug": ["zelvoraxine"],
         })
+
+
+def _production_fixtures() -> dict[str, dict]:
+    out = {}
+    for folder in FIXTURE_DIRS:
+        for path in sorted(folder.glob("*.json")):
+            fixture = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(fixture.get("second_production"), dict):
+                out[fixture["id"]] = fixture
+    return out
+
+
+def _merged_production(fixture: dict) -> dict:
+    """The second search's hits counted as production's first pool's (D132).
+
+    Each hit keeps its ``route_added`` flag, so the merged pool holds only the
+    rows of the sources production's route queries (V202).
+    """
+    fixture = copy.deepcopy(fixture)
+    for cand in fixture["candidates"]:
+        cand["retrieved"] = [dict(h, query="production") if h.get("query") == "second_production" else h
+                             for h in cand.get("retrieved") or []]
+    return fixture
+
+
+class S51ProductionCaptureTests(unittest.TestCase):
+    """The second search drawn from production's own first pool (2026-12-09, D132, D133):
+    the live capture, its blind labels and the merged pools (§6 S51, Progress)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fixtures = _production_fixtures()
+
+    def test_every_single_turn_scientific_fixture_has_a_record(self) -> None:
+        self.assertEqual(len(self.fixtures), 67)
+        self.assertEqual({f["second_production"]["first_pool"] for f in self.fixtures.values()}, {"production"})
+        queried = {k for k, f in self.fixtures.items() if f["second_production"].get("query")}
+        self.assertEqual(len(queried), 29)
+        self.assertEqual(sorted(k for k in queried if not k.startswith("ev_long_")), [
+            "kq_ace_hf_single", "s13_qt_standard_nist_csf", "s13_trial_dapa_hf", "s13_trial_emperor_reduced",
+            "sci_sts_scot",
+        ])
+        self.assertEqual([k for k in queried if self.fixtures[k].get("category") == "abstain"], [])
+        sources = [self.fixtures[k]["second_production"]["source"] for k in queried]
+        self.assertEqual((sources.count("acronym"), sources.count("term")), (7, 22))
+        self.assertEqual(self.fixtures["ev_long_med_lazy_eye_older"]["second_production"]["query"],
+                         "amblyopia work older children")
+        self.assertEqual(self.fixtures["kq_ace_hf_single"]["second_production"]["query"],
+                         "angiotensin-converting enzyme")
+
+    def test_calls_every_source_answered(self) -> None:
+        calls = sum(len((f.get("adapter_queries") or {}).get("second_production") or {})
+                    for f in self.fixtures.values())
+        self.assertEqual(calls, 169)
+        self.assertEqual([k for k, f in self.fixtures.items() if f["second_production"].get("unanswered")], [])
+        for fixture in self.fixtures.values():
+            query = fixture["second_production"].get("query")
+            for adapter, sent in ((fixture.get("adapter_queries") or {}).get("second_production") or {}).items():
+                self.assertEqual(sent, query, (fixture["id"], adapter))
+
+    def test_the_new_rows_are_labelled_blind(self) -> None:
+        labels = {"relevant": 0, "partial": 0, "irrelevant": 0}
+        for fixture in self.fixtures.values():
+            self.assertEqual(qe.validate_fixture(fixture), [], fixture["id"])
+            for cand in fixture["candidates"]:
+                hits = cand.get("retrieved") or []
+                if hits and all(h.get("query") == "second_production" for h in hits):
+                    labels[cand["label"]] += 1
+        self.assertEqual(labels, {"relevant": 11, "partial": 36, "irrelevant": 487})
+
+    def test_the_merged_pools_keep_productions_route(self) -> None:
+        before = after = 0
+        for key, fixture in self.fixtures.items():
+            if not key.startswith("ev_long_") or not fixture["second_production"].get("query"):
+                continue
+            first = qe.fixture_pool(fixture, query_mode="production", pool_mode="widened")
+            merged = qe.fixture_pool(_merged_production(fixture), query_mode="production", pool_mode="widened")
+            self.assertGreaterEqual(len(merged), len(first), key)
+            before += sum(1 for r in first if r.get("label") == "relevant")
+            after += sum(1 for r in merged if r.get("label") == "relevant")
+        self.assertEqual((before, after), (10, 23))
+        # Hits of sources only the other arms query stay out (V202): PubMed is not on
+        # production's route for the lazy-eye question, and its rows stay out of the pool.
+        lazy = self.fixtures["ev_long_med_lazy_eye_older"]
+        added = {h["adapter"] for c in lazy["candidates"] for h in c.get("retrieved") or []
+                 if h.get("query") == "second_production" and h.get("route_added")}
+        self.assertIn("pubmed", added)
+        merged_rows = qe.fixture_pool(_merged_production(lazy), query_mode="production", pool_mode="widened")
+        titles = {r.get("title") for r in merged_rows}
+        for cand in lazy["candidates"]:
+            hits = cand.get("retrieved") or []
+            if hits and all(h.get("query") == "second_production" and h.get("route_added") for h in hits):
+                self.assertNotIn(cand.get("title"), titles)
+
+    def test_third_party_e_mails_are_redacted(self) -> None:
+        for fixture in self.fixtures.values():
+            for cand in fixture["candidates"]:
+                for author in cand.get("authors") or []:
+                    self.assertNotRegex(str(author), r"@\s?[A-Za-z0-9-]+\.\s?[A-Za-z]", fixture["id"])
 
 
 ENABLED = (

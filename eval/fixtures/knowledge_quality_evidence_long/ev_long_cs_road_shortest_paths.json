@@ -3908,5 +3908,10 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:29:02Z"
+  },
+  "second_production": {
+    "query": null,
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:29:21Z"
   }
 }

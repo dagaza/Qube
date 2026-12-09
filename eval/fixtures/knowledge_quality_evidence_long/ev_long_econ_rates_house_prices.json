@@ -54,6 +54,14 @@
       "repec": "housing prices feed fixed",
       "world_bank": "housing prices feed fixed",
       "oecd": "housing prices feed fixed"
+    },
+    "second_production": {
+      "openalex": "housing prices feed fixed",
+      "crossref": "housing prices feed fixed",
+      "arxiv": "housing prices feed fixed",
+      "repec": "housing prices feed fixed",
+      "world_bank": "housing prices feed fixed",
+      "oecd": "housing prices feed fixed"
     }
   },
   "routes": {
@@ -129,6 +137,24 @@
         "oecd",
         "openalex"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -163,6 +189,14 @@
       "repec": 560.5,
       "world_bank": 350.5,
       "oecd": 693.8
+    },
+    "second_production": {
+      "openalex": 923.0,
+      "crossref": 2729.7,
+      "arxiv": 492.0,
+      "repec": 446.9,
+      "world_bank": 1060.5,
+      "oecd": 1155.5
     }
   },
   "gold_route_discipline": "economics",
@@ -571,6 +605,12 @@
         },
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 0,
           "route_added": true
@@ -2490,6 +2530,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3014,6 +3059,12 @@
           "adapter": "oecd",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3126,6 +3177,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3163,6 +3219,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -3204,6 +3265,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3242,6 +3308,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 3
         }
@@ -3289,6 +3360,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -3331,6 +3407,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3370,6 +3451,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 6
         }
@@ -3416,6 +3502,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3442,6 +3533,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3464,6 +3560,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 1
         }
@@ -3490,6 +3591,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2
         }
@@ -3519,6 +3625,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3541,6 +3652,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 4
         }
@@ -3567,6 +3683,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3591,6 +3712,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -3613,6 +3739,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 7
         }
@@ -3645,6 +3776,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -3672,6 +3808,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -3703,6 +3844,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3732,6 +3878,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3757,6 +3908,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -3788,6 +3944,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3817,6 +3978,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -3843,6 +4009,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 1,
           "route_added": true
@@ -3877,6 +4049,12 @@
           "adapter": "repec",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3904,6 +4082,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 3,
           "route_added": true
@@ -3938,6 +4122,12 @@
           "adapter": "repec",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3967,6 +4157,12 @@
           "adapter": "repec",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3991,6 +4187,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 6,
           "route_added": true
@@ -4024,6 +4226,12 @@
           "adapter": "repec",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4046,6 +4254,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 0,
           "route_added": true
@@ -4074,6 +4288,12 @@
           "adapter": "world_bank",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4096,6 +4316,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 2,
           "route_added": true
@@ -4124,6 +4350,12 @@
           "adapter": "world_bank",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4146,6 +4378,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 4,
           "route_added": true
@@ -4174,6 +4412,12 @@
           "adapter": "world_bank",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4196,6 +4440,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 6,
           "route_added": true
@@ -4224,6 +4474,12 @@
           "adapter": "world_bank",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4246,6 +4502,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 0,
           "route_added": true
@@ -4274,6 +4536,12 @@
           "adapter": "oecd",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4296,6 +4564,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 3,
           "route_added": true
@@ -4324,6 +4598,12 @@
           "adapter": "oecd",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4346,6 +4626,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 5,
           "route_added": true
@@ -4374,6 +4660,12 @@
           "adapter": "oecd",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4396,6 +4688,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 7,
           "route_added": true
@@ -4465,5 +4763,41 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:02Z"
+  },
+  "second_production": {
+    "query": "housing prices feed fixed",
+    "head": "housing prices",
+    "source": "term",
+    "facet": [
+      "feed",
+      "fixed"
+    ],
+    "long_forms": {},
+    "term": "housing prices",
+    "candidates": [
+      "Housing Market and Economics",
+      "housing prices",
+      "Monetary Policy and Economic Impact",
+      "consumption function",
+      "credit conditions",
+      "Economic Theory and Policy",
+      "financial stability",
+      "household balance sheets",
+      "household debt",
+      "housing demand",
+      "income prediction",
+      "monetary policy transmission",
+      "mortgage debt",
+      "South Africa",
+      "conforming loan limit",
+      "credit supply",
+      "Financial Markets and Investment Strategies",
+      "household financial vulnerability",
+      "housing finance",
+      "instrument construction",
+      "loan-to-value ratio"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:30:43Z"
   }
 }

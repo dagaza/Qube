@@ -44,6 +44,12 @@
       "crossref": "loneliness older media story time",
       "arxiv": "loneliness older media story time",
       "socarxiv": "loneliness older media story time"
+    },
+    "second_production": {
+      "openalex": "social exclusion older media story time",
+      "crossref": "social exclusion older media story time",
+      "arxiv": "social exclusion older media story time",
+      "socarxiv": "social exclusion older media story time"
     }
   },
   "routes": {
@@ -114,6 +120,23 @@
         "crossref",
         "socarxiv"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -140,6 +163,12 @@
       "crossref": 2790.8,
       "arxiv": 620.5,
       "socarxiv": 395.8
+    },
+    "second_production": {
+      "openalex": 796.1,
+      "crossref": 4764.6,
+      "arxiv": 821.5,
+      "socarxiv": 389.3
     }
   },
   "gold_route_discipline": "sociology",
@@ -19749,6 +19778,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -19874,6 +19908,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -19906,6 +19945,716 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Extremes of Otherness: Media Images of Social Exclusion",
+      "snippet": "This article explores mediated extremes of otherness, and the fluid relationships between different categories of deviant. It considers the role of popular media discourses as sites of ?inclusion and exclusion?, and conceptualises the demonisation of ?others? as existing along a spectrum of deviance. At one end of the spectrum are ?stigmatised others?; those less serious offenders who are portrayed as being of society but not in it. At the other end of the spectrum are ?absolute others?; the most serious offenders portrayed as being in society but not of it. While our analysis is informed by a",
+      "full_text": "This article explores mediated extremes of otherness, and the fluid relationships between different categories of deviant. It considers the role of popular media discourses as sites of ?inclusion and exclusion?, and conceptualises the demonisation of ?others? as existing along a spectrum of deviance. At one end of the spectrum are ?stigmatised others?; those less serious offenders who are portrayed as being of society but not in it. At the other end of the spectrum are ?absolute others?; the most serious offenders portrayed as being in society but not of it. While our analysis is informed by a range of classic theories and concepts, it seeks to refract existing research approaches through a lens which focuses on alternative aspects of the crime-media nexus. In particular, we aim to develop a more reflexive level of explanation by using psychoanalytic theory to problematise public fear of loathing, and propose that large sections of society may share more in common with certain categories of deviant than they care outwardly to acknowledge. We suggest that the repulsion expressed through the popular media to particular forms of offending facilitates the continued public denial of the fact that that those who commit crimes are not ?others?. They are ?us?, and are of our making.",
+      "url": "https://openalex.org/W252788813",
+      "_adapter": "openalex",
+      "authors": [
+        "Chris Greer",
+        "Yvonne Jewkes"
+      ],
+      "venue": "City Research Online (City University London)",
+      "publication_date": "2005",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "otherness",
+        "social exclusion",
+        "media representation of crime",
+        "deviance",
+        "stigmatization",
+        "demonization",
+        "psychoanalytic theory",
+        "media discourse",
+        "Crime, Deviance, and Social Control",
+        "Media Discourse and Social Analysis",
+        "Criminal Justice and Penology"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is social exclusion still important for older people",
+      "snippet": "The concept of social exclusion builds on the longstanding recognition of the relationship between material and non-material forms of disadvantage. Theoretically, the concept of social exclusion describes a detachment between the values and practices of the socially excluded and mainstream society, in part through the exclusionary practices of the socially included. While social exclusion for younger adults and children may revolve around the labour market, educational achievement and future potential, for older people the notion of social exclusion is grounded more in the preservation of inde",
+      "full_text": "The concept of social exclusion builds on the longstanding recognition of the relationship between material and non-material forms of disadvantage. Theoretically, the concept of social exclusion describes a detachment between the values and practices of the socially excluded and mainstream society, in part through the exclusionary practices of the socially included. While social exclusion for younger adults and children may revolve around the labour market, educational achievement and future potential, for older people the notion of social exclusion is grounded more in the preservation of independence and autonomy. Socially excluded older people are often those who are regarded as having lost their independence. Older people may be at risk of social exclusion because of (based on Philipson and Scharf, 2004): (i) age-related characteristics that are more likely to occur in later life, such as disability, low income and widowhood; (ii) cumulative disadvantage, where cohorts become more unequal over time due to, for instance, the impact of labour market experiences on pension outcomes; (iii) community characteristics (and the interaction with age and cohort characteristics) which make older people more vulnerable to changing conditions like population turnover, economic decline and crime, in their local areas; (iv) experience of age-based discrimination. In this report, we examine the concept of social exclusion among older people using data from the English Longitudinal Study of Ageing (ELSA). We adopt both a cross-sectional and longitudinal approach to analysing data collected in 2002 and 2008, building on earlier seminal work exploring social exclusion among older people by Barnes et al (2006). We recognise social exclusion as a multifaceted state, involving both material and non-material factors, and measure exclusion from the following domains: 1. Social Relationships; 2. Cultural Activities; 3. Civic Activities and Access to Information; 4. Local Amenities; 5. Decent Housing and Public Transport; 6. Common Consumer Goods; 7. Financial Products. We find that levels of social exclusion rose slightly between 2002 and 2008 among older people aged 50 and above. In 2002, 54.4 per cent were not excluded on any domain, reducing to 52.3 per cent in 2008. Between 2002 and 2008, becoming excluded from social relationships, civic activities and access to information, cultural activities, and local amenities was associated with a lower quality of life score; becoming excluded from social relationships and decent housing and public transport was associated with becoming lonelier between sweeps, while becoming excluded from social relationships was additionally associated with worsening self-perceived financial circumstances. These results suggest that the impact of being socially excluded influences outcomes reflecting both material and non-material circumstances.",
+      "url": "https://openalex.org/W2980326806",
+      "_adapter": "openalex",
+      "authors": [
+        "Dylan Kneale"
+      ],
+      "venue": "UCL Discovery (University College London)",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social exclusion",
+        "older adults",
+        "loneliness",
+        "quality of life",
+        "interpersonal relationships",
+        "citizen participation",
+        "cultural activities",
+        "local amenities",
+        "decent housing",
+        "public transport",
+        "age discrimination",
+        "cumulative disadvantage",
+        "English Longitudinal Study of Ageing",
+        "cohort change",
+        "health perception",
+        "widowhood"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Social Exclusion Against “Older Entrepreneurs” Be Managed?",
+      "snippet": "This paper investigates how sources of social exclusion and support emerge within an “older” entrepreneur's immediate environment, and how this affects the development of their small business. Based on 22 in-depth interviews in London, United Kingdom, we suggest how older entrepreneurs with different backgrounds are able to manage social exclusion, and identify four coping strategies—passive negotiation, active negotiation, modification, and avoidance. We argue that, if “older entrepreneurship” (people starting a business aged 50 or older) is to flourish, both entrepreneurs and support initiat",
+      "full_text": "This paper investigates how sources of social exclusion and support emerge within an “older” entrepreneur's immediate environment, and how this affects the development of their small business. Based on 22 in-depth interviews in London, United Kingdom, we suggest how older entrepreneurs with different backgrounds are able to manage social exclusion, and identify four coping strategies—passive negotiation, active negotiation, modification, and avoidance. We argue that, if “older entrepreneurship” (people starting a business aged 50 or older) is to flourish, both entrepreneurs and support initiatives need to become sensitive to the diversity of sources of discrimination and strategies to manage them.",
+      "url": "https://openalex.org/W2096874655",
+      "_adapter": "openalex",
+      "authors": [
+        "Ewald Kibler",
+        "Thomas Wainwright",
+        "Teemu Kautonen",
+        "Robert Andrew Blackburn"
+      ],
+      "venue": "Journal of Small Business Management",
+      "publication_date": "2015",
+      "doi": "10.1111/jsbm.12194",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "older entrepreneurs",
+        "social exclusion",
+        "coping strategies",
+        "small business development",
+        "age discrimination",
+        "social support",
+        "negotiation",
+        "modification",
+        "avoidance",
+        "Entrepreneurship Studies and Influences",
+        "Migration, Ethnicity, and Economy",
+        "Aging and Gerontology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Positioning young refugees in Australia: media discourse and social exclusion",
+      "snippet": "The aim of this article was to examine how media attention affects the social exclusion of young refugees negotiating their way towards settlement in Australia. Emerging stereotypes and prejudices against young male refugees require new ways of understanding the impact of global, national and local issues on their social exclusion. The article brings together the impact of (a) the global politicisation and backlash against refugees, (b) Australians negative perception of refugees and (c) the increased reporting of young African-Australian and Pasifika-Australians as the perpetrators of youth v",
+      "full_text": "The aim of this article was to examine how media attention affects the social exclusion of young refugees negotiating their way towards settlement in Australia. Emerging stereotypes and prejudices against young male refugees require new ways of understanding the impact of global, national and local issues on their social exclusion. The article brings together the impact of (a) the global politicisation and backlash against refugees, (b) Australians negative perception of refugees and (c) the increased reporting of young African-Australian and Pasifika-Australians as the perpetrators of youth violence. The article recognises the overlapping dimensions of social exclusion for young refugees and considers their ‘spatial’, ‘relational’ and ‘socio-political’ exclusion. The examination of media reporting of a landmark legal case of discrimination and racial profiling reveals a discourse of media attention that has perpetuated the social exclusion of a group of young African-Australian refugees living on a Melbourne public housing estate. The sensationalist and prejudicial media connection of the landmark legal case, youth violence and young African-Australians living on the Flemington Estate demonstrates the challenges young male refugees face in negotiating their settlement in Australia. This article makes a contribution to understanding the multi-dimensional nature of youth exclusion in contemporary times.",
+      "url": "https://openalex.org/W2735731324",
+      "_adapter": "openalex",
+      "authors": [
+        "Fiona MacDonald"
+      ],
+      "venue": "International Journal of Inclusive Education",
+      "publication_date": "2017",
+      "doi": "10.1080/13603116.2017.1350324",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "refugee youth",
+        "social exclusion",
+        "media discourse",
+        "media attention",
+        "stereotypes",
+        "prejudice",
+        "refugee settlement",
+        "youth violence",
+        "racial profiling",
+        "public housing estates",
+        "Migration, Refugees, and Integration",
+        "Education and experiences of immigrants and refugees",
+        "Migration and Exile Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unequal Ageing: The Untold Story of Exclusion in Old Age - Edited by Paul Cann and Malcolm Dean",
+      "snippet": "Unequal Ageing: The Untold Story of Exclusion in Old Age Edited by Paul Cann and Malcolm Dean Policy Press , Bristol , 2009 . ISBN 978-1847424112 ; price£17.99 (pbk ). There is a contradiction that advocates of better policies for older people have to deal with. On the one hand (as excellent chapters in this book by Thomas Scharf, Anna Coote and Sue Adams testify) many older people experience significant continuing poverty, poor housing and poor health. On the other hand the identification of the problems faced by older people is all too easily conflated into a view of an ageing society as pro",
+      "full_text": "Unequal Ageing: The Untold Story of Exclusion in Old Age Edited by Paul Cann and Malcolm Dean Policy Press , Bristol , 2009 . ISBN 978-1847424112 ; price£17.99 (pbk ). There is a contradiction that advocates of better policies for older people have to deal with. On the one hand (as excellent chapters in this book by Thomas Scharf, Anna Coote and Sue Adams testify) many older people experience significant continuing poverty, poor housing and poor health. On the other hand the identification of the problems faced by older people is all too easily conflated into a view of an ageing society as problematical for society, and therefore of the old as a dependent group who are a burden upon the young. This is something well brought out in two challenging chapters in this book, by Julia Neuberger called ‘What does it mean to be old?’ and by Bryan Appleyard entitled ‘A life worth living? Quality of life in older age’. Both of these essays attack negative stereotypes of older people, and Appleyard in particular challenges the ageism of media organizations and urges that ‘the market opportunities in the ageing consumer army’ (p. 139) should be recognized. At the same time he also attacks the idea of special niche provision: ‘OAP screening of movies that included tea and biscuits’ (p. 135). Central to the contradiction is the evidence that the inequalities in welfare that characterize the end of life are to a very large extent reflections of the inequalities throughout life. This is a central theme in Alan Walker's contribution to this book. Malcolm Dean, in his introductory essay, draws attention to the difference between the government's commitment to eradicate child poverty and its much weaker attention to poverty in old age. In the context of the contrast between the income level provided by Pension Credit and that provided by benefits for younger people, this is not altogether fair. However, the point is made that the strategy to reduce child poverty involves assumptions (however questionable in practice) that there are routes out of poverty. Old people who enter retirement in poverty generally only have one route out of it – premature death (relative to their better-off peers). It would not be practical or acceptable to argue that somehow the vast and increasing social inequalities before retirement should simply be swept away after it. In this respect it is unfortunate that this book does not have a chapter on social care (it is simply something discussed a little in the essays by the editors) since here the inequalities issue takes a particularly complex form: basic public services for the extremely disadvantaged but rationed by means tests so that some degree of equalization does occur, but takes the form of particular disadvantages for those with incomes just above the qualifying threshold. A rational approach to this problem is, however, not helped by Conservative policies that seem to be dominated by an overriding concern to protect inheritance of assets. Inasmuch as public policy seeks to eradicate the worst aspects of inequality in old age it tends to stereotype the old as a whole. Paul Cann's concluding chapter to this book appropriately emphasizes the case for a strategy to deal with inequalities in old age that emphasizes rights. But it is important also to recognize that in many respects the difficulties and indignities many people experience in later life are a reflection of dominant values that see employment, in a sharply unequal economy, as the route to social protection. Maybe people will have to try to stay in employment longer in the future, but what if paid work is just not available? Unless the prejudices that equate lack of employment (even among older people) with dependency are eliminated, little progress will be made towards the elimination of what the subtitle of this book calls ‘exclusion in old age’.",
+      "url": "https://openalex.org/W2171620290",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Hill"
+      ],
+      "venue": "Social Policy and Administration",
+      "publication_date": "2010",
+      "doi": "10.1111/j.1467-9515.2010.00733_6.x",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "aging",
+        "older adults",
+        "social exclusion",
+        "old-age poverty",
+        "ageism",
+        "stereotypes of older people",
+        "quality of life in old age",
+        "welfare inequality",
+        "child poverty",
+        "retirement",
+        "social care",
+        "social policy for older people",
+        "media representation of older people",
+        "health disparities",
+        "housing for older people",
+        "life course inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Story of a Street – (mis)tackling social exclusion in public policy",
+      "snippet": "Spatial exclusion as a result of social exclusion is a complex problem that hinders the development of territories and undermines social cohesion in society. These are issues that need to be addressed at a local level through cooperation between the various influential bodies (public administration, politicians, citizens, social workers, the media among others). This article examines social exclusion based on an internationally recognised case that occurred in the Czech Republic 10 years after the 1989 democratic revolution. The starting point for this article is 1999, when a chain of decision",
+      "full_text": "Spatial exclusion as a result of social exclusion is a complex problem that hinders the development of territories and undermines social cohesion in society. These are issues that need to be addressed at a local level through cooperation between the various influential bodies (public administration, politicians, citizens, social workers, the media among others). This article examines social exclusion based on an internationally recognised case that occurred in the Czech Republic 10 years after the 1989 democratic revolution. The starting point for this article is 1999, when a chain of decisions made by public administration resulted in the emerging spatial segregation in Matiční Street in the region′s capital Ústí nad Labem. The article is based on semi-structured oral history interviews with social participants. It identifies barriers for the successful resolution of issues at that time on the basis of the Pierson theory of social exclusion (2010) as the insufficient use of local participation and networks and their abuse for political and media purposes. Using the lens of social actors, it is looking for important milestones and lessons learned for the future development in public policies.",
+      "url": "https://openalex.org/W3120778209",
+      "_adapter": "openalex",
+      "authors": [
+        "Tereza Grosse",
+        "Peter Brnula",
+        "Jitka Laštovková",
+        "Jan Vašat",
+        "Alexandra Petrů"
+      ],
+      "venue": "GeoScape",
+      "publication_date": "2020",
+      "doi": "10.2478/geosc-2020-0013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social exclusion",
+        "spatial exclusion",
+        "spatial segregation",
+        "public policy",
+        "local participation",
+        "social networks",
+        "social actors",
+        "post-communist transition",
+        "social cohesion",
+        "territorial development",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Urban Planning and Governance",
+        "Local Governance and Planning"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Never-Ending Story: Discursive Legitimation in Social Media Dialogue",
+      "snippet": "This paper explores the dialogical dimensions of discursive legitimation in social media sites to understand how organisations produce knowledge of legitimacy in concert with their stakeholders. Drawing on the dialogical theories of Bakhtin and Nikulin, we consider the potential for conceptualising discursive legitimation as a product of dissent: an ongoing ‘allosensual’ dialogue comprising different voices and competing knowledge claims. We explore this through a micro-level analysis of organisation-led social media sites, wherein organisational practices are increasingly subjected to public ",
+      "full_text": "This paper explores the dialogical dimensions of discursive legitimation in social media sites to understand how organisations produce knowledge of legitimacy in concert with their stakeholders. Drawing on the dialogical theories of Bakhtin and Nikulin, we consider the potential for conceptualising discursive legitimation as a product of dissent: an ongoing ‘allosensual’ dialogue comprising different voices and competing knowledge claims. We explore this through a micro-level analysis of organisation-led social media sites, wherein organisational practices are increasingly subjected to public scrutiny and where knowledge of legitimacy can be significantly shaped. Our dialogical lens highlights three interrelated functions of discursive legitimation. Discursive authorisation represents attempts to assume a credible ‘voice’ in-relation-to ‘other’ voices, within the dialogue. Discursive validation represents attempts to subject truth claims about legitimacy to rational, normative and moral verification. Finally, discursive finalisation represents attempts to harmonise dissent, by either co-opting or antagonising stakeholders towards consensus. Primarily, this paper unpacks the role of social media in legitimation processes, while also elaborating on organisational attempts to control stakeholder dialogue in online contexts.",
+      "url": "https://openalex.org/W2787539124",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarah Glozer",
+        "Robert Caruana",
+        "Sally Ann Hibbert"
+      ],
+      "venue": "Organization Studies",
+      "publication_date": "2018",
+      "doi": "10.1177/0170840617751006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "discursive legitimation",
+        "organizational legitimacy",
+        "stakeholder dialogue",
+        "Bakhtin",
+        "dialogism",
+        "dissent",
+        "organizational communication",
+        "knowledge claims",
+        "consensus building",
+        "Public Relations and Crisis Communication",
+        "Management and Organizational Studies",
+        "Linguistics and Discourse Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Belonging, connectedness and social exclusion",
+      "snippet": "Promoting connectedness and/or a sense of belonging are strategies used in addressing social exclusion. While belonging and connectedness are often used interchangeably, this paper demonstrates that while they may be co-existent, it is equally possible to have one without the other. Hence, this paper contends that these two concepts need to be carefully distinguished by those planning and delivering social work services. Furthermore, consideration of both connectedness and belonging enables a more nuanced understanding of social exclusion which challenges the assumption that inclusion and excl",
+      "full_text": "Promoting connectedness and/or a sense of belonging are strategies used in addressing social exclusion. While belonging and connectedness are often used interchangeably, this paper demonstrates that while they may be co-existent, it is equally possible to have one without the other. Hence, this paper contends that these two concepts need to be carefully distinguished by those planning and delivering social work services. Furthermore, consideration of both connectedness and belonging enables a more nuanced understanding of social exclusion which challenges the assumption that inclusion and exclusion are binary opposites, and that it is possible to be both included and excluded at the same time.",
+      "url": "https://openalex.org/W2111827180",
+      "_adapter": "openalex",
+      "authors": [
+        "Beth R. Crisp"
+      ],
+      "venue": "Journal of Social Inclusion",
+      "publication_date": "2010",
+      "doi": "10.36251/josi14",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sense of belonging",
+        "connectedness",
+        "social exclusion",
+        "social inclusion",
+        "inclusion and exclusion",
+        "social work practice",
+        "conceptual distinction",
+        "Social Sciences and Policies",
+        "Contemporary Social and Economic Issues",
+        "Social Work Education and Practice"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exclusion and older people in sport",
+      "snippet": "Exclusion and older people in sport",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203167267_chapter_7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Sport and Social Exclusion",
+      "publication_date": "2010",
+      "doi": "10.4324/9780203167267_chapter_7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Improvement for some: poverty and social exclusion among older people and pensioners",
+      "snippet": "<p>This chapter focuses on several key areas of poverty and social exclusion experienced by older people and pensioners using B-SEM. Analyses by pensioner household type (n=2,296) show differences in older adults’: access to material, economic and social resources; participation in common social activities and civic and political participation; and quality of life. Younger pensioners (particularly couples) are least likely to report lower resources and exclusion from participation, and more likely to report higher quality of life. In contrast, older and single (particularly female) pensioners ",
+      "full_text": "<p>This chapter focuses on several key areas of poverty and social exclusion experienced by older people and pensioners using B-SEM. Analyses by pensioner household type (n=2,296) show differences in older adults’: access to material, economic and social resources; participation in common social activities and civic and political participation; and quality of life. Younger pensioners (particularly couples) are least likely to report lower resources and exclusion from participation, and more likely to report higher quality of life. In contrast, older and single (particularly female) pensioners are most likely to report lower levels of economic and social resources and lower scores on participation and quality of life sub-domains. Although the general position of pensioners has improved over the past decade, the findings conclude that this has not been the case for all pensioners. The policy situation explaining some of these disparities and the implications for further policy action are discussed.</p>",
+      "url": "https://doi.org/10.1332/policypress/9781447332152.003.0004",
+      "_adapter": "crossref",
+      "authors": [
+        "Demi Patsios"
+      ],
+      "venue": "Poverty and Social Exclusion in the UK: Vol 1",
+      "publication_date": "2017",
+      "doi": "10.1332/policypress/9781447332152.003.0004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Making a complex story simple: The exclusion of social media from life stories",
+      "snippet": "This article offers an account of the absence of media in general, and social media in particular, from a set of life story narratives. After conducting both unstructured life story interviews and semi-structured interviews with 15 Muslim Palestinian women in Israel, we analyzed the stories presented in each interview and the explanations given by interviewees for excluding items about (social) media from their life stories. Interviewees resolved what they saw as a contradiction—referencing “shallow” media in their “serious” stories about their identity—by sifting out items that could threaten",
+      "full_text": "This article offers an account of the absence of media in general, and social media in particular, from a set of life story narratives. After conducting both unstructured life story interviews and semi-structured interviews with 15 Muslim Palestinian women in Israel, we analyzed the stories presented in each interview and the explanations given by interviewees for excluding items about (social) media from their life stories. Interviewees resolved what they saw as a contradiction—referencing “shallow” media in their “serious” stories about their identity—by sifting out items that could threaten the proper flow of such stories, as they perceived it, despite acknowledging their centrality in identity change. Cultural context and individuals’ beliefs are presented as preventing events related to media, especially new media, from being related in life stories. Moreover, our findings show the significance of life story interviews in interviewees’ identity development. It is argued that identities of both interviewer and interviewee play a role in constructing the story told. Life-storying occurs in a complex context that involves introspection, which itself affects the process of the storyteller’s identity formation. This study contributes to debates about the place of media in everyday life, as well as to our understanding of the relationship between identity and life-storying. The argument proposed here—that the absence of media from life stories might be due to conscious considerations rooted in the cultural specificity of those stories—is one that can be tested in further research.",
+      "url": "https://doi.org/10.1177/14614448231170605",
+      "_adapter": "crossref",
+      "authors": [
+        "Aysha Agbarya",
+        "Nicholas John"
+      ],
+      "venue": "New Media &amp; Society",
+      "publication_date": "2024",
+      "doi": "10.1177/14614448231170605",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exclusion and older people in sport",
+      "snippet": "Exclusion and older people in sport",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203167267-13",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Sport and Social Exclusion",
+      "publication_date": "2003",
+      "doi": "10.4324/9780203167267-13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Rosa’s story",
+      "snippet": "Rosa’s story",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203995501-30",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Stigma and Social Exclusion in Healthcare",
+      "publication_date": "2005",
+      "doi": "10.4324/9780203995501-30",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Growing older in socially deprived areas: social exclusion in later life124 pp Growing older in socially deprived areas: social exclusion in later life£15",
+      "snippet": "Growing older in socially deprived areas: social exclusion in later life124 pp Growing older in socially deprived areas: social exclusion in later life£15",
+      "full_text": null,
+      "url": "https://doi.org/10.7748/nop.14.10.34.s23",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Nursing Older People",
+      "publication_date": "2003",
+      "doi": "10.7748/nop.14.10.34.s23",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Older People in Urban Neighbourhoods: Addressing the Risk of Social Exclusion in Later Life",
+      "snippet": "Older People in Urban Neighbourhoods: Addressing the Risk of Social Exclusion in Later Life",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315242897-18",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Social Networks and Social Exclusion",
+      "publication_date": "2017",
+      "doi": "10.4324/9781315242897-18",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Digital and Physical Social Exclusion of Older People in Rural Nigeria in the Time of COVID-19",
+      "snippet": "Digital and Physical Social Exclusion of Older People in Rural Nigeria in the Time of COVID-19",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781003400271-6",
+      "_adapter": "crossref",
+      "authors": [
+        "Prince Chiagozie Ekoh",
+        "Elizabeth Onyedikachi George",
+        "Chigozie Donatus Ezulike"
+      ],
+      "venue": "COVID-19 and Older Adults",
+      "publication_date": "2023",
+      "doi": "10.4324/9781003400271-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Coordinated Behavior on Social Media in 2019 UK General Election",
+      "snippet": "Coordinated online behaviors are an essential part of information and influence operations, as they allow a more effective disinformation's spread. Most studies on coordinated behaviors involved manual investigations, and the few existing computational approaches make bold assumptions or oversimplify the problem to make it tractable. Here, we propose a new network-based framework for uncovering and studying coordinated behaviors on social media. Our research extends existing systems and goes beyond limiting binary classifications of coordinated and uncoordinated behaviors. It allows to expose ",
+      "full_text": "Coordinated online behaviors are an essential part of information and influence operations, as they allow a more effective disinformation's spread. Most studies on coordinated behaviors involved manual investigations, and the few existing computational approaches make bold assumptions or oversimplify the problem to make it tractable. Here, we propose a new network-based framework for uncovering and studying coordinated behaviors on social media. Our research extends existing systems and goes beyond limiting binary classifications of coordinated and uncoordinated behaviors. It allows to expose different coordination patterns and to estimate the degree of coordination that characterizes diverse communities. We apply our framework to a dataset collected during the 2019 UK General Election, detecting and characterizing coordinated communities that participated in the electoral debate. Our work conveys both theoretical and practical implications and provides more nuanced and fine-grained results for studying online information manipulation.",
+      "url": "https://arxiv.org/abs/2008.08370v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Leonardo Nizzoli",
+        "Serena Tardelli",
+        "Marco Avvenuti",
+        "Stefano Cresci",
+        "Maurizio Tesconi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.08370v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding Musical Diversity via Online Social Media",
+      "snippet": "Musicologists and sociologists have long been interested in patterns of music consumption and their relation to socioeconomic status. In particular, the Omnivore Thesis examines the relationship between these variables and the diversity of music a person consumes. Using data from social media users of Last.fm and Twitter, we design and evaluate a measure that reasonably captures diversity of musical tastes. We use that measure to explore associations between musical diversity and variables that capture socioeconomic status, demographics, and personal traits such as openness and degree of inter",
+      "full_text": "Musicologists and sociologists have long been interested in patterns of music consumption and their relation to socioeconomic status. In particular, the Omnivore Thesis examines the relationship between these variables and the diversity of music a person consumes. Using data from social media users of Last.fm and Twitter, we design and evaluate a measure that reasonably captures diversity of musical tastes. We use that measure to explore associations between musical diversity and variables that capture socioeconomic status, demographics, and personal traits such as openness and degree of interest in music (into-ness). Our musical diversity measure can provide a useful means for studies of musical preferences and consumption. Also, our study of the Omnivore Thesis provides insights that extend previous survey and interview-based studies.",
+      "url": "https://arxiv.org/abs/1604.02522v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Minsu Park",
+        "Ingmar Weber",
+        "Mor Naaman",
+        "Sarah Vieweg"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-04-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1604.02522v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Recurrent Neural Network based Part-of-Speech Tagger for Code-Mixed Social Media Text",
+      "snippet": "This paper describes Centre for Development of Advanced Computing's (CDACM) submission to the shared task-'Tool Contest on POS tagging for Code-Mixed Indian Social Media (Facebook, Twitter, and Whatsapp) Text', collocated with ICON-2016. The shared task was to predict Part of Speech (POS) tag at word level for a given text. The code-mixed text is generated mostly on social media by multilingual users. The presence of the multilingual words, transliterations, and spelling variations make such content linguistically complex. In this paper, we propose an approach to POS tag code-mixed social medi",
+      "full_text": "This paper describes Centre for Development of Advanced Computing's (CDACM) submission to the shared task-'Tool Contest on POS tagging for Code-Mixed Indian Social Media (Facebook, Twitter, and Whatsapp) Text', collocated with ICON-2016. The shared task was to predict Part of Speech (POS) tag at word level for a given text. The code-mixed text is generated mostly on social media by multilingual users. The presence of the multilingual words, transliterations, and spelling variations make such content linguistically complex. In this paper, we propose an approach to POS tag code-mixed social media text using Recurrent Neural Network Language Model (RNN-LM) architecture. We submitted the results for Hindi-English (hi-en), Bengali-English (bn-en), and Telugu-English (te-en) code-mixed data.",
+      "url": "https://arxiv.org/abs/1611.04989v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Raj Nath Patel",
+        "Prakash B. Pimpale",
+        "M Sasikumar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-11-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1611.04989v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mining Social Media for Newsgathering: A Review",
+      "snippet": "Social media is becoming an increasingly important data source for learning about breaking news and for following the latest developments of ongoing news. This is in part possible thanks to the existence of mobile devices, which allows anyone with access to the Internet to post updates from anywhere, leading in turn to a growing presence of citizen journalism. Consequently, social media has become a go-to resource for journalists during the process of newsgathering. Use of social media for newsgathering is however challenging, and suitable tools are needed in order to facilitate access to usef",
+      "full_text": "Social media is becoming an increasingly important data source for learning about breaking news and for following the latest developments of ongoing news. This is in part possible thanks to the existence of mobile devices, which allows anyone with access to the Internet to post updates from anywhere, leading in turn to a growing presence of citizen journalism. Consequently, social media has become a go-to resource for journalists during the process of newsgathering. Use of social media for newsgathering is however challenging, and suitable tools are needed in order to facilitate access to useful information for reporting. In this paper, we provide an overview of research in data mining and natural language processing for mining social media for newsgathering. We discuss five different areas that researchers have worked on to mitigate the challenges inherent to social media newsgathering: news discovery, curation of news, validation and verification of content, newsgathering dashboards, and other tasks. We outline the progress made so far in the field, summarise the current challenges as well as discuss future directions in the use of computational journalism to assist with social media newsgathering. This review is relevant to computer scientists researching news in social media as well as for interdisciplinary researchers interested in the intersection of computer science and journalism.",
+      "url": "https://arxiv.org/abs/1804.03540v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Arkaitz Zubiaga"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-04-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1804.03540v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Empirical Evaluation of Link Deletion Methods for Limiting Information Diffusion on Social Media",
+      "snippet": "Although beneficial information abounds on social media, the dissemination of harmful information such as so-called ``fake news'' has become a serious issue. Therefore, many researchers have devoted considerable effort to limiting the diffusion of harmful information. A promising approach to limiting diffusion of such information is link deletion methods in social networks. Link deletion methods have been shown to be effective in reducing the size of information diffusion cascades generated by synthetic models on a given social network. In this study, we evaluate the effectiveness of link dele",
+      "full_text": "Although beneficial information abounds on social media, the dissemination of harmful information such as so-called ``fake news'' has become a serious issue. Therefore, many researchers have devoted considerable effort to limiting the diffusion of harmful information. A promising approach to limiting diffusion of such information is link deletion methods in social networks. Link deletion methods have been shown to be effective in reducing the size of information diffusion cascades generated by synthetic models on a given social network. In this study, we evaluate the effectiveness of link deletion methods by using actual logs of retweet cascades, rather than by using synthetic diffusion models. Our results show that even after deleting 10\\%--50\\% of links from a social network, the size of cascades after link deletion is estimated to be only 50\\% the original size under the optimistic estimation, which suggests that the effectiveness of the link deletion strategy for suppressing information diffusion is limited. Moreover, our results also show that there is a considerable number of cascades with many seed users, which renders link deletion methods inefficient.",
+      "url": "https://arxiv.org/abs/2603.21470v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shiori Furukawa",
+        "Sho Tsugawa"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-23",
+      "doi": "10.1007/s13278-022-00994-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.21470v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Measuring social spam and the effect of bots on information diffusion in social media",
+      "snippet": "Bots have been playing a crucial role in online platform ecosystems, as efficient and automatic tools to generate content and diffuse information to the social media human population. In this chapter, we will discuss the role of social bots in content spreading dynamics in social media. In particular, we will first investigate some differences between diffusion dynamics of content generated by bots, as opposed to humans, in the context of political communication, then study the characteristics of bots behind the diffusion dynamics of social media spam campaigns.",
+      "full_text": "Bots have been playing a crucial role in online platform ecosystems, as efficient and automatic tools to generate content and diffuse information to the social media human population. In this chapter, we will discuss the role of social bots in content spreading dynamics in social media. In particular, we will first investigate some differences between diffusion dynamics of content generated by bots, as opposed to humans, in the context of political communication, then study the characteristics of bots behind the diffusion dynamics of social media spam campaigns.",
+      "url": "https://arxiv.org/abs/1708.08134v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Emilio Ferrara"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-08-27",
+      "doi": "10.1007/978-3-319-77332-2_13",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1708.08134v1",
+      "retrieved": [
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 7
         }
@@ -19964,5 +20713,23 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:36Z"
+  },
+  "second_production": {
+    "query": "social exclusion older media story time",
+    "head": "social exclusion",
+    "source": "term",
+    "facet": [
+      "older",
+      "media",
+      "story",
+      "time"
+    ],
+    "long_forms": {},
+    "term": "social exclusion",
+    "candidates": [
+      "social exclusion"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:22Z"
   }
 }

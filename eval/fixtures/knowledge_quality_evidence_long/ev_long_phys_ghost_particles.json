@@ -44,6 +44,12 @@
       "crossref": "Particle Detector Development and Performance catch pass Earth",
       "arxiv": "Particle Detector Development and Performance catch pass Earth",
       "inspire_hep": "Particle Detector Development and Performance catch pass Earth"
+    },
+    "second_production": {
+      "openalex": "relativistic invariance catch pass Earth",
+      "crossref": "relativistic invariance catch pass Earth",
+      "arxiv": "relativistic invariance catch pass Earth",
+      "inspire_hep": "relativistic invariance catch pass Earth"
     }
   },
   "routes": {
@@ -118,6 +124,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -144,6 +168,12 @@
       "crossref": 4192.6,
       "arxiv": 1029.4,
       "inspire_hep": 342.5
+    },
+    "second_production": {
+      "openalex": 909.4,
+      "crossref": 3064.1,
+      "arxiv": 765.9,
+      "inspire_hep": 184.7
     }
   },
   "gold_route_discipline": "physics",
@@ -1367,6 +1397,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1407,6 +1442,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1445,6 +1485,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1510,6 +1555,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1547,6 +1597,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2328,6 +2383,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2357,6 +2417,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2384,6 +2449,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2
         }
@@ -2584,6 +2654,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3068,6 +3143,514 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Representation and Invariance of Scientific Structures",
+      "snippet": "An early, very preliminary edition of this book was circulated in 1962 under the title Set-theoretical Structures in Science. There are many reasons for maintaining that such structures play a role in the philosophy of science. Perhaps the best is that they provide the right setting for investigating problems of representation and invariance in any systematic part of science, past or present. Examples are easy to cite. Sophisticated analysis of the nature of representation in perception is to be found already in Plato and Aristotle. One of the great intellectual triumphs of the nineteenth cent",
+      "full_text": "An early, very preliminary edition of this book was circulated in 1962 under the title Set-theoretical Structures in Science. There are many reasons for maintaining that such structures play a role in the philosophy of science. Perhaps the best is that they provide the right setting for investigating problems of representation and invariance in any systematic part of science, past or present. Examples are easy to cite. Sophisticated analysis of the nature of representation in perception is to be found already in Plato and Aristotle. One of the great intellectual triumphs of the nineteenth century was the mechanical explanation of such familiar concepts as temperature and pressure by their representation in terms of the motion of particles. A more disturbing change of viewpoint was the realization at the beginning of the twentieth century that the separate invariant properties of space and time must be replaced by the space-time invariants of Einstein's special relativity. Another example, the focus of the longest chapter in this book, is controversy extending over several centuries on the proper representation of probability. The six major positions on this question are critically examined. Topics covered in other chapters include an unusually detailed treatment of theoretical and experimental work on visual space, the two senses of invariance represented by weak and strong reversibility of causal processes, and the representation of hidden variables in quantum mechanics. The final chapter concentrates on different kinds of representations of language, concluding with some empirical results on brain-wave representations of words and sentences.",
+      "url": "https://openalex.org/W1546015119",
+      "_adapter": "openalex",
+      "authors": [
+        "Patrick Suppes"
+      ],
+      "venue": "PhilPapers (PhilPapers Foundation)",
+      "publication_date": "2001",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "scientific representation",
+        "invariance",
+        "philosophy of science",
+        "visual space",
+        "linguistic representation",
+        "perception",
+        "special relativity",
+        "Philosophy of Biology and Scientific Explanation",
+        "Logic and Philosophy of Science",
+        "Philosophy and Theoretical Science"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relativistic cosmology and large-scale structure",
+      "snippet": "Relativistic cosmology and large-scale structure",
+      "full_text": null,
+      "url": "https://openalex.org/W2145169159",
+      "_adapter": "openalex",
+      "authors": [
+        "Christos G. Tsagas",
+        "Anthony D. Challinor",
+        "Roy Maartens"
+      ],
+      "venue": "Physics Reports",
+      "publication_date": "2008",
+      "doi": "10.1016/j.physrep.2008.03.003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "relativistic cosmology",
+        "structure formation",
+        "cosmological perturbations",
+        "nonlinear structure formation",
+        "cosmic microwave background",
+        "1+3 covariant formalism",
+        "general relativity",
+        "LambdaCDM model",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Noncommutative and Quantum Gravity Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The physics of gamma-ray bursts & relativistic jets",
+      "snippet": "The physics of gamma-ray bursts & relativistic jets",
+      "full_text": null,
+      "url": "https://openalex.org/W2141952413",
+      "_adapter": "openalex",
+      "authors": [
+        "Pawan Kumar",
+        "Bing Zhang"
+      ],
+      "venue": "Physics Reports",
+      "publication_date": "2014",
+      "doi": "10.1016/j.physrep.2014.09.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gamma-ray bursts",
+        "relativistic jets",
+        "gamma-ray burst afterglow",
+        "prompt emission",
+        "relativistic collisionless shocks",
+        "particle acceleration",
+        "GRB progenitors",
+        "massive stars",
+        "compact stars",
+        "black holes",
+        "magnetized neutron stars",
+        "high-energy neutrinos",
+        "radiation mechanism",
+        "cosmology",
+        "reionization history",
+        "metal enrichment"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relativistic dynamics and extreme mass ratio inspirals",
+      "snippet": "It is now well-established that a dark, compact object, very likely a massive black hole (MBH) of around four million solar masses is lurking at the centre of the Milky Way. While a consensus is emerging about the origin and growth of supermassive black holes (with masses larger than a billion solar masses), MBHs with smaller masses, such as the one in our galactic centre, remain understudied and enigmatic. The key to understanding these holes-how some of them grow by orders of magnitude in mass-lies in understanding the dynamics of the stars in the galactic neighbourhood. Stars interact with ",
+      "full_text": "It is now well-established that a dark, compact object, very likely a massive black hole (MBH) of around four million solar masses is lurking at the centre of the Milky Way. While a consensus is emerging about the origin and growth of supermassive black holes (with masses larger than a billion solar masses), MBHs with smaller masses, such as the one in our galactic centre, remain understudied and enigmatic. The key to understanding these holes-how some of them grow by orders of magnitude in mass-lies in understanding the dynamics of the stars in the galactic neighbourhood. Stars interact with the central MBH primarily through their gradual inspiral due to the emission of gravitational radiation. Also stars produce gases which will subsequently be accreted by the MBH through collisions and disruptions brought about by the strong central tidal field. Such processes can contribute significantly to the mass of the MBH and progress in understanding them requires theoretical work in preparation for future gravitational radiation millihertz missions and X-ray observatories. In particular, a unique probe of these regions is the gravitational radiation that is emitted by some compact stars very close to the black holes and which could be surveyed by a millihertz gravitational-wave interferometer scrutinizing the range of masses fundamental to understanding the origin and growth of supermassive black holes. By extracting the information carried by the gravitational radiation, we can determine the mass and spin of the central MBH with unprecedented precision and we can determine how the holes \"eat\" stars that happen to be near them.",
+      "url": "https://openalex.org/W2768410624",
+      "_adapter": "openalex",
+      "authors": [
+        "Pau Amaro‐Seoane"
+      ],
+      "venue": "Living Reviews in Relativity",
+      "publication_date": "2018",
+      "doi": "10.1007/s41114-018-0013-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "extreme mass ratio inspirals",
+        "relativistic mechanics",
+        "supermassive black holes",
+        "Galactic Center",
+        "gravitational waves",
+        "black hole growth",
+        "black hole spin",
+        "tidal disruption",
+        "compact stars",
+        "millihertz gravitational waves",
+        "gravitational wave interferometry",
+        "Pulsars and Gravitational Waves Research",
+        "Astrophysical Phenomena and Observations",
+        "Black Holes and Theoretical Physics"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions",
+      "snippet": "A wealth of astronomical data indicate the presence of mass discrepancies in the Universe. The motions observed in a variety of classes of extragalactic systems exceed what can be explained by the mass visible in stars and gas. Either (i) there is a vast amount of unseen mass in some novel form - dark matter - or (ii) the data indicate a breakdown of our understanding of dynamics on the relevant scales, or (iii) both. Here, we first review a few outstanding challenges for the dark matter interpretation of mass discrepancies in galaxies, purely based on observations and independently of any alt",
+      "full_text": "A wealth of astronomical data indicate the presence of mass discrepancies in the Universe. The motions observed in a variety of classes of extragalactic systems exceed what can be explained by the mass visible in stars and gas. Either (i) there is a vast amount of unseen mass in some novel form - dark matter - or (ii) the data indicate a breakdown of our understanding of dynamics on the relevant scales, or (iii) both. Here, we first review a few outstanding challenges for the dark matter interpretation of mass discrepancies in galaxies, purely based on observations and independently of any alternative theoretical framework. We then show that many of these puzzling observations are predicted by one single relation - Milgrom's law - involving an acceleration constant a0 (or a characteristic surface density Σ† = a0/G) on the order of the square-root of the cosmological constant in natural units. This relation can at present most easily be interpreted as the effect of a single universal force law resulting from a modification of Newtonian dynamics (MOND) on galactic scales. We exhaustively review the current observational successes and problems of this alternative paradigm at all astrophysical scales, and summarize the various theoretical attempts (TeVeS, GEA, BIMOND, and others) made to effectively embed this modification of Newtonian dynamics within a relativistic theory of gravity.",
+      "url": "https://openalex.org/W2161525754",
+      "_adapter": "openalex",
+      "authors": [
+        "Benoît Famaey",
+        "Stacy McGaugh"
+      ],
+      "venue": "Living Reviews in Relativity",
+      "publication_date": "2012",
+      "doi": "10.12942/lrr-2012-10",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter",
+        "mass discrepancy",
+        "galaxy rotation curves",
+        "TeVeS",
+        "GEA",
+        "cosmological constant",
+        "extragalactic systems",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Stellar, planetary, and galactic studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relativistic Soliton Mechanics",
+      "snippet": "The derivation of the Schr¨odinger equation, the Planck relation, the de Broglie relation, the Klein–Gordon equation and the London equation, with quantum mechanics emerging in the form of the unique low-energy limit of nonlinear electromagnetism under Lorentz invariance.",
+      "full_text": "The derivation of the Schr¨odinger equation, the Planck relation, the de Broglie relation, the Klein–Gordon equation and the London equation, with quantum mechanics emerging in the form of the unique low-energy limit of nonlinear electromagnetism under Lorentz invariance.",
+      "url": "https://openalex.org/W7117878813",
+      "_adapter": "openalex",
+      "authors": [
+        "Korobochka"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2025",
+      "doi": "10.5281/zenodo.18109460",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "relativistic solitons",
+        "nonlinear electrodynamics",
+        "Klein-Gordon equation",
+        "Schrödinger equation",
+        "Planck relation",
+        "de Broglie relation",
+        "London equation",
+        "Lorentz invariance",
+        "emergence of quantum mechanics",
+        "low-energy limit",
+        "Quantum and Classical Electrodynamics",
+        "Relativity and Gravitational Theory",
+        "Nonlinear Waves and Solitons"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cosmic Searches for Lorentz Invariance Violation",
+      "snippet": "Cosmic Searches for Lorentz Invariance Violation",
+      "full_text": null,
+      "url": "https://openalex.org/W4387216043",
+      "_adapter": "openalex",
+      "authors": [
+        "Carlos Pérez de los Heros",
+        "T. Terzić"
+      ],
+      "venue": "Lecture notes in physics",
+      "publication_date": "2023",
+      "doi": "10.1007/978-3-031-31520-6_6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Lorentz violation",
+        "gamma radiation",
+        "cosmic rays",
+        "neutrinos",
+        "gravitational waves",
+        "Cherenkov telescopes",
+        "air shower array",
+        "neutrino telescopes",
+        "gravitational wave detectors",
+        "Noncommutative and Quantum Gravity Theories",
+        "Astrophysics and Cosmic Phenomena",
+        "Neutrino Physics Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Timeless Relativistic Approach to Classical Mechanics",
+      "snippet": "We reformulate Classical Mechanics as a timeless relativistic theory. Readers are introduced to a new class of reference systems, the binate frames, where physical events are identified with four position-coordinates -- no clocks are used. The binate frames are inertial and adaptable to relative motions. Analyses that use binate frames are valid at all energy levels. When desirable to do so, the results are easily expressed as in special relativity, in terms of space and time coordinates of inertial observers. Given the importance of mass-and-spring systems to theoretical physics, we analyzed ",
+      "full_text": "We reformulate Classical Mechanics as a timeless relativistic theory. Readers are introduced to a new class of reference systems, the binate frames, where physical events are identified with four position-coordinates -- no clocks are used. The binate frames are inertial and adaptable to relative motions. Analyses that use binate frames are valid at all energy levels. When desirable to do so, the results are easily expressed as in special relativity, in terms of space and time coordinates of inertial observers. Given the importance of mass-and-spring systems to theoretical physics, we analyzed such a system. Published special relativistic solutions predict anharmonic oscillations, but in the inertial frame where the mass-and-spring system (as a whole) is at rest, our solution is harmonic with energy-dependent angular frequency.",
+      "url": "https://openalex.org/W2513371378",
+      "_adapter": "openalex",
+      "authors": [
+        "S. Talbert"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011",
+      "doi": "10.48550/arxiv.1110.1661",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "timeless physics",
+        "relativistic mechanics",
+        "inertial frames",
+        "mass-spring system",
+        "anharmonic vibrations",
+        "special relativity",
+        "Relativity and Gravitational Theory",
+        "Quantum and Classical Electrodynamics",
+        "Noncommutative and Quantum Gravity Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lorentz Invariance and Relativistic Symmetry Principles",
+      "snippet": "Lorentz Invariance and Relativistic Symmetry Principles",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-642-88082-7_16",
+      "_adapter": "crossref",
+      "authors": [
+        "Walter Greiner"
+      ],
+      "venue": "Relativistic Quantum Mechanics",
+      "publication_date": "1990",
+      "doi": "10.1007/978-3-642-88082-7_16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lorentz Invariance and Relativistic Symmetry Principles",
+      "snippet": "Lorentz Invariance and Relativistic Symmetry Principles",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-662-03425-5_16",
+      "_adapter": "crossref",
+      "authors": [
+        "Walter Greiner"
+      ],
+      "venue": "Relativistic Quantum Mechanics",
+      "publication_date": "1997",
+      "doi": "10.1007/978-3-662-03425-5_16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lorentz Invariance and Relativistic Symmetry Principles",
+      "snippet": "Lorentz Invariance and Relativistic Symmetry Principles",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-662-02634-2_16",
+      "_adapter": "crossref",
+      "authors": [
+        "Walter Greiner"
+      ],
+      "venue": "Relativistic Quantum Mechanics",
+      "publication_date": "1990",
+      "doi": "10.1007/978-3-662-02634-2_16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "E. Relativistic invariance of Coulomb–Darwin–Breit electrodynamics",
+      "snippet": "E. Relativistic invariance of Coulomb–Darwin–Breit electrodynamics",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110493221-014",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Relativistic Quantum Dynamics",
+      "publication_date": "2018",
+      "doi": "10.1515/9783110493221-014",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relativistic invariance of Maxwell's equations",
+      "snippet": "Relativistic invariance of Maxwell's equations",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781042032358-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Krzysztof Pomorski"
+      ],
+      "venue": "A Concise Introduction to Classical and Relativistic Electrodynamics",
+      "publication_date": "2026",
+      "doi": "10.1201/9781042032358-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Nitrogen Budget of Earth",
+      "snippet": "We comprehensively compile and review N content in geologic materials to calculate a new N budget for Earth. Using analyses of rocks and minerals in conjunction with N-Ar geochemistry demonstrates that the Bulk Silicate Earth (BSE) contains \\sim7\\pm4 times present atmospheric N (4\\times10^18 kg N, PAN), with 27\\pm16\\times10^18 kg N. Comparison to chondritic composition, after subtracting N sequestered into the core, yields a consistent result, with BSE N between 17\\pm13\\times10^18 kg to 31\\pm24\\times10^18 kg N. In the chondritic comparison we calculate a N mass in Earth's core (180\\pm110 to 30",
+      "full_text": "We comprehensively compile and review N content in geologic materials to calculate a new N budget for Earth. Using analyses of rocks and minerals in conjunction with N-Ar geochemistry demonstrates that the Bulk Silicate Earth (BSE) contains \\sim7\\pm4 times present atmospheric N (4\\times10^18 kg N, PAN), with 27\\pm16\\times10^18 kg N. Comparison to chondritic composition, after subtracting N sequestered into the core, yields a consistent result, with BSE N between 17\\pm13\\times10^18 kg to 31\\pm24\\times10^18 kg N. In the chondritic comparison we calculate a N mass in Earth's core (180\\pm110 to 300\\pm180\\times10^18 kg) and discuss the Moon as a proxy for the early mantle. Significantly, we find the majority of the planetary budget of N is in the solid Earth. The N estimate herein precludes the need for a \"missing N\" reservoir. Nitrogen-Ar systematics in mantle rocks and basalts identify two mantle reservoirs: MORB-source like (MSL) and high-N. High-N mantle is composed of young, N-rich material subducted from the surface and is identified in OIB and some xenoliths. In contrast, MSL appears to be made of old material, though a component of subducted material is evident in this reservoir as well. Using our new budget, we calculate a δ15N value for BSE plus atmosphere of \\sim2\\permil. This value should be used when discussing bulk Earth N isotope evolution. Additionally, our work indicates that all surface N could pass through the mantle over Earth history, and the mantle may act as a long-term sink for N. Since N acts as a tracer of exchange between the atmosphere, oceans, and mantle over time, clarifying its distribution in the Earth is critical for evolutionary models concerned with Earth system evolution. We suggest that N be viewed in the same vein as carbon: it has a fast, biologically mediated cycle which connects it to a slow, tectonically-controlled geologic cycle.",
+      "url": "https://arxiv.org/abs/1505.03813v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ben Johnson",
+        "Colin Goldblatt"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-05-14",
+      "doi": "10.1016/j.earscirev.2015.05.006",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1505.03813v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Search for Extrasolar Earth-like planets",
+      "snippet": "The search for extrasolar Earth-like planets is underway. Over 100 extrasolar giant planets are known to orbit nearby sun-like stars, including several in multiple-planet systems. These planetary systems are stepping stones for the search for Earth-like planets; the technology development, observational strategies, and science results can all be applied to Earth-like planets. Stars much less massive than the sun the most common stars in our Galaxy are being monitored for the gravitational influence of Earth-like planets. Although Earth-like planets orbiting sun-like stars are much more difficu",
+      "full_text": "The search for extrasolar Earth-like planets is underway. Over 100 extrasolar giant planets are known to orbit nearby sun-like stars, including several in multiple-planet systems. These planetary systems are stepping stones for the search for Earth-like planets; the technology development, observational strategies, and science results can all be applied to Earth-like planets. Stars much less massive than the sun the most common stars in our Galaxy are being monitored for the gravitational influence of Earth-like planets. Although Earth-like planets orbiting sun-like stars are much more difficult to detect, space missions are being built to detect them indirectly due to their effects on the parent star and to quantify fundamental factors such as terrestrial planet frequency, size distribution, and mass distribution. Extremely ambitious space programs are being developed to directly detect Earth-like planets orbiting sun-like stars, and must tackle the immense technological challenge of blocking out the light of the parent star, which is brighter than the planet by six to ten orders of magnitude. Direct detection of radiation from the planet is necessary for the definitive goal of the search for Earth-like planets: the study of atmospheric spectral signatures for signs of severe disequilibrium chemistry that could be indicative of biological activity. In addition to technological development, a growing flurry of scientific activity has begun to: understand terrestrial planet formation and terrestrial planet frequency; model terrestrial-like planet atmospheres and evolution; articulate the biological signatures of our own Earth; and even to study Earth as an extrasolar planet by observation and analysis of the spatially unresolved Earth.",
+      "url": "https://arxiv.org/abs/astro-ph/0305337v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "S. Seager"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-05-19",
+      "doi": "10.1016/S0012-821X(02)01151-2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0305337v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:43+0100",
@@ -3111,5 +3694,25 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:28:11Z"
+  },
+  "second_production": {
+    "query": "relativistic invariance catch pass Earth",
+    "head": "relativistic invariance",
+    "source": "term",
+    "facet": [
+      "catch",
+      "pass",
+      "Earth"
+    ],
+    "long_forms": {},
+    "term": "relativistic invariance",
+    "candidates": [
+      "nonlinear field equations",
+      "Quantum and Classical Electrodynamics",
+      "relativistic invariance",
+      "Relativity and Gravitational Theory"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:29:02Z"
   }
 }

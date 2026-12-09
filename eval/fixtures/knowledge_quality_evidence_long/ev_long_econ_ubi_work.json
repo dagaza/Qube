@@ -54,6 +54,14 @@
       "repec": "universal basic income work",
       "world_bank": "universal basic income work",
       "oecd": "universal basic income work"
+    },
+    "second_production": {
+      "openalex": "Universal Basic Income work",
+      "crossref": "Universal Basic Income work",
+      "arxiv": "Universal Basic Income work",
+      "repec": "Universal Basic Income work",
+      "world_bank": "Universal Basic Income work",
+      "oecd": "Universal Basic Income work"
     }
   },
   "routes": {
@@ -128,6 +136,24 @@
         "oecd",
         "openalex"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -162,6 +188,14 @@
       "repec": 184.9,
       "world_bank": 100.2,
       "oecd": 99.1
+    },
+    "second_production": {
+      "openalex": 1211.8,
+      "crossref": 7247.9,
+      "arxiv": 668.7,
+      "repec": 181.8,
+      "world_bank": 108.5,
+      "oecd": 103.0
     }
   },
   "gold_route_discipline": "economics",
@@ -1633,6 +1667,12 @@
           "adapter": "oecd",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2169,6 +2209,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -2303,6 +2348,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 6
         }
@@ -2449,6 +2499,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2480,6 +2535,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2
         }
@@ -2567,6 +2627,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -3120,6 +3185,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -3378,6 +3448,12 @@
           "adapter": "oecd",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3409,6 +3485,12 @@
           "adapter": "oecd",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3437,6 +3519,12 @@
         },
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 5,
           "route_added": true
@@ -3526,6 +3614,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -3560,6 +3653,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -3605,6 +3703,16 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -3640,6 +3748,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 3
         }
@@ -3679,6 +3792,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 4
         }
@@ -3728,6 +3846,16 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -3762,6 +3890,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 6
         }
@@ -3807,6 +3940,16 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -3834,6 +3977,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -3856,6 +4004,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2
         }
@@ -3885,6 +4038,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -3909,6 +4067,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 7
         }
@@ -3938,6 +4101,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -3963,6 +4131,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -3993,6 +4166,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -4019,6 +4197,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 0,
           "route_added": true
@@ -4052,6 +4236,12 @@
           "adapter": "repec",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4082,6 +4272,12 @@
           "adapter": "repec",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4108,6 +4304,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 3,
           "route_added": true
@@ -4141,6 +4343,12 @@
           "adapter": "repec",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4169,6 +4377,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "repec",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "repec",
           "rank": 5,
           "route_added": true
@@ -4207,6 +4421,12 @@
           "adapter": "repec",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4237,6 +4457,12 @@
           "adapter": "repec",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "repec",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4259,6 +4485,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 0,
           "route_added": true
@@ -4287,6 +4519,12 @@
           "adapter": "world_bank",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4309,6 +4547,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 2,
           "route_added": true
@@ -4337,6 +4581,12 @@
           "adapter": "world_bank",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4359,6 +4609,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 4,
           "route_added": true
@@ -4387,6 +4643,12 @@
           "adapter": "world_bank",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4409,6 +4671,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "world_bank",
           "rank": 6,
           "route_added": true
@@ -4437,6 +4705,12 @@
           "adapter": "world_bank",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4459,6 +4733,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 0,
           "route_added": true
@@ -4487,6 +4767,12 @@
           "adapter": "oecd",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4512,6 +4798,12 @@
           "adapter": "oecd",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4534,6 +4826,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "oecd",
           "rank": 7,
           "route_added": true
@@ -4597,5 +4895,46 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:09Z"
+  },
+  "second_production": {
+    "query": "Universal Basic Income work",
+    "head": "Universal Basic Income",
+    "source": "acronym",
+    "facet": [
+      "work"
+    ],
+    "long_forms": {
+      "UBI": "Universal Basic Income"
+    },
+    "term": null,
+    "candidates": [
+      "Poverty, Education, and Child Welfare",
+      "Social Policy and Reform Studies",
+      "poverty reduction",
+      "unconditional cash transfers",
+      "Bolsa Família",
+      "Brazilian trade balance",
+      "conditional cash transfers",
+      "feminism",
+      "freedom",
+      "fundamental human needs",
+      "gendered difference",
+      "income inequality",
+      "Income, Poverty, and Inequality",
+      "labor",
+      "Max-Neef",
+      "politics",
+      "psychological needs",
+      "relational needs",
+      "slum dwellers",
+      "social intervention",
+      "social policy",
+      "Social Policy and Social Work in Brazil",
+      "unconditional basic income",
+      "unemployment",
+      "universal basic income"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:30:52Z"
   }
 }

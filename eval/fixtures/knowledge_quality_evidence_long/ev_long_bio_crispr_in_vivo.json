@@ -64,6 +64,16 @@
       "europe_pmc": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
       "crossref": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
       "arxiv": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems"
+    },
+    "second_production": {
+      "pubmed": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "biorxiv": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "uniprot": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "pdb": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "openalex": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "europe_pmc": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "crossref": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "arxiv": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems"
     }
   },
   "routes": {
@@ -158,6 +168,29 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second_production": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -200,6 +233,16 @@
       "europe_pmc": 18941.2,
       "crossref": 3257.9,
       "arxiv": 1503.1
+    },
+    "second_production": {
+      "pubmed": 1050.0,
+      "biorxiv": 55334.2,
+      "uniprot": 301.7,
+      "pdb": 359.5,
+      "openalex": 1206.6,
+      "europe_pmc": 28972.8,
+      "crossref": 6753.0,
+      "arxiv": 806.1
     }
   },
   "gold_route_discipline": "biology",
@@ -1492,6 +1535,12 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
@@ -3292,6 +3341,11 @@
           "query": "second",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3330,6 +3384,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "pubmed",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "pubmed",
           "rank": 1
         }
@@ -3380,6 +3439,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "pubmed",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "pubmed",
           "rank": 2
         }
@@ -3441,6 +3505,11 @@
           "query": "second",
           "adapter": "pubmed",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3483,6 +3552,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -3521,6 +3595,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -3564,6 +3643,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 2
         }
@@ -3613,6 +3697,17 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -3657,6 +3752,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 4
         }
@@ -3706,6 +3806,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3751,6 +3856,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -3788,6 +3898,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 7
         }
@@ -3835,6 +3950,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 0
         }
@@ -3889,6 +4009,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3941,6 +4066,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3988,6 +4118,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -4027,6 +4162,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -4065,6 +4205,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 5
         }
@@ -4112,6 +4257,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
         }
       ],
       "label": "relevant",
@@ -4150,6 +4300,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -4175,6 +4330,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4197,6 +4358,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
@@ -4227,6 +4394,12 @@
           "adapter": "crossref",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4249,6 +4422,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 4,
           "route_added": true
@@ -4277,6 +4456,12 @@
           "adapter": "crossref",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4299,6 +4484,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 6,
           "route_added": true
@@ -4329,6 +4520,12 @@
           "adapter": "crossref",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4356,6 +4553,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -4390,6 +4593,12 @@
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4418,6 +4627,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
@@ -4486,6 +4701,12 @@
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4515,6 +4736,12 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4540,6 +4767,42 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Model-Based Safety and Security Engineering",
+      "snippet": "By exploiting the increasing surface attack of systems, cyber-attacks can cause catastrophic events, such as, remotely disable safety mechanisms. This means that in order to avoid hazards, safety and security need to be integrated, exchanging information, such as, key hazards/threats, risk evaluations, mechanisms used. This white paper describes some steps towards this integration by using models. We start by identifying some key technical challenges. Then we demonstrate how models, such as Goal Structured Notation (GSN) for safety and Attack Defense Trees (ADT) for security, can address these",
+      "full_text": "By exploiting the increasing surface attack of systems, cyber-attacks can cause catastrophic events, such as, remotely disable safety mechanisms. This means that in order to avoid hazards, safety and security need to be integrated, exchanging information, such as, key hazards/threats, risk evaluations, mechanisms used. This white paper describes some steps towards this integration by using models. We start by identifying some key technical challenges. Then we demonstrate how models, such as Goal Structured Notation (GSN) for safety and Attack Defense Trees (ADT) for security, can address these challenges. In particular, (1) we demonstrate how to extract in an automated fashion security relevant information from safety assessments by translating GSN-Models into ADTs; (2) We show how security results can impact the confidence of safety assessments; (3) We propose a collaborative development process where safety and security assessments are built by incrementally taking into account safety and security analysis; (4) We describe how to carry out trade-off analysis in an automated fashion, such as identifying when safety and security arguments contradict each other and how to solve such contradictions. We conclude pointing out that these are the first steps towards a wide range of techniques to support Safety and Security Engineering. As a white paper, we avoid being too technical, preferring to illustrate features by using examples and thus being more accessible.",
+      "url": "https://arxiv.org/abs/1810.04866v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vivek Nigam",
+        "Alexander Pretschner",
+        "Harald Ruess"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-10-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.04866v2",
+      "retrieved": [
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
@@ -4628,5 +4891,67 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:26:43Z"
+  },
+  "second_production": {
+    "query": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+    "head": "Clustered Regularly-Interspaced Short Palindromic Repeats",
+    "source": "acronym",
+    "facet": [
+      "remaining",
+      "safety",
+      "problems"
+    ],
+    "long_forms": {
+      "CRISPR": "Clustered Regularly-Interspaced Short Palindromic Repeats"
+    },
+    "term": null,
+    "candidates": [
+      "CRISPR and Genetic Engineering",
+      "adeno-associated virus vectors",
+      "CRISPR/Cas9",
+      "Virus-based gene therapy research",
+      "gene therapy",
+      "off-target effects",
+      "Animals",
+      "Humans",
+      "adenoviral vector",
+      "base editing",
+      "beta-thalassemia",
+      "cancer gene therapy",
+      "Casgevy",
+      "chromosomal integration",
+      "clinical trials",
+      "CRISPR-Cas",
+      "CRISPR/Cas9 delivery",
+      "electroporation",
+      "epigenetic modifications",
+      "gene delivery",
+      "gene delivery systems",
+      "gene therapy clinical trials",
+      "genome editing",
+      "genome editing tools",
+      "germline editing",
+      "gold nanoparticles",
+      "hepatotoxicity",
+      "HIV gene therapy",
+      "immunogenicity",
+      "in vivo gene editing",
+      "in vivo gene therapy",
+      "lentiviral vectors",
+      "lipid nanoparticles",
+      "liposomes",
+      "long-term safety",
+      "microinjection",
+      "off-target mutagenesis",
+      "polyplexes",
+      "prime editing",
+      "RNA Interference and Gene Delivery",
+      "sickle cell disease",
+      "TALEN",
+      "virus-like particles",
+      "zinc finger nucleases"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:26:34Z"
   }
 }

@@ -46,6 +46,14 @@
       "dblp": "reducing tendency large language models facts work",
       "openreview": "reducing tendency large language models facts work",
       "acl_anthology": "reducing tendency large language models facts work"
+    },
+    "second_production": {
+      "openalex": "Natural Language Processing Techniques facts work",
+      "crossref": "Natural Language Processing Techniques facts work",
+      "arxiv": "Natural Language Processing Techniques facts work",
+      "dblp": "Natural Language Processing Techniques facts work",
+      "openreview": "Natural Language Processing Techniques facts work",
+      "acl_anthology": "Natural Language Processing Techniques facts work"
     }
   },
   "routes": {
@@ -105,6 +113,25 @@
         "acl_anthology",
         "openalex"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -131,6 +158,14 @@
       "dblp": 337.0,
       "openreview": 2225.2,
       "acl_anthology": 2399.0
+    },
+    "second_production": {
+      "openalex": 1100.8,
+      "crossref": 3966.1,
+      "arxiv": 1108.9,
+      "dblp": 525.8,
+      "openreview": 2132.2,
+      "acl_anthology": 2603.1
     }
   },
   "gold_route_discipline": "computer_science",
@@ -3586,6 +3621,1305 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Fact Recognition and Extraction Techniques in Natural Language Processing",
+      "snippet": "Natural Language Processing has become one of the most useful areas of computer science, especially when it comes to understanding and working with large amounts of text data. One important task within NLP is fact recognition and extraction — which basically means identifying useful facts from unstructured text and organizing them in a way that machines can process. This paper studies the main techniques used for this purpose, including Named Entity Recognition (NER), relation extraction, and Open Information Extraction (OpenIE). The role of modern deep learning models, especially BERT, is als",
+      "full_text": "Natural Language Processing has become one of the most useful areas of computer science, especially when it comes to understanding and working with large amounts of text data. One important task within NLP is fact recognition and extraction — which basically means identifying useful facts from unstructured text and organizing them in a way that machines can process. This paper studies the main techniques used for this purpose, including Named Entity Recognition (NER), relation extraction, and Open Information Extraction (OpenIE). The role of modern deep learning models, especially BERT, is also discussed. The study is based on reviewing existing research and published papers in this area. It was found that while deep learning methods have greatly improved the accuracy of fact extraction, there are still some challenges like handling ambiguous language and making these systems work across different domains. Keywords: Natural Language Processing, Fact Extraction, Named Entity Recognition, Relation Extraction, Deep Learning.",
+      "url": "https://openalex.org/W7203660313",
+      "_adapter": "openalex",
+      "authors": [
+        "Prathamesh Pangare"
+      ],
+      "venue": "International Journal of Emerging Research in Computer Science",
+      "publication_date": "2026",
+      "doi": "10.59828/ijercs.v2i3.24",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fact extraction",
+        "named entity recognition",
+        "relation extraction",
+        "open information extraction",
+        "BERT",
+        "deep learning",
+        "unstructured text",
+        "domain generalization",
+        "linguistic ambiguity",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Advanced Text Analysis Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Natural language processing",
+      "snippet": "Previous ARIST chapters (Haas, 1996;Warner, 1987) described a number of theoretical developments that have influenced research in NLP.The most recent theoretical developments can be grouped into four classes: (i) statistical and corpus-based methods in NLP, (ii) recent efforts to use WordNet for NLP research, (iii) the resurgence of interest in finite-state and other computationally lean approaches to NLP, and (iv) the initiation of collaborative projects to create large grammar and NLP tools. Statistical methods are used in NLP for a number of purposes, e.g., for word sense disambiguation, fo",
+      "full_text": "Previous ARIST chapters (Haas, 1996;Warner, 1987) described a number of theoretical developments that have influenced research in NLP.The most recent theoretical developments can be grouped into four classes: (i) statistical and corpus-based methods in NLP, (ii) recent efforts to use WordNet for NLP research, (iii) the resurgence of interest in finite-state and other computationally lean approaches to NLP, and (iv) the initiation of collaborative projects to create large grammar and NLP tools. Statistical methods are used in NLP for a number of purposes, e.g., for word sense disambiguation, for generating grammars and parsing, for determining stylistic evidences of authors and speakers, and so on. Charniak (1995) points out that 90% accuracy can be obtained in assigning part-of-speech tag to a word by applying simple statistical measures. Jelinek (1999) is a widely cited source on the use of statistical methods in NLP, especially in speech processing. Rosenfield (2000) reviews statistical language models for speech processing and argues for a Bayesian approach to the integration of linguistic theories of data. Mihalcea & Moldovan (1999) mention that although thus far statistical approaches have been considered the best for word sense disambiguation, they are useful only in a small set of texts. They propose the use of WordNet to improve the results of statistical analyses of natural language texts. WordNet is an online lexical reference system developed at Princeton University. This is an excellent NLP tool containing English nouns, verbs, adjectives and adverbs organized into synonym sets, each representing one underlying lexical concept. Details of WordNet is available in Fellbaum ( 1998) and on the web (http://www.cogsci.princeton.edu/~wn/).WordNet is now used in a number of NLP research and applications. One of the major applications of WordNet in NLP has been in Europe with the formation EuroWordNet in 1996. EuroWordNet is a multilingual database with WordNets for several European languages including Dutch, Italian, Spanish, German, French, Czech and Estonian, structured in the same way as the WordNet for English (http://www.hum.uva.nl/~ewn/).The finite-state automation is the mathematical device used to implement regular expressions -the standard notation for characterizing text sequences. Variations of automata such as finite-state transducers, Hidden Markov Models, and n-gram grammars are important components of speech recognition and speech synthesis, spell-checking, and information extraction which are the important applications of NLP.Different applications of the Finite State methods in NLP have been discussed by Jurafsky & Martin (2000), Kornai (1999) and Roche & Shabes (1997). The work of NLP researchers has been greatly facilitated by the availability of large-scale grammar for parsing and generation. Researchers can get access to large-scale grammars and tools through several websites, for example Lingo",
+      "url": "https://openalex.org/W2031213082",
+      "_adapter": "openalex",
+      "authors": [
+        "Gobinda G Chowdhury"
+      ],
+      "venue": "Annual Review of Information Science and Technology",
+      "publication_date": "2003",
+      "doi": "10.1002/aris.1440370103",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "natural language processing",
+        "statistical language models",
+        "WordNet",
+        "EuroWordNet",
+        "finite automata",
+        "finite-state transducers",
+        "hidden Markov models",
+        "part-of-speech tagging",
+        "word sense disambiguation",
+        "author profiling",
+        "speech recognition",
+        "speech synthesis",
+        "spell checking",
+        "information extraction",
+        "multilingual lexical databases",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Attention in Natural Language Processing",
+      "snippet": "Attention is an increasingly popular mechanism used in a wide range of neural architectures. The mechanism itself has been realized in a variety of formats. However, because of the fast-paced advances in this domain, a systematic overview of attention is still missing. In this article, we define a unified model for attention architectures in natural language processing, with a focus on those designed to work with vector representations of the textual data. We propose a taxonomy of attention models according to four dimensions: the representation of the input, the compatibility function, the di",
+      "full_text": "Attention is an increasingly popular mechanism used in a wide range of neural architectures. The mechanism itself has been realized in a variety of formats. However, because of the fast-paced advances in this domain, a systematic overview of attention is still missing. In this article, we define a unified model for attention architectures in natural language processing, with a focus on those designed to work with vector representations of the textual data. We propose a taxonomy of attention models according to four dimensions: the representation of the input, the compatibility function, the distribution function, and the multiplicity of the input and/or output. We present the examples of how prior information can be exploited in attention models and discuss ongoing research efforts and open challenges in the area, providing the first extensive categorization of the vast body of literature in this exciting domain.",
+      "url": "https://openalex.org/W3031696893",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrea Galassi",
+        "Marco Lippi",
+        "Paolo Torroni"
+      ],
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "publication_date": "2020",
+      "doi": "10.1109/tnnls.2020.3019893",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "attention mechanism",
+        "attention-based models",
+        "compatibility function",
+        "distribution function",
+        "neural architecture",
+        "natural language processing",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Language Detection Using Natural Language Processing",
+      "snippet": "Natural language processing (NLP) is a method for correctly identifying text based on the provided content or topic matter. An extensive study will make it simple to interpret any language and comprehend what is being said. Despite the fact that NLP is a challenging technique, notable examples include Siri and Alexa. Natural language detection allows us to determine the language being used in a given document. A Python-written model that has been utilised in this work can be used to analyse the basic linguistics of any language. The \"words\" that make up sentences are the essential building blo",
+      "full_text": "Natural language processing (NLP) is a method for correctly identifying text based on the provided content or topic matter. An extensive study will make it simple to interpret any language and comprehend what is being said. Despite the fact that NLP is a challenging technique, notable examples include Siri and Alexa. Natural language detection allows us to determine the language being used in a given document. A Python-written model that has been utilised in this work can be used to analyse the basic linguistics of any language. The \"words\" that make up sentences are the essential building blocks of knowledge and its expression. Correctly identifying them and comprehending the situation in which they are used are essential. NLP steps in to help us in this circumstance by making it easier for us to identify the linguistics used in a particular piece of information, whether it be written or vocal. NLP gives computers the ability to understand human language and respond correctly, performing language detection for us. The current paper provides a summary of developments in tongue process, including analysis, establishment, various areas of rapid advancement in natural language processing research, development tools, and techniques.",
+      "url": "https://openalex.org/W4375840510",
+      "_adapter": "openalex",
+      "authors": [
+        "Yutika Rajanak",
+        "Ratna Nitin Patil",
+        "Yadvendra Pratap Singh"
+      ],
+      "venue": "International Conference on Advanced Computing and Communication Systems (ICACCS)",
+      "publication_date": "2023",
+      "doi": "10.1109/icaccs57279.2023.10112773",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "language identification",
+        "text classification",
+        "natural language processing",
+        "linguistic analysis",
+        "word analysis",
+        "Natural Language Processing Techniques",
+        "Topic Modeling",
+        "Authorship Attribution and Profiling"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Practical structured learning techniques for natural language processing",
+      "snippet": "Natural language processing is replete with problems whose outputs are highly complex and structured. The current state-of-the-art in machine learning is not yet sufficiently general to be applied to general problems in NLP. In this thesis, I present Searn (for “search-learn”), an approach to learning for structured outputs that is applicable to the wide variety of problems encountered in natural language (and, hopefully, to problems in other domains, such as vision and biology). To demonstrate Searn’s general applicability, I present applications in such diverse areas as automatic document su",
+      "full_text": "Natural language processing is replete with problems whose outputs are highly complex and structured. The current state-of-the-art in machine learning is not yet sufficiently general to be applied to general problems in NLP. In this thesis, I present Searn (for “search-learn”), an approach to learning for structured outputs that is applicable to the wide variety of problems encountered in natural language (and, hopefully, to problems in other domains, such as vision and biology). To demonstrate Searn’s general applicability, I present applications in such diverse areas as automatic document summarization and entity detection and tracking. In these applications, Searn is empirically shown to achieve state-of-the-art performance. \r\nSearn is based on an integration of learning and search. This contrasts with standard approaches that define a model, learn parameters for that model, and then use the model and the learned parameters to produce new outputs. In most NLP problems, the “produce new outputs” step includes an intractable computation. One must therefore employ a heuristic search function for the production step. Instead of shying away from search, Searn attacks it head on and considers structured prediction to be defined by a search problem. The corresponding learning problem is then made natural: learn parameters so that search succeeds. \r\nThe two application domains I study most closely in this thesis are entity detection and tracking (EDT) and automatic document summarization. EDT is the problem of finding all references to people, places and organizations in a document and identifying their relationships. Summarization is the task of producing a short summary for either a single document or for a collection of documents. These problems exhibit complex structure that cannot be captured and exploited using previously proposed structured prediction algorithms. By applying Searn to these problems, I am able to learn models that benefit from complex, non-local features of both the input and the output. Such features would not be available to structured prediction algorithm that require model tractability. These improvements lead to state-of-the-art performance on standardized data sets with low computational overhead. \r\nSearn operates by transforming structured prediction problems into a collection of classification problems, to which any standard binary classifier may be applied (for instance, a support vector machine or decision tree). In fact, Searn represents a family of structured prediction algorithms depending on the classifier and search space used. From a theoretical perspective, Searn satisfies a strong fundamental performance guarantee: given a good classification algorithm, Searn yields a good structured prediction algorithm. Such theoretical results are possible for other structured prediction only when the underlying model is tractable. For Searn, I am able to state strong results that are independent of the size or tractability of the search space. This provides theoretical justification for integrating search with learning.",
+      "url": "https://openalex.org/W2112648537",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel Marcu",
+        "Harold Charles Daume"
+      ],
+      "venue": null,
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "structured prediction",
+        "text summarization",
+        "performance guarantees",
+        "non-local features",
+        "named entity recognition",
+        "entity relation extraction",
+        "document summarization",
+        "combinatorial optimization",
+        "non-convex optimization",
+        "Natural Language Processing Techniques",
+        "Topic Modeling",
+        "Machine Learning and Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Survey of Natural Language Processing Techniques in Bioinformatics",
+      "snippet": "Informatics methods, such as text mining and natural language processing, are always involved in bioinformatics research. In this study, we discuss text mining and natural language processing methods in bioinformatics from two perspectives. First, we aim to search for knowledge on biology, retrieve references using text mining methods, and reconstruct databases. For example, protein-protein interactions and gene-disease relationship can be mined from PubMed. Then, we analyze the applications of text mining and natural language processing techniques in bioinformatics, including predicting prote",
+      "full_text": "Informatics methods, such as text mining and natural language processing, are always involved in bioinformatics research. In this study, we discuss text mining and natural language processing methods in bioinformatics from two perspectives. First, we aim to search for knowledge on biology, retrieve references using text mining methods, and reconstruct databases. For example, protein-protein interactions and gene-disease relationship can be mined from PubMed. Then, we analyze the applications of text mining and natural language processing techniques in bioinformatics, including predicting protein structure and function, detecting noncoding RNA. Finally, numerous methods and applications, as well as their contributions to bioinformatics, are discussed for future use by text mining and natural language processing researchers.",
+      "url": "https://openalex.org/W2162233306",
+      "_adapter": "openalex",
+      "authors": [
+        "Zhiqiang Zeng",
+        "Hua Wang Shi",
+        "Yun Wu",
+        "Zhiling Hong"
+      ],
+      "venue": "Computational and Mathematical Methods in Medicine",
+      "publication_date": "2015",
+      "doi": "10.1155/2015/674296",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "natural language processing",
+        "text mining",
+        "bioinformatics",
+        "protein-protein interaction",
+        "gene-disease association",
+        "PubMed",
+        "protein structure prediction",
+        "protein function prediction",
+        "knowledge extraction",
+        "database reconstruction",
+        "Biomedical Text Mining and Ontologies",
+        "Bioinformatics and Genomic Networks",
+        "Genomics and Phylogenetic Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Techniques Comparison for Natural Language Processing",
+      "snippet": "These improvements open many possibilities in solving Natural Language Processing downstream tasks. Such tasks include machine translation, speech recognition, information retrieval, sentiment analysis, summarization, question answering, multilingual dialogue systems development, and many more. Language models are one of the most important components in solving each of the mentioned tasks. This paper is devoted to research and analysis of the most adopted techniques and designs for building and training language models that show a state of the art results. Techniques and components applied in ",
+      "full_text": "These improvements open many possibilities in solving Natural Language Processing downstream tasks. Such tasks include machine translation, speech recognition, information retrieval, sentiment analysis, summarization, question answering, multilingual dialogue systems development, and many more. Language models are one of the most important components in solving each of the mentioned tasks. This paper is devoted to research and analysis of the most adopted techniques and designs for building and training language models that show a state of the art results. Techniques and components applied in the creation of language models and its parts are observed in this paper, paying attention to neural networks, embedding mechanisms, bidirectionality, encoder and decoder architecture, attention, and self-attention, as well as parallelization through using transformer. As a result, the most promising techniques imply pre-training and fine-tuning of a language model, attention-based neural network as a part of model design, and a complex ensemble of multidimensional embedding to build deep context understanding. The latest offered architectures based on these approaches require a lot of computational power for training language models, and it is a direction of further improvement. Algorithm for choosing right model for relevant business task provided considering current challenges and available architectures.",
+      "url": "https://openalex.org/W3046876556",
+      "_adapter": "openalex",
+      "authors": [
+        "Olena Iosifova",
+        "Ievgen Iosifov",
+        "Oleksandr Rolik",
+        "Volodymyr Yu. Sokolov"
+      ],
+      "venue": "CEUR Workshop Proceedings",
+      "publication_date": "2020",
+      "doi": "10.5281/zenodo.3895814",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "language models",
+        "transformer models",
+        "self-attention",
+        "attention mechanism",
+        "bidirectional neural network",
+        "encoder-decoder architecture",
+        "pre-training and fine-tuning",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Speech Recognition and Synthesis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Interpreting and improving natural-language processing (in machines) with natural language-processing (in the brain)",
+      "snippet": "Neural networks models for NLP are typically implemented without the explicit encoding of language rules and yet they are able to break one performance record after another. This has generated a lot of research interest in interpreting the representations learned by these networks. We propose here a novel interpretation approach that relies on the only processing system we have that does understand language: the human brain. We use brain imaging recordings of subjects reading complex natural text to interpret word and sequence embeddings from 4 recent NLP models - ELMo, USE, BERT and Transform",
+      "full_text": "Neural networks models for NLP are typically implemented without the explicit encoding of language rules and yet they are able to break one performance record after another. This has generated a lot of research interest in interpreting the representations learned by these networks. We propose here a novel interpretation approach that relies on the only processing system we have that does understand language: the human brain. We use brain imaging recordings of subjects reading complex natural text to interpret word and sequence embeddings from 4 recent NLP models - ELMo, USE, BERT and Transformer-XL. We study how their representations differ across layer depth, context length, and attention type. Our results reveal differences in the context-related representations across these models. Further, in the transformer models, we find an interaction between layer depth and context length, and between layer depth and attention type. We finally hypothesize that altering BERT to better align with brain recordings would enable it to also better understand language. Probing the altered BERT using syntactic NLP tasks reveals that the model with increased brain-alignment outperforms the original model. Cognitive neuroscientists have already begun using NLP networks to study the brain, and this work closes the loop to allow the interaction between NLP and cognitive neuroscience to be a true cross-pollination.",
+      "url": "https://openalex.org/W2947012833",
+      "_adapter": "openalex",
+      "authors": [
+        "Mariya Toneva",
+        "Leila Wehbe"
+      ],
+      "venue": "neural information processing systems",
+      "publication_date": "2019",
+      "doi": "10.48550/arxiv.1905.11833",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "brain-computer interaction",
+        "word embeddings",
+        "sequence embeddings",
+        "BERT",
+        "Transformer-XL",
+        "ELMo",
+        "Universal Sentence Encoder",
+        "layer depth",
+        "context length",
+        "attention mechanism",
+        "syntactic analysis",
+        "cognitive neuroscience",
+        "Topic Modeling",
+        "Explainable Artificial Intelligence (XAI)",
+        "Neurobiology of Language and Bilingualism"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AD – Elog Data Search Using Natural Language Processing Techniques",
+      "snippet": "AD – Elog Data Search Using Natural Language Processing Techniques",
+      "full_text": null,
+      "url": "https://doi.org/10.2172/1997505",
+      "_adapter": "crossref",
+      "authors": [
+        "Amiin Muse"
+      ],
+      "venue": "AD – Elog Data Search Using Natural Language Processing Techniques",
+      "publication_date": "2023",
+      "doi": "10.2172/1997505",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fundamental Language Processing Techniques",
+      "snippet": "Fundamental Language Processing Techniques",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/9781394297290.ch6",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Language Intelligence",
+      "publication_date": "2025",
+      "doi": "10.1002/9781394297290.ch6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A novel Data Extraction Framework Using Natural Language Processing (DEFNLP) techniques",
+      "snippet": "A novel Data Extraction Framework Using Natural Language Processing (DEFNLP) techniques",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.nlp.2025.100149",
+      "_adapter": "crossref",
+      "authors": [
+        "Tayyaba Hussain",
+        "Muhammad Usman Akram",
+        "Anum Abdul Salam"
+      ],
+      "venue": "Natural Language Processing Journal",
+      "publication_date": "2025",
+      "doi": "10.1016/j.nlp.2025.100149",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Text Mining Techniques and Natural Language Processing",
+      "snippet": "Text Mining Techniques and Natural Language Processing",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/9781394272464.ch7",
+      "_adapter": "crossref",
+      "authors": [
+        "Tzu‐Chia Chen"
+      ],
+      "venue": "Natural Language Processing for Software Engineering",
+      "publication_date": "2025",
+      "doi": "10.1002/9781394272464.ch7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Python String Manipulation Techniques",
+      "snippet": "Python String Manipulation Techniques",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/979-8-8688-0549-3_2",
+      "_adapter": "crossref",
+      "authors": [
+        "Charles Landau"
+      ],
+      "venue": "Mastering Natural Language Processing Part 2",
+      "publication_date": "2024",
+      "doi": "10.1007/979-8-8688-0549-3_2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using natural language processing techniques for automated code refactoring",
+      "snippet": "Using natural language processing techniques for automated code refactoring",
+      "full_text": null,
+      "url": "https://doi.org/10.11606/d.45.2023.tde-18012024-163530",
+      "_adapter": "crossref",
+      "authors": [
+        "Alan Barzilay"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.11606/d.45.2023.tde-18012024-163530",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Natural Language Processing (NLP) Techniques: Usability in Human-Computer Interactions",
+      "snippet": "Natural Language Processing (NLP) Techniques: Usability in Human-Computer Interactions",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/icnlp60986.2024.10692776",
+      "_adapter": "crossref",
+      "authors": [
+        "Satyesh Das",
+        "Divyesh Das"
+      ],
+      "venue": "2024 6th International Conference on Natural Language Processing (ICNLP)",
+      "publication_date": "2024",
+      "doi": "10.1109/icnlp60986.2024.10692776",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Essentials of Natural Language Understanding",
+      "snippet": "Essentials of Natural Language Understanding",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/979-8-8688-0548-6_3",
+      "_adapter": "crossref",
+      "authors": [
+        "Charles Landau"
+      ],
+      "venue": "Mastering Natural Language Processing Part 3",
+      "publication_date": "2024",
+      "doi": "10.1007/979-8-8688-0548-6_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Open Natural Language Processing Development Framework for EHR-based Clinical Research: A case demonstration using the National COVID Cohort Collaborative (N3C)",
+      "snippet": "While we pay attention to the latest advances in clinical natural language processing (NLP), we can notice some resistance in the clinical and translational research community to adopt NLP models due to limited transparency, interpretability, and usability. In this study, we proposed an open natural language processing development framework. We evaluated it through the implementation of NLP algorithms for the National COVID Cohort Collaborative (N3C). Based on the interests in information extraction from COVID-19 related clinical notes, our work includes 1) an open data annotation process usin",
+      "full_text": "While we pay attention to the latest advances in clinical natural language processing (NLP), we can notice some resistance in the clinical and translational research community to adopt NLP models due to limited transparency, interpretability, and usability. In this study, we proposed an open natural language processing development framework. We evaluated it through the implementation of NLP algorithms for the National COVID Cohort Collaborative (N3C). Based on the interests in information extraction from COVID-19 related clinical notes, our work includes 1) an open data annotation process using COVID-19 signs and symptoms as the use case, 2) a community-driven ruleset composing platform, and 3) a synthetic text data generation workflow to generate texts for information extraction tasks without involving human subjects. The corpora were derived from texts from three different institutions (Mayo Clinic, University of Kentucky, University of Minnesota). The gold standard annotations were tested with a single institution's (Mayo) ruleset. This resulted in performances of 0.876, 0.706, and 0.694 in F-scores for Mayo, Minnesota, and Kentucky test datasets, respectively. The study as a consortium effort of the N3C NLP subgroup demonstrates the feasibility of creating a federated NLP algorithm development and benchmarking platform to enhance multi-institution clinical NLP study and adoption. Although we use COVID-19 as a use case in this effort, our framework is general enough to be applied to other domains of interest in clinical NLP.",
+      "url": "https://arxiv.org/abs/2110.10780v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sijia Liu",
+        "Andrew Wen",
+        "Liwei Wang",
+        "Huan He",
+        "Sunyang Fu",
+        "Robert Miller",
+        "Andrew Williams",
+        "Daniel Harris",
+        "Ramakanth Kavuluru",
+        "Mei Liu",
+        "Noor Abu-el-rub",
+        "Dalton Schutte",
+        "Rui Zhang",
+        "Masoud Rouhizadeh",
+        "John D. Osborne",
+        "Yongqun He",
+        "Umit Topaloglu",
+        "Stephanie S Hong",
+        "Joel H Saltz",
+        "Thomas Schaffter",
+        "Emily Pfaff",
+        "Christopher G. Chute",
+        "Tim Duong",
+        "Melissa A. Haendel",
+        "Rafael Fuentes",
+        "Peter Szolovits",
+        "Hua Xu",
+        "Hongfang Liu",
+        "National COVID Cohort Collaborative",
+        "Natural Language Processing",
+        "Subgroup",
+        "National COVID Cohort Collaborative"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.10780v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Automated Multiple-Choice Question Generation Using Natural Language Processing Techniques",
+      "snippet": "Automatic multiple-choice question generation (MCQG) is a useful yet challenging task in Natural Language Processing (NLP). It is the task of automatic generation of correct and relevant questions from textual data. Despite its usefulness, manually creating sizeable, meaningful and relevant questions is a time-consuming and challenging task for teachers. In this paper, we present an NLP-based system for automatic MCQG for Computer-Based Testing Examination (CBTE).We used NLP technique to extract keywords that are important words in a given lesson material. To validate that the system is not pe",
+      "full_text": "Automatic multiple-choice question generation (MCQG) is a useful yet challenging task in Natural Language Processing (NLP). It is the task of automatic generation of correct and relevant questions from textual data. Despite its usefulness, manually creating sizeable, meaningful and relevant questions is a time-consuming and challenging task for teachers. In this paper, we present an NLP-based system for automatic MCQG for Computer-Based Testing Examination (CBTE).We used NLP technique to extract keywords that are important words in a given lesson material. To validate that the system is not perverse, five lesson materials were used to check the effectiveness and efficiency of the system. The manually extracted keywords by the teacher were compared to the auto-generated keywords and the result shows that the system was capable of extracting keywords from lesson materials in setting examinable questions. This outcome is presented in a user-friendly interface for easy accessibility.",
+      "url": "https://arxiv.org/abs/2103.14757v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chidinma A. Nwafor",
+        "Ikechukwu E. Onyenwe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-03-26",
+      "doi": "10.5121/ijnlc.2021.10201",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2103.14757v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Comprehensive Review of State-of-The-Art Methods for Java Code Generation from Natural Language Text",
+      "snippet": "Java Code Generation consists in generating automatically Java code from a Natural Language Text. This NLP task helps in increasing programmers' productivity by providing them with immediate solutions to the simplest and most repetitive tasks. Code generation is a challenging task because of the hard syntactic rules and the necessity of a deep understanding of the semantic aspect of the programming language. Many works tried to tackle this task using either RNN-based, or Transformer-based models. The latter achieved remarkable advancement in the domain and they can be divided into three groups",
+      "full_text": "Java Code Generation consists in generating automatically Java code from a Natural Language Text. This NLP task helps in increasing programmers' productivity by providing them with immediate solutions to the simplest and most repetitive tasks. Code generation is a challenging task because of the hard syntactic rules and the necessity of a deep understanding of the semantic aspect of the programming language. Many works tried to tackle this task using either RNN-based, or Transformer-based models. The latter achieved remarkable advancement in the domain and they can be divided into three groups: (1) encoder-only models, (2) decoder-only models, and (3) encoder-decoder models. In this paper, we provide a comprehensive review of the evolution and progress of deep learning models in Java code generation task. We focus on the most important methods and present their merits and limitations, as well as the objective functions used by the community. In addition, we provide a detailed description of datasets and evaluation metrics used in the literature. Finally, we discuss results of different models on CONCODE dataset, then propose some future directions.",
+      "url": "https://arxiv.org/abs/2306.06371v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jessica López Espejel",
+        "Mahaman Sanoussi Yahaya Alassan",
+        "El Mehdi Chouham",
+        "Walid Dahhane",
+        "El Hassane Ettifouri"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-06-10",
+      "doi": "10.1016/j.nlp.2023.100013",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2306.06371v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards the Study of Morphological Processing of the Tangkhul Language",
+      "snippet": "There is no or little work on natural language processing of Tangkhul language. The current work is a humble beginning of morphological processing of this language using an unsupervised approach. We use a small corpus collected from different sources of text books, short stories and articles of other topics. Based on the experiments carried out, the morpheme identification task using morphessor gives reasonable and interesting output despite using a small corpus.",
+      "full_text": "There is no or little work on natural language processing of Tangkhul language. The current work is a humble beginning of morphological processing of this language using an unsupervised approach. We use a small corpus collected from different sources of text books, short stories and articles of other topics. Based on the experiments carried out, the morpheme identification task using morphessor gives reasonable and interesting output despite using a small corpus.",
+      "url": "https://arxiv.org/abs/2006.16212v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mirinso Shadang",
+        "Navanath Saharia",
+        "Thoudam Doren Singh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.16212v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SpeechPrompt: Prompting Speech Language Models for Speech Processing Tasks",
+      "snippet": "Prompting has become a practical method for utilizing pre-trained language models (LMs). This approach offers several advantages. It allows an LM to adapt to new tasks with minimal training and parameter updates, thus achieving efficiency in both storage and computation. Additionally, prompting modifies only the LM's inputs and harnesses the generative capabilities of language models to address various downstream tasks in a unified manner. This significantly reduces the need for human labor in designing task-specific models. These advantages become even more evident as the number of tasks serv",
+      "full_text": "Prompting has become a practical method for utilizing pre-trained language models (LMs). This approach offers several advantages. It allows an LM to adapt to new tasks with minimal training and parameter updates, thus achieving efficiency in both storage and computation. Additionally, prompting modifies only the LM's inputs and harnesses the generative capabilities of language models to address various downstream tasks in a unified manner. This significantly reduces the need for human labor in designing task-specific models. These advantages become even more evident as the number of tasks served by the LM scales up. Motivated by the strengths of prompting, we are the first to explore the potential of prompting speech LMs in the domain of speech processing. Recently, there has been a growing interest in converting speech into discrete units for language modeling. Our pioneer research demonstrates that these quantized speech units are highly versatile within our unified prompting framework. Not only can they serve as class labels, but they also contain rich phonetic information that can be re-synthesized back into speech signals for speech generation tasks. Specifically, we reformulate speech processing tasks into speech-to-unit generation tasks. As a result, we can seamlessly integrate tasks such as speech classification, sequence generation, and speech generation within a single, unified prompting framework. The experiment results show that the prompting method can achieve competitive performance compared to the strong fine-tuning method based on self-supervised learning models with a similar number of trainable parameters. The prompting method also shows promising results in the few-shot setting. Moreover, with the advanced speech LMs coming into the stage, the proposed prompting framework attains great potential.",
+      "url": "https://arxiv.org/abs/2408.13040v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kai-Wei Chang",
+        "Haibin Wu",
+        "Yu-Kai Wang",
+        "Yuan-Kuei Wu",
+        "Hua Shen",
+        "Wei-Cheng Tseng",
+        "Iu-thing Kang",
+        "Shang-Wen Li",
+        "Hung-yi Lee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-23",
+      "doi": "10.1109/TASLP.2024.3436618",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.13040v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Time, Tense and Aspect in Natural Language Database Interfaces",
+      "snippet": "Most existing natural language database interfaces (NLDBs) were designed to be used with database systems that provide very limited facilities for manipulating time-dependent data, and they do not support adequately temporal linguistic mechanisms (verb tenses, temporal adverbials, temporal subordinate clauses, etc.). The database community is becoming increasingly interested in temporal database systems, that are intended to store and manipulate in a principled manner information not only about the present, but also about the past and future. When interfacing to temporal databases, supporting ",
+      "full_text": "Most existing natural language database interfaces (NLDBs) were designed to be used with database systems that provide very limited facilities for manipulating time-dependent data, and they do not support adequately temporal linguistic mechanisms (verb tenses, temporal adverbials, temporal subordinate clauses, etc.). The database community is becoming increasingly interested in temporal database systems, that are intended to store and manipulate in a principled manner information not only about the present, but also about the past and future. When interfacing to temporal databases, supporting temporal linguistic mechanisms becomes crucial. We present a framework for constructing natural language interfaces for temporal databases (NLTDBs), that draws on research in tense and aspect theories, temporal logics, and temporal databases. The framework consists of a temporal intermediate representation language, called TOP, an HPSG grammar that maps a wide range of questions involving temporal mechanisms to appropriate TOP expressions, and a provably correct method for translating from TOP to TSQL2, TSQL2 being a recently proposed temporal extension of the SQL database language. This framework was employed to implement a prototype NLTDB using ALE and Prolog.",
+      "url": "https://arxiv.org/abs/cmp-lg/9803002v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "I. Androutsopoulos",
+        "G. D. Ritchie",
+        "P. Thanisch"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1998-03-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cmp-lg/9803002v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Challenges Encountered in Turkish Natural Language Processing Studies",
+      "snippet": "Natural language processing is a branch of computer science that combines artificial intelligence with linguistics. It aims to analyze a language element such as writing or speaking with software and convert it into information. Considering that each language has its own grammatical rules and vocabulary diversity, the complexity of the studies in this field is somewhat understandable. For instance, Turkish is a very interesting language in many ways. Examples of this are agglutinative word structure, consonant/vowel harmony, a large number of productive derivational morphemes (practically infi",
+      "full_text": "Natural language processing is a branch of computer science that combines artificial intelligence with linguistics. It aims to analyze a language element such as writing or speaking with software and convert it into information. Considering that each language has its own grammatical rules and vocabulary diversity, the complexity of the studies in this field is somewhat understandable. For instance, Turkish is a very interesting language in many ways. Examples of this are agglutinative word structure, consonant/vowel harmony, a large number of productive derivational morphemes (practically infinite vocabulary), derivation and syntactic relations, a complex emphasis on vocabulary and phonological rules. In this study, the interesting features of Turkish in terms of natural language processing are mentioned. In addition, summary info about natural language processing techniques, systems and various sources developed for Turkish are given.",
+      "url": "https://arxiv.org/abs/2101.11436v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kadir Tohma",
+        "Yakup Kutlu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-01-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2101.11436v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring the Landscape of Natural Language Processing Research",
+      "snippet": "As an efficient approach to understand, generate, and process natural language texts, research in natural language processing (NLP) has exhibited a rapid spread and wide adoption in recent years. Given the increasing research work in this area, several NLP-related approaches have been surveyed in the research community. However, a comprehensive study that categorizes established topics, identifies trends, and outlines areas for future research remains absent. Contributing to closing this gap, we have systematically classified and analyzed research papers in the ACL Anthology. As a result, we p",
+      "full_text": "As an efficient approach to understand, generate, and process natural language texts, research in natural language processing (NLP) has exhibited a rapid spread and wide adoption in recent years. Given the increasing research work in this area, several NLP-related approaches have been surveyed in the research community. However, a comprehensive study that categorizes established topics, identifies trends, and outlines areas for future research remains absent. Contributing to closing this gap, we have systematically classified and analyzed research papers in the ACL Anthology. As a result, we present a structured overview of the research landscape, provide a taxonomy of fields of study in NLP, analyze recent developments in NLP, summarize our findings, and highlight directions for future work.",
+      "url": "https://arxiv.org/abs/2307.10652v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tim Schopf",
+        "Karim Arabi",
+        "Florian Matthes"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-07-20",
+      "doi": "10.26615/978-954-452-092-2_111",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2307.10652v5",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DocSpider: a dataset of cross-domain natural language querying for MongoDB",
+      "snippet": "Natural language querying allows users to formulate questions in a natural language without requiring specific knowledge of the database query language. Large language models have been very successful in addressing the text-to-SQL problem, which is about translating given questions in textual form into SQL statements. Document-oriented NoSQL databases are gaining popularity in the era of big data due to their ability to handle vast amounts of semi-structured data and provide advanced querying functionalities. However, studies on text-to-NoSQL systems, particularly on systems targeting document",
+      "full_text": "Natural language querying allows users to formulate questions in a natural language without requiring specific knowledge of the database query language. Large language models have been very successful in addressing the text-to-SQL problem, which is about translating given questions in textual form into SQL statements. Document-oriented NoSQL databases are gaining popularity in the era of big data due to their ability to handle vast amounts of semi-structured data and provide advanced querying functionalities. However, studies on text-to-NoSQL systems, particularly on systems targeting document databases, are very scarce. In this study, we utilize large language models to create a cross-domain natural language to document database query dataset, DocSpider, leveraging the well-known text-to-SQL challenge dataset Spider. As a document database, we use MongoDB. Furthermore, we conduct experiments to assess the effectiveness of the DocSpider dataset to fine-tune a text-to-NoSQL model against a cross-language transfer learning approach, SQL-to-NoSQL, and zero-shot instruction prompting. The experimental results reveal a significant improvement in the execution accuracy of fine-tuned language models when utilizing the DocSpider dataset.",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1E35B1DBF843B9E0F444B595B975695A/S2977042424000633a.pdf/div-class-title-docspider-a-dataset-of-cross-domain-natural-language-querying-for-mongodb-div.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Arif Görkem Özer', 'username': '~Arif_Görkem_Özer1'}",
+        "{'fullname': 'Recep Firat Cekinel', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Recep%20Firat%20Cekinel'}",
+        "{'fullname': 'Ismail Hakki Toroslu', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Ismail%20Hakki%20Toroslu'}",
+        "{'fullname': 'Pinar Karagoz', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Pinar%20Karagoz'}"
+      ],
+      "venue": "Natural Language Processing",
+      "publication_date": "1761",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "AQk8W0EHAD",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Part-of-speech tagger for Bodo language using deep learning approach",
+      "snippet": "Language processing systems such as part-of-speech (POS) tagging, named entity recognition, machine translation, speech recognition, and language modeling have been well-studied in high-resource languages. Nevertheless, research on these systems for several low-resource languages, including Bodo, Mizo, Nagamese, and others, is either yet to commence or is in its nascent stages. Language model (LM) plays a vital role in the downstream tasks of modern natural language processing. Extensive studies are carried out on LMs for high-resource languages. However, these low-resource languages are still",
+      "full_text": "Language processing systems such as part-of-speech (POS) tagging, named entity recognition, machine translation, speech recognition, and language modeling have been well-studied in high-resource languages. Nevertheless, research on these systems for several low-resource languages, including Bodo, Mizo, Nagamese, and others, is either yet to commence or is in its nascent stages. Language model (LM) plays a vital role in the downstream tasks of modern natural language processing. Extensive studies are carried out on LMs for high-resource languages. However, these low-resource languages are still underreprese. In this study, we first present BodoBERT, an LM for the Bodo language. To the best of our knowledge, this work is the first such effort to develop an LM for Bodo. Second, we present an ensemble deep learning-based POS tagging model for Bodo. The POS tagging model is based on combinations of BiLSTM with conditional random field and stacked embedding of BodoBERT with BytePairEmbeddings. We cover several LMs in the experiment to see how well they work in POS tagging tasks. The best-performing model achieves an F1 score of 0.8041. A comparative experiment was also conducted on Assamese POS taggers, considering that the language is spoken in the same region as Bodo.",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8E223194F0DCB9837640577190631CC3/S2977042424000153a.pdf/div-class-title-part-of-speech-tagger-for-bodo-language-using-deep-learning-approach-div.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Dhrubajyoti Pathak', 'username': '~Dhrubajyoti_Pathak1'}",
+        "{'fullname': 'Sanjib Narzary', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Sanjib%20Narzary'}",
+        "{'fullname': 'Sukumar Nandi', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Sukumar%20Nandi'}",
+        "{'fullname': 'Bidisha Som', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Bidisha%20Som'}"
+      ],
+      "venue": "Natural Language Processing",
+      "publication_date": "1740",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "vjxbg5vhD0",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ranking facts for explaining answers to elementary science questions",
+      "snippet": "In multiple-choice exams, students select one answer from among typically four choices and can explain why they made that particular choice. Students are good at understanding natural language questions and based on their domain knowledge can easily infer the question’s answer by “connecting the dots” across various pertinent facts. Considering automated reasoning for elementary science question answering, we address the novel task of generating explanations for answers from human-authored facts. For this, we examine the practically scalable framework of feature-rich support vector machines le",
+      "full_text": "In multiple-choice exams, students select one answer from among typically four choices and can explain why they made that particular choice. Students are good at understanding natural language questions and based on their domain knowledge can easily infer the question’s answer by “connecting the dots” across various pertinent facts. Considering automated reasoning for elementary science question answering, we address the novel task of generating explanations for answers from human-authored facts. For this, we examine the practically scalable framework of feature-rich support vector machines leveraging domain-targeted, hand-crafted features. Explanations are created from a human-annotated set of nearly 5000 candidate facts in the WorldTree corpus. Our aim is to obtain better matches for valid facts of an explanation for the correct answer of a question over the available fact candidates. To this end, our features offer a comprehensive linguistic and semantic unification paradigm. The machine learning problem is the preference ordering of facts, for which we test pointwise regression versus pairwise learning-to-rank. Our contributions, originating from comprehensive evaluations against nine existing systems, are (1) a case study in which two preference ordering approaches are systematically compared, and where the pointwise approach is shown to outperform the pairwise approach, thus adding to the existing survey of observations on this topic; (2) since our system outperforms a highly-effective TF-IDF-based IR technique by 3.5 and 4.9 points on the development and test sets, respectively, it demonstrates some of the further task improvement possibilities (e.g., in terms of an efficient learning algorithm, semantic features) on this task; (3) it is a practically competent approach that can outperform some variants of BERT-based reranking models; and (4) the human-engineered features make it an interpretable machine learning model for the task.",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F91EBFA314BD93963241E2FF924B48B8/S1351324921000358a.pdf/div-class-title-ranking-facts-for-explaining-answers-to-elementary-science-questions-div.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Jennifer D’Souza', 'username': \"~Jennifer_D'Souza1\"}",
+        "{'fullname': 'Isaiah Onando Mulang', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Isaiah%20Onando%20Mulang'}",
+        "{'fullname': 'Sören Auer', 'username': 'https://orcid.org/orcid-search/search?searchQuery=S%C3%B6ren%20Auer'}"
+      ],
+      "venue": "Natural Language Engineering",
+      "publication_date": "1677",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "H99lXOSpBb",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Automatic language ability assessment method based on natural language processing",
+      "snippet": "Automatic language ability assessment method based on natural language processing",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.nlp.2024.100094",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Nonso Nnamoko', 'username': '~Nonso_Nnamoko1'}",
+        "{'fullname': 'Themis Karaminis'}",
+        "{'fullname': 'Jack Procter'}",
+        "{'fullname': 'Joseph Barrowclough'}",
+        "{'fullname': 'Ioannis Korkontzelos'}"
+      ],
+      "venue": "Natural Language Processing Journal",
+      "publication_date": "1725",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "Zbe8BFiAJ9",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Analytical Review of Preprocessing Techniques in Bengali Natural Language Processing",
+      "snippet": "Research in Bengali Natural Language Processing (BNLP) is rapidly expanding. Despite being one of the most widely spoken languages in the world, BNLP research remains insufficient, particularly in Bengali speech recognition. The language’s rich morphology, agglutinative structure, and diverse dialects make text and speech processing especially challenging. However, these challenges can be addressed with effective preprocessing techniques. Various organizations in Bangladesh and West Bengal are integrating Natural Language Processing (NLP) into their services, but without a thorough understandi",
+      "full_text": "Research in Bengali Natural Language Processing (BNLP) is rapidly expanding. Despite being one of the most widely spoken languages in the world, BNLP research remains insufficient, particularly in Bengali speech recognition. The language’s rich morphology, agglutinative structure, and diverse dialects make text and speech processing especially challenging. However, these challenges can be addressed with effective preprocessing techniques. Various organizations in Bangladesh and West Bengal are integrating Natural Language Processing (NLP) into their services, but without a thorough understanding of preprocessing, these implementations remain incomplete. Applying proper preprocessing techniques to the Bengali language will serve as a foundation for developing robust NLP applications. This paper presents a comprehensive review of preprocessing techniques in BNLP based on state-of-the-art research. It covers key areas such as sentiment analysis, Named Entity Recognition, speech recognition, text categorization, and summarization. First, the paper provides an in-depth discussion of Bengali language characteristics and research areas in BNLP. It then explores the challenges faced by researchers in processing Bengali text and speech. Additionally, it details various preprocessing techniques, highlighting their advantages and disadvantages. Finally, the paper examines future directions for BNLP, emphasizing the role of effective preprocessing in advancing the field.",
+      "url": "https://ieeexplore.ieee.org/iel8/6287639/10820123/11016021.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Sovon Chakraborty'}",
+        "{'fullname': 'Protiva Das'}",
+        "{'fullname': 'Shakib Mahmud Dipto'}",
+        "{'fullname': 'Md. Aktaruzzaman Pramanik'}",
+        "{'fullname': 'Jannatun Noor', 'username': '~Jannatun_Noor1'}"
+      ],
+      "venue": "IEEE Access",
+      "publication_date": "1735",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "yOl5Vnfnq0",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NLP (Natural Language Processing) for NLP (Natural Language Programming)",
+      "snippet": "Natural Language Processing holds great promise for making computer interfaces that are easier to use for people, since people will (hopefully) be able to talk to the computer in their own language, rather than learn a specialized language of computer commands. For programming, however, the necessity of a formal programming language for communicating with a computer has always been taken for granted. We would like to challenge this assumption. We believe that modern Natural Language Processing techniques can make possible the use of natural language to (at least partially) express programming ",
+      "full_text": "Natural Language Processing holds great promise for making computer interfaces that are easier to use for people, since people will (hopefully) be able to talk to the computer in their own language, rather than learn a specialized language of computer commands. For programming, however, the necessity of a formal programming language for communicating with a computer has always been taken for granted. We would like to challenge this assumption. We believe that modern Natural Language Processing techniques can make possible the use of natural language to (at least partially) express programming ideas, thus drastically increasing the accessibility of programming to non-expert users. To demonstrate the feasibility of Natural Language Programming, this paper tackles what are perceived to be some of the hardest cases: steps and loops. We look at a corpus of English descriptions used as programming assignments, and develop some techniques for mapping linguistic constructs onto program structures, which we refer to as programmatic semantics.",
+      "url": "https://link.springer.com/content/pdf/10.1007/11671299_34.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Rada Mihalcea', 'username': ''}",
+        "{'fullname': 'Hugo Liu', 'username': ''}",
+        "{'fullname': 'Henry Lieberman', 'username': '~Henry_Lieberman3'}"
+      ],
+      "venue": "CICLing 2006",
+      "publication_date": "1167",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "IV08R066tc",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Polish natural language inference and factivity: An expert-based dataset and benchmarks",
+      "snippet": "Despite recent breakthroughs in Machine Learning for Natural Language Processing, the Natural Language Inference (NLI) problems still constitute a challenge. To this purpose, we contribute a new dataset that focuses exclusively on the factivity phenomenon; however, our task remains the same as other NLI tasks, that is prediction of entailment, contradiction, or neutral (ECN). In this paper, we describe the LingFeatured NLI corpus and present the results of analyses designed to characterize the factivity/non-factivity opposition in natural language. The dataset contains entirely natural languag",
+      "full_text": "Despite recent breakthroughs in Machine Learning for Natural Language Processing, the Natural Language Inference (NLI) problems still constitute a challenge. To this purpose, we contribute a new dataset that focuses exclusively on the factivity phenomenon; however, our task remains the same as other NLI tasks, that is prediction of entailment, contradiction, or neutral (ECN). In this paper, we describe the LingFeatured NLI corpus and present the results of analyses designed to characterize the factivity/non-factivity opposition in natural language. The dataset contains entirely natural language utterances in Polish and gathers 2432 verb-complement pairs and 309 unique verbs. The dataset is based on the National Corpus of Polish (NKJP) and is a representative subcorpus in regard to syntactic construction [V][że][cc]. We also present an extended version of the set (3035 sentences) consisting more sentences with internal negations. We prepared deep learning benchmarks for both sets. We found that transformer BERT-based models working on sentences obtained relatively good results ($\\approx 89\\%$ F1 score on base dataset). Even though better results were achieved using linguistic features ($\\approx 91\\%$ F1 score on base dataset), this model requires more human labor (humans in the loop) because features were prepared manually by expert linguists. BERT-based models consuming only the input sentences show that they capture most of the complexity of NLI/factivity. Complex cases in the phenomenon—for example, cases with entitlement (E) and non-factive verbs—still remain an open issue for further research.",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3B630FD89EA9B9F0AD6B430D8976CBA2/S1351324923000220a.pdf/div-class-title-polish-natural-language-inference-and-factivity-an-expert-based-dataset-and-benchmarks-div.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Daniel Ziembicki'}",
+        "{'fullname': 'Karolina Seweryn'}",
+        "{'fullname': 'Anna Wróblewska', 'username': '~Anna_Wróblewska1'}"
+      ],
+      "venue": "Natural Language Engineering",
+      "publication_date": "1709",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "vuR2u9zkct",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Introduction to Chinese Natural Language Processing",
+      "snippet": "This book introduces Chinese language-processing issues and techniques to readers who already have a basic background in natural language processing (NLP).",
+      "full_text": "This book introduces Chinese language-processing issues and techniques to readers who already have a basic background in natural language processing (NLP).",
+      "url": "https://doi.org/10.2200/S00211ED1V01Y200909HLT004",
+      "_adapter": "openreview",
+      "authors": [
+        "Kam-Fai Wong",
+        "Wenjie Li",
+        "Ruifeng Xu",
+        "Zheng-sheng Zhang"
+      ],
+      "venue": "undefined 2009",
+      "publication_date": "1230",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "4bfTaLhmdI",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Natural Language Processing: What’s Really Involved?",
+      "snippet": "## Conclusion\n\nSo, our answer to the original question is that the study of NLP in terms o/the overall understanding process is making very good progress. It's not so much that we have developed solutions to all our problems, although we certainly have developed some solutions. The point is that we are starting to understand what the problem is, and this is much more important.\n\n## Acknowledgements\n\nThanks to Larry Birnbaum, David Leake, Chris Owens, and Ashwin Ram for their helpful comments. Ou",
+      "full_text": "## Conclusion\n\nSo, our answer to the original question is that the study of NLP in terms o/the overall understanding process is making very good progress. It's not so much that we have developed solutions to all our problems, although we certainly have developed some solutions. The point is that we are starting to understand what the problem is, and this is much more important.\n\n## Acknowledgements\n\nThanks to Larry Birnbaum, David Leake, Chris Owens, and Ashwin Ram for their helpful comments. Ou",
+      "url": "https://aclanthology.org/T87-1023/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Roger Schank",
+        "Alex Kass"
+      ],
+      "venue": "Theoretical Issues in Natural Language Processing 3",
+      "publication_date": "1987",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "T87-1023",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tutorials",
+      "snippet": "## 1. INTRODUCTION\n\n## 1.1. Why study natural language processing?\n\nThe ability to automatically analyze and understand natural language opens up a wide variety of applications. One of the first was machine translation; after many years of a relatively low level of effort, this area has seen a strong resurgence in the 1980's. Another application area is information retrieval; since much of the world's store of information is in written texts, systems which could understand these texts and extrac",
+      "full_text": "## 1. INTRODUCTION\n\n## 1.1. Why study natural language processing?\n\nThe ability to automatically analyze and understand natural language opens up a wide variety of applications. One of the first was machine translation; after many years of a relatively low level of effort, this area has seen a strong resurgence in the 1980's. Another application area is information retrieval; since much of the world's store of information is in written texts, systems which could understand these texts and extrac",
+      "url": "https://aclanthology.org/H89-1004/",
+      "_adapter": "acl_anthology",
+      "authors": [],
+      "venue": "Speech and Natural Language: Proceedings of a Workshop Held at Philadelphia, Pennsylvania, February 21-23, 1989",
+      "publication_date": "1989",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "H89-1004",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On Parsing Control for Efficient Text Analysis",
+      "snippet": "## 3. Parser at Work\n\nThe modules described so far have been integrated in a system for text understanding currently under development at IRST [1]. The system has been implemented in Common Lisp. As for the linguistic modules of the system, both syntactic and semantic information are encoded using a formalism based on Typed Feature Structures.\n\nIn the near future we plan to do more extensive experiments to find the most effective way of combining thefourcriteriaand to consider additionalcriteria",
+      "full_text": "## 3. Parser at Work\n\nThe modules described so far have been integrated in a system for text understanding currently under development at IRST [1]. The system has been implemented in Common Lisp. As for the linguistic modules of the system, both syntactic and semantic information are encoded using a formalism based on Typed Feature Structures.\n\nIn the near future we plan to do more extensive experiments to find the most effective way of combining thefourcriteriaand to consider additionalcriteria",
+      "url": "https://aclanthology.org/1995.iwpt-1.18/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Fabio Ciravegna",
+        "Alberto Lavelli"
+      ],
+      "venue": "Proceedings of the Fourth International Workshop on Parsing Technologies",
+      "publication_date": "1995",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "1995.iwpt-1.18",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NLP Workbench: Efficient and Extensible Integration of State-of-the-art Text Mining Tools",
+      "snippet": "## 4 Components\n\nNLP Workbench already includes a variety of tools and models for text mining. Most of the components come from state-of-the-art research in the respective subfields. Others are baseline implementations to demonstrate NLP Workbench's extensibility, showing that developers can straightforwardly incorporate new tools and build pipelines from existing ones. One benefit of the flexible and modular design as described in §3 is that all built-in tools and models can easily be replaced",
+      "full_text": "## 4 Components\n\nNLP Workbench already includes a variety of tools and models for text mining. Most of the components come from state-of-the-art research in the respective subfields. Others are baseline implementations to demonstrate NLP Workbench's extensibility, showing that developers can straightforwardly incorporate new tools and build pipelines from existing ones. One benefit of the flexible and modular design as described in §3 is that all built-in tools and models can easily be replaced",
+      "url": "https://aclanthology.org/2023.eacl-demo.3/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Peiran Yao",
+        "Matej Kosmajac",
+        "Abeer Waheed",
+        "Kostyantyn Guzhva",
+        "Natalie Hervieux",
+        "Denilson Barbosa"
+      ],
+      "venue": "Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations",
+      "publication_date": "2023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2023.eacl-demo.3",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "White Paper on Natural Language Processing",
+      "snippet": "## 1.2. Barriers to P r o g r e s s\n\n## 1.2.1. Success and Limitations Thus Far\n\nNLP systems perform three related functions: analysis (or interpretation) of the input, mapping it into an expression in some meaning representation language (MRL); reasoning about the interpretation to determine the content of what should be produced in response to the user, perhaps accessing information in databases, expert systems, etc: and finally, generation of a response, perhaps as a natural-language utteranc",
+      "full_text": "## 1.2. Barriers to P r o g r e s s\n\n## 1.2.1. Success and Limitations Thus Far\n\nNLP systems perform three related functions: analysis (or interpretation) of the input, mapping it into an expression in some meaning representation language (MRL); reasoning about the interpretation to determine the content of what should be produced in response to the user, perhaps accessing information in databases, expert systems, etc: and finally, generation of a response, perhaps as a natural-language utteranc",
+      "url": "https://aclanthology.org/H89-2078/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Ralph Weischedel",
+        "Jaime Carbonell",
+        "Barbara Grosz",
+        "Wendy Lehnert",
+        "Mitchell Marcus",
+        "Raymond Perrault",
+        "Robert Wilensky"
+      ],
+      "venue": "Speech and Natural Language: Proceedings of a Workshop Held at Cape Cod, Massachusetts, October 15-18, 1989",
+      "publication_date": "1989",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "H89-2078",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Research in Natural Language Processing",
+      "snippet": "## RECENT RESULTS\n\n- In a lexicalized grammar such as the lexicalized treeadjoining rammar (LTAG), each lexical item is associated with one or more elementary trees (structures), called supevtags. We have developed techniques to eliminate or substantially reduce the supertag assignment ambiguity by using local lexical dependencies and their distribution, prior to parsing. After this step only explicit indication of substitutions and adjoinings must be indicated to complete parsing. Preliminary e",
+      "full_text": "## RECENT RESULTS\n\n- In a lexicalized grammar such as the lexicalized treeadjoining rammar (LTAG), each lexical item is associated with one or more elementary trees (structures), called supevtags. We have developed techniques to eliminate or substantially reduce the supertag assignment ambiguity by using local lexical dependencies and their distribution, prior to parsing. After this step only explicit indication of substitutions and adjoinings must be indicated to complete parsing. Preliminary e",
+      "url": "https://aclanthology.org/H94-1119/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "A. Joshi",
+        "M. Marcus",
+        "M. Steedman",
+        "B. Webber"
+      ],
+      "venue": "Human Language Technology: Proceedings of a Workshop held at Plainsboro, New Jersey, March 8-11, 1994",
+      "publication_date": "1994",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "H94-1119",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards Ontology-based Natural Language Processing",
+      "snippet": "## 1 Introduction\n\nOntologies are now being recognised as important components of information systems information processing. It is commonly accepted that an ontology is an explicit specification of a conceptualisation (Gruber, 1995). In the areas of knowledge representation and reasoning (KR) and of conceptual modelling, it has long recognised that conceptualising a domain is a prerequisite for understanding the domain and processing information about the especially in the case of large, non-tr",
+      "full_text": "## 1 Introduction\n\nOntologies are now being recognised as important components of information systems information processing. It is commonly accepted that an ontology is an explicit specification of a conceptualisation (Gruber, 1995). In the areas of knowledge representation and reasoning (KR) and of conceptual modelling, it has long recognised that conceptualising a domain is a prerequisite for understanding the domain and processing information about the especially in the case of large, non-tr",
+      "url": "https://aclanthology.org/W04-0609/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Dominique Estival",
+        "Chris Nowak",
+        "Andrew Zschorn"
+      ],
+      "venue": "Proceeedings of the Workshop on NLP and XML (NLPXML-2004): RDF/RDFS and OWL in Language Technology",
+      "publication_date": "2004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "W04-0609",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Stanford CoreNLP Natural Language Processing Toolkit",
+      "snippet": "## References\n\nSteven Bethard, Philip Ogren, and Lee Becker. 2014. ClearTK 2.0: Design patterns for machine learning in UIMA. In LREC 2014 .\n\nSteven Bird, Ewan Klein, and Edward Loper. 2009. Natural Language Processing with Python . O'Reilly Media.\n\nJoshua Bloch. 2008. Effective Java . Addison Wesley, Upper Saddle River, NJ, 2nd edition.\n\nAngel X. Chang and Christopher D. Manning. 2012. SUTIME: A library for recognizing and normalizing time expressions. In LREC 2012 .\n\nJames Clarke, Vivek Srikum",
+      "full_text": "## References\n\nSteven Bethard, Philip Ogren, and Lee Becker. 2014. ClearTK 2.0: Design patterns for machine learning in UIMA. In LREC 2014 .\n\nSteven Bird, Ewan Klein, and Edward Loper. 2009. Natural Language Processing with Python . O'Reilly Media.\n\nJoshua Bloch. 2008. Effective Java . Addison Wesley, Upper Saddle River, NJ, 2nd edition.\n\nAngel X. Chang and Christopher D. Manning. 2012. SUTIME: A library for recognizing and normalizing time expressions. In LREC 2012 .\n\nJames Clarke, Vivek Srikum",
+      "url": "https://aclanthology.org/P14-5010/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Christopher Manning",
+        "Mihai Surdeanu",
+        "John Bauer",
+        "Jenny Finkel",
+        "Steven Bethard",
+        "David McClosky"
+      ],
+      "venue": "Proceedings of 52nd Annual Meeting of the Association for Computational Linguistics: System Demonstrations",
+      "publication_date": "2014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "P14-5010",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "acl_anthology",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:40+0100",
@@ -3609,5 +4943,23 @@
     "query": null,
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:28:50Z"
+  },
+  "second_production": {
+    "query": "Natural Language Processing Techniques facts work",
+    "head": "Natural Language Processing Techniques",
+    "source": "term",
+    "facet": [
+      "facts",
+      "work"
+    ],
+    "long_forms": {},
+    "term": "Natural Language Processing Techniques",
+    "candidates": [
+      "Topic Modeling",
+      "Multimodal Machine Learning Applications",
+      "Natural Language Processing Techniques"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:29:21Z"
   }
 }

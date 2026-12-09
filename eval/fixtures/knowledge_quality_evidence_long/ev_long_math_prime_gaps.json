@@ -39,6 +39,11 @@
       "openalex": "infinitude of twin primes small",
       "crossref": "infinitude of twin primes small",
       "arxiv": "infinitude of twin primes small"
+    },
+    "second_production": {
+      "openalex": "prime number distribution small",
+      "crossref": "prime number distribution small",
+      "arxiv": "prime number distribution small"
     }
   },
   "routes": {
@@ -109,6 +114,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -131,6 +153,11 @@
       "openalex": 941.1,
       "crossref": 3231.4,
       "arxiv": 720.2
+    },
+    "second_production": {
+      "openalex": 1129.7,
+      "crossref": 5551.0,
+      "arxiv": 782.4
     }
   },
   "gold_route_discipline": "general_science",
@@ -1261,6 +1288,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2721,6 +2753,689 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "The local distribution of the number of small prime factors: variation of the classical theme",
+      "snippet": "The local distribution of the number of small prime factors: variation of the classical theme",
+      "full_text": null,
+      "url": "https://openalex.org/W2794689801",
+      "_adapter": "openalex",
+      "authors": [
+        "Krishnaswami Alladi",
+        "Todd Molnar"
+      ],
+      "venue": "The Ramanujan Journal",
+      "publication_date": "2019",
+      "doi": "10.1007/s11139-019-00151-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "small prime factors",
+        "number of distinct prime factors",
+        "omega function",
+        "local distribution",
+        "uniform estimates",
+        "asymptotic analysis",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Smarandache Functions and Recreational Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the random nature of (prime) number distribution",
+      "snippet": "Let pi(x) denote the number of primes smaller or equal to x. We compare sqrt{pi}(x) with sqrt{R}(x) and sqrt{li}(x), where R(x) and li(x) are the Riemann function and the logarithmic integral, respectively. We show a regularity in the distribution of the natural numbers in terms of a phase related to sqrt{pi}-sqrt{R} and indicate how li(x) can cross pi(x) for the first time.",
+      "full_text": "Let pi(x) denote the number of primes smaller or equal to x. We compare sqrt{pi}(x) with sqrt{R}(x) and sqrt{li}(x), where R(x) and li(x) are the Riemann function and the logarithmic integral, respectively. We show a regularity in the distribution of the natural numbers in terms of a phase related to sqrt{pi}-sqrt{R} and indicate how li(x) can cross pi(x) for the first time.",
+      "url": "https://openalex.org/W121956716",
+      "_adapter": "openalex",
+      "authors": [
+        "Erika Alvarez",
+        "J. Pestieau"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004",
+      "doi": "10.48550/arxiv.math/0412288",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "prime number distribution",
+        "prime counting function",
+        "Riemann function",
+        "logarithmic integral",
+        "prime number theorem",
+        "Riemann hypothesis",
+        "prime number conjectures",
+        "Analytic Number Theory Research",
+        "Advanced Mathematical Theories and Applications",
+        "Limits and Structures in Graph Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Irregularities in the Distribution of Primes and Twin Primes",
+      "snippet": "The maxima and minima of $\\langle L(x)\\rangle - \\pi (x),\\langle R(x)\\rangle - \\pi (x)$, and $\\langle {L_2}(x)\\rangle - {\\pi _2}(x)$ in various intervals up to $x = 8 \\times {10^{10}}$ are tabulated. Here $\\pi (x)$ and ${\\pi _2}(x)$ are respectively the number of primes and twin primes not exceeding $x,L(x)$ is the logarithmic integral, $R(x)$ is Riemann’s approximation to $\\pi (x)$, and ${L_2}(x)$ is the Hardy-Littlewood approximation to ${\\pi _2}(x)$. The computation of the sum of inverses of twin primes less than $8 \\times {10^{10}}$ gives a probable value $1.9021604 \\pm 5 \\times {10^{ - 7}}",
+      "full_text": "The maxima and minima of $\\langle L(x)\\rangle - \\pi (x),\\langle R(x)\\rangle - \\pi (x)$, and $\\langle {L_2}(x)\\rangle - {\\pi _2}(x)$ in various intervals up to $x = 8 \\times {10^{10}}$ are tabulated. Here $\\pi (x)$ and ${\\pi _2}(x)$ are respectively the number of primes and twin primes not exceeding $x,L(x)$ is the logarithmic integral, $R(x)$ is Riemann’s approximation to $\\pi (x)$, and ${L_2}(x)$ is the Hardy-Littlewood approximation to ${\\pi _2}(x)$. The computation of the sum of inverses of twin primes less than $8 \\times {10^{10}}$ gives a probable value $1.9021604 \\pm 5 \\times {10^{ - 7}}$ for Brun’s constant.",
+      "url": "https://openalex.org/W1971828353",
+      "_adapter": "openalex",
+      "authors": [
+        "Richard P. Brent"
+      ],
+      "venue": "Mathematics of Computation",
+      "publication_date": "1975",
+      "doi": "10.1090/s0025-5718-1975-0369287-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime number distribution",
+        "twin primes",
+        "prime counting function",
+        "logarithmic integral",
+        "mathematical tables",
+        "Analytic Number Theory Research",
+        "Mathematical Approximation and Integration",
+        "Limits and Structures in Graph Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "On the Distribution of Supersingular Primes",
+      "snippet": "Let E be a fixed elliptic curve defined over the rational numbers. We prove that the number of primes p ≤ x such that E has supersingular reduction mod p is greater than for any positive δ and x sufficiently large. Here logkx is defined recursively as log(logk-1 x) and log1x = logx. We also establish several results related to the Lang-Trotter conjecture.",
+      "full_text": "Let E be a fixed elliptic curve defined over the rational numbers. We prove that the number of primes p ≤ x such that E has supersingular reduction mod p is greater than for any positive δ and x sufficiently large. Here logkx is defined recursively as log(logk-1 x) and log1x = logx. We also establish several results related to the Lang-Trotter conjecture.",
+      "url": "https://openalex.org/W1964637560",
+      "_adapter": "openalex",
+      "authors": [
+        "Étienne Fouvry",
+        "M. Ram Murty"
+      ],
+      "venue": "Canadian Journal of Mathematics",
+      "publication_date": "1996",
+      "doi": "10.4153/cjm-1996-004-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "supersingular primes",
+        "elliptic curves over the rationals",
+        "supersingular reduction",
+        "prime number distribution",
+        "Lang-Trotter conjecture",
+        "elliptic curve isogenies",
+        "Analytic Number Theory Research",
+        "Algebraic Geometry and Number Theory",
+        "Advanced Algebra and Geometry"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Distribution of Prime Numbers",
+      "snippet": "The Distribution of Prime Numbers",
+      "full_text": null,
+      "url": "https://openalex.org/W1567653974",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohammed Bouras"
+      ],
+      "venue": "Nature",
+      "publication_date": "1933",
+      "doi": "10.1038/132732d0",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime number distribution",
+        "prime counting function",
+        "prime number theorem",
+        "Riemann zeta function",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Meromorphic and Entire Functions"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Observation on Distribution of Prime Numbers",
+      "snippet": "In this research first, a sequence of properties called delta is assigned to each prime number and then examined. Deltas are only dependent on the distribution of prime numbers, so the results obtained for the delta distribution can be considered as a proxy for the distribution of prime numbers. The first observation was that these properties are not unique and different prime numbers may have the same value of delta of a given order. It was found that a small number of deltas cover a large portion of prime numbers, so by recognizing repetitive deltas, the next prime numbers can be predicted w",
+      "full_text": "In this research first, a sequence of properties called delta is assigned to each prime number and then examined. Deltas are only dependent on the distribution of prime numbers, so the results obtained for the delta distribution can be considered as a proxy for the distribution of prime numbers. The first observation was that these properties are not unique and different prime numbers may have the same value of delta of a given order. It was found that a small number of deltas cover a large portion of prime numbers, so by recognizing repetitive deltas, the next prime numbers can be predicted with a certain probability, but the most important observation of this study is the normal distribution of deltas. This research has not tried to justify the obtained observations and instead of answering the questions, it seeks to ask the right question.",
+      "url": "https://openalex.org/W3172848554",
+      "_adapter": "openalex",
+      "authors": [
+        "Dariush Bahrami"
+      ],
+      "venue": "Preprints.org",
+      "publication_date": "2021",
+      "doi": "10.20944/preprints202106.0416.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "prime numbers",
+        "prime number distribution",
+        "delta sequences",
+        "prime prediction",
+        "prime gaps",
+        "Analytic Number Theory Research",
+        "Advanced Mathematical Theories and Applications",
+        "Probability and Statistical Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Subtleties in the Distribution of Primes",
+      "snippet": "There are only very few proved results concerning the distribution of primes in short intervals. The prime number theorem tells us that the average density of primes around x is approximately 1/ln x. This means that if we consider an interval of length Δx about x and choose any integer t in this interval, then the probability of t being a prime will approach 1/ln x as x → ∞, if Δx is small compared to x. This implies that the primes tend to thin out as x grows larger; an implication that becomes obvious when considering that the condition for a randomly picked integer x to be composite is that",
+      "full_text": "There are only very few proved results concerning the distribution of primes in short intervals. The prime number theorem tells us that the average density of primes around x is approximately 1/ln x. This means that if we consider an interval of length Δx about x and choose any integer t in this interval, then the probability of t being a prime will approach 1/ln x as x → ∞, if Δx is small compared to x. This implies that the primes tend to thin out as x grows larger; an implication that becomes obvious when considering that the condition for a randomly picked integer x to be composite is that it has some prime factor \\( \\le \\sqrt x \\), and that there are more prime factors \\( \\le \\sqrt x \\) to choose from when x is larger.",
+      "url": "https://openalex.org/W4205582223",
+      "_adapter": "openalex",
+      "authors": [
+        "Hans Riesel"
+      ],
+      "venue": "Birkhäuser Boston eBooks",
+      "publication_date": "1985",
+      "doi": "10.1007/978-1-4757-1089-2_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime number distribution",
+        "short intervals",
+        "prime number theorem",
+        "prime density",
+        "prime gaps",
+        "prime factors",
+        "probabilistic number theory",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Mathematical Approximation and Integration"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Subtleties in the Distribution of Primes",
+      "snippet": "There are only very few proved results concerning the distribution of primes in short intervals. The prime number theorem tells us that the average density of primes around x is approximately 1/ln x. This means that if we consider an interval of length Δx about x and choose any integer t in this interval, then the probability of t being a prime will approach 1/ln x as x → ∞, if Δx is small compared to x. This implies that the primes tend to thin out as x grows larger; an implication that becomes obvious when considering that the condition for a randomly picked integer x to be composite is that",
+      "full_text": "There are only very few proved results concerning the distribution of primes in short intervals. The prime number theorem tells us that the average density of primes around x is approximately 1/ln x. This means that if we consider an interval of length Δx about x and choose any integer t in this interval, then the probability of t being a prime will approach 1/ln x as x → ∞, if Δx is small compared to x. This implies that the primes tend to thin out as x grows larger; an implication that becomes obvious when considering that the condition for a randomly picked integer x to be composite is that it has some prime factor $$ \\leqslant \\sqrt {{x,}} $$ , and that there are more prime factors $$ \\leqslant \\sqrt {x} $$ to choose from when x is larger.",
+      "url": "https://openalex.org/W4253943919",
+      "_adapter": "openalex",
+      "authors": [
+        "Hans Riesel"
+      ],
+      "venue": "Birkhäuser Boston eBooks",
+      "publication_date": "1994",
+      "doi": "10.1007/978-1-4612-0251-6_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime number distribution",
+        "short intervals",
+        "prime number theorem",
+        "prime density",
+        "prime gaps",
+        "prime factors",
+        "probabilistic number theory",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Mathematical Approximation and Integration"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Axiomatic Resolution of the Riemann Hypothesis via Self-Dual Closure: Statistical Invariants of Prime Distribution",
+      "snippet": "Axiomatic Resolution of the Riemann Hypothesis via Self-Dual Closure: Statistical Invariants of Prime Distribution",
+      "full_text": null,
+      "url": "https://doi.org/10.55277/researchhub.lko1jsoq",
+      "_adapter": "crossref",
+      "authors": [
+        "Prime Number Tomita"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.55277/researchhub.lko1jsoq",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Distribution of the error in the Prime Number Theorem",
+      "snippet": "Distribution of the error in the Prime Number Theorem",
+      "full_text": null,
+      "url": "https://doi.org/10.1090/mbk/154/34",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Analytic Number Theory Revealed",
+      "publication_date": "2025",
+      "doi": "10.1090/mbk/154/34",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prime Numbers Distribution Line",
+      "snippet": "During the analysis of the fractal-primorial periodicity of the natural series of numbers, presented in the form of an alternation (sequence) of prime numbers (1 smallest prime factor &gt; 1 of any integer), the regularity of prime numbers distribution was revealed. That is, the theorem is proved that for any integer = N on the segment of the natural series of numbers from 1 to N + 2N: (1) prime numbers are arranged in groups, by exactly three consecutive prime numbers of the form: (Р1-Р2-Р3). In this case, the distance from the first to the third prime number of any group is less than 2N inte",
+      "full_text": "During the analysis of the fractal-primorial periodicity of the natural series of numbers, presented in the form of an alternation (sequence) of prime numbers (1 smallest prime factor &gt; 1 of any integer), the regularity of prime numbers distribution was revealed. That is, the theorem is proved that for any integer = N on the segment of the natural series of numbers from 1 to N + 2N: (1) prime numbers are arranged in groups, by exactly three consecutive prime numbers of the form: (Р1-Р2-Р3). In this case, the distance from the first to the third prime number of any group is less than 2N integers, that is, Р3–Р1 &lt; 2N integers. (2) These same prime numbers are redistributed in a line in groups, by exactly two consecutive prime numbers, on all segments of the natural series of numbers shorter than 2Nintegers.",
+      "url": "https://doi.org/10.5772/intechopen.92639",
+      "_adapter": "crossref",
+      "authors": [
+        "Shcherbakov Aleksandr Gennadiyevich"
+      ],
+      "venue": "Number Theory and Its Applications",
+      "publication_date": "2020",
+      "doi": "10.5772/intechopen.92639",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Prime Number Theorem",
+      "snippet": "The Prime Number Theorem",
+      "full_text": null,
+      "url": "https://doi.org/10.1090/gsm/203/09",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Graduate Studies in Mathematics",
+      "publication_date": "2019",
+      "doi": "10.1090/gsm/203/09",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Prime Distribution",
+      "snippet": "The Prime Distribution",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-540-85298-8_4",
+      "_adapter": "crossref",
+      "authors": [
+        "Manfred Schroeder"
+      ],
+      "venue": "Number Theory in Science and Communication",
+      "publication_date": "2008",
+      "doi": "10.1007/978-3-540-85298-8_4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Distribution of Prime Numbers",
+      "snippet": "Distribution of Prime Numbers",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781009504522.006",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Essays in Classical Number Theory",
+      "publication_date": "2025",
+      "doi": "10.1017/9781009504522.006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Riemann Hypothesis and the Golden Spiral in Prime Number Distribution",
+      "snippet": "Riemann Hypothesis and the Golden Spiral in Prime Number Distribution",
+      "full_text": null,
+      "url": "https://doi.org/10.54985/peeref.2504p9653504",
+      "_adapter": "crossref",
+      "authors": [
+        "Seyed Kazem Mousavi"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.54985/peeref.2504p9653504",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Simple Proof Of The Prime Number Theorem",
+      "snippet": "It is shown that the Mean Value Theorem for arithmetic functions, and simple properties of the zeta function are sufficient to assemble proofs of the Prime Number Theorem, and Dirichlet Theorem. These are among the simplest proofs of the asymptotic formulas of the corresponding prime counting functions.",
+      "full_text": "It is shown that the Mean Value Theorem for arithmetic functions, and simple properties of the zeta function are sufficient to assemble proofs of the Prime Number Theorem, and Dirichlet Theorem. These are among the simplest proofs of the asymptotic formulas of the corresponding prime counting functions.",
+      "url": "https://arxiv.org/abs/1510.03465v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "N. A. Carella"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-10-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1510.03465v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inclusive prime number races",
+      "snippet": "Let $π(x;q,a)$ denote the number of primes up to $x$ that are congruent to $a$ modulo $q$. A prime number race, for fixed modulus $q$ and residue classes $a_1, \\ldots, a_r$, investigates the system of inequalities $π(x;q,a_1) > π(x;q,a_2) > \\cdots > π(x;q,a_r)$. The study of prime number races was initiated by Chebyshev and further studied by many others, including Littlewood, Shanks-Rényi, Knapowski-Turan, and Kaczorowski. We expect that this system of inequalities should have arbitrarily large solutions $x$, and moreover we expect the same to be true no matter how we permute the residue clas",
+      "full_text": "Let $π(x;q,a)$ denote the number of primes up to $x$ that are congruent to $a$ modulo $q$. A prime number race, for fixed modulus $q$ and residue classes $a_1, \\ldots, a_r$, investigates the system of inequalities $π(x;q,a_1) > π(x;q,a_2) > \\cdots > π(x;q,a_r)$. The study of prime number races was initiated by Chebyshev and further studied by many others, including Littlewood, Shanks-Rényi, Knapowski-Turan, and Kaczorowski. We expect that this system of inequalities should have arbitrarily large solutions $x$, and moreover we expect the same to be true no matter how we permute the residue classes $a_j$; if this is the case, and if the logarithmic density of the set of such $x$ exists and is positive, the prime number race is called inclusive. In breakthrough research, Rubinstein and Sarnak proved conditionally that every prime number race is inclusive; they assumed not only the generalized Riemann hypothesis but also a strong statement about the linear independence of the zeros of Dirichlet $L$-functions. We show that the same conclusion can be reached assuming the generalized Riemann hypothesis and a substantially weaker linear independence hypothesis. In fact, we can assume that almost all of the zeros may be involved in $\\mathbb{Q}$-linear relations; and we can also conclude more strongly that the associated limiting distribution has mass everywhere. This work makes use of a number of ideas from probability, the explicit formula from number theory, and the Kronecker-Weyl equidistribution theorem.",
+      "url": "https://arxiv.org/abs/1710.00088v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Greg Martin",
+        "Nathan Ng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-09-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.00088v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Torsion primes for elliptic curves over degree 8 number fields",
+      "snippet": "Let $d\\geq 1$ be an integer and let $p$ be a rational prime. Recall that $p$ is a torsion prime of degree $d$ if there exists an elliptic curve $E$ over a degree $d$ number field $K$ such that $E$ has a $K$-rational point of order $p$. Derickx, Kamienny, Stein and Stoll have computed the torsion primes of degrees 4, 5, 6 and 7; we verify that these techniques can be extended to determine the torsion primes of degree 8.",
+      "full_text": "Let $d\\geq 1$ be an integer and let $p$ be a rational prime. Recall that $p$ is a torsion prime of degree $d$ if there exists an elliptic curve $E$ over a degree $d$ number field $K$ such that $E$ has a $K$-rational point of order $p$. Derickx, Kamienny, Stein and Stoll have computed the torsion primes of degrees 4, 5, 6 and 7; we verify that these techniques can be extended to determine the torsion primes of degree 8.",
+      "url": "https://arxiv.org/abs/2304.14284v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Maleeha Khawaja"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-04-27",
+      "doi": "10.1007/s40993-024-00533-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.14284v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An annotated bibliography for comparative prime number theory",
+      "snippet": "The goal of this annotated bibliography is to record every publication on the topic of comparative prime number theory (through mid-2024) together with a summary of its results. We use a unified system of notation for the quantities being studied and for the hypotheses under which results are obtained.",
+      "full_text": "The goal of this annotated bibliography is to record every publication on the topic of comparative prime number theory (through mid-2024) together with a summary of its results. We use a unified system of notation for the quantities being studied and for the hypotheses under which results are obtained.",
+      "url": "https://arxiv.org/abs/2309.08729v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Greg Martin",
+        "Pu Justin Scarfy Yang",
+        "Aram Bahrini",
+        "Prajeet Bajpai",
+        "Kübra Benli",
+        "Jenna Downey",
+        "Yuan Yuan Li",
+        "Xiaoxuan Liang",
+        "Amir Parvardi",
+        "Reginald Simpson",
+        "Ethan Patrick White",
+        "Chi Hoi Yip"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-15",
+      "doi": "10.1016/j.exmath.2024.125644",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.08729v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Explicit isogenies of prime degree over number fields",
+      "snippet": "We provide an explicit and algorithmic version of a theorem of Momose classifying isogenies of prime degree of elliptic curves over number fields, which we implement in Sage and PARI/GP. Combining this algorithm with recent work of Box-Gajović-Goodman we determine the first instances of isogenies of prime degree for cubic number fields, as well as for several quadratic fields not previously known. While the correctness of the general algorithm relies on the Generalised Riemann Hypothesis, the algorithm is unconditional for the restricted class of semistable elliptic curves.",
+      "full_text": "We provide an explicit and algorithmic version of a theorem of Momose classifying isogenies of prime degree of elliptic curves over number fields, which we implement in Sage and PARI/GP. Combining this algorithm with recent work of Box-Gajović-Goodman we determine the first instances of isogenies of prime degree for cubic number fields, as well as for several quadratic fields not previously known. While the correctness of the general algorithm relies on the Generalised Riemann Hypothesis, the algorithm is unconditional for the restricted class of semistable elliptic curves.",
+      "url": "https://arxiv.org/abs/2203.06009v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Barinder S. Banwait",
+        "Maarten Derickx"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-03-11",
+      "doi": "10.2140/ant.2025.19.1147",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2203.06009v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sieve Procedure for the Möbius prime-functions, the Infinitude of Primes and the Prime Number Theorem",
+      "snippet": "Using a sieve procedure akin to the sieve of Eratosthenes we show how for each prime $p$ to build the corresponding Möbius prime-function, which in the limit of infinitely large primes becomes identical to the original Möbius function. Discussing this limit we present two simple proofs of the Prime Number Theorem. In the framework of this approach we give several proofs of the infinitude of primes.",
+      "full_text": "Using a sieve procedure akin to the sieve of Eratosthenes we show how for each prime $p$ to build the corresponding Möbius prime-function, which in the limit of infinitely large primes becomes identical to the original Möbius function. Discussing this limit we present two simple proofs of the Prime Number Theorem. In the framework of this approach we give several proofs of the infinitude of primes.",
+      "url": "https://arxiv.org/abs/1004.1563v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "R. M. Abrarov",
+        "S. M. Abrarov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-04-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1004.1563v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the sum of a prime and a square-free number co-prime to any integer with at most two prime factors",
+      "snippet": "Every natural number greater than $2$ can be written as the sum of a prime and a square-free number, and recent work has imposed additional divisibility conditions on the square-free number. We overcome limitations in these works to prove new results on square-free numbers co-prime to any integer with up to two prime factors, which make the expected asymptotic results explicit.",
+      "full_text": "Every natural number greater than $2$ can be written as the sum of a prime and a square-free number, and recent work has imposed additional divisibility conditions on the square-free number. We overcome limitations in these works to prove new results on square-free numbers co-prime to any integer with up to two prime factors, which make the expected asymptotic results explicit.",
+      "url": "https://arxiv.org/abs/2506.11814v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ethan S. Lee",
+        "Rowan O'Clarey"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.11814v4",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:17:09+0100",
@@ -2764,5 +3479,26 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:29:07Z"
+  },
+  "second_production": {
+    "query": "prime number distribution small",
+    "head": "prime number distribution",
+    "source": "term",
+    "facet": [
+      "small"
+    ],
+    "long_forms": {},
+    "term": "prime number distribution",
+    "candidates": [
+      "Analytic Number Theory Research",
+      "Limits and Structures in Graph Theory",
+      "Algebraic Geometry and Number Theory",
+      "History and Theory of Mathematics",
+      "history of mathematics",
+      "prime k-tuples conjecture",
+      "prime number distribution"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:29:29Z"
   }
 }

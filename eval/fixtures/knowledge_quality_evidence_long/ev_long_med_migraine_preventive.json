@@ -64,6 +64,16 @@
       "clinicaltrials_gov": "migraine prophylaxis cut number month",
       "openfda": "migraine prophylaxis cut number month",
       "europe_pmc": "migraine prophylaxis cut number month"
+    },
+    "second_production": {
+      "openalex": "acute migraine treatment cut number month",
+      "crossref": "acute migraine treatment cut number month",
+      "arxiv": "acute migraine treatment cut number month",
+      "pubmed": "acute migraine treatment cut number month",
+      "cdc": "acute migraine treatment cut number month",
+      "clinicaltrials_gov": "acute migraine treatment cut number month",
+      "openfda": "acute migraine treatment cut number month",
+      "europe_pmc": "acute migraine treatment cut number month"
     }
   },
   "routes": {
@@ -154,6 +164,27 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -196,6 +227,16 @@
       "clinicaltrials_gov": 416.8,
       "openfda": 1136.6,
       "europe_pmc": 3255.1
+    },
+    "second_production": {
+      "openalex": 1019.1,
+      "crossref": 6503.3,
+      "arxiv": 1015.8,
+      "pubmed": 1581.0,
+      "cdc": 1733.8,
+      "clinicaltrials_gov": 326.5,
+      "openfda": 983.7,
+      "europe_pmc": 39409.8
     }
   },
   "adapters_skipped_no_key": {
@@ -209,6 +250,9 @@
       "nice"
     ],
     "second": [
+      "nice"
+    ],
+    "second_production": [
       "nice"
     ]
   },
@@ -2195,6 +2239,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2612,6 +2661,11 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2679,6 +2733,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3651,6 +3710,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3742,6 +3806,12 @@
           "adapter": "pubmed",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -3803,6 +3873,12 @@
           "query": "topic",
           "adapter": "clinicaltrials_gov",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -4697,6 +4773,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -4725,6 +4806,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -4753,6 +4839,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -4780,6 +4871,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -5156,6 +5252,12 @@
           "adapter": "clinicaltrials_gov",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -5211,6 +5313,12 @@
           "adapter": "clinicaltrials_gov",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -5238,6 +5346,12 @@
           "query": "second",
           "adapter": "clinicaltrials_gov",
           "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -5294,6 +5408,12 @@
           "adapter": "clinicaltrials_gov",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -5321,6 +5441,12 @@
           "query": "second",
           "adapter": "clinicaltrials_gov",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7,
           "route_added": true
         }
       ],
@@ -5350,6 +5476,12 @@
           "query": "second",
           "adapter": "clinicaltrials_gov",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0,
           "route_added": true
         }
       ],
@@ -5448,6 +5580,12 @@
           "adapter": "europe_pmc",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -5499,6 +5637,12 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -5759,6 +5903,1113 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Strategies of care for acute treatment of migraine",
+      "snippet": "Strategies of care for acute treatment of migraine",
+      "full_text": null,
+      "url": "https://openalex.org/W1988894200",
+      "_adapter": "openalex",
+      "authors": [
+        "Stewart J. Tepper",
+        "Alan M. Rapoport",
+        "Fred D. Sheftell"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2002",
+      "doi": "10.1007/s101940200020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "acute migraine treatment",
+        "triptans",
+        "stratified care",
+        "treatment timing",
+        "migraine disability",
+        "episodic migraine",
+        "time loss",
+        "analgesia",
+        "Migraine and Headache Studies",
+        "Intracranial Aneurysms: Treatment and Complications",
+        "Temporomandibular Joint Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Burden of increasing opioid use in the treatment of migraine: Results from the Migraine in America Symptoms and Treatment Study",
+      "snippet": "OBJECTIVE: We sought to assess factors associated with the frequency of self-reported prescription opioid use in persons with migraine, including demographic variables, comorbidities, headache characteristics, and patterns of consultation. BACKGROUND: Despite the dose-dependent effect of opioids on migraine progression and the association with negative outcomes, migraine treatment often includes opioids. The Migraine in America Symptoms and Treatment Study focuses on individuals with migraine who receive prescription acute medications, including those receiving and those not receiving opioids.",
+      "full_text": "OBJECTIVE: We sought to assess factors associated with the frequency of self-reported prescription opioid use in persons with migraine, including demographic variables, comorbidities, headache characteristics, and patterns of consultation. BACKGROUND: Despite the dose-dependent effect of opioids on migraine progression and the association with negative outcomes, migraine treatment often includes opioids. The Migraine in America Symptoms and Treatment Study focuses on individuals with migraine who receive prescription acute medications, including those receiving and those not receiving opioids. METHODS: This web-based panel survey identified people in the United States with migraine using a validated screener. This analysis stratified people with migraine into 4 groups based on days of monthly opioid use: non-opioid users, ≤3 days, 4-9 days, and ≥10 days per month. RESULTS: Of 15,133 respondents with migraine, 4701 (31%) reported acute prescription medication use for headache/migraine in the previous 3 months (mean age 45 years, 71.6% [3367/4701] female), of whom 32.5% (1528/4701) reported opioid use. About one-third of respondents with primary care or neurology consults in the prior 6 months reported receiving an opioid, and more than half of respondents (209/391, 53.5%) with a pain clinic consultation did so. Models compared those using opioids ≤3 days/month (879/4701, 18.7%), 4-9 days/month (304/4701, 6.5%), ≥10 days/month (345/4701, 7.3%) to non-opioid users (3173/4701, 67.5%). Compared to non-opioid users, infrequent users (≤3 days/month) were more likely to be male and less likely to have chronic migraine or to screen positive for anxiety and depression; and frequent opioid users (the 4-9 days/month and the ≥10 days/month groups) were more likely to be male, to smoke, to be obese, to report greater pain interference, to have moderate to severe disability, to have symptoms of anxiety and depression, to use fewer triptans and nonsteroidal anti-inflammatory drugs, and to have poor acute treatment optimization. CONCLUSION: Among prescription medication users, this cross-sectional analysis shows that increasing use of prescription opioids is associated with male gender, chronic migraine, more severe disability, anxiety and depression, poor acute treatment optimization, and treatment in a pain clinic.",
+      "url": "https://openalex.org/W3112477770",
+      "_adapter": "openalex",
+      "authors": [
+        "Richard B. Lipton",
+        "Dawn C. Buse",
+        "David W. Dodick",
+        "Todd J. Schwedt",
+        "Preeti Singh",
+        "Sagar Munjal",
+        "Kristina M. Fanning",
+        "Ryan C. Bostic",
+        "Michael L. Reed"
+      ],
+      "venue": "Headache The Journal of Head and Face Pain",
+      "publication_date": "2020",
+      "doi": "10.1111/head.14018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine",
+        "prescription opioid use",
+        "acute migraine treatment",
+        "chronic migraine",
+        "pain interference",
+        "disability",
+        "anxiety and depression",
+        "smoking",
+        "obesity",
+        "triptan use",
+        "primary care visits",
+        "neurology consultation",
+        "opioid overuse",
+        "Migraine and Headache Studies",
+        "Opioid Use Disorder Treatment",
+        "Pain Management and Opioid Use"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical pearls for the acute treatment of migraine in children and adolescents",
+      "snippet": "Migraine is a common and disabling neurological disorder in children and adolescents, and acute treatment is a central component of management. Compared with adults, however, therapeutic options are more limited because relatively few trials have been conducted specifically in paediatric populations and several treatments used in adults lack agespecific regulatory indications. Clinical decisions therefore often integrate paediatric evidence, regulatory status, clinical experience and, when appropriate, off-label use. Even when an appropriate treatment is available, it may be started too late, ",
+      "full_text": "Migraine is a common and disabling neurological disorder in children and adolescents, and acute treatment is a central component of management. Compared with adults, however, therapeutic options are more limited because relatively few trials have been conducted specifically in paediatric populations and several treatments used in adults lack agespecific regulatory indications. Clinical decisions therefore often integrate paediatric evidence, regulatory status, clinical experience and, when appropriate, off-label use. Even when an appropriate treatment is available, it may be started too late, given at an inadequate dose, poorly matched to the attack, or abandoned before it has been used correctly. Optimising acute treatment therefore requires attention to timing, formulation, escalation, associated symptoms, medication overuse and the overall migraine strategy. The following clinical pearls focus on practical decisions that can be applied in everyday paediatric care and are summarised in Table 1. Clinical Pearl 1. Effective acute treatment reduces attack burden and may help limit sensitisation Migraine attacks are not isolated pain events. Repeated and prolonged trigeminovascular nociceptive activation can promote peripheral and central sensitisation and can contribute to pain amplification and disease progression. 1 Importantly, altered nociceptive processing is already detectable in children with migraine: lower pain thresholds and progressive amplification of cortical responses to repeated nociceptive stimulation have been associated with ictal allodynia and pericranial tenderness. 1 There is no direct evidence that optimal treatment of individual attacks prevents chronification in children. Nevertheless, limiting prolonged and repeated nociceptive activation is a biologically plausible therapeutic goal. Effective acute treatment should therefore aim to relieve the current attack and reduce the cumulative burden of inadequately controlled attacks, while any effect on disease progression remains unproven in children and adolescents with migraine. Clinical Pearl 2. Lack of paediatric trials does not necessarily mean lack of efficacy The evidence for acute migraine treatment is far more limited in children and adolescents than in adults. This reflects sparse paediatric randomised trials, methodological challenges and regulatory constraints. Several drugs commonly used in adults have therefore either not been adequately studied in children or do not carry an age-specific indication. While guidelines consistently support ibuprofen and paracetamol as first-line non-specific treatments, the other NSAIDs have simply not been tested in paediatric randomised trials. 2,3 Clinicians should therefore distinguish 'not studied' from 'ineffective'. In selected patients, treatment decisions may integrate paediatric evidence with adult data, safety, regulatory status, and clinical experience; offlabel use should be individualised and discussed with families. Clinical Pearl 3. Treat migraine attacks early, with an individualised acute treatment plan Timing is a key determinant of acute treatment efficacy. Young patients and caregivers may delay treatment because they hope the headache will resolve, are reluctant to use medication, or cannot access treatment promptly at school. Acute treatment should generally be taken early in the headache phase, while pain is still mild. 4,5 The rationale for early treatment is not merely practical. As the attack progresses,",
+      "url": "https://openalex.org/W7239427015",
+      "_adapter": "openalex",
+      "authors": [
+        "Laura Papetti",
+        "Massimiliano Valeriani"
+      ],
+      "venue": "Cephalalgia Reports",
+      "publication_date": "2026",
+      "doi": "10.1177/25158163261509981",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pediatric migraine",
+        "acute migraine treatment",
+        "children and adolescents",
+        "off-label drug use",
+        "medication overuse headache",
+        "nonsteroidal anti-inflammatory drugs",
+        "ibuprofen",
+        "paracetamol",
+        "treatment timing",
+        "dose escalation",
+        "central sensitization",
+        "migraine chronification",
+        "Migraine and Headache Studies",
+        "Intracranial Aneurysms: Treatment and Complications",
+        "Pediatric Pain Management Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dipyrone for the acute treatment of migraine attacks in children and adults",
+      "snippet": "Objectives This is a protocol for a Cochrane Review (intervention). The objectives are as follows: To assess the efficacy and safety of dipyrone for the acute treatment of migraine headache in children and adults.",
+      "full_text": "Objectives This is a protocol for a Cochrane Review (intervention). The objectives are as follows: To assess the efficacy and safety of dipyrone for the acute treatment of migraine headache in children and adults.",
+      "url": "https://openalex.org/W4393990996",
+      "_adapter": "openalex",
+      "authors": [
+        "Alejandro Labastida‐Ramírez",
+        "Marco Lisicki Martinez",
+        "Marcio Nattan Portes Souza",
+        "Lucas David Llenas",
+        "Sadia Janjua"
+      ],
+      "venue": "Cochrane Database of Systematic Reviews",
+      "publication_date": "2024",
+      "doi": "10.1002/14651858.cd015367",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dipyrone",
+        "migraine",
+        "acute migraine treatment",
+        "analgesics",
+        "efficacy",
+        "safety",
+        "children",
+        "adults",
+        "Migraine and Headache Studies",
+        "Nausea and vomiting management",
+        "Intracranial Aneurysms: Treatment and Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine: Advances in the Pathogenesis and Treatment",
+      "snippet": "This article presents a comprehensive review on migraine, a prevalent neurological disorder characterized by chronic headaches, by focusing on their pathogenesis and treatment advances. By examining molecular markers and leveraging imaging techniques, the research identifies key mechanisms and triggers in migraine pathology, thereby improving our understanding of its pathophysiology. Special emphasis is given to the role of calcitonin gene-related peptide (CGRP) in migraine development. CGRP not only contributes to symptoms but also represents a promising therapeutic target, with inhibitors sh",
+      "full_text": "This article presents a comprehensive review on migraine, a prevalent neurological disorder characterized by chronic headaches, by focusing on their pathogenesis and treatment advances. By examining molecular markers and leveraging imaging techniques, the research identifies key mechanisms and triggers in migraine pathology, thereby improving our understanding of its pathophysiology. Special emphasis is given to the role of calcitonin gene-related peptide (CGRP) in migraine development. CGRP not only contributes to symptoms but also represents a promising therapeutic target, with inhibitors showing effectiveness in migraine management. The article further explores traditional medical treatments, scrutinizing the mechanisms, benefits, and limitations of commonly prescribed medications. This provides a segue into an analysis of emerging therapeutic strategies and their potential to enhance migraine management. Finally, the paper delves into neuromodulation as an innovative treatment modality. Clinical studies indicating its effectiveness in migraine management are reviewed, and the advantages and limitations of this technique are discussed. In summary, the article aims to enhance the understanding of migraine pathogenesis and present novel therapeutic possibilities that could revolutionize patient care.",
+      "url": "https://openalex.org/W4386369694",
+      "_adapter": "openalex",
+      "authors": [
+        "Horia Pleș",
+        "Ioan Alexandru Florian",
+        "Teodora Larisa Timiș",
+        "Răzvan-Adrian Covache-Busuioc",
+        "Luca-Andrei Glavan",
+        "David-Ioan Dumitrascu",
+        "Andrei Adrian Popa",
+        "Andrei Bordeianu",
+        "Alexandru Vlad Ciurea"
+      ],
+      "venue": "Neurology International",
+      "publication_date": "2023",
+      "doi": "10.3390/neurolint15030067",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine",
+        "migraine pathogenesis",
+        "migraine treatment",
+        "calcitonin gene-related peptide",
+        "CGRP inhibitors",
+        "molecular markers",
+        "migraine triggers",
+        "migraine medications",
+        "neuromodulation",
+        "chronic headache",
+        "Migraine and Headache Studies",
+        "Pain Mechanisms and Treatments",
+        "Intracranial Aneurysms: Treatment and Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine “Chronification”",
+      "snippet": "Of the estimated 30 million Americans actively afflicted by migraine, as many as 6 to 8 million— over 4% of the general population—suffer from what has come to be termed chronic migraine. As defined under the International Headache Society's new diagnostic and classification system, chronic migraine implies that an individual with an established history of episodic migraine now is experiencing headaches at least 15 days per month, of which 8 days or more involve headache typical of migraine or headache that responds to symptomatic medication specifically intended for acute migraine treatment (",
+      "full_text": "Of the estimated 30 million Americans actively afflicted by migraine, as many as 6 to 8 million— over 4% of the general population—suffer from what has come to be termed chronic migraine. As defined under the International Headache Society's new diagnostic and classification system, chronic migraine implies that an individual with an established history of episodic migraine now is experiencing headaches at least 15 days per month, of which 8 days or more involve headache typical of migraine or headache that responds to symptomatic medication specifically intended for acute migraine treatment (ie, an ergotamine or triptan). The flip side of this coin is that many of the headaches suffered by one who has chronic migraine may not resemble the headache of a “typical” migraine attack, often involving symptoms more suggestive of tension type headache. The eclectic mix of headache occurring in chronic migraine not infrequently may lead to misdiagnoses (eg, chronic tension type headache, “sinus headache”). Each year, about 4% of the migraine population develops chronic migraine. What causes this “chronification”? Large-scale epidemiologic studies have identified a number of factors associated with migraine chronification, and the factors most commonly cited in those studies have been chronic overuse of medication intended for acute headache treatment, obesity, anxiety/depression, hypothyroidism, and increasing frequency of headache. It should be stressed that in all cases these represent associations; in other words, these factors may contribute to chronification, result from chronification or possess no direct relationship to the chronification process itself (instead serving as markers for another, as yet unidentified process that itself is causal). While the observation that migraine chronification is linked to a progressive increase in headache frequency may seem self evident, it is in line with rapidly accumulating scientific evidence that the brain “learns pain” and that early therapeutic intervention—before migraine attacks have reached a critical level of frequency—may serve to prevent the chronification process. Do not delay in seeking treatment! Recent studies have indicated that chronic migraine occurring daily for more than 6 months is particularly difficult to reverse. Why does migraine become chronic? At present we can only speculate, but particularly intriguing is the strong association between chronification and a self-reported history of early sexual abuse. Can it be this or other severe emotional traumas occurring early in life may provoke an individual who is genetically inclined toward migraine to suffer a more prominent clinical expression of that inclination consequent to the emotional trauma, with the relative increase in migraine attack frequency serving as the trigger for eventual chronification? Such speculation eventually may lead to research that benefits patients directly, but for now the management of chronic migraine involves a blend of patient education, identification and treatment of factors which may reinforce the chronification process, and judicious use of the same pharmacologic agents employed in treating episodic migraine. The following factors may be considered “reinforcers” of chronic migraine: overuse of symptomatic medication, coexisting mood disorder (anxiety, depression, or both), chronically disrupted sleep, hormonal instability, and uncontrolled attacks of acute, severe migraine. One of the most challenging aspects in attempting to treat chronic migraine is reconciliation of the first and last of these factors when both are present, ie, one simultaneously must cut back on the offending medication(s) being overused . . . and yet at the same time be aggressive in treating acute attacks, terminating them as quickly as possible. What should you do, the migraineur who is developing—or has developed—chronic migraine? First, recognize the disorder for what it is, and do not underestimate its pot",
+      "url": "https://openalex.org/W1974076909",
+      "_adapter": "openalex",
+      "authors": [
+        "John Farr Rothrock"
+      ],
+      "venue": "Headache The Journal of Head and Face Pain",
+      "publication_date": "2007",
+      "doi": "10.1111/j.1526-4610.2007.00989.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "chronic migraine",
+        "migraine chronification",
+        "episodic migraine",
+        "headache frequency",
+        "obesity",
+        "anxiety and depression",
+        "hypothyroidism",
+        "psychological trauma",
+        "migraine prophylaxis",
+        "migraine management",
+        "International Headache Society diagnostic criteria",
+        "triptans",
+        "ergotamine",
+        "patient education",
+        "medication adherence",
+        "Migraine and Headache Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Pharmacological Acute Migraine Treatment Strategies: Choosing the Right Drug for a Specific Patient",
+      "snippet": "Background: In our targeted review (Section 2), 12 acute medications received a strong recommendation for use in acute migraine therapy while four received a weak recommendation for use. Strong recommendations were made to avoid use of two other medications, except for exceptional circumstances. Two anti-emetics received strong recommendations for use as needed. Objective: To organize the available acute migraine medications into acute migraine treatment strategies in order to assist the practitioner in choosing a specific medication(s) for an individual patient. Methods: Acute migraine treatm",
+      "full_text": "Background: In our targeted review (Section 2), 12 acute medications received a strong recommendation for use in acute migraine therapy while four received a weak recommendation for use. Strong recommendations were made to avoid use of two other medications, except for exceptional circumstances. Two anti-emetics received strong recommendations for use as needed. Objective: To organize the available acute migraine medications into acute migraine treatment strategies in order to assist the practitioner in choosing a specific medication(s) for an individual patient. Methods: Acute migraine treatment strategies were developed based on the targeted literature review used for the development of this guideline (Section 2), and a general literature review. Expert consensus groups were used to refine and validate these strategies. Results: Based on evidence for drug efficacy, drug side effects, migraine severity, and coexistent medical disorders, our analysis resulted in the formulation of eight general acute migraine treatment strategies. These could be grouped into four categories: 1) two mild-moderate attack strategies, 2) two moderate-severe attack or NSAID failure strategies, 3) three refractory migraine strategies, and 4) a vasoconstrictor unresponsive-contraindicated strategy. In addition, strategies were developed for menstrual migraine, migraine during pregnancy, and migraine during lactation. The eight general treatment strategies were coordinated with a “combined acute medication approach” to therapy which used features of both the “stratified” and the “step care across attacks” approaches to acute migraine management. Conclusions: The available medications for acute migraine treatment can be organized into a series of strategies based on patient clinical features. These strategies may help practitioners make appropriate acute medication choices for patients with migraine.",
+      "url": "https://openalex.org/W2314517381",
+      "_adapter": "openalex",
+      "authors": [
+        "Irene Worthington",
+        "Tamara Milka Pringsheim",
+        "Marek J Gawel",
+        "Jonathan P. Gladstone",
+        "Paul E. Cooper",
+        "Esma Dilli",
+        "M Aubé",
+        "Élizabeth Leroux",
+        "Werner J. Becker",
+        "Canadian Headache Society Acute Migraine Treatment Guideline Development Group"
+      ],
+      "venue": "Canadian Journal of Neurological Sciences / Journal Canadien des Sciences Neurologiques",
+      "publication_date": "2013",
+      "doi": "10.1017/s0317167100118979",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "acute migraine treatment",
+        "migraine",
+        "acute migraine medication",
+        "treatment options",
+        "refractory migraine",
+        "menstrual migraine",
+        "antiemetics",
+        "stratified care",
+        "drug selection",
+        "Migraine and Headache Studies",
+        "Intracranial Aneurysms: Treatment and Complications",
+        "Nausea and vomiting management"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nonspeciﬁc Migraine Acute Treatment",
+      "snippet": "Nonspeciﬁc Migraine Acute Treatment",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-23",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-23",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Speciﬁc Acute Migraine Treatment: Ergotamine and Triptans",
+      "snippet": "Speciﬁc Acute Migraine Treatment: Ergotamine and Triptans",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-24",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-24",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acute treatment",
+      "snippet": "Acute treatment",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203427187_chapter_5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine in Women",
+      "publication_date": "2010",
+      "doi": "10.4324/9780203427187_chapter_5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acute Migraine Treatment and Infusion Therapies",
+      "snippet": "Acute Migraine Treatment and Infusion Therapies",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-031-86923-5_25",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael J. Marmura"
+      ],
+      "venue": "Comprehensive Migraine Management",
+      "publication_date": "2025",
+      "doi": "10.1007/978-3-031-86923-5_25",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Abortive (Acute) Treatment of Migraine",
+      "snippet": "Abortive (Acute) Treatment of Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/b14120-37",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Treatment of Pediatric Neurologic Disorders",
+      "publication_date": "2005",
+      "doi": "10.1201/b14120-37",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Treatment of Acute Migraine Attacks with Naratriptan",
+      "snippet": "Treatment of Acute Migraine Attacks with Naratriptan",
+      "full_text": null,
+      "url": "https://doi.org/10.1159/000061583",
+      "_adapter": "crossref",
+      "authors": [
+        "P.J. Goadsby"
+      ],
+      "venue": "Monographs in Clinical Neuroscience",
+      "publication_date": "2000",
+      "doi": "10.1159/000061583",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Acute Treatment of Migraine with Frovatriptan",
+      "snippet": "The Acute Treatment of Migraine with Frovatriptan",
+      "full_text": null,
+      "url": "https://doi.org/10.1159/000061590",
+      "_adapter": "crossref",
+      "authors": [
+        "G. G�raud"
+      ],
+      "venue": "Monographs in Clinical Neuroscience",
+      "publication_date": "2000",
+      "doi": "10.1159/000061590",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Early treatment of acute migraine: new evidence of benefits",
+      "snippet": "Early treatment of acute migraine: new evidence of benefits",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/j.1468-2982.2009.02029.x",
+      "_adapter": "crossref",
+      "authors": [
+        "D Valade"
+      ],
+      "venue": "Cephalalgia",
+      "publication_date": "2009",
+      "doi": "10.1111/j.1468-2982.2009.02029.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Final infarct prediction in acute ischemic stroke",
+      "snippet": "This article focuses on the control center of each human body: the brain. We will point out the pivotal role of the cerebral vasculature and how its complex mechanisms may vary between subjects. We then emphasize a specific acute pathological state, i.e., acute ischemic stroke, and show how medical imaging and its analysis can be used to define the treatment. We show how the core-penumbra concept is used in practice using mismatch criteria and how machine learning can be used to make predictions of the final infarct, either via deconvolution or convolutional neural networks.",
+      "full_text": "This article focuses on the control center of each human body: the brain. We will point out the pivotal role of the cerebral vasculature and how its complex mechanisms may vary between subjects. We then emphasize a specific acute pathological state, i.e., acute ischemic stroke, and show how medical imaging and its analysis can be used to define the treatment. We show how the core-penumbra concept is used in practice using mismatch criteria and how machine learning can be used to make predictions of the final infarct, either via deconvolution or convolutional neural networks.",
+      "url": "https://arxiv.org/abs/2211.04850v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jeroen Bertels",
+        "David Robben",
+        "Dirk Vandermeulen",
+        "Robin Lemmens"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.04850v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What's a migraine day? Towards a consensus definition for clinical care and research - a Delphi panel-based study.",
+      "snippet": "Although guidelines for controlled trials have proposed a definition for a migraine day, substantial variability remains across clinical trials, highlighting the need for a universally adopted definition. Through three survey rounds using an eDelphi method, a panel of 18 headache experts evaluated clinical scenarios to achieve consensus on a standardized definition of a migraine day. The first two rounds provided clear-cut cases with the question whether a clinical scenario should be labelled as a migraine day and the third round proposed a migraine day definition. Consensus was predefined at ",
+      "full_text": "Although guidelines for controlled trials have proposed a definition for a migraine day, substantial variability remains across clinical trials, highlighting the need for a universally adopted definition. Through three survey rounds using an eDelphi method, a panel of 18 headache experts evaluated clinical scenarios to achieve consensus on a standardized definition of a migraine day. The first two rounds provided clear-cut cases with the question whether a clinical scenario should be labelled as a migraine day and the third round proposed a migraine day definition. Consensus was predefined at 70% agreement. A consensus was reached on a proposed definition of a migraine day across three distinct situations: (1) without acute treatment, (2) with acute treatment, and (3) in the presence of aura. If untreated, a headache day can be labelled as a (probable) migraine day when the following criteria are met: headache lasting ≥ 4 h having at least two out of four headache characteristics, regardless of the presence of any associated symptom or at least one out of four headache characteristics combined with one associated symptom. If treated, a headache day can be labelled as a migraine day when the following criterion is met: lasting ≥ 30 min, regardless of drug (class) taken, the presence of any headache characteristic or associated symptom. In the presence of aura, a migraine day can be defined as any calendar day on which the following criterion is met: an aura, fulfilling the ICHD-3 criteria for migraine with aura, is experienced regardless of the presence of headache. We suggest the Classification Committee considers this eDelphi survey based consensus definition as a possible definition both for clinical trials and clinical care in the new edition of the International Classification of Headache Disorders. Not applicable. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42106637/",
+      "_adapter": "pubmed",
+      "authors": [
+        "De Loose, Luna",
+        "Paemeleire, Koen",
+        "Deligianni, Christina I",
+        "Lampl, Christian",
+        "Uluduz, Derya",
+        "Tronvik, Erling",
+        "Coppola, Gianluca",
+        "Schytz, Henrik",
+        "Schoenen, Jean",
+        "Del Rio, Margarita Sanchez",
+        "Martelletti, Paolo",
+        "Pozo-Rosich, Patricia",
+        "Gil-Gouveia, Raquel",
+        "Ryliskiene, Kristina",
+        "Sacco, Simona",
+        "Ekizoglu, Esme",
+        "Petrušić, Igor",
+        "Fronczek, Rolf",
+        "Holland, Phil",
+        "Reuter, Uwe",
+        "Goadsby, Peter J",
+        "MaassenVanDenBrink, Antoinette",
+        "Versijpt, Jan"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2026-May",
+      "doi": "10.1186/s10194-026-02383-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42106637",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Delphi Technique",
+        "Consensus"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "SMS AB PassProperty",
+      "snippet": "SMS All Interstate and Intrastate Hazmat - This data file is calculated from the monthly snapshots of the input data files, contains the FMCSA summary results of SMS data of all active interstate motor carriers and intrastate hazmat motor carriers of property and/or passengers. File is comma delimited. One carrier per row.",
+      "full_text": "SMS All Interstate and Intrastate Hazmat - This data file is calculated from the monthly snapshots of the input data files, contains the FMCSA summary results of SMS data of all active interstate motor carriers and intrastate hazmat motor carriers of property and/or passengers. File is comma delimited. One carrier per row.",
+      "url": "https://data.cdc.gov/d/4y6x-dmck",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-13",
+      "document_type": "government_publication",
+      "dataset_id": "4y6x-dmck",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SMS C PassProperty",
+      "snippet": "SMS Intrastate Non-Hazmat - This data file is calculated from the monthly snapshots of the input data files, contains the FMCSA summary results of all active intrastate motor carriers of property and/or passengers. File is comma delimited. One carrier per row.",
+      "full_text": "SMS Intrastate Non-Hazmat - This data file is calculated from the monthly snapshots of the input data files, contains the FMCSA summary results of all active intrastate motor carriers of property and/or passengers. File is comma delimited. One carrier per row.",
+      "url": "https://data.cdc.gov/d/h9zy-gjn8",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-13",
+      "document_type": "government_publication",
+      "dataset_id": "h9zy-gjn8",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Potentially Avoidable Antibiotic Prescribing Rates for Acute Respiratory Infection by Provider County, Children Age 3 Months-17 Years, NYS Medicaid: Beginning 2010",
+      "snippet": "This dataset contains Potentially Avoidable Antibiotic Prescribing observed and risk-adjusted rates for child Medicaid enrollees by provider county beginning in 2010.\r\n\r\nPotentially Avoidable Antibiotic Prescriptions are antibiotic prescriptions filled for the treatment of acute respiratory infections for which antibiotics are not indicated, contributing to bacterial drug resistance. Index visits for acute respiratory infections and corresponding prescription fills were identified through the use of previously published methods.   \r\n\r\nThe rates were calculated using Medicaid outpatient claims ",
+      "full_text": "This dataset contains Potentially Avoidable Antibiotic Prescribing observed and risk-adjusted rates for child Medicaid enrollees by provider county beginning in 2010.\r\n\r\nPotentially Avoidable Antibiotic Prescriptions are antibiotic prescriptions filled for the treatment of acute respiratory infections for which antibiotics are not indicated, contributing to bacterial drug resistance. Index visits for acute respiratory infections and corresponding prescription fills were identified through the use of previously published methods.   \r\n\r\nThe rates were calculated using Medicaid outpatient claims and encounters, and prescription drug data.  \r\n\r\nThe observed and risk adjusted rates are presented by provider county (including a statewide total).",
+      "url": "https://data.cdc.gov/d/r2m7-fr63",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-18",
+      "document_type": "government_publication",
+      "dataset_id": "r2m7-fr63",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acute-Care Facilities",
+      "snippet": "Listing of all Acute Care Facilities in NJ.  \n\nAcute care is a branch of secondary health care where a patient receives active but short-term treatment for a severe injury or episode of illness, an urgent medical condition, or during recovery from surgery. In medical terms, care for acute health conditions is the opposite from chronic care, or longer term care.",
+      "full_text": "Listing of all Acute Care Facilities in NJ.  \n\nAcute care is a branch of secondary health care where a patient receives active but short-term treatment for a severe injury or episode of illness, an urgent medical condition, or during recovery from surgery. In medical terms, care for acute health conditions is the opposite from chronic care, or longer term care.",
+      "url": "https://data.cdc.gov/d/mrzk-zrvp",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-06-03",
+      "document_type": "government_publication",
+      "dataset_id": "mrzk-zrvp",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Potentially Avoidable Antibiotic Prescribing Rates for Acute Respiratory Infection by Provider County, Adults Age 18-64 Years, NYS Medicaid: Beginning 2010",
+      "snippet": "This dataset contains Potentially Avoidable Antibiotic Prescribing observed and risk-adjusted rates for adult Medicaid enrollees by provider county beginning in 2010.\r\n\r\nPotentially Avoidable Antibiotic Prescriptions are antibiotic prescriptions filled for the treatment of acute respiratory infections for which antibiotics are not indicated, contributing to bacterial drug resistance. Index visits for acute respiratory infections and corresponding prescription fills were identified through the use of previously published methods.   \r\n\r\nThe rates were calculated using Medicaid outpatient claims ",
+      "full_text": "This dataset contains Potentially Avoidable Antibiotic Prescribing observed and risk-adjusted rates for adult Medicaid enrollees by provider county beginning in 2010.\r\n\r\nPotentially Avoidable Antibiotic Prescriptions are antibiotic prescriptions filled for the treatment of acute respiratory infections for which antibiotics are not indicated, contributing to bacterial drug resistance. Index visits for acute respiratory infections and corresponding prescription fills were identified through the use of previously published methods.   \r\n\r\nThe rates were calculated using Medicaid outpatient claims and encounters, and prescription drug data.  \r\n\r\nThe observed and risk adjusted rates are presented by provider county (including a statewide total).",
+      "url": "https://data.cdc.gov/d/vg7a-h5ss",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-18",
+      "document_type": "government_publication",
+      "dataset_id": "vg7a-h5ss",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dallas Animal Medical Record Fiscal Year 2017 -2018",
+      "snippet": "Dallas Animal Medical Data pertains to operational processes carried out by medical personnel who provide care and medical attention to the animals received at Dallas Animal Services. Medical personnel document their work using Chameleon software, an animal shelter management program. The Dallas Animal Medical Data is updated daily to help citizens better understand the operational processes that the medical personnel perform daily for the animals and citizens of the City of Dallas. “Helping Dallas be a safe, compassionate, and healthy place for people and animals”. The period covered by this ",
+      "full_text": "Dallas Animal Medical Data pertains to operational processes carried out by medical personnel who provide care and medical attention to the animals received at Dallas Animal Services. Medical personnel document their work using Chameleon software, an animal shelter management program. The Dallas Animal Medical Data is updated daily to help citizens better understand the operational processes that the medical personnel perform daily for the animals and citizens of the City of Dallas. “Helping Dallas be a safe, compassionate, and healthy place for people and animals”. The period covered by this dataset goes from  October 01, 2017 - September 30, 2018.",
+      "url": "https://data.cdc.gov/d/utjn-mhn6",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2021-08-17",
+      "document_type": "government_publication",
+      "dataset_id": "utjn-mhn6",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Numbers and rates of substance-related fatalities in Nova Scotia",
+      "snippet": "This dataset contains frequencies, rates, and proportions that describe drug toxicity deaths in Nova Scotia over time and space and by certain demographic and contextual characteristics. See usage considerations for further details on these data.",
+      "full_text": "This dataset contains frequencies, rates, and proportions that describe drug toxicity deaths in Nova Scotia over time and space and by certain demographic and contextual characteristics. See usage considerations for further details on these data.",
+      "url": "https://data.cdc.gov/d/iu6y-z4n3",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-08",
+      "document_type": "government_publication",
+      "dataset_id": "iu6y-z4n3",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dallas Animal Medical Record Fiscal Year 2016 -2018",
+      "snippet": "Dallas Animal Medical Data pertains to operational processes carried out by medical personnel who provide care and medical attention to the animals received at Dallas Animal Services. Medical personnel document their work using Chameleon software, an animal shelter management program. The Dallas Animal Medical Data is updated daily to help citizens better understand the operational processes that the medical personnel perform daily for the animals and citizens of the City of Dallas. “Helping Dallas be a safe, compassionate, and healthy place for people and animals”. The period covered by this ",
+      "full_text": "Dallas Animal Medical Data pertains to operational processes carried out by medical personnel who provide care and medical attention to the animals received at Dallas Animal Services. Medical personnel document their work using Chameleon software, an animal shelter management program. The Dallas Animal Medical Data is updated daily to help citizens better understand the operational processes that the medical personnel perform daily for the animals and citizens of the City of Dallas. “Helping Dallas be a safe, compassionate, and healthy place for people and animals”. The period covered by this dataset goes from  October 01, 2016 - September 30, 2017.",
+      "url": "https://data.cdc.gov/d/c24f-adak",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2021-08-23",
+      "document_type": "government_publication",
+      "dataset_id": "c24f-adak",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05418218 — International Headache Registry Study",
+      "snippet": "RECRUITING. Headache Disorders, Primary, Headache Disorders, Secondary, Migraine. In the International Headache and Vertigo Registration Study, patients aged 4-99 years with headache (primary headache and secondary headache such as migraine and tension type headache), vertigo (vertigo diseases such as vestibular migraine) and chronic pain (fibromyalgia and other diseases) were collected. The biomarkers, imaging features, right-to-left shunt of the heart (lung), genetic characte",
+      "full_text": "In the International Headache and Vertigo Registration Study, patients aged 4-99 years with headache (primary headache and secondary headache such as migraine and tension type headache), vertigo (vertigo diseases such as vestibular migraine) and chronic pain (fibromyalgia and other diseases) were collected. The biomarkers, imaging features, right-to-left shunt of the heart (lung), genetic characteristics, treatment, and outcome (in relation to other diseases) of headache-related diseases were studied, and long-term follow-up was planned.",
+      "url": "https://clinicaltrials.gov/study/NCT05418218",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05418218",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Headache Disorders, Primary",
+        "Headache Disorders, Secondary",
+        "Migraine",
+        "Tension-Type Headache",
+        "Vertigo"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Internet-delivered acceptance-based CBT for frequent migraine in routine care as add-on to medical treatment 12-month results: A randomized controlled trial.",
+      "snippet": "<h4>Background</h4>Frequent episodic and chronic migraine are associated with disability, psychological distress, and reduced quality of life. This study evaluated the long-term effects of I AM, an individually tailored, therapist-guided, acceptance-based, Internet-delivered cognitive behavioral therapy (ICBT) programme combined with treatment as usual (TAU) in Swedish primary care.<h4>Objective</h4>The aim was to evaluate the effects of acceptance-based Internet-delivered cognitive behavioral therapy + TAU compared with TAU alone on migraine frequency, pain intensity, migraine-related disabil",
+      "full_text": "<h4>Background</h4>Frequent episodic and chronic migraine are associated with disability, psychological distress, and reduced quality of life. This study evaluated the long-term effects of I AM, an individually tailored, therapist-guided, acceptance-based, Internet-delivered cognitive behavioral therapy (ICBT) programme combined with treatment as usual (TAU) in Swedish primary care.<h4>Objective</h4>The aim was to evaluate the effects of acceptance-based Internet-delivered cognitive behavioral therapy + TAU compared with TAU alone on migraine frequency, pain intensity, migraine-related disability, and mental health and well-being.<h4>Methods</h4>In this randomized controlled study, 154 participants with frequent episodic or chronic migraine were randomized to <i>I AM</i> + TAU or TAU alone. Outcomes were assessed at baseline, post-treatment, and at 6- and 12-month follow-ups. Intervention effects were evaluated using time × condition interactions, with baseline as the reference timepoint.<h4>Results</h4>For migraine-related disability (HIT-6), the time × condition interaction was significant at 12 months (β = -3.406, 95% CI [-5.970, -0.841], <i>p</i> = .010), indicating a greater reduction from baseline in the <i>I AM</i> + TAU group compared with TAU alone. For mental health and well-being (MHC-SF), significant time × condition interactions were observed at post-treatment (β = 5.472, 95% CI [0.071, 10.873], <i>p</i> = .047) and 12 months (β = 5.563, 95% CI [0.176, 10.950], <i>p</i> = .043), indicating greater improvements in the <i>I AM</i> + TAU group. The interaction at 6 months was not significant for either HIT-6 or MHC-SF. No significant time × condition interactions were observed for number of monthly migraine days or pain intensity at post-treatment, 6 months, or 12 months.<h4>Conclusions</h4><i>I AM</i> combined with TAU resulted in greater reduction in migraine-related disability at 12 months and in mental health and well-being at post-treatment and 12 months compared with TAU alone. No differences between the groups were observed on number of monthly migraine days or pain intensity. These findings suggest that acceptance-based ICBT may provide benefits primarily in reducing the functional burden of migraine and supporting psychological well-being rather than in reducing migraine frequency or pain intensity.",
+      "url": "https://doi.org/10.1016/j.invent.2026.101022",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Persson M",
+        "Sundholm A",
+        "Daka B",
+        "Ariai N",
+        "Weineland S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-05",
+      "doi": "10.1016/j.invent.2026.101022",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43036772",
+      "subject_terms": [
+        "Migraine",
+        "Randomized controlled trial",
+        "Primary Care",
+        "Acceptance And Commitment Therapy",
+        "Icbt",
+        "Internet-based Treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of neurofeedback-assisted mindfulness training on migraine severity, associated disability, sleep quality, and emotional distress: protocol for a randomized controlled trial.",
+      "snippet": "<h4>Background</h4>Migraine is a highly prevalent neurological disorder and a leading cause of worldwide disability, exerting significant clinical, social, and economic burdens. While pharmacological options exist, their efficacy is often limited by tolerability issues and risk of medication-overuse headache. Neurofeedback (NF) combined with mindfulness training has emerged as a promising non-pharmacological neuromodulation technique. However, clinical evidence in migraine management remains limited by methodological heterogeneity and small sample sizes. This study protocol aims to evaluate th",
+      "full_text": "<h4>Background</h4>Migraine is a highly prevalent neurological disorder and a leading cause of worldwide disability, exerting significant clinical, social, and economic burdens. While pharmacological options exist, their efficacy is often limited by tolerability issues and risk of medication-overuse headache. Neurofeedback (NF) combined with mindfulness training has emerged as a promising non-pharmacological neuromodulation technique. However, clinical evidence in migraine management remains limited by methodological heterogeneity and small sample sizes. This study protocol aims to evaluate the efficacy of a Neurofeedback-Assisted Mindfulness Training Program (NAMTP) in adults with medium-to-high-frequency episodic migraine.<h4>Methods/design</h4>This is a randomized, parallel-group, controlled clinical trial protocol. Sixty-six (<i>N</i> = 66) adults diagnosed with medium-to-high-frequency episodic migraine (5-14 monthly migraine days) will be recruited and randomized (1:1 ratio) into either the Intervention Group (IG: standard care plus NAMTP) or the Control Group (CG: standard routine care alone). The IG will undergo a 12-week home-based program consisting of 60 sessions (15-20 min each, 5 times per week) of mindfulness training assisted by the Muse® electroencephalography (EEG) headband. Assessments will be conducted at baseline, 12 weeks (post-intervention), and 24 weeks post-randomization. The powered primary outcome is the change in Monthly Migraine Days (MMDs). Secondary outcomes include migraine-associated disability (MIDAS), headache impact (HIT-6), sleep parameters (actigraphy and PSQI), quality of life (MSQ v.2), and mood symptoms (BDI-II and STAI-Y).<h4>Discussion</h4>This protocol addresses the urgent need for scalable, non-pharmacological therapies in migraine management. By combining objective neurophysiological monitoring with behavioral training within a rigorous randomized controlled framework, this trial will clarify whether NAMTP can reduce headache burden, optimize sleep patterns, and diminish affective distress. The findings are expected to provide standardized, actionable evidence regarding the integration of digital neurofeedback tools into routine clinical care for episodic migraine.<b>Clinical Trial Registration:</b> ClinicalTrials.gov NCT07661888.",
+      "url": "https://doi.org/10.3389/fdgth.2026.1962535",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zahri-Haidar C",
+        "Garcia-Yu IA",
+        "Sanchez-Sanchez N",
+        "Gonzalez-Sanchez J",
+        "Lee HC",
+        "Alejos-Herrera V",
+        "Iglesias-Sierra V",
+        "Lu HC",
+        "Recio-Rodriguez JI"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-26",
+      "doi": "10.3389/fdgth.2026.1962535",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43005432",
+      "subject_terms": [
+        "Migraine",
+        "Randomized controlled trial",
+        "Neurofeedback",
+        "Mindfulness",
+        "Migraine Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Patient classification in episodic migraine based on data-driven pain curve dynamics.",
+      "snippet": "<h4>Purpose</h4>Migraine is characterized by heterogeneous manifestations, with pain being its most disabling feature. Although the International Classification of Headache Disorders, 3rd edition (ICHD-3), defines diagnostic criteria for migraine, it does not incorporate temporal dynamics of pain. While studies have described attack-level pain trajectory patterns, the translation of these dynamic features into patient-level stratification remains unexplored. This study aimed to classify individuals with episodic migraine according to pain trajectories and to characterise the clinical features ",
+      "full_text": "<h4>Purpose</h4>Migraine is characterized by heterogeneous manifestations, with pain being its most disabling feature. Although the International Classification of Headache Disorders, 3rd edition (ICHD-3), defines diagnostic criteria for migraine, it does not incorporate temporal dynamics of pain. While studies have described attack-level pain trajectory patterns, the translation of these dynamic features into patient-level stratification remains unexplored. This study aimed to classify individuals with episodic migraine according to pain trajectories and to characterise the clinical features of the resulting groups.<h4>Patients and methods</h4>Patients fulfilling ICHD-3 criteria for episodic migraine participated in a prospective real-time study using a smartphone application to record migraine attacks. Pain onset, duration, intensity, and associated premonitory, concomitant, and postdromic symptoms were documented. A total of 344 migraine attacks from 51 patients were analyzed. Attack-level pain trajectories identified in earlier work were used to construct patient-level feature vectors representing the proportional distribution of attack types. These vectors were clustered using a K-means algorithm to identify patient subgroups.<h4>Results</h4>Fifty-one patients (mean age: 38.8 ± 10.9 years; 90.2% women) recorded 344 migraine attacks. Five patient profiles were identified from the combination of four previously established pain trajectories: high-intensity, mixed pattern, acute-onset, prolonged-intense, and low-intensity. The mixed profile was the most frequent (39.2%), while the remaining profiles showed a clearer predominance of a specific attack type. Most conventional demographic and clinical variables, including age, sex, baseline diagnosis, and monthly migraine frequency, did not differ across profiles. Concomitant symptom burden differed across profiles, with significant differences in nausea, photophobia, and osmophobia after accounting for within-patient clustering and multiple comparisons. The low-intensity profile showed a lower premonitory symptom burden than the high-intensity, mixed, and prolonged-intense profiles, whereas the prolonged-intense profile showed a greater postdromic symptom burden than the low-intensity profile.<h4>Conclusion</h4>Our findings suggest that the way migraine pain evolves over time may help identify clinically distinct patient profiles. Considering pain trajectory adds a dynamic dimension to migraine phenotyping that is not captured by traditional diagnostic criteria and may contribute to improved phenotyping and hypothesis generation for personalized therapeutic strategies. Further studies in larger cohorts are needed to clarify its potential clinical relevance.",
+      "url": "https://doi.org/10.3389/fneur.2026.1853701",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Gago-Veiga AB",
+        "Ayala JL",
+        "Gálvez-Goicuría J",
+        "Gonzalez-Martinez A",
+        "Quintas S",
+        "Vieira A",
+        "Sanz-García A",
+        "Sobrado M",
+        "Vivancos J",
+        "Pagán J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-13",
+      "doi": "10.3389/fneur.2026.1853701",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42947699",
+      "subject_terms": [
+        "Cluster analysis",
+        "Machine Learning",
+        "Patient Classification",
+        "Episodic Migraine",
+        "Pain Dynamics",
+        "Humans",
+        "Pain",
+        "Pain Measurement",
+        "Prospective Studies",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Classification Algorithms",
+        "Clustering Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Comparative Analysis of Neutrophil-to-Lymphocyte Ratio, Systemic Immune-Inflammation Index, and Hemoglobin-Albumin-Lymphocyte-Platelet Score in Migraine.",
+      "snippet": "<h4>Background</h4>Migraine is increasingly recognized as a neuroinflammatory disorder characterized by trigeminovascular activation and cytokine-mediated nociceptive sensitization. While leukocyte-derived indices such as the neutrophil-to-lymphocyte ratio (NLR) and systemic immune-inflammation index (SII) reflect dynamic inflammatory responses, the hemoglobin-albumin-lymphocyte-platelet (HALP) score represents a composite immunonutritional marker associated with chronic systemic inflammation. However, its potential relevance in migraine remains unclear.<h4>Methods</h4>In this retrospective cr",
+      "full_text": "<h4>Background</h4>Migraine is increasingly recognized as a neuroinflammatory disorder characterized by trigeminovascular activation and cytokine-mediated nociceptive sensitization. While leukocyte-derived indices such as the neutrophil-to-lymphocyte ratio (NLR) and systemic immune-inflammation index (SII) reflect dynamic inflammatory responses, the hemoglobin-albumin-lymphocyte-platelet (HALP) score represents a composite immunonutritional marker associated with chronic systemic inflammation. However, its potential relevance in migraine remains unclear.<h4>Methods</h4>In this retrospective cross-sectional study, 115 patients with migraine were included. HALP, NLR, platelet-to-lymphocyte ratio (PLR), and SII were calculated from laboratory parameters obtained within ±14 days of clinical evaluation. Associations with clinical variables were analyzed using correlation and regression analyses. Discriminative performance for chronic versus episodic migraine was assessed using receiver operating characteristic (ROC) curve analysis with Youden index estimation.<h4>Results</h4>Among the 115 included patients, 99 (86.1%) had episodic migraine and 16 (13.9%) had chronic migraine. HALP was not associated with monthly headache frequency, disease duration, or analgesic use and showed limited discriminative performance. In contrast, NLR and SII were significantly elevated in chronic migraine and demonstrated moderate discriminatory ability for differentiating chronic from episodic migraine (AUC = 0.734 and 0.723, respectively). However, these estimates should be interpreted cautiously given the relatively small chronic migraine subgroup.<h4>Conclusion</h4>These findings suggest that migraine-related inflammatory processes may be more sensitively reflected by rapidly responsive leukocyte-derived indices than by composite immunonutritional markers such as HALP. The lack of association between HALP and clinical features may indicate that systemic inflammatory involvement in migraine is limited or variable, rather than persistently elevated.",
+      "url": "https://doi.org/10.2147/jir.s625473",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Öztürk P",
+        "Aktan Ç"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-10",
+      "doi": "10.2147/jir.s625473",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42454163",
+      "subject_terms": [
+        "Migraine",
+        "Chronic Migraine",
+        "Neutrophil-to-lymphocyte Ratio",
+        "Inflammatory Biomarkers",
+        "Systemic Immune–inflammation Index",
+        "Halp Score"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Atogepant Reduces Psychological Dependence on Acute Treatments Evaluated With the Leeds Dependence Questionnaire: A Prospective Study.",
+      "snippet": "<h4>Background</h4>The Leeds Dependence Questionnaire (LDQ) is a validated tool for assessing psychological dependence across various substances and has been adapted for use in headache patients. No study has yet explored the effects of preventive anti-CGRP treatments like atogepant on psychological dependence related to acute migraine medications.<h4>Methods</h4>We conducted a prospective, real-world, single-center study on patients with migraine who were treated with atogepant 60 mg daily for 12 weeks. LDQ scores were assessed at baseline and after 12 weeks. Monthly headache days (MHDs), acu",
+      "full_text": "<h4>Background</h4>The Leeds Dependence Questionnaire (LDQ) is a validated tool for assessing psychological dependence across various substances and has been adapted for use in headache patients. No study has yet explored the effects of preventive anti-CGRP treatments like atogepant on psychological dependence related to acute migraine medications.<h4>Methods</h4>We conducted a prospective, real-world, single-center study on patients with migraine who were treated with atogepant 60 mg daily for 12 weeks. LDQ scores were assessed at baseline and after 12 weeks. Monthly headache days (MHDs), acute medication use, and presence of psychiatric comorbidities were collected. A linear mixed-effects model evaluated the effect of treatment over time, adjusting for medication overuse (MO) status and psychiatric comorbidities.<h4>Results</h4>We included 43 patients (69.8% with chronic migraine, 67.4% with MO). The LDQ total score significantly decreased from 7.95 ± 5.79 to 6.42 ± 5.08 after treatment (mean difference: -1.53, p = 0.032). Significant improvements were seen in three specific LDQ items reflecting loss of control, compulsive use, and psychological distress. No significant correlation was found between the reduction in LDQ score and the change in acute medication use. Mixed-effects modeling confirmed a significant effect of treatment (p = 0.022), but independent of MO or MOH status or psychiatric comorbidities.<h4>Conclusion</h4>Preventive treatment with atogepant is associated with a significant reduction in psychological dependence on acute migraine medications, as measured by the LDQ. These findings support the need to assess dependence-like behavior in clinical migraine care and highlight the potential behavioral benefits of effective preventive treatments.",
+      "url": "https://doi.org/10.1002/brb3.71553",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Iannone LF",
+        "Romozzi M",
+        "Boccalini A",
+        "Castro FL",
+        "Altamura C",
+        "Vernieri F",
+        "Guerzoni S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-01",
+      "doi": "10.1002/brb3.71553",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42494172",
+      "subject_terms": [
+        "Migraine",
+        "Atogepant",
+        "Acute Treatments",
+        "Dependence‐like",
+        "Humans",
+        "Treatment Outcome",
+        "Prospective Studies",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Surveys and Questionnaires"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Patient-Reported Adherence, Knowledge and Perceived Outcomes After Specialist Nursing Education in a Multidisciplinary Headache Unit: A Cross-Sectional Observational Study.",
+      "snippet": "<b>Background/Objectives:</b> Migraine is a leading cause of disability worldwide. Despite advances such as calcitonin gene-related peptide (CGRP)-targeted therapies, suboptimal treatment adherence, limited health literacy, and weak self-management remain common, and patient-reported data on the contribution of specialist headache nurses within European tertiary units are scarce. This study describes patient-reported adherence to acute treatment and to lifestyle recommendations, self-perceived knowledge, and perceived quality of life in adults with migraine who had attended a structured, nurse",
+      "full_text": "<b>Background/Objectives:</b> Migraine is a leading cause of disability worldwide. Despite advances such as calcitonin gene-related peptide (CGRP)-targeted therapies, suboptimal treatment adherence, limited health literacy, and weak self-management remain common, and patient-reported data on the contribution of specialist headache nurses within European tertiary units are scarce. This study describes patient-reported adherence to acute treatment and to lifestyle recommendations, self-perceived knowledge, and perceived quality of life in adults with migraine who had attended a structured, nurse-led educational consultation in a tertiary multidisciplinary headache unit. <b>Methods:</b> This cross-sectional descriptive study included 90 adults (≥18 years) with migraine diagnosed according to the International Classification of Headache Disorders, third edition (ICHD-3), who were starting treatment with an anti-CGRP monoclonal antibody and consecutively attended a specialist nursing consultation; patients with documented cognitive impairment or without written informed consent were excluded. Between January and December 2021, participants completed, on a single occasion after the consultation, an electronic, structured, piloted ad hoc survey covering knowledge (with pre-consultation knowledge rated retrospectively), adherence to pharmacological and lifestyle recommendations, perceived changes in attack frequency and intensity, and self-reported quality of life. Data were analysed descriptively, with 95% confidence intervals (CIs) for proportions and without formal hypothesis testing. <b>Results:</b> Participants were mostly women (67.8%), with a mean age of 43.1 ± 10.7 years. Overall, 74.4% (95% CI 64.6-82.3) reported always following acute-treatment instructions and 66.7% (56.4-75.5) always following lifestyle recommendations; 68.9% (58.7-77.5) felt the education had improved their understanding of migraine and their quality of life, and 67.8% (57.6-76.5) perceived fewer attacks. Self-rated adequate knowledge was higher at the time of the survey than retrospectively recalled for the pre-consultation period in all five domains. The main barriers were limited prior knowledge and difficulty maintaining a headache diary. <b>Conclusions:</b> Most patients who had received structured nurse-led education reported good adherence and perceived benefits in their understanding of migraine and quality of life. Given the cross-sectional design, the retrospective assessment of prior knowledge, the use of a non-validated questionnaire, and the absence of a control group, these findings cannot be attributed to the consultation itself, and perceived changes in attack frequency cannot be separated from the effect of the newly started anti-CGRP treatment; prospective, controlled studies using validated outcome measures are needed. This study was not registered.",
+      "url": "https://doi.org/10.3390/nursrep16100359",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Ruiz-Castrillo MJ",
+        "Portocarrero-Sánchez L",
+        "Zaballa-Pérez L",
+        "Sánchez-Huertas A",
+        "Díaz-de-Terán J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-10",
+      "doi": "10.3390/nursrep16100359",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42931331",
+      "subject_terms": [
+        "Calcitonin gene-related peptide",
+        "Quality of life",
+        "Nursing",
+        "Patient education",
+        "Medication Adherence",
+        "Migraine Disorders",
+        "Headache Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100",
@@ -5800,5 +7051,34 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:22:43Z"
+  },
+  "second_production": {
+    "query": "acute migraine treatment cut number month",
+    "head": "acute migraine treatment",
+    "source": "term",
+    "facet": [
+      "cut",
+      "number",
+      "month"
+    ],
+    "long_forms": {},
+    "term": "acute migraine treatment",
+    "candidates": [
+      "Migraine and Headache Studies",
+      "medication overuse headache",
+      "Temporomandibular Joint Disorders",
+      "triptans",
+      "migraine treatment",
+      "acute migraine treatment",
+      "crossover design",
+      "general practitioners",
+      "migraine prophylaxis",
+      "Musculoskeletal pain and rehabilitation",
+      "patient factors",
+      "patient preferences",
+      "primary care"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:20:34Z"
   }
 }

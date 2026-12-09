@@ -38,6 +38,12 @@
       "crossref": "two measuring free neutron lives different answers experiment managed settle disagreement",
       "arxiv": "two measuring free neutron lives different answers experiment managed settle disagreement",
       "inspire_hep": "two measuring free neutron lives different answers experiment managed settle disagreement"
+    },
+    "second_production": {
+      "openalex": "Science Education and Pedagogy two different answers settle",
+      "crossref": "Science Education and Pedagogy two different answers settle",
+      "arxiv": "Science Education and Pedagogy two different answers settle",
+      "inspire_hep": "Science Education and Pedagogy two different answers settle"
     }
   },
   "routes": {
@@ -94,6 +100,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +138,12 @@
       "crossref": 3581.3,
       "arxiv": 1221.0,
       "inspire_hep": 222.0
+    },
+    "second_production": {
+      "openalex": 885.0,
+      "crossref": 8817.7,
+      "arxiv": 1520.9,
+      "inspire_hep": 209.8
     }
   },
   "gold_route_discipline": "physics",
@@ -19388,6 +19418,780 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Two-Eyed Seeing and Scientific Holism in A New Science|Environment|Health Pedagogy",
+      "snippet": "Two-Eyed Seeing and Scientific Holism in A New Science|Environment|Health Pedagogy",
+      "full_text": null,
+      "url": "https://openalex.org/W4384789247",
+      "_adapter": "openalex",
+      "authors": [
+        "Albert Zeyer",
+        "Nuria Álvaro",
+        "Christina Claussen",
+        "Carolin Enzingmüller",
+        "Valentín Gavidia Catalán",
+        "Claes Malmberg",
+        "Olga Mayoral García-Berlanga",
+        "Ilka Parchmann",
+        "Anders Urbas",
+        "Kerstin Kremer"
+      ],
+      "venue": "Contributions from science education research",
+      "publication_date": "2023",
+      "doi": "10.1007/978-3-031-32225-9_18",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Two-Eyed Seeing",
+        "indigenous knowledge",
+        "stereoscopic views",
+        "Sellars",
+        "scientific images",
+        "ontological framework",
+        "socioscientific issues",
+        "environmental education",
+        "health education",
+        "science education",
+        "Science Education and Pedagogy",
+        "Environmental and sustainability education",
+        "Evolution and Science Education"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Contemporary Pedagogies in Teacher Education and Development",
+      "snippet": "As with most dynamic activities that are based on social and cultural contexts and rely on interactions, education is a complex and often ambiguous endeavor. Despite this complexity, scholars and educators are often required to find ways of defining and explaining what \"good\" teaching is and to incorporate these conclusions into teacher education. This book contains eight scholarly articles from various countries around the world and offers unique and up-to-date perspectives on relevant practices and pedagogies for teachers' professional education and development. In this international book, i",
+      "full_text": "As with most dynamic activities that are based on social and cultural contexts and rely on interactions, education is a complex and often ambiguous endeavor. Despite this complexity, scholars and educators are often required to find ways of defining and explaining what \"good\" teaching is and to incorporate these conclusions into teacher education. This book contains eight scholarly articles from various countries around the world and offers unique and up-to-date perspectives on relevant practices and pedagogies for teachers' professional education and development. In this international book, it is argued that there is a significant inspiration and enrichment to be gained by investigating the policies and practices of teacher education systems from all over the world.",
+      "url": "https://openalex.org/W2890061327",
+      "_adapter": "openalex",
+      "authors": [
+        "Yehudith Weinberger",
+        "Zipora Libman"
+      ],
+      "venue": "InTech eBooks",
+      "publication_date": "2018",
+      "doi": "10.5772/intechopen.71989",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "teacher professional development",
+        "pedagogy",
+        "good teaching",
+        "teacher education policy",
+        "teacher learning",
+        "Teacher Education and Leadership Studies",
+        "Education Pedagogy and Practices",
+        "Evaluation of Teaching Practices"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Art, Artists and Pedagogy: Philosophy and the Arts in Education",
+      "snippet": "This volume has been brought together to generate new ideas and provoke discussion about what constitutes arts education in the twenty-first century, both within the institution and beyond. Art, Artists and Pedagogy is intended for educators who teach the arts from early childhood to tertiary level, artists working in the community, or those studying arts in education from undergraduate to Masters or PhD level. From the outset, this book is not only about arts in practice but also about what distinguishes the ‘arts’ in education. Exploring two different philosophies of education, the book asks",
+      "full_text": "This volume has been brought together to generate new ideas and provoke discussion about what constitutes arts education in the twenty-first century, both within the institution and beyond. Art, Artists and Pedagogy is intended for educators who teach the arts from early childhood to tertiary level, artists working in the community, or those studying arts in education from undergraduate to Masters or PhD level. From the outset, this book is not only about arts in practice but also about what distinguishes the ‘arts’ in education. Exploring two different philosophies of education, the book asks what the purpose of the arts is in education in the twenty-first century. With specific reference to the work of Gert Biesta, questions are asked as to the relation of the arts to the world and what kind of society we may wish to envisage. The second philosophical set of ideas comes from Deleuze and Guattari, looking in more depth at how we configure art, the artist and the role played by the state and global capital in deciding on what art education has become. This book provides educators with new ways to engage with arts, focusing specifically on art, music, dance, drama and film studies. At a time when many teachers are looking for a means to re-assert the role of the arts in education this text provides many answers with reference to case studies and in-depth arguments from some of the world’s leading academics in the arts, philosophy and education.",
+      "url": "https://openalex.org/W3003428370",
+      "_adapter": "openalex",
+      "authors": [
+        "Christopher Naughton",
+        "Gert Biesta",
+        "David Robert Cole"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2017",
+      "doi": "10.4324/9781315143880",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "art education",
+        "philosophy of education",
+        "Gert Biesta",
+        "Deleuze and Guattari",
+        "artists",
+        "music education",
+        "dance education",
+        "drama in education",
+        "film studies",
+        "21st century education",
+        "Art Education and Development",
+        "Education, Philosophy, and Society",
+        "Contemporary art, education, critique"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What is [or Should be] the Pedagogy of Gifted Education Programs",
+      "snippet": "Pedagogy is another word for education, the profession and science of teaching. Pedagogy comes from the Greek paidagōgia, (child or student) plus from paidagōgos (teacher or leader). Pedagogy refers to the teaching profession as the science of education",
+      "full_text": "Pedagogy is another word for education, the profession and science of teaching. Pedagogy comes from the Greek paidagōgia, (child or student) plus from paidagōgos (teacher or leader). Pedagogy refers to the teaching profession as the science of education",
+      "url": "https://openalex.org/W4381284227",
+      "_adapter": "openalex",
+      "authors": [
+        "Joseph S. Renzulli"
+      ],
+      "venue": "International Journal for Talent Development and Creativity",
+      "publication_date": "2023",
+      "doi": "10.7202/1099951ar",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gifted education",
+        "pedagogy",
+        "gifted education programs",
+        "teaching methods",
+        "talent development",
+        "Education, Achievement, and Giftedness",
+        "Creativity in Education and Neuroscience",
+        "Diverse Music Education Insights"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Sociocultural Perspective on Computer Science Capital and Its Pedagogical Implications in Computer Science Education",
+      "snippet": "The aim of this conceptual article is to provide a framework and a lens for educators in diversifying and making CS education more inclusive. In this article, we conceptualize the notion of computer science capital (CSC), which extends Bourdieu’s sociological theory of capital and Archer et al.’s work on “science capital.” The CSC concept was developed by contrasting the concept of science capital with a literature review on key factors affecting students’ aspirations in CS. We argue that there is a need to distinguish between science capital and CSC, because the types of capital that are cons",
+      "full_text": "The aim of this conceptual article is to provide a framework and a lens for educators in diversifying and making CS education more inclusive. In this article, we conceptualize the notion of computer science capital (CSC), which extends Bourdieu’s sociological theory of capital and Archer et al.’s work on “science capital.” The CSC concept was developed by contrasting the concept of science capital with a literature review on key factors affecting students’ aspirations in CS. We argue that there is a need to distinguish between science capital and CSC, because the types of capital that are considered legitimate vary between the field of natural science and computer science. The CSC concept uses a sociocultural perspective on learning and can be understood as a form of symbolic capital that is influential in facilitating students’ possibility to fully participate in, engage with, and form aspirations in CS. The CSC concept consists of three main components, each with associated subcomponents. We believe our CSC framework, along with the self-reflection prompts included in this article, will offer support for reflections for educators in their daily pedagogical work. By taking students’ various levels of social and cultural capital into consideration, educators can plan didactic activities with a focus to strengthen students’ various types of capital. This includes reflection on how implicit and explicit norms, beliefs, thoughts, expectations, values, and ideas can affect the pedagogical practices and ultimately the students. Only when we are reflective about our teaching practices can we be better positioned to construct a more inclusive teaching and learning environment.",
+      "url": "https://openalex.org/W4225151823",
+      "_adapter": "openalex",
+      "authors": [
+        "Tina Vrieler",
+        "Minna Salminen‐Karlsson"
+      ],
+      "venue": "ACM Transactions on Computing Education",
+      "publication_date": "2022",
+      "doi": "10.1145/3487052",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "science capital",
+        "Bourdieu's theory of capital",
+        "symbolic capital",
+        "cultural capital",
+        "social capital",
+        "computer science education",
+        "student aspirations",
+        "inclusive education",
+        "sociocultural perspective on learning",
+        "teacher reflection",
+        "teaching practice",
+        "Teaching and Learning Programming",
+        "Cultural Capital and Social Class",
+        "Career Development and Diversity"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What Is Pedagogy? Discovering the Hidden Pedagogical Dimension",
+      "snippet": "What is pedagogy, exactly? Merriam‐Webster defines it simply as “the art, science, or profession of teaching.” In contemporary academic discourse, however, pedagogy is generally left undefined — with its apparent implicit meanings ranging anywhere from a specific “model for teaching” (e.g., behaviorist or progressivist instruction) to a broadly political philosophy of education in general (most famously, a “pedagogy of the oppressed”). In this paper, Norm Friesen and Hanno Su follow the Continental pedagogical tradition in giving pedagogy a general but explicit definition. They do so by lookin",
+      "full_text": "What is pedagogy, exactly? Merriam‐Webster defines it simply as “the art, science, or profession of teaching.” In contemporary academic discourse, however, pedagogy is generally left undefined — with its apparent implicit meanings ranging anywhere from a specific “model for teaching” (e.g., behaviorist or progressivist instruction) to a broadly political philosophy of education in general (most famously, a “pedagogy of the oppressed”). In this paper, Norm Friesen and Hanno Su follow the Continental pedagogical tradition in giving pedagogy a general but explicit definition. They do so by looking at how pedagogy arises both in everyday life and in school as unavoidably ethical activity undertaken primarily for the sake of the young person or child. Such activities, the authors maintain, are structured not so much by processes, methods, and outcomes, but by irresolvable oppositions and the tensions between them. They illustrate this inductively through a series of images and examples — moving gradually from ones involving parenting and early childhood to ones from elementary and secondary schooling. In this way, Friesen and Su show that pedagogy is not so much one or more ideologically focused or evidence‐based instructional or psychological approaches to be mastered by a professional or teaching specialist. It is instead an independent but ethically informed practical perspective — one that can (and has) been extended to form a distinctively pedagogical theory and discipline. As such, it is something that is not only a part of our everyday life and culture, but arguably of all human cultures.",
+      "url": "https://openalex.org/W4324316657",
+      "_adapter": "openalex",
+      "authors": [
+        "Norm Friesen",
+        "Hanno Su"
+      ],
+      "venue": "Educational Theory",
+      "publication_date": "2023",
+      "doi": "10.1111/edth.12569",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pedagogy",
+        "ethics of teaching",
+        "Pedagogy of the Oppressed",
+        "parenting",
+        "early childhood education",
+        "school education",
+        "pedagogical theory",
+        "Education, Philosophy, and Society",
+        "Educational Philosophies and Pedagogies",
+        "Educational theories and practices"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-Study Research: Surfacing the Art of Pedagogy in Teacher Education",
+      "snippet": "The term pedagogy has been appropriated in education discourse as simply strategies of instruction. This instrumental understanding of pedagogy has reified the term both in the vernacular of education and in research of teaching and teacher education, leading the scientific pursuit of pedagogy to exclude the relationship between pedagogy and pedagogue. Based on this concern, this paper will consider the artistic and relational dimensions of pedagogy in teacher education. Drawing on the perspective that pedagogy is akin to art, this paper seeks to sketch a more holistic understanding of pedagog",
+      "full_text": "The term pedagogy has been appropriated in education discourse as simply strategies of instruction. This instrumental understanding of pedagogy has reified the term both in the vernacular of education and in research of teaching and teacher education, leading the scientific pursuit of pedagogy to exclude the relationship between pedagogy and pedagogue. Based on this concern, this paper will consider the artistic and relational dimensions of pedagogy in teacher education. Drawing on the perspective that pedagogy is akin to art, this paper seeks to sketch a more holistic understanding of pedagogy in teacher education. Afterwards, I suggest self-study of teacher education as a suitable epistemic frame to appreciate the artistry of pedagogy in higher education",
+      "url": "https://openalex.org/W2123334766",
+      "_adapter": "openalex",
+      "authors": [
+        "Alexander Cuenca"
+      ],
+      "venue": "Journal of inquiry and action in education",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pedagogy",
+        "art of teaching",
+        "teacher professional development",
+        "self-directed learning",
+        "relational pedagogy",
+        "pedagogues",
+        "university teaching",
+        "epistemic frames",
+        "Teacher Education and Leadership Studies",
+        "Evaluation of Teaching Practices",
+        "Education Pedagogy and Practices"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Placing the history and philosophy of science on the curriculum: A model for the development of pedagogy",
+      "snippet": "This article focuses on two of the principal issues for science curriculum developers who wish to introduce the history and philosophy of science into the teaching of science—the justification for, and the placement of, historical materials within teachers' schemes of work. First, it is argued that the history and philosophy of science must have a rationale that is integral to, and consistent with, teachers' main aims to have any chance of being considered for inclusion in a program of study. Second, the justification must point to places in schemes of work where the inclusion of history of sc",
+      "full_text": "This article focuses on two of the principal issues for science curriculum developers who wish to introduce the history and philosophy of science into the teaching of science—the justification for, and the placement of, historical materials within teachers' schemes of work. First, it is argued that the history and philosophy of science must have a rationale that is integral to, and consistent with, teachers' main aims to have any chance of being considered for inclusion in a program of study. Second, the justification must point to places in schemes of work where the inclusion of history of science will directly contribute to students learning of science concepts and satisfy that principal objective. A new model for the inclusion of such material is proposed that directly addresses both children's alternative frameworks and the historical and sociocultural context of the discovery. It is argued that this model offers potential for improved learning of the concepts of science and for learning about science. © 1997 John Wiley & Sons, Inc. Sci Ed 81:405-424, 1997.",
+      "url": "https://openalex.org/W2123267440",
+      "_adapter": "openalex",
+      "authors": [
+        "Martin Monk",
+        "Jonathan Francis Osborne"
+      ],
+      "venue": "Science Education",
+      "publication_date": "1997",
+      "doi": "10.1002/(sici)1098-237x(199707)81:4<405::aid-sce3>3.0.co;2-g",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "history of science",
+        "philosophy of science",
+        "science curriculum",
+        "curriculum development",
+        "schemes of work",
+        "science pedagogy",
+        "conceptual change",
+        "alternative frameworks",
+        "science concept learning",
+        "Science Education and Pedagogy",
+        "Evolution and Science Education",
+        "Educational Theory and Curriculum Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Paralogy and Online Pedagogy",
+      "snippet": "Paralogy and Online Pedagogy",
+      "full_text": null,
+      "url": "https://doi.org/10.2190/oegc10",
+      "_adapter": "crossref",
+      "authors": [
+        "Mark Zachry"
+      ],
+      "venue": "Online Education: Global Questions, Local Answers",
+      "publication_date": "2005",
+      "doi": "10.2190/oegc10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Argument for Pedagogy-Driven Online Education",
+      "snippet": "An Argument for Pedagogy-Driven Online Education",
+      "full_text": null,
+      "url": "https://doi.org/10.2190/oegc3",
+      "_adapter": "crossref",
+      "authors": [
+        "Kelli Cargile Cook"
+      ],
+      "venue": "Online Education: Global Questions, Local Answers",
+      "publication_date": "2005",
+      "doi": "10.2190/oegc3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Two different models of pedagogy: Rethinking teachers’ pedagogy competency in Christian religious education",
+      "snippet": "This research aimed to analyze the differences between two models of pedagogy. The research method used is content analysis. Results showed a significant difference between neoliberal pedagogy and the pedagogy of shalom. The aspects of difference were the purpose of Christian religious education (CRE), the content of CRE, the target of CRE, the method of CRE, the role of CRE teachers, and students’ dispositions and competencies.",
+      "full_text": "This research aimed to analyze the differences between two models of pedagogy. The research method used is content analysis. Results showed a significant difference between neoliberal pedagogy and the pedagogy of shalom. The aspects of difference were the purpose of Christian religious education (CRE), the content of CRE, the target of CRE, the method of CRE, the role of CRE teachers, and students’ dispositions and competencies.",
+      "url": "https://doi.org/10.1177/20569971221118075",
+      "_adapter": "crossref",
+      "authors": [
+        "Zummy Anselmus Dami",
+        "Marlon Butarbutar",
+        "Sri Wahyuni Kusradi"
+      ],
+      "venue": "International Journal of Christianity &amp; Education",
+      "publication_date": "2023",
+      "doi": "10.1177/20569971221118075",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What is “Creative Writing”? Different Questions and Answers",
+      "snippet": "What is “Creative Writing”? Different Questions and Answers",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-97-3759-8_2",
+      "_adapter": "crossref",
+      "authors": [
+        "Dao-Jun Xu"
+      ],
+      "venue": "Chinese Creative Writing Studies",
+      "publication_date": "2024",
+      "doi": "10.1007/978-981-97-3759-8_2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of different types of knowledge on two preservice teachers' ability to learn and deliver the Sport Education model",
+      "snippet": "Impact of different types of knowledge on two preservice teachers' ability to learn and deliver the Sport Education model",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/17408980903273147",
+      "_adapter": "crossref",
+      "authors": [
+        "Margaret Stran",
+        "Matthew Curtner-Smith"
+      ],
+      "venue": "Physical Education &amp; Sport Pedagogy",
+      "publication_date": "2010",
+      "doi": "10.1080/17408980903273147",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "âIâm Not Just Gonna Settle for Anythingâ",
+      "snippet": "âIâm Not Just Gonna Settle for Anythingâ",
+      "full_text": null,
+      "url": "https://doi.org/10.1057/9781137275905.0007",
+      "_adapter": "crossref",
+      "authors": [
+        "Vicki Garavuso"
+      ],
+      "venue": "Knowledge, Pedagogy, and Postmulticulturalism",
+      "publication_date": "2013",
+      "doi": "10.1057/9781137275905.0007",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Different Questions, Different Answers",
+      "snippet": "<p>This chapter examines the relative utility of the strategic position and persuasion perspectives in explaining the potential of presidential leadership by focusing on several prominent issues arising since Barack Obama’s reelection. In discussions of presidential success, we want to know the contribution of persuasion and whether other factors offer more powerful explanations. For his failures, we want to investigate whether a dependency on persuasion contributed to them, whether aspects of his strategic position were critical to the outcome, and whether we can gain analytical leverage by a",
+      "full_text": "<p>This chapter examines the relative utility of the strategic position and persuasion perspectives in explaining the potential of presidential leadership by focusing on several prominent issues arising since Barack Obama’s reelection. In discussions of presidential success, we want to know the contribution of persuasion and whether other factors offer more powerful explanations. For his failures, we want to investigate whether a dependency on persuasion contributed to them, whether aspects of his strategic position were critical to the outcome, and whether we can gain analytical leverage by asking if the president understood and effectively exploited his strategic position. The chapter considers issues that share some key aspects of the president’s opportunity structure, including taxation policy, sequestration, gun control, and government shutdown. It shows that the strategic position perspective leads us to ask different questions regarding presidential leadership—and encourages us to arrive at different, and better, answers.</p>",
+      "url": "https://doi.org/10.23943/princeton/9780691170374.003.0004",
+      "_adapter": "crossref",
+      "authors": [
+        "George C. Edwards"
+      ],
+      "venue": "Predicting the Presidency",
+      "publication_date": "2016",
+      "doi": "10.23943/princeton/9780691170374.003.0004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Physical activity levels, game performance and friendship goals using two different pedagogical models: Sport Education and Direct Instruction",
+      "snippet": "Physical activity levels, game performance and friendship goals using two different pedagogical models: Sport Education and Direct Instruction",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/17408989.2018.1561839",
+      "_adapter": "crossref",
+      "authors": [
+        "Irene Rocamora",
+        "Sixto González-Víllora",
+        "Javier Fernández-Río",
+        "Natalia María Arias-Palencia"
+      ],
+      "venue": "Physical Education and Sport Pedagogy",
+      "publication_date": "2019",
+      "doi": "10.1080/17408989.2018.1561839",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Contributions from cognitive research to mathematics and science education",
+      "snippet": "An invited plenary given at the founding meeting of the Southern African Association for Research in Mathematics and Science Education in 1992.",
+      "full_text": "An invited plenary given at the founding meeting of the Southern African Association for Research in Mathematics and Science Education in 1992.",
+      "url": "https://arxiv.org/abs/0708.2496v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "William J. Gerace"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-08-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0708.2496v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twelve Years of Education and Public Outreach with the Fermi Gamma-ray Space Telescope",
+      "snippet": "During the past twelve years, NASA's Fermi Gamma-ray Space Telescope has supported a wide range of Education and Public Outreach (E/PO) activities, targeting K-14 students and the general public. The purpose of the Fermi E/PO program is to increase student and public understanding of the science of the high-energy Universe, through inspiring, engaging and educational activities linked to the mission's science objectives. The E/PO program has additional more general goals, including increasing the diversity of students in the Science, Technology, Engineering and Mathematics (STEM) pipeline, and",
+      "full_text": "During the past twelve years, NASA's Fermi Gamma-ray Space Telescope has supported a wide range of Education and Public Outreach (E/PO) activities, targeting K-14 students and the general public. The purpose of the Fermi E/PO program is to increase student and public understanding of the science of the high-energy Universe, through inspiring, engaging and educational activities linked to the mission's science objectives. The E/PO program has additional more general goals, including increasing the diversity of students in the Science, Technology, Engineering and Mathematics (STEM) pipeline, and increasing public awareness and understanding of Fermi science and technology. Fermi's multi-faceted E/PO program includes elements in each major outcome category: Higher Education; Elementary and Secondary Education; Informal Education and Public Outreach.",
+      "url": "https://arxiv.org/abs/1303.0042v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lynn Cominsky",
+        "Kevin McLin",
+        "Aurore Simonnet",
+        "the Fermi Education",
+        "Public Outreach Team"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-02-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1303.0042v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Popular Science Writing Instruction on General Education Student Attitudes Towards Science: A Case Study in Astronomy",
+      "snippet": "For many students, introductory college science courses are often the only opportunity in their formal higher education to be exposed to science, shaping their view of the subject, their scientific literacy, and their attitudes towards their own ability in STEM. While science writing instruction has been demonstrated to impact attitudes and outlooks of STEM majors in their coursework, this instructional strategy has yet to be explored for non-majors. In this work, we investigate student attitudes towards STEM before and after taking a writing-intensive introductory astronomy course. We find th",
+      "full_text": "For many students, introductory college science courses are often the only opportunity in their formal higher education to be exposed to science, shaping their view of the subject, their scientific literacy, and their attitudes towards their own ability in STEM. While science writing instruction has been demonstrated to impact attitudes and outlooks of STEM majors in their coursework, this instructional strategy has yet to be explored for non-majors. In this work, we investigate student attitudes towards STEM before and after taking a writing-intensive introductory astronomy course. We find that students cite writing about science as beneficial to their learning, deepening their understanding of science topics and their perspective on science as a field and finding writing to be a \"bridge\" between STEM content and their focus on humanities in their majors. Students also report increased perceptions of their own ability and confidence in engaging with STEM across multiple metrics, leaving the course more prepared to be informed, engaged, and science literate citizens.",
+      "url": "https://arxiv.org/abs/2209.02852v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Briley L. Lewis",
+        "K. Supriya",
+        "Graham H. Read",
+        "Kaitlin L. Ingraham Dixie",
+        "Rachel Kennison",
+        "Anthony R. Friscia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-06",
+      "doi": "10.32374/AEJ.2023.3.1.049ra",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.02852v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Connecting Three Pivotal Concepts in K-12 Science State Standards and Maps of Conceptual Growth to Research in Physics Education",
+      "snippet": "This paper describes three conceptual areas in physics that are particularly important targets for educational interventions in K-12 science. These conceptual areas are force and motion, conservation of energy, and geometrical optics, which were prominent in the US national and four US state standards that we examined. The four US state standards that were analyzed to explore the extent to which the K-12 science standards differ in different states were selected to include states in different geographic regions and of different sizes. The three conceptual areas that were common to all the four",
+      "full_text": "This paper describes three conceptual areas in physics that are particularly important targets for educational interventions in K-12 science. These conceptual areas are force and motion, conservation of energy, and geometrical optics, which were prominent in the US national and four US state standards that we examined. The four US state standards that were analyzed to explore the extent to which the K-12 science standards differ in different states were selected to include states in different geographic regions and of different sizes. The three conceptual areas that were common to all the four state standards are conceptual building blocks for other science concepts covered in the K-12 curriculum. Since these three areas have been found to be ripe with deep student misconceptions that are resilient to conventional physics instruction, the nature of difficulties in these areas is described in some depth, along with pointers towards approaches that have met with some success in each conceptual area.",
+      "url": "https://arxiv.org/abs/1603.06024v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chandralekha Singh",
+        "Christian D. Schunn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-03-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1603.06024v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cinema, Fermi Problems, & General Education",
+      "snippet": "During the past several years the authors have developed a new approach to the teaching of Physical Science, a general education course typically found in the curricula of nearly every college and university. This approach, called `Physics in Films', uses scenes from popular movies to illustrate physical principles and has excited student interest and improved student performance. The analyses of many of the scenes in `Physics in Films' are a direct application of Fermi calculations -- estimates and approximations designed to make solutions of complex and seemingly intractable problems underst",
+      "full_text": "During the past several years the authors have developed a new approach to the teaching of Physical Science, a general education course typically found in the curricula of nearly every college and university. This approach, called `Physics in Films', uses scenes from popular movies to illustrate physical principles and has excited student interest and improved student performance. The analyses of many of the scenes in `Physics in Films' are a direct application of Fermi calculations -- estimates and approximations designed to make solutions of complex and seemingly intractable problems understandable to the student non-specialist. The intent of this paper is to provide instructors with examples they can use to develop skill in recognizing Fermi problems and making Fermi calculations in their own courses.",
+      "url": "https://arxiv.org/abs/physics/0608058v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. J. Efthimiou",
+        "R. Llewellyn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-08-05",
+      "doi": "10.1088/0031-9120/42/3/003",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0608058v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring Physics Teachers' Views on Physics Education Research: A Case of Science Scepticism?",
+      "snippet": "The gap between theory and practice is well-documented in educational research. Physics teachers' willingness to apply research findings in practice may be influenced by a sceptical attitude towards science education research. This study explores physics teachers' perspectives on science education research, with a particular focus on potential scepticism towards the discipline. A two-step mixed-methods approach was employed: (1) Interviews with a purposeful sample of 13 experienced physics teachers for a first exploration of attitudes towards physics education research, and (2) a quantitative ",
+      "full_text": "The gap between theory and practice is well-documented in educational research. Physics teachers' willingness to apply research findings in practice may be influenced by a sceptical attitude towards science education research. This study explores physics teachers' perspectives on science education research, with a particular focus on potential scepticism towards the discipline. A two-step mixed-methods approach was employed: (1) Interviews with a purposeful sample of 13 experienced physics teachers for a first exploration of attitudes towards physics education research, and (2) a quantitative survey of 174 physics teachers to examine, among other aspects, the previously observed attitudes in a larger sample and to identify teacher profiles using latent profile analysis. The interview study revealed both sceptical and non-sceptical attitudes towards physics education research, including some that fundamentally questioned its practical value. Based on the survey data and latent profile analysis, four distinct teacher profiles differing in their level of scepticism towards science education research were identified. While one profile is highly sceptical, the other three exhibit a mix of sceptical and supportive attitudes. Thus, physics teachers are not generally sceptical. However, the cooperation between research and practice is perceived as unproductive by most teachers.",
+      "url": "https://arxiv.org/abs/2509.24743v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Melissa Costan",
+        "Kasim Costan",
+        "Anna Weißbach",
+        "Christoph Kulgemeyer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.24743v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Creating Experience value to build student satisfaction in higher education",
+      "snippet": "Higher education products or services received by students are experiential values. The purpose of this study is how to create the values of student experience so that student satisfaction arises. Higher education should now focus on students by creating strong ties with students and alumni. This research was conducted with a survey confirmatory approach. The survey was conducted at 32 universities in South Sumatra Province, Indonesia with a total sample of 357 students. The sampling technique used was stratified random sampling and data analysis using structural equation modeling (SEM) analys",
+      "full_text": "Higher education products or services received by students are experiential values. The purpose of this study is how to create the values of student experience so that student satisfaction arises. Higher education should now focus on students by creating strong ties with students and alumni. This research was conducted with a survey confirmatory approach. The survey was conducted at 32 universities in South Sumatra Province, Indonesia with a total sample of 357 students. The sampling technique used was stratified random sampling and data analysis using structural equation modeling (SEM) analysis. The results showed that the values of experience in HE were formed through increased cocreation in HE, where students were directly involved in various campus activities. High co-creation shows that there is a stronger attachment of students to HE and a higher value of student experience. Co-creation does not directly affect student satisfaction, but it does indirectly affect experience value. If the value of experience is higher, student satisfaction will also be higher.",
+      "url": "https://arxiv.org/abs/2006.09846v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Muji Gunarto",
+        "Ratih Hurriyati"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-13",
+      "doi": "10.31933/dijemss.v1i3.166",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.09846v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Use of analogies in science education, a systematic mapping study",
+      "snippet": "This systematic mapping study consisted of tracking the scientific literature that addresses the issue of analogies as a didactic strategy in science teaching. An analogy can be understood as comparing an existing knowledge with a new knowledge to achieve a better understanding of the new knowledge as a result of the comparison of similarities; or in other words, use students' own concepts to introduce new concepts using comparisons between the two. The purpose of this study was to identify, analyze, synthesize and evaluate research works that touched on this topic, with this, to have knowledg",
+      "full_text": "This systematic mapping study consisted of tracking the scientific literature that addresses the issue of analogies as a didactic strategy in science teaching. An analogy can be understood as comparing an existing knowledge with a new knowledge to achieve a better understanding of the new knowledge as a result of the comparison of similarities; or in other words, use students' own concepts to introduce new concepts using comparisons between the two. The purpose of this study was to identify, analyze, synthesize and evaluate research works that touched on this topic, with this, to have knowledge about the models of uses of analogies, most used didactic strategies, research methodologies in this field and how to evaluate the learning effectiveness of working with analogies. The methodology that was used is the systematic mapping study; Five questions were posed that guided the information tracking process. Later, the electronic documents in English for the last twenty years were traced in five databases related to the educational field. Finally, it is concluded by responding to the purpose of the study where it is evident that, broadly speaking, the research methodologies in this field are quantitative as well as qualitative, to implement analogies, resources such as images, illustrations, textual indications and audiovisual aids are used, it is usually evaluated the effectiveness of using analogies with multiple choice tests, oral tests of creating analogies by students.",
+      "url": "https://arxiv.org/abs/2108.00849v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pedro Hernandez",
+        "Edinson Espitia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-07-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.00849v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:08+0100",
@@ -19415,5 +20219,23 @@
     "query": null,
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:27:58Z"
+  },
+  "second_production": {
+    "query": "Science Education and Pedagogy two different answers settle",
+    "head": "Science Education and Pedagogy",
+    "source": "term",
+    "facet": [
+      "two",
+      "different",
+      "answers",
+      "settle"
+    ],
+    "long_forms": {},
+    "term": "Science Education and Pedagogy",
+    "candidates": [
+      "Science Education and Pedagogy"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:28:50Z"
   }
 }

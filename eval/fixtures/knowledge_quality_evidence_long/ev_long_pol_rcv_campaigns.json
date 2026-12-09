@@ -39,6 +39,11 @@
       "openalex": "ranked-choice voting negative",
       "crossref": "ranked-choice voting negative",
       "arxiv": "ranked-choice voting negative"
+    },
+    "second_production": {
+      "openalex": "ranked-choice voting negative",
+      "crossref": "ranked-choice voting negative",
+      "arxiv": "ranked-choice voting negative"
     }
   },
   "routes": {
@@ -105,6 +110,22 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -127,6 +148,11 @@
       "openalex": 646.2,
       "crossref": 4717.2,
       "arxiv": 4409.9
+    },
+    "second_production": {
+      "openalex": 995.1,
+      "crossref": 8369.3,
+      "arxiv": 493.5
     }
   },
   "gold_route_discipline": "political_science",
@@ -223,6 +249,11 @@
         },
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 4
         }
@@ -540,6 +571,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -624,6 +660,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "relevant",
@@ -1287,6 +1328,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -1317,6 +1363,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2
         }
@@ -1351,6 +1402,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -1382,6 +1438,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -1409,6 +1470,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 5
         }
@@ -1443,6 +1509,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -1507,6 +1578,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1537,6 +1613,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -1668,6 +1749,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1699,6 +1785,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2
         }
@@ -1856,6 +1947,16 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1890,6 +1991,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -1929,6 +2035,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1965,6 +2076,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 5
         }
@@ -2033,6 +2149,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2058,6 +2179,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 7
         }
@@ -2088,6 +2214,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2114,6 +2245,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -2146,6 +2282,49 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Negative Vote Eliminates Strategic Voting",
+      "snippet": "Negative Vote Eliminates Strategic Voting",
+      "full_text": null,
+      "url": "https://openalex.org/W7153228730",
+      "_adapter": "openalex",
+      "authors": [
+        "Tien-Shang Chang"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6273358",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "strategic voting",
+        "Gibbard-Satterthwaite theorem",
+        "plurality voting",
+        "ranked-choice voting",
+        "approval voting",
+        "social choice",
+        "electoral systems",
+        "Game Theory and Voting Systems",
+        "Electoral Systems and Political Participation",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2203,5 +2382,37 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:19Z"
+  },
+  "second_production": {
+    "query": "ranked-choice voting negative",
+    "head": "ranked-choice voting",
+    "source": "acronym",
+    "facet": [
+      "negative"
+    ],
+    "long_forms": {
+      "RCV": "ranked-choice voting"
+    },
+    "term": null,
+    "candidates": [
+      "Electoral Systems and Political Participation",
+      "Game Theory and Voting Systems",
+      "local elections",
+      "ranked-choice voting",
+      "electoral reform",
+      "electoral rules",
+      "Names, Identity, and Discrimination Research",
+      "partisan affiliation",
+      "plurality rule",
+      "political participation",
+      "Political Theory and Democracy",
+      "racial representation",
+      "voter mobilization",
+      "voter preferences",
+      "young voters",
+      "youth voter turnout"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:02Z"
   }
 }

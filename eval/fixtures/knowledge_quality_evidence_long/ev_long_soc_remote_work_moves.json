@@ -44,6 +44,12 @@
       "crossref": "neighborhood change work home shift changing choose live",
       "arxiv": "neighborhood change work home shift changing choose live",
       "socarxiv": "neighborhood change work home shift changing choose live"
+    },
+    "second_production": {
+      "openalex": "neighborhood change work home shift changing choose live",
+      "crossref": "neighborhood change work home shift changing choose live",
+      "arxiv": "neighborhood change work home shift changing choose live",
+      "socarxiv": "neighborhood change work home shift changing choose live"
     }
   },
   "routes": {
@@ -114,6 +120,23 @@
         "crossref",
         "socarxiv"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -140,6 +163,12 @@
       "crossref": 4636.5,
       "arxiv": 998.1,
       "socarxiv": 1166.6
+    },
+    "second_production": {
+      "openalex": 787.1,
+      "crossref": 4259.6,
+      "arxiv": 813.7,
+      "socarxiv": 928.7
     }
   },
   "gold_route_discipline": "sociology",
@@ -2110,6 +2139,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2137,6 +2171,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 3
         }
@@ -2168,6 +2207,11 @@
         },
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 5
         }
@@ -2225,6 +2269,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2260,6 +2309,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2
         }
@@ -2358,6 +2412,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -2482,6 +2541,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2520,6 +2584,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -2564,6 +2633,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2606,6 +2680,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2643,6 +2722,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 4
         }
@@ -2722,6 +2806,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2767,6 +2856,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2792,6 +2886,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 0
         }
@@ -2821,6 +2920,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2848,6 +2952,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2873,6 +2982,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 7
         }
@@ -2905,6 +3019,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2930,6 +3049,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -2960,6 +3084,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -2999,6 +3128,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3034,6 +3168,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -3063,9 +3202,54 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Neighborhood Change, Gentrification, and the Urbanization of College Graduates",
+      "snippet": "We study changing trends in within-city sorting by education over the last 40 years. We show that neighborhoods closest to the centers of large US cities rose from having the lowest levels of college attainment in 1980 to the highest in 2017. We discuss the determinants of changes in sorting patterns, focusing on the role of transportation technology and income growth. We outline various consequences of the recent urbanization of college graduates on neighborhood amenities, house prices, and segregation. We highlight the tendency of college graduates to cluster into select central neighborhood",
+      "full_text": "We study changing trends in within-city sorting by education over the last 40 years. We show that neighborhoods closest to the centers of large US cities rose from having the lowest levels of college attainment in 1980 to the highest in 2017. We discuss the determinants of changes in sorting patterns, focusing on the role of transportation technology and income growth. We outline various consequences of the recent urbanization of college graduates on neighborhood amenities, house prices, and segregation. We highlight the tendency of college graduates to cluster into select central neighborhoods, likely limiting opportunities for interactions across educational lines.",
+      "url": "https://openalex.org/W4381716957",
+      "_adapter": "openalex",
+      "authors": [
+        "Victor Couture",
+        "Jessie Handbury"
+      ],
+      "venue": "The Journal of Economic Perspectives",
+      "publication_date": "2023",
+      "doi": "10.1257/jep.37.2.29",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gentrification",
+        "university graduates",
+        "transportation technology",
+        "income growth",
+        "housing prices",
+        "neighborhood amenities",
+        "central neighborhoods",
+        "school segregation",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Agglomeration and Urban Systems",
+        "School Choice and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -3146,5 +3330,47 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:31Z"
+  },
+  "second_production": {
+    "query": "neighborhood change work home shift changing choose live",
+    "head": "neighborhood change",
+    "source": "term",
+    "facet": [
+      "work",
+      "home",
+      "shift",
+      "changing",
+      "choose",
+      "live"
+    ],
+    "long_forms": {},
+    "term": "neighborhood change",
+    "candidates": [
+      "children's research",
+      "Children's Rights and Participation",
+      "children's social networks",
+      "concentrated poverty",
+      "ethical dilemmas",
+      "gentrification",
+      "health and well-being",
+      "neighborhood",
+      "neighborhood change",
+      "neighborhood revitalization",
+      "Participatory Visual Research Methods",
+      "policy implications",
+      "Qualitative Research Methods and Ethics",
+      "research dissemination",
+      "research ethics",
+      "research gaps",
+      "social capital",
+      "social deprivation",
+      "urban neighborhoods",
+      "Urban Planning and Governance",
+      "Urban, Neighborhood, and Segregation Studies",
+      "Urbanization and City Planning",
+      "youth"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:15Z"
   }
 }

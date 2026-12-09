@@ -64,6 +64,16 @@
       "europe_pmc": "GLP-1 receptor agonists",
       "crossref": "GLP-1 receptor agonists",
       "arxiv": "GLP-1 receptor agonists"
+    },
+    "second_production": {
+      "pubmed": "GLP-1 receptor agonists",
+      "cdc": "GLP-1 receptor agonists",
+      "clinicaltrials_gov": "GLP-1 receptor agonists",
+      "openfda": "GLP-1 receptor agonists",
+      "openalex": "GLP-1 receptor agonists",
+      "europe_pmc": "GLP-1 receptor agonists",
+      "crossref": "GLP-1 receptor agonists",
+      "arxiv": "GLP-1 receptor agonists"
     }
   },
   "routes": {
@@ -166,6 +176,31 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second_production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -208,6 +243,16 @@
       "europe_pmc": 18954.9,
       "crossref": 4385.9,
       "arxiv": 453.9
+    },
+    "second_production": {
+      "pubmed": 979.6,
+      "cdc": 3663.1,
+      "clinicaltrials_gov": 300.2,
+      "openfda": 1157.2,
+      "openalex": 1054.7,
+      "europe_pmc": 27439.4,
+      "crossref": 4760.9,
+      "arxiv": 567.8
     }
   },
   "adapters_skipped_no_key": {
@@ -221,6 +266,9 @@
       "nice"
     ],
     "second": [
+      "nice"
+    ],
+    "second_production": [
       "nice"
     ]
   },
@@ -1956,6 +2004,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2667,6 +2720,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2812,6 +2871,12 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
@@ -3885,6 +3950,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -4716,6 +4786,11 @@
           "query": "second",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -5009,6 +5084,11 @@
           "query": "second",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -5031,6 +5111,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "cdc",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 1
         }
@@ -5057,6 +5142,11 @@
           "query": "second",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -5081,6 +5171,11 @@
           "query": "second",
           "adapter": "cdc",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -5105,6 +5200,11 @@
           "query": "second",
           "adapter": "cdc",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -5127,6 +5227,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "cdc",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 5
         }
@@ -5153,6 +5258,11 @@
           "query": "second",
           "adapter": "cdc",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -5175,6 +5285,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "cdc",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 7
         }
@@ -5422,6 +5537,11 @@
           "query": "second",
           "adapter": "openfda",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -5465,6 +5585,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -5514,6 +5639,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -5559,6 +5689,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -5601,6 +5736,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 5
         }
@@ -5650,6 +5790,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 6
         }
@@ -5708,6 +5853,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -5748,6 +5898,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -5783,6 +5938,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 1
         }
@@ -5826,6 +5986,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 2
         }
@@ -5879,6 +6044,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -5904,6 +6074,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 4
         }
@@ -5943,6 +6118,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 5
         }
@@ -5993,6 +6173,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -6029,6 +6214,11 @@
           "query": "second",
           "adapter": "europe_pmc",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -6053,6 +6243,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
@@ -6081,6 +6277,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -6103,6 +6305,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
@@ -6133,6 +6341,12 @@
           "adapter": "crossref",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -6158,6 +6372,12 @@
           "adapter": "crossref",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -6180,6 +6400,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 5,
           "route_added": true
@@ -6211,6 +6437,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 6,
           "route_added": true
@@ -6267,6 +6499,12 @@
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -6306,6 +6544,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -6333,6 +6577,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
@@ -6376,6 +6626,12 @@
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -6407,6 +6663,12 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -6434,6 +6696,545 @@
         {
           "query": "second",
           "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Preoperative GLP-1 receptor agonists and SGLT2 inhibitors are associated with lower 90-day infection-related failure after total knee arthroplasty in patients with Type 2 diabetes.",
+      "snippet": "Patients with type 2 diabetes mellitus (T2DM) undergoing total knee arthroplasty (TKA) have an increased risk of periprosthetic joint infection (PJI) and infection-related implant failure. We evaluated whether preoperative glucagon-like peptide-1 receptor agonist (GLP-1RA) or sodium-glucose cotransporter-2 inhibitor (SGLT2i) use was associated with lower 90-day PJI or infection-related revision after primary TKA. In this retrospective cohort study using the TriNetX multi-institutional electronic health-record network, adults with T2DM undergoing primary TKA were classified by GLP-1RA, SGLT2i, ",
+      "full_text": "Patients with type 2 diabetes mellitus (T2DM) undergoing total knee arthroplasty (TKA) have an increased risk of periprosthetic joint infection (PJI) and infection-related implant failure. We evaluated whether preoperative glucagon-like peptide-1 receptor agonist (GLP-1RA) or sodium-glucose cotransporter-2 inhibitor (SGLT2i) use was associated with lower 90-day PJI or infection-related revision after primary TKA. In this retrospective cohort study using the TriNetX multi-institutional electronic health-record network, adults with T2DM undergoing primary TKA were classified by GLP-1RA, SGLT2i, or neither medication use during the 6 months before surgery. One-to-one propensity-score matching compared GLP-1RA versus non-users, SGLT2i versus non-users, and SGLT2i versus GLP-1RA users. The primary outcome was a 90-day composite of PJI or infection-related revision; the secondary outcome was the same composite outcome in the head-to-head SGLT2i versus GLP-1RA comparison. Risk ratios (RRs), hazard ratios (HRs), and 95% confidence intervals (CIs) were estimated. Matched cohorts included 4,484 patients per GLP-1RA versus non-user group, 3,663 per SGLT2i versus non-user group, and 2,730 per head-to-head group. The composite outcome occurred in 0.6% of GLP-1RA users versus 2.4% of non-users (RR, 0.24; 95% CI, 0.16-0.37; HR, 0.30; 95% CI, 0.19-0.45; p < 0.001) and in 1.1% of SGLT2i users versus 3.3% of non-users (RR, 0.35; 95% CI, 0.25-0.50; HR, 0.44; 95% CI, 0.31-0.62; p < 0.001). Outcomes did not differ significantly between SGLT2i and GLP-1RA users (0.9% vs 0.6%; p = 0.23). Preoperative GLP-1RA or SGLT2i use was associated with lower 90-day infection-related failure after primary TKA in patients with T2DM. Prospective studies are needed to assess causality and optimal perioperative management. Level III. Copyright: © 2026 Yang, Hung. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153472/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Yang, Mao-Yi",
+        "Hung, Li-Wei"
+      ],
+      "venue": "PloS one",
+      "publication_date": "2026",
+      "doi": "10.1371/journal.pone.0364269",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153472",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Diabetes Mellitus, Type 2",
+        "Arthroplasty, Replacement, Knee",
+        "Female",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Aged",
+        "Retrospective Studies",
+        "Male",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Middle Aged",
+        "Prosthesis-Related Infections"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sodium-glucose cotransporter 2 inhibitors and risk of hepatocellular carcinoma: a meta-analysis.",
+      "snippet": "There is uncertainty about the association between the use of sodium-glucose cotransporter 2 (SGLT2) inhibitors and the risk of hepatocellular carcinoma (HCC). We investigated whether SGLT2 inhibitors are associated with the risk of HCC by conducting a meta-analysis of cohort studies. After searching electronic databases including PubMed and EMBASE, cohort studies were selected. Data were combined using a random effects meta-analysis. The main outcome was the incidence of HCC in SGLT2 inhibitor users compared with that in non-users. Out of 145 searched articles from databases, a total of 19 re",
+      "full_text": "There is uncertainty about the association between the use of sodium-glucose cotransporter 2 (SGLT2) inhibitors and the risk of hepatocellular carcinoma (HCC). We investigated whether SGLT2 inhibitors are associated with the risk of HCC by conducting a meta-analysis of cohort studies. After searching electronic databases including PubMed and EMBASE, cohort studies were selected. Data were combined using a random effects meta-analysis. The main outcome was the incidence of HCC in SGLT2 inhibitor users compared with that in non-users. Out of 145 searched articles from databases, a total of 19 retrospective cohort studies were included in the final analysis. In the meta-analysis of all included studies, SGLT2 inhibitor use was associated with a lower risk of HCC (hazard ratio [HR], 0.76; 95% CI, 0.63-0.91; n = 19) compared with non-use. In the subgroup meta-analysis by type of comparator, SGLT2 inhibitors were non-significantly associated with an increased risk of HCC compared with glucagon-like peptide-1 receptor agonists (GLP-1 RA) (HR, 1.54; 95% CI, 0.72-3.30; n = 4). Conversely, they were associated with a lower risk of HCC compared with dipeptidyl peptidase 4 (DPP-4) inhibitors (HR, 0.86; 95% CI, 0.74-1.02; n = 5) and other glucose-lowering drugs (HR, 0.93; 95% CI, 0.63-1.37; n = 2) non-significantly, while achieving a significant reduction compared with non-use (HR, 0.51; 95% CI, 0.36-0.72; n = 8). © 2026. The Author(s), under exclusive licence to Asian Pacific Association for the Study of the Liver.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153172/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lee, Moonhyung",
+        "Myung, Seung-Kwon"
+      ],
+      "venue": "Hepatology international",
+      "publication_date": "2026-Dec",
+      "doi": "10.1007/s12072-026-11184-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153172",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Changes in eating behavior during GLP-1 receptor agonist therapy in initial weight loss phase and maintenance phase in adolescents with obesity: An observational real-world study.",
+      "snippet": "Background Glucagon-like peptide-1 receptor agonists (GLP-1RAs) effectively reduce body weight in adolescents with obesity, but their effects on eating behavior remain poorly understood. We hypothesized that GLP-1RA therapy improves maladaptive eating behavior assessed by a standardized psychometric instrument as-sessing eating behavior and food-related cognitions, the Interdisciplinary Test System for Diagnostics and Evaluation in Obesity and Lifestyle-Related Disorders (AD-EVA). Methods In this observational real-world study, 34 adolescents (14.90±1.97 years) with obesity receiving uninter-r",
+      "full_text": "Background Glucagon-like peptide-1 receptor agonists (GLP-1RAs) effectively reduce body weight in adolescents with obesity, but their effects on eating behavior remain poorly understood. We hypothesized that GLP-1RA therapy improves maladaptive eating behavior assessed by a standardized psychometric instrument as-sessing eating behavior and food-related cognitions, the Interdisciplinary Test System for Diagnostics and Evaluation in Obesity and Lifestyle-Related Disorders (AD-EVA). Methods In this observational real-world study, 34 adolescents (14.90±1.97 years) with obesity receiving uninter-rupted liraglutide treatment alongside health behavior and lifestyle treatment (HBLT) were included. The AD-EVA, anthropometry, and fasting blood samples were assessed at baseline and follow-up. Participants were stratified into an initiation phase (2-8 months; n=25) and a maintenance phase (>8 months; n=17). Cohort-level changes were analyzed using paired comparisons, while clinically meaningful individual chang-es were evaluated using predefined AD-EVA critical-difference thresholds. Results During the initiation phase, participants achieved a mean 4.6% reduction in body mass index (BMI), accom-panied by improvements in several maladaptive eating behaviors, particularly craving/urge to overeat, binge-eating-related behavior, emotional eating, dietary disinhibition (all p<0.05), and cognitive control (p=0.07). In the maintenance phase, participants showed a mean 4.2% reduction in BMI, while cognitive control of eating remained the only eating behavior domain demonstrating a significant cohort-level im-provement. Individual-level analyses based on standardized T-scores and critical-difference thresholds re-vealed considerable heterogeneity, with improvements in craving observed in 20% of participants during the initiation phase and 11.8% during the maintenance phase. Conclusions Liraglutide was associated with reduced urge to overeat/craving, big eating, emotional eating and disinhibi-tion during the initiation phase, with attenuation during the maintenance phase, in which cognitive control of eating increased. As rigid restraint may promote counter-regulatory or restrictive eating, this warrants monitoring. These hypothesis-generating findings support individualized HBLT with regular assessment of eating behavior and psychological support where indicated. © The Author(s) 2026. Published by S. Karger AG.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152822/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lischka, Julia",
+        "Döttl, Laura",
+        "Oberauer, Alina",
+        "Torbahn, Gabriel",
+        "Mörwald, Katharina",
+        "Gomahr, Julian",
+        "Swittalek, Maria",
+        "Geiersberger, Sabine",
+        "Bergauer, Max",
+        "Forer, Lotte",
+        "Jabbour, Jeanne",
+        "Lauth, Wanda",
+        "Fritsch, Maria",
+        "Ring-Dimitriou, Susanne",
+        "Braet, Caroline",
+        "Weghuber, Daniel"
+      ],
+      "venue": "Obesity facts",
+      "publication_date": "2026-Dec",
+      "doi": "10.1159/ofa/adzag018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43152822",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Dietary Advice and Therapy in Chronic Liver Disease.",
+      "snippet": "Malnutrition and sarcopenia are among the most consequential complications of chronic liver disease, yet they remain under-recognized in clinical practice. Highly prevalent in patients with decompensated cirrhosis, they independently worsen survival, increase rates of hospitalization and infection, and impair transplant outcomes. The rising burden of metabolic dysfunction-associated liver disease (MASLD) has added further complexity, requiring clinicians to address undernutrition and overnutrition simultaneously. Obesity and sarcopenia frequently coexist, while elevated body mass index or volu",
+      "full_text": "Malnutrition and sarcopenia are among the most consequential complications of chronic liver disease, yet they remain under-recognized in clinical practice. Highly prevalent in patients with decompensated cirrhosis, they independently worsen survival, increase rates of hospitalization and infection, and impair transplant outcomes. The rising burden of metabolic dysfunction-associated liver disease (MASLD) has added further complexity, requiring clinicians to address undernutrition and overnutrition simultaneously. Obesity and sarcopenia frequently coexist, while elevated body mass index or volume overload can mask clinically significant nutritional and muscle depletion. Nutrition is a modifiable determinant of outcomes across the spectrum of liver disease, yet substantial variation persists in the assessment and management of nutrition-related complications. This narrative review provides a practical, evidence-based framework for nutritional assessment and management of patients with chronic liver disease, encompassing malnutrition, sarcopenia, and MASLD. A comparative synthesis of major international clinical practice guidelines, including those from the European Association for the Study of the Liver (EASL), European Society for Clinical Nutrition and Metabolism (ESPEN), American Association for the Study of Liver Disease (AASLD), and American College of Gastroenterology (ACG), is presented to highlight areas of consensus, divergence, and remaining evidence gaps. The review also examines unresolved clinical questions relevant to contemporary practice, including strategies for nutritional screening, assessment of body composition and sarcopenia, effective interventions for malnutrition and muscle loss, and dietary management of MASLD in the era of glucagon-like peptide-1 receptor agonists. By synthesizing contemporary evidence and guideline recommendations, this review aims to improve clinician knowledge and confidence in delivering nutritional care and identify priorities for future research in nutritional hepatology. © 2026 The Author(s). JGH Open published by Journal of Gastroenterology and Hepatology Foundation and John Wiley & Sons Australia, Ltd.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151989/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Chapman, Brooke",
+        "Karunadasa, Hirannya",
+        "Janko, Natasha"
+      ],
+      "venue": "JGH open : an open access journal of gastroenterology and hepatology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1002/jgh3.70512",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151989",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Systemic-Ocular Response Discordance During Endocrine-Targeted Therapy: A Trajectory- and Phenotype-Based Framework for GLP-1 Receptor Agonism and IGF-1R Inhibition.",
+      "snippet": "Improvement in a primary treatment endpoint may coexist with deterioration in another clinically relevant domain or with additional care required to achieve or sustain benefit. This review examines systemic-ocular response discordance in two contrasting settings: retinal outcomes during glucagon-like peptide-1 receptor agonist (GLP-1RA) treatment for type 2 diabetes and insulin-like growth factor-1 receptor inhibition with teprotumumab in thyroid eye disease (TED). With GLP-1RAs, the retinopathy complication signal observed in SUSTAIN-6 should be interpreted in the context of baseline retinal ",
+      "full_text": "Improvement in a primary treatment endpoint may coexist with deterioration in another clinically relevant domain or with additional care required to achieve or sustain benefit. This review examines systemic-ocular response discordance in two contrasting settings: retinal outcomes during glucagon-like peptide-1 receptor agonist (GLP-1RA) treatment for type 2 diabetes and insulin-like growth factor-1 receptor inhibition with teprotumumab in thyroid eye disease (TED). With GLP-1RAs, the retinopathy complication signal observed in SUSTAIN-6 should be interpreted in the context of baseline retinal disease and glycemic trajectory; current evidence does not establish a uniform class effect or single mechanism. With teprotumumab, improvement in a targeted TED manifestation may coexist with persistent functional impairment, dysglycemia, hearing impairment, or later loss of response. We propose six questions addressing intended benefit, concurrent changes, magnitude and timing, baseline phenotype, outcome verification, and persistence or additional care. These questions are applied across four phases: pretreatment baseline, early treatment, initial response assessment, and longer-term follow-up, while retaining changes in treatment exposure. The framework separates observed outcomes from their possible explanations and preserves relationships within individual patients that may otherwise be divided across specialties, visits, or reports. Similar final outcomes may follow uncomplicated benefit, rescue treatment, treatment interruption, retreatment, or persistent impairment and are therefore not clinically equivalent. Its added value should be tested against existing coordinated care by determining whether this linked interpretation improves clinical decisions or patient outcomes without disproportionate monitoring or documentation burden. © 2026 Chen and Chen.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151775/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Chen, Jing",
+        "Chen, Bin"
+      ],
+      "venue": "Therapeutics and clinical risk management",
+      "publication_date": "2026",
+      "doi": "10.2147/TCRM.S655318",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151775",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Obesity-Stratified Cardiovascular Outcomes of Glucagon-Like Peptide-1 Receptor Agonists versus Sodium-Glucose Cotransporter-2 Inhibitors in Type 2 Diabetes: A Multicenter Propensity Score-Matched Real-World Study.",
+      "snippet": "Glucagon-like peptide-1 receptor agonists (GLP-1RAs) and sodium-glucose cotransporter-2 inhibitors (SGLT2i) are established cardioprotective therapies for type 2 diabetes mellitus (T2DM), yet direct comparisons across obesity strata remain limited. We compared the cardiovascular and renal outcomes associated with GLP-1RAs and SGLT2i in a large multicenter real-world cohort, including analyses stratified by obesity status. We conducted a retrospective, multicenter, active-comparator, new-user cohort study using the TriNetX Global Collaborative Network, with T2DM diagnoses identified over a 13-y",
+      "full_text": "Glucagon-like peptide-1 receptor agonists (GLP-1RAs) and sodium-glucose cotransporter-2 inhibitors (SGLT2i) are established cardioprotective therapies for type 2 diabetes mellitus (T2DM), yet direct comparisons across obesity strata remain limited. We compared the cardiovascular and renal outcomes associated with GLP-1RAs and SGLT2i in a large multicenter real-world cohort, including analyses stratified by obesity status. We conducted a retrospective, multicenter, active-comparator, new-user cohort study using the TriNetX Global Collaborative Network, with T2DM diagnoses identified over a 13-year period from June 2013 to June 2026. Adults with T2DM initiating either GLP-1RA or SGLT2i therapy were identified and stratified according to obesity status. Patients exposed to both therapeutic classes were excluded. Propensity score matching (1:1) balanced baseline demographics, comorbidities, laboratory parameters, and concomitant medications. The primary outcome was a study-specific composite of major adverse cardiovascular events (MACE), including myocardial infarction, heart failure, and cerebrovascular events such as transient ischemic attack. Secondary outcomes included all-cause mortality, heart failure, atrial fibrillation/flutter, peripheral arterial disease, venous thromboembolism, renal events, and hospitalization, assessed at 1-, 3-, and 5-year follow-up. Among 905,165 eligible patients, 246,472 matched pairs were included in the primary analysis. The mean age was 65.7 and 65.8 years in the GLP-1RA and SGLT2i cohorts respectively, with approximately 48% women in both groups. Compared with SGLT2i, GLP-1RA initiation was associated with lower odds of MACE at 1 year (OR 0.79), 3 years (OR 0.84), and 5 years (OR 0.85). GLP-1RA therapy was additionally associated with lower odds of all-cause mortality, heart failure, atrial fibrillation/flutter, peripheral arterial disease, venous thromboembolism, and renal events throughout follow-up. Obesity-stratified analyses revealed differences in the magnitude of cardiovascular associations, while favourable associations with GLP-1RA initiation were observed in both obese and non-obese patients. In this large multicenter, propensity score-matched cohort, initiation of GLP-1RA therapy was associated with lower observed odds of cardiovascular and renal events compared with SGLT2i across obesity strata. These findings provide contemporary real-world evidence of favourable associations with GLP-1RA therapy, while highlighting differences in their magnitude according to obesity status. © 2026 Singla et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151774/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Singla, Sonaal",
+        "Goyal, Manjeet Kumar",
+        "Sehgal, Tanisha",
+        "Srivastava, Vanshika",
+        "Pradhan, Akshyaya",
+        "Klisic, Aleksandra",
+        "Mohan, Bishav",
+        "Perrone, Marco Alfonso",
+        "Batta, Akash"
+      ],
+      "venue": "Vascular health and risk management",
+      "publication_date": "2026",
+      "doi": "10.2147/VHRM.S648284",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151774",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study",
+        "Comparative Study",
+        "Observational Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Diabetes Mellitus, Type 2",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Retrospective Studies",
+        "Middle Aged",
+        "Male",
+        "Treatment Outcome",
+        "Aged",
+        "Time Factors",
+        "Cardiovascular Diseases",
+        "Incretins",
+        "Risk Assessment",
+        "Obesity",
+        "Diabesity",
+        "Glucagon-Like Peptide-1 Receptor",
+        "Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The incretin revolution 2.0: from inhibition to amplification.",
+      "snippet": "Incretin-based therapies have transformed the management of type 2 diabetes (T2D), with injectable glucagon-like peptide-1 receptor agonists (GLP-1RAs) providing potent receptor stimulation and oral dipeptidyl peptidase-4 (DPP-4) inhibitors preserving endogenous incretin activity. The conventional \"DPP-4 inhibitors\" are understood through the lens of enzymatic blockade of DPP-4; however, these agents preserve glucagon-like peptide-1 (GLP-1) and glucose-dependent insulinotropic polypeptide (GIP) from proteolytic degradation, thereby prolonging incretin signaling. This review proposes the concep",
+      "full_text": "Incretin-based therapies have transformed the management of type 2 diabetes (T2D), with injectable glucagon-like peptide-1 receptor agonists (GLP-1RAs) providing potent receptor stimulation and oral dipeptidyl peptidase-4 (DPP-4) inhibitors preserving endogenous incretin activity. The conventional \"DPP-4 inhibitors\" are understood through the lens of enzymatic blockade of DPP-4; however, these agents preserve glucagon-like peptide-1 (GLP-1) and glucose-dependent insulinotropic polypeptide (GIP) from proteolytic degradation, thereby prolonging incretin signaling. This review proposes the conceptual term \"incretin amplifiers\" to describe this preservation and potentiation of endogenous incretin activity and to provide an integrated framework for understanding the role of DPP-4 inhibitors in T2D management. The proposed framework considers the effects of DPP-4 inhibition across biochemical/physiological, clinical, and treatment-persistence dimensions, including its potential relevance to glycemic durability, β-cell preservation, treatment satisfaction, and therapeutic maintenance. The framework also considers potential treatment-positioning strategies, including treatment de-intensification and hybrid cycling; however, these approaches remain hypothesis-generating and require prospective validation. Overall, this framework aims to broaden the interpretation of DPP-4 inhibitors from simple enzyme inhibitors to agents that preserve endogenous incretin signaling within individualized, longitudinal approaches to T2D management. Copyright © 2026 Kalra, Unnikrishnan, Dharmalingam, Das and Deshpande.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151467/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Kalra, Sanjay",
+        "Unnikrishnan, A G",
+        "Dharmalingam, Mala",
+        "Das, Sambit",
+        "Deshpande, Neeta"
+      ],
+      "venue": "Frontiers in endocrinology",
+      "publication_date": "2026",
+      "doi": "10.3389/fendo.2026.1978920",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151467",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Incretins",
+        "Dipeptidyl-Peptidase IV Inhibitors",
+        "Diabetes Mellitus, Type 2",
+        "Animals",
+        "Hypoglycemic Agents",
+        "Glucagon-Like Peptide 1",
+        "Gastric Inhibitory Polypeptide"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04200625 — Semaglutide vs Dulaglutide on Epicardial Adipose Tissue",
+      "snippet": "COMPLETED. Epicardial Fat. Epicardial Fat (EAT), the visceral fat depot of the heart, is a modifiable cardio-metabolic risk factor and therapeutic target. EAT expresses GLP-1 receptors (GLP-1R). GLP-1 receptor agonist liraglutide is known to significantly decrease EAT thickness. However, the effects of GLP-1 receptor agonists semaglutide and dulaglutide on EAT thickness are unknown",
+      "full_text": "Epicardial Fat (EAT), the visceral fat depot of the heart, is a modifiable cardio-metabolic risk factor and therapeutic target. EAT expresses GLP-1 receptors (GLP-1R). GLP-1 receptor agonist liraglutide is known to significantly decrease EAT thickness. However, the effects of GLP-1 receptor agonists semaglutide and dulaglutide on EAT thickness are unknown",
+      "url": "https://clinicaltrials.gov/study/NCT04200625",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04200625",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Epicardial Fat"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04791358 — Decision Impact Trial of KidneyIntelX",
+      "snippet": "ACTIVE_NOT_RECRUITING. Diabetic Kidney Disease. The current trial is designed to evaluate how the results of KidneyIntelX test impacts on the clinical management of type 2 diabetes patients identified as increased risk for rapid kidney function decline within 5-years.",
+      "full_text": "The current trial is designed to evaluate how the results of KidneyIntelX test impacts on the clinical management of type 2 diabetes patients identified as increased risk for rapid kidney function decline within 5-years.",
+      "url": "https://clinicaltrials.gov/study/NCT04791358",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04791358",
+      "trial_status": "ACTIVE_NOT_RECRUITING",
+      "conditions": [
+        "Diabetic Kidney Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06818292 — Investigation of the Relationship Between Peripheral and Central Metabolic Changes Induced by GLP-1 Agonists",
+      "snippet": "COMPLETED. Healthy. This study aims to investigate the acute effects of Liraglutide, a GLP-1 receptor agonist established in the treatment of type 2 diabetes and obesity, on brain metabolism, brain network function, and executive functioning as well as mood in healthy, normal-weight individuals. Given the emerging evidence of GLP-1's impact on brain function, including the modulation of reward processing and cognitiv",
+      "full_text": "This study aims to investigate the acute effects of Liraglutide, a GLP-1 receptor agonist established in the treatment of type 2 diabetes and obesity, on brain metabolism, brain network function, and executive functioning as well as mood in healthy, normal-weight individuals. Given the emerging evidence of GLP-1's impact on brain function, including the modulation of reward processing and cognitive functions, this study will focus on the physiological changes induced by Liraglutide and their potential implications for brain health. The overall goal of this study is to assess how acute GLP-1 administration influences systemic and brain metabolism to modulate brain signalling and behaviour.",
+      "url": "https://clinicaltrials.gov/study/NCT06818292",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06818292",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Healthy"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06263595 — Semaglutide and Preoperative Residual Gastric Volumes",
+      "snippet": "COMPLETED. Pulmonary Aspiration. Given the pharmacodynamic and pharmacokinetic properties of glucagon-like peptide-1 (GLP-1) agonists, the Canadian Anesthesiologists' Society has recognized that patients on GLP-1 agonists may have an increased aspiration risk due to a 'full stomach,' even after following preoperative fasting guidelines. In other words, safe fasting timelines are not known in individuals taking GLP-1 agonists, as ",
+      "full_text": "Given the pharmacodynamic and pharmacokinetic properties of glucagon-like peptide-1 (GLP-1) agonists, the Canadian Anesthesiologists' Society has recognized that patients on GLP-1 agonists may have an increased aspiration risk due to a 'full stomach,' even after following preoperative fasting guidelines. In other words, safe fasting timelines are not known in individuals taking GLP-1 agonists, as demonstrated by recent case reports of patients who either retained or regurgitated stomach contents despite being adequately fasted.\n\nTo address this gap, we plan to measure preoperative residual gastric volumes with point-of-care ultrasound (POCUS) in patients taking this medication. The priority is to first gather data to identify which patient populations need risk stratification and to then use this data to support the development of specific guidelines that reduce anesthetic complications, such as aspiration pneumonia.\n\nOur primary objective is to use POCUS preoperatively to assess gastric volumes of fasted patients to demonstrate if there is a clinically significant increase in residual gastric volumes in patients on semaglutide.",
+      "url": "https://clinicaltrials.gov/study/NCT06263595",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06263595",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Pulmonary Aspiration"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07021937 — Brain Plasticity and GLP-1 Receptor Agonist Treatment for Obesity",
+      "snippet": "NOT_YET_RECRUITING. Obesity/Therapy. Glucagon-like peptide 1 receptor agonists (GLP-1RA), such as Ozempic and Wegovy, have been rapidly adopted for the treatment of obesity in both youth and adults. However, despite this rapid adoption and the known GLP-1RA mechanism of action for weight loss, which targets brain circuits responsible for appetite and eating behaviors, almost nothing is known about how these drugs affect the brain in ",
+      "full_text": "Glucagon-like peptide 1 receptor agonists (GLP-1RA), such as Ozempic and Wegovy, have been rapidly adopted for the treatment of obesity in both youth and adults. However, despite this rapid adoption and the known GLP-1RA mechanism of action for weight loss, which targets brain circuits responsible for appetite and eating behaviors, almost nothing is known about how these drugs affect the brain in youth who are treated for obesity, or how these drugs affect the brain of youth differently from adults. The goal of the current study is to compare youth and adults with obesity who are treated a GLP-1RA and measure potential difference in GLP-1RA associated change in brain function, appetite, and eating behaviors.",
+      "url": "https://clinicaltrials.gov/study/NCT07021937",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07021937",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "Obesity/Therapy"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07154719 — GLP-1R Actions on Muscle and the Skeleton",
+      "snippet": "RECRUITING. Musculoskeletal Abnormalities, Obesity, Sarcopenic Obesity. The GRAMS study objectives are to assess the musculoskeletal changes that occur after weight loss using GLP-1 based therapy. A lifestyle intervention with diet and exercise is included to assess any mitigating effects are provided, versus a control group with regular exercise and diet.",
+      "full_text": "The GRAMS study objectives are to assess the musculoskeletal changes that occur after weight loss using GLP-1 based therapy. A lifestyle intervention with diet and exercise is included to assess any mitigating effects are provided, versus a control group with regular exercise and diet.",
+      "url": "https://clinicaltrials.gov/study/NCT07154719",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07154719",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Musculoskeletal Abnormalities",
+        "Obesity",
+        "Sarcopenic Obesity",
+        "Osteoporosis",
+        "Drug Effect"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07082114 — A Phase 3 Study to Evaluate Efficacy and Safety of HDM1002 Tablets in Adults With Type 2 Diabetes Mellitus",
+      "snippet": "RECRUITING. Type 2 Diabetes. This is a multicenter, randomized, double-blind, active-controlled, parallel-group study, which aims to provide data on the efficacy and safety of HDM1002 tablets compared with dapagliflozin in adults with type 2 diabetes mellitus (T2DM) inadequately controlled on metformin.",
+      "full_text": "This is a multicenter, randomized, double-blind, active-controlled, parallel-group study, which aims to provide data on the efficacy and safety of HDM1002 tablets compared with dapagliflozin in adults with type 2 diabetes mellitus (T2DM) inadequately controlled on metformin.",
+      "url": "https://clinicaltrials.gov/study/NCT07082114",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07082114",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07130396 — Impact of Multivitamin (PhytoMulti®) and a Probiotic (UltraFlora® Balance Probiotic) on Gut Health of People Taking GLP-1 Medication",
+      "snippet": "NOT_YET_RECRUITING. GLP-1, Adults. This is a single-arm, open-label clinical trial involving 100 participants who will undergo a total participation period of 12 weeks.",
+      "full_text": "This is a single-arm, open-label clinical trial involving 100 participants who will undergo a total participation period of 12 weeks.",
+      "url": "https://clinicaltrials.gov/study/NCT07130396",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07130396",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "GLP-1",
+        "Adults"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "snippet": "Decision letter for \"Effects of GLP-1 Receptor Agonists and Dual GIP/GLP-1 Receptor Agonists on Inflammatory and Metabolic Biomarkers in Type 2 Diabetes: A Systematic Review and Meta-Analysis\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71106/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71106/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
           "rank": 7,
           "route_added": true
         }
@@ -6491,5 +7292,22 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:23:27Z"
+  },
+  "second_production": {
+    "query": "GLP-1 receptor agonists",
+    "head": "GLP-1 receptor agonists",
+    "source": "term",
+    "facet": [],
+    "long_forms": {},
+    "term": "GLP-1 receptor agonists",
+    "candidates": [
+      "Diabetes Management and Research",
+      "GLP-1 receptor agonists",
+      "glycemic control",
+      "semaglutide",
+      "type 2 diabetes"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:21:40Z"
   }
 }

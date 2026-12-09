@@ -74,6 +74,19 @@
       "arxiv": "PFAS removal breaking drinking water",
       "pubchem": "PFAS removal breaking drinking water",
       "chemrxiv": "PFAS removal breaking drinking water"
+    },
+    "second_production": {
+      "pubmed": "phytoremediation breaking drinking water",
+      "cdc": "phytoremediation breaking drinking water",
+      "clinicaltrials_gov": "phytoremediation breaking drinking water",
+      "openfda": "phytoremediation breaking drinking water",
+      "openalex": "phytoremediation breaking drinking water",
+      "crossref": "phytoremediation breaking drinking water",
+      "arxiv": "phytoremediation breaking drinking water",
+      "pubchem": "phytoremediation breaking drinking water",
+      "chembl": "phytoremediation breaking drinking water",
+      "chemrxiv": "phytoremediation breaking drinking water",
+      "europe_pmc": "phytoremediation breaking drinking water"
     }
   },
   "routes": {
@@ -168,6 +181,30 @@
         "openalex",
         "pubmed"
       ]
+    },
+    "second_production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -218,6 +255,19 @@
       "pubchem": 7413.1,
       "chembl": 8769.1,
       "chemrxiv": 202.6
+    },
+    "second_production": {
+      "pubmed": 883.7,
+      "cdc": 8613.1,
+      "clinicaltrials_gov": 261.8,
+      "openfda": 965.8,
+      "openalex": 611.5,
+      "europe_pmc": 12435.7,
+      "crossref": 5790.3,
+      "arxiv": 577.1,
+      "pubchem": 7297.2,
+      "chembl": 888.0,
+      "chemrxiv": 1581.2
     }
   },
   "adapters_skipped_no_key": {
@@ -233,6 +283,10 @@
       "epo_espacenet"
     ],
     "second": [
+      "nice",
+      "epo_espacenet"
+    ],
+    "second_production": [
       "nice",
       "epo_espacenet"
     ]
@@ -1088,6 +1142,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1135,6 +1195,12 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -1184,6 +1250,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1231,6 +1303,12 @@
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1277,6 +1355,12 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
           "route_added": true
         }
       ],
@@ -1381,6 +1465,18 @@
         },
         {
           "query": "second",
+          "adapter": "pubchem",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "pubchem",
           "rank": 1,
           "route_added": true
@@ -1971,6 +2067,12 @@
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2107,6 +2209,12 @@
         },
         {
           "query": "topic",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 0,
           "route_added": true
@@ -2340,6 +2448,12 @@
           "adapter": "chembl",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2375,6 +2489,12 @@
         },
         {
           "query": "topic",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 2,
           "route_added": true
@@ -2416,6 +2536,12 @@
           "adapter": "chembl",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2451,6 +2577,12 @@
         },
         {
           "query": "topic",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 4,
           "route_added": true
@@ -2492,6 +2624,12 @@
           "adapter": "chembl",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2527,6 +2665,12 @@
         },
         {
           "query": "topic",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 6,
           "route_added": true
@@ -3352,6 +3496,11 @@
           "query": "topic",
           "adapter": "europe_pmc",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3543,6 +3692,12 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "chembl",
           "rank": 7,
           "route_added": true
@@ -4508,6 +4663,1468 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Towards environmental sustainability through the production of tailored bioplastics.",
+      "snippet": "Plastic pollution from fossil fuel-derived materials has become a pressing environmental and public health issue, driving urgent demand for sustainable alternatives. Conventional plastics can take centuries to degrade and, instead of breaking down completely, fragment into micro- and nanoplastics that are now found in oceans, rivers, soil and atmosphere. These particles have been detected in drinking water, food and animal tissues, raising serious concerns about their impact on human health and ecosystems. Millions of tons of plastic enter the oceans each year, forming massive debris patches t",
+      "full_text": "Plastic pollution from fossil fuel-derived materials has become a pressing environmental and public health issue, driving urgent demand for sustainable alternatives. Conventional plastics can take centuries to degrade and, instead of breaking down completely, fragment into micro- and nanoplastics that are now found in oceans, rivers, soil and atmosphere. These particles have been detected in drinking water, food and animal tissues, raising serious concerns about their impact on human health and ecosystems. Millions of tons of plastic enter the oceans each year, forming massive debris patches that accumulate along coastlines. Many organisms mistakenly ingest or become entangled in plastic, causing injury, starvation and often death. Birds, turtles, fish and marine mammals are among the most affected. On land, plastic waste clogs waterways, pollutes landscapes and overwhelms waste management systems, especially in regions lacking adequate recycling infrastructure. The development of bioplastics-materials derived from renewable sources and designed to biodegrade naturally-represents a promising path forward. Bioplastics aim to reduce dependence on fossil resources, minimize environmental persistence and offer tailored properties for specific applications. Transitioning to bio-based alternatives is not only a scientific and technological challenge but also a crucial step towards safeguarding environmental health and ensuring a more sustainable future. In this context, this 'In the Limelight' issue of FEBS Open Bio presents five review articles focusing on the production, characterization and biodegradation of novel bioplastics from diverse renewable sources. Together, the results may contribute to reduced plastic pollution, offering a more sustainable and conscious approach to material design. © 2026 The Author(s). FEBS Open Bio published by John Wiley & Sons Ltd on behalf of Federation of European Biochemical Societies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41919772/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Giosafatto, C Valeria L",
+        "Porta, Raffaele"
+      ],
+      "venue": "FEBS open bio",
+      "publication_date": "2026-Apr",
+      "doi": "10.1002/2211-5463.70213",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41919772",
+      "publication_types": [
+        "Editorial"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Humans",
+        "Biodegradable Plastics",
+        "Biodegradation, Environmental",
+        "Conservation of Natural Resources",
+        "Ecosystem",
+        "Environmental Pollution",
+        "Plastics",
+        "Waste Management"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comprehensive strategies for microcystin degradation: A review of the physical, chemical, and biological methods and genetic engineering.",
+      "snippet": "Addressing the threat of harmful cyanobacterial blooms (CyanoHABs) and their associated microcystins (MCs) is crucial for global drinking water safety. In this review, we comprehensively analyze and compares the physical, chemical, and biological methods and genetic engineering for MCs degradation in aquatic environments. Physical methods, such as UV treatments and photocatalytic reactions, have a high efficiency in breaking down MCs, with the potential for further enhancement in performance and reduction of hazardous byproducts. Chemical treatments using chlorine dioxide and potassium permang",
+      "full_text": "Addressing the threat of harmful cyanobacterial blooms (CyanoHABs) and their associated microcystins (MCs) is crucial for global drinking water safety. In this review, we comprehensively analyze and compares the physical, chemical, and biological methods and genetic engineering for MCs degradation in aquatic environments. Physical methods, such as UV treatments and photocatalytic reactions, have a high efficiency in breaking down MCs, with the potential for further enhancement in performance and reduction of hazardous byproducts. Chemical treatments using chlorine dioxide and potassium permanganate can reduce MC levels but require careful dosage management to avoid toxic by-products and protect aquatic ecosystems. Biological methods, including microbial degradation and phytoremediation techniques, show promise for the biodegradation of MCs, offering reduced environmental impact and increased sustainability. Genetic engineering, such as immobilization of microcystinase A (MlrA) in Escherichia coli and its expression in Synechocystis sp., has proven effective in decomposing MCs such as MC-LR. However, challenges related to specific environmental conditions such as temperature variations, pH levels, presence of other contaminants, nutrient availability, oxygen levels, and light exposure, as well as scalability of biological systems, necessitate further exploration. We provide a comprehensive evaluation of MCs degradation techniques, delving into their practicality, assessing the environmental impacts, and scrutinizing their efficiency to offer crucial insights into the multifaceted nature of these methods in various environmental contexts. The integration of various methodologies to enhance degradation efficiency is vital in the field of water safety, underscoring the need for ongoing innovation. Copyright © 2024 Elsevier Ltd. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38968883/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wang, Long",
+        "Yi, Zhuoran",
+        "Zhang, Peng",
+        "Xiong, Zhu",
+        "Zhang, Gaosheng",
+        "Zhang, Wei"
+      ],
+      "venue": "Journal of environmental management",
+      "publication_date": "2024-Aug",
+      "doi": "10.1016/j.jenvman.2024.121707",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "38968883",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Microcystins",
+        "Biodegradation, Environmental",
+        "Genetic Engineering",
+        "Cyanobacteria"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bioremediation of stainless steel pickling sludge through microbially induced carbonate precipitation.",
+      "snippet": "In this study, microbial induce carbonate precipitation (MICP) was introduced to immobilize chromium (Cr) in stainless steel pickling sludge (SSPS). Two methods were utilized to conduct the MICP process - Bacteria lysis liquor (BLL)-based MICP and bacteria-based MICP. BLL was obtained by breaking the cell walls with ultrasonic treatment. The urea hydrolyzation test illustrated that the BLL was better than bacteria solution. Both the treatments of bacteria lysis liquor-based MICP and bacteria-based MICP process can effectively entrap the Cr into mineral lattices, that reduce the potential envir",
+      "full_text": "In this study, microbial induce carbonate precipitation (MICP) was introduced to immobilize chromium (Cr) in stainless steel pickling sludge (SSPS). Two methods were utilized to conduct the MICP process - Bacteria lysis liquor (BLL)-based MICP and bacteria-based MICP. BLL was obtained by breaking the cell walls with ultrasonic treatment. The urea hydrolyzation test illustrated that the BLL was better than bacteria solution. Both the treatments of bacteria lysis liquor-based MICP and bacteria-based MICP process can effectively entrap the Cr into mineral lattices, that reduce the potential environmental risk of SSPS. With 30 g/L urea and 7 days' treatment, BLL-based MICP presented better immobilization performance than bacteria-based MICP by lowering the bacteria concentration (OD 600 ) from 0.8 to 0.7. The excellent biosorption of BLL contributed to Cr removal. Nevertheless, the addition of calcium (Ca) significantly enhanced the immobilization performance of bacteria-based MICP process rather than BLL-based MICP process. pH-dependent leaching tests illustrated the leaching of Cr followed an amphoteric pattern, while the leaching of Ni and Ca followed the cation pattern. Geochemical modeling revealed that the leaching of Cr from bio-mineralized products was solubility-controlled by Cr(OH) 3 and Cr 2 O 3 . Copyright © 2022 Elsevier Ltd. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35283154/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zhang, Junke",
+        "Su, Peidong",
+        "Li, Lin"
+      ],
+      "venue": "Chemosphere",
+      "publication_date": "2022-Jul",
+      "doi": "10.1016/j.chemosphere.2022.134213",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "35283154",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Bacteria",
+        "Biodegradation, Environmental",
+        "Calcium Carbonate",
+        "Carbonates",
+        "Chemical Precipitation",
+        "Chromium",
+        "Sewage",
+        "Stainless Steel",
+        "Urea"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Potential of biological approaches for cyanotoxin removal from drinking water: A review.",
+      "snippet": "Biological treatment of cyanotoxins has gained much importance in recent decades and holds a promise to work in coordination with various physicochemical treatments. In drinking water treatment plants (DWTPs), effective removal of cyanotoxins with reduced toxicity is a primary concern. Commonly used treatments, such as ozonation, chlorination or activated carbon, undergo significant changes in their operating conditions (mainly dosage) to counter the variation in different environmental parameters, such as pH, temperature, and high cyanotoxin concentration. Presence of metal ions, natural orga",
+      "full_text": "Biological treatment of cyanotoxins has gained much importance in recent decades and holds a promise to work in coordination with various physicochemical treatments. In drinking water treatment plants (DWTPs), effective removal of cyanotoxins with reduced toxicity is a primary concern. Commonly used treatments, such as ozonation, chlorination or activated carbon, undergo significant changes in their operating conditions (mainly dosage) to counter the variation in different environmental parameters, such as pH, temperature, and high cyanotoxin concentration. Presence of metal ions, natural organic matter (NOM), and other chemicals demand higher dosage and hence affect the activation energy to efficiently break down the cyanotoxin molecule. Due to these higher dose requirements, the treatment leads to the formation of toxic metabolites at a concentration high enough to break the guideline values. Biological methods of cyanotoxin removal proceed via enzymatic pathway where the protein-encoding genes are often responsible for the compound breakdown into non-toxic metabolites. However, in contrast to the chemical treatment, the biological processes advance at a much slower kinetic rate, predominantly due to a longer onset period (high lag phase). In fact, more than 90% of the studies reported on the biological degradation of the cyanotoxins attribute the biodegradation to the bacterial suspension. This suspended growth limits the mass transfer kinetics due to the presence of metal ions, NOMs and, other oxidizable matter, which further prolongs the lag phase and makes biological process toxic-free, albeit less efficient. In this context, this review attempts to bring out the importance of the attached growth mechanism, in particular, the biofilm-based treatment approaches which can enhance the biodegradation rate. Copyright © 2019 Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30738231/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Kumar, Pratik",
+        "Hegde, Krishnamoorthy",
+        "Brar, Satinder Kaur",
+        "Cledon, Maximiliano",
+        "Kermanshahi-Pour, Azadeh"
+      ],
+      "venue": "Ecotoxicology and environmental safety",
+      "publication_date": "2019-May",
+      "doi": "10.1016/j.ecoenv.2019.01.066",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "30738231",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Bacterial Toxins",
+        "Biodegradation, Environmental",
+        "Biofilms",
+        "Bioreactors",
+        "Cyanobacteria",
+        "Drinking Water",
+        "Environmental Monitoring",
+        "Microcystins",
+        "Water Pollutants, Chemical",
+        "Water Purification"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "[Review on biological treatment of cyanobacterial toxin in natural waters].",
+      "snippet": "In recent years, eutrophication has not been effectively controlled and algal pollution still breaks out frequently. At the same time, the cyanobacteria and release of algal toxins have posed a serious threat to the environment and human health. In this review, the classification and main physicochemical properties of algal toxins were summarized, and the biological removal strategies of algal toxins including biological contact oxidation process, biological filter process and biological ecological coupling process and their biodegradation mechanisms were reviewed. The influence factors on bio",
+      "full_text": "In recent years, eutrophication has not been effectively controlled and algal pollution still breaks out frequently. At the same time, the cyanobacteria and release of algal toxins have posed a serious threat to the environment and human health. In this review, the classification and main physicochemical properties of algal toxins were summarized, and the biological removal strategies of algal toxins including biological contact oxidation process, biological filter process and biological ecological coupling process and their biodegradation mechanisms were reviewed. The influence factors on biological treatment process, including operation conditions (temperature, pH and hydraulic retention time), water property and nutrient limitation factors, were analyzed. The research on the removalmechanisms of other algae toxins and the development and optimization of new biological technology were prospected to develop and improve algal toxin removal technology and ensure drin-king water safety.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29732832/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wang, Sha Fei",
+        "Guo, Cai Rong",
+        "Xu, Xiang Yang",
+        "Zhu, Liang"
+      ],
+      "venue": "Ying yong sheng tai xue bao = The journal of applied ecology",
+      "publication_date": "2016-May",
+      "doi": "10.13287/j.1001-9332.201605.026",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "29732832",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Bacterial Toxins",
+        "Cyanobacteria",
+        "Cyanobacteria Toxins",
+        "Drinking Water",
+        "Eutrophication",
+        "Marine Toxins",
+        "Microcystins",
+        "Water Supply"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ozonation effect on natural organic matter adsorption and biodegradation--application to a membrane bioreactor containing activated carbon for drinking water production.",
+      "snippet": "More stringent legislation on dissolved organic matter (DOM) urges the drinking water industry to improve in DOM removal, especially when applied to water with high dissolved organic carbon (DOC) contents and low turbidity. To improve conventional processes currently used in drinking water treatment plants (DWTPs), the performances of a hybrid membrane bioreactor containing fluidized activated carbon were investigated at the DWTP of Rennes. Preliminary results showed that the residual DOC was the major part of the non-biodegradable fraction. In order to increase the global efficiency, an upstr",
+      "full_text": "More stringent legislation on dissolved organic matter (DOM) urges the drinking water industry to improve in DOM removal, especially when applied to water with high dissolved organic carbon (DOC) contents and low turbidity. To improve conventional processes currently used in drinking water treatment plants (DWTPs), the performances of a hybrid membrane bioreactor containing fluidized activated carbon were investigated at the DWTP of Rennes. Preliminary results showed that the residual DOC was the major part of the non-biodegradable fraction. In order to increase the global efficiency, an upstream oxidation step was added to the process. Ozone was chosen to break large molecules and increase their biodegradability. The first step consisted of carrying out lab-scale experiments in order to optimise the necessary ozone dose by measuring the process yield, in terms of biodegradable dissolved organic carbon (BDOC). Secondly, activated carbon adsorption of the DOC present in ozonated water was quantified. The whole process was tested in a pilot unit under field conditions at the DWTP of Rennes (France). Lab-scale experiments confirmed that ozonation increases the BDOC fraction, reduces the aromaticity of the DOC and produces small size organic compounds. Adsorption tests led to the conclusion that activated carbon unexpectedly removes BDOC first. Finally, the pilot unit results revealed an additional BDOC removal (from 0.10 to 0.15 mg L(-1)) of dissolved organic carbon from the raw water considered. (c) 2009 Elsevier Ltd. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19906398/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Treguer, Ronan",
+        "Tatin, Romuald",
+        "Couvert, Annabelle",
+        "Wolbert, Dominique",
+        "Tazi-Pain, Annie"
+      ],
+      "venue": "Water research",
+      "publication_date": "2010-Feb",
+      "doi": "10.1016/j.watres.2009.10.023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "19906398",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Adsorption",
+        "Biodegradation, Environmental",
+        "Bioreactors",
+        "Charcoal",
+        "Chromatography, Gel",
+        "Hydrophobic and Hydrophilic Interactions",
+        "Kinetics",
+        "Membranes, Artificial",
+        "Organic Chemicals",
+        "Oxygen",
+        "Ozone",
+        "Pilot Projects",
+        "Powders",
+        "Solubility",
+        "Temperature",
+        "Time Factors",
+        "Water Supply"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Behavior of energetic materials in ground water at an anti-tank range.",
+      "snippet": "An environmental issue has arisen with M-72 malfunction on anti-tank ranges because many of these rockets break into pieces without exploding on impact, dispersing their energetic materials content on the ground surface and exposing them to transport by infiltration of rainfall and snowmelt. A case study (1998--2005) at Arnhem Anti-Tank Range (Garrison Valcartier, Canada, in operation since the 1970s) revealed octahydro-1,3,5,7-tetranitro-1,3,5,7-tetrazocine (HMX) contamination and traces of 1,3,5-trinitro-1,3,5-triazine (RDX) and 2,4,6-trinitrotoluene (TNT) in ground water at varying concentr",
+      "full_text": "An environmental issue has arisen with M-72 malfunction on anti-tank ranges because many of these rockets break into pieces without exploding on impact, dispersing their energetic materials content on the ground surface and exposing them to transport by infiltration of rainfall and snowmelt. A case study (1998--2005) at Arnhem Anti-Tank Range (Garrison Valcartier, Canada, in operation since the 1970s) revealed octahydro-1,3,5,7-tetranitro-1,3,5,7-tetrazocine (HMX) contamination and traces of 1,3,5-trinitro-1,3,5-triazine (RDX) and 2,4,6-trinitrotoluene (TNT) in ground water at varying concentrations, with all detected HMX concentrations below the USEPA guideline for drinking water of 400 microg L(-1). An HMX mass balance on a transect perpendicular to ground water flow, about 300 m downgradient of the impact area, indicated an HMX flux of about 3 g d(-1) (0.7-1 kg yr(-1), 2005). The HMX mass in the impact area on the sand terrace was estimated at 7 to 10 kg (in 2005). The annual dissolved HMX flux represents about 10% of the source. The dissolved HMX plume in ground water consisted of a series of slugs, generated at each significant infiltration event. HMX is weakly retarded by sorption and is neither biotransformed nor mineralized under the aerobic conditions of the aquifer. TNT and RDX exceeded the USEPA guideline (2 microg L(-1) RDX and 1 microg L(-1) TNT) in three and two samples, respectively. The TNT plume was discontinuous because this compound was not always present at the ground surface. TNT is biotransformed, weakly sorbed, and not mineralized. In two wells, perchlorate associated with the propellant was found at concentrations above the Health Canada preliminary guideline of 6 microg L(-1) near the firing position.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19141797/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Martel, Richard",
+        "Mailloux, Michel",
+        "Gabriel, Uta",
+        "Lefebvre, René",
+        "Thiboutot, Sonia",
+        "Ampleman, Guy"
+      ],
+      "venue": "Journal of environmental quality",
+      "publication_date": "2009",
+      "doi": "10.2134/jeq2007.0606",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "19141797",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Adsorption",
+        "Azocines",
+        "Biodegradation, Environmental",
+        "Canada",
+        "Industrial Waste",
+        "Metals",
+        "Military Science",
+        "Nitrogen Compounds",
+        "Perchlorates",
+        "Photolysis",
+        "Soil Pollutants",
+        "Triazines",
+        "Trinitrotoluene",
+        "Water",
+        "Water Pollutants, Chemical",
+        "Weapons"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sorption, degradation and mobility of ptaquiloside, a carcinogenic Bracken (Pteridium sp.) constituent, in the soil environment.",
+      "snippet": "Ptaquiloside (PTA) is a carcinogenic norsesquiterpene glucoside produced by Bracken in amounts up to at least 500 mg m(-2). The toxin is transferred from Bracken to the underlying soil from where it may leach to surface and groundwater's impairing the quality of drinking water. The objectives of the present study were to characterize the solubility, degradation and retention of PTA in soils in order to evaluate the risk for groundwater contamination. PTA was isolated from Bracken. The logarithmic octanol-water and ethyl acetate-water partitioning coefficients for PTA were -0.63 and -0.88, resp",
+      "full_text": "Ptaquiloside (PTA) is a carcinogenic norsesquiterpene glucoside produced by Bracken in amounts up to at least 500 mg m(-2). The toxin is transferred from Bracken to the underlying soil from where it may leach to surface and groundwater's impairing the quality of drinking water. The objectives of the present study were to characterize the solubility, degradation and retention of PTA in soils in order to evaluate the risk for groundwater contamination. PTA was isolated from Bracken. The logarithmic octanol-water and ethyl acetate-water partitioning coefficients for PTA were -0.63 and -0.88, respectively, in agreement with the high water solubility of the compound. PTA hydrolysed rapidly in aqueous solution at pH 4 or lower, but was stable above pH 4. Incubation of PTA with 10 different soils at 25 degrees C showed three different first order degradation patterns: (i) rapid degradation observed for acid sandy soils with half life's ranging between 8 and 30 h decreasing with the soil content of organic matter, (ii) slow degradation in less acid sandy soils with half-lives of several days, and (iii) fast initial degradation with a concurrent solid phase-water partitioning reaction observed for non-acid, mostly clayey soils. The presence of clay silicates appears to retard the degradation of PTA, possibly through sorption. Degradation at 4 degrees C was generally of type (iii) and degradation rates were up to 800 times lower than at 25 degrees C. Sorption isotherms for the same set of soils were almost linear and generally showed very low sorption affinity with distribution coefficients in the range 0.01-0.22 l kg(-1) at a solution concentration of 1 mg l(-1) except for the most acid soil; Freundlich affinity coefficients increased linearly with clay and organic matter contents. Negligible sorption was also observed in column studies where PTA and a non-sorbing tracer showed almost coincident break-through. Leaching of PTA to the aqueous environment will be most extensive on sandy soils, having pH >4 and poor in organic matter which are exposed to high precipitation rates during cold seasons.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15621196/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Rasmussen, Lars Holm",
+        "Hansen, Hans Christian Bruun",
+        "Lauren, Denis"
+      ],
+      "venue": "Chemosphere",
+      "publication_date": "2005-Feb",
+      "doi": "10.1016/j.chemosphere.2004.08.088",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "15621196",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Biodegradation, Environmental",
+        "Chemistry, Physical",
+        "Indans",
+        "Plant Extracts",
+        "Pteridium",
+        "Sesquiterpenes",
+        "Soil Pollutants",
+        "Solutions",
+        "Water"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Water Main Breaks",
+      "snippet": "CBU main break data from 2013 to present.",
+      "full_text": "CBU main break data from 2013 to present.",
+      "url": "https://data.cdc.gov/d/ay3g-fcee",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2024-07-09",
+      "document_type": "government_publication",
+      "dataset_id": "ay3g-fcee",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Water Main Breaks",
+      "snippet": "Main breaks happen year-round. There are many contributing factors including: Pipe Age, Pipe Material and Soil Conditions, and Temperature. See <a href=\"http://www.calgary.ca/UEP/Water/Pages/construction-projects/Water-main-repairs-and-maintenance/water-outages.aspx\">Water outages and main breaks</a> for more information.",
+      "full_text": "Main breaks happen year-round. There are many contributing factors including: Pipe Age, Pipe Material and Soil Conditions, and Temperature. See <a href=\"http://www.calgary.ca/UEP/Water/Pages/construction-projects/Water-main-repairs-and-maintenance/water-outages.aspx\">Water outages and main breaks</a> for more information.",
+      "url": "https://data.cdc.gov/d/dpcu-jr23",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-08",
+      "document_type": "government_publication",
+      "dataset_id": "dpcu-jr23",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-Reported Drinking Water Tank Inspection Results",
+      "snippet": "This is an official DOHMH dataset. The Health Department does not endorse datasets using these data that may be created by others. The dataset contains the self-inspections of drinking water tanks that have been reported to the DOHMH through the NYC Drinking Water Tank Inspection Reporting Site [https://www.nyc.gov/site/doh/business/permits-and-licenses/drinking-water-tank-inspection-reporting.page] by a certified water tank inspector on behalf of the building owner. Submissions of 0 Drinking Water Tanks are not displayed in this dataset.",
+      "full_text": "This is an official DOHMH dataset. The Health Department does not endorse datasets using these data that may be created by others. The dataset contains the self-inspections of drinking water tanks that have been reported to the DOHMH through the NYC Drinking Water Tank Inspection Reporting Site [https://www.nyc.gov/site/doh/business/permits-and-licenses/drinking-water-tank-inspection-reporting.page] by a certified water tank inspector on behalf of the building owner. Submissions of 0 Drinking Water Tanks are not displayed in this dataset.",
+      "url": "https://data.cdc.gov/d/gjm4-k24g",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-08",
+      "document_type": "government_publication",
+      "dataset_id": "gjm4-k24g",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2023 Lead in Drinking Water Sampling Results Dashboard",
+      "snippet": "2023 Lead in Drinking Water Sampling Results Dashboard",
+      "full_text": null,
+      "url": "https://data.cdc.gov/d/pc3b-a6j3",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2023-09-12",
+      "document_type": "government_publication",
+      "dataset_id": "pc3b-a6j3",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Water Main Breaks Map",
+      "snippet": "Water Main Breaks Map",
+      "full_text": null,
+      "url": "https://data.cdc.gov/d/idqm-2ar5",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-08",
+      "document_type": "government_publication",
+      "dataset_id": "idqm-2ar5",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lead Testing in School Drinking Water Sampling and Results: Compliance Period 2023-2025",
+      "snippet": "This dataset shows the lead testing in school drinking water sampling and results information reported by each NYS public school and Boards of Cooperative Educational Services (BOCES) for Compliance Period 2023-2025.\n\nPublic Health Law (Section 1110) and New York State (NYS) Department of Health regulation (10 NYCRR 67-4) mandate that NYS public school districts and BOCES test drinking water for lead contamination and report the results to parents, the NYS Department of Health, NY State Education Department, and local health departments. The regulation requires school districts and BOCES to te",
+      "full_text": "This dataset shows the lead testing in school drinking water sampling and results information reported by each NYS public school and Boards of Cooperative Educational Services (BOCES) for Compliance Period 2023-2025.\n\nPublic Health Law (Section 1110) and New York State (NYS) Department of Health regulation (10 NYCRR 67-4) mandate that NYS public school districts and BOCES test drinking water for lead contamination and report the results to parents, the NYS Department of Health, NY State Education Department, and local health departments. The regulation requires school districts and BOCES to test at least every three years or at an earlier time as determined by the Commissioner of Health. This dataset shows the results of lead testing in school drinking water reported by each public school district and BOCES for Compliance Period 2023-2025.  \n  \nAdditional information about the Lead Testing in School Drinking Water program may be found here:  \nhttp://www.health.ny.gov/environmental/water/drinking/lead/lead_testing_of_school_drinking_water.htm",
+      "url": "https://data.cdc.gov/d/rygk-rhum",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-04-09",
+      "document_type": "government_publication",
+      "dataset_id": "rygk-rhum",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Taste and Odor",
+      "snippet": "Taste and odor issues with drinking water stem from the presence of the organic compounds known as methylisoborneol (MIB) and geosmin. These two compounds are not harmful to human health.",
+      "full_text": "Taste and odor issues with drinking water stem from the presence of the organic compounds known as methylisoborneol (MIB) and geosmin. These two compounds are not harmful to human health.",
+      "url": "https://data.cdc.gov/d/5ggx-9iyg",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2024-03-21",
+      "document_type": "government_publication",
+      "dataset_id": "5ggx-9iyg",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lead and Copper Data",
+      "snippet": "Lead and Copper are regulated by the Safe Drinking Water Act, under the Lead and Copper Rule (LCR).",
+      "full_text": "Lead and Copper are regulated by the Safe Drinking Water Act, under the Lead and Copper Rule (LCR).",
+      "url": "https://data.cdc.gov/d/aitv-xcqk",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-24",
+      "document_type": "government_publication",
+      "dataset_id": "aitv-xcqk",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Duckweeds for Phytoremediation of Polluted Water",
+      "snippet": "Tiny aquatic plants from the Lemnaceae family, commonly known as duckweeds, are often regarded as detrimental to the environment because of their ability to quickly populate and cover the surfaces of bodies of water. Due to their rapid vegetative propagation, duckweeds have one of the fastest growth rates among flowering plants and can accumulate large amounts of biomass in relatively short time periods. Due to the high yield of valuable biomass and ease of harvest, duckweeds can be used as feedstock for biofuels, animal feed, and other applications. Thanks to their efficient absorption of nit",
+      "full_text": "Tiny aquatic plants from the Lemnaceae family, commonly known as duckweeds, are often regarded as detrimental to the environment because of their ability to quickly populate and cover the surfaces of bodies of water. Due to their rapid vegetative propagation, duckweeds have one of the fastest growth rates among flowering plants and can accumulate large amounts of biomass in relatively short time periods. Due to the high yield of valuable biomass and ease of harvest, duckweeds can be used as feedstock for biofuels, animal feed, and other applications. Thanks to their efficient absorption of nitrogen- and phosphate-containing pollutants, duckweeds play an important role in the restorative ecology of water reservoirs. Moreover, compared to other species, duckweed species and ecotypes demonstrate exceptionally high adaptivity to a variety of environmental factors; indeed, duckweeds remove and convert many contaminants, such as nitrogen, into plant biomass. The global distribution of duckweeds and their tolerance of ammonia, heavy metals, other pollutants, and stresses are the major factors highlighting their potential for use in purifying agricultural, municipal, and some industrial wastewater. In summary, duckweeds are a powerful tool for bioremediation that can reduce anthropogenic pollution in aquatic ecosystems and prevent water eutrophication in a simple, inexpensive ecologically friendly way. Here we review the potential for using duckweeds in phytoremediation of several major water pollutants: mineral nitrogen and phosphorus, various organic chemicals, and heavy metals.",
+      "url": "https://openalex.org/W4318482868",
+      "_adapter": "openalex",
+      "authors": [
+        "Yuzhen Zhou",
+        "Anton Stepanenko",
+        "Olena Kishchenko",
+        "Jianming Xu",
+        "Nikolai V. Borisjuk"
+      ],
+      "venue": "Plants",
+      "publication_date": "2023",
+      "doi": "10.3390/plants12030589",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "duckweed",
+        "phytoremediation",
+        "water pollution",
+        "nitrogen removal",
+        "phosphorus removal",
+        "heavy metals",
+        "organic pollutants",
+        "eutrophication",
+        "wastewater treatment",
+        "aquatic plants",
+        "biomass",
+        "Constructed Wetlands for Wastewater Treatment",
+        "Heavy Metal Pollution Remediation",
+        "Aquatic Ecosystems and Phytoplankton Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phytoremediation of polluted water by tress: A review",
+      "snippet": "Presence of heavy metals and other pollutants in the aquatic systems has become a serious problem in many developing countries for environmental scientists and also for agencies engaged in environmental production. In this regard, there has been a great deal of attention given to new technologies for removal of heavy metals from contaminated water because conventional technologies to provide safe and clean water to living beings are not so far implemented. In this manner, the use of plants to remove heavy metals and other pollutants known as “phytoremediation” from the water is relatively chea",
+      "full_text": "Presence of heavy metals and other pollutants in the aquatic systems has become a serious problem in many developing countries for environmental scientists and also for agencies engaged in environmental production. In this regard, there has been a great deal of attention given to new technologies for removal of heavy metals from contaminated water because conventional technologies to provide safe and clean water to living beings are not so far implemented. In this manner, the use of plants to remove heavy metals and other pollutants known as “phytoremediation” from the water is relatively cheaper as compared to other expensive engineering operations as plants remove pollutants from water and render them harmless. Five main subgroups of phytoremediation have been identified by the environmental scientists as “Phytoextraction, Phytodegradation, Rhizofiltration, Phytostabilisation and Phytovolatilisation”. The identification and selection of plants that are suitable for successful remediation of water pollution is a matter of great concern. It is recommended that plants that have long and extensive root system should be planted at sites which are polluted due to industrial and sewage water.",
+      "url": "https://openalex.org/W2140873851",
+      "_adapter": "openalex",
+      "authors": [
+        "Muhammad Luqman",
+        "Munir Butt Tahir",
+        "Tanvir Ayub",
+        "Atiq Muhammad",
+        "Zakaria Yousuf Hussan Muhammad",
+        "Yaseen Muhammad"
+      ],
+      "venue": "African Journal of Agricultural Research",
+      "publication_date": "2013",
+      "doi": "10.5897/ajar11.1111",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "phytoremediation",
+        "heavy metal contamination",
+        "water pollution",
+        "phytoextraction",
+        "phytodegradation",
+        "rhizofiltration",
+        "phytostabilization",
+        "plant selection",
+        "industrial wastewater",
+        "wastewater",
+        "root systems",
+        "Heavy Metal Pollution Remediation",
+        "Heavy metals in environment",
+        "Environmental and Analytical Chemistry Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Application of Water Hyacinth in Phytoremediation of Wastewater",
+      "snippet": "Wastewater is any water source that a human has used for domestic, agricultural, commercial, or industrial activity. Wastewater needs to be treated before being discharged into the environment to reduce contamination of water bodies. The wastewater treatment must follow the Environmental Quality (Sewage) Regulations, 2009. Rivers in Malaysia continue to suffer wastewater pollution from the inefficiency of treatment. Wastewater has been recognized as the significant cause of these issues. Many physical, chemical, and biological techniques have evolved for sewage treatment. It has been observed ",
+      "full_text": "Wastewater is any water source that a human has used for domestic, agricultural, commercial, or industrial activity. Wastewater needs to be treated before being discharged into the environment to reduce contamination of water bodies. The wastewater treatment must follow the Environmental Quality (Sewage) Regulations, 2009. Rivers in Malaysia continue to suffer wastewater pollution from the inefficiency of treatment. Wastewater has been recognized as the significant cause of these issues. Many physical, chemical, and biological techniques have evolved for sewage treatment. It has been observed that biological procedures are advantageous, and one of these procedures that can be considered is phytoremediation. Thus, this study investigated the effectiveness of water hyacinths in treating wastewater, such as the effluent from the wastewater treatment plant, river, and pond in Pusat Asasi, UiTM Dengkil, Selangor, by phytoremediation. Different parameters of pH, suspended solids, phosphorus, ammonia-nitrogen, nitrite-nitrogen, nitrate-nitrogen, chemical oxygen demand and biological oxygen demand have been assessed. The research has been conducted with experimental works of 14 days. The laboratory works showed a significant reduction in most parameters after two weeks of phytoremediation.",
+      "url": "https://openalex.org/W4317436341",
+      "_adapter": "openalex",
+      "authors": [
+        "Norhafezah Kasmuri",
+        "S A A Malik",
+        "Z Yaacob",
+        "Mohd Fuad Miskon",
+        "Nor Hanuni Ramli",
+        "N Zaini"
+      ],
+      "venue": "IOP Conference Series Earth and Environmental Science",
+      "publication_date": "2023",
+      "doi": "10.1088/1755-1315/1135/1/012008",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "water hyacinth",
+        "phytoremediation",
+        "wastewater treatment",
+        "sewage effluent",
+        "river pollution",
+        "pond water",
+        "nitrogen removal",
+        "phosphorus removal",
+        "chemical oxygen demand",
+        "biochemical oxygen demand",
+        "suspended solids",
+        "Malaysia",
+        "Constructed Wetlands for Wastewater Treatment",
+        "Wastewater Treatment and Reuse",
+        "Heavy Metal Pollution Remediation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A review of phytoremediation",
+      "snippet": "The environment consists of both biotic and abiotic components. It creates favorable conditions for existence and development of living organisms nowadays. Soil contamination with toxic metals such as Cd, Pb, Zn, Cr, Ni and Cr, as results of worldwide industrialization has increased noticeably within the past few years. Phytoremediation is a viable, relatively low cost approach to removing heavy metals from soil and groundwater. The mechanisms by which plants promote the removal of pollutants are varied, including uptake and concentration, transformation of pollutants, stabilization, and rhizo",
+      "full_text": "The environment consists of both biotic and abiotic components. It creates favorable conditions for existence and development of living organisms nowadays. Soil contamination with toxic metals such as Cd, Pb, Zn, Cr, Ni and Cr, as results of worldwide industrialization has increased noticeably within the past few years. Phytoremediation is a viable, relatively low cost approach to removing heavy metals from soil and groundwater. The mechanisms by which plants promote the removal of pollutants are varied, including uptake and concentration, transformation of pollutants, stabilization, and rhizosphere degradation, in which plants promote the growth of bacteria underground in the root zone that in turn break down pollutants. This research investigated the possibility of achieving soil clean-up using native plants that also provided aboveground benefits, including wildlife habitat. Recently, phytoremediation as a cost effective and environmentally friendly technology has been developed by scientists and engineers in which biomass/microorganisms or live plants are used to remediate the polluted areas. Phytoremediation can be classified into different application such as phyextraction, phytodegradation, phytostabilization, phytofiltration or rhizofiltration and phytovolatilization.",
+      "url": "https://openalex.org/W3081575888",
+      "_adapter": "openalex",
+      "authors": [
+        "Patel Ekta",
+        "Nainesh Modi"
+      ],
+      "venue": "Journal of Pharmacognosy and Phytochemistry",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "phytoremediation",
+        "heavy metal contamination",
+        "soil remediation",
+        "groundwater remediation",
+        "phytoextraction",
+        "phytodegradation",
+        "phytostabilization",
+        "phytofiltration",
+        "rhizofiltration",
+        "phytovolatilization",
+        "native plants",
+        "wildlife habitat",
+        "industrial pollution",
+        "Heavy metals in environment",
+        "Environmental and Analytical Chemistry Studies",
+        "Microbial bioremediation and biosurfactants"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Advances and Applications of Water Phytoremediation: A Potential Biotechnological Approach for the Treatment of Heavy Metals from Contaminated Water",
+      "snippet": "Potable and good-quality drinking water availability is a serious global concern, since several pollution sources significantly contribute to low water quality. Amongst these pollution sources, several are releasing an array of hazardous agents into various environmental and water matrices. Unfortunately, there are not very many ecologically friendly systems available to treat the contaminated environment exclusively. Consequently, heavy metal water contamination leads to many diseases in humans, such as cardiopulmonary diseases and cytotoxicity, among others. To solve this problem, there are ",
+      "full_text": "Potable and good-quality drinking water availability is a serious global concern, since several pollution sources significantly contribute to low water quality. Amongst these pollution sources, several are releasing an array of hazardous agents into various environmental and water matrices. Unfortunately, there are not very many ecologically friendly systems available to treat the contaminated environment exclusively. Consequently, heavy metal water contamination leads to many diseases in humans, such as cardiopulmonary diseases and cytotoxicity, among others. To solve this problem, there are a plethora of emerging technologies that play an important role in defining treatment strategies. Phytoremediation, the usage of plants to remove contaminants, is a technology that has been widely used to remediate pollution in soils, with particular reference to toxic elements. Thus, hydroponic systems coupled with bioremediation for the removal of water contaminants have shown great relevance. In this review, we addressed several studies that support the development of phytoremediation systems in water. We cover the importance of applied science and environmental engineering to generate sustainable strategies to improve water quality. In this context, the phytoremediation capabilities of different plant species and possible obstacles that phytoremediation systems may encounter are discussed with suitable examples by comparing different mechanistic processes. According to the presented data, there are a wide range of plant species with water phytoremediation potential that need to be studied from a multidisciplinary perspective to make water phytoremediation a viable method.",
+      "url": "https://openalex.org/W3163632136",
+      "_adapter": "openalex",
+      "authors": [
+        "Cristián Raziel Delgado-González",
+        "Alfredo Madariaga-Navarrete",
+        "José Miguel Fernández-Cortés",
+        "Margarita Islas-Pelcastre",
+        "Goldie Oza",
+        "Hafiz M.N. Iqbal",
+        "Ashutosh Kumar Sharma"
+      ],
+      "venue": "International Journal of Environmental Research and Public Health",
+      "publication_date": "2021",
+      "doi": "10.3390/ijerph18105215",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "phytoremediation",
+        "heavy metal removal",
+        "contaminated water",
+        "water quality treatment",
+        "hydroponic system",
+        "bioremediation",
+        "plant species",
+        "heavy metal toxicity",
+        "sustainable remediation",
+        "Heavy Metal Pollution Remediation",
+        "Heavy metals in environment",
+        "Environmental and Analytical Chemistry Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bioremediation of Waste Water by Phytoremediation: A Review",
+      "snippet": "Bioremediation of Waste Water by Phytoremediation: A Review",
+      "full_text": null,
+      "url": "https://openalex.org/W7153912051",
+      "_adapter": "openalex",
+      "authors": [
+        "Nikhat Begum"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.19543143",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bioremediation",
+        "phytoremediation",
+        "wastewater treatment",
+        "plant-based pollution removal",
+        "Constructed Wetlands for Wastewater Treatment",
+        "Microbial bioremediation and biosurfactants",
+        "Environmental and Analytical Chemistry Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Potential for Mycorrhizae-Assisted Phytoremediation of Phosphorus for Improved Water Quality",
+      "snippet": "During this 6th Great Extinction, freshwater quality is imperiled by upland terrestrial practices. Phosphorus, a macronutrient critical for life, can be a concerning contaminant when excessively present in waterways due to its stimulation of algal and cyanobacterial blooms, with consequences for ecosystem functioning, water use, and human and animal health. Landscape patterns from residential, industrial and agricultural practices release phosphorus at alarming rates and concentrations threaten watershed communities. In an effort to reconcile the anthropogenic effects of phosphorus pollution, ",
+      "full_text": "During this 6th Great Extinction, freshwater quality is imperiled by upland terrestrial practices. Phosphorus, a macronutrient critical for life, can be a concerning contaminant when excessively present in waterways due to its stimulation of algal and cyanobacterial blooms, with consequences for ecosystem functioning, water use, and human and animal health. Landscape patterns from residential, industrial and agricultural practices release phosphorus at alarming rates and concentrations threaten watershed communities. In an effort to reconcile the anthropogenic effects of phosphorus pollution, several strategies are available to land managers. These include source reduction, contamination event prevention and interception. A total of 80% of terrestrial plants host mycorrhizae which facilitate increased phosphorus uptake and thus removal from soil and water. This symbiotic relationship between fungi and plants facilitates a several-fold increase in phosphorus uptake. It is surprising how little this relationship has been encouraged to mitigate phosphorus for water quality improvement. This paper explores how facilitating this symbiosis in different landscape and land-use contexts can help reduce the application of fertility amendments, prevent non-point source leaching and erosion, and intercept remineralized phosphorus before it enters surface water ecosystems. This literature survey offers promising insights into how mycorrhizae can aid ecological restoration to reconcile humans' damage to Earth's freshwater. We also identify areas where research is needed.",
+      "url": "https://openalex.org/W3114126036",
+      "_adapter": "openalex",
+      "authors": [
+        "Jessica A. Rubin",
+        "Josef H. Görres"
+      ],
+      "venue": "International Journal of Environmental Research and Public Health",
+      "publication_date": "2020",
+      "doi": "10.3390/ijerph18010007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mycorrhizal fungi",
+        "phytoremediation",
+        "phosphorus pollution",
+        "freshwater quality",
+        "phosphorus uptake",
+        "plant-fungal symbiosis",
+        "non-point source pollution",
+        "phosphorus leaching",
+        "erosion",
+        "land use practices",
+        "ecological restoration",
+        "pollution prevention",
+        "fertilizer reduction",
+        "Soil and Water Nutrient Dynamics",
+        "Mycorrhizal Fungi and Plant Interactions",
+        "Aquatic Ecosystems and Phytoplankton Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phytoremediation for water quality improvement: current advances and future prospects",
+      "snippet": "Water pollution is a pressing global issue, exacerbated by industrial activities, agricultural runoff, and inadequate wastewater treatment, leading to widespread contamination of water bodies with heavy metals, pharmaceuticals, personal care products, and emerging contaminants like microplastics. Phytoremediation—the use of plants to remove, degrade, or stabilize environmental contaminants—offers a sustainable and cost-effective solution for improving water quality. This review explores recent advancements in phytoremediation, focusing on the integration of cutting-edge technologies such as na",
+      "full_text": "Water pollution is a pressing global issue, exacerbated by industrial activities, agricultural runoff, and inadequate wastewater treatment, leading to widespread contamination of water bodies with heavy metals, pharmaceuticals, personal care products, and emerging contaminants like microplastics. Phytoremediation—the use of plants to remove, degrade, or stabilize environmental contaminants—offers a sustainable and cost-effective solution for improving water quality. This review explores recent advancements in phytoremediation, focusing on the integration of cutting-edge technologies such as nanotechnology, microbial synergy, and genetic engineering to enhance its efficiency. Nanomaterials, such as titanium dioxide and zinc oxide nanoparticles, enhance contaminant bioavailability and degradation through mechanisms like photocatalysis and reactive oxygen species generation. Plant growth-promoting bacteria optimize rhizosphere processes to increase metal uptake and organic pollutant breakdown. Genetic engineering, including CRISPR/Cas9 approaches, enables precise modifications of plant traits related to pollutant tolerance and accumulation. Collectively, these advancements have demonstrated significantly improved contaminant removal rates compared to traditional plant-based methods—though primarily in controlled, small-scale studies. Challenges remain in scaling these technologies to real-world applications due to ecological risks, high regulatory costs, and the need for robust cost–benefit analysis. Continued interdisciplinary research and pilot-scale validation will be essential to ensure these tools can be safely and effectively deployed in large-scale aquatic remediation.",
+      "url": "https://openalex.org/W4410592936",
+      "_adapter": "openalex",
+      "authors": [
+        "Bianca M. Wentzell"
+      ],
+      "venue": "Biotechnology for the Environment",
+      "publication_date": "2025",
+      "doi": "10.1186/s44314-025-00022-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "phytoremediation",
+        "water quality improvement",
+        "heavy metal contamination",
+        "pharmaceuticals and personal care products",
+        "microplastics",
+        "emerging contaminants",
+        "nanomaterials",
+        "titanium dioxide nanoparticles",
+        "zinc oxide nanoparticles",
+        "photocatalysis",
+        "reactive oxygen species",
+        "plant growth-promoting bacteria",
+        "rhizosphere",
+        "genetic engineering",
+        "CRISPR/Cas9",
+        "wastewater treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A combination method based on chitosan adsorption and duckweed (<i>Lemna gibba</i> L.) phytoremediation for boron (B) removal from drinking water",
+      "snippet": "A combination method based on chitosan adsorption and duckweed (<i>Lemna gibba</i> L.) phytoremediation for boron (B) removal from drinking water",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/15226514.2017.1350137",
+      "_adapter": "crossref",
+      "authors": [
+        "Onur Can Türker",
+        "Talat Baran"
+      ],
+      "venue": "International Journal of Phytoremediation",
+      "publication_date": "2018",
+      "doi": "10.1080/15226514.2017.1350137",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phytoremediation as a modular approach for greywater treatment",
+      "snippet": "Phytoremediation as a modular approach for greywater treatment",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-85421-4.00011-5",
+      "_adapter": "crossref",
+      "authors": [
+        "Fernando Jorge Magalhães Filho",
+        "Paula Paulo"
+      ],
+      "venue": "Modular Treatment Approach for Drinking Water and Wastewater",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-323-85421-4.00011-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phytoremediation of Fluoride Contaminated Water",
+      "snippet": "Phytoremediation of Fluoride Contaminated Water",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-031-77247-4_13",
+      "_adapter": "crossref",
+      "authors": [
+        "Godfred Yaw Boanyah",
+        "Precious Bondzie-Quaye"
+      ],
+      "venue": "Environmental Science and Engineering",
+      "publication_date": "2025",
+      "doi": "10.1007/978-3-031-77247-4_13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effective biosorption of Al ions from drinking water by lignocellulosic biomass rice straw",
+      "snippet": "Effective biosorption of Al ions from drinking water by lignocellulosic biomass rice straw",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/15226514.2023.2289588",
+      "_adapter": "crossref",
+      "authors": [
+        "Masoomeh Dakhem",
+        "Faezeh Ghanati",
+        "Mansour Afshar Mohammadian",
+        "Mohsen Sharifi"
+      ],
+      "venue": "International Journal of Phytoremediation",
+      "publication_date": "2024",
+      "doi": "10.1080/15226514.2023.2289588",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Making waves: Breaking the bottleneck of recycling drinking water treatment residue for practical engineering applications in water pollution control",
+      "snippet": "Making waves: Breaking the bottleneck of recycling drinking water treatment residue for practical engineering applications in water pollution control",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.watres.2024.122662",
+      "_adapter": "crossref",
+      "authors": [
+        "Changhui Wang"
+      ],
+      "venue": "Water Research",
+      "publication_date": "2025",
+      "doi": "10.1016/j.watres.2024.122662",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phytoremediation Applications for Waste Water and Improved Water Quality",
+      "snippet": "Phytoremediation Applications for Waste Water and Improved Water Quality",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-319-41811-7_12",
+      "_adapter": "crossref",
+      "authors": [
+        "Klaudia Borowiak",
+        "Jolanta Kanclerz"
+      ],
+      "venue": "Phytoremediation",
+      "publication_date": "2016",
+      "doi": "10.1007/978-3-319-41811-7_12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phytoremediation by Constructed Wetlands",
+      "snippet": "Phytoremediation by Constructed Wetlands",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9780367803148-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Alex J. Horne"
+      ],
+      "venue": "Phytoremediation of Contaminated Soil and Water",
+      "publication_date": "2020",
+      "doi": "10.1201/9780367803148-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Activities relating to drinking water and wastewater services. Guidelines for the management of drinking water utilities and for the assessment of drinking water services",
+      "snippet": "Activities relating to drinking water and wastewater services. Guidelines for the management of drinking water utilities and for the assessment of drinking water services",
+      "full_text": null,
+      "url": "https://doi.org/10.3403/30134278",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2013",
+      "doi": "10.3403/30134278",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Status and Prospects of Phytoremediation of Heavy Metals",
+      "snippet": "The release of heavy metals into the agricultural soil and waterbodies has been accelerated due to anthropogenic activities. They are not usually required for biological functions thus, their accumulation in biological system poses serious threat to health and environment globally. Phytoremediation offers a safe, inexpensive, and ecologically sustainable technique to clean habitats contaminated with heavy metals. Though several plants have been identified and used as a potential candidate for such phytoremediation, the technique is still at its formative stage and has been mostly confined to l",
+      "full_text": "The release of heavy metals into the agricultural soil and waterbodies has been accelerated due to anthropogenic activities. They are not usually required for biological functions thus, their accumulation in biological system poses serious threat to health and environment globally. Phytoremediation offers a safe, inexpensive, and ecologically sustainable technique to clean habitats contaminated with heavy metals. Though several plants have been identified and used as a potential candidate for such phytoremediation, the technique is still at its formative stage and has been mostly confined to laboratory and greenhouses. However, recently several field studies have shown promising results that can propel large-scale implementation of this technology in industrial sites and urban agriculture. Realistically, the commercialization of this technique is possible if interdisciplinary approach is employed to increase its efficiency. This review presents a comprehensive narration of the status and future of the technique. It illustrates the concept of phytoremediation, the ecological and commercial benefits, and the types of phytoremediation. The candidate plants and factors that influences phytoremediation has been discussed. Finally, the physiological and molecular mechanism along with the future of the technique has been described.",
+      "url": "https://arxiv.org/abs/2312.14288v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Aniruddha Acharya",
+        "Enrique Perez",
+        "Miller Maddox-Mandolini",
+        "Hania De La Fuente"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.14288v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Study on radon and radium concentrations in drinking water in west region of Iran",
+      "snippet": "One of the most important characterizations of social health is existence the availability of safe drinking water. Since one of the sources of water contamination is nuclear contamination from radon gas, so in this research radon 222 concentration levels in water supplies in the Toyserkan (a region located in the west of Iran) is investigated. For measuring radon gas in water wells and springs Lucas chamber method is used. Review the results of these measurements that taken from 15th place show that, only five sites have radon concentrations above the limit dose. To reduce radon concentration,",
+      "full_text": "One of the most important characterizations of social health is existence the availability of safe drinking water. Since one of the sources of water contamination is nuclear contamination from radon gas, so in this research radon 222 concentration levels in water supplies in the Toyserkan (a region located in the west of Iran) is investigated. For measuring radon gas in water wells and springs Lucas chamber method is used. Review the results of these measurements that taken from 15th place show that, only five sites have radon concentrations above the limit dose. To reduce radon concentration, it is better to keep water in open pools in contact with air before the water is delivered to users.",
+      "url": "https://arxiv.org/abs/1106.3646v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ghasem. Forozani",
+        "Ghasem. Soori"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-06-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1106.3646v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heavy metal contamination and remediation in deep drilling across Chinese energy basins.",
+      "snippet": "Deep and ultra-deep drilling in China's energy basins generates drilling fluids, cuttings, and produced water that can mobilize potentially toxic elements into soils, sediments, and aquifers. This review summarizes evidence from the Xinjiang Tarim Basin, Sichuan Basin, and Bohai Bay region on contaminant sources, release and transport pathways, ecological and human exposure, and management options. Cadmium (Cd), arsenic (As), lead (Pb), chromium (Cr), nickel (Ni), vanadium (V), (zinc) Zn, and Barium (Ba) are commonly reported in drilling-related wastes and affected media, but mobility depends ",
+      "full_text": "Deep and ultra-deep drilling in China's energy basins generates drilling fluids, cuttings, and produced water that can mobilize potentially toxic elements into soils, sediments, and aquifers. This review summarizes evidence from the Xinjiang Tarim Basin, Sichuan Basin, and Bohai Bay region on contaminant sources, release and transport pathways, ecological and human exposure, and management options. Cadmium (Cd), arsenic (As), lead (Pb), chromium (Cr), nickel (Ni), vanadium (V), (zinc) Zn, and Barium (Ba) are commonly reported in drilling-related wastes and affected media, but mobility depends on speciation, pH, redox conditions, soil properties, and hydrogeology. Prevention through lower-toxicity drilling fluids, closed-loop waste handling, well integrity, and source containment should be prioritized. Stabilization, soil washing, membrane and electrochemical treatment, phytoremediation, and bioremediation require site-specific selection. Standardized monitoring, speciation data, field validation, and direct links between engineering controls and risk reduction are needed to support safer drilling and evidence-based regulation.",
+      "url": "https://doi.org/10.1016/j.isci.2026.117297",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Liu Y",
+        "Guo W",
+        "Wu Y",
+        "Guo W"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-27",
+      "doi": "10.1016/j.isci.2026.117297",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42707192",
+      "subject_terms": [
+        "Heavy metals",
+        "Remediation Technologies",
+        "Potentially Toxic Elements",
+        "Drilling Fluids",
+        "Deep Drilling",
+        "Ultra-deep Drilling"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bioaugmented Phytoremediation of Heavy Metals in Petrochemical Wastewater Using &lt;i&gt;Eichhornia crassipes&lt;/i&gt;.",
+      "snippet": "This study investigated the potential of microbial-assisted phytoremediation using <i>Eichhornia crassipes</i> (water hyacinth) to reduce heavy metal and salinity pollution in produced water collected from Aadi Oil Field in Gujar Khan, Pakistan. Produced water was analyzed for physicochemical parameters and heavy metal content using Inductively Coupled Plasma-Optical Emission Spectrometry (ICP-OES) to establish baseline data. <i>E. crassipes</i> plants augmented with indigenous, contaminant-tolerant microbial isolates were employed in a 15-day laboratory experiment. The results showed a resili",
+      "full_text": "This study investigated the potential of microbial-assisted phytoremediation using <i>Eichhornia crassipes</i> (water hyacinth) to reduce heavy metal and salinity pollution in produced water collected from Aadi Oil Field in Gujar Khan, Pakistan. Produced water was analyzed for physicochemical parameters and heavy metal content using Inductively Coupled Plasma-Optical Emission Spectrometry (ICP-OES) to establish baseline data. <i>E. crassipes</i> plants augmented with indigenous, contaminant-tolerant microbial isolates were employed in a 15-day laboratory experiment. The results showed a resilient growth response, with plant height increasing to approximately 11-15 cm and root length extending up to 10-13 cm across treatments. Biomass also improved, with wet weights reaching 21-24 g from an initial 20 g. The treatment effectively reduced key physicochemical parameters: pH was stabilized from an initial alkaline value of 9.14 to near-neutral values (7.0-7.5), and total dissolved solids (TDSs) were reduced by approximately 50%. Heavy metal removal rates varied, with the highest efficiency of 79.2% for Silver (Ag) and the lowest (18.5%) for Mercury (Hg) This study demonstrates that <i>E. crassipes</i> actively participated in phytoremediation by absorbing and accumulating heavy metals and reducing salinity. The association with contaminant-tolerant microbes appeared to enhance the plant's tolerance and overall treatment efficacy, indicating that plant-microbe interactions offer a sustainable strategy for the treatment of produced water.",
+      "url": "https://doi.org/10.3390/toxics14060493",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Lan X",
+        "Sheraz R",
+        "Waqar-Un-Nisa",
+        "Zhang S",
+        "Ouyang J",
+        "Saleem AR",
+        "Abid J",
+        "Ullah H",
+        "Bai Y",
+        "Ma R",
+        "You S",
+        "Idris AM",
+        "Yu G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-05",
+      "doi": "10.3390/toxics14060493",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42347391",
+      "subject_terms": [
+        "Eichhornia crassipes",
+        "Heavy metals",
+        "Phytoremediation",
+        "Produced Wastewater",
+        "Petroleum-degrading Microbes"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heavy metal contamination in groundwater: sources and sustainable remediation approaches: a review.",
+      "snippet": "Groundwater has become a significant source of water for many countries. However, contamination by heavy metals has emerged as a serious global environmental issue, posing a threat to human health. Metals such as arsenic, lead, cadmium, and mercury are among the most prevalent toxins detected in groundwater, largely due to industrial activities and the effects of climate change. Heavy metals are toxic, mutagenic, carcinogenic, and prone to bioaccumulation in biological systems. Even at low exposure levels, they can damage various organs, including the nervous, cardiovascular, immune, and repro",
+      "full_text": "Groundwater has become a significant source of water for many countries. However, contamination by heavy metals has emerged as a serious global environmental issue, posing a threat to human health. Metals such as arsenic, lead, cadmium, and mercury are among the most prevalent toxins detected in groundwater, largely due to industrial activities and the effects of climate change. Heavy metals are toxic, mutagenic, carcinogenic, and prone to bioaccumulation in biological systems. Even at low exposure levels, they can damage various organs, including the nervous, cardiovascular, immune, and reproductive systems. Recent years have seen increased efforts to develop effective remediation methods. While some techniques can successfully remove heavy metal contaminants, their high operational costs may restrict their practical use. Numerous reviews have been published on the sources, toxicity, and remediation strategies for addressing heavy metal contamination in groundwater. Organic chelators like citric acid and EDTA in groundwater form complexes with heavy metals, making their removal difficult with conventional methods. Advanced oxidation processes (AOPs) are regarded as effective for decontaminating these heavy metal complexes. This review explores the sources of heavy metal contamination in groundwater, assessing their health risks and environmental impacts while highlighting recent advancements in low-cost, sustainable remediation strategies. It evaluates on-site and off-site approaches, including adsorption, ion exchange, membrane technologies, permeable reactive barriers, bioremediation, and AOPs, both as standalone and combined methods, discussing their benefits and limitations. The review also identifies research gaps, addresses current challenges, and proposes sustainable solutions for mitigating groundwater contamination.",
+      "url": "https://doi.org/10.1039/d6ra08000f",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Hama Aziz KH",
+        "Noori Nawzad R",
+        "Star H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-22",
+      "doi": "10.1039/d6ra08000f",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42924248",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Rethinking microplastic cleanup: sustainable bioremediation compared to conventional physical-chemical methods.",
+      "snippet": "Microplastics (MPs) (<5 mm) are hydrophobic and can't be easily degraded. These particles accumulate due to the excessive discharge of plastic waste from domestic and industrial sources, along with several toxic compounds attached to their surface, are also being deposited in environmental matrices, hampering the sustainable environment and human well-being. In the present scenario, to maintain sustainability, there is an urgent need to develop sustainable removal technologies. Physical and chemical treatment of MP removal, such as membrane filtration, density separation, adsorption, coagulati",
+      "full_text": "Microplastics (MPs) (<5 mm) are hydrophobic and can't be easily degraded. These particles accumulate due to the excessive discharge of plastic waste from domestic and industrial sources, along with several toxic compounds attached to their surface, are also being deposited in environmental matrices, hampering the sustainable environment and human well-being. In the present scenario, to maintain sustainability, there is an urgent need to develop sustainable removal technologies. Physical and chemical treatment of MP removal, such as membrane filtration, density separation, adsorption, coagulation, and photo-catalysis, works effectively, but it is limited by sustainable energy demand, high cost, and secondary pollutants. Ultrafiltration membranes composed of polyether sulphone (PESP) are able to 91-96% removal efficiency for PE, PVC, while Zn-Al layered double hydroxide granules removed up to 96% of nano plastic debris (NPDs). In biological remediation, <i>Aspergillus tubingensis</i> degraded approximately 90% of polyurethane (PUR) through esterase and lipase activities at 37 °C under aerobic conditions within 60 days, whereas <i>Phanerochaete chrysosporium</i> removed up to 31% of PVC through peroxidase under acidic aerobic conditions. The primary objective of this study is to critically evaluate physical-chemical MP removal technologies, in comparison with bioremediation, which is more sustainable, cost-effective, eco-friendly process. Microorganisms and their enzymes degrade MPs by breaking them through fragmentation, de-polymerization and mineralization. MP degradation by mixed-culture, including bacteria, fungi, and microalgae, is more sustainable method to mitigate the emerging MP contamination. This review highlights the advantages of bioremediation over conventional processes, emphasizing its potential for large-scale application in MP management.",
+      "url": "https://doi.org/10.1039/d6ra02881k",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Chell S",
+        "Dey U",
+        "Das K",
+        "Kumar P"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-27",
+      "doi": "10.1039/d6ra02881k",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42221713",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sustainable strategies for hospital wastewater treatment: bioremediation, phytoremediation, and hybrid approaches for emerging pollutants.",
+      "snippet": "Hospital wastewater (HWW) is a complex matrix of pharmaceutical residues, antibiotic resistance genes (ARGs), pathogens, and emerging contaminants that threaten public health and ecosystems. Conventional wastewater treatment plants (WWTPs) often fail to eliminate persistent compounds like carbamazepine and sulfamethoxazole, contributing to antimicrobial resistance and environmental toxicity. This review explores advanced treatment strategies with a focus on bioremediation and phytoremediation. Microbial approaches using bacteria, fungi, algae such as <i>Labrys portucalensis</i>, <i>Trametes ve",
+      "full_text": "Hospital wastewater (HWW) is a complex matrix of pharmaceutical residues, antibiotic resistance genes (ARGs), pathogens, and emerging contaminants that threaten public health and ecosystems. Conventional wastewater treatment plants (WWTPs) often fail to eliminate persistent compounds like carbamazepine and sulfamethoxazole, contributing to antimicrobial resistance and environmental toxicity. This review explores advanced treatment strategies with a focus on bioremediation and phytoremediation. Microbial approaches using bacteria, fungi, algae such as <i>Labrys portucalensis</i>, <i>Trametes versicolor</i>, and <i>Chlorella vulgaris</i> demonstrate degradation of pharmaceuticals and ARGs. Similarly, phytoremediation with species like <i>Typha angustifolia</i> and <i>Vetiveria zizanioides</i> supports on-site through rhizospheric uptake. Integrated systems combining membrane bioreactors (MBRs), advanced oxidation processes (AOPs), constructed wetlands (CWs), and microbial consortia offer enhanced removal efficiency and ARG reduction. While hybrid systems show strong potential, they face challenges such as high costs, difficulties in large-scale application, and limited regulation. Overall, this review highlights how integrating biological and technological methods provides a practical and sustainable path forward for treating hospital wastewater (HWW) and reducing its environmental and health impacts. A multidisciplinary, globally coordinated approach is essential for sustainable HWW management.",
+      "url": "https://doi.org/10.3389/fmicb.2025.1710583",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Sharma S",
+        "Prakash D",
+        "Agnihotri S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-23",
+      "doi": "10.3389/fmicb.2025.1710583",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41658003",
+      "subject_terms": [
+        "Microbial degradation",
+        "Bioremediation",
+        "Antibiotic resistance genes",
+        "Phytoremediation",
+        "Hospital Wastewater",
+        "Emerging Pollutants",
+        "Pharmaceutical Contaminants"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Antibiotic: a boon to mankind and doom to the environment - an insight on biological and non-biological degradation processes.",
+      "snippet": "Antibiotics are antimicrobial agents that are used to treat infections caused by pathogens. Antibiotics are released from various sources such as pharmaceutical industries, hospitals and municipal waste along with medical waste in higher concentrations. About 20% of the antibiotics are absorbed by humans or animals during metabolism upon consumption and excess is released into the environment through excretion. Frequent exposure of antibiotics on living organisms can develop resistance in host and its residues can have ill-effects on the environment including disturbance to the microbes in the",
+      "full_text": "Antibiotics are antimicrobial agents that are used to treat infections caused by pathogens. Antibiotics are released from various sources such as pharmaceutical industries, hospitals and municipal waste along with medical waste in higher concentrations. About 20% of the antibiotics are absorbed by humans or animals during metabolism upon consumption and excess is released into the environment through excretion. Frequent exposure of antibiotics on living organisms can develop resistance in host and its residues can have ill-effects on the environment including disturbance to the microbes in the ecosystem, and can also harm the non-target organisms. The current article summarizes the application of non-biological conventional treatment processes such as physical and chemical methods for the breakdown of antibiotics. However, these methods have limitations such as formation of secondary by-products and sludge alongside incomplete degradation. Therefore, application of biological methods for the degradation is considered to be highly effective due to their reduced toxicity. There are several microbes such as <i>Escherichia coli</i>, <i>Pseudomonas aeruginosa</i>, and <i>Streptococcus pneumoniae</i>, which are identified to be degrading antibiotic while administered during treatment regimens. In recent years, OMICs technologies has been used as a tool to provide insights on understanding the mechanisms involved in antibiotic degradation apart from the conventional processes. Therefore, the current review also proposes hypothetical and logical framework that can aid the research community in development of strategies that could lead to enhanced degradation of antibiotics by combining physical, chemical and biological processes.",
+      "url": "https://doi.org/10.3389/fmicb.2026.1801898",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Antony BT",
+        "Osborne JW",
+        "Benjamin LK"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-04-07",
+      "doi": "10.3389/fmicb.2026.1801898",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42022108",
+      "subject_terms": [
+        "Phytoremediation",
+        "Metabolomics",
+        "Microbial remediation",
+        "Physical Techniques",
+        "Advanced Chemical Oxidation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Scoping Review on Mitigating the Silent Threat of Toxic Industrial Waste: Eco-Rituals Strategies for Remediation and Ecosystem Restoration.",
+      "snippet": "<h4>Background</h4>The problem of toxic industrial waste impacting soil and water quality remains a significant environmental threat, yet comprehensive solutions are lacking. This review addresses this gap by exploring the effects of industrial waste on ecosystems and proposing strategies for remediation. Its aim is to provide a thorough understanding of the issue and suggest actionable solutions to minimize environmental damage.<h4>Methods</h4>A comprehensive scoping review was conducted following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines. Data",
+      "full_text": "<h4>Background</h4>The problem of toxic industrial waste impacting soil and water quality remains a significant environmental threat, yet comprehensive solutions are lacking. This review addresses this gap by exploring the effects of industrial waste on ecosystems and proposing strategies for remediation. Its aim is to provide a thorough understanding of the issue and suggest actionable solutions to minimize environmental damage.<h4>Methods</h4>A comprehensive scoping review was conducted following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines. Data were sourced from major academic databases, including Science Direct, Scopus, PubMed, Academic Search Premier, Springer Link, Google Scholar, and Web of Science. A total of 105 relevant articles were included based on strict eligibility criteria. The review process encompassed identification, screening, and eligibility checks, followed by data abstraction and analysis.<h4>Results</h4>The scoping review highlights the severe impact of toxic industrial waste on soil and water quality, emphasizing pollutants such as heavy metals (cadmium, lead, chromium), organic contaminants, and excess nutrients (nitrogen and phosphorus). These pollutants degrade aquatic ecosystems, causing acidification, eutrophication, and oxygen depletion, leading to biodiversity loss and the mobilization of toxic metals. Soil health is similarly compromised, with heavy metal contamination reducing fertility and disrupting microbial communities essential for nutrient cycling. Mitigation strategies, including cleaner production technologies, effluent treatment, bioremediation, and phytoremediation, offer promising solutions. These eco-friendly approaches effectively reduce pollutants, restore ecosystems, and enhance environmental sustainability, thus mitigating the long-term risks posed by industrial waste on soil and water quality.<h4>Conclusions and recommendations</h4>The findings confirm that toxic industrial waste is a critical environmental threat that impacts both aquatic ecosystems and terrestrial soils. Immediate action is necessary to address ecological degradation. Recommended strategies include banning harmful raw materials, pre-treatment of waste, riparian buffering, bioremediation, and stricter regulations to control pollution and safeguard ecosystems.",
+      "url": "https://doi.org/10.1177/11786302251329795",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Yeshiwas AG",
+        "Bayeh GM",
+        "Tsega TD",
+        "Tsega SS",
+        "Gebeyehu AA",
+        "Alamrie Asmare Z",
+        "Anteneh RM",
+        "Ejigu AG",
+        "Ahmed AF",
+        "Yigzaw ZA",
+        "Temesgen A",
+        "Enawgaw AS",
+        "Yirdaw G",
+        "Mekonen H",
+        "Yenew C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-04-27",
+      "doi": "10.1177/11786302251329795",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40297656",
+      "subject_terms": [
+        "Heavy metal contamination",
+        "Environmental Sustainability",
+        "Soil And Water Pollution",
+        "Eco-friendly Mitigation Strategies",
+        "Industrial Waste Remediation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T16:16:08+0100",
@@ -4583,5 +6200,50 @@
     "unanswered": [
       "chembl"
     ]
+  },
+  "second_production": {
+    "query": "phytoremediation breaking drinking water",
+    "head": "phytoremediation",
+    "source": "term",
+    "facet": [
+      "breaking",
+      "drinking",
+      "water"
+    ],
+    "long_forms": {},
+    "term": "phytoremediation",
+    "candidates": [
+      "Per- and polyfluoroalkyl substances research",
+      "bioremediation",
+      "electron beam",
+      "perfluorooctanoic acid",
+      "ball milling",
+      "chemical regulation",
+      "circular economy",
+      "CLP regulation",
+      "electrokinetic remediation",
+      "Environmental and Analytical Chemistry Studies",
+      "Environmental and Sediment Control",
+      "environmental policy recommendations",
+      "Environmental remediation with nanomaterials",
+      "EU environmental policy",
+      "oxidation",
+      "persistent mobile toxic substances",
+      "phytoremediation",
+      "pollution control",
+      "pulsed corona",
+      "regulatory coherence",
+      "remediation technology selection",
+      "sediment contamination",
+      "sludge management",
+      "soil contamination",
+      "soil remediation",
+      "solidification/stabilization",
+      "ultrasound",
+      "water pollution",
+      "zero pollution"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:27:11Z"
   }
 }

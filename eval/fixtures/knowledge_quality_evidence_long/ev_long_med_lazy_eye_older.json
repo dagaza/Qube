@@ -64,6 +64,16 @@
       "clinicaltrials_gov": "amblyopia work older children",
       "openfda": "amblyopia work older children",
       "europe_pmc": "amblyopia work older children"
+    },
+    "second_production": {
+      "openalex": "amblyopia work older children",
+      "crossref": "amblyopia work older children",
+      "arxiv": "amblyopia work older children",
+      "pubmed": "amblyopia work older children",
+      "cdc": "amblyopia work older children",
+      "clinicaltrials_gov": "amblyopia work older children",
+      "openfda": "amblyopia work older children",
+      "europe_pmc": "amblyopia work older children"
     }
   },
   "routes": {
@@ -154,6 +164,27 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -196,6 +227,16 @@
       "clinicaltrials_gov": 248.5,
       "openfda": 862.7,
       "europe_pmc": 6396.8
+    },
+    "second_production": {
+      "openalex": 737.0,
+      "crossref": 3306.5,
+      "arxiv": 1095.0,
+      "pubmed": 1004.5,
+      "cdc": 1778.7,
+      "clinicaltrials_gov": 257.3,
+      "openfda": 796.2,
+      "europe_pmc": 17032.0
     }
   },
   "adapters_skipped_no_key": {
@@ -209,6 +250,9 @@
       "nice"
     ],
     "second": [
+      "nice"
+    ],
+    "second_production": [
       "nice"
     ]
   },
@@ -1592,6 +1636,18 @@
           "adapter": "europe_pmc",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -1908,6 +1964,12 @@
           "adapter": "cdc",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1989,6 +2051,12 @@
         },
         {
           "query": "second",
+          "adapter": "cdc",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 2,
           "route_added": true
@@ -2882,6 +2950,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -2944,6 +3017,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -2976,6 +3054,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -3110,6 +3193,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3152,6 +3240,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3183,6 +3276,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2
         }
@@ -3261,6 +3359,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -4069,6 +4172,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -4106,6 +4214,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 1
         }
@@ -4157,6 +4270,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -4201,6 +4319,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -4245,6 +4368,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -4287,6 +4415,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 5
         }
@@ -4335,6 +4468,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -4377,6 +4515,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -4403,6 +4546,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -4429,6 +4577,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 3
         }
@@ -4460,6 +4613,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -4484,6 +4642,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -4512,6 +4675,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -4547,6 +4715,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -4577,6 +4750,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -4605,6 +4783,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 7
         }
@@ -4645,6 +4828,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "pubmed",
           "rank": 0,
           "route_added": true
@@ -4690,6 +4879,18 @@
         },
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 3,
           "route_added": true
@@ -4759,6 +4960,18 @@
           "adapter": "europe_pmc",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4801,6 +5014,12 @@
           "adapter": "pubmed",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -4837,6 +5056,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "pubmed",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "pubmed",
           "rank": 5,
           "route_added": true
@@ -4881,6 +5106,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "pubmed",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "pubmed",
           "rank": 6,
           "route_added": true
@@ -4937,6 +5168,12 @@
           "adapter": "pubmed",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4959,6 +5196,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "cdc",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 0,
           "route_added": true
@@ -4987,6 +5230,12 @@
           "adapter": "cdc",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -5009,6 +5258,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "cdc",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 4,
           "route_added": true
@@ -5037,6 +5292,12 @@
           "adapter": "cdc",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -5062,6 +5323,12 @@
           "adapter": "cdc",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -5086,6 +5353,12 @@
           "query": "second",
           "adapter": "cdc",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -5113,6 +5386,12 @@
           "query": "second",
           "adapter": "clinicaltrials_gov",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -5142,6 +5421,12 @@
           "query": "second",
           "adapter": "clinicaltrials_gov",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0,
           "route_added": true
         }
       ],
@@ -5193,6 +5478,12 @@
           "adapter": "europe_pmc",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -5234,6 +5525,12 @@
           "adapter": "europe_pmc",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -5268,6 +5565,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 4,
           "route_added": true
@@ -5311,6 +5614,12 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 6,
           "route_added": true
@@ -5359,6 +5668,85 @@
         }
       ],
       "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Amblyopia in Children with Strabismus",
+      "snippet": "Amblyopia in Children with Strabismus",
+      "full_text": null,
+      "url": "https://doi.org/10.21275/sr23314113806",
+      "_adapter": "crossref",
+      "authors": [
+        "Vishnu Palimar G Hanumantha"
+      ],
+      "venue": "International Journal of Science and Research (IJSR)",
+      "publication_date": "2023",
+      "doi": "10.21275/sr23314113806",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Diagnostic Accuracy of a Retinal Birefringence Scanning Device Compared With a Traditional Autorefraction Device.",
+      "snippet": "<h4>Importance</h4>Photoscreening devices are commonly used to identify children at risk for eye disease, although they often demonstrate low specificity as a trade-off for high sensitivity. A newly introduced photoscreening device that uses a newer mechanism, retinal birefringence scanning, purports to detect amblyopia and strabismus directly, and may theoretically increase specificity.<h4>Objective</h4>To compare the diagnostic performance of 2 photoscreening devices, the Spot Vision Screener (Welch Allyn), hereafter referred to as a traditional autorefraction device, and the Blinq vision sc",
+      "full_text": "<h4>Importance</h4>Photoscreening devices are commonly used to identify children at risk for eye disease, although they often demonstrate low specificity as a trade-off for high sensitivity. A newly introduced photoscreening device that uses a newer mechanism, retinal birefringence scanning, purports to detect amblyopia and strabismus directly, and may theoretically increase specificity.<h4>Objective</h4>To compare the diagnostic performance of 2 photoscreening devices, the Spot Vision Screener (Welch Allyn), hereafter referred to as a traditional autorefraction device, and the Blinq vision scanner (Rebion), hereafter referred to as a retinal birefringence scanner, for detecting amblyopia, strabismus, or visually significant refractive error (VSRE).<h4>Design, setting, and participants</h4>This was a prospective, randomized, masked, diagnostic accuracy cohort study. The study included consecutive children 18 years or younger referred as a new patient to the University of California, San Francisco, pediatric ophthalmology clinic between January 2024 and February 2025 for suspected vision problems.<h4>Exposures</h4>Each participant underwent screening with the traditional autorefraction device and the retinal birefringence scanner in randomized testing order, followed by a comprehensive eye examination. Sensitivity, specificity, and area under the receiver operating characteristic curve (AUROC) were calculated for each device relative to the clinical reference standard.<h4>Main outcomes and measures</h4>Sensitivity, specificity, and AUROC of both screening devices to detect amblyopia, strabismus, or VSRE.<h4>Results</h4>Of 195 enrolled participants (median [IQR] age, 50 [25-66] months), 139 (mean [SD] age, 49.7 [35.6] months; 75 female [54.0%]) completed both photoscreening tests. The prevalence of amblyopia, strabismus, and VSRE was 15.1%, 32.4%, and 30.1%, respectively. The traditional autorefraction device demonstrated higher sensitivity than the retinal birefringence scanner for detecting amblyopia (29%; 95% CI, -2% to 50%; P = .03) and VSRE (41%; 95% CI, 17%-59%; P < .001), with no difference in sensitivity for detecting strabismus identified (-6%; 95% CI, -28% to 18%; P = .69). No differences in specificity were identified. Across all vision disorders, the AUROC for the retinal birefringence scanner was lower than that for the traditional autorefraction device, particularly for amblyopia (-0.13; 95% CI, -0.23 to -0.03; P = .01).<h4>Conclusions and relevance</h4>In this single-site diagnostic accuracy study, the traditional autorefraction device demonstrated greater overall diagnostic sensitivity than the retinal birefringence scanner for detecting amblyopia and refractive errors, with no difference in specificity for all conditions. These findings suggest that the traditional autorefraction device may be more reliable for comprehensive pediatric vision screening.",
+      "url": "https://doi.org/10.1001/jamaophthalmol.2026.1531",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Oatts JT",
+        "Takla P",
+        "Yu HN",
+        "Hekmatjah N",
+        "Indaram M",
+        "He J",
+        "Ying GS",
+        "Keenan JD"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-01",
+      "doi": "10.1001/jamaophthalmol.2026.1531",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42166152",
+      "subject_terms": [
+        "Retina",
+        "Humans",
+        "Amblyopia",
+        "Strabismus",
+        "Refractive Errors",
+        "Refraction, Ocular",
+        "Vision Screening",
+        "Sensitivity and Specificity",
+        "Prospective Studies",
+        "Reproducibility of Results",
+        "ROC Curve",
+        "Birefringence",
+        "Child",
+        "Child, Preschool",
+        "Female",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -5409,5 +5797,35 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:22:59Z"
+  },
+  "second_production": {
+    "query": "amblyopia work older children",
+    "head": "amblyopia",
+    "source": "term",
+    "facet": [
+      "work",
+      "older",
+      "children"
+    ],
+    "long_forms": {},
+    "term": "amblyopia",
+    "candidates": [
+      "amblyopia",
+      "autorefraction",
+      "contrast sensitivity",
+      "Lea symbols",
+      "Ophthalmology and Visual Health Research",
+      "Ophthalmology and Visual Impairment Studies",
+      "preschool vision screening",
+      "screening program implementation",
+      "screening validity",
+      "St. John's, Newfoundland",
+      "stereoacuity",
+      "Teller Acuity Cards",
+      "visual acuity",
+      "Visual perception and processing mechanisms"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:21:00Z"
   }
 }

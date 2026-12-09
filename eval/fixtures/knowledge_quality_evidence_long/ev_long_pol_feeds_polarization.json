@@ -39,6 +39,11 @@
       "openalex": "Social Media and Politics designed point causes",
       "crossref": "Social Media and Politics designed point causes",
       "arxiv": "Social Media and Politics designed point causes"
+    },
+    "second_production": {
+      "openalex": "Social Media and Politics designed point causes",
+      "crossref": "Social Media and Politics designed point causes",
+      "arxiv": "Social Media and Politics designed point causes"
     }
   },
   "routes": {
@@ -105,6 +110,22 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -127,6 +148,11 @@
       "openalex": 1284.1,
       "crossref": 2626.1,
       "arxiv": 1009.7
+    },
+    "second_production": {
+      "openalex": 1398.6,
+      "crossref": 3909.1,
+      "arxiv": 1018.6
     }
   },
   "gold_route_discipline": "political_science",
@@ -183,6 +209,11 @@
         },
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 2
         }
@@ -1097,6 +1128,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1138,6 +1174,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -1226,6 +1267,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1267,6 +1313,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -1315,6 +1366,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1358,6 +1414,11 @@
         },
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -1660,6 +1721,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -1952,6 +2018,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1994,6 +2065,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2038,6 +2114,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -2078,6 +2159,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "openalex",
           "rank": 5
         }
@@ -2121,6 +2207,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -2161,6 +2252,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2188,6 +2284,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2210,6 +2311,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 1
         }
@@ -2236,6 +2342,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2258,6 +2369,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 3
         }
@@ -2284,6 +2400,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2306,6 +2427,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 5
         }
@@ -2332,6 +2458,11 @@
           "query": "second",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2354,6 +2485,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 7
         }
@@ -2383,6 +2519,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -2415,6 +2556,11 @@
       "retrieved": [
         {
           "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 7
         }
@@ -2482,5 +2628,44 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:30:24Z"
+  },
+  "second_production": {
+    "query": "Social Media and Politics designed point causes",
+    "head": "Social Media and Politics",
+    "source": "term",
+    "facet": [
+      "designed",
+      "point",
+      "causes"
+    ],
+    "long_forms": {},
+    "term": "Social Media and Politics",
+    "candidates": [
+      "Media Influence and Politics",
+      "Misinformation and Its Impacts",
+      "Social Media and Politics",
+      "algorithmic curation",
+      "echo chambers",
+      "Facebook",
+      "fake news",
+      "homophily",
+      "ideological echo chambers",
+      "media influence",
+      "network homogeneity",
+      "news consumption",
+      "online news sharing",
+      "online political discourse",
+      "political attitudes",
+      "political disinformation",
+      "political diversity",
+      "public sphere",
+      "research gaps",
+      "rumors",
+      "social mirror",
+      "social network visualization",
+      "Twitter"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:08Z"
   }
 }

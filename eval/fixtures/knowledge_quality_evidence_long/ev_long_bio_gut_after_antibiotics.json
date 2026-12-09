@@ -64,6 +64,16 @@
       "uniprot": "Probiotics and Fermented Foods long course speed",
       "pdb": "Probiotics and Fermented Foods long course speed",
       "europe_pmc": "Probiotics and Fermented Foods long course speed"
+    },
+    "second_production": {
+      "openalex": "prebiotics long course speed",
+      "crossref": "prebiotics long course speed",
+      "arxiv": "prebiotics long course speed",
+      "pubmed": "prebiotics long course speed",
+      "biorxiv": "prebiotics long course speed",
+      "uniprot": "prebiotics long course speed",
+      "pdb": "prebiotics long course speed",
+      "europe_pmc": "prebiotics long course speed"
     }
   },
   "routes": {
@@ -149,6 +159,26 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -191,6 +221,16 @@
       "uniprot": 584.2,
       "pdb": 698.1,
       "europe_pmc": 27375.7
+    },
+    "second_production": {
+      "openalex": 1042.1,
+      "crossref": 3329.5,
+      "arxiv": 557.7,
+      "pubmed": 883.9,
+      "biorxiv": 25791.0,
+      "uniprot": 342.6,
+      "pdb": 926.7,
+      "europe_pmc": 58896.8
     }
   },
   "gold_route_discipline": "biology",
@@ -1971,6 +2011,12 @@
           "query": "standalone",
           "adapter": "europe_pmc",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -2005,6 +2051,12 @@
           "query": "standalone",
           "adapter": "europe_pmc",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2126,6 +2178,12 @@
         },
         {
           "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "europe_pmc",
           "rank": 4,
           "route_added": true
@@ -2811,6 +2869,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -3211,6 +3274,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3243,6 +3311,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3276,6 +3349,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3464,6 +3542,11 @@
           "query": "second",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3953,6 +4036,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3984,6 +4072,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -4015,6 +4108,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -4046,6 +4144,11 @@
           "query": "second",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -4076,6 +4179,12 @@
           "query": "second",
           "adapter": "biorxiv",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "biorxiv",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -4258,6 +4367,12 @@
           "adapter": "europe_pmc",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -4390,6 +4505,854 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Fiber and Prebiotics: Mechanisms and Health Benefits",
+      "snippet": "The health benefits of dietary fiber have long been appreciated. Higher intakes of dietary fiber are linked to less cardiovascular disease and fiber plays a role in gut health, with many effective laxatives actually isolated fiber sources. Higher intakes of fiber are linked to lower body weights. Only polysaccharides were included in dietary fiber originally, but more recent definitions have included oligosaccharides as dietary fiber, not based on their chemical measurement as dietary fiber by the accepted total dietary fiber (TDF) method, but on their physiological effects. Inulin, fructo-oli",
+      "full_text": "The health benefits of dietary fiber have long been appreciated. Higher intakes of dietary fiber are linked to less cardiovascular disease and fiber plays a role in gut health, with many effective laxatives actually isolated fiber sources. Higher intakes of fiber are linked to lower body weights. Only polysaccharides were included in dietary fiber originally, but more recent definitions have included oligosaccharides as dietary fiber, not based on their chemical measurement as dietary fiber by the accepted total dietary fiber (TDF) method, but on their physiological effects. Inulin, fructo-oligosaccharides, and other oligosaccharides are included as fiber in food labels in the US. Additionally, oligosaccharides are the best known \"prebiotics\", \"a selectively fermented ingredient that allows specific changes, both in the composition and/or activity in the gastrointestinal microflora that confers benefits upon host well-bring and health.\" To date, all known and suspected prebiotics are carbohydrate compounds, primarily oligosaccharides, known to resist digestion in the human small intestine and reach the colon where they are fermented by the gut microflora. Studies have provided evidence that inulin and oligofructose (OF), lactulose, and resistant starch (RS) meet all aspects of the definition, including the stimulation of Bifidobacterium, a beneficial bacterial genus. Other isolated carbohydrates and carbohydrate-containing foods, including galactooligosaccharides (GOS), transgalactooligosaccharides (TOS), polydextrose, wheat dextrin, acacia gum, psyllium, banana, whole grain wheat, and whole grain corn also have prebiotic effects.",
+      "url": "https://openalex.org/W2085175109",
+      "_adapter": "openalex",
+      "authors": [
+        "Joanne L. Slavin"
+      ],
+      "venue": "Nutrients",
+      "publication_date": "2013",
+      "doi": "10.3390/nu5041417",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dietary fiber",
+        "prebiotics",
+        "oligosaccharides",
+        "inulin",
+        "fructooligosaccharides",
+        "resistant starch",
+        "lactulose",
+        "Bifidobacterium",
+        "gut microbiota",
+        "cardiovascular disease",
+        "weight management",
+        "total dietary fiber",
+        "galactooligosaccharides",
+        "psyllium",
+        "gum arabic",
+        "whole grains"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards microbial fermentation metabolites as markers for health benefits of prebiotics",
+      "snippet": "Available evidence on the bioactive, nutritional and putative detrimental properties of gut microbial metabolites has been evaluated to support a more integrated view of how prebiotics might affect host health throughout life. The present literature inventory targeted evidence for the physiological and nutritional effects of metabolites, for example, SCFA, the potential toxicity of other metabolites and attempted to determine normal concentration ranges. Furthermore, the biological relevance of more holistic approaches like faecal water toxicity assays and metabolomics and the limitations of f",
+      "full_text": "Available evidence on the bioactive, nutritional and putative detrimental properties of gut microbial metabolites has been evaluated to support a more integrated view of how prebiotics might affect host health throughout life. The present literature inventory targeted evidence for the physiological and nutritional effects of metabolites, for example, SCFA, the potential toxicity of other metabolites and attempted to determine normal concentration ranges. Furthermore, the biological relevance of more holistic approaches like faecal water toxicity assays and metabolomics and the limitations of faecal measurements were addressed. Existing literature indicates that protein fermentation metabolites (phenol, p-cresol, indole, ammonia), typically considered as potentially harmful, occur at concentration ranges in the colon such that no toxic effects are expected either locally or following systemic absorption. The endproducts of saccharolytic fermentation, SCFA, may have effects on colonic health, host physiology, immunity, lipid and protein metabolism and appetite control. However, measuring SCFA concentrations in faeces is insufficient to assess the dynamic processes of their nutrikinetics. Existing literature on the usefulness of faecal water toxicity measures as indicators of cancer risk seems limited. In conclusion, at present there is insufficient evidence to use changes in faecal bacterial metabolite concentrations as markers of prebiotic effectiveness. Integration of results from metabolomics and metagenomics holds promise for understanding the health implications of prebiotic microbiome modulation but adequate tools for data integration and interpretation are currently lacking. Similarly, studies measuring metabolite fluxes in different body compartments to provide a more accurate picture of their nutrikinetics are needed.",
+      "url": "https://openalex.org/W2126018988",
+      "_adapter": "openalex",
+      "authors": [
+        "Kristin Verbeke",
+        "Alan R. Boobis",
+        "Alessandro M. Chiodini",
+        "Christine Ann Edwards",
+        "Anne E. Franck",
+        "Michiel Kleerebezem",
+        "Arjen Nauta",
+        "Jeroen Raes",
+        "Eric A.F. van Tol",
+        "Kieran Michael Tuohy"
+      ],
+      "venue": "Nutrition Research Reviews",
+      "publication_date": "2015",
+      "doi": "10.1017/s0954422415000037",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prebiotics",
+        "gut microbiota metabolites",
+        "short-chain fatty acids",
+        "p-cresol",
+        "indole",
+        "phenols",
+        "ammonia",
+        "cancer risk",
+        "metabolomics",
+        "metagenomics",
+        "colonic health",
+        "host immunity",
+        "metabolite toxicity",
+        "Gut microbiota and health",
+        "Microbial Metabolites in Food Biotechnology",
+        "Probiotics and Fermented Foods"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prebiotic inulin-type fructans induce specific changes in the human gut microbiota",
+      "snippet": "OBJECTIVE: Contrary to the long-standing prerequisite of inducing selective (ie, bifidogenic) effects, recent findings suggest that prebiotic interventions lead to ecosystem-wide microbiota shifts. Yet, a comprehensive characterisation of this process is still lacking. Here, we apply 16S rDNA microbiota profiling and matching (gas chromatography mass spectrometry) metabolomics to assess the consequences of inulin fermentation both on the composition of the colon bacterial ecosystem and faecal metabolites profiles. DESIGN: Faecal samples collected during a double-blind, randomised, cross-over i",
+      "full_text": "OBJECTIVE: Contrary to the long-standing prerequisite of inducing selective (ie, bifidogenic) effects, recent findings suggest that prebiotic interventions lead to ecosystem-wide microbiota shifts. Yet, a comprehensive characterisation of this process is still lacking. Here, we apply 16S rDNA microbiota profiling and matching (gas chromatography mass spectrometry) metabolomics to assess the consequences of inulin fermentation both on the composition of the colon bacterial ecosystem and faecal metabolites profiles. DESIGN: Faecal samples collected during a double-blind, randomised, cross-over intervention study set up to assess the effect of inulin consumption on stool frequency in healthy adults with mild constipation were analysed. Faecal microbiota composition and metabolite profiles were linked to the study's clinical outcome as well as to quality-of-life measurements recorded. RESULTS: While faecal metabolite profiles were not significantly altered by inulin consumption, our analyses did detect a modest effect on global microbiota composition and specific inulin-induced changes in relative abundances of Anaerostipes, Bilophila and Bifidobacterium were identified. The observed decrease in Bilophila abundances following inulin consumption was associated with both softer stools and a favourable change in constipation-specific quality-of-life measures. CONCLUSIONS: Ecosystem-wide analysis of the effect of a dietary intervention with prebiotic inulin-type fructans on the colon microbiota revealed that this effect is specifically associated with three genera, one of which (Bilophila) representing a promising novel target for mechanistic research. TRIAL REGISTRATION NUMBER: NCT02548247.",
+      "url": "https://openalex.org/W2588769605",
+      "_adapter": "openalex",
+      "authors": [
+        "Doris Vandeputte",
+        "Gwen Falony",
+        "Sara Vieira‐Silva",
+        "Jun Wang",
+        "Manuela Sailer",
+        "Stephan Theis",
+        "Kristin Verbeke",
+        "Jeroen Raes"
+      ],
+      "venue": "Gut",
+      "publication_date": "2017",
+      "doi": "10.1136/gutjnl-2016-313271",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "inulin-type fructans",
+        "prebiotics",
+        "gut microbiota",
+        "fecal metabolites",
+        "constipation",
+        "stool frequency",
+        "Anaerostipes",
+        "Bilophila",
+        "Bifidobacterium",
+        "quality of life",
+        "dietary intervention",
+        "Microbial Metabolites in Food Biotechnology",
+        "Gut microbiota and health",
+        "Gastrointestinal motility and disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of a Prebiotic Formulation on Frailty Syndrome: A Randomized, Double-Blind Clinical Trial",
+      "snippet": "Aging can result in major changes in the composition and metabolic activities of bacterial populations in the gastrointestinal system and result in impaired function of the immune system. We assessed the efficacy of prebiotic Darmocare Pre(®) (Bonusan Besloten Vennootschap (BV), Numansdorp, The Netherlands) to evaluate whether the regular intake of this product can improve frailty criteria, functional status and response of the immune system in elderly people affected by the frailty syndrome. The study was a placebo-controlled, randomized, double blind design in sixty older participants aged 6",
+      "full_text": "Aging can result in major changes in the composition and metabolic activities of bacterial populations in the gastrointestinal system and result in impaired function of the immune system. We assessed the efficacy of prebiotic Darmocare Pre(®) (Bonusan Besloten Vennootschap (BV), Numansdorp, The Netherlands) to evaluate whether the regular intake of this product can improve frailty criteria, functional status and response of the immune system in elderly people affected by the frailty syndrome. The study was a placebo-controlled, randomized, double blind design in sixty older participants aged 65 and over. The prebiotic product was composed of a mixture of inulin plus fructooligosaccharides and was compared with placebo (maltodextrin). Participants were randomized to a parallel group intervention of 13 weeks' duration with a daily intake of Darmocare Pre(®) or placebo. Either prebiotic or placebo were administered after breakfast (between 9-10 a.m.) dissolved in a glass of water carefully stirred just before drinking. The primary outcome was to study the effect on frailty syndrome. The secondary outcomes were effect on functional and cognitive behavior and sleep quality. Moreover, we evaluated whether prebiotic administration alters blood parameters (haemogram and biochemical analysis). The overall rate of frailty was not significantly modified by Darmocare Pre(®) administration. Nevertheless, prebiotic administration compared with placebo significantly improved two frailty criteria, e.g., exhaustion and handgrip strength (p < 0.01 and p < 0.05, respectively). No significant effects were observed in functional and cognitive behavior or sleep quality. The use of novel therapeutic approaches influencing the gut microbiota-muscle-brain axis could be considered for treatment of the frailty syndrome.",
+      "url": "https://openalex.org/W2444248993",
+      "_adapter": "openalex",
+      "authors": [
+        "Cristina Buigues",
+        "Julio Fernández Garrido",
+        "Leo Pruimboom",
+        "A.J. Hoogland",
+        "Rut Navarro-Martínez",
+        "Mary Martínez-Martínez",
+        "Yolanda Verdejo",
+        "Mari Carmen Mascarós",
+        "Carlos Peris",
+        "Omar Cauli"
+      ],
+      "venue": "International Journal of Molecular Sciences",
+      "publication_date": "2016",
+      "doi": "10.3390/ijms17060932",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "frailty",
+        "prebiotics",
+        "inulin",
+        "fructooligosaccharides",
+        "older adults",
+        "grip strength",
+        "exhaustion",
+        "functional status",
+        "cognitive behavior",
+        "sleep quality",
+        "gut microbiota",
+        "immune response",
+        "Microbial Metabolites in Food Biotechnology",
+        "Frailty in Older Adults",
+        "Nutrition and Health in Aging"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A robotic prebiotic chemist probes long term reactions of complexifying mixtures",
+      "snippet": "To experimentally test hypotheses about the emergence of living systems from abiotic chemistry, researchers need to be able to run intelligent, automated, and long-term experiments to explore chemical space. Here we report a robotic prebiotic chemist equipped with an automatic sensor system designed for long-term chemical experiments exploring unconstrained multicomponent reactions, which can run autonomously over long periods. The system collects mass spectrometry data from over 10 experiments, with 60 to 150 algorithmically controlled cycles per experiment, running continuously for over 4 we",
+      "full_text": "To experimentally test hypotheses about the emergence of living systems from abiotic chemistry, researchers need to be able to run intelligent, automated, and long-term experiments to explore chemical space. Here we report a robotic prebiotic chemist equipped with an automatic sensor system designed for long-term chemical experiments exploring unconstrained multicomponent reactions, which can run autonomously over long periods. The system collects mass spectrometry data from over 10 experiments, with 60 to 150 algorithmically controlled cycles per experiment, running continuously for over 4 weeks. We show that the robot can discover the production of high complexity molecules from simple precursors, as well as deal with the vast amount of data produced by a recursive and unconstrained experiment. This approach represents what we believe to be a necessary step towards the design of new types of Origin of Life experiments that allow testable hypotheses for the emergence of life from prebiotic chemistry.",
+      "url": "https://openalex.org/W3170827528",
+      "_adapter": "openalex",
+      "authors": [
+        "Silke Asche",
+        "Geoffrey J. T. Cooper",
+        "Graham Keenan",
+        "Cole Mathis",
+        "Leroy Cronin"
+      ],
+      "venue": "Nature Communications",
+      "publication_date": "2021",
+      "doi": "10.1038/s41467-021-23828-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "origin of life",
+        "prebiotic chemistry",
+        "multicomponent reactions",
+        "automated chemical synthesis",
+        "autonomous experimentation",
+        "chemical space exploration",
+        "Origins and Evolution of Life",
+        "Space Science and Extraterrestrial Life",
+        "Various Chemistry Research Topics"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Applying probiotics and prebiotics in new delivery formats – is the clinical evidence transferable?",
+      "snippet": "There is substantial demand for gut health products incorporating probiotics and prebiotics. They are being delivered as ingredients in an increasing range of different product formulations. While new delivery matrices are assessed for their potential impact on cell viability and prebiotic degradation, it is unknown whether they should be expected to independently alter the clinical effect of a given probiotic and prebiotic. We provide an overview of preclinical and clinical data to examine the degree to which probiotic and prebiotic efficacy may be altered by processing and incorporation into",
+      "full_text": "There is substantial demand for gut health products incorporating probiotics and prebiotics. They are being delivered as ingredients in an increasing range of different product formulations. While new delivery matrices are assessed for their potential impact on cell viability and prebiotic degradation, it is unknown whether they should be expected to independently alter the clinical effect of a given probiotic and prebiotic. We provide an overview of preclinical and clinical data to examine the degree to which probiotic and prebiotic efficacy may be altered by processing and incorporation into various delivery matrices. We also consider the impact of inter-individual host factors on product efficacy. We further review regulatory positions across the globe on substantiation of prebiotic and probiotic efficacy in the final product format. In vitro data suggest that the delivery matrix may interact with prebiotic and probiotic functions via various physicochemical interactions with molecular and cellular structures and changes in cellular expression. However, direct evidence to suggest these changes have a significant in vivo impact is very limited. Indeed, meta-analyses suggest a robustness of effect across delivery matrices. Regulatory expectations vary among regions, but scope typically exists for adequate scientific justification to translate probiotic or prebiotic evidence across product formats. Early evidence suggests host factors such as diet, health and microbiome status are likely to play an important role in an individual's response to a given probiotic and prebiotic.",
+      "url": "https://openalex.org/W3153293798",
+      "_adapter": "openalex",
+      "authors": [
+        "Marla Cunningham",
+        "Gabriel Vinderola",
+        "Dimitris Charalampopoulos",
+        "Sarah Lebeer",
+        "Mary Ellen Sanders",
+        "Roberta Grimaldi"
+      ],
+      "venue": "Trends in Food Science & Technology",
+      "publication_date": "2021",
+      "doi": "10.1016/j.tifs.2021.04.009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "prebiotics",
+        "probiotic efficacy",
+        "functional food ingredients",
+        "host factors",
+        "gut microbiota",
+        "in vitro to in vivo translation",
+        "probiotic viability",
+        "Probiotics and Fermented Foods",
+        "Microbial Metabolites in Food Biotechnology",
+        "Infant Nutrition and Health"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Speed and uniformity of sugar beet seed germination determined by automated image capture and time course analysis",
+      "snippet": "Speed and uniformity of sugar beet seed germination determined by automated image capture and time course analysis",
+      "full_text": null,
+      "url": "https://doi.org/10.5274/assbt.2011.100",
+      "_adapter": "crossref",
+      "authors": [
+        "Jordan Long",
+        "Heather Webb",
+        "Stephen Harper"
+      ],
+      "venue": "Proceedings of 36th Biennial Meeting",
+      "publication_date": "2011",
+      "doi": "10.5274/assbt.2011.100",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Genealogy Speed Dial",
+      "snippet": "Genealogy Speed Dial",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9798400632952.ch-003",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Crash Course in Genealogy",
+      "publication_date": "2011",
+      "doi": "10.5040/9798400632952.ch-003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reading speed improvement in a speed reading course and its effect on language memory span",
+      "snippet": "Several studies have shown positive effects of a speed reading course on students' reading speed improvement (Chung &amp; Nation, 2006; Macalister, 2008, 2010). Yet, little research has aimed to see if the speed increase transfers to other types of reading and if it has any effects on other language skills. This study set out to answer these questions and examine the relationships between EFL reading speed, reading comprehension, and memory span by looking at the comprehension scores and language memory span results. It was found that the reading speed improvement in the speed reading course t",
+      "full_text": "Several studies have shown positive effects of a speed reading course on students' reading speed improvement (Chung &amp; Nation, 2006; Macalister, 2008, 2010). Yet, little research has aimed to see if the speed increase transfers to other types of reading and if it has any effects on other language skills. This study set out to answer these questions and examine the relationships between EFL reading speed, reading comprehension, and memory span by looking at the comprehension scores and language memory span results. It was found that the reading speed improvement in the speed reading course transferred to other types of reading and did not necessarily negatively affect comprehension. The results demonstrated that the treatment groups considerably expanded their memory span (p&lt;.05). Strong relationships between speed increases in the speed reading course, speed improvement in other types of reading and memory span development were also found. © Centre for Language Studies National University of Singapore.",
+      "url": "https://doi.org/10.26686/wgtn.12543422.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "TNY Tran",
+        "Paul Nation"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.26686/wgtn.12543422.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Differences in swimming speed on short course and long course for female and male breaststroke swimmers: A comparison of swimmers at national and international level",
+      "snippet": "Differences in swimming speed on short course and long course for female and male breaststroke swimmers: A comparison of swimmers at national and international level",
+      "full_text": null,
+      "url": "https://doi.org/10.13172/2053-2040-1-2-910",
+      "_adapter": "crossref",
+      "authors": [
+        "P Koch-Ziegenbein",
+        "B Knechtle",
+        "CA R�st",
+        "T Rosemann",
+        "R Lepers"
+      ],
+      "venue": "OA Sports Medicine",
+      "publication_date": "2013",
+      "doi": "10.13172/2053-2040-1-2-910",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reading speed improvement in a speed reading course and its effect on language memory span",
+      "snippet": "Several studies have shown positive effects of a speed reading course on students' reading speed improvement (Chung &amp; Nation, 2006; Macalister, 2008, 2010). Yet, little research has aimed to see if the speed increase transfers to other types of reading and if it has any effects on other language skills. This study set out to answer these questions and examine the relationships between EFL reading speed, reading comprehension, and memory span by looking at the comprehension scores and language memory span results. It was found that the reading speed improvement in the speed reading course t",
+      "full_text": "Several studies have shown positive effects of a speed reading course on students' reading speed improvement (Chung &amp; Nation, 2006; Macalister, 2008, 2010). Yet, little research has aimed to see if the speed increase transfers to other types of reading and if it has any effects on other language skills. This study set out to answer these questions and examine the relationships between EFL reading speed, reading comprehension, and memory span by looking at the comprehension scores and language memory span results. It was found that the reading speed improvement in the speed reading course transferred to other types of reading and did not necessarily negatively affect comprehension. The results demonstrated that the treatment groups considerably expanded their memory span (p&lt;.05). Strong relationships between speed increases in the speed reading course, speed improvement in other types of reading and memory span development were also found. © Centre for Language Studies National University of Singapore.",
+      "url": "https://doi.org/10.26686/wgtn.12543422",
+      "_adapter": "crossref",
+      "authors": [
+        "TNY Tran",
+        "Paul Nation"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.26686/wgtn.12543422",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of a speed reading course",
+      "snippet": "No description supplied",
+      "full_text": "No description supplied",
+      "url": "https://doi.org/10.26686/wgtn.12552209",
+      "_adapter": "crossref",
+      "authors": [
+        "T Chung",
+        "Paul Nation"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.26686/wgtn.12552209",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of a speed reading course",
+      "snippet": "No description supplied",
+      "full_text": "No description supplied",
+      "url": "https://doi.org/10.26686/wgtn.12552209.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "T Chung",
+        "Paul Nation"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.26686/wgtn.12552209.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inulin-Type Fructans as Prebiotics",
+      "snippet": "Inulin-Type Fructans as Prebiotics",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/9780470023150.ch3",
+      "_adapter": "crossref",
+      "authors": [
+        "Jan Van Loo"
+      ],
+      "venue": "Prebiotics: Development &amp; Application",
+      "publication_date": "2012",
+      "doi": "10.1002/9780470023150.ch3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CFIR: Fast and Effective Long-Text To Image Retrieval for Large Corpora",
+      "snippet": "Text-to-image retrieval aims to find the relevant images based on a text query, which is important in various use-cases, such as digital libraries, e-commerce, and multimedia databases. Although Multimodal Large Language Models (MLLMs) demonstrate state-of-the-art performance, they exhibit limitations in handling large-scale, diverse, and ambiguous real-world needs of retrieval, due to the computation cost and the injective embeddings they produce. This paper presents a two-stage Coarse-to-Fine Index-shared Retrieval (CFIR) framework, designed for fast and effective large-scale long-text to im",
+      "full_text": "Text-to-image retrieval aims to find the relevant images based on a text query, which is important in various use-cases, such as digital libraries, e-commerce, and multimedia databases. Although Multimodal Large Language Models (MLLMs) demonstrate state-of-the-art performance, they exhibit limitations in handling large-scale, diverse, and ambiguous real-world needs of retrieval, due to the computation cost and the injective embeddings they produce. This paper presents a two-stage Coarse-to-Fine Index-shared Retrieval (CFIR) framework, designed for fast and effective large-scale long-text to image retrieval. The first stage, Entity-based Ranking (ER), adapts to long-text query ambiguity by employing a multiple-queries-to-multiple-targets paradigm, facilitating candidate filtering for the next stage. The second stage, Summary-based Re-ranking (SR), refines these rankings using summarized queries. We also propose a specialized Decoupling-BEiT-3 encoder, optimized for handling ambiguous user needs and both stages, which also enhances computational efficiency through vector-based similarity inference. Evaluation on the AToMiC dataset reveals that CFIR surpasses existing MLLMs by up to 11.06% in Recall@1000, while reducing training and retrieval times by 68.75% and 99.79%, respectively. We will release our code to facilitate future research at https://github.com/longkukuhi/CFIR.",
+      "url": "https://arxiv.org/abs/2402.15276v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zijun Long",
+        "Xuri Ge",
+        "Richard Mccreadie",
+        "Joemon Jose"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.15276v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "From Catalysis of Evolution to Evolution of Catalysis.",
+      "snippet": "The mystery of the origins of life is one of the most difficult yet intriguing challenges to which humanity has grappled. How did biopolymers emerge in the absence of enzymes (evolved biocatalysts), and how did long-lasting chemical evolution find a path to the highly selective complex biology that we observe today? In this paper, we discuss a chemical framework that explores the very roots of catalysis, demonstrating how standard catalytic activity based on chemical and physical principles can evolve into complex machineries. We provide several examples of how prebiotic catalysis by small mol",
+      "full_text": "The mystery of the origins of life is one of the most difficult yet intriguing challenges to which humanity has grappled. How did biopolymers emerge in the absence of enzymes (evolved biocatalysts), and how did long-lasting chemical evolution find a path to the highly selective complex biology that we observe today? In this paper, we discuss a chemical framework that explores the very roots of catalysis, demonstrating how standard catalytic activity based on chemical and physical principles can evolve into complex machineries. We provide several examples of how prebiotic catalysis by small molecules can be exploited to facilitate polymerization, which in biology has transformed the nature of catalysis. Thus, catalysis evolved, and evolution was catalyzed, during the transformation of prebiotic chemistry to biochemistry. Traditionally, a catalyst is defined as a substance that (i) speeds up a chemical reaction by lowering activation energy through different chemical mechanisms and (ii) is not consumed during the course of the reaction. However, considering prebiotic chemistry, which involved a highly diverse chemical space (i.e., high number of potential reactants and products) and constantly changing environment that lacked highly sophisticated catalytic machinery, we stress here that a more primitive, broader definition should be considered. Here, we consider a catalyst as any chemical species that lowers activation energy. We further discuss various demonstrations of how simple prebiotic molecules such as hydroxy acids and mercaptoacids promote the formation of peptide bonds via energetically favored exchange reactions. Even though the small molecules are partially regenerated and partially retained within the resulting oligomers, these prebiotic catalysts fulfill their primary role. Catalysis by metal ions and in complex chemical mixtures is also highlighted. We underline how chemical evolution is primarily dictated by kinetics rather than thermodynamics and demonstrate a novel concept to support this notion. Moreover, we propose a new perspective on the role of water in prebiotic catalysis. The role of water as simply a \"medium\" obscures its importance as an active participant in the chemistry of life, specifically as a very efficient catalyst and as a participant in many chemical transformations. Here we highlight the unusual contribution of water to increasing complexification over the course of chemical evolution. We discuss possible pathways by which prebiotic catalysis promoted chemical selection and complexification. Taken together, this Account draws a connection line between prebiotic catalysis and contemporary biocatalysis and demonstrates that the fundamental elements of chemical catalysis are embedded within today's biocatalysts. This Account illustrates how the evolution of catalysis was intertwined with chemical evolution from the very beginning.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39373892/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Edri, Rotem",
+        "Williams, Loren Dean",
+        "Frenkel-Pinter, Moran"
+      ],
+      "venue": "Accounts of chemical research",
+      "publication_date": "2024-Nov",
+      "doi": "10.1021/acs.accounts.4c00196",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "39373892",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Catalysis",
+        "Evolution, Chemical",
+        "Origin of Life"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Innate Immunity in Cardiovascular Diseases – Identification of Novel Molecular Players and Targets",
+      "snippet": "During the past few years unexpected developments have driven studies in the field of clinical immunology. One driver of immense impact was the outbreak of a pandemic caused by the novel virus SARS-CoV-2. Excellent recent reviews address diverse aspects of immunological re-search into cardiovascular diseases. Here, we specifically focus on selected studies taking ad-vantage of advanced state-of-the-art molecular genetic methods ranging from genome-wide epi/transcriptome mapping and variant scanning to optogenetics and chemogenetics. First, we discuss emerging clinical relevance of advanced dia",
+      "full_text": "During the past few years unexpected developments have driven studies in the field of clinical immunology. One driver of immense impact was the outbreak of a pandemic caused by the novel virus SARS-CoV-2. Excellent recent reviews address diverse aspects of immunological re-search into cardiovascular diseases. Here, we specifically focus on selected studies taking ad-vantage of advanced state-of-the-art molecular genetic methods ranging from genome-wide epi/transcriptome mapping and variant scanning to optogenetics and chemogenetics. First, we discuss emerging clinical relevance of advanced diagnostics for cardiovascular diseases - includ-ing those associated with COVID-19 - with a focus on the role of inflammation in cardiomyopa-thies and arrhythmias. Second, we consider newly identified immunological interactions at or-gan and systems level which affect cardiovascular pathogenesis. Thus, studies into immune in-fluences arising from the intestinal system are moving towards therapeutic exploitation. Fur-ther, powerful new research tools have enabled novel insight into brain &ndash; immune system inter-actions at unprecedented resolution. This latter line of investigation emphasizes the strength of influence of emotional stress - acting through defined brain regions - upon viral and cardiovas-cular disorders. Several challenges need to be overcome before the full impact of these far-reaching new findings will hit the clinical arena.",
+      "url": "https://doi.org/10.20944/preprints202209.0487.v2",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Poller W",
+        "Heidecker B",
+        "Ammirati E",
+        "Kuss AW",
+        "Tzvetkova A",
+        "Poller WC",
+        "Skurk C",
+        "Haghikia A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2022-11-01",
+      "doi": "10.20944/preprints202209.0487.v2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "biorxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Early life milk diets shape infant gut microbiota: evidence of microbial plasticity in response to breast and formula milk",
+      "snippet": "In early life, diet plays a key role in shaping the infant microbiota, yet the impact of breast milk and formula on microbial ecosystems at different stages of infant development remains poorly understood. Here, we performed static batch culture experiments using infant faecal samples at ages 1, 12 and 18 months of age, supplemented with either breast milk or formula for 48 hours. We further removed small metabolites (e.g. small carbohydrates, proteins and lipids) from breast and formula milk through dialysis and also added this to the static batch cultures with faecal samples from each infant",
+      "full_text": "In early life, diet plays a key role in shaping the infant microbiota, yet the impact of breast milk and formula on microbial ecosystems at different stages of infant development remains poorly understood. Here, we performed static batch culture experiments using infant faecal samples at ages 1, 12 and 18 months of age, supplemented with either breast milk or formula for 48 hours. We further removed small metabolites (e.g. small carbohydrates, proteins and lipids) from breast and formula milk through dialysis and also added this to the static batch cultures with faecal samples from each infant. Our results show that the one-month-old faecal microbiota exhibited the greatest sensitivity to dietary intervention, with significant changes in microbial composition, metabolites and lipids, particularly in response to formula supplementation. In contrast, the microbiota at 12 months displayed increased stability, while the 18-month-old infant samples were the most resilient to different dietary supplementation. We also observed that triglyceride (TG46:1) was produced in the youngest infant samples but consumed by the older infant microbiota, suggesting a shift in metabolic interactions as the gut microbiota diversifies with age. Metabolite profiles linked to KEGG pathways further indicated the older infants diverse microbiotas had greater functional capacity in comparison to the one-month-old infant, particularly in response to breast milk. Fewer overall metabolic pathways were affected when the infant samples were grown in formula. Collectively, our data underscores the importance of early life diet in shaping microbiota profiles, with more stable microbial ‘dynamics’ in more mature gut ecosystems, in response to dietary changes which are also associated with downstream functional (i.e. metabolite/lipid) readouts. Notably, the removal of small metabolites from breast milk by dialysis highlighted the potential role of milk lipids in promoting growth of foundational microbiota members like  Bifidobacterium . Our data, along with further studies, are required to probe the mechanisms by which specific nutrients, particularly lipids, modulate microbial composition and support infant health during the first 2 years of life.",
+      "url": "https://doi.org/10.1101/2024.09.22.614312",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Lawson MA",
+        "Dalby M",
+        "Caim S",
+        "Richardson L",
+        "Koulman A",
+        "Kiu R",
+        "LeGall G",
+        "Hall LJ"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-09-22",
+      "doi": "10.1101/2024.09.22.614312",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "biorxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Vancomycin-resistant enterococci colonise the antibiotic-treated intestine by occupying overlapping but distinct nutrient- and metabolite-defined intestinal niches",
+      "snippet": "<h4>ABSTRACT</h4>  Antibiotic treatment significantly disrupts the gut microbiome and promotes vancomycin-resistant enterococci (VRE) intestinal colonisation. These disruptions cause the intestine to act as a reservoir for VRE that seed difficult-to-treat infections. Patients would benefit from new treatments that prevent or treat VRE intestinal colonisation. However, the factors that drive VRE growth in the gut are poorly understood. We demonstrated that multiple antibiotics that promote VRE intestinal colonisation increased the concentration of a wide range of nutrients and decreased the con",
+      "full_text": "<h4>ABSTRACT</h4>  Antibiotic treatment significantly disrupts the gut microbiome and promotes vancomycin-resistant enterococci (VRE) intestinal colonisation. These disruptions cause the intestine to act as a reservoir for VRE that seed difficult-to-treat infections. Patients would benefit from new treatments that prevent or treat VRE intestinal colonisation. However, the factors that drive VRE growth in the gut are poorly understood. We demonstrated that multiple antibiotics that promote VRE intestinal colonisation increased the concentration of a wide range of nutrients and decreased the concentration of a wide range of microbial metabolites. We found significant but incomplete suppression of VRE growth by individual short chain fatty acids that were decreased in antibiotic-treated faecal microbiomes. However, we showed that mixtures of short chain fatty acids provided complete or near complete suppression of VRE growth. We also showed that VRE could use most nutrients increased in antibiotic-treated faecal microbiomes as carbon or nitrogen sources to support their growth.  Enterococcus faecium and  Enterococcus faecalis had some common and some distinct preferences for use of specific nutrients that were enriched in antibiotic-treated faecal microbiomes. Finally, we showed that  E. faecium and  E. faecalis occupied overlapping but distinct nutrient-defined intestinal niches that promoted high growth when cultured with each other and when cultured with carbapenem-resistant  Enterobacteriaceae (another group of multidrug-resistant pathogens). Our results demonstrated that VRE occupy distinct intestinal niches in the antibiotic-treated intestine, defined by their abilities to utilise specific enriched nutrients and their abilities to grow with reduced concentrations of inhibitory microbial metabolites.",
+      "url": "https://doi.org/10.1101/2024.12.12.628149",
+      "_adapter": "biorxiv",
+      "authors": [
+        "King OG",
+        "Yip AYG",
+        "Horrocks V",
+        "Blanco JM",
+        "Marchesi JR",
+        "Mullish BH",
+        "Clarke TB",
+        "McDonald JAK"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-12-12",
+      "doi": "10.1101/2024.12.12.628149",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "biorxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Prebiotics in sport and exercise: current evidence, practical applications, and methodological considerations.",
+      "snippet": "<h4>Background</h4>Prebiotics are selectively utilized by the host microbiota and can confer health and/or performance benefits, in part through increasing the abundance of beneficial gut microorganisms and their metabolites. While several studies have shown promising initial findings, high-quality scientific evidence examining the effects of prebiotics on athlete performance, health and wellbeing remains limited.<h4>Methods</h4>This narrative review summarizes the current available evidence on prebiotic intake in athletic populations, including effects on gastrointestinal structure and functi",
+      "full_text": "<h4>Background</h4>Prebiotics are selectively utilized by the host microbiota and can confer health and/or performance benefits, in part through increasing the abundance of beneficial gut microorganisms and their metabolites. While several studies have shown promising initial findings, high-quality scientific evidence examining the effects of prebiotics on athlete performance, health and wellbeing remains limited.<h4>Methods</h4>This narrative review summarizes the current available evidence on prebiotic intake in athletic populations, including effects on gastrointestinal structure and function, immune responses, recovery, sleep, wellness, mood and exercise performance. In areas where there is limited evidence in athletic cohorts, but a physiological rationale for a benefit, findings from sedentary and/or clinical populations are evaluated, and the potential relevance of these findings to athletes are discussed. Finally, considerations for practitioners around the use of prebiotics with athletes are provided, and recommendations for designing future prebiotic-based research are explored.<h4>Results</h4>Despite the limited existing literature around prebiotic use in athletes, there are several studies that indicate their potential to improve gut barrier integrity and reduce the incidence/severity of gastrointestinal symptoms. Data also indicates that prebiotics can increase salivary Immunoglobulin A secretion rate and reduce the duration and/or severity of upper respiratory symptoms in trained individuals. Other areas with emerging evidence that warrant further investigation in athletic populations include prebiotics' ability to support exercise adaptation and recovery, promote sleep improvements and enhance mood and cognitive function. The interpretation of current studies is limited by the lack of gut microbiome and metabolome measures and the absence of robust performance measures following a period of prebiotic supplementation. Well-controlled, adequately powered studies incorporating these outcomes are needed to determine the contexts in which prebiotic intake can meaningfully improve health and performance metrics, and to elucidate the underlying physiological mechanisms of any beneficial effects.<h4>Conclusion</h4>Prebiotic intake represents a promising intervention to attenuate exercise-induced disturbances to the intestinal epithelium, reduce exercise-associated gastrointestinal symptoms, and lower the duration/severity of upper respiratory symptoms in athletes. Future studies should prioritize high-quality performance assessments, alongside comprehensive microbiome and metabolome profiling, to elucidate mechanistic effects. Areas with limited current evidence such as recovery, sleep, mood, cognitive function, bone health and nutrient absorption in athlete cohorts should also be further explored.",
+      "url": "https://doi.org/10.1080/15502783.2026.2748763",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Sage SA",
+        "Abbott SJ",
+        "Korczak R",
+        "Williams NC"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-19",
+      "doi": "10.1080/15502783.2026.2748763",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42895709",
+      "subject_terms": [
+        "Exercise",
+        "Microbiota",
+        "Performance",
+        "Prebiotics",
+        "Sport",
+        "Microbiome",
+        "Gastrointestinal Tract",
+        "Humans",
+        "Affect",
+        "Sleep",
+        "Sports",
+        "Athletic Performance",
+        "Athletes",
+        "Sports Nutritional Physiological Phenomena",
+        "Gastrointestinal Microbiome",
+        "Post-Exercise Recovery"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of probiotic, prebiotic, and synbiotic supplementation on the gut microbiome in older adults with sarcopenia, obesity, and sarcopenic obesity.",
+      "snippet": "Gut microbiome plays an important role in several metabolic, immune, and inflammatory pathways; however, there is limited evidence for its role in body composition and musculoskeletal health. Sarcopenia, defined as a loss of skeletal muscle mass and function, and obesity, can co-exist in a condition known as sarcopenic obesity. This condition is highly prevalent among older adults, hence increasing the risk of negative health implications such as metabolic dysfunction, chronic inflammation, reduced physical performance, and poor quality of life. These age-related conditions are closely associa",
+      "full_text": "Gut microbiome plays an important role in several metabolic, immune, and inflammatory pathways; however, there is limited evidence for its role in body composition and musculoskeletal health. Sarcopenia, defined as a loss of skeletal muscle mass and function, and obesity, can co-exist in a condition known as sarcopenic obesity. This condition is highly prevalent among older adults, hence increasing the risk of negative health implications such as metabolic dysfunction, chronic inflammation, reduced physical performance, and poor quality of life. These age-related conditions are closely associated with alterations to the gut microbiome, including microbial profiles and a reduction in beneficial metabolites such as short-chain fatty acids (SCFAs). Probiotic, prebiotic, and synbiotic interventions are therefore emerging as promising strategies to improve the gut microbiome by enhancing microbial diversity and restoring microbial communities. This review utilizes current evidence on the impact of these interventions on gut microbiota composition, inflammatory and metabolic biomarkers, body composition, and functional outcomes in older adults with sarcopenia, obesity, and sarcopenic obesity. Probiotics, containing live beneficial microorganisms, have shown potential in enhancing SCFA production, reducing inflammation, and improving insulin sensitivity. Prebiotics are non-digestible fibers that selectively activate the growth of beneficial gut bacteria, further supporting gut health by proliferating the growth of SCFA-producing bacteria. Synbiotics, a combination of probiotics and prebiotics, provide a synergistic approach to gut health, accounting for the microbial composition and functional capability. Recent studies have demonstrated that probiotics, prebiotics, and synbiotics may reduce inflammation and improve muscle mass and strength among older adults with sarcopenia, obesity, and sarcopenic obesity. These interventions have the potential in mitigating obesity-related metabolic dysfunction and inflammation, particularly in individuals with sarcopenic obesity. Although, preclinical studies in mice exhibit beneficial effects, clinical studies in older adults remain limited, with heterogeneity of study design, intervention types, and outcome measures. This review highlights the need for robust, well-designed clinical trials to understand the mechanistic and molecular pathways through which probiotic, prebiotic, and synbiotic supplementation may modulate the gut microbiome and improve musculoskeletal health among older adults. These interventions may provide innovative, non-invasive therapeutic strategies for managing sarcopenia, obesity, and sarcopenic obesity, ultimately contributing to healthier aging and improved quality of life of older adults. This review also underscores the potential of microbiome-targeted interventions for aging populations, highlighting the need for further research.",
+      "url": "https://doi.org/10.1007/s00198-025-07801-w",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Gandham A",
+        "Prokopidis K",
+        "Glavas C",
+        "Scott D",
+        "Lorentzon M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-08",
+      "doi": "10.1007/s00198-025-07801-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41507594",
+      "subject_terms": [
+        "Sarcopenia",
+        "Microbiome",
+        "Sarcopenic Obesity",
+        "Gut Health",
+        "Humans",
+        "Obesity",
+        "Dietary Supplements",
+        "Probiotics",
+        "Aged",
+        "Prebiotics",
+        "Synbiotics",
+        "Gastrointestinal Microbiome"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microbiome-based nutrition and the gut-muscle axis: emerging perspectives for athletic performance and recovery.",
+      "snippet": "The gut microbiota has emerged as a significant regulator of exercise adaptation, recovery, and skeletal-muscle function, giving rise to the idea of the gut-muscle axis as a potential target in sports nutrition. This review summarizes current data on how microbiome-targeted nutritional approaches, such as probiotics, prebiotics, synbiotics, post-biotics, and polyphenol-rich dietary interventions, effect physiological processes related to athletic performance. Human research suggests that certain therapies may enhance endurance capacity, recuperation, gastrointestinal health, immunological func",
+      "full_text": "The gut microbiota has emerged as a significant regulator of exercise adaptation, recovery, and skeletal-muscle function, giving rise to the idea of the gut-muscle axis as a potential target in sports nutrition. This review summarizes current data on how microbiome-targeted nutritional approaches, such as probiotics, prebiotics, synbiotics, post-biotics, and polyphenol-rich dietary interventions, effect physiological processes related to athletic performance. Human research suggests that certain therapies may enhance endurance capacity, recuperation, gastrointestinal health, immunological function, and body composition, however, these advantages are typically strain-, formulation-, and population-specific. Further experimental evidence indicates that microbial metabolites, especially urolithins and short-chain fatty acids, may control anabolic signaling, inflammatory responses, mitochondrial function, and redox balance via pathways involving AMPK, PGC-1α, and associated molecular networks. However, there is still no direct validation of these pathways in human athletes, and the majority of mechanistic information comes from cellular and animal models. The translation of existing findings into evidence-based sports nutrition recommendations is further constrained by significant variation in study design, intervention characteristics, participant populations, and outcome measures. More robust longitudinal human investigations incorporating strain-resolved microbiome profiling, microbial metabolomics, and standardized physiological and performance outcomes are needed in order to identify effective intervention strategies and establish causal mechanisms.",
+      "url": "https://doi.org/10.3389/fnut.2026.1927715",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zhang X",
+        "Sun C",
+        "Yang B"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-07",
+      "doi": "10.3389/fnut.2026.1927715",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42769480",
+      "subject_terms": [
+        "Polyphenols",
+        "Probiotics",
+        "Synbiotics",
+        "Prebiotics",
+        "Mitochondrial Bioenergetics",
+        "Exercise Adaptation",
+        "Post-biotics"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gut Microbiota and Brain Aging: Identifying Keystone Biomarkers for Cognitive Health.",
+      "snippet": "The fact that the population is getting older has greatly increased the occurrence of cognitive decline and neurodegenerative diseases, underlining the importance of having reliable biomarkers that can measure biological aging before irreversible neurological damage takes place. New evidence shows that brain aging is not just the result of changes within neurons themselves but is also greatly affected by the gut microbiota via immune, metabolic, endocrine, and neurovascular signaling. This review brings together the existing knowledge about biomarkers of biological aging-such as telomere short",
+      "full_text": "The fact that the population is getting older has greatly increased the occurrence of cognitive decline and neurodegenerative diseases, underlining the importance of having reliable biomarkers that can measure biological aging before irreversible neurological damage takes place. New evidence shows that brain aging is not just the result of changes within neurons themselves but is also greatly affected by the gut microbiota via immune, metabolic, endocrine, and neurovascular signaling. This review brings together the existing knowledge about biomarkers of biological aging-such as telomere shortening, epigenetic clocks, oxidative stress, inflammation, cellular senescence, and metabolic dysfunction-as well as established cognitive biomarkers obtained from neuroimaging, cerebrospinal fluid, blood, genetic evaluations, and neuropsychological tests. We also point out that changes associated with age in the composition of the gut microbiota and the metabolites it produces are becoming more and more involved in the mechanisms connecting intestinal dysbiosis, dysfunction of the blood-brain barrier (BBB), neuroinflammation, and age-related cognitive decline. Through this approach of combined and complementary biomarker systems, we hypothesize that the gut microbiota has emerged as a central regulator of biological and cognitive aging and may provide a useful source for development of biomarkers of cognitive resilience and risk of neurodegenerative diseases. Lastly, we consider microbiome-based interventions, including probiotics, prebiotics, dietary changes, fecal microbial transplant, and new treatment modalities derived from molecular studies, as possible approaches to the prevention and management of age-related cognitive decline. Collectively, this review provides a comprehensive framework linking aging biology, microbiome science, and cognitive biomarkers to advance biomarker-driven precision medicine for healthy brain aging.",
+      "url": "https://doi.org/10.3390/biomedicines14091975",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bhatia M",
+        "Mishra SP",
+        "Mishra RK",
+        "Jain S",
+        "Yadav H",
+        "Tomar RS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-02",
+      "doi": "10.3390/biomedicines14091975",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42792717",
+      "subject_terms": [
+        "Neurodegenerative Disorders",
+        "Precision Medicine",
+        "Blood–brain Barrier (Bbb)",
+        "Gut–brain Axis",
+        "Aging Biomarkers"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100",
@@ -4450,5 +5413,36 @@
     ],
     "first_pool": "topic",
     "captured_at": "2026-12-08T11:24:31Z"
+  },
+  "second_production": {
+    "query": "prebiotics long course speed",
+    "head": "prebiotics",
+    "source": "term",
+    "facet": [
+      "long",
+      "course",
+      "speed"
+    ],
+    "long_forms": {},
+    "term": "prebiotics",
+    "candidates": [
+      "Animal Nutrition and Physiology",
+      "antibiotic alternatives",
+      "Bacteroidetes",
+      "Clostridium cluster XIVa",
+      "feed additives",
+      "gut microbiota dynamics",
+      "in vitro gut model",
+      "Lactobacillus",
+      "organic acids",
+      "piglet health",
+      "prebiotics",
+      "real-time PCR quantification",
+      "sodium butyrate",
+      "Streptococcus suis",
+      "weaning"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:23:12Z"
   }
 }

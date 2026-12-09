@@ -35,6 +35,11 @@
       "openalex": "NIST cybersecurity framework specify",
       "crossref": "NIST cybersecurity framework specify",
       "arxiv": "NIST cybersecurity framework specify"
+    },
+    "second_production": {
+      "openalex": "National Institute of Standards and Technology",
+      "crossref": "National Institute of Standards and Technology",
+      "arxiv": "National Institute of Standards and Technology"
     }
   },
   "routes": {
@@ -51,6 +56,18 @@
       ]
     },
     "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second_production": {
       "production": [
         "openalex",
         "crossref",
@@ -845,6 +862,859 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "National Institute of Standards and Technology",
+      "snippet": "National Institute of Standards and Technology",
+      "full_text": null,
+      "url": "https://openalex.org/W4205948809",
+      "_adapter": "openalex",
+      "authors": [],
+      "venue": "Analytical Chemistry",
+      "publication_date": "1990",
+      "doi": "10.1021/ac00210a736",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "National Institute of Standards and Technology",
+        "Scientific Measurement and Uncertainty Evaluation",
+        "Analytical chemistry methods development",
+        "Research, Science, and Academia"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Institute of Standards and Technology (NIST)",
+      "snippet": "Our objectives in the DARPA Spoken Language Program are: (1) to provide a central role in speech database design, development and distribution; and (2) to design, coordinate implementation of, and analyze results of performance tests.",
+      "full_text": "Our objectives in the DARPA Spoken Language Program are: (1) to provide a central role in speech database design, development and distribution; and (2) to design, coordinate implementation of, and analyze results of performance tests.",
+      "url": "https://openalex.org/W1976635144",
+      "_adapter": "openalex",
+      "authors": [
+        "David S. Pallett"
+      ],
+      "venue": "DARPA Workshop on Speech and Natural Language (HLT)",
+      "publication_date": "1989",
+      "doi": "10.3115/100964.1138540",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "spoken language understanding",
+        "speech corpus",
+        "performance testing",
+        "NIST",
+        "Speech Recognition and Synthesis",
+        "Speech and dialogue systems",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Risk management guide for information technology systems : recommendations of the National Institute of Standards and Technology",
+      "snippet": "The Information Technology Laboratory (ITL) at the National Institute of Standards and Technology (NIST) promotes the U.S. economy and public welfare by providing technical leadership for the Nation's measurement and standards infrastructure. ITL develops tests, test methods, reference data, proof of concept implementations, and technical analyses to advance the development and productive use of information technology. ITL's responsibilities include the development of technical, physical, administrative, and management standards and guidelines for the cost-effective security and privacy of sen",
+      "full_text": "The Information Technology Laboratory (ITL) at the National Institute of Standards and Technology (NIST) promotes the U.S. economy and public welfare by providing technical leadership for the Nation's measurement and standards infrastructure. ITL develops tests, test methods, reference data, proof of concept implementations, and technical analyses to advance the development and productive use of information technology. ITL's responsibilities include the development of technical, physical, administrative, and management standards and guidelines for the cost-effective security and privacy of sensitive unclassified information in Federal computer systems. This Special Publication 800-series reports on ITL's research, guidance, and outreach efforts in computer security, and its collaborative activities with industry, government, and academic organizations. Certain commercial entities, equipment, or materials may be identified in this document in order to describe an experimental procedure or concept adequately. Such identification is not intended to imply recommendation or endorsement by the National Institute of Standards and Technology, nor is it intended to imply that the entities, materials, or equipment are necessarily the best available for the purpose.",
+      "url": "https://openalex.org/W2369295637",
+      "_adapter": "openalex",
+      "authors": [
+        "Gary Stoneburner",
+        "Alice Y. Goguen",
+        "Alexis Feringa"
+      ],
+      "venue": null,
+      "publication_date": "2002",
+      "doi": "10.6028/nist.sp.800-30",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "IT risk management",
+        "cybersecurity",
+        "risk assessment",
+        "security countermeasures",
+        "information security management",
+        "Information and Cyber Security",
+        "Information Technology Governance and Strategy",
+        "Web Application Security Vulnerabilities"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Journal of Research of the National Institute of Standards and Technology",
+      "snippet": "The Journal of Research of NIST reports NIST research and development in metrology and related fields of physical science, engineering, applied mathematics, statistics, biotechnology, information technology.",
+      "full_text": "The Journal of Research of NIST reports NIST research and development in metrology and related fields of physical science, engineering, applied mathematics, statistics, biotechnology, information technology.",
+      "url": "https://openalex.org/W4206322772",
+      "_adapter": "openalex",
+      "authors": [],
+      "venue": "Journal of Research of the National Institute of Standards and Technology",
+      "publication_date": "2024",
+      "doi": "10.6028/jres",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metrology",
+        "physical sciences",
+        "applied mathematics",
+        "biotechnology",
+        "information technology"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Institute of Standards and Technology",
+      "snippet": "This chapter describes the National Institute of Standards and Technology (NIST) through which government acts as entrepreneur. NIST leverages public-sector and private-sector R＆D through the direct provision of infrastructural and research resources that reduce the technical and market risk of developing infrastructure technologies — infratechnologies — that become the technical basis for standards, voluntary standards in particular. This is necessary because infratechnologies and hence standards are quasi-public goods and they result in underinvestment by the private sector. The innovative p",
+      "full_text": "This chapter describes the National Institute of Standards and Technology (NIST) through which government acts as entrepreneur. NIST leverages public-sector and private-sector R＆D through the direct provision of infrastructural and research resources that reduce the technical and market risk of developing infrastructure technologies — infratechnologies — that become the technical basis for standards, voluntary standards in particular. This is necessary because infratechnologies and hence standards are quasi-public goods and they result in underinvestment by the private sector. The innovative policy action of using public resources toward voluntary industrial standards — the technology infrastructure — lessens barriers to innovation by reducing both technical risk and market risk.",
+      "url": "https://openalex.org/W4254022886",
+      "_adapter": "openalex",
+      "authors": [
+        "Albert N. Link",
+        "Jamie R. Link"
+      ],
+      "venue": "Oxford University Press eBooks",
+      "publication_date": "2009",
+      "doi": "10.1093/acprof:oso/9780195369458.003.0005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "National Institute of Standards and Technology",
+        "voluntary standards",
+        "technological infrastructure",
+        "quasi-public goods",
+        "underinvestment",
+        "public R&D",
+        "technical risk",
+        "market risk",
+        "barriers to innovation",
+        "innovation policy",
+        "Innovation Policy and R&D",
+        "Research, Science, and Academia",
+        "Regulation and Compliance Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Institute of Standards and Technology high-accuracy cryogenic radiometer",
+      "snippet": "A high-accuracy cryogenic radiometer has been developed at the National Institute of Standards and Technology to serve as a primary standard for optical power measurements. This instrument is an electrical-substitution radiometer that can be operated at cryogenic temperatures to achieve a relative standard uncertainty of 0.021% at an optical power level of 0.8 mW. The construction and operation of the high-accuracy cryogenic radiometer and the uncertainties in optical power measurements are detailed.",
+      "full_text": "A high-accuracy cryogenic radiometer has been developed at the National Institute of Standards and Technology to serve as a primary standard for optical power measurements. This instrument is an electrical-substitution radiometer that can be operated at cryogenic temperatures to achieve a relative standard uncertainty of 0.021% at an optical power level of 0.8 mW. The construction and operation of the high-accuracy cryogenic radiometer and the uncertainties in optical power measurements are detailed.",
+      "url": "https://openalex.org/W2018946482",
+      "_adapter": "openalex",
+      "authors": [
+        "T. Gentile",
+        "Jeanne M. Houston",
+        "Jonathan E. Hardis",
+        "Christopher L. Cromer",
+        "A. C. Parr"
+      ],
+      "venue": "Applied Optics",
+      "publication_date": "1996",
+      "doi": "10.1364/ao.35.001056",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "cryogenic radiometer",
+        "optical power measurement",
+        "primary standard",
+        "measurement uncertainty",
+        "Calibration and Measurement Techniques",
+        "Scientific Measurement and Uncertainty Evaluation",
+        "Advanced Electrical Measurement Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The 30 m Small-Angle Neutron Scattering Instruments at the National Institute of Standards and Technology",
+      "snippet": "Two high-resolution, general-purpose, small-angle neutron scattering instruments have been constructed at the National Institute of Standards and Technology's Center for Neutron Research. The instruments are 30 m long and utilize mechanical velocity selectors, pinhole collimation and high-data-rate two-dimensional position-sensitive neutron detectors. The incident wavelength, wavelength resolution and effective length of the instruments are independently variable, under computer control, and provide considerable flexibility in optimizing beam intensity and resolution. The measurement range of ",
+      "full_text": "Two high-resolution, general-purpose, small-angle neutron scattering instruments have been constructed at the National Institute of Standards and Technology's Center for Neutron Research. The instruments are 30 m long and utilize mechanical velocity selectors, pinhole collimation and high-data-rate two-dimensional position-sensitive neutron detectors. The incident wavelength, wavelength resolution and effective length of the instruments are independently variable, under computer control, and provide considerable flexibility in optimizing beam intensity and resolution. The measurement range of the instruments extends from 0.0015 to 0.6 Å−1 in scattering wavevector, corresponding to structure in materials from 10 Å to nearly 4000 Å. The design and characteristics of the instruments, and their modes of operation, are described, and data are presented which demonstrate their performance.",
+      "url": "https://openalex.org/W1992452738",
+      "_adapter": "openalex",
+      "authors": [
+        "Charles J. Glinka",
+        "John George Barker",
+        "Boualem Hammouda",
+        "Susan Krueger",
+        "J. J. Moyer",
+        "William John Orts"
+      ],
+      "venue": "Journal of Applied Crystallography",
+      "publication_date": "1998",
+      "doi": "10.1107/s0021889897017020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "small-angle neutron scattering",
+        "pinhole collimation",
+        "position-sensitive neutron detector",
+        "wavelength resolution",
+        "beam intensity optimization",
+        "instrument performance characterization",
+        "Nuclear Physics and Applications",
+        "Enzyme Structure and Function",
+        "Radiation Detection and Scintillator Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Small angle neutron scattering at the National Institute of Standards and Technology",
+      "snippet": "The small angle neutron scattering technique is a valuable method for the characterization of morphology of various materials. It can probe inhomogeneities in the sample (whether occurring naturally or introduced through isotopic substitution) at a length scale from the atomic size (nanometers) to the macroscopic (micrometers) size. This work provides an overview of the small angle neutron scattering facilities at the National Institute of Standards and Technology and a review of the technique as it has been applied to polymer systems, biological macromolecules, ceramic, and metallic materials",
+      "full_text": "The small angle neutron scattering technique is a valuable method for the characterization of morphology of various materials. It can probe inhomogeneities in the sample (whether occurring naturally or introduced through isotopic substitution) at a length scale from the atomic size (nanometers) to the macroscopic (micrometers) size. This work provides an overview of the small angle neutron scattering facilities at the National Institute of Standards and Technology and a review of the technique as it has been applied to polymer systems, biological macromolecules, ceramic, and metallic materials. Specific examples have been included.",
+      "url": "https://openalex.org/W2025461272",
+      "_adapter": "openalex",
+      "authors": [
+        "Boualem Hammouda",
+        "Susan Krueger",
+        "Charles J. Glinka"
+      ],
+      "venue": "Journal of Research of the National Institute of Standards and Technology",
+      "publication_date": "1993",
+      "doi": "10.6028/jres.098.003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "small-angle neutron scattering",
+        "isotopic substitution",
+        "polymer systems",
+        "biological macromolecules",
+        "ceramics",
+        "metals",
+        "Nuclear Physics and Applications",
+        "Enzyme Structure and Function",
+        "Polymer crystallization and properties"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Manufacturing USA 2023 annual report",
+      "snippet": "Manufacturing USA® is a network of public-private partnerships united to secure U.S. global leadership in advanced manufacturing through large scale collaboration on technology, supply chain, and workforce development. The network includes the U.S. Departments of Commerce (DOC), Defense (DoD), and Energy (DOE), 17 manufacturing innovation institutes and six other federal partner agencies - NASA, NSF, HHS, and the Departments of Agriculture, Education and Labor. Together, they work towards accomplishing national manufacturing objectives to secure America's future through manufacturing innovatio",
+      "full_text": "Manufacturing USA® is a network of public-private partnerships united to secure U.S. global leadership in advanced manufacturing through large scale collaboration on technology, supply chain, and workforce development. The network includes the U.S. Departments of Commerce (DOC), Defense (DoD), and Energy (DOE), 17 manufacturing innovation institutes and six other federal partner agencies - NASA, NSF, HHS, and the Departments of Agriculture, Education and Labor. Together, they work towards accomplishing national manufacturing objectives to secure America's future through manufacturing innovation, education, and collaboration. This report provides a summary of the technology innovation and workforce development projects involving the institutes and their 2,500 member organizations during Fiscal Year 2022.",
+      "url": "https://doi.org/10.6028/nist.ams.600-14",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.6028/nist.ams.600-14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Literature review of lighting standards",
+      "snippet": "Literature review of lighting standards",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.ir.5202",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "venue": null,
+      "publication_date": "1993",
+      "doi": "10.6028/nist.ir.5202",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fuse 47 apartment complex fire modeling analysis",
+      "snippet": "The National Institute of Standards and Technology (NIST) has a long and impressive history of seeking to improve the safety of buildings, their occupants, and emergency responders through studies of building failures. Since 1969, NIST has investigated about 40 earthquakes, hurricanes, building and construction failures, tornadoes, and fires. These studies have resulted in major and far reaching changes to building and fire codes, standards, and practices. The study of disaster and failure events is essential for improving the performance of buildings and infrastructure, the safety of building",
+      "full_text": "The National Institute of Standards and Technology (NIST) has a long and impressive history of seeking to improve the safety of buildings, their occupants, and emergency responders through studies of building failures. Since 1969, NIST has investigated about 40 earthquakes, hurricanes, building and construction failures, tornadoes, and fires. These studies have resulted in major and far reaching changes to building and fire codes, standards, and practices. The study of disaster and failure events is essential for improving the performance of buildings and infrastructure, the safety of building occupants, and for evaluating the adequacy of codes, standards, practices, evacuation and emergency responseprocedures, and the current state-of-knowledge for structures. The results of disaster and failure studies help NIST develop community-scale loss estimation tools to predict consequences of disasters, leading to increased resilience.",
+      "url": "https://doi.org/10.6028/nist.gcr.18-049-upd1",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.6028/nist.gcr.18-049-upd1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Facilities National Institute of Standards and Technology",
+      "snippet": "Facilities National Institute of Standards and Technology",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.sp.732",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "venue": null,
+      "publication_date": "1988",
+      "doi": "10.6028/nist.sp.732",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New expressions of uncertainties for humidity calibrations at the National Institute of Standards and Technology",
+      "snippet": "New expressions of uncertainties for humidity calibrations at the National Institute of Standards and Technology",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.ir.5455",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "venue": null,
+      "publication_date": "1994",
+      "doi": "10.6028/nist.ir.5455",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "COBOL",
+      "snippet": "COBOL",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.fips.21-3-1990",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "venue": null,
+      "publication_date": "1990",
+      "doi": "10.6028/nist.fips.21-3-1990",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ADA",
+      "snippet": "ADA",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.fips.119-1",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "venue": null,
+      "publication_date": "1995",
+      "doi": "10.6028/nist.fips.119-1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nanofabrication technology in Japan",
+      "snippet": "Nanofabrication technology in Japan",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.ir.5289",
+      "_adapter": "crossref",
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "venue": null,
+      "publication_date": "1993",
+      "doi": "10.6028/nist.ir.5289",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
+      "snippet": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a st",
+      "full_text": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a structure of four bursts: less intense Pulse 1 - the triggering impulse - was detected by gamma-ray observatories at 131659 UT (near the Earth); the most intense Pulses 2 and 3 were detected on board all the spacecraft from the list, and Pulse 4 detected in more than 500 s after Pulse 1. Due to their different scientific objectives, the spacecraft, which data was used in this study, were separated by more than 1 AU (Solar Orbiter and MAVEN). This enabled tracking GRB221009A as it was propagating across the heliosphere. STEREO-A was the first to register Pulse 2 and 3 of the GRB, almost 100 seconds before their detection by spacecraft in the vicinity of Earth. MAVEN detected GRB221009A Pulses 2, 3, and 4 at the orbit of Mars about 237 seconds after their detection near Earth. By processing the time delays observed we show that the source location of the GRB221009A was at RA 288.5 degrees, Dec 18.5 degrees (J2000) with an error cone of 2 degrees",
+      "url": "https://arxiv.org/abs/2309.05856v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrii Voshchepynets",
+        "Oleksiy Agapitov",
+        "Lynn Wilson",
+        "Vassilis Angelopoulos",
+        "Samer T. Alnussirat",
+        "Michael Balikhin",
+        "Myroslava Hlebena",
+        "Ihor Korol",
+        "Davin Larson",
+        "David Mitchell",
+        "Christopher Owen",
+        "Ali Rahmati",
+        "Department of System Analysis",
+        "Optimization Theory",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Space Sciences Laboratory",
+        ":",
+        "University of California Berkeley Berkeley",
+        "CA 94720",
+        "Astronomy",
+        "Space Physics Department",
+        "National Taras Shevchenko University of Kyiv",
+        "Kyiv",
+        "Ukraine",
+        "Goddard Space Flight Center",
+        "National Aeronautics",
+        "Space Administration",
+        "Greenbelt",
+        "MD",
+        "Department of Earth",
+        "Planetary",
+        "Space Sciences",
+        "University of California Los Angeles",
+        "Los Angeles",
+        "CA}",
+        "University of Sheffield",
+        "Sheffield",
+        "UK",
+        "Department of Algebra",
+        "Differential Equation",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Department of Mathematical Analysis",
+        "The John Paul II Catholic University of Lublin",
+        "Lublin",
+        "Poland}"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05856v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Midterm Status Report of the ILC Technology Network Activities",
+      "snippet": "The ILC Technology Network (ITN) was established in 2022 by the ILC International Development Team, a subcommittee of the International Committee for Future Accelerators, to advance engineering studies toward the realisation of the International Linear Collider (ILC). While the ITN work packages focus on engineering activities for the ILC, their topics are also relevant to a broad range of accelerator applications in particle physics and beyond. These work packages are being carried out now by laboratories in Asia and Europe in close collaboration. This report summarises the current status of ",
+      "full_text": "The ILC Technology Network (ITN) was established in 2022 by the ILC International Development Team, a subcommittee of the International Committee for Future Accelerators, to advance engineering studies toward the realisation of the International Linear Collider (ILC). While the ITN work packages focus on engineering activities for the ILC, their topics are also relevant to a broad range of accelerator applications in particle physics and beyond. These work packages are being carried out now by laboratories in Asia and Europe in close collaboration. This report summarises the current status of the ITN activities.",
+      "url": "https://arxiv.org/abs/2603.01172v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "ILC Technology Network"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.01172v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Open Natural Language Processing Development Framework for EHR-based Clinical Research: A case demonstration using the National COVID Cohort Collaborative (N3C)",
+      "snippet": "While we pay attention to the latest advances in clinical natural language processing (NLP), we can notice some resistance in the clinical and translational research community to adopt NLP models due to limited transparency, interpretability, and usability. In this study, we proposed an open natural language processing development framework. We evaluated it through the implementation of NLP algorithms for the National COVID Cohort Collaborative (N3C). Based on the interests in information extraction from COVID-19 related clinical notes, our work includes 1) an open data annotation process usin",
+      "full_text": "While we pay attention to the latest advances in clinical natural language processing (NLP), we can notice some resistance in the clinical and translational research community to adopt NLP models due to limited transparency, interpretability, and usability. In this study, we proposed an open natural language processing development framework. We evaluated it through the implementation of NLP algorithms for the National COVID Cohort Collaborative (N3C). Based on the interests in information extraction from COVID-19 related clinical notes, our work includes 1) an open data annotation process using COVID-19 signs and symptoms as the use case, 2) a community-driven ruleset composing platform, and 3) a synthetic text data generation workflow to generate texts for information extraction tasks without involving human subjects. The corpora were derived from texts from three different institutions (Mayo Clinic, University of Kentucky, University of Minnesota). The gold standard annotations were tested with a single institution's (Mayo) ruleset. This resulted in performances of 0.876, 0.706, and 0.694 in F-scores for Mayo, Minnesota, and Kentucky test datasets, respectively. The study as a consortium effort of the N3C NLP subgroup demonstrates the feasibility of creating a federated NLP algorithm development and benchmarking platform to enhance multi-institution clinical NLP study and adoption. Although we use COVID-19 as a use case in this effort, our framework is general enough to be applied to other domains of interest in clinical NLP.",
+      "url": "https://arxiv.org/abs/2110.10780v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sijia Liu",
+        "Andrew Wen",
+        "Liwei Wang",
+        "Huan He",
+        "Sunyang Fu",
+        "Robert Miller",
+        "Andrew Williams",
+        "Daniel Harris",
+        "Ramakanth Kavuluru",
+        "Mei Liu",
+        "Noor Abu-el-rub",
+        "Dalton Schutte",
+        "Rui Zhang",
+        "Masoud Rouhizadeh",
+        "John D. Osborne",
+        "Yongqun He",
+        "Umit Topaloglu",
+        "Stephanie S Hong",
+        "Joel H Saltz",
+        "Thomas Schaffter",
+        "Emily Pfaff",
+        "Christopher G. Chute",
+        "Tim Duong",
+        "Melissa A. Haendel",
+        "Rafael Fuentes",
+        "Peter Szolovits",
+        "Hua Xu",
+        "Hongfang Liu",
+        "National COVID Cohort Collaborative",
+        "Natural Language Processing",
+        "Subgroup",
+        "National COVID Cohort Collaborative"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.10780v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Measurement of the Planck constant at the National Institute of Standards and Technology from 2015 to 2017",
+      "snippet": "Researchers at the National Institute of Standards and Technology(NIST) have measured the value of the Planck constant to be $h =6.626\\,069\\,934(89)\\times 10^{-34}\\,$J$\\,$s (relative standard uncertainty $13\\times 10^{-9}$). The result is based on over 10$\\,$000 weighings of masses with nominal values ranging from 0.5$\\,$kg to 2$\\,$kg with the Kibble balance NIST-4. The uncertainty has been reduced by more than twofold relative to a previous determination because of three factors: (1) a much larger data set than previously available, allowing a more realistic, and smaller, Type A evaluation; (",
+      "full_text": "Researchers at the National Institute of Standards and Technology(NIST) have measured the value of the Planck constant to be $h =6.626\\,069\\,934(89)\\times 10^{-34}\\,$J$\\,$s (relative standard uncertainty $13\\times 10^{-9}$). The result is based on over 10$\\,$000 weighings of masses with nominal values ranging from 0.5$\\,$kg to 2$\\,$kg with the Kibble balance NIST-4. The uncertainty has been reduced by more than twofold relative to a previous determination because of three factors: (1) a much larger data set than previously available, allowing a more realistic, and smaller, Type A evaluation; (2) a more comprehensive measurement of the back action of the weighing current on the magnet by weighing masses up to 2$\\,$kg, decreasing the uncertainty associated with magnet non-linearity; (3) a rigorous investigation of the dependence of the geometric factor on the coil velocity reducing the uncertainty assigned to time-dependent leakage of current in the coil.",
+      "url": "https://arxiv.org/abs/1708.02473v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "D. Haddad",
+        "F. Seifert",
+        "L. S. Chao",
+        "A. Possolo",
+        "D. B. Newell",
+        "J. R. Pratt",
+        "C. J. Williams",
+        "S. Schlamminger"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-08-08",
+      "doi": "10.1088/1681-7575/aa7bf2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1708.02473v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Determination of the Planck constant using a watt balance with a superconducting magnet system at the National Institute of Standards and Technology",
+      "snippet": "For the past two years, measurements have been performed with a watt balance at the National Institute of Standards and Technology (NIST) to determine the Planck constant. A detailed analysis of these measurements and their uncertainties has led to the value $h=6.626\\,069\\,79(30)\\times 10^{-34}\\,$J$\\,$s. The relative standard uncertainty is $ 45\\times 10^{-9}$. This result is $141\\times 10^{-9}$ fractionally higher than $h_{90}$. Here $h_{90}$ is the conventional value of the Planck constant given by $h_{90}\\equiv 4 /( K_{\\mathrm{J-90}}^2R_{\\mathrm{K-90}})$, where $K_{\\mathrm{J-90}}$ and $R_{\\",
+      "full_text": "For the past two years, measurements have been performed with a watt balance at the National Institute of Standards and Technology (NIST) to determine the Planck constant. A detailed analysis of these measurements and their uncertainties has led to the value $h=6.626\\,069\\,79(30)\\times 10^{-34}\\,$J$\\,$s. The relative standard uncertainty is $ 45\\times 10^{-9}$. This result is $141\\times 10^{-9}$ fractionally higher than $h_{90}$. Here $h_{90}$ is the conventional value of the Planck constant given by $h_{90}\\equiv 4 /( K_{\\mathrm{J-90}}^2R_{\\mathrm{K-90}})$, where $K_{\\mathrm{J-90}}$ and $R_{\\mathrm{K-90}}$ denote the conventional values of the Josephson and von Klitzing constants, respectively.",
+      "url": "https://arxiv.org/abs/1401.8160v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stephan Schlamminger",
+        "Darine Haddad",
+        "Frank Seifert",
+        "Leon S Chao",
+        "David B Newell",
+        "Ruimin Liu",
+        "Richard L Steiner",
+        "Jon R Pratt"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-01-31",
+      "doi": "10.1088/0026-1394/51/2/S15",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1401.8160v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
+      "snippet": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We foun",
+      "full_text": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We found that 60% of HF type II bursts, whose upper-frequency cutoff $\\geq$ 300 MHz originate from the western longitudes. Further, our study finds a good correlation $\\sim $ 0.73 between the average shock speed derived from the radio dynamic spectra and the corresponding speed from CME data. Also, we found that analyzed HF type II bursts are associated with wide and fast CMEs located near the solar disk. In addition, we have analyzed the spatio-temporal characteristics of two of these high-frequency type II bursts and compared the derived from radio observations with those derived from multi-spacecraft CME observations from SOHO/LASCO and STEREO coronagraphs.",
+      "url": "https://arxiv.org/abs/2106.09310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. C. Umuhire",
+        "J. Uwamahoro",
+        "K. Sasikumar Raja",
+        "A. Kumar",
+        "C. Monstein",
+        "University of Rwanda",
+        "College of Science",
+        "Technology",
+        "Kigali",
+        "Rwanda",
+        "University of Rwanda",
+        "College of Education",
+        "Rwanda",
+        "Indian Institute of Astrophysics",
+        "II Block",
+        "Koramangala",
+        "Bengaluru - 560 034",
+        "India",
+        "Department of Physics",
+        "University of Helsinki",
+        "P. O. Box 64",
+        "FI-00014 Helsinki",
+        "Finland",
+        "Istituto Ricerche Solari",
+        "Universit della Svizzera italiana",
+        "CH-6605 Locarno-Monti",
+        "Switzerland"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-17",
+      "doi": "10.1016/j.asr.2021.06.029",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.09310v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Communications Standards for Unmanned Aircraft Systems: The 3GPP Perspective and Research Drivers",
+      "snippet": "An unmanned aircraft system (UAS) consists of an unmanned aerial vehicle (UAV) and its controller which use radios to communicate. While the remote controller (RC) is traditionally operated by a person who is maintaining visual line of sight with the UAV it controls, the trend is moving towards long-range control and autonomous operation. To enable this, reliable and widely available wireless connectivity is needed because it is the only way to manually control a UAV or take control of an autonomous UAV flight. This article surveys the ongoing Third Generation Partnership Project (3GPP) standa",
+      "full_text": "An unmanned aircraft system (UAS) consists of an unmanned aerial vehicle (UAV) and its controller which use radios to communicate. While the remote controller (RC) is traditionally operated by a person who is maintaining visual line of sight with the UAV it controls, the trend is moving towards long-range control and autonomous operation. To enable this, reliable and widely available wireless connectivity is needed because it is the only way to manually control a UAV or take control of an autonomous UAV flight. This article surveys the ongoing Third Generation Partnership Project (3GPP) standardization activities for enabling networked UASs. In particular, we present the requirements, envisaged architecture and services to be offered to/by UAVs and RCs, which will communicate with one another, with the UAS Traffic Management (UTM), and with other users through cellular networks. Critical research directions relate to security and spectrum coexistence, among others. We identify major R\\&D platforms that will drive the standardization of cellular communications networks and applications.",
+      "url": "https://arxiv.org/abs/2009.03533v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Aly Sabri Abdalla",
+        "Vuk Marojevic"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-09-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2009.03533v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Precision Cotton Disease Management: Leveraging UAV Imagery and Custom YOLO Deep Learning Framework for Enhanced Detection",
+      "snippet": "Cotton sustains the textile economies of over 80 countries with an annual yield of 113 million bales, yet 30-60% of yield losses are still attributed to viral, bacterial, and fungal diseases that remain undetected until manual field scouting. To address this critical issue, the integration of Unmanned Aerial Vehicle (UAV) imagery with deep learning offers a scalable early-warning system; however, existing models suffer from low early-stage accuracy, poor transferability, and high computational cost. In this paper, we propose Cotton-Vision, a fully convolutional single-stage detector that syner",
+      "full_text": "Cotton sustains the textile economies of over 80 countries with an annual yield of 113 million bales, yet 30-60% of yield losses are still attributed to viral, bacterial, and fungal diseases that remain undetected until manual field scouting. To address this critical issue, the integration of Unmanned Aerial Vehicle (UAV) imagery with deep learning offers a scalable early-warning system; however, existing models suffer from low early-stage accuracy, poor transferability, and high computational cost. In this paper, we propose Cotton-Vision, a fully convolutional single-stage detector that synergizes three lightweight architectural innovations: Ghost Bottleneck modules for a 20% parameter reduction, Efficient Channel Attention (ECA) for adaptive feature recalibration, and Cross-Stage Partial (CSP) fusion for enriched gradient flow. The network is trained on a novel dataset collected across seven cotton fields in the Punjab province of Pakistan, comprising over 2,700 high-resolution drone images. Extensive data augmentation (rotation, shear, exposure, and saturation) expands the dataset to 11,704 training samples. On a held-out test set, Cotton-Vision achieves a precision of 97.7%, a recall of 77.7%, an mAP@50 of 85.6%, and an mAP@50-95 of 76.6%. These results represent a 10-20% improvement in precision, recall, and mAP over state-of-the-art baselines, including YOLOv5, YOLOv8, YOLOv11, YOLOv12, RT-DETR, and RF-DETR. Through a comprehensive ablation study, we demonstrate that each proposed architectural enhancement contributes to the model's superior performance, yielding a 12-16% mAP improvement over the baseline architecture. Our findings confirm that this synergy of lightweight and attention-based modules provides a robust, computationally viable solution for early cotton disease detection.",
+      "url": "https://arxiv.org/abs/2610.24182v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "1. Anwar Iqbal*1 [e-mail removed] 2. Kunwar Faraz Ahmad Khan1 [e-mail removed] 3. Shahbaz Khan1 [e-mail removed] 4. Khawaja Fahad Iqbal1 [e-mail removed] 5. Sara Ali1",
+        "2 [e-mail removed] 6. Saqib Nazir1 [e-mail removed] 7. Muhammad Azhar Javed3 [e-mail removed] 1 Department of Robotics",
+        "Artificial Intelligence",
+        "SMME",
+        "National University of Science",
+        "Technology",
+        "Islamabad",
+        "Pakistan 2 Suzhou Industrial Park Monash Research Institute of Science",
+        "Technology",
+        "Suzhou",
+        "PR China 3 Department of Plant Pathology",
+        "Bahauddin Zakriya University",
+        "Multan",
+        "Pakistan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.24182v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-11-25T01:02:40+0100",
@@ -999,6 +1869,11 @@
       "openalex": 776.3,
       "crossref": 1923.8,
       "arxiv": 1600.5
+    },
+    "second_production": {
+      "openalex": 1174.9,
+      "crossref": 4451.8,
+      "arxiv": 559.5
     }
   },
   "topic": {
@@ -1012,5 +1887,18 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:49:26Z"
+  },
+  "second_production": {
+    "query": "National Institute of Standards and Technology",
+    "head": "National Institute of Standards and Technology",
+    "source": "acronym",
+    "facet": [],
+    "long_forms": {
+      "NIST": "National Institute of Standards and Technology"
+    },
+    "term": null,
+    "candidates": [],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:33:56Z"
   }
 }
