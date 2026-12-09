@@ -201,11 +201,19 @@ def apply_reasoning_injection(
 
     NVIDIA/Nemotron templates control reasoning via ``enable_thinking`` Jinja kwargs;
     injected control phrases are echoed as visible planning text and are skipped here.
+    Qwen3-family templates open the reasoning block themselves when Think is on, so
+    the soft line (outside any role, naming the tags) is skipped for them too: the
+    model quoted it in its reasoning and closed the block early (Think fixes).
     """
     if reasoning_mode == "hard":
         return prompt
 
     if is_nemotron_family_model(model_name=model_name, model_path=model_path):
+        return prompt
+
+    if reasoning_mode == "soft" and is_qwen3_model(
+        model_name=model_name, model_path=model_path
+    ):
         return prompt
 
     if reasoning_mode != "soft" and reasoning_mode != "disabled":

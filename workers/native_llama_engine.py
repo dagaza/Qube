@@ -44,7 +44,20 @@ from core.app_settings import (
     resolve_internal_model_path,
 )
 from core.prompt_layout import PromptLayoutResolution, resolve_prompt_layout
-from core.execution_policy import ExecutionPolicy, resolve_execution_policy
+from core.reasoning_channel import (
+    REASONING_STREAM_EXTRA_S,
+    REASONING_TIME_BUDGET_S,
+    REASONING_TOKEN_BUDGET,
+    ReasoningChannelSplitter,
+    prompt_opens_reasoning,
+    run_reasoning_stream,
+    strip_saved_reasoning,
+)
+from core.execution_policy import (
+    ExecutionPolicy,
+    resolve_execution_policy,
+    thinking_off_for_call,
+)
 from core.native_llama_chat import normalize_chat_messages
 from core.native_prompt_bos import prepare_completion_prompt
 from core.native_llama_inference import native_chat_completion_kwargs
@@ -267,6 +280,8 @@ class NativeLlamaEngine(QThread):
         self._bundle_contract_id: Optional[int] = None
         self._last_reasoning_mode: Optional[str] = None
         self._last_chat_template_kwargs: dict[str, Any] = {}
+        # Policy used for the current call (thinking off for helpers and retries).
+        self._last_call_policy: Optional[ExecutionPolicy] = None
         self._publisher_guidance: Any = None
         self._publisher_guidance_service = PublisherGuidanceService()
         self._template_output_profile: Optional[TemplateOutputProfile] = None
@@ -1445,8 +1460,13 @@ class NativeLlamaEngine(QThread):
         debug_caller: str = "native",
         debug_exchange_id: int | None = None,
         debug_session_id: str = "",
+        allow_thinking: bool = True,
     ) -> tuple[PromptContract, dict[str, Any]]:
-        """Resolve prompt contract, then emit prompt integrity validation + logs."""
+        """Resolve prompt contract, then emit prompt integrity validation + logs.
+
+        ``allow_thinking=False`` renders the prompt with thinking off whatever the
+        chat's Think setting (helper tasks and one-shot completions).
+        """
         assert self._llama is not None
         self._last_debug_exchange_id = debug_exchange_id
         self._last_debug_session_id = debug_session_id
@@ -1594,6 +1614,9 @@ class NativeLlamaEngine(QThread):
                 )
 
         pol = self.get_execution_policy()
+        if not allow_thinking:
+            pol = thinking_off_for_call(pol)
+        self._last_call_policy = pol
         if contract.mode == "rendered":
             prompt_txt = contract.prompt or ""
             recon_note = "contract_mode=rendered"
@@ -1726,6 +1749,8 @@ class NativeLlamaEngine(QThread):
         self,
         contract: PromptContract,
         messages: list[dict],
+        *,
+        thinking_off: bool = False,
     ) -> tuple[str, list[str]]:
         """
         Build the exact prompt string and merged stop list passed to ``create_completion``.
@@ -1733,6 +1758,9 @@ class NativeLlamaEngine(QThread):
         Uses ``PromptContract`` + ``reconstruct_formatted_prompt`` (messages-style contracts)
         or ``contract.prompt`` (rendered). ``llama.chat_format`` is set from ``contract.chat_format``
         when present so reconstruction matches the chosen template.
+
+        ``thinking_off=True`` re-renders the turn's own contract with thinking off
+        instead of reusing its bundle (the empty-stream fallback of a Think turn).
         """
         assert self._llama is not None
         _ts = getattr(self, "_last_template_safety", None)
@@ -1762,18 +1790,35 @@ class NativeLlamaEngine(QThread):
             return (contract.prompt or ""), list(contract.stop or [])
 
         if (
-            self._last_render_bundle is not None
+            not thinking_off
+            and self._last_render_bundle is not None
             and self._bundle_contract_id is not None
             and id(contract) == self._bundle_contract_id
         ):
             b = self._last_render_bundle
             return (b.prompt, list(b.stop_tokens))
 
+        # A contract without the turn's bundle is an output-check retry: it never
+        # thinks (plan: Think fixes). Templates with ``enable_thinking`` get it off;
+        # a plain ChatML prompt for a Qwen3-family model gets the empty block.
+        from core.cognition_prompt_adapter import prefill_qwen3_empty_think
+        from core.qwen3_thinking_policy import template_kwargs_for_thinking_policy
+
+        off_kwargs = template_kwargs_for_thinking_policy(
+            thinking_off_for_call(self.get_execution_policy()),
+            model_path=str(self._model_path or ""),
+            model_name=(
+                self._model_reasoning_profile.model_name
+                if self._model_reasoning_profile
+                else os.path.basename(self._model_path or "")
+            ),
+        )
         prompt_txt, fmt_stop, _note = reconstruct_formatted_prompt(
             self._llama,
             list(contract.messages or messages),
             effective_chat_format=contract.chat_format,
             suppress_gguf_metadata=_unsafe_completion,
+            chat_template_kwargs=off_kwargs or None,
         )
         if prompt_txt is None:
             logger.warning(
@@ -1781,6 +1826,10 @@ class NativeLlamaEngine(QThread):
                 _note,
             )
             prompt_txt = ""
+        elif off_kwargs:
+            prompt_txt = prefill_qwen3_empty_think(
+                prompt_txt, "chatml", str(self._model_path or "")
+            )
         merged, _ = merge_stop_lists(list(contract.stop or []), fmt_stop)
         return prompt_txt, list(merged)
 
@@ -1878,6 +1927,58 @@ class NativeLlamaEngine(QThread):
             )
         return out
 
+    def _continue_after_reasoning(
+        self,
+        contract: PromptContract,
+        messages: list[dict],
+        continuation: str,
+        *,
+        temperature: float,
+        max_tokens: int,
+        context_window: int,
+        output_token_limit_enabled: bool,
+        cc_kw: dict[str, Any],
+    ) -> Any:
+        """Stream the answer after the reasoning was closed early.
+
+        The prompt is the turn's prompt, then ``continuation`` (the reasoning so
+        far, a short note and the closing tag), so the model goes on with the
+        answer. ``max_tokens`` is the answer's limit, clamped to the room left.
+        """
+        from core.output_token_budget import (
+            clamp_max_tokens_to_context,
+            count_prompt_tokens_for_budget,
+        )
+
+        assert self._llama is not None
+        prompt_str, merged_stops = self._completion_prompt_and_stops(contract, messages)
+        prompt_str = prepare_completion_prompt(self._llama, prompt_str) + continuation
+        answer_max = max_tokens
+        try:
+            answer_max = clamp_max_tokens_to_context(
+                n_ctx=int(self.loaded_n_ctx() or context_window or 4096),
+                prompt_token_count=count_prompt_tokens_for_budget(self._llama, prompt_str),
+                requested_max_tokens=max_tokens,
+                limit_enabled=output_token_limit_enabled,
+            )
+        except Exception as exc:
+            _debug_logger.warning("[Think] continuation clamp skipped: %s", exc)
+        _debug_logger.info(
+            "[Think] reasoning closed early; continuing with the answer "
+            "(continuation_chars=%d max_tokens=%d)",
+            len(continuation),
+            answer_max,
+        )
+        return self._llama.create_completion(
+            prompt=prompt_str,
+            temperature=temperature,
+            max_tokens=answer_max,
+            stream=True,
+            echo=False,
+            stop=merged_stops,
+            **cc_kw,
+        )
+
     def execute_from_contract(self, contract: PromptContract, messages: list[dict]) -> str:
         """
         Adapter consumed by adaptive_retry.maybe_retry().
@@ -1892,7 +1993,9 @@ class NativeLlamaEngine(QThread):
             cc_kw=native_chat_completion_kwargs(self._llama),
             stream=False,
         )
-        return str((r.get("choices") or [{}])[0].get("text") or "")
+        text = str((r.get("choices") or [{}])[0].get("text") or "")
+        # A retry may replace the streamed answer: keep reasoning out of it.
+        return strip_saved_reasoning(text)
 
     def _do_generate(self, cmd: dict) -> None:
         token_queue: queue.Queue = cmd["token_queue"]
@@ -1934,18 +2037,20 @@ class NativeLlamaEngine(QThread):
         self._gt_token_texts = []
 
         try:
+            gen_task = cmd.get("task") or PrimaryEngineTask.chat
             contract, _cc_kw = self._prepare_validation_and_logs(
                 messages,
                 temperature,
                 max_tokens,
                 stream=True,
-                task=cmd.get("task") or PrimaryEngineTask.chat,
+                task=gen_task,
                 chat_format_mode=cmd.get("chat_format_mode") or "structured",
                 reply_shape_policy=cmd.get("reply_shape_policy"),
                 turn_sampling_overrides=cmd.get("sampling_overrides"),
                 debug_caller=str(cmd.get("debug_caller") or "chat"),
                 debug_exchange_id=cmd.get("debug_exchange_id"),
                 debug_session_id=str(cmd.get("debug_session_id") or ""),
+                allow_thinking=gen_task == PrimaryEngineTask.chat,
             )
             max_tokens = self._clamp_max_tokens_for_prompt(
                 max_tokens,
@@ -1953,6 +2058,21 @@ class NativeLlamaEngine(QThread):
                 limit_enabled=output_token_limit_enabled,
             )
             effective_max_tokens = max_tokens
+            # Think: a turn that may reason gets its own channel for the reasoning,
+            # and the reasoning budget on top of the answer's token limit.
+            call_pol = getattr(self, "_last_call_policy", None)
+            reasoning_splitter: Optional[ReasoningChannelSplitter] = None
+            first_call_max_tokens = max_tokens
+            if call_pol is not None and bool(call_pol.allow_thinking_tokens):
+                reasoning_splitter = ReasoningChannelSplitter(
+                    prompt_opens_reasoning(self._last_formatted_prompt or "")
+                )
+                first_call_max_tokens = self._clamp_max_tokens_for_prompt(
+                    max_tokens + REASONING_TOKEN_BUDGET,
+                    context_window=context_window,
+                    limit_enabled=True,
+                )
+            reasoning_result = None
             cf = str(getattr(self._llama, "chat_format", "") or "")
             pre = self._last_trace_preflight or {}
 
@@ -2002,32 +2122,98 @@ class NativeLlamaEngine(QThread):
                     contract,
                     messages,
                     temperature=temperature,
-                    max_tokens=max_tokens,
+                    max_tokens=first_call_max_tokens,
                     cc_kw=_cc_kw,
                     stream=True,
                 )
-                for chunk in stream:
-                    chunk_count += 1
-                    if self._cancel_generation:
-                        break
-                    if (time.monotonic() - stream_t0) > 600.0:
-                        logger.warning("[Native] generate stream wall timeout (600s)")
-                        break
-                    try:
-                        ch0 = chunk.get("choices", [{}])[0]
-                        delta = ch0.get("text") or ""
-                        finish_reason = ch0.get("finish_reason")
-                    except Exception:
-                        delta = ""
-                        finish_reason = None
-                    if live_trace is not None:
-                        live_trace.feed_delta(delta, finish_reason)
-                    if delta:
-                        final_text += delta
-                        token_queue.put(("delta", delta))
-                    if finish_reason in ("stop", "length"):
-                        stream_finish_reason = str(finish_reason or "")
-                        break
+                if reasoning_splitter is not None:
+                    wall_cap_s = 600.0 + REASONING_STREAM_EXTRA_S
+
+                    def _abort_reason() -> Optional[str]:
+                        if self._cancel_generation:
+                            return "cancelled"
+                        if (time.monotonic() - stream_t0) > wall_cap_s:
+                            logger.warning(
+                                "[Native] generate stream wall timeout (%ss)", int(wall_cap_s)
+                            )
+                            return "timeout"
+                        return None
+
+                    def _on_raw_chunk(delta: str, finish_reason: Optional[str]) -> None:
+                        nonlocal chunk_count
+                        chunk_count += 1
+                        if live_trace is not None:
+                            live_trace.feed_delta(delta, finish_reason)
+
+                    def _continue(continuation: str):
+                        return self._continue_after_reasoning(
+                            contract,
+                            messages,
+                            continuation,
+                            temperature=temperature,
+                            max_tokens=max_tokens,
+                            context_window=context_window,
+                            output_token_limit_enabled=output_token_limit_enabled,
+                            cc_kw=_cc_kw,
+                        )
+
+                    reasoning_result = run_reasoning_stream(
+                        stream,
+                        splitter=reasoning_splitter,
+                        start_continuation=_continue,
+                        on_reasoning=lambda r: token_queue.put(("reasoning", r)),
+                        on_answer=lambda a: token_queue.put(("delta", a)),
+                        on_reasoning_end=lambda info: token_queue.put(
+                            ("reasoning_end", dict(info))
+                        ),
+                        should_abort=_abort_reason,
+                        answer_token_budget=max_tokens,
+                        reasoning_token_budget=REASONING_TOKEN_BUDGET,
+                        reasoning_time_budget_s=REASONING_TIME_BUDGET_S,
+                        on_raw_chunk=_on_raw_chunk,
+                    )
+                    final_text = reasoning_result.answer_text
+                    if reasoning_result.finish_reason in ("stop", "length"):
+                        stream_finish_reason = reasoning_result.finish_reason
+                    cmd["reasoning"] = {
+                        "text": reasoning_result.reasoning_text,
+                        "seconds": reasoning_result.reasoning_seconds,
+                        "tokens": reasoning_result.reasoning_tokens,
+                        "cut_short": reasoning_result.cut_short,
+                    }
+                    logger.info(
+                        "[Think] reasoning_tokens=%d reasoning_s=%.1f answer_tokens=%d "
+                        "cut_short=%s continued=%s finish=%s",
+                        reasoning_result.reasoning_tokens,
+                        reasoning_result.reasoning_seconds,
+                        reasoning_result.answer_tokens,
+                        reasoning_result.cut_short or "-",
+                        reasoning_result.continued,
+                        reasoning_result.finish_reason or "-",
+                    )
+                else:
+                    for chunk in stream:
+                        chunk_count += 1
+                        if self._cancel_generation:
+                            break
+                        if (time.monotonic() - stream_t0) > 600.0:
+                            logger.warning("[Native] generate stream wall timeout (600s)")
+                            break
+                        try:
+                            ch0 = chunk.get("choices", [{}])[0]
+                            delta = ch0.get("text") or ""
+                            finish_reason = ch0.get("finish_reason")
+                        except Exception:
+                            delta = ""
+                            finish_reason = None
+                        if live_trace is not None:
+                            live_trace.feed_delta(delta, finish_reason)
+                        if delta:
+                            final_text += delta
+                            token_queue.put(("delta", delta))
+                        if finish_reason in ("stop", "length"):
+                            stream_finish_reason = str(finish_reason or "")
+                            break
                 cmd["inference_finished_at"] = time.monotonic()
                 log_inference_token_end(
                     caller=str(cmd.get("debug_caller") or "chat"),
@@ -2072,8 +2258,9 @@ class NativeLlamaEngine(QThread):
                     chunk_count,
                 )
                 try:
+                    # A Think turn that gave no answer falls back without thinking.
                     prompt_str, merged_stops = self._completion_prompt_and_stops(
-                        contract, messages
+                        contract, messages, thinking_off=reasoning_splitter is not None
                     )
                     prompt_str = prepare_completion_prompt(self._llama, prompt_str)
                     safe_stops = _minimal_safe_stops(self._llama, merged_stops)
@@ -2086,7 +2273,9 @@ class NativeLlamaEngine(QThread):
                         stop=safe_stops,
                         **_cc_kw,
                     )
-                    recovered = _completion_text_from_result(ns_result).strip()
+                    recovered = strip_saved_reasoning(
+                        _completion_text_from_result(ns_result)
+                    ).strip()
                     if recovered:
                         final_text = recovered
                         # Hold UI/TTS until validation/retry — a format
@@ -2302,6 +2491,8 @@ class NativeLlamaEngine(QThread):
                 task=cmd.get("task") or PrimaryEngineTask.chat,
                 debug_caller=str(cmd.get("debug_caller") or "helper"),
                 debug_exchange_id=cmd.get("debug_exchange_id"),
+                # Helper tasks never think: no reasoning display, small budgets.
+                allow_thinking=False,
             )
             cf = str(getattr(self._llama, "chat_format", "") or "")
             pre = self._last_trace_preflight or {}

@@ -63,6 +63,7 @@ from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
 from core.prompt_renderers import render_messages
 from core.prompt_layout import PromptLayoutResolution, resolve_prompt_layout
+from core.reasoning_channel import REASONING_STREAM_EXTRA_S, strip_saved_reasoning
 from core.redacted_thinking_filter import RedactedThinkingStreamFilter
 from core.native_meta_leading_strip import LeadingMetaInstructionStripper
 from core.output_degeneration import OutputDegenerationStreamObserver
@@ -402,6 +403,10 @@ class LLMWorker(QThread):
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
     turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry", ...}
+    # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
+    reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
+    # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
+    reasoning_finished = pyqtSignal(str, dict)
 
     MAX_TOTAL_RETRIEVAL_CHARS = 8000
     MEMORY_BUDGET = 1500
@@ -1353,6 +1358,19 @@ class LLMWorker(QThread):
             )
         self._discourse_by_session[sid] = promoted
 
+    def _turn_reasoning_payload(self) -> dict | None:
+        """The turn's Think block to save with the reply, or ``None``."""
+        text = str(getattr(self, "_turn_reasoning_text", "") or "").strip()
+        if not text:
+            return None
+        info = dict(getattr(self, "_turn_reasoning_info", None) or {})
+        return {
+            "text": text,
+            "seconds": float(info.get("seconds") or 0.0),
+            "tokens": int(info.get("tokens") or 0),
+            "cut_short": str(info.get("cut_short") or ""),
+        }
+
     def _persist_assistant_turn(self, final_text: str, all_ui_sources: list) -> None:
         """Persist assistant output to SQLite with poisoned-history protection."""
         if not self.session_id or not (final_text or "").strip():
@@ -1402,6 +1420,7 @@ class LLMWorker(QThread):
             logger.debug("[TurnForensics] snapshot build failed", exc_info=True)
 
         src_payload = json.dumps(all_ui_sources) if all_ui_sources else None
+        reasoning_payload = self._turn_reasoning_payload()
         bundle_id = None
         evidence_bundle = getattr(self, "_turn_evidence_bundle", None)
         transparency = None
@@ -1426,6 +1445,7 @@ class LLMWorker(QThread):
                 list(all_ui_sources or []),
                 transparency=transparency,
                 forensics=forensics,
+                reasoning=reasoning_payload,
             )
         elif all_ui_sources:
             from core.knowledge.ui_sources_payload import encode_sources_payload
@@ -1433,11 +1453,14 @@ class LLMWorker(QThread):
             src_payload = encode_sources_payload(
                 list(all_ui_sources),
                 forensics=forensics,
+                reasoning=reasoning_payload,
             )
-        elif forensics:
+        elif forensics or reasoning_payload:
             from core.knowledge.ui_sources_payload import encode_sources_payload
 
-            src_payload = encode_sources_payload([], forensics=forensics)
+            src_payload = encode_sources_payload(
+                [], forensics=forensics, reasoning=reasoning_payload
+            )
         self._turn_last_assistant_msg_id = self.db.add_message(
             self.session_id,
             "assistant",
@@ -1549,6 +1572,10 @@ class LLMWorker(QThread):
             if role not in ("user", "assistant", "system"):
                 role = "user"
             content = m.get("content") or ""
+            if role == "assistant":
+                # Think: replies saved before the reasoning channel carry their
+                # reasoning; the model gets the answer only (Qwen3.5 card).
+                content = strip_saved_reasoning(content)
             if len(content) > max_single:
                 content = content[: max_single - len(suffix)] + suffix
             capped.append({"role": role, "content": content})
@@ -1734,6 +1761,10 @@ class LLMWorker(QThread):
         self._turn_context: TurnContext | None = None
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
+        # Think: the reply's reasoning, kept apart from the answer (shown, saved
+        # with the reply, never spoken or sent back to the model).
+        self._turn_reasoning_text = ""
+        self._turn_reasoning_info: dict = {}
         self._turn_capability_trace_ctx = None
         self._turn_diagnostics_system_hint = ""
         self._composer_diagnostics_active = False
@@ -5504,8 +5535,9 @@ class LLMWorker(QThread):
             _emit_filtered(tail)
 
         saw_end = False
+        stream_wall_cap_s = float(self._MAX_STREAM_WALL_SECONDS)
         while True:
-            if time.time() - stream_wall_start > self._MAX_STREAM_WALL_SECONDS:
+            if time.time() - stream_wall_start > stream_wall_cap_s:
                 logger.error("[LLM] Native stream exceeded wall-time cap.")
                 self._native_engine.request_cancel_generation()
                 break
@@ -5516,6 +5548,26 @@ class LLMWorker(QThread):
             except queue.Empty:
                 if done_event.is_set() and token_queue.empty():
                     break
+                continue
+
+            if kind == "reasoning":
+                # Think: shown in its own block; never spoken, checked or saved
+                # as the answer. A reasoning turn gets the engine's extra time.
+                piece = str(data or "")
+                if piece:
+                    so_far = str(getattr(self, "_turn_reasoning_text", "") or "")
+                    if not so_far:
+                        stream_wall_cap_s = float(
+                            self._MAX_STREAM_WALL_SECONDS + REASONING_STREAM_EXTRA_S
+                        )
+                    self._turn_reasoning_text = so_far + piece
+                    self.reasoning_streamed.emit(self.session_id or "", piece)
+                continue
+            if kind == "reasoning_end":
+                self._turn_reasoning_info = dict(data or {})
+                self.reasoning_finished.emit(
+                    self.session_id or "", dict(self._turn_reasoning_info)
+                )
                 continue
 
             if kind == "delta":

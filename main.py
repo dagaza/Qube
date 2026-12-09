@@ -668,6 +668,13 @@ class Qube:
         # Conversations View Routing
         self.llm_worker.token_streamed.connect(w.conversations_view.on_llm_token_streamed)
         self.llm_worker.stream_replaced.connect(w.conversations_view.on_llm_stream_replaced)
+        # Think: reasoning goes to its own collapsed block above the answer.
+        self.llm_worker.reasoning_streamed.connect(
+            w.conversations_view.on_llm_reasoning_streamed
+        )
+        self.llm_worker.reasoning_finished.connect(
+            w.conversations_view.on_llm_reasoning_finished
+        )
         self.llm_worker.sources_found.connect(w.conversations_view.on_sources_found)
         self.llm_worker.evidence_transparency_found.connect(
             w.conversations_view.on_evidence_transparency_found
