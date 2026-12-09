@@ -47,6 +47,7 @@ from core.knowledge.quality_eval import (  # noqa: E402
     RANKER_NAMES,
     RANKING_ABLATIONS,
     REPLAY_ARMS,
+    ROUTE_POLICY,
     RankerUnavailable,
     aggregate_reports,
     compare_to_baseline,
@@ -179,9 +180,10 @@ def main() -> int:
     parser.add_argument(
         "--route-arm",
         default=None,
-        choices=ROUTE_ARMS,
-        help="Rank the pool of one S13 routing arm; fixtures without captured "
-        "routes keep their first-captured pool",
+        choices=(*ROUTE_ARMS, ROUTE_POLICY),
+        help="Rank the pool of one S13 routing arm, or of 'policy': production's route as "
+        "today's routing code chooses it (S53); fixtures without captured routes keep "
+        "their first-captured pool",
     )
     parser.add_argument(
         "--trusted-arm",

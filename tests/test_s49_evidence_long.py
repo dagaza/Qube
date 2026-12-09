@@ -266,6 +266,11 @@ class CaptureTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tool = _load_capture_tool()
         self.calls: list[tuple[str, dict]] = []
+        # The capture tool as S49 ran it: the biomedical route still searched
+        # Europe PMC, the slow source these tests time (S53, D135, left it out).
+        patcher = patch("core.knowledge.scientific_adapters.FIRST_SEARCH_EXCLUDED", frozenset())
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def _fake_search(self, aid: str):
         def fn(q, **kwargs):

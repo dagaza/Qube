@@ -268,15 +268,48 @@ def pool_variant(fixture: dict[str, Any], query_mode: str = "production") -> str
     return "production"
 
 
+# Plan S53: production's route as the routing code chooses it now, recomputed
+# for each fixture instead of read from the capture (S13's arms are recorded).
+ROUTE_POLICY = "policy"
+
+
 def fixture_route(
     fixture: dict[str, Any], variant: str, route_arm: str | None
 ) -> tuple[str, ...] | None:
     """Adapter order of ``route_arm`` for ``variant``, ``None`` when not captured."""
     if not route_arm:
         return None
+    if route_arm == ROUTE_POLICY:
+        return policy_route(fixture, variant)
     routes = (fixture.get("routes") or {}).get(variant) or {}
     route = routes.get(route_arm)
     return tuple(str(a) for a in route) if route is not None else None
+
+
+def policy_route(fixture: dict[str, Any], variant: str) -> tuple[str, ...] | None:
+    """Production's route for ``variant`` under today's routing code (plan S53).
+
+    The scientific policy (``apply_scientific_adapter_policy``) with the default
+    sources, for the question the capture routed: the production query, or the
+    standalone question. Only sources one of the fixture's recorded routes
+    searched are kept, since only theirs have rows. ``None`` for a fixture
+    without recorded routes for ``variant``, or another variant; its pool is
+    then the first capture's, as for every route arm.
+    """
+    routes = (fixture.get("routes") or {}).get(variant) or {}
+    if not routes or variant not in ("production", "standalone"):
+        return None
+    from core.knowledge.scientific_adapters import apply_scientific_adapter_policy
+    from core.knowledge.source_preferences import get_effective_enabled_adapters
+    from core.knowledge.types import SERVICE_SCIENTIFIC_EVIDENCE
+
+    if variant == "standalone":
+        query = str(fixture.get("standalone_question") or "").strip()
+    else:
+        query = str(fixture.get("retrieval_query") or fixture.get("query_clean") or "")
+    enabled = get_effective_enabled_adapters(SERVICE_SCIENTIFIC_EVIDENCE, stored_preferences=None)
+    searched = {str(a) for ids in routes.values() for a in ids or ()}
+    return tuple(a for a in apply_scientific_adapter_policy(enabled, query=query) if a in searched)
 
 
 def fixture_has_routes(fixture: dict[str, Any], query_mode: str = "production") -> bool:
