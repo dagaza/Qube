@@ -26,7 +26,10 @@ KINDS = {"scholarly", "practical", "reference", "textbook", "personal", "task", 
 
 class HeldOutSetTests(unittest.TestCase):
     def test_frozen_by_hash(self):
-        self.assertEqual(hashlib.sha256(HELDOUT.read_bytes()).hexdigest(), HELDOUT_SHA256)
+        # The hash is of the bytes as frozen and committed, with LF line endings;
+        # a Windows checkout may turn them into CRLF.
+        data = HELDOUT.read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(hashlib.sha256(data).hexdigest(), HELDOUT_SHA256)
 
     def test_composition(self):
         cases = json.loads(HELDOUT.read_text(encoding="utf-8"))["cases"]
