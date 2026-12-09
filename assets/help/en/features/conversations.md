@@ -85,7 +85,7 @@ Export buttons stay disabled until the thread has at least one message.
 | Control | What it does |
 |---------|----------------|
 | **Web** | When on, web search applies to **every following message** in this chat until turned off |
-| **Think** | Shows model reasoning in replies (**Internal Engine** only, when the loaded model supports it) |
+| **Think** | The model reasons before it answers (slower). The reasoning appears in a folded **Thinking** block above the reply; click it to read it. Reasoning that runs past about 2,000 tokens or 5 minutes is cut short so the answer still comes. **Internal Engine** only, when the loaded model supports it |
 | Context chips | Attached `@` items above the input; **×** removes one |
 | **Attach (@)** | Opens the `@` palette (Files, Conversations, Tools, Skills, Commands) |
 | Push-to-talk mic | **Speak your message (push-to-talk)** — one-shot dictation |
