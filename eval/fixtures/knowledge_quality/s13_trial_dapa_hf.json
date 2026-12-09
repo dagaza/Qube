@@ -48,6 +48,16 @@
       "europe_pmc": "DAPA-HF trial",
       "crossref": "DAPA-HF trial",
       "arxiv": "DAPA-HF"
+    },
+    "second_production": {
+      "pubmed": "Heart Failure",
+      "cdc": "Heart Failure",
+      "clinicaltrials_gov": "Heart Failure",
+      "openfda": "Heart Failure",
+      "openalex": "Heart Failure",
+      "europe_pmc": "Heart Failure",
+      "crossref": "Heart Failure",
+      "arxiv": "Heart Failure"
     }
   },
   "routes": {
@@ -68,6 +78,22 @@
       ]
     },
     "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second_production": {
       "production": [
         "pubmed",
         "nice",
@@ -1913,6 +1939,2160 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Social Support Influences Medication Adherence Among Persons With Heart Failure: A Systematic Review.",
+      "snippet": "Effective heart failure management requires adherence to complex medication regimens to prevent worsening symptoms and hospital readmission. Higher social support is associated with better heart failure outcomes, but the role of social support in promoting medication adherence is not well understood. To examine the relationship between social support and medication adherence among persons with heart failure, with findings that may inform recommendations for future research and clinical practice. A systematic search was conducted in PubMed, CINAHL, Embase, and PsycINFO, using a PICO-formulated ",
+      "full_text": "Effective heart failure management requires adherence to complex medication regimens to prevent worsening symptoms and hospital readmission. Higher social support is associated with better heart failure outcomes, but the role of social support in promoting medication adherence is not well understood. To examine the relationship between social support and medication adherence among persons with heart failure, with findings that may inform recommendations for future research and clinical practice. A systematic search was conducted in PubMed, CINAHL, Embase, and PsycINFO, using a PICO-formulated research question. Methodological quality was evaluated using the Mixed Methods Appraisal Tool. Data on participant characteristics, social support and medication adherence measures, and the associations between social support and medication adherence were extracted and synthesized using vote counting based on the direction of effect and narrative synthesis. Results were organized by key thematic areas. The selected studies (n = 18) predominantly had nonexperimental designs and were conducted in the United States. Family members were frequently reported as sources of social support. Social support was found to be directly and positively associated with heart failure medication adherence (n = 12). Additionally, the relationship between social support and medication adherence is also mediated by psychological factors, such as self-efficacy (n = 1) and attitudes (n = 2). Social support is positively associated with improved medication adherence in heart failure. Most investigators examined the presence of social support rather than its quality. Further research is needed to improve relationship quality measurement and examine mediators to inform interventions. Routine social network assessment may identify support needs. Copyright © 2026 Wolters Kluwer Health, LLC. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153553/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Inmueang, Kronthip",
+        "Kruahong, Suratsawadee",
+        "Piniera, Brian Billy",
+        "Sethi, Sejal",
+        "Karthik, Meenakshi",
+        "Graven, Lucinda J",
+        "Saylor, Martha Abshire"
+      ],
+      "venue": "The Journal of cardiovascular nursing",
+      "publication_date": "2026-Dec",
+      "doi": "10.1097/JCN.0000000000001407",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153553",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Early Detection of Heart Failure with Preserved Ejection Fraction in Uremic Patients Using Three-Dimensional Speckle-Tracking Imaging.",
+      "snippet": "Conventional echocardiography does not identify abnormal cardiac function for heart failure with preserved ejection fraction (HFpEF) in patients with uremia. This study aimed to investigate the diagnostic value of three-dimensional speckle-tracking imaging (3D-STI) for HFpEF in uremia patients. A total of 108 participants were divided into the non-HFpEF group (n = 54) and the HFpEF group (n = 54) based on whether they met the diagnostic criteria for HFpEF as specified in the 2021 European Society of Cardiology Guidelines for the Diagnosis and Treatment of Acute and Chronic Heart Failure. The s",
+      "full_text": "Conventional echocardiography does not identify abnormal cardiac function for heart failure with preserved ejection fraction (HFpEF) in patients with uremia. This study aimed to investigate the diagnostic value of three-dimensional speckle-tracking imaging (3D-STI) for HFpEF in uremia patients. A total of 108 participants were divided into the non-HFpEF group (n = 54) and the HFpEF group (n = 54) based on whether they met the diagnostic criteria for HFpEF as specified in the 2021 European Society of Cardiology Guidelines for the Diagnosis and Treatment of Acute and Chronic Heart Failure. The study compared various parameters between two groups, including global longitudinal strain (GLS), global circumferential strain (GCS), global radial strain (GRS), global area strain (GAS), left ventricular global peak twist angle (twist), and torsion. Multivariate logistic regression analysis was used to analyze the factors influencing HFpEF. Receiver operating characteristic (ROC) curve analysis was employed to evaluate the area under the curve (AUC) of GLS, GCS, GRS, GAS, twist, and torsion parameters in predicting the occurrence of HFpEF in uremia patients. Cox regression analysis was used to analyze the prognostic value of GLS for recurrent adverse cardiovascular events. Compared to the non-HFpEF group, the HFpEF group showed lower values for GLS, GCS, GRS, GAS, twist, and torsion (p < 0.05). Multivariate logistic regression showed that GLS was an independent risk factor for HFpEF in patients with uremia (Exp(B) = 1.586, p < 0.001). ROC curve analysis showed that GLS had an AUC value of 0.794, with a sensitivity of 90.7% and a specificity of 55.6%. The GAS, with an AUC value of 0.793, had a sensitivity of 88.9% and a specificity of 53.8%. The GRS, with an AUC value of 0.803, had a sensitivity of 88.9% and a specificity of 57.4%. Cox regression analysis showed that GLS was a risk factor for recurrent adverse cardiovascular events (p < 0.05). 3D-STI is effective in identifying altered cardiac function indicative of HFpEF in uremic patients, demonstrating potential predictive value. © 2025 S. Karger AG, Basel.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153426/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Jin, Mei",
+        "Ma, Lingxiang",
+        "Li, Bing",
+        "Huang, Xuning",
+        "Chen, Meihua"
+      ],
+      "venue": "Cardiology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1159/000549084",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153426",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Uremia",
+        "Female",
+        "Heart Failure",
+        "Male",
+        "Stroke Volume",
+        "Global Longitudinal Strain",
+        "Echocardiography, Three-Dimensional",
+        "Aged",
+        "Middle Aged",
+        "Early Diagnosis",
+        "ROC Curve"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Association of fractures with death, graft loss, and heart failure after living-donor kidney transplantation.",
+      "snippet": "In kidney transplant recipients (KTRs), fractures have been linked to increased mortality; however, their association with graft loss or heart failure remains unclear. In addition, osteoporosis and heart failure affect each other, mediated by several factors including aging to frailty. Therefore, this study investigated the association between major osteoporotic fractures (MOF) and mortality, graft loss, coronary artery disease (CAD), and heart failure after kidney transplantation. This single-center retrospective cohort included adult KTRs aged > 18 years. Patients with MOFs were identified, ",
+      "full_text": "In kidney transplant recipients (KTRs), fractures have been linked to increased mortality; however, their association with graft loss or heart failure remains unclear. In addition, osteoporosis and heart failure affect each other, mediated by several factors including aging to frailty. Therefore, this study investigated the association between major osteoporotic fractures (MOF) and mortality, graft loss, coronary artery disease (CAD), and heart failure after kidney transplantation. This single-center retrospective cohort included adult KTRs aged > 18 years. Patients with MOFs were identified, and risk factors for MOF were investigated using logistic regression and restricted cubic spline analyses. KTRs were categorized by the presence or absence of MOF following transplantation. The primary endpoint was death with functioning graft (DWFG), whereas secondary endpoints included death-censored graft loss (DCGL), CAD, and hospitalization for acute decompensated heart failure (HHF)-free survival. Cox proportional hazards models employing MOF as a time-dependent covariate were used to evaluate associations with outcomes. MOFs were identified in 151 of 1,262 KTRs over a median follow-up period of 88.7 months. Age, sex, and history of MOF were significant risk factors. A low T-score was associated with a higher risk of MOF. DWFG (hazard ratio [HR] 2.964, P < 0.001), DCGL (HR 2.356, P = 0.001 after 4.5 years), and HHF (HR 4.229, P < 0.001) significantly increased following MOF, whereas CAD showed no difference. In the MOF group, DWFG and DCGL occurred more frequently after HHF. Most of the HHF events were heart failure with preserved ejection fraction. Risk-set matched propensity score analyses were added to adjust patient's backgrounds particularly in age and muscle wasting, which were consistent with main results. In conclusion, MOF and subsequent HHF are significant predictors of DWFG and DCGL in KTRs. Copyright: © 2026 Shimamoto et al. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153419/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Shimamoto, Yuki",
+        "Hiramitsu, Takahisa",
+        "Okada, Manabu",
+        "Ienaga, Ayano",
+        "Himeno, Tomoki",
+        "Hasegawa, Yuki",
+        "Futamura, Kenta",
+        "Narumi, Shunji",
+        "Uchida, Kazuharu",
+        "Watarai, Yoshihiko",
+        "Kobayashi, Takaaki"
+      ],
+      "venue": "PloS one",
+      "publication_date": "2026",
+      "doi": "10.1371/journal.pone.0364387",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153419",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Heart Failure",
+        "Female",
+        "Kidney Transplantation",
+        "Male",
+        "Retrospective Studies",
+        "Middle Aged",
+        "Living Donors",
+        "Risk Factors",
+        "Graft Rejection",
+        "Graft Survival",
+        "Osteoporotic Fractures",
+        "Aged",
+        "Proportional Hazards Models"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Oral-systemic vulnerability in heart failure across the lifespan: toward an integrated extracardiac assessment framework.",
+      "snippet": "Heart failure is accompanied by extracardiac vulnerability that is incompletely captured by conventional cardiac assessment. Periodontal and systemic inflammation, oral dysfunction, nutritional impairment, frailty and altered microbial ecology may cluster in adults with heart failure. However, recent reviews of periodontitis and heart failure have not established causality or a cardiovascular benefit from periodontal treatment. This state-of-the-art review therefore focuses on the potential clinical utility of age-appropriate oral-systemic phenotyping, and explicitly separates mechanistic plau",
+      "full_text": "Heart failure is accompanied by extracardiac vulnerability that is incompletely captured by conventional cardiac assessment. Periodontal and systemic inflammation, oral dysfunction, nutritional impairment, frailty and altered microbial ecology may cluster in adults with heart failure. However, recent reviews of periodontitis and heart failure have not established causality or a cardiovascular benefit from periodontal treatment. This state-of-the-art review therefore focuses on the potential clinical utility of age-appropriate oral-systemic phenotyping, and explicitly separates mechanistic plausibility, predictive evidence and indications for routine care. A life-course perspective introduces a distinct paediatric evidence stream: children with congenital heart disease may have caries, oral-care barriers, feeding disorders and nutritional vulnerability, but congenital heart disease is not synonymous with clinically diagnosed heart failure. Paediatric studies of oral health rarely validate heart failure-specific prognostic endpoints, and adult periodontal scores or frailty models cannot be transferred to children without study. We examine inflammatory and oral-gut microbial hypotheses, blood and salivary biomarkers, oral function, sleep and care accessibility while identifying confounding and reverse causation. We propose an integrated, life-course framework for assessing oral-systemic vulnerability alongside established heart failure phenotyping, linking biological mechanisms, oral function and clinical vulnerability while distinguishing established care needs from unvalidated prognostic indicators. We outline prospective cohort and interventional designs that test incremental prediction against standard heart failure variables and use adjudicated clinical outcomes. Dental care should be offered for oral-health indications and endocarditis prevention where guideline-supported; no evidence currently supports periodontal treatment as a heart failure disease-modifying strategy. © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153417/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Brawańska-Maśluch, Kinga",
+        "Sołtysiak, Aleksandra",
+        "Lipieta, Miłosz",
+        "Brawańska, Helena",
+        "Śmigiel, Robert",
+        "Kurpas, Donata"
+      ],
+      "venue": "ESC heart failure",
+      "publication_date": "2026-Dec",
+      "doi": "10.1093/eschf/xvag301",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153417",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical implications of right atrial function assessed by strain imaging.",
+      "snippet": "Right atrial (RA) strain analysis using two-dimensional speckle-tracking echocardiography can assess components of RA function, including reservoir, conduit, and contraction functions, which are otherwise difficult to evaluate noninvasively. The prognostic utility of RA strain has been reported in various cardiovascular diseases, including pulmonary hypertension (PH), tricuspid regurgitation, left-sided heart failure, and cardiac amyloidosis. RA strain analysis is also useful for other purposes, including diagnosing PH and heart failure with preserved ejection fraction and predicting new-onset",
+      "full_text": "Right atrial (RA) strain analysis using two-dimensional speckle-tracking echocardiography can assess components of RA function, including reservoir, conduit, and contraction functions, which are otherwise difficult to evaluate noninvasively. The prognostic utility of RA strain has been reported in various cardiovascular diseases, including pulmonary hypertension (PH), tricuspid regurgitation, left-sided heart failure, and cardiac amyloidosis. RA strain analysis is also useful for other purposes, including diagnosing PH and heart failure with preserved ejection fraction and predicting new-onset atrial fibrillation (AF) and AF recurrence after cardioversion or catheter ablation. Although RA strain is useful for various purposes, it has several limitations. RA strain analysis using two-dimensional speckle-tracking echocardiography evaluates only part of the RA, and wide normal ranges and varying cutoff points have been reported among studies. To address these limitations, large-scale, multicenter prospective studies and wider adoption of new modalities that can evaluate the entire RA, such as three-dimensional speckle-tracking echocardiography, will be needed in the future. © 2026. Japanese Society of Echocardiography.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153101/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Usuku, Hiroki",
+        "Yamamoto, Eiichiro",
+        "Oike, Fumi",
+        "Ishii, Masanobu",
+        "Oda, Seitaro",
+        "Izumiya, Yasuhiro",
+        "Tsujita, Kenichi"
+      ],
+      "venue": "Journal of echocardiography",
+      "publication_date": "2026-Dec",
+      "doi": "10.1007/s12574-026-00764-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153101",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The risk-treatment paradox in secondary fracture prevention: cardiovascular disease as a barrier to anti-osteoporosis medication initiation after hip fracture.",
+      "snippet": "In this nationwide cohort of 57,887 hip fracture patients, cardiovascular disease-especially heart failure-was strongly associated with lower initiation of AOM, independent of mortality. These findings highlight a persistent risk-treatment paradox in which the frailest patients receive the least secondary fracture prevention. Patients with cardiovascular disease (CVD) are at increased risk of hip fractures, yet their post-fracture management may be complicated by frailty and competing risks. We examined whether specific CVDs are associated with a treatment gap in secondary fracture prevention.",
+      "full_text": "In this nationwide cohort of 57,887 hip fracture patients, cardiovascular disease-especially heart failure-was strongly associated with lower initiation of AOM, independent of mortality. These findings highlight a persistent risk-treatment paradox in which the frailest patients receive the least secondary fracture prevention. Patients with cardiovascular disease (CVD) are at increased risk of hip fractures, yet their post-fracture management may be complicated by frailty and competing risks. We examined whether specific CVDs are associated with a treatment gap in secondary fracture prevention. We used Danish national health registries to identify patients aged ≥65 years with a first-time hip fracture between 2010 and 2020 and no recent anti-osteoporosis medication (AOM) use. Cardiovascular conditions within a 10-year lookback period were grouped into seven CVD categories. The outcome was 12-month AOM initiation, captured through prescriptions and hospital treatment codes. Cumulative incidence functions accounted for death as a competing risk. Of 57,887 patients, 32,441 (56%) had CVD. The 12-month cumulative incidence of AOM initiation was 21.0% (95% CI: 20-21%) among patients without CVD and consistently lower across all CVD groups, ranging from 12.2% (95% CI: 11-13%) in heart failure to 17.3% (95% CI: 17-18%) in hypertension. Although AOM initiation increased over time, the relative treatment gap for patients with CVD persisted. Mortality was highest in the heart-failure group, with a 12-month competing risk of 43.2%. Cardiovascular disease-particularly heart failure-is a substantial barrier to secondary fracture prevention after hip fracture. This persistent risk-treatment paradox leaves the most vulnerable patients without evidence-based bone-protective therapy, with potential consequences for rehabilitation and long-term function. © 2026. The Author(s), under exclusive licence to the International Osteoporosis Foundation and the Bone Health and Osteoporosis Foundation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153008/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Deutch, Mikkel Rodin",
+        "Sundbøll, Jens",
+        "Haaber, Rikke Sommer",
+        "Pedersen, Alma B"
+      ],
+      "venue": "Osteoporosis international : a journal established as result of cooperation between the European Foundation for Osteoporosis and the National Osteoporosis Foundation of the USA",
+      "publication_date": "2026-Dec",
+      "doi": "10.1007/s00198-026-08361-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153008",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "From Cardiogenic Shock to Recovery in Fulminant ICI-Associated Myocarditis.",
+      "snippet": "Immune checkpoint inhibitor (ICI)-associated myocarditis is rare but can rapidly progress to electrical instability, biventricular failure, and cardiogenic shock. A 42-year-old woman with triple-negative breast cancer presented 9 weeks after her last pembrolizumab dose with fever, hypotension, and dizziness. She developed wide-complex tachycardia and cardiogenic shock requiring defibrillation, intubation, and central venoarterial extracorporeal membrane oxygenation. Coronary angiography showed no coronary disease, and right ventricular biopsy demonstrated active myocarditis. She received pulse",
+      "full_text": "Immune checkpoint inhibitor (ICI)-associated myocarditis is rare but can rapidly progress to electrical instability, biventricular failure, and cardiogenic shock. A 42-year-old woman with triple-negative breast cancer presented 9 weeks after her last pembrolizumab dose with fever, hypotension, and dizziness. She developed wide-complex tachycardia and cardiogenic shock requiring defibrillation, intubation, and central venoarterial extracorporeal membrane oxygenation. Coronary angiography showed no coronary disease, and right ventricular biopsy demonstrated active myocarditis. She received pulse-dose methylprednisolone, intravenous immunoglobulin, abatacept, and temporary mechanical circulatory support. Left ventricular ejection fraction declined from 45%-50% to 10%-15%, then recovered to 55%-60%. The patient was ambulatory on discharge. In unstable patients with suspected ICI-associated myocarditis, diagnostic evaluation, immunosuppression, rhythm management, and circulatory support should proceed in parallel. ICI-associated myocarditis may cause rapid electrical and hemodynamic collapse. Meaningful recovery after fulminant disease is possible with early multidisciplinary cardio-oncology care. Copyright © 2026 The Authors. Published by Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152841/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ali, Mohammed",
+        "Bates, Catherine",
+        "Narendran, Ramkumar",
+        "Berrios, Emanuel Irizarry",
+        "Prasad, Mark",
+        "Grewal, Nicholas",
+        "Loftspring, Ethan",
+        "Marks, Daniel",
+        "Sanghani, Rupa",
+        "Nair, Gatha"
+      ],
+      "venue": "JACC. Case reports",
+      "publication_date": "2026-Dec",
+      "doi": "10.1016/j.jaccas.2026.111801",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43152841",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Community nurses' experience of lower leg ulcer management in patients with heart failure: an interpretative phenomenological analysis.",
+      "snippet": "Compression therapy is recognised as the cornerstone of evidence-based lower limb ulcer management and is considered the gold standard treatment for venous leg ulcers. Despite this, evidence shows that compression therapy is frequently withheld in patients with coexisting heart failure because of persistent concerns about fluid overload and potential cardiac destabilisation, and condition-specific guidance remains limited. This article explores community nurses' lived experiences of managing lower leg ulcers in patients with heart failure, focusing on clinical reasoning and treatment decision ",
+      "full_text": "Compression therapy is recognised as the cornerstone of evidence-based lower limb ulcer management and is considered the gold standard treatment for venous leg ulcers. Despite this, evidence shows that compression therapy is frequently withheld in patients with coexisting heart failure because of persistent concerns about fluid overload and potential cardiac destabilisation, and condition-specific guidance remains limited. This article explores community nurses' lived experiences of managing lower leg ulcers in patients with heart failure, focusing on clinical reasoning and treatment decision making, identifying barriers and facilitators to initiating compression therapy. Eight community nurses from six organisations participated in semi-structured interviews for an interpretative phenomenological analysis. Data were analysed using a hermeneutic, idiographic approach. Three main group experiential themes were identified: obstacles, consequences and strategies. Heart failure was frequently highlighted as a 'red flag', contributing to cautious or limited use of compression therapy in patients with heart failure, delayed treatment and emotional labour. The perceived risks and assumed contraindications strongly shaped decision making, restricting compression therapy use in patients with heart failure. Clinical uncertainty reflects a gap between emerging evidence and practice guidance. The findings highlight the need for targeted education and updated guidelines to challenge assumptions about compression use in patients with heart failure, promote confident and evidence-based practice.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152712/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Omoruyi, Stephani"
+      ],
+      "venue": "British journal of community nursing",
+      "publication_date": "2026-Dec",
+      "doi": "10.12968/bjcn.2026.0041",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43152712",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ARCHIVED - Heart Failure",
+      "snippet": "Basic Metadata\nNote: condition new in 2017.\n*Rates per 100,000 population. Age-adjusted rates per 100,000 2000 US standard population.\n\n**Blank Cells: Rates not calculated for fewer than 5 events. Rates not calculated in cases where zip code is unknown.\n\n***API: Asian/Pacific Islander.\n***AIAN: American Indian/Alaska Native.\n\nPrepared by: County of San Diego, Health & Human Services Agency, Public Health Services, Community Health Statistics Unit, 2019.\n\nCode Source: ICD-9CM - AHRQ HCUP CCS v2015. ICD-10CM - AHRQ HCUP CCS v2018. ICD-10 Mortality - California Department of Public Health, Group ",
+      "full_text": "Basic Metadata\nNote: condition new in 2017.\n*Rates per 100,000 population. Age-adjusted rates per 100,000 2000 US standard population.\n\n**Blank Cells: Rates not calculated for fewer than 5 events. Rates not calculated in cases where zip code is unknown.\n\n***API: Asian/Pacific Islander.\n***AIAN: American Indian/Alaska Native.\n\nPrepared by: County of San Diego, Health & Human Services Agency, Public Health Services, Community Health Statistics Unit, 2019.\n\nCode Source: ICD-9CM - AHRQ HCUP CCS v2015. ICD-10CM - AHRQ HCUP CCS v2018. ICD-10 Mortality - California Department of Public Health, Group Cause of Death Codes 2013; NHCS ICD-10 2e-v1 2017.\n\nData Guide, Dictionary, and Codebook:\nhttps://www.sandiegocounty.gov/content/dam/sdc/hhsa/programs/phs/CHS/Community%20Profiles/Public%20Health%20Services%20Codebook_Data%20Guide_Metadata_10.2.19.xlsx",
+      "url": "https://data.cdc.gov/d/hmfb-8kre",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-10-07",
+      "document_type": "government_publication",
+      "dataset_id": "hmfb-8kre",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exercise training in heart failure",
+      "snippet": "Chronic heart failure (CHF) is a common condition with a poor prognosis. It is associated with poor exercise tolerance and debilitating symptoms. These symptoms appear to be associated with pathophysiological changes that occur systemically in the patient with CHF. Exercise training in carefully selected patients has been shown to be safe and to improve exercise capacity. Many of the pathophysiological abnormalities of CHF are improved by training. Some studies have suggested a possible improvement in morbidity and mortality with training. This review analyzes the controlled clinical trials of",
+      "full_text": "Chronic heart failure (CHF) is a common condition with a poor prognosis. It is associated with poor exercise tolerance and debilitating symptoms. These symptoms appear to be associated with pathophysiological changes that occur systemically in the patient with CHF. Exercise training in carefully selected patients has been shown to be safe and to improve exercise capacity. Many of the pathophysiological abnormalities of CHF are improved by training. Some studies have suggested a possible improvement in morbidity and mortality with training. This review analyzes the controlled clinical trials of exercise training in CHF published to date.",
+      "url": "https://data.cdc.gov/d/36hn-ih62",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "36hn-ih62",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pacing in congestive heart failure",
+      "snippet": "Despite the major advances in medical drug therapy, heart failure remains a syndrome associated with high mortality and morbidity. Biventricular or left ventricular (LV) short atrioventricular (AV) delay pacing is being tested in congestive heart failure patients with left bundle branch block. The aim is to resynchronise the dyscoordinate LV contraction. A number of studies are underway, but it is clear that while some patients respond remarkably, this is highly variable. Accurate identification of patients likely to benefit will be crucial. The mechanism of benefit is unclear. A greater under",
+      "full_text": "Despite the major advances in medical drug therapy, heart failure remains a syndrome associated with high mortality and morbidity. Biventricular or left ventricular (LV) short atrioventricular (AV) delay pacing is being tested in congestive heart failure patients with left bundle branch block. The aim is to resynchronise the dyscoordinate LV contraction. A number of studies are underway, but it is clear that while some patients respond remarkably, this is highly variable. Accurate identification of patients likely to benefit will be crucial. The mechanism of benefit is unclear. A greater understanding of the physiological consequences of pacing will be necessary to accurately identify these patients.",
+      "url": "https://data.cdc.gov/d/3pfz-8tpu",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "3pfz-8tpu",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debate: Statins should be used in patients with heart failure",
+      "snippet": "Treatment to prevent progression of heart failure has been targeted to reverse the consequences of heart failure and to a lesser extent the cause – the atherosclerotic plaque itself. Less than 50% of patients with heart failure are treated with lipid intervention. Heart failure (New York Heart Association [NYHA] functional classes I and II) is associated with an increase in low-density lipoproteins (LDL) and triglycerides while high-density lipoproteins (HDL) is lowered. In NYHA class IV, cholesterol is reduced due to depressed production in the liver. Although lipoproteins, especially LDL and",
+      "full_text": "Treatment to prevent progression of heart failure has been targeted to reverse the consequences of heart failure and to a lesser extent the cause – the atherosclerotic plaque itself. Less than 50% of patients with heart failure are treated with lipid intervention. Heart failure (New York Heart Association [NYHA] functional classes I and II) is associated with an increase in low-density lipoproteins (LDL) and triglycerides while high-density lipoproteins (HDL) is lowered. In NYHA class IV, cholesterol is reduced due to depressed production in the liver. Although lipoproteins, especially LDL and HDL, may have some protective effect in binding and neutralising endotoxins released from the intestine during terminal heart failure, observational studies in patients with heart failure strongly suggest that lipid modification with statins may reduce progression of heart failure as well as reducing heart failure mortality.",
+      "url": "https://data.cdc.gov/d/st9y-ym6f",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "st9y-ym6f",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debate: Should statin be used in patients with heart failure?",
+      "snippet": "Statins reduce mortality of patients with coronary artery disease (CAD). However, by protocol, trials have excluded patients with chronic heart failure. Since the prevalent etiology of heart failure is CAD, preventing CAD may prevent heart failure progression. Statins may have other beneficial effects besides cholesterol lowering, such as anti-inflammatory properties and improvement of endothelial function. On the contrary, high levels of cholesterol can be beneficial in heart failure patients on the basis of the ability of serum lipoproteins to modulate inflammatory response. Furthermore, sta",
+      "full_text": "Statins reduce mortality of patients with coronary artery disease (CAD). However, by protocol, trials have excluded patients with chronic heart failure. Since the prevalent etiology of heart failure is CAD, preventing CAD may prevent heart failure progression. Statins may have other beneficial effects besides cholesterol lowering, such as anti-inflammatory properties and improvement of endothelial function. On the contrary, high levels of cholesterol can be beneficial in heart failure patients on the basis of the ability of serum lipoproteins to modulate inflammatory response. Furthermore, statins affecting mitochondrial function can have a deleterious effect on skeletal or cardiac muscles. Despite all these conflicting data, there is no evidence from trials on the effects of statins in patients with heart failure. For this reason, the Gruppo Italiano per lo Studio della Sopravvivenza nell'Infarto Miocardico (GISSI) investigators planned a controlled trial testing the effect of statins in patients with heart failure of different etiology.",
+      "url": "https://data.cdc.gov/d/yqba-zaqn",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "yqba-zaqn",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cytokines as new treatment targets in chronic heart failure",
+      "snippet": "Inflammatory cytokines may negatively influence contractility and contribute to the remodelling process in the failing myocardium. Traditional cardiovascular drugs appear to have little influence on the overall cytokine network in chronic heart failure (CHF). Increased interest in anticytokine therapy has therefore evolved. Several small studies have used tumour necrosis factor (TNF)-α as a target, resulting in improved functional capacity and myocardial performance. Intravenous immunoglobulin (IVIG) represents another therapeutic approach in which the impact on myocardial performance appears ",
+      "full_text": "Inflammatory cytokines may negatively influence contractility and contribute to the remodelling process in the failing myocardium. Traditional cardiovascular drugs appear to have little influence on the overall cytokine network in chronic heart failure (CHF). Increased interest in anticytokine therapy has therefore evolved. Several small studies have used tumour necrosis factor (TNF)-α as a target, resulting in improved functional capacity and myocardial performance. Intravenous immunoglobulin (IVIG) represents another therapeutic approach in which the impact on myocardial performance appears to be correlated with anti-inflammatory effects. These studies demonstrate potential for immunomodulation as a therapy in addition to conventional cardiovascular treatment in CHF, but the most effective drugs in this regard have yet to be identified.",
+      "url": "https://data.cdc.gov/d/kmni-cf7y",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "kmni-cf7y",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin receptor blockers in heart failure after the ELITE II trial",
+      "snippet": "Specific blockers of the angiotensin type1 receptor, angiotensin receptor blockers (ARBs), have been introduced as an alternative to angiotensin-converting enzyme inhibitors (ACEi) for the treatment of heart failure. In comparison with ACEi, ARBs are better tolerated and have similar effects on haemodynamics, neurohormones and exercise capacity. Early studies have suggested that ARBs might have a superior effect on mortality. However, the first outcome trial, ELITE II (Losartan Heart Failure Survival Study), did not show any significant difference between losartan and captopril in terms of mor",
+      "full_text": "Specific blockers of the angiotensin type1 receptor, angiotensin receptor blockers (ARBs), have been introduced as an alternative to angiotensin-converting enzyme inhibitors (ACEi) for the treatment of heart failure. In comparison with ACEi, ARBs are better tolerated and have similar effects on haemodynamics, neurohormones and exercise capacity. Early studies have suggested that ARBs might have a superior effect on mortality. However, the first outcome trial, ELITE II (Losartan Heart Failure Survival Study), did not show any significant difference between losartan and captopril in terms of mortality or morbidity. This commentary outlines the role of ARBs in the treatment of heart failure.",
+      "url": "https://data.cdc.gov/d/4kmz-g4wf",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "4kmz-g4wf",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Biventricular pacing in heart failure: update on results from clinical trials",
+      "snippet": "Biventricular pacing or resynchronisation therapy is a non-pharmacological therapy for patients with chronic heart failure. Since being originally described in 1994, biventricular pacing has become a subject of intense interest and investigation. This review analyses the results reported in observational series and randomised trials, and seeks to answer two questions. If it works, why does it work? Which heart failure patients will it benefit?",
+      "full_text": "Biventricular pacing or resynchronisation therapy is a non-pharmacological therapy for patients with chronic heart failure. Since being originally described in 1994, biventricular pacing has become a subject of intense interest and investigation. This review analyses the results reported in observational series and randomised trials, and seeks to answer two questions. If it works, why does it work? Which heart failure patients will it benefit?",
+      "url": "https://data.cdc.gov/d/n3sd-vrbq",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "n3sd-vrbq",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00293592 — Dexamethasone for Cardiac Surgery Trial",
+      "snippet": "COMPLETED. Systemic Inflammatory Response Syndrome, Cardiac Diseases, Postoperative Complications. This is a multicenter, randomized, double-blind trial, comparing clinical outcomes after the administration of high-dose dexamethasone versus placebo in patients undergoing heart surgery with the use of cardiopulmonary bypass. The primary endpoint is the occurrence of major complications (including all-cause mortality, myocardial infarction, stroke, renal failure, and prolonged mechanical ventilat",
+      "full_text": "This is a multicenter, randomized, double-blind trial, comparing clinical outcomes after the administration of high-dose dexamethasone versus placebo in patients undergoing heart surgery with the use of cardiopulmonary bypass. The primary endpoint is the occurrence of major complications (including all-cause mortality, myocardial infarction, stroke, renal failure, and prolonged mechanical ventilation) in the first 30 days after surgery.",
+      "url": "https://clinicaltrials.gov/study/NCT00293592",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00293592",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Systemic Inflammatory Response Syndrome",
+        "Cardiac Diseases",
+        "Postoperative Complications"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03826836 — Mind Our Heart Study",
+      "snippet": "UNKNOWN. Peripheral Arterial Disease, Heart Failure, Myocardial Infarction. Patients with atherosclerotic cardiovascular disease (i.e. peripheral artery disease, ischemic heart failure, myocardial infarction) are randomised to (1) treatment as usual (i.e. best medical care) or (2) treatment as usual (i.e. best medical care) in combination with an eight-week mindfulness-based stress reduction programme.",
+      "full_text": "Patients with atherosclerotic cardiovascular disease (i.e. peripheral artery disease, ischemic heart failure, myocardial infarction) are randomised to (1) treatment as usual (i.e. best medical care) or (2) treatment as usual (i.e. best medical care) in combination with an eight-week mindfulness-based stress reduction programme.",
+      "url": "https://clinicaltrials.gov/study/NCT03826836",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03826836",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Peripheral Arterial Disease",
+        "Heart Failure",
+        "Myocardial Infarction",
+        "Atherosclerotic Cardiovascular Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01461434 — Graz Study on the Risk of Atrial Fibrillation",
+      "snippet": "UNKNOWN. Atrial Fibrillation, Hypertension, Diabetes. Atrial fibrillation (AF) is the most common clinical arrhythmia. AF is associated with increased risk for stroke due to blood clots formed in the fibrillating atria. Some patient characteristics increase the likelyhood of AF and at the same time the risk of stroke when AF has developed. To reduce the risk of stroke, anticoagulation therapy is recommended in patients with AF and risk factors (such ",
+      "full_text": "Atrial fibrillation (AF) is the most common clinical arrhythmia. AF is associated with increased risk for stroke due to blood clots formed in the fibrillating atria. Some patient characteristics increase the likelyhood of AF and at the same time the risk of stroke when AF has developed. To reduce the risk of stroke, anticoagulation therapy is recommended in patients with AF and risk factors (such as high blood pressure, diabetes, vessel disease). However, occasional (paroxysmal) AF may occur without symptoms and remain undetected, leaving patients at risk.\n\nAim of the prospective randomized study is to compare two management strategies for patients at increased risk for AF but without a known history of AF. Patients are seen regularly (monthly, then quarterly) for follow-up (incl. ECG recording and blood sample). One group of patients additionally receives a subcutaneous implantation of a loop recorder for continuous rhythm monitoring, while the control group remains on standard follow-up. Observation period is one year (optional extension for 3 years). The time to first diagnosis of AF is compared between groups, blood samples are analyzed for potential biomarkers of AF.",
+      "url": "https://clinicaltrials.gov/study/NCT01461434",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01461434",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Atrial Fibrillation",
+        "Hypertension",
+        "Diabetes",
+        "Chronic Heart Failure",
+        "Vascular Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01193634 — Clinical Evaluation Of The PARADYM RF Device",
+      "snippet": "COMPLETED. Heart Failure. The PARADYM RF ICDs (DR, VR and CRT)have been implemented with 3 innovative features:\n\nThe new RV autothreshold algorithm which will help the physician in his diagnosis avoiding potential lost of capture.\n\nThen, the ICD devices have also the capability to be remotely interrogated through the remote monitoring system whose performances will be reported during the study.\n\nFinally the study will repo",
+      "full_text": "The PARADYM RF ICDs (DR, VR and CRT)have been implemented with 3 innovative features:\n\nThe new RV autothreshold algorithm which will help the physician in his diagnosis avoiding potential lost of capture.\n\nThen, the ICD devices have also the capability to be remotely interrogated through the remote monitoring system whose performances will be reported during the study.\n\nFinally the study will report the electrical and handling performances of the new left ventricular lead.",
+      "url": "https://clinicaltrials.gov/study/NCT01193634",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01193634",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03297164 — Incidence Rate of Heart Failure After Acute Myocardial Infarction With Optimal Treatment",
+      "snippet": "COMPLETED. Acute Myocardial Infarction, Heart Failure. The main purpose of this study is to build a multi-center, prospective and regionally representative acute myocardial infarction(AMI) cohort，and build a study platform for heart failure caused by AMI; To explore the 1 year incidence rate of heart failure after AMI given the optimized treatment and the treatment model affecting the incidence rate of heart failure, and finally to reduce the incidenc",
+      "full_text": "The main purpose of this study is to build a multi-center, prospective and regionally representative acute myocardial infarction(AMI) cohort，and build a study platform for heart failure caused by AMI; To explore the 1 year incidence rate of heart failure after AMI given the optimized treatment and the treatment model affecting the incidence rate of heart failure, and finally to reduce the incidence rate of heart failure by 5%.",
+      "url": "https://clinicaltrials.gov/study/NCT03297164",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03297164",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Acute Myocardial Infarction",
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02189499 — Feasibility Study of the Amaranth Medical FORTITUDE Bioresorbable Drug-Eluting Coronary Stent",
+      "snippet": "UNKNOWN. Coronary Artery Disease, Myocardial Ischemia. The purpose of this study is to evaluate the safety and feasibility of a new coronary artery stent for treating blockages in the arteries supplying blood to the heart muscle. The Amaranth FORTITUDE scaffold releases a drug (sirolimus) to reduce the likelihood of the treated blood vessel developing a new blockage. In addition, the scaffold dissolves away over time, leaving no permanent implant afte",
+      "full_text": "The purpose of this study is to evaluate the safety and feasibility of a new coronary artery stent for treating blockages in the arteries supplying blood to the heart muscle. The Amaranth FORTITUDE scaffold releases a drug (sirolimus) to reduce the likelihood of the treated blood vessel developing a new blockage. In addition, the scaffold dissolves away over time, leaving no permanent implant after the blood vessel has healed. This study will will be the first evaluation of this stent in humans.",
+      "url": "https://clinicaltrials.gov/study/NCT02189499",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02189499",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Coronary Artery Disease",
+        "Myocardial Ischemia"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07279987 — Comparison of RA-IVL and RA-SHP in Calcified Coronary Lesions",
+      "snippet": "NOT_YET_RECRUITING. Vascular Calcification. Study Design Prospective, multicenter, single-blind, randomized controlled trial\n\nHypothesis In patients with severely calcified coronary lesions undergoing rotational atherectomy (Rota), post-rotational lesion optimization using intravascular lithotripsy (IVL) is non-inferior to super high-pressure balloon (SHPB) in terms of final minimal lumen diameter (MLD), with potential differences in acute ",
+      "full_text": "Study Design Prospective, multicenter, single-blind, randomized controlled trial\n\nHypothesis In patients with severely calcified coronary lesions undergoing rotational atherectomy (Rota), post-rotational lesion optimization using intravascular lithotripsy (IVL) is non-inferior to super high-pressure balloon (SHPB) in terms of final minimal lumen diameter (MLD), with potential differences in acute lumen gain, stent expansion, and periprocedural complications.\n\nInclusion Criteria\n\n* Age ≥ 18 years\n* De novo coronary lesions with severe calcification confirmed by angiography (moderate-to-severe calcification) and IVUS (calcification grade ≥2 by Mintz classification, or IVUS cannot pass)\n* Target vessel reference diameter 2.5-4.0 mm\n* Lesion length ≤ 30 mm suitable for rotational atherectomy\n* Clinical evidence of ischemia (stable or unstable angina, or functional ischemia testing)\n* Planned rotational atherectomy with residual calcification grade ≥2 post-Rota (burr ≤1.5 mm), or inadequate expansion with 2.5 mm non-compliant balloon at nominal pressure\n* Written informed consent provided\n\nExclusion Criteria\n\n* Acute myocardial infarction within 7 days\n* Presence of thrombus, chronic total occlusion (CTO), or in-stent restenosis in target vessel\n* Lesion located in coronary artery bypass graft\n* Severe heart failure (LVEF \\< 30%)\n* Previous stenting or rotational atherectomy in same target vessel\n* Known contrast allergy, active bleeding, severe comorbidity with life expectancy \\< 12 months\n* Pregnancy or lactation\n* Participation in other interventional clinical trials\n\nRandomization\n\nAfter initial rotational atherectomy (burr ≤1.5 mm), eligible patients meeting imaging-defined \"need for further lesion optimization\" criteria will be randomized 1:1 to:\n\nRota + IVL group: Intravascular lithotripsy using pulsed ultrasonic energy (up to 80 pulses, 8 cycles) followed by stent implantation Rota + SHPB group: Super high-pressure balloon (≥30 atm) expansion followed by stent implantation Stratification by: Study center, Reference vessel diameter (2.5-3.0 mm vs. \\>3.0-4.0 mm)\n\nPrimary Endpoint Post-procedural minimal lumen diameter (MLD) measured by OCT/IVUS immediately after stent implantation and post-dilation Secondary Endpoints Procedural efficacy: Acute lumen gain, final stent expansion rate, minimal stent area, stent apposition Procedural safety: Periprocedural complications including coronary perforation, dissection, no-reflow/slow flow, acute stent thrombosis Clinical outcomes: MACE (composite of cardiac death, myocardial infarction, target vessel revascularization) at 30 days, 6 months, and 12 months Other outcomes: Major bleeding (BARC ≥2), acute kidney injury (KDIGO criteria), procedure duration, contrast volume, radiation exposure Sample Size Total: 162 patients (81 per group)\n\nIn-hospital monitoring until discharge Clinical follow-up at 30 days, 6 months, and 12 months Imaging follow-up (OCT/IVUS) selectively at designated centers as per protocol or clinical indication\n\nStudy Centers\n\nThree tertiary hospitals with extensive experience in complex coronary interventions and calcified lesion management:\n\n* Beijing Chaoyang Hospital, Capital Medical University (coordinating center)\n* China-Japan Friendship Hospital\n* Xinhua Hospital, Shanghai Jiao Tong University School of Medicine\n\nStudy Duration January 2026 to December 2028 (3 years)",
+      "url": "https://clinicaltrials.gov/study/NCT07279987",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07279987",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "Vascular Calcification"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03611816 — Biological Bank for Atrial Fibrillation and Stroke",
+      "snippet": "RECRUITING. Stroke, Atrial Fibrillation. Atrial fibrillation (AF) is the most common cardiac arrhythmia encountered in clinical practice. This arrhythmia is responsible for 15% of strokes and more than 30% of strokes on people over 65 years.\n\nAccording to studies, 30 to 40% of isolated atrial fibrillations could be familial. Atrial fibrillation has significant genetic heterogeneity. About 40 genes have been identified as potentially invo",
+      "full_text": "Atrial fibrillation (AF) is the most common cardiac arrhythmia encountered in clinical practice. This arrhythmia is responsible for 15% of strokes and more than 30% of strokes on people over 65 years.\n\nAccording to studies, 30 to 40% of isolated atrial fibrillations could be familial. Atrial fibrillation has significant genetic heterogeneity. About 40 genes have been identified as potentially involved. Studies have identified genes common to the risk of atrial fibrillation and stroke. Despite the pathophysiology of atrial fibrillation has been intensively and extensively studied for almost a century, there are still many questions. The pathophysiology is not sufficiently understood to allow finding more effective therapies. It is necessary to identify genetic determinants and thus potentially new pharmacological targets more adapted.\n\nThe establishment of a biological database will test hypotheses concerning the genetic origin and thromboembolic process of atrial fibrillation and associated stroke.",
+      "url": "https://clinicaltrials.gov/study/NCT03611816",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03611816",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Stroke",
+        "Atrial Fibrillation"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ENTRESTO",
+      "snippet": "1 INDICATIONS AND USAGE ENTRESTO is a combination of sacubitril, a neprilisin inhibitor, and valsartan, an angiotensin II receptor blocker, and is indicated: to reduce the risk of cardiovascular death and hospitalization for heart failure in adult patients with chronic heart failure. Benefits are most clearly evident in patients with left ventricular ejection fraction (LVEF) below normal. ( 1.1 ) . WARNING: FETAL TOXICITY When pregnancy is detected, discontinue ENTRESTO as soon as possible (5.1) Drugs that act directly on the renin-angiotensin system can cause injury and death to the developin",
+      "full_text": "1 INDICATIONS AND USAGE ENTRESTO is a combination of sacubitril, a neprilisin inhibitor, and valsartan, an angiotensin II receptor blocker, and is indicated: to reduce the risk of cardiovascular death and hospitalization for heart failure in adult patients with chronic heart failure. Benefits are most clearly evident in patients with left ventricular ejection fraction (LVEF) below normal. ( 1.1 ) for the treatment of symptomatic heart failure with systemic left ventricular systolic dysfunction in pediatric patients aged one year and older. ENTRESTO reduces NT-proBNP and is expected to improve cardiovascular outcomes. ( 1.2 ) 1.1 Adult Heart Failure ENTRESTO is indicated to reduce the risk of cardiovascular death and hospitalization for heart failure in adult patients with chronic heart failure. Benefits are most clearly evident in patients with left ventricular ejection fraction (LVEF) below normal. LVEF is a variable measure, so use clinical judgment in deciding whom to treat [see Clinical Studies (14.1)] . 1.2 Pediatric Heart Failure ENTRESTO is indicated for the treatment of symptomatic heart failure with systemic left ventricular systolic dysfunction in pediatric patients aged one year and older. ENTRESTO reduces N-terminal pro-brain natriuretic peptide (NT-proBNP) and is expected to improve cardiovascular outcomes.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20261120",
+      "document_type": "regulatory_label",
+      "brand_names": [
+        "ENTRESTO"
+      ],
+      "generic_names": [
+        "SACUBITRIL AND VALSARTAN"
+      ],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS & USAGE Hypertension Lisinopril tablets USP are indicated for the treatment of hypertension to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including lisinop. WARNINGS",
+      "full_text": "INDICATIONS & USAGE Hypertension Lisinopril tablets USP are indicated for the treatment of hypertension to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including lisinopril. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education ProgramJoint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in Black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Lisinopril tablets USP may be administered alone or with other antihypertensive agents Heart Failure Lisinopril tablets USP are indicated as adjunctive therapy in the management of heart failure in patients who are not responding adequately to diuretics and digitalis. Acute Myocardial Infarction Lisinopril tablets USP are indicated for the treatment of hemodynamically stable patients within 24 hours of acute myocardial infarction, to improve survival. Patients should receive, as appropriate, the standard recommended treatments such as thrombolytics, aspirin and beta-blockers. In using lisinopril tablets USP, consideration should be given to the fact that another angiotensin-converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that lisinopril tablets USP do not have a similar risk (see WARNINGS). In considering the use of lisinopril tablets USP, it should be noted that in controlled clinical trials, ACE inhibitors have an effect on blood pressure that is less in Black patients than in non-Blacks. In addition, ACE inhibitors have been associated with a higher rate of angioedema in Black than in non-Black patients (see WARNINGS, Anaphylactoid and Possibly Related Reactions).",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=001d880e-c468-4639-ad22-65e7bdba111d",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20170125",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Hypertension Enalapril maleate tablets, USP are indicated for the treatment of hypertension. Enalapril maleate tablets, USP are effective alone or in combination with other antihypertensive agents, especially thiazide-type diuretics. The blood pressure lowering effects of enalapril maleate and thiazides are approximately additive. Heart Failure Enalapril maleate tablets, USP . WARNINGS Anaphylactoid and Possibly Related Reactions Presumably because angiotensin-converting enzyme inhibitors affect the metabolism of eicosanoids and polypeptides, including endogenous bradykin",
+      "full_text": "INDICATIONS AND USAGE Hypertension Enalapril maleate tablets, USP are indicated for the treatment of hypertension. Enalapril maleate tablets, USP are effective alone or in combination with other antihypertensive agents, especially thiazide-type diuretics. The blood pressure lowering effects of enalapril maleate and thiazides are approximately additive. Heart Failure Enalapril maleate tablets, USP are indicated for the treatment of symptomatic congestive heart failure, usually in combination with diuretics and digitalis. In these patients enalapril maleate improves symptoms, increases survival, and decreases the frequency of hospitalization (see CLINICAL PHARMACOLOGY, Heart Failure, Mortality Trials for details and limitations of survival trials). Asymptomatic Left Ventricular Dysfunction In clinically stable asymptomatic patients with left ventricular dysfunction (ejection fraction ≤35 percent), enalapril maleate tablets, USP decreases the rate of development of overt heart failure and decreases the incidence of hospitalization for heart failure (see CLINICAL PHARMACOLOGY, Heart Failure, Mortality Trials for details and limitations of survival trials). In using enalapril maleate, consideration should be given to the fact that another angiotensin-converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that enalapril maleate does not have a similar risk (see WARNINGS , Neutropenia/Agranulocytosis ). In considering use of enalapril maleate, it should be noted that in controlled clinical trials ACE inhibitors have an effect on blood pressure that is less in black patients than in non-blacks. In addition, it should be noted that black patients receiving ACE inhibitors have been reported to have a higher incidence of angioedema compared to non-blacks (see WARNINGS, Head and Neck Angioedema ).",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=001f4c8f-adbe-4409-9bf8-702e83a32783",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20250808",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Hypertension Atenolol tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including atenolol ta. WARNINGS Cardiac Failure Sympathetic stimulation is necessary in supporting circulatory function in congestive heart failure, and beta blockade carries the potential hazard of further depressing myo",
+      "full_text": "INDICATIONS AND USAGE Hypertension Atenolol tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including atenolol tablets. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program’s Joint National Committee on Prevention, Detection, Evaluation and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure or diabetic kidney disease). These considerations may guide selection of therapy. Atenolol tablets may be administered with other antihypertensive agents. Angina Pectoris Due to Coronary Atherosclerosis Atenolol tablets are indicated for the long-term management of patients with angina pectoris. Acute Myocardial Infarction Atenolol tablets are indicated in the management of hemodynamically stable patients with definite or suspected acute myocardial infarction to reduce cardiovascular mortality. Treatment can be initiated as soon as the patient's clinical condition allows. (See DOSAGE AND ADMINISTRATION , CONTRAINDICATIONS , and WARNINGS .) In general, there is no basis for treating patients like those who were excluded from the ISIS-1 trial (blood pressure less than 100 mm Hg systolic, heart rate less than 50 bpm) or have other reasons to avoid beta blockade. As noted above, some subgroups (e.g., elderly patients with systolic blood pressure below 120 mm Hg) seemed less likely to benefit.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0031ae52-111e-4f6d-9a1c-3e85ea233418",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20210305",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Angina Pectoris Nadolol Tablets USP are indicated for the long-term management of patients with angina pectoris. Hypertension Nadolol Tablets USP are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been s. WARNINGS Cardiac Failure Sympathetic stimulation may be a vital component supporting circulatory function in patients with congestive heart failure, and its inhibition by beta-blockade may precipita",
+      "full_text": "INDICATIONS AND USAGE Angina Pectoris Nadolol Tablets USP are indicated for the long-term management of patients with angina pectoris. Hypertension Nadolol Tablets USP are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including the class to which this drug principally belongs. There are no controlled trials demonstrating risk reduction with Nadolol Tablets USP. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program’s Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Nadolol Tablets USP may be used alone or in combination with other antihypertensive agents, especially thiazide-type diuretics.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0031ce9c-cb49-433a-aa74-8d20ca0563c0",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20130830",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Amlodipine Besylate",
+      "snippet": "1 INDICATIONS AND USAGE Amlodipine besylate tablets are calcium channel blocker and may be used alone or in combination with other antihypertensive and antianginal agents for the treatment of: •Hypertension ( 1.1 ) о Amlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular eve",
+      "full_text": "1 INDICATIONS AND USAGE Amlodipine besylate tablets are calcium channel blocker and may be used alone or in combination with other antihypertensive and antianginal agents for the treatment of: •Hypertension ( 1.1 ) о Amlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. •Coronary Artery Disease ( 1.2 ) о Chronic Stable Angina о Vasospastic Angina (Prinzmetal's or Variant Angina) о Angiographically Documented Coronary Artery Disease in patients without heart failure or an ejection fraction < 40% 1.1 Hypertension Amlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Amlodipine besylate tablets may be used alone or in combination with other antihypertensive agents. 1.2 Coronary Artery Disease (CAD) Chronic Stable Angina Amlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents. Vasospastic Angina (Prinzmetal's or Variant Angina) Amlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents. Angiographically Documented CAD In patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd1ec-16f8-4f96-b6a8-c4689d35892a",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20260420",
+      "document_type": "regulatory_label",
+      "brand_names": [
+        "Amlodipine Besylate"
+      ],
+      "generic_names": [
+        "AMLODIPINE BESYLATE"
+      ],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Hypertension Atenolol tablets, USP are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including ateno. WARNINGS Cardiac Failure Sympathetic stimulation is necessary in supporting circulatory function in congestive heart failure, and beta blockade carries the potential hazard of further depressing myo",
+      "full_text": "INDICATIONS AND USAGE Hypertension Atenolol tablets, USP are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including atenolol. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program’s Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (eg, on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Atenolol tablets, USP may be administered with other antihypertensive agents. Angina Pectoris Due to Coronary Atherosclerosis Atenolol tablets are indicated for the long-term management of patients with angina pectoris. Acute Myocardial Infarction Atenolol tablets are indicated in the management of hemodynamically stable patients with definite or suspected acute myocardial infarction to reduce cardiovascular mortality. Treatment can be initiated as soon as the patient’s clinical condition allows. (See DOSAGE AND ADMINISTRATION , CONTRAINDICATIONS , and WARNINGS ). In general, there is no basis for treating patients like those who were excluded from the ISIS-1 trial (blood pressure less than 100 mm Hg systolic, heart rate less than 50 bpm) or have other reasons to avoid beta blockade. As noted above, some subgroups (e.g., elderly patients with systolic blood pressure below 120 mm Hg) seemed less likely to benefit.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00478eeb-f1c8-4355-a7c3-81c340b557d8",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20141207",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Hypertension Atenolol is indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including atenolol. Control o. WARNINGS Cardiac Failure Sympathetic stimulation is necessary in supporting circulatory function in congestive heart failure, and beta blockade carries the potential hazard of further depressing myo",
+      "full_text": "INDICATIONS AND USAGE Hypertension Atenolol is indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including atenolol. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Atenolol may be administered with other antihypertensive agents. Angina Pectoris Due to Coronary Atherosclerosis Atenolol is indicated for the long-term management of patients with angina pectoris. Acute Myocardial Infarction Atenolol is indicated in the management of hemodynamically stable patients with definite or suspected acute myocardial infarction to reduce cardiovascular mortality. Treatment can be initiated as soon as the patient's clinical condition allows (see DOSAGE AND ADMINISTRATION , CONTRAINDICATIONS , and WARNINGS ). In general, there is no basis for treating patients like those who were excluded from the ISIS-1 trial (blood pressure less than 100 mm Hg systolic, heart rate less than 50 bpm) or have other reasons to avoid beta blockade. As noted above, some subgroups (e.g., elderly patients with systolic blood pressure below 120 mm Hg) seemed less likely to benefit.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0060ea22-13f7-660f-e063-6294a90a2bbf",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20230713",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart failure",
+      "snippet": "Heart failure",
+      "full_text": null,
+      "url": "https://openalex.org/W4211150832",
+      "_adapter": "openalex",
+      "authors": [
+        "Marco Metra",
+        "John R. Teerlink"
+      ],
+      "venue": "The Lancet",
+      "publication_date": "2017",
+      "doi": "10.1016/s0140-6736(17)31071-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "heart failure with reduced ejection fraction",
+        "heart failure with preserved ejection fraction",
+        "angiotensin receptor-neprilysin inhibitors",
+        "ACE inhibitors",
+        "angiotensin receptor blockers",
+        "beta-blockers",
+        "mineralocorticoid receptor antagonists",
+        "left ventricular assist device",
+        "cardiac myosin activator",
+        "spironolactone",
+        "antidiabetic therapy",
+        "acute heart failure",
+        "hospitalization",
+        "mortality",
+        "population aging"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart failure",
+      "snippet": "Heart failure",
+      "full_text": null,
+      "url": "https://openalex.org/W4210971754",
+      "_adapter": "openalex",
+      "authors": [
+        "John J.V. McMurray",
+        "Marc Alan Pfeffer"
+      ],
+      "venue": "The Lancet",
+      "publication_date": "2005",
+      "doi": "10.1016/s0140-6736(05)66621-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "left ventricular ejection fraction",
+        "heart failure with preserved ejection fraction",
+        "ACE inhibitors",
+        "beta-blockers",
+        "angiotensin receptor blockers",
+        "mineralocorticoid receptor antagonists",
+        "digoxin",
+        "implantable cardioverter-defibrillator",
+        "cardiac resynchronization therapy",
+        "left ventricular assist device",
+        "end-stage heart failure",
+        "atrial fibrillation",
+        "ventricular dyssynchrony",
+        "hospitalization",
+        "survival"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart Failure",
+      "snippet": "Heart failure is a costly and deadly condition that currently affects nearly 5 million Americans. The incidence approaches 10 per 1000 population among persons older than 65 years of age. This review highlights current pathophysiological concepts and discusses available therapies for a range of patients — from those at risk to those with widespread disease.",
+      "full_text": "Heart failure is a costly and deadly condition that currently affects nearly 5 million Americans. The incidence approaches 10 per 1000 population among persons older than 65 years of age. This review highlights current pathophysiological concepts and discusses available therapies for a range of patients — from those at risk to those with widespread disease.",
+      "url": "https://openalex.org/W4255009698",
+      "_adapter": "openalex",
+      "authors": [
+        "Mariell L Jessup",
+        "Susan C. Brozena"
+      ],
+      "venue": "New England Journal of Medicine",
+      "publication_date": "2003",
+      "doi": "10.1056/nejmra021498",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "pathophysiology",
+        "heart failure treatment",
+        "incidence",
+        "older adults",
+        "disease burden",
+        "Heart Failure Treatment and Management",
+        "Cardiovascular Function and Risk Factors",
+        "Cardiac Fibrosis and Remodeling"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Epidemiology of Heart Failure",
+      "snippet": "The heart failure syndrome has first been described as an emerging epidemic about 25 years ago. Today, because of a growing and ageing population, the total number of heart failure patients still continues to rise. However, the case mix of heart failure seems to be evolving. Incidence has stabilized and may even be decreasing in some populations, but alarming opposite trends have been observed in the relatively young, possibly related to an increase in obesity. In addition, a clear transition towards heart failure with a preserved ejection fraction has occurred. Although this transition is par",
+      "full_text": "The heart failure syndrome has first been described as an emerging epidemic about 25 years ago. Today, because of a growing and ageing population, the total number of heart failure patients still continues to rise. However, the case mix of heart failure seems to be evolving. Incidence has stabilized and may even be decreasing in some populations, but alarming opposite trends have been observed in the relatively young, possibly related to an increase in obesity. In addition, a clear transition towards heart failure with a preserved ejection fraction has occurred. Although this transition is partially artificial, due to improved recognition of heart failure as a disorder affecting the entire left ventricular ejection fraction spectrum, links can be made with the growing burden of obesity-related diseases and with the ageing of the population. Similarly, evidence suggests that the number of patients with heart failure may be on the rise in low-income countries struggling under the double burden of communicable diseases and conditions associated with a Western-type lifestyle. These findings, together with the observation that the mortality rate of heart failure is declining less rapidly than previously, indicate we have not reached the end of the epidemic yet. In this review, the evolving epidemiology of heart failure is put into perspective, to discern major trends and project future directions.",
+      "url": "https://openalex.org/W2155018999",
+      "_adapter": "openalex",
+      "authors": [
+        "Amy Groenewegen",
+        "Frans Hendrik Rutten",
+        "Arend Mosterd",
+        "Arno Wilhelmus Hoes"
+      ],
+      "venue": "European Journal of Heart Failure",
+      "publication_date": "2020",
+      "doi": "10.1002/ejhf.1858",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "heart failure epidemiology",
+        "incidence trends",
+        "heart failure with preserved ejection fraction",
+        "obesity",
+        "population aging",
+        "low-income countries",
+        "double burden of disease",
+        "heart failure mortality",
+        "case mix",
+        "Heart Failure Treatment and Management",
+        "Cardiovascular Function and Risk Factors",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart Failure",
+      "snippet": "Heart Failure",
+      "full_text": null,
+      "url": "https://openalex.org/W4205457333",
+      "_adapter": "openalex",
+      "authors": [
+        "Eugene Braunwald"
+      ],
+      "venue": "JACC Heart Failure",
+      "publication_date": "2013",
+      "doi": "10.1016/j.jchf.2012.10.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "heart failure with preserved ejection fraction",
+        "pathogenesis",
+        "biomarkers",
+        "ventricular remodeling",
+        "neurohormonal activation",
+        "extracellular matrix",
+        "apoptosis",
+        "angiotensin receptor-neprilysin inhibitors",
+        "vasodilator peptides",
+        "sarcoplasmic reticulum calcium uptake",
+        "cell therapy",
+        "gene therapy",
+        "left ventricular assist device",
+        "heart failure prevention",
+        "prognosis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Biomarkers in Heart Failure",
+      "snippet": "Heart failure results not only from cardiac overload or injury but also from a complex interplay among genetic, neurohormonal, inflammatory, and biochemical changes acting on cardiac myocytes, the cardiac interstitium, or both. This review focuses on biomarkers for heart failure other than routinely determined laboratory values and discusses how these might be used in assessing and managing heart failure.",
+      "full_text": "Heart failure results not only from cardiac overload or injury but also from a complex interplay among genetic, neurohormonal, inflammatory, and biochemical changes acting on cardiac myocytes, the cardiac interstitium, or both. This review focuses on biomarkers for heart failure other than routinely determined laboratory values and discusses how these might be used in assessing and managing heart failure.",
+      "url": "https://openalex.org/W2063166582",
+      "_adapter": "openalex",
+      "authors": [
+        "Eugene Braunwald"
+      ],
+      "venue": "New England Journal of Medicine",
+      "publication_date": "2008",
+      "doi": "10.1056/nejmra0800239",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "biomarkers",
+        "cardiomyocytes",
+        "cardiac interstitium",
+        "neurohormonal activation",
+        "inflammation",
+        "cardiac injury",
+        "heart failure treatment",
+        "Heart Failure Treatment and Management",
+        "Cardiac Fibrosis and Remodeling",
+        "GDF15 and Related Biomarkers"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Epidemiology of heart failure",
+      "snippet": "Analysis of 34 years of follow-up of Framingham Study data provides clinically relevant insights into the prevalence, incidence, secular trends, prognosis, and modifiable risk factors for the occurrence of heart failure in a general population sample. Heart failure was found to be highly prevalent, affecting about 1% of persons in their 50s and rising progressively with age to afflict 10% of persons in their 80s. The annual incidence also increased with age, from about 0.2% in persons 45 to 54 years, to 4.0% in men 85 to 94 years, with the incidence approximately doubling with each decade of a",
+      "full_text": "Analysis of 34 years of follow-up of Framingham Study data provides clinically relevant insights into the prevalence, incidence, secular trends, prognosis, and modifiable risk factors for the occurrence of heart failure in a general population sample. Heart failure was found to be highly prevalent, affecting about 1% of persons in their 50s and rising progressively with age to afflict 10% of persons in their 80s. The annual incidence also increased with age, from about 0.2% in persons 45 to 54 years, to 4.0% in men 85 to 94 years, with the incidence approximately doubling with each decade of age. Women lagged slightly behind men in incidence at all ages. Male predominance was because of a higher rate of coronary heart disease, which confers a fourfold increased risk of heart failure. Heart failure, once manifest, was highly lethal, with 37% of men and 33% of women dying within 2 years of diagnosis. The 6-year mortality rate was 82% for men and 67% for women, which corresponded to a death rate fourfold to eightfold greater than that of the general population of the same age. Sudden death was a common mode of exitus and accounted for 28% of the cardiovascular deaths in men and 14% in women with heart failure. Hypertension and coronary disease were the predominant causes for heart failure and accounted for more than 80% of all clinical events. Factors reflecting deteriorating cardiac function were associated with a substantial increase in risk of overt heart failure. These include low vital capacity, sinus tachycardia, and ECG evidence of left ventricular hypertrophy. Modifiable predisposing risk factors for heart failure include hypertension, impaired glucose tolerance, an elevated total to high-density lipoprotein cholesterol ratio, obesity, and cigarette smoking. In subjects with coronary disease risk increases progressively from angina to recognized myocardial infarctions to unrecognized infarctions in men. In women angina also carried half the failure risk of a myocardial infarction, and in both sexes unrecognized infarctions were at least as dangerous as symptomatic ones. Using simple office procedures and laboratory tests, it is possible to identify high-risk candidates for heart failure early in its course for preventive management before irreversible myocardial damage has occurred.",
+      "url": "https://openalex.org/W2080227956",
+      "_adapter": "openalex",
+      "authors": [
+        "William B. Kannel",
+        "Albert J. Belanger"
+      ],
+      "venue": "American Heart Journal",
+      "publication_date": "1991",
+      "doi": "10.1016/0002-8703(91)90225-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "prevalence",
+        "incidence",
+        "mortality",
+        "sudden death",
+        "coronary artery disease",
+        "hypertension",
+        "left ventricular hypertrophy",
+        "impaired glucose tolerance",
+        "dyslipidemia",
+        "obesity",
+        "cigarette smoking",
+        "sex differences",
+        "angina pectoris",
+        "myocardial infarction",
+        "risk factors"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pathophysiology of Heart Failure",
+      "snippet": "Heart failure is considered an epidemic disease in the modern world affecting approximately 1% to 2% of adult population. It presents a multifactorial, systemic disease, in which--after cardiac injury--structural, neurohumoral, cellular, and molecular mechanisms are activated and act as a network to maintain physiological functioning. These coordinated, complex processes lead to excessive volume overload, increased sympathetic activity, circulation redistribution, and result in different, parallel developing clinical signs and symptoms. These signs and symptoms sum up to an unspecific clinical",
+      "full_text": "Heart failure is considered an epidemic disease in the modern world affecting approximately 1% to 2% of adult population. It presents a multifactorial, systemic disease, in which--after cardiac injury--structural, neurohumoral, cellular, and molecular mechanisms are activated and act as a network to maintain physiological functioning. These coordinated, complex processes lead to excessive volume overload, increased sympathetic activity, circulation redistribution, and result in different, parallel developing clinical signs and symptoms. These signs and symptoms sum up to an unspecific clinical picture; thus invasive and noninvasive diagnostic tools are used to get an accurate diagnosis and to specify the underlying cause. The most important, outcome determining factor in heart failure is its constant progression. Constant optimizing of pharmatherapeutical regimes, novel targets, and fine regulation of these processes try to keep these compensatory mechanisms in a physiological range. Beside pharmacological therapy, interventional and surgical therapy options give new chances in the management of heart failure. For the optimization and establishment of these and novel therapeutical approaches, complete and comprehensive understanding of the underlying mechanisms is essentially needed. Besides diagnosis and treatment, efforts should be made for better prevention in heart failure by treatment of risk factors, or identifying and following risk groups. This summary of the pathophysiology of heart failure tries to give a compact overview of basic mechanisms and of the novel unfolding, progressive theory of heart failure to contribute to a more comprehensive knowledge of the disease.",
+      "url": "https://openalex.org/W2339046060",
+      "_adapter": "openalex",
+      "authors": [
+        "Edit Tanai",
+        "Stefan Frantz"
+      ],
+      "venue": "Comprehensive physiology",
+      "publication_date": "2015",
+      "doi": "10.1002/j.2040-4603.2016.tb00669.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "pathophysiology",
+        "neurohormonal activation",
+        "fluid overload",
+        "sympathetic activity",
+        "compensatory mechanisms",
+        "disease progression",
+        "heart failure diagnosis",
+        "heart failure treatment",
+        "heart failure prevention",
+        "risk factors",
+        "cardiac injury",
+        "Heart Failure Treatment and Management",
+        "Cardiac Fibrosis and Remodeling",
+        "Cardiovascular Function and Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2026 iCARDIO Alliance Global Implementation Guidelines on Heart Failure.",
+      "snippet": "This is the updated 2026 version of the iCARDIO Alliance Global Implementation Guidelines on Heart Failure - originally published in 2025. In these guidelines, we aim to consider inconsistencies in healthcare access, varying infrastructure, re-source constraints and diverse local practices as well as practical and political issues that restrict the global applicability of currently available guidelines. There is a need for universal recommendations that address the unique challenges faced by patients and healthcare providers worldwide. Our iCARDIO Alliance Global Implementation Guidelines emph",
+      "full_text": "This is the updated 2026 version of the iCARDIO Alliance Global Implementation Guidelines on Heart Failure - originally published in 2025. In these guidelines, we aim to consider inconsistencies in healthcare access, varying infrastructure, re-source constraints and diverse local practices as well as practical and political issues that restrict the global applicability of currently available guidelines. There is a need for universal recommendations that address the unique challenges faced by patients and healthcare providers worldwide. Our iCARDIO Alliance Global Implementation Guidelines emphasize the in-corporation of novel therapies, while integrating standard of care with the most up-to-date evidence to enable clinicians to optimize patient care. This document is about heart failure (HF), including acute and chronic heart failure, heart failure with reduced ejection fraction and heart failure with preserved ejection fraction as well as HF with improved ejection frac-tion and cardiomyopathies. Context-specific recommendations tailored to individual patient needs are highlighted providing a thorough evaluation of the risks, benefits, and overall value of each therapy, aiming to establish a standard of care that im- proves patient outcomes and reduces the burden of hospitalization in this susceptible population. These guidelines provide evidence-based recommendations that represent a group consensus considering the many other published guide-lines that have reviewed many of the issues discussed here, but they also make new recommendations where new evidence has recently emerged. Most importantly these guidelines also provide recommendations on a number of issues where re-source limitations may put constraints on the care provided to HF patients. Such \"economic adjustment\" recommendations aim to provide guidance for situations when \"Resources are somewhat limited\" or when \"Resources are severely limited\". Hence, this document presents not only a comprehensive but also concise set of recommendations to guide all aspects of HF management with a unified strategy for the pharmacological, non-pharmacological, invasive and interventional man-agement of this significant global health challenge that is applicable to the needs of healthcare around the globe. This is the updated 2026 version of the iCARDIO Alliance Global Implementation Guidelines on Heart Failure - originally published in 2025. In these guidelines, we aim to consider inconsistencies in healthcare access, varying infrastructure, re-source constraints and diverse local practices as well as practical and political issues that restrict the global applicability of currently available guidelines. There is a need for universal recommendations that address the unique challenges faced by patients and healthcare providers worldwide. Our iCARDIO Alliance Global Implementation Guidelines emphasize the in-corporation of novel therapies, while integrating standard of care with the most up-to-date evidence to enable clinicians to optimize patient care. This document is about heart failure (HF), including acute and chronic heart failure, heart failure with reduced ejection fraction and heart failure with preserved ejection fraction as well as HF with improved ejection frac-tion and cardiomyopathies. Context-specific recommendations tailored to individual patient needs are highlighted providing a thorough evaluation of the risks, benefits, and overall value of each therapy, aiming to establish a standard of care that im- proves patient outcomes and reduces the burden of hospitalization in this susceptible population. These guidelines provide evidence-based recommendations that represent a group consensus considering the many other published guide-lines that have reviewed many of the issues discussed here, but they also make new recommendations where new evidence has recently emerged. Most importantly these guidelines also provide recommendations on a number of issues where re-source li",
+      "url": "https://doi.org/10.1016/j.cardfail.2026.09.001",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Chopra V",
+        "Abraham WT",
+        "Amir O",
+        "Anker SD",
+        "Atherton JJ",
+        "Bacal F",
+        "von Bardeleben RS",
+        "Brito D",
+        "Burgos LM",
+        "Butler J",
+        "Costanzo MR",
+        "Damasceno A",
+        "Ezekowitz JA",
+        "Hameed I",
+        "Harikrishnan S",
+        "Lala A",
+        "Piña IL",
+        "Saldarriaga C",
+        "Sim D",
+        "Teerlink JR",
+        "Tsabedze N",
+        "Tsutsui H",
+        "Yu J",
+        "Zhang Y",
+        "Zubaid M",
+        "Balankhe N",
+        "Cleland JGF",
+        "Figtree G",
+        "Filippatos G",
+        "Fudim M",
+        "Gamra H",
+        "Gomez-Mesa JE",
+        "Gulati M",
+        "Januzzi JL",
+        "Konstam MA",
+        "Lindenfeld J",
+        "Mentz RJ",
+        "Monroe R",
+        "Ogola E",
+        "Pinto FJ",
+        "Rajadhyaksha GC",
+        "Ramos CE",
+        "Rosano G",
+        "Rossel V",
+        "Sato N",
+        "Schulze PC",
+        "Sindone A",
+        "Sulaiman K",
+        "Vaduganathan M",
+        "Van Spall HGC",
+        "van Veldhuisen DJ",
+        "von Haehling S",
+        "Wang TD",
+        "Zamorano P",
+        "Böhm M",
+        "Coats AJS",
+        "Zieroth S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2027-10-13",
+      "doi": "10.1016/j.cardfail.2026.09.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42822640",
+      "subject_terms": [
+        "Therapy",
+        "Heart Failure",
+        "Guidelines",
+        "Acute Heart Failure",
+        "chronic heart failure",
+        "Icardio Alliance"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pulmonary Artery Pressures Predict Heart Failure Events Following Heart Failure and Non-Heart Failure Events.",
+      "snippet": "<h4>Background</h4>It is uncertain whether pulmonary artery pressure (PAP) within the first week after either hospitalization for a non-heart failure event (HFE) or hospitalization or urgent visit for a HFE predicts the risk of recurring events.<h4>Objectives</h4>This study aims to determine if PAP following a non-HFE or HFE predicts subsequent events within 90 days.<h4>Methods</h4>The authors examined non-HFE and HFE in patients with heart failure (HF) treated with remote hemodynamic-guided management using a wireless PAP sensor in the GUIDE-HF study. They compared PAP trends before and after",
+      "full_text": "<h4>Background</h4>It is uncertain whether pulmonary artery pressure (PAP) within the first week after either hospitalization for a non-heart failure event (HFE) or hospitalization or urgent visit for a HFE predicts the risk of recurring events.<h4>Objectives</h4>This study aims to determine if PAP following a non-HFE or HFE predicts subsequent events within 90 days.<h4>Methods</h4>The authors examined non-HFE and HFE in patients with heart failure (HF) treated with remote hemodynamic-guided management using a wireless PAP sensor in the GUIDE-HF study. They compared PAP trends before and after a non-HFE or HFE and stratified the admitting and discharge PAP during the index event into groups with a subsequent HFE, non-HFE, or no further events within 90 days.<h4>Results</h4>Following index non-HFE (615 events, n = 425), post-discharge diastolic PAP was significantly higher in patients with a subsequent HFE (23.3 ± 7.9 mm Hg) (n = 97) vs patients with a subsequent non-HFE (20.4 ± 7.3 mm Hg; P = 0.0046) (n = 189) or no further events (20.9 ± 7.4 mm Hg; P = 0.015) (n = 329). Following index HFE (539 events, n = 358), post-discharge diastolic PAP was numerically higher in patients with a subsequent HFE (23.9 ± 6.9 mm Hg) (n = 199) than in patients with a subsequent non-HFE (22.0 ± 7.1 mm Hg; P = 0.078 (n = 102) and in those with no further events (22.0 ± 7.6 mm Hg; P = 0.021) (n = 238). Similar trends were observed for HF with reduced ejection fraction and HF with preserved ejection fraction subgroups and with systolic and mean PAP.<h4>Conclusions</h4>Persistently elevated PAP early after discharge following either an index non-HFE or an HFE is associated with the risk of a subsequent HFE. (Hemodynamic-GUIDEd Management of Heart Failure [GUIDE-HF]; NCT03387813).",
+      "url": "https://doi.org/10.1016/j.jchf.2026.103503",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Lindenfeld J",
+        "Costanzo MR",
+        "Ducharme A",
+        "Desai AS",
+        "Mehra MR",
+        "Zughaib ME",
+        "Horstmanshof DA",
+        "Chien CV",
+        "Maisel A",
+        "Sears SF",
+        "Smart FW",
+        "Johnson NN",
+        "Henderson JD",
+        "Lee FS",
+        "Zile MR"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-17",
+      "doi": "10.1016/j.jchf.2026.103503",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43055691",
+      "subject_terms": [
+        "Heart Failure",
+        "Pulmonary Artery Pressure Sensor",
+        "Repeat Heart Failure Hospitalization",
+        "Urgent Heart Failure Visits"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Failure to Prevent Heart Failure is not a Failure -A Heart Failure Prevention Service facilitates early heart failure diagnosis.",
+      "snippet": "Failure to Prevent Heart Failure is not a Failure -A Heart Failure Prevention Service facilitates early heart failure diagnosis.",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/ejhf/xuag307",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zahid ZU",
+        "Lahkar J",
+        "Twomey D",
+        "Gallagher J",
+        "Ledwidge M",
+        "McClelland S",
+        "Barrett M",
+        "McCaffrey D",
+        "Perez-Rastelli F",
+        "Maher J",
+        "McDonald K"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-13",
+      "doi": "10.1093/ejhf/xuag307",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42868507",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-omics-derived heart failure endotypes predict clinical heart failure progression.",
+      "snippet": "<h4>Background</h4>Heart failure (HF) is a heterogeneous clinical syndrome with complex pathophysiology involving multi-level molecular alterations. Existing clinical classifications of HF lack the resolution to capture the transition from asymptomatic to symptomatic states, highlighting the need for molecular stratification to manage and prevent disease progression. We aimed to identify clinically unbiased molecular subgroups in symptomatic HF, using a machine learning integration approach, and to assess their predictive utility for disease progression in the asymptomatic subgroup.<h4>Methods",
+      "full_text": "<h4>Background</h4>Heart failure (HF) is a heterogeneous clinical syndrome with complex pathophysiology involving multi-level molecular alterations. Existing clinical classifications of HF lack the resolution to capture the transition from asymptomatic to symptomatic states, highlighting the need for molecular stratification to manage and prevent disease progression. We aimed to identify clinically unbiased molecular subgroups in symptomatic HF, using a machine learning integration approach, and to assess their predictive utility for disease progression in the asymptomatic subgroup.<h4>Methods</h4>We analyzed plasma concentrations of 359 lipids and 538 proteins in 1678 individuals with symptomatic HF (stages C/D, 2021 Universal Classification of HF), from the MyoVasc cohort, which offers highly standardized deep clinical and molecular phenotyping across the HF spectrum. Proteomic and lipidomic profiles were integrated using a patient similarity network approach, followed by spectral clustering and post-hoc analysis to identify molecular phenotypes, characterized by specific clinical and prognostic outcomes. Subgroup-defining molecular signatures were used to train Random Forest classifiers, which were applied to 1311 asymptomatic individuals (stages A and B) to predict HF progression risk over two years.<h4>Results</h4>Eight molecular phenotypes were identified in the symptomatic group, each with distinct clinical and prognostic characteristics, further subdivided into high-risk and low-risk categories based on four-year HF progression. Classifiers trained on molecular features accurately assigned individuals to phenotypes consistent with the original profiles, preserving the high-risk versus low-risk distinction.<h4>Conclusions</h4>Network-based multimodal integration enables the discovery of clinically meaningful molecular HF subgroups, which are reproducible and prognostically informative. This approach allows for early identification of at-risk individuals and provides a framework for improving precision diagnostics and targeted management strategies in heart failure.",
+      "url": "https://doi.org/10.1038/s43856-026-02010-w",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Esenkova EE",
+        "Koeck T",
+        "Lerner R",
+        "Baker D",
+        "Rausch FS",
+        "Bauer KI",
+        "Nuber M",
+        "Valentini G",
+        "Bindila L",
+        "Wild PS",
+        "Casiraghi E",
+        "Araldi E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-04",
+      "doi": "10.1038/s43856-026-02010-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43139809",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessment and Reversibility of Hepatic Abnormalities in Heart Failure: Liver in Heart Failure.",
+      "snippet": "Hepatic abnormalities in non-Fontan heart failure result from congestive hepatopathy and hypoperfusion-related ischemic injury, compounded by neurohormonal activation and systemic inflammation. Assessment of liver disease severity is challenging because standard liver biochemistries, serum fibrosis markers, severity score models, elastography, and imaging modalities have limited diagnostic accuracy in congestive hepatopathy, and hepatic fibrosis is often heterogeneous on histology in this population. Management focuses on optimization of cardiac function through medical therapy or mechanical c",
+      "full_text": "Hepatic abnormalities in non-Fontan heart failure result from congestive hepatopathy and hypoperfusion-related ischemic injury, compounded by neurohormonal activation and systemic inflammation. Assessment of liver disease severity is challenging because standard liver biochemistries, serum fibrosis markers, severity score models, elastography, and imaging modalities have limited diagnostic accuracy in congestive hepatopathy, and hepatic fibrosis is often heterogeneous on histology in this population. Management focuses on optimization of cardiac function through medical therapy or mechanical circulatory support. Although liver biochemical abnormalities frequently improve with restoration of cardiac function, histologic reversibility is variable and not consistently observed. In patients with advanced heart failure needing heart transplantation, histologic cirrhosis and/or fibrosis accompanied by portal hypertension may merit consideration of combined heart-liver transplantation, but correlation between fibrosis and clinical outcomes varies. There remains an unmet need for tests that can reliably assess liver disease severity and predict liver outcomes in non-Fontan congestive hepatopathy.",
+      "url": "https://doi.org/10.1016/j.jchf.2026.103433",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Sack JS",
+        "Khan MS",
+        "Te HS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-23",
+      "doi": "10.1016/j.jchf.2026.103433",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42909430",
+      "subject_terms": [
+        "Hepatic fibrosis",
+        "Heart Failure",
+        "Congestive Hepatopathy",
+        "Acute Cardiogenic Liver Injury",
+        "Liver",
+        "Humans",
+        "Liver Diseases",
+        "Hypertension, Portal",
+        "Liver Cirrhosis",
+        "Heart Transplantation",
+        "Severity of Illness Index"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart failure: 30-year evolving trends from the Italian Network of Heart Failure registry.",
+      "snippet": "<h4>Background and aims</h4>Heart failure (HF) management has evolved dramatically over the past three decades, showing diverging mortality trends. This article described the 30-year temporal trajectories of clinical characteristics, therapeutic strategies, and outcomes in an unselected cohort of HF patients in Italy.<h4>Methods</h4>A total of 37 523 patients were enrolled in the prospective, multicentre Italian Network of HF registry between 1995 and 2025. Patients were stratified into three clinical eras: 1995-2000, 2001-2015, and 2016-2025. Temporal outcome trends were evaluated using seque",
+      "full_text": "<h4>Background and aims</h4>Heart failure (HF) management has evolved dramatically over the past three decades, showing diverging mortality trends. This article described the 30-year temporal trajectories of clinical characteristics, therapeutic strategies, and outcomes in an unselected cohort of HF patients in Italy.<h4>Methods</h4>A total of 37 523 patients were enrolled in the prospective, multicentre Italian Network of HF registry between 1995 and 2025. Patients were stratified into three clinical eras: 1995-2000, 2001-2015, and 2016-2025. Temporal outcome trends were evaluated using sequential multivariable Cox proportional hazards models and Poisson regression to calculate adjusted average annual percent change (AAPC).<h4>Results</h4>Over the 30-year period, the HF population grew older and accumulated a significantly higher burden of metabolic and non-cardiovascular comorbidities, with obesity and diabetes nearly doubling. Patients in recent eras shifted proportionally towards HF with preserved ejection fraction. There was successful adoption of guideline-directed medical therapies, including a rapid uptake of sacubitril/valsartan and sodium-glucose co-transporter type 2 inhibitors. All-cause death risk was lower over time (AAPC -1.23%, P < .001), driven by a marked annual lower risk in cardiovascular death (AAPC -2.42%, P < .001), while non-cardiovascular death showed no significant association (AAPC -0.05, P = .938). Although HF hospitalization risk was lower over time (AAPC -1.91%, P < .001), the risk of all-cause hospitalization remained stable (AAPC +0.10%, P = .619) due to a significantly higher risk in non-HF hospitalizations (AAPC +0.73%, P = .003).<h4>Conclusions</h4>Over the past 30 years, the Italian HF population has aged and become clinically more complex. Despite this heightened baseline risk, significantly lower risk in cardiovascular and all-cause mortality has been observed. This extended survival likely led to a significant rise in the risk of non-HF-related hospitalizations.",
+      "url": "https://doi.org/10.1093/eurheartj/ehag888",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Maggioni AP",
+        "Basile C",
+        "Scherillo M",
+        "Opasich C",
+        "Porcu M",
+        "Cacciatore G",
+        "Di Lenarda A",
+        "Oliva F",
+        "Senni M",
+        "Misuraca G",
+        "Di Tano G",
+        "Aspromonte N",
+        "Mortara A",
+        "Iacoviello M",
+        "Marini M",
+        "Gori M",
+        "Carigi S",
+        "Lucci D",
+        "Gorini M",
+        "Orso F",
+        "Tavazzi L"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-03",
+      "doi": "10.1093/eurheartj/ehag888",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43131110",
+      "subject_terms": [
+        "Mortality",
+        "epidemiology",
+        "Heart Failure",
+        "Temporal Trends",
+        "Outcome Research",
+        "Multimorbidity",
+        "Guideline-directed Medical Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clonal Hematopoiesis and Heart Failure.",
+      "snippet": "<h4>Purpose of review</h4>Inflammation plays a key role in the pathophysiology of heart failure (HF). However, substantial interindividual heterogeneity in the inflammatory pathways contributing to HF has made the development of effective anti-inflammatory therapies challenging. Clonal hematopoiesis (CH) has emerged as a novel inflammatory mechanism that may contribute to HF and account for some of the immune heterogeneity that has been observed among individuals with HF. Here we explore the idea that CH is a novel inflammatory mechanism contributing to the development and progression of HF an",
+      "full_text": "<h4>Purpose of review</h4>Inflammation plays a key role in the pathophysiology of heart failure (HF). However, substantial interindividual heterogeneity in the inflammatory pathways contributing to HF has made the development of effective anti-inflammatory therapies challenging. Clonal hematopoiesis (CH) has emerged as a novel inflammatory mechanism that may contribute to HF and account for some of the immune heterogeneity that has been observed among individuals with HF. Here we explore the idea that CH is a novel inflammatory mechanism contributing to the development and progression of HF and may help explain some of the immune heterogeneity observed in individuals with HF.<h4>Recent findings</h4>Studies show that individuals with CH have a higher risk of developing HF and are more likely to have a poor prognosis. These associations have been observed in HF arising from diverse etiologies, including both HFrEF and HFpEF. Experimental studies support these associations and show that CH driver mutations drive HF progression via distinct inflammatory phenotypes. Early clinical work suggests that targeting different forms of CH driven inflammation may be a viable therapeutic strategy for improving outcomes in patients with CH and HF. CH-driven inflammation may be a clinically viable target for individuals with CH and HF, allowing anti-inflammatory therapies to move from bench to bedside.",
+      "url": "https://doi.org/10.1007/s11886-026-02456-3",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Evans MA",
+        "Walsh K"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-02",
+      "doi": "10.1007/s11886-026-02456-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43123392",
+      "subject_terms": [
+        "Inflammation",
+        "Heart Failure With Preserved Ejection Fraction",
+        "Heart Failure With Reduced Ejection Fraction",
+        "Anti-inflammatories",
+        "Clonal Hematopoiesis Of Indeterminate Potential",
+        "Animals",
+        "Humans",
+        "Disease Progression",
+        "Anti-Inflammatory Agents",
+        "Prognosis",
+        "Mutation",
+        "Heart Failure",
+        "Clonal Hematopoiesis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An online support program for patients with heart failure: Co-designing with patients and heart failure nurses.",
+      "snippet": "<h4>Aim</h4>Persons with heart failure may need support to manage the symptoms and recommended treatment. Therefore, we aimed to develop an online support program for patients newly diagnosed with heart failure through a co-design process.<h4>Method and results</h4>The co-design process evolved over four phases: gathering experiences, identifying needs, developing, and finalizing a prototype of the online support program. The process included interviews with oncology nurses with experience of using a support program (n = 7) and workshops with heart failure nurses (n = 5) and patients with hear",
+      "full_text": "<h4>Aim</h4>Persons with heart failure may need support to manage the symptoms and recommended treatment. Therefore, we aimed to develop an online support program for patients newly diagnosed with heart failure through a co-design process.<h4>Method and results</h4>The co-design process evolved over four phases: gathering experiences, identifying needs, developing, and finalizing a prototype of the online support program. The process included interviews with oncology nurses with experience of using a support program (n = 7) and workshops with heart failure nurses (n = 5) and patients with heart failure (n = 10). Designers and content creators were also involved in the process. The co-design process resulted in a prototype of a support program \"Living with heart failure\", including eight modules with a total of 49 web pages that provide information on the diagnosis, treatment, self-care, and lifestyle adaptation. The information is presented in texts, recorded lectures, interviews, pictures, images, and patient narratives. The program includes features such as reporting weight and blood pressure and allows secure messaging between patients and nurses.<h4>Conclusion</h4>The co-design method was feasible for developing a support program to be used by patients with heart failure and heart failure nurses. The implementation and effectiveness of the support program remain to be evaluated.",
+      "url": "https://doi.org/10.1093/eurjcn/zvag267",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Säfstræm E",
+        "Stræmberg A",
+        "Lundberg M",
+        "Karlstræm P",
+        "Lans C",
+        "Liljeroos M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-19",
+      "doi": "10.1093/eurjcn/zvag267",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43053708",
+      "subject_terms": [
+        "Heart Failure",
+        "Online Systems",
+        "Community-based Participatory Research",
+        "Co-design",
+        "Cardiovascular Nursing"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pathophysiology of the spectrum of acute heart failure: de novo heart failure, decompensated heart failure, and advanced refractory heart failure",
+      "snippet": "Pathophysiology of the spectrum of acute heart failure: de novo heart failure, decompensated heart failure, and advanced refractory heart failure",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9780203421345-11",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Management of Acute Decompensated Heart Failure",
+      "publication_date": "2005",
+      "doi": "10.3109/9780203421345-11",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Correction to  ‘What's New in Heart Failure? May–June 2024’ ,  ‘What's New in Heart Failure? June–July 2024’,  ‘What's New in Heart Failure? August–September 2024’,  ‘The Month in Heart Failure! September 2024’,  ‘What's New in Heart Failure? October 2024’ ,  ‘What's New in Heart Failure? November 2024’ ,  ‘What's New in Heart Failure? December 2024’ ,  ‘What's New in Heart Failure? January 2025’ ,  ‘What's New in Heart Failure? February 2025’ ,  ‘What's New in Heart Failure? March 2025’ ,  ‘What's New in Heart Failure? April 2025’ ,  ‘What's New in Heart Failure? May 2025’",
+      "snippet": "Correction to  ‘What's New in Heart Failure? May–June 2024’ ,  ‘What's New in Heart Failure? June–July 2024’,  ‘What's New in Heart Failure? August–September 2024’,  ‘The Month in Heart Failure! September 2024’,  ‘What's New in Heart Failure? October 2024’ ,  ‘What's New in Heart Failure? November 2024’ ,  ‘What's New in Heart Failure? December 2024’ ,  ‘What's New in Heart Failure? January 2025’ ,  ‘What's New in Heart Failure? February 2025’ ,  ‘What's New in Heart Failure? March 2025’ ,  ‘What's New in Heart Failure? April 2025’ ,  ‘What's New in Heart Failure? May 2025’",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/ejhf.3776",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "European Journal of Heart Failure",
+      "publication_date": "2025",
+      "doi": "10.1002/ejhf.3776",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Iatrogenic heart failure",
+      "snippet": "<p>Heart failure (HF) can result from adverse or unwanted effects oftreatment for unrelated conditions. Iatrogenic literally means anillness or condition generated by the physician (from the Greekiatros, a physician, and genic meaning ‘induced by’). In the acutesetting, the physician can induce HF — in a patient without anyclinically overt cardiac disease — by the inadvertent use of high volumes of fluid, or drugs known to depress cardiac function; or duringcardiac surgery when the left ventricle experiences injury (eitherdirectly or indirectly) while on cardiopulmonary bypass. ChronicHF, on t",
+      "full_text": "<p>Heart failure (HF) can result from adverse or unwanted effects oftreatment for unrelated conditions. Iatrogenic literally means anillness or condition generated by the physician (from the Greekiatros, a physician, and genic meaning ‘induced by’). In the acutesetting, the physician can induce HF — in a patient without anyclinically overt cardiac disease — by the inadvertent use of high volumes of fluid, or drugs known to depress cardiac function; or duringcardiac surgery when the left ventricle experiences injury (eitherdirectly or indirectly) while on cardiopulmonary bypass. ChronicHF, on the other hand, is more common in patients treated forlymphoma, breast cancer, or more rarely lung cancer. In this clinicalsetting, the patient may present many months or years after theinitial injury to the heart resulting from chemotherapeutic agentsand/or radiotherapy. This chapter outlines the main causes of HFinduced by the physician in the acute setting, and focuses on theepidemiology, presentation, and treatment of chronic HF syndromesresulting from treatment of childhood and adult cancers.</p>",
+      "url": "https://doi.org/10.1093/med/9780199577729.003.0009",
+      "_adapter": "crossref",
+      "authors": [
+        "Martin Denvir"
+      ],
+      "venue": "Oxford Textbook of Heart Failure",
+      "publication_date": "2011",
+      "doi": "10.1093/med/9780199577729.003.0009",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart failure syndromes",
+      "snippet": "<p>Heart failure (HF) is a protean condition, presenting acutely tohospital in most cases, but presenting with a more insidious courseto primary care physicians in many cases. Patients may only bediagnosed as having a primary cardiac problem after being seen byrespiratory physicians or even, on occasion, after gastrointestinalworkup for hepatomegaly (with or without jaundice) or weightloss. Nevertheless, there are common presenting clinical syndromesin patients with HF which should prompt different initialtreatment strategies.</p>",
+      "full_text": "<p>Heart failure (HF) is a protean condition, presenting acutely tohospital in most cases, but presenting with a more insidious courseto primary care physicians in many cases. Patients may only bediagnosed as having a primary cardiac problem after being seen byrespiratory physicians or even, on occasion, after gastrointestinalworkup for hepatomegaly (with or without jaundice) or weightloss. Nevertheless, there are common presenting clinical syndromesin patients with HF which should prompt different initialtreatment strategies.</p>",
+      "url": "https://doi.org/10.1093/med/9780199577729.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrew L. Clark"
+      ],
+      "venue": "Oxford Textbook of Heart Failure",
+      "publication_date": "2011",
+      "doi": "10.1093/med/9780199577729.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Diastolic heart failure",
+      "snippet": "<p>The vast majority of clinical trials in patients with chronic heartfailure (CHF) have been conducted in patients with left ventricularsystolic dysfunction (LVSD). Although defining CHF can be difficult, its pragmatic definition requiring symptoms compatible withthe syndrome in the presence of cardiac dysfunction makes LVSDrelatively easy to identify. This is the appeal of the left ventricularejection fraction (LVEF) as a measurement — a normal range canbe established, and those people who are breathless on exertionand whose ejection fraction falls below the normal range arelabelled as havin",
+      "full_text": "<p>The vast majority of clinical trials in patients with chronic heartfailure (CHF) have been conducted in patients with left ventricularsystolic dysfunction (LVSD). Although defining CHF can be difficult, its pragmatic definition requiring symptoms compatible withthe syndrome in the presence of cardiac dysfunction makes LVSDrelatively easy to identify. This is the appeal of the left ventricularejection fraction (LVEF) as a measurement — a normal range canbe established, and those people who are breathless on exertionand whose ejection fraction falls below the normal range arelabelled as having heart failure (HF).This pragmatic approach to identifying patients who should betreated leaves a large group of people who have undoubted symptomscompatible with a diagnosis of CHF, but who have normal(or at most mildly impaired) left ventricular systolic function.There are many reports suggesting that perhaps half of all patientswith HF fall into this category, and various labels are used.</p>",
+      "url": "https://doi.org/10.1093/med/9780199577729.003.0026",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrew L. Clark"
+      ],
+      "venue": "Oxford Textbook of Heart Failure",
+      "publication_date": "2011",
+      "doi": "10.1093/med/9780199577729.003.0026",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pre-Heart Failure, Heart Stress, and Subclinical Heart Failure",
+      "snippet": "Pre-Heart Failure, Heart Stress, and Subclinical Heart Failure",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jchf.2024.03.008",
+      "_adapter": "crossref",
+      "authors": [
+        "Antoni Bayes-Genis",
+        "Biykem Bozkurt"
+      ],
+      "venue": "JACC: Heart Failure",
+      "publication_date": "2024",
+      "doi": "10.1016/j.jchf.2024.03.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Right heart failure",
+      "snippet": "<p>Most discussions of heart failure (HF) focus on the left ventricleand its dysfunction. The right heart is, of course, commonlyaffected in HF, both by the same disease processes as affect the leftheart, and as a consequence of left heart disease. The right heartitself is much less commonly affected in isolation, but patients withheart disease do commonly present with ‘right HF’.</p>",
+      "full_text": "<p>Most discussions of heart failure (HF) focus on the left ventricleand its dysfunction. The right heart is, of course, commonlyaffected in HF, both by the same disease processes as affect the leftheart, and as a consequence of left heart disease. The right heartitself is much less commonly affected in isolation, but patients withheart disease do commonly present with ‘right HF’.</p>",
+      "url": "https://doi.org/10.1093/med/9780199577729.003.0027",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrew L. Clark"
+      ],
+      "venue": "Oxford Textbook of Heart Failure",
+      "publication_date": "2011",
+      "doi": "10.1093/med/9780199577729.003.0027",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Differentiation Between Worsening Heart Failure and Decompensated Heart Failure",
+      "snippet": "Differentiation Between Worsening Heart Failure and Decompensated Heart Failure",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jchf.2023.06.001",
+      "_adapter": "crossref",
+      "authors": [
+        "Biykem Bozkurt"
+      ],
+      "venue": "JACC: Heart Failure",
+      "publication_date": "2023",
+      "doi": "10.1016/j.jchf.2023.06.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Patient Specific Congestive Heart Failure Detection From Raw ECG signal",
+      "snippet": "In this study; in order to diagnose congestive heart failure (CHF) patients, non-linear second-order difference plot (SODP) obtained from raw 256 Hz sampled frequency and windowed record with different time of ECG records are used. All of the data rows are labelled with their belongings to classify much more realistically. SODPs are divided into different radius of quadrant regions and numbers of the points fall in the quadrants are computed in order to extract feature vectors. Fisher's linear discriminant, Naive Bayes, Radial basis function, and artificial neural network are used as classifie",
+      "full_text": "In this study; in order to diagnose congestive heart failure (CHF) patients, non-linear second-order difference plot (SODP) obtained from raw 256 Hz sampled frequency and windowed record with different time of ECG records are used. All of the data rows are labelled with their belongings to classify much more realistically. SODPs are divided into different radius of quadrant regions and numbers of the points fall in the quadrants are computed in order to extract feature vectors. Fisher's linear discriminant, Naive Bayes, Radial basis function, and artificial neural network are used as classifier. The results are considered in two step validation methods as general k-fold cross-validation and patient based cross-validation. As a result, it is shown that using neural network classifier with features obtained from SODP, the constructed system could distinguish normal and CHF patients with 100% accuracy rate. Keywords",
+      "url": "https://arxiv.org/abs/1703.00396v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yakup Kutlu",
+        "Apdullah Yayık",
+        "Esen Yıldırım",
+        "Mustafa Yeniad",
+        "Serdar Yıldırım"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-02-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1703.00396v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ASB1 differential methylation in ischaemic cardiomyopathy. Relationship with left ventricular performance in end stage heart failure patients",
+      "snippet": "Aims: Ischaemic cardiomyopathy (ICM) leads to impaired contraction and ventricular dysfunction causing high rates of morbidity and mortality. Epigenomics allows the identification of epigenetic signatures in human diseases. We analyse the differential epigenetic patterns of ASB gene family in ICM patients and relate these alterations to their haemodynamic and functional status. Methods and Results: Epigenomic analysis was carried out using 16 left ventricular (LV) tissue samples, 8 from ICM patients undergoing heart transplantation and 8 from control (CNT) subjects without cardiac disease. We ",
+      "full_text": "Aims: Ischaemic cardiomyopathy (ICM) leads to impaired contraction and ventricular dysfunction causing high rates of morbidity and mortality. Epigenomics allows the identification of epigenetic signatures in human diseases. We analyse the differential epigenetic patterns of ASB gene family in ICM patients and relate these alterations to their haemodynamic and functional status. Methods and Results: Epigenomic analysis was carried out using 16 left ventricular (LV) tissue samples, 8 from ICM patients undergoing heart transplantation and 8 from control (CNT) subjects without cardiac disease. We increased the sample size up to 13 ICM and 10 CNT for RNA-sequencing and to 14 ICM for pyrosequencing analyses. We found a hypermethylated profile (cg11189868) in the ASB1 gene that showed a differential methylation of 0.26 beta difference, P < 0.05. This result was validated by pyrosequencing technique (0.23 beta difference, P < 0.05). Notably, the methylation pattern was strongly related to LV ejection fraction (r = -0.849, P = 0.008) stroke volume (r = -0.929, P = 0.001) and end-systolic and diastolic LV diameters (r = -0.743, P = 0.035 for both). ASB1 showed a down regulation in mRNA levels (-1.2 fold, P < 0.05). Conclusion: Our findings link a specific ASB1 methylation pattern to LV structure and performance in end-stage ICM, opening new therapeutic opportunities and providing new insights regarding which is the functionally relevant genome in the ischemic failing myocardium. Keywords: ischaemic cardiomyopathy; epigenomics; heart failure; left ventricular dysfunction; stroke volume; ASB1.",
+      "url": "https://arxiv.org/abs/1704.00945v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ana Ortega",
+        "Estefanía Tarazón",
+        "Carolina Gil-Cayuela",
+        "Luis Martínez-Dolz",
+        "Francisca Lago",
+        "José Ramón González-Juanatey",
+        "Juan Sandoval",
+        "Manuel Portolés",
+        "Esther Roselló-Lletí",
+        "Miguel Rivera"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-04-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1704.00945v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-modal Heart Failure Risk Estimation based on Short ECG and Sampled Long-Term HRV",
+      "snippet": "Cardiovascular diseases, including Heart Failure (HF), remain a leading global cause of mortality, often evading early detection. In this context, accessible and effective risk assessment is indispensable. Traditional approaches rely on resource-intensive diagnostic tests, typically administered after the onset of symptoms. The widespread availability of electrocardiogram (ECG) technology and the power of Machine Learning are emerging as viable alternatives within smart healthcare. In this paper, we propose several multi-modal approaches that combine 30-second ECG recordings and approximate lo",
+      "full_text": "Cardiovascular diseases, including Heart Failure (HF), remain a leading global cause of mortality, often evading early detection. In this context, accessible and effective risk assessment is indispensable. Traditional approaches rely on resource-intensive diagnostic tests, typically administered after the onset of symptoms. The widespread availability of electrocardiogram (ECG) technology and the power of Machine Learning are emerging as viable alternatives within smart healthcare. In this paper, we propose several multi-modal approaches that combine 30-second ECG recordings and approximate long-term Heart Rate Variability (HRV) data to estimate the risk of HF hospitalization. We introduce two survival models: an XGBoost model with Accelerated Failure Time (AFT) incorporating comprehensive ECG features and a ResNet model that learns from the raw ECG. We extend these with our novel long-term HRVs extracted from the combination of ultra-short-term beat-to-beat measurements taken over the day. To capture their temporal dynamics, we propose a survival model comprising ResNet and Transformer architectures (TFM-ResNet). Our experiments demonstrate high model performance for HF risk assessment with a concordance index of 0.8537 compared to 14 survival models and competitive discrimination power on various external ECG datasets. After transferability tests with Apple Watch data, our approach implemented in the myHeartScore App offers cost-effective and highly accessible HF risk assessment, contributing to its prevention and management.",
+      "url": "https://arxiv.org/abs/2403.15408v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sergio González",
+        "Abel Ko-Chun Yi",
+        "Wan-Ting Hsieh",
+        "Wei-Chao Chen",
+        "Chun-Li Wang",
+        "Victor Chien-Chia Wu",
+        "Shang-Hung Chang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-01",
+      "doi": "10.1016/j.inffus.2024.102337",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.15408v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can complexity decrease in Congestive Heart failure?",
+      "snippet": "The complexity of a signal can be measured by the Recurrence period density entropy (RPDE) from the reconstructed phase space. We have chosen a window based RPDE method for the classification of signals, as RPDE is an average entropic measure of the whole phase space. We have observed the changes in the complexity in cardiac signals of normal healthy person (NHP) and congestive heart failure patients (CHFP). The results show that the cardiac dynamics of a healthy subject is more complex and random compare to the same for a heart failure patient, whose dynamics is more deterministic. We have co",
+      "full_text": "The complexity of a signal can be measured by the Recurrence period density entropy (RPDE) from the reconstructed phase space. We have chosen a window based RPDE method for the classification of signals, as RPDE is an average entropic measure of the whole phase space. We have observed the changes in the complexity in cardiac signals of normal healthy person (NHP) and congestive heart failure patients (CHFP). The results show that the cardiac dynamics of a healthy subject is more complex and random compare to the same for a heart failure patient, whose dynamics is more deterministic. We have constructed a general threshold to distinguish the border line between a healthy and a congestive heart failure dynamics. The results may be useful for wide range for physiological and biomedical analysis.",
+      "url": "https://arxiv.org/abs/1508.01734v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sayan Mukherjee",
+        "Sanjay Kumar Palit",
+        "Santo Banerjee",
+        "M. R. K. Ariffin",
+        "Lamberto Rondoni",
+        "D. K. Bhattacharya"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-08-06",
+      "doi": "10.1016/j.physa.2015.07.030",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1508.01734v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Impact Failure Detector",
+      "snippet": "This work proposes a new and flexible unreliable failure detector whose output is related to the trust level of a set of processes. By expressing the relevance of each process of the set by an impact factor value, our approach allows the tuning of the detector output, making possible a softer or stricter monitoring. The idea behind our proposal is that, according to an acceptable margin of failures and the impact factor assigned to processes, in some scenarios, the failure of some low impact processes may not change the user confidence in the set of processes, while the crash of a high impact ",
+      "full_text": "This work proposes a new and flexible unreliable failure detector whose output is related to the trust level of a set of processes. By expressing the relevance of each process of the set by an impact factor value, our approach allows the tuning of the detector output, making possible a softer or stricter monitoring. The idea behind our proposal is that, according to an acceptable margin of failures and the impact factor assigned to processes, in some scenarios, the failure of some low impact processes may not change the user confidence in the set of processes, while the crash of a high impact factor process may seriously affect it. We outline the application scenarios and the proposed unreliable failure detector, giving a detailed account of the concept on which it is based.",
+      "url": "https://arxiv.org/abs/1404.6415v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anubis G. M. Rossetto",
+        "Cláudio F. R. Geyer",
+        "Luciana Arantes",
+        "Pierre Sens"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-04-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1404.6415v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predicting Heart Failure with Attention Learning Techniques Utilizing Cardiovascular Data",
+      "snippet": "Cardiovascular diseases (CVDs) encompass a group of disorders affecting the heart and blood vessels, including conditions such as coronary artery disease, heart failure, stroke, and hypertension. In cardiovascular diseases, heart failure is one of the main causes of death and also long-term suffering in patients worldwide. Prediction is one of the risk factors that is highly valuable for treatment and intervention to minimize heart failure. In this work, an attention learning-based heart failure prediction approach is proposed on EHR(electronic health record) cardiovascular data such as ejecti",
+      "full_text": "Cardiovascular diseases (CVDs) encompass a group of disorders affecting the heart and blood vessels, including conditions such as coronary artery disease, heart failure, stroke, and hypertension. In cardiovascular diseases, heart failure is one of the main causes of death and also long-term suffering in patients worldwide. Prediction is one of the risk factors that is highly valuable for treatment and intervention to minimize heart failure. In this work, an attention learning-based heart failure prediction approach is proposed on EHR(electronic health record) cardiovascular data such as ejection fraction and serum creatinine. Moreover, different optimizers with various learning rate approaches are applied to fine-tune the proposed approach. Serum creatinine and ejection fraction are the two most important features to predict the patient's heart failure. The computational result shows that the RMSProp optimizer with 0.001 learning rate has a better prediction based on serum creatinine. On the other hand, the combination of SGD optimizer with 0.01 learning rate exhibits optimum performance based on ejection fraction features. Overall, the proposed attention learning-based approach performs very efficiently in predicting heart failure compared to the existing state-of-the-art such as LSTM approach.",
+      "url": "https://arxiv.org/abs/2407.08289v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ershadul Haque",
+        "Manoranjan Paul",
+        "Faranak Tohidi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.08289v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DeFA: Dependency-Guided Failure Attribution for LLM Agents",
+      "snippet": "Errors in LLM agent executions and their visible consequences can be separated by many steps, making decisive-error localization a matter of understanding both step content and step dependencies. We introduce DeFA, a dependency-guided framework for agent failure attribution. DeFA first combines protocol relations and semantic dependencies into an event dependency graph spanning the trajectory. It then identifies events that may violate task requirements and traces their sources and subsequent effects to construct a failure propagation graph. Finally, DeFA uses step evidence and the steps' role",
+      "full_text": "Errors in LLM agent executions and their visible consequences can be separated by many steps, making decisive-error localization a matter of understanding both step content and step dependencies. We introduce DeFA, a dependency-guided framework for agent failure attribution. DeFA first combines protocol relations and semantic dependencies into an event dependency graph spanning the trajectory. It then identifies events that may violate task requirements and traces their sources and subsequent effects to construct a failure propagation graph. Finally, DeFA uses step evidence and the steps' roles in failure propagation to identify the decisive error, responsible agent, and error category. To support long trajectories, DeFA partitions executions into segments and combines the current segment's detailed content with summaries of the other segments, giving local diagnosis access to global execution context. Across Who and When and the Who and When Pro text subset, DeFA achieves the highest responsible-agent and exact step accuracy with all evaluated backbones, and the highest failure-mode accuracy among taxonomy-aligned methods on Pro. Further experiments on image and video trajectories demonstrate its applicability to multimodal failure attribution. Ablations support the contributions of segmentation, the event dependency graph, and the failure propagation graph. Using DeFA's diagnostic feedback for skill evolution in Trace2Skill improves downstream task accuracy by 6-15 percentage points over the native pipeline, showing that the diagnoses can also support agent improvement on subsequent tasks.",
+      "url": "https://arxiv.org/abs/2610.01256v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bo Deng",
+        "Xinlei Zheng",
+        "Yi Wei",
+        "Kang Zhou",
+        "Chongyang Tao",
+        "Renzhao Liang",
+        "Xuanren Chen",
+        "Lifan Guo",
+        "Chi Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.01256v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Shesop Healthcare: Android application to monitor heart rate variance, display influenza and stress condition using Polar H7",
+      "snippet": "Shesop is an integrated system to make human lives more easily and to help people in terms of healthcare. Stress and influenza classification is a part of Shesop's application for a healthcare devices such as smartwatch, polar and fitbit. The main objective of this paper is to create a proper application to implement the stress and influenza classification. The application use Android studio, XML and Java. Also, while creating this application, all design and program is considered to be available for future updates. The application needs an android smartphone with Bluetooth Low Energy technolo",
+      "full_text": "Shesop is an integrated system to make human lives more easily and to help people in terms of healthcare. Stress and influenza classification is a part of Shesop's application for a healthcare devices such as smartwatch, polar and fitbit. The main objective of this paper is to create a proper application to implement the stress and influenza classification. The application use Android studio, XML and Java. Also, while creating this application, all design and program is considered to be available for future updates. The application needs an android smartphone with Bluetooth Low Energy technology (bluetooth v4.0 or above). SheSop application will accommodate data entry, device picker, data gathering process, result and saving the result. In the end, we could use the polar H7 and this application to get a real-time heart rate, Heart rate variability and diagnose our stress and influenza condition.",
+      "url": "https://arxiv.org/abs/1607.04771v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrien Ivander Wijaya",
+        "Ary Setijadi Prihatmanto",
+        "Rifki Wijaya"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-07-16",
+      "doi": "10.13140/RG.2.1.1400.4729",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1607.04771v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-11-25T01:02:20+0100",
@@ -2134,10 +4314,23 @@
       "europe_pmc": 13856.0,
       "crossref": 2160.1,
       "arxiv": 381.4
+    },
+    "second_production": {
+      "pubmed": 1004.1,
+      "cdc": 922.9,
+      "clinicaltrials_gov": 276.7,
+      "openfda": 1340.9,
+      "openalex": 892.7,
+      "europe_pmc": 33977.1,
+      "crossref": 5737.3,
+      "arxiv": 468.3
     }
   },
   "adapters_skipped_no_key": {
     "topic": [
+      "nice"
+    ],
+    "second_production": [
       "nice"
     ]
   },
@@ -2150,5 +4343,34 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:46:32Z"
+  },
+  "second_production": {
+    "query": "Heart Failure",
+    "head": "Heart Failure",
+    "source": "term",
+    "facet": [],
+    "long_forms": {},
+    "term": "Heart Failure",
+    "candidates": [
+      "Aged",
+      "Biomarkers",
+      "Blood Glucose",
+      "Diabetes Mellitus, Type 2",
+      "Female",
+      "Heart Failure",
+      "Humans",
+      "Male",
+      "Middle Aged",
+      "Prediabetic State",
+      "Randomized Controlled Trials as Topic",
+      "Risk Assessment",
+      "Risk Factors",
+      "Sodium-Glucose Transporter 2 Inhibitors",
+      "Time Factors",
+      "Treatment Effect Heterogeneity",
+      "Treatment Outcome"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:33:50Z"
   }
 }

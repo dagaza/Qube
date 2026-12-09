@@ -54,6 +54,26 @@
       "europe_pmc": "remaining safety problems editing genes inside body using CRISPR addressed",
       "crossref": "remaining safety problems editing genes inside body using CRISPR addressed",
       "arxiv": "remaining safety problems editing genes inside body using CRISPR addressed"
+    },
+    "second": {
+      "pubmed": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "biorxiv": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "uniprot": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "pdb": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "openalex": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "europe_pmc": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "crossref": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+      "arxiv": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems"
+    },
+    "second_production": {
+      "pubmed": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "biorxiv": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "uniprot": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "pdb": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "openalex": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "europe_pmc": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "crossref": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+      "arxiv": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems"
     }
   },
   "routes": {
@@ -125,6 +145,52 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "second_production": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -157,6 +223,26 @@
       "europe_pmc": 389.7,
       "crossref": 6167.1,
       "arxiv": 2907.3
+    },
+    "second": {
+      "pubmed": 1060.2,
+      "biorxiv": 20272.3,
+      "uniprot": 285.1,
+      "pdb": 361.4,
+      "openalex": 1032.8,
+      "europe_pmc": 18941.2,
+      "crossref": 3257.9,
+      "arxiv": 1503.1
+    },
+    "second_production": {
+      "pubmed": 1050.0,
+      "biorxiv": 55334.2,
+      "uniprot": 301.7,
+      "pdb": 359.5,
+      "openalex": 1206.6,
+      "europe_pmc": 28972.8,
+      "crossref": 6753.0,
+      "arxiv": 806.1
     }
   },
   "gold_route_discipline": "biology",
@@ -1445,6 +1531,18 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -3196,6 +3294,1522 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "CRISPR/Cas9-mediated TOP1 knockout in chicken DF-1 cells reveals its critical role in apoptosis regulation and genomic stability.",
+      "snippet": "The role of topoisomerase I (encoded by TOP1) in avian cell survival and apoptosis regulation remains unclear, limiting its potential application in poultry biotechnology. This study aimed to establish a CRISPR/Cas9-mediated TOP1 knockout platform in chicken DF-1 cells and evaluate its functional impact on apoptosis. Three sgRNAs targeting TOP1 were designed and delivered via liposome vectors, achieving knockout efficiencies up to 50% as confirmed by T7 Endonuclease I (T7E1) assay and Sanger sequencing, with no detectable off-target effects. Functional analysis revealed that TOP1 knockout sign",
+      "full_text": "The role of topoisomerase I (encoded by TOP1) in avian cell survival and apoptosis regulation remains unclear, limiting its potential application in poultry biotechnology. This study aimed to establish a CRISPR/Cas9-mediated TOP1 knockout platform in chicken DF-1 cells and evaluate its functional impact on apoptosis. Three sgRNAs targeting TOP1 were designed and delivered via liposome vectors, achieving knockout efficiencies up to 50% as confirmed by T7 Endonuclease I (T7E1) assay and Sanger sequencing, with no detectable off-target effects. Functional analysis revealed that TOP1 knockout significantly increased apoptosis rates and upregulated DNA damage markers (γH2AX) and apoptotic genes (Caspase 8 and BRCA1). These results demonstrate that TOP1 is essential for maintaining genomic stability in avian somatic cells, and its depletion triggers apoptosis through DNA damage accumulation. Although synthetic lethality-based sex control was not directly tested here, our findings provide critical evidence that TOP1 dysfunction could theoretically enable selective elimination of specific cell populations (e.g., primary germ cells) via CRISPR editing. Notably, developing targeted delivery systems for PGCs-a focus of future research not addressed in this study-will be essential to achieve such selectivity in vivo, highlighting a significant technological hurdle to overcome. © The Author(s) 2025. Published by Oxford University Press on behalf of the American Society of Animal Science. All rights reserved. For commercial re-use, please contact reprints@oup.com for reprints and translation rights for reprints. All other permissions can be obtained through our RightsLink service via the Permissions link on the article page on our site—for further information please contact journals.permissions@oup.com.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40971839/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lv, Xiaoqian",
+        "Wei, Qiang",
+        "Zhi, Qiong",
+        "Liu, Xin",
+        "Li, Fan",
+        "Niu, Yingjie",
+        "Sun, Hongyan",
+        "Jin, Kai",
+        "Chen, Guo Hong",
+        "Li, Bichun",
+        "Zuo, Qisheng"
+      ],
+      "venue": "Journal of animal science",
+      "publication_date": "2026-Jan",
+      "doi": "10.1093/jas/skaf315",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40971839",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Apoptosis",
+        "Chickens",
+        "CRISPR-Cas Systems",
+        "Genomic Instability",
+        "DNA Topoisomerases, Type I",
+        "Cell Line",
+        "Gene Knockout Techniques",
+        "DNA Damage"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Small Molecules for Enhancing the Precision and Safety of Genome Editing.",
+      "snippet": "Clustered regularly interspaced short palindromic repeats (CRISPR)-based genome-editing technologies have revolutionized biology, biotechnology, and medicine, and have spurred the development of new therapeutic modalities. However, there remain several barriers to the safe use of CRISPR technologies, such as unintended off-target DNA cleavages. Small molecules are important resources to solve these problems, given their facile delivery and fast action to enable temporal control of the CRISPR systems. Here, we provide a comprehensive overview of small molecules that can precisely modulate CRISP",
+      "full_text": "Clustered regularly interspaced short palindromic repeats (CRISPR)-based genome-editing technologies have revolutionized biology, biotechnology, and medicine, and have spurred the development of new therapeutic modalities. However, there remain several barriers to the safe use of CRISPR technologies, such as unintended off-target DNA cleavages. Small molecules are important resources to solve these problems, given their facile delivery and fast action to enable temporal control of the CRISPR systems. Here, we provide a comprehensive overview of small molecules that can precisely modulate CRISPR-associated (Cas) nucleases and guide RNAs (gRNAs). We also discuss the small-molecule control of emerging genome editors (e.g., base editors) and anti-CRISPR proteins. These molecules could be used for the precise investigation of biological systems and the development of safer therapeutic modalities.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36234804/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Shin, Siyoon",
+        "Jang, Seeun",
+        "Lim, Donghyun"
+      ],
+      "venue": "Molecules (Basel, Switzerland)",
+      "publication_date": "2022-Sep",
+      "doi": "10.3390/molecules27196266",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "36234804",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "CRISPR-Cas Systems",
+        "DNA",
+        "Endonucleases",
+        "Gene Editing",
+        "RNA, Guide, CRISPR-Cas Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "In vitro transcribed mRNA for expression of designer nucleases: Advantages as a novel therapeutic for the management of chronic HBV infection.",
+      "snippet": "Chronic infection with the hepatitis B virus (HBV) remains a significant worldwide medical problem. While diseases caused by HIV infection, tuberculosis and malaria are on the decline, new cases of chronic hepatitis B are on the rise. Because often fatal complications of cirrhosis and hepatocellular carcinoma are associated with chronic hepatitis B, the need for a cure is as urgent as ever. Currently licensed therapeutics fail to eradicate the virus and this is attributable to persistence of the viral replication intermediate comprising covalently closed circular DNA (cccDNA). Elimination or i",
+      "full_text": "Chronic infection with the hepatitis B virus (HBV) remains a significant worldwide medical problem. While diseases caused by HIV infection, tuberculosis and malaria are on the decline, new cases of chronic hepatitis B are on the rise. Because often fatal complications of cirrhosis and hepatocellular carcinoma are associated with chronic hepatitis B, the need for a cure is as urgent as ever. Currently licensed therapeutics fail to eradicate the virus and this is attributable to persistence of the viral replication intermediate comprising covalently closed circular DNA (cccDNA). Elimination or inactivation of the viral cccDNA is thus a goal of research aimed at hepatitis B cure. The ability to engineer nucleases that are capable of specific cleavage of a DNA sequence now provides the means to disable cccDNA permanently. The scientific literature is replete with many examples of using designer zinc finger nucleases (ZFNs), transcription activator-like effector nucleases (TALENs) and RNA-guided endonucleases (RGENs) to inactivate HBV. However, important concerns about safety, dose control and efficient delivery need to be addressed before the technology is employed in a clinical setting. Use of in vitro transcribed mRNA to express therapeutic gene editors goes some way to overcoming these concerns. The labile nature of RNA limits off-target effects and enables dose control. Compatibility with hepatotropic non-viral vectors is convenient for the large scale preparation that will be required for advancing gene editing as a mode of curing chronic hepatitis B. Copyright © 2020. Published by Elsevier B.V.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32485207/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ely, Abdullah",
+        "Singh, Prashika",
+        "Smith, Tiffany S",
+        "Arbuthnot, Patrick"
+      ],
+      "venue": "Advanced drug delivery reviews",
+      "publication_date": "2021-Jan",
+      "doi": "10.1016/j.addr.2020.05.010",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "32485207",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Antiviral Agents",
+        "Clustered Regularly Interspaced Short Palindromic Repeats",
+        "Dose-Response Relationship, Drug",
+        "Gene Editing",
+        "Genetic Therapy",
+        "Genetic Vectors",
+        "Hepatitis B Vaccines",
+        "Hepatitis B, Chronic",
+        "Nanoparticles",
+        "RNA, Messenger",
+        "Ribonucleases",
+        "Transcription Activator-Like Effector Nucleases",
+        "Zinc Finger Nucleases"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lowering serum lipids via PCSK9-targeting drugs: current advances and future perspectives.",
+      "snippet": "Proprotein convertase subtilisin/kexin type 9 (PCSK9), also known as neural apoptosis regulated convertase (NARC1), is a key modulator of cholesterol metabolism. PCSK9 increases the serum concentration of low-density lipoprotein cholesterol by escorting low-density lipoprotein receptors (LDLRs) from the membrane of hepatic cells into lysosomes, where the LDLRs are degraded. Owing to the importance of PCSK9 in lipid metabolism, considerable effort has been made over the past decade in developing drugs targeting PCSK9 to lower serum lipid levels. Nevertheless, some problems and challenges remain",
+      "full_text": "Proprotein convertase subtilisin/kexin type 9 (PCSK9), also known as neural apoptosis regulated convertase (NARC1), is a key modulator of cholesterol metabolism. PCSK9 increases the serum concentration of low-density lipoprotein cholesterol by escorting low-density lipoprotein receptors (LDLRs) from the membrane of hepatic cells into lysosomes, where the LDLRs are degraded. Owing to the importance of PCSK9 in lipid metabolism, considerable effort has been made over the past decade in developing drugs targeting PCSK9 to lower serum lipid levels. Nevertheless, some problems and challenges remain. In this review we first describes the structure and function of PCSK9 and its gene polymorphisms. We then discuss the various designs of pharmacological targets of PCSK9, including those that block the binding of PCSK9 to hepatic LDLRs (mimetic peptides, adnectins, and monoclonal antibodies), inhibit PCSK9 expression (the clustered regularly interspaced short palindromic repeats/Cas9 platform, small molecules, antisense oligonucleotides, and small interfering RNAs), and interfere with PCSK9 secretion. Finally, this review highlights future challenges in this field, including safety concerns associated with PCSK9 monoclonal antibodies, the limited utility of PCSK9 inhibitors in the central nervous system, and the cost-effectiveness of PCSK9 inhibitors.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28112180/",
+      "_adapter": "pubmed",
+      "authors": [
+        "He, Ni-Ya",
+        "Li, Qing",
+        "Wu, Chun-Yan",
+        "Ren, Zhong",
+        "Gao, Ya",
+        "Pan, Li-Hong",
+        "Wang, Mei-Mei",
+        "Wen, Hong-Yan",
+        "Jiang, Zhi-Sheng",
+        "Tang, Zhi-Han",
+        "Liu, Lu-Shan"
+      ],
+      "venue": "Acta pharmacologica Sinica",
+      "publication_date": "2017-Mar",
+      "doi": "10.1038/aps.2016.134",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "28112180",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Antibodies, Monoclonal",
+        "Antibodies, Monoclonal, Humanized",
+        "Anticholesteremic Agents",
+        "Clustered Regularly Interspaced Short Palindromic Repeats",
+        "Endonucleases",
+        "Humans",
+        "Hypolipidemic Agents",
+        "Molecular Targeted Therapy",
+        "Oligonucleotides, Antisense",
+        "PCSK9 Inhibitors",
+        "Polymorphism, Genetic",
+        "Proprotein Convertase 9",
+        "RNA, Small Interfering",
+        "Receptors, LDL",
+        "Serine Proteinase Inhibitors"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Off-Targets of Clustered Regularly Interspaced Short Palindromic Repeats Gene Editing",
+      "snippet": "The repurposing of the CRISPR/Cas bacterial defense system against bacteriophages as simple and flexible molecular tools has revolutionized the field of gene editing. These tools are now widely used in basic research and clinical trials involving human somatic cells. However, a global moratorium on all clinical uses of human germline editing has been proposed because the technology still lacks the required efficacy and safety. Here we focus on the approaches developed since 2013 to decrease the frequency of unwanted mutations (the off-targets) during CRISPR-based gene editing.",
+      "full_text": "The repurposing of the CRISPR/Cas bacterial defense system against bacteriophages as simple and flexible molecular tools has revolutionized the field of gene editing. These tools are now widely used in basic research and clinical trials involving human somatic cells. However, a global moratorium on all clinical uses of human germline editing has been proposed because the technology still lacks the required efficacy and safety. Here we focus on the approaches developed since 2013 to decrease the frequency of unwanted mutations (the off-targets) during CRISPR-based gene editing.",
+      "url": "https://openalex.org/W3199756144",
+      "_adapter": "openalex",
+      "authors": [
+        "Manuel M. Vicente",
+        "Miguel Chaves‐Ferreira",
+        "João M. P. Jorge",
+        "João T. Proença",
+        "Vasco M. Barreto"
+      ],
+      "venue": "Frontiers in Cell and Developmental Biology",
+      "publication_date": "2021",
+      "doi": "10.3389/fcell.2021.718466",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR-Cas",
+        "off-target effects",
+        "genome editing",
+        "off-target reduction",
+        "germline editing",
+        "bacterial defense mechanisms",
+        "genome editing safety",
+        "CRISPR and Genetic Engineering",
+        "RNA regulation and disease",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Emerging Ethical Perspectives in The Clustered Regularly Interspaced Short Palindromic Repeats Genome-Editing Debate",
+      "snippet": "This paper provides an overview of the ethical issues in the international clustered regularly interspaced short palindromic repeats (CRISPR) genome editing debate from March 2015 to September 2016. We present the regulatory framework for embryo research in the UK, and explain why CRISPR is not a significant break with the past. We discuss the ethical issues arising from CRISPR applications beyond human embryos, namely the use of gene drive-engineered mosquitoes to eradicate diseases, engineering nonhuman animals to harvest organs for human transplant and engineering crops. We discuss the expe",
+      "full_text": "This paper provides an overview of the ethical issues in the international clustered regularly interspaced short palindromic repeats (CRISPR) genome editing debate from March 2015 to September 2016. We present the regulatory framework for embryo research in the UK, and explain why CRISPR is not a significant break with the past. We discuss the ethical issues arising from CRISPR applications beyond human embryos, namely the use of gene drive-engineered mosquitoes to eradicate diseases, engineering nonhuman animals to harvest organs for human transplant and engineering crops. We discuss the experiments that have demonstrated the technical feasibility of cultivating embryos in vitro for up to 14 days, and possibly beyond this limit, and the ethical issues arising from the proposal to extend the limit beyond 14 days.",
+      "url": "https://openalex.org/W2542460418",
+      "_adapter": "openalex",
+      "authors": [
+        "Silvia Camporesi",
+        "Giulia Cavaliere"
+      ],
+      "venue": "Personalized Medicine",
+      "publication_date": "2016",
+      "doi": "10.2217/pme-2016-0047",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR gene editing",
+        "bioethics",
+        "embryo research regulation",
+        "embryo culture",
+        "vector control",
+        "xenotransplantation",
+        "genetically modified crops",
+        "human embryo",
+        "CRISPR and Genetic Engineering",
+        "Biomedical Ethics and Regulation",
+        "Ethics and bioethics in healthcare"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Clustered regularly interspaced short palindromic repeats strategies for the treatment of genetic eye diseases",
+      "snippet": "Inherited retinal diseases (IRDs) have historically represented a significant therapeutic challenge due to the cargo capacity and durability limitations of traditional gene replacement therapy, especially for large or complex genes. The main objective of this research was to evaluate the translational potential of advanced genome editing technologies to overcome such barriers. A systematic review was conducted following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 methodology guidelines from January 2020 to November 2025; the search was performed in PubM",
+      "full_text": "Inherited retinal diseases (IRDs) have historically represented a significant therapeutic challenge due to the cargo capacity and durability limitations of traditional gene replacement therapy, especially for large or complex genes. The main objective of this research was to evaluate the translational potential of advanced genome editing technologies to overcome such barriers. A systematic review was conducted following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 methodology guidelines from January 2020 to November 2025; the search was performed in PubMed and Google Scholar, complemented by Rayyan for the removal of duplicates. Preclinical studies contrasting reading frame restoration (NHEJ), homology-independent targeted integration (HITI), and base editing (BE) were included. The results revealed that BE established itself as the safest and most precise strategy for correcting point mutations by avoiding double-strand breaks (DSBs) in DNA, thereby preserving photoreceptor integrity. Conversely, HITI proved to be indispensable for the insertion of complete therapeutic exons in complex genes, despite challenges such as unwanted viral insertions. It was concluded that these technologies surpass the biological efficiency thresholds necessary to halt retinal degeneration. They are established not as universal solutions, but as complementary tools whose selection depends strictly on the genetic architecture of the pathology.",
+      "url": "https://openalex.org/W7213160146",
+      "_adapter": "openalex",
+      "authors": [
+        "Zeltzin Yaretzi Martínez Guillén",
+        "Vanessa Vallejo‐Becerra",
+        "Alejandra Álvarez-López"
+      ],
+      "venue": "Transdigital",
+      "publication_date": "2026",
+      "doi": "10.56162/transdigital652",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "inherited retinal disease",
+        "genome editing",
+        "base editing",
+        "non-homologous end joining",
+        "reading frame restoration",
+        "point mutation correction",
+        "viral insertions",
+        "photoreceptors",
+        "retinal degeneration",
+        "Retinal Development and Disorders",
+        "CRISPR and Genetic Engineering",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats)/Cas9 in Treatment of Genetic Hematological Diseases",
+      "snippet": "t escaped by diseases as seen in other organs. Genetic blood disorders such as sickle cell anemia and β-thalassemia is worldwide problem due transfusion dependency which ultimately led to transfusion related chronic complication such as Hepatitis B & C, HIV and iron overload lead to hemochromatosis etc",
+      "full_text": "t escaped by diseases as seen in other organs. Genetic blood disorders such as sickle cell anemia and β-thalassemia is worldwide problem due transfusion dependency which ultimately led to transfusion related chronic complication such as Hepatitis B & C, HIV and iron overload lead to hemochromatosis etc",
+      "url": "https://openalex.org/W4405913619",
+      "_adapter": "openalex",
+      "authors": [
+        "Sayeedul Hasan Arif"
+      ],
+      "venue": "Clinical Pathology & Research Journal",
+      "publication_date": "2024",
+      "doi": "10.23880/cprj-16000205",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "genome editing",
+        "sickle cell disease",
+        "beta-thalassemia",
+        "genetic blood disorders",
+        "transfusion dependence",
+        "transfusion-related complications",
+        "iron overload",
+        "hemochromatosis",
+        "hematologic disorders",
+        "CRISPR and Genetic Engineering",
+        "Hemoglobinopathies and Related Disorders",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Detection of Campylobacter jejuni diversity by clustered regularly interspaced short palindromic repeats (CRISPR) from an animal farm",
+      "snippet": "BACKGROUND: Campylobacter jejuni is the leading bacterial pathogen that causes foodborne illness worldwide. Because of genetic diversity and sophisticated growth requirements of C. jejuni, several genotyping methods have been investigated to classify this bacterium during the outbreaks. One of such method is to use clustered regularly interspaced short palindromic repeats (CRISPR). OBJECTIVES: The goal of this study was to explore the diversity of C. jejuni isolates with CRISPR from an animal farm. METHODS: Seventy-seven C. jejuni isolates from an animal farm were used in this study. The day-o",
+      "full_text": "BACKGROUND: Campylobacter jejuni is the leading bacterial pathogen that causes foodborne illness worldwide. Because of genetic diversity and sophisticated growth requirements of C. jejuni, several genotyping methods have been investigated to classify this bacterium during the outbreaks. One of such method is to use clustered regularly interspaced short palindromic repeats (CRISPR). OBJECTIVES: The goal of this study was to explore the diversity of C. jejuni isolates with CRISPR from an animal farm. METHODS: Seventy-seven C. jejuni isolates from an animal farm were used in this study. The day-old broilers were reared with other poultry and farm animals, including layer hens, guinea hens, dairy goats and sheep. A small swine herd was also present on an adjacent, but separate plot of land. Isolation and identification of C. jejuni were performed according to the standard procedures. The CRISPR type 1 was PCR amplified from genomic DNA, and the amplicons were sequenced by the Sanger dideoxy method. The direct repeats (DRs) and spacers of the CRISPR sequences were identified using the CRISPRFinder. RESULTS: The CRISPR sequences were detected in all 77 isolates. One type of DRs was identified in these 77 isolates. The lengths of the CRISPR locus ranged from 100 to 560 nucleotides, whereas the number of spacers ranged from one to eight. The distributions of the numbers of CRISPR spacers from different sources seemed to be random. Overall, 17 out of 77 (22%) C. jejuni isolates had two and five spacers, whereas 14 out of 77 (18%) isolates had three spaces in their genomes. By further analysis of spacer sequences, a total of 266 spacer sequences were identified in 77 C. jejuni isolates. By comparison with known published spacer sequences, we observed that 49 sequences were unique in this study. The CRISPR sequence combination of Nos. 16, 19, 48 and 57 was found among a total of 15 C. jejuni isolates containing various multi-locus sequence typing (MLST) types (ST-50, ST-607, ST-2231 and ST-5602). No. 57 spacer sequence was unique from this study, whereas the other three (Nos. 16, 19 and 48) sequences were found in previous reports. Combination of Nos. 5, 9, 15, 30 and 45 was associated with ST-353. To compare the CRISPR genotyping with other methods, the MLST was selected due to its high discriminatory power to differentiate isolates. Based on calculation of the Simpson's index of diversity, a combination of both methods had higher Simpson's index value than those for CRISPR or MLST, respectively. CONCLUSIONS: Our results suggest that the MLST from C. jejuni isolates can be discriminated based on the CRISPR unique spacer sequences and the numbers of spacers. In the future, investigation on the CRISPR resolution for C. jejuni identification in outbreaks is needed. A database that integrates both MLST sequences and CRISPR sequences and is searchable is greatly in demand for tracking outbreaks and evolution of this bacterium.",
+      "url": "https://openalex.org/W3200996221",
+      "_adapter": "openalex",
+      "authors": [
+        "Hung‐Yueh Yeh",
+        "Amal Awad",
+        "Michael James Rothrock"
+      ],
+      "venue": "Veterinary Medicine and Science",
+      "publication_date": "2021",
+      "doi": "10.1002/vms3.622",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Campylobacter jejuni",
+        "CRISPR",
+        "Animal Farm",
+        "poultry",
+        "broiler chickens",
+        "pigs",
+        "foodborne pathogens",
+        "bacterial genotyping",
+        "direct repeats",
+        "multilocus sequence typing",
+        "food safety",
+        "zoonotic transmission",
+        "molecular epidemiology",
+        "antimicrobial resistance",
+        "virulence genes",
+        "virulence gene clusters"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clustered Regularly Interspaced short palindromic repeats‐Based Microfluidic System in Infectious Diseases Diagnosis: Current Status, Challenges, and Perspectives",
+      "snippet": "Mitigating the spread of global infectious diseases requires rapid and accurate diagnostic tools. Conventional diagnostic techniques for infectious diseases typically require sophisticated equipment and are time consuming. Emerging clustered regularly interspaced short palindromic repeats (CRISPR)/CRISPR-associated proteins (Cas) detection systems have shown remarkable potential as next-generation diagnostic tools to achieve rapid, sensitive, specific, and field-deployable diagnoses of infectious diseases, based on state-of-the-art microfluidic platforms. Therefore, a review of recent advances",
+      "full_text": "Mitigating the spread of global infectious diseases requires rapid and accurate diagnostic tools. Conventional diagnostic techniques for infectious diseases typically require sophisticated equipment and are time consuming. Emerging clustered regularly interspaced short palindromic repeats (CRISPR)/CRISPR-associated proteins (Cas) detection systems have shown remarkable potential as next-generation diagnostic tools to achieve rapid, sensitive, specific, and field-deployable diagnoses of infectious diseases, based on state-of-the-art microfluidic platforms. Therefore, a review of recent advances in CRISPR-based microfluidic systems for infectious diseases diagnosis is urgently required. This review highlights the mechanisms of CRISPR/Cas biosensing and cutting-edge microfluidic devices including paper, digital, and integrated wearable platforms. Strategies to simplify sample pretreatment, improve diagnostic performance, and achieve integrated detection are discussed. Current challenges and future perspectives contributing to the development of more effective CRISPR-based microfluidic diagnostic systems are also proposed.",
+      "url": "https://openalex.org/W4306737047",
+      "_adapter": "openalex",
+      "authors": [
+        "Yi Xie",
+        "Huimin Li",
+        "Fumin Chen",
+        "Srisruthi Udayakumar",
+        "Khyati Arora",
+        "Hui Chen",
+        "Yang Lan",
+        "Qinqin Hu",
+        "Xiaonong Zhou",
+        "Xiaokui Guo",
+        "Leshan Xiu",
+        "Kun Yin"
+      ],
+      "venue": "Advanced Science",
+      "publication_date": "2022",
+      "doi": "10.1002/advs.202204172",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "infectious disease diagnosis",
+        "paper-based diagnostics",
+        "digital microfluidics",
+        "point-of-care testing",
+        "sample preparation",
+        "Biosensors and Analytical Detection",
+        "Microfluidic and Capillary Electrophoresis Applications",
+        "SARS-CoV-2 detection and testing"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clustered regularly interspaced short palindromic repeats-based diagnostic platforms for antimicrobial-resistant pathogen detection",
+      "snippet": "Antimicrobial resistance (AMR) is a critical global health issue that complicates infection treatment and increases mortality, healthcare costs, and hospital stays. Conventional diagnostic methods, including culture-based assays and molecular tests, often suffer from long turnaround times, high costs, and the need for specialized laboratory infrastructure. Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR)-based diagnostics have emerged as a revolutionary tool for rapid and accurate AMR detection. This review explores the mechanisms and applications of CRISPR biosensors, with a",
+      "full_text": "Antimicrobial resistance (AMR) is a critical global health issue that complicates infection treatment and increases mortality, healthcare costs, and hospital stays. Conventional diagnostic methods, including culture-based assays and molecular tests, often suffer from long turnaround times, high costs, and the need for specialized laboratory infrastructure. Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR)-based diagnostics have emerged as a revolutionary tool for rapid and accurate AMR detection. This review explores the mechanisms and applications of CRISPR biosensors, with a focus on platforms such as Specific High-sensitivity Enzymatic Reporter UnLOCKing and DNA Endonuclease Targeted CRISPR Trans Reporter, which leverage Cas enzymes for precise nucleic acid detection. These methods offer high sensitivity, specificity, and the potential for point-of-care use, significantly improving AMR surveillance and management. In addition, we discuss the challenges of CRISPR-based AMR detection, including sample preparation, multiplexing, regulatory hurdles, and ethical concerns. Future advancements integrating microfluidics and artificial intelligence may further enhance CRISPR-based diagnostics, making them indispensable in the fight against drug-resistant infections.",
+      "url": "https://openalex.org/W4412637366",
+      "_adapter": "openalex",
+      "authors": [
+        "R. Gopinath",
+        "S. Muthuchitra",
+        "A. Dhanasezhian",
+        "S. Krishnapriya",
+        "Sucila Thangam Ganesan"
+      ],
+      "venue": "Journal of Applied Biology & Biotechnology",
+      "publication_date": "2025",
+      "doi": "10.7324/jabb.2025.244531",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "antimicrobial resistance",
+        "CRISPR-based diagnostics",
+        "DETECTR",
+        "pathogen detection",
+        "point-of-care testing",
+        "antimicrobial resistance surveillance",
+        "multiplexing",
+        "microfluidics",
+        "artificial intelligence",
+        "sample preparation",
+        "Biosensors and Analytical Detection",
+        "CRISPR and Genetic Engineering",
+        "SARS-CoV-2 detection and testing"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessing the environmental contribution of clustered regularly interspaced short palindromic repeats (CRISPR) rice in the presence of insect pest uncertainty",
+      "snippet": "Adopting genome editing with the trait of pest resistance contributes to sustainable development by reducing pesticide use. Developed by Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) technology, CRISPR rice is resistant to two of its most destructive insect pests. However, there exists a trade-off between pest resistance and lower potential yield. In the presence of uncertainty of pest severity, adopting CRISPR rice demonstrates positive environmental benefits at its optimal planting ratio, estimated based on a microeconomic model extended with environmental externalities ",
+      "full_text": "Adopting genome editing with the trait of pest resistance contributes to sustainable development by reducing pesticide use. Developed by Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) technology, CRISPR rice is resistant to two of its most destructive insect pests. However, there exists a trade-off between pest resistance and lower potential yield. In the presence of uncertainty of pest severity, adopting CRISPR rice demonstrates positive environmental benefits at its optimal planting ratio, estimated based on a microeconomic model extended with environmental externalities of rice cultivation. We estimate the optimal planting ratio to be 37%, with the environmental benefit of co-planting CRISPR rice to be 560 million US dollars annually in China. The environmental benefit accounts for 4–22% of the total value of co-planting CRISPR rice in the Monte Carlo simulations. Regional heterogeneity regarding optimal planting ratio and environmental benefit is studied for 12 major rice-cultivating provinces in China. We conclude with policy implications that policymakers need to consider the vast environmental benefit of CRISPR rice adoption to have a more comprehensive view of its economic and environmental market potential, contributing to the heated debate on regulating CRISPR technology in China and worldwide.",
+      "url": "https://openalex.org/W4394763538",
+      "_adapter": "openalex",
+      "authors": [
+        "Yan Jin",
+        "José María Gil Roig"
+      ],
+      "venue": "Environment Development and Sustainability",
+      "publication_date": "2024",
+      "doi": "10.1007/s10668-024-04845-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "genome editing",
+        "insect resistance",
+        "environmental benefits",
+        "pesticide reduction",
+        "environmental externalities",
+        "regional heterogeneity",
+        "China",
+        "Genetically Modified Organisms Research",
+        "CRISPR and Genetic Engineering",
+        "Economic and Environmental Valuation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DNA and RNA editing for the therapy of human diseases: current status, challenges, and future prospects.",
+      "snippet": "The rapid development of DNA- and RNA-editing tools (collectively referred to as gene editing technologies) has caused a paradigm shift in the treatment of human diseases from symptomatic treatment to precision-based medicine. Both DNA-based and RNA-based editing systems, including Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR)-derived technologies and newly developed RNA editing tools, have pushed technological frontiers in terms of editing precision, hierarchical control, and reversibility; they have accumulated a growing body of preclinical and clinical evidence across d",
+      "full_text": "The rapid development of DNA- and RNA-editing tools (collectively referred to as gene editing technologies) has caused a paradigm shift in the treatment of human diseases from symptomatic treatment to precision-based medicine. Both DNA-based and RNA-based editing systems, including Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR)-derived technologies and newly developed RNA editing tools, have pushed technological frontiers in terms of editing precision, hierarchical control, and reversibility; they have accumulated a growing body of preclinical and clinical evidence across diverse diseases ranging from inherited disorders to cancer, infectious diseases, and neurodegenerative diseases (ND). This review systematically summarizes the core principles and representative advances of DNA-based genome editing and RNA-based transcriptome editing technologies, comprehensively compares the two categories of technical strategies in terms of therapeutic potential, durability of effects, and risk profiles, and further explores the key challenges for achieving long-term safe and efficient in vivo applications, covering core bottlenecks such as delivery efficiency, tissue specificity, genotoxicity, and immunogenicity. Safety assessment has broadened to include tracking genotoxicity and genomic structural variations, whereas delivery systems and tissue specificity are determinant factors for in vivo therapeutic applications. Through the employment of both permanent and reversible editing strategies with high cargo-writing capacity and low integration risk, combined with programmable delivery systems, the therapeutic potential of hard-to-transfect tissues and complex diseases is anticipated to be broadened, opening new paths for clinical translation.",
+      "url": "https://doi.org/10.1186/s43556-026-00456-x",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zhao R",
+        "Wang C",
+        "Li J",
+        "Liao Y",
+        "Huang C",
+        "Hu T",
+        "Zhang H",
+        "Zhang W"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-04-22",
+      "doi": "10.1186/s43556-026-00456-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42018092",
+      "subject_terms": [
+        "Gene therapy",
+        "RNA editing",
+        "Dna Editing",
+        "Precision Medicine",
+        "Crispr Technology",
+        "Animals",
+        "Humans",
+        "DNA",
+        "Genetic Therapy",
+        "CRISPR-Cas Systems",
+        "Gene Editing"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unlocking the potential of bacteriophage-based therapeutic gene delivery in hepatocellular carcinoma.",
+      "snippet": "Liver cancer, mainly hepatocellular carcinoma (HCC), remains a global health burden marked by poor prognosis with limited therapeutic efficacy, and high recurrence rates. HCC remains one of the most lethal malignancies worldwide, with limited therapeutic options and high resistance to conventional treatments. Despite low therapeutic efficacy, molecular heterogeneity, treatment resistance and high recurrence rate, hepatocellular carcinoma (HCC) is still a significant health problem worldwide. These restrictions have stimulated the research of focused methods for delivering therapeutic genetic p",
+      "full_text": "Liver cancer, mainly hepatocellular carcinoma (HCC), remains a global health burden marked by poor prognosis with limited therapeutic efficacy, and high recurrence rates. HCC remains one of the most lethal malignancies worldwide, with limited therapeutic options and high resistance to conventional treatments. Despite low therapeutic efficacy, molecular heterogeneity, treatment resistance and high recurrence rate, hepatocellular carcinoma (HCC) is still a significant health problem worldwide. These restrictions have stimulated the research of focused methods for delivering therapeutic genetic payload into cancer cells. Bacteriophages have been gaining growing attention as an emerging delivery platform due to their genetic versatility, ease of engineering, ability to be surface modified and payload targeted. In this narrative review, the therapeutic potential of engineered bacteriophages in the context of HCC therapy is critically analyzed focusing on phage display-mediated tumor targeting, phage-mediated intracellular gene delivery, TRAIL gene delivery, and CRISPR/Cas-based therapeutic strategies. It has been previously noted in the literature that phage display can be used to attach tumor-targeting ligands to the surface of a phage, which may aid in the recognition of receptors at the tumor site and promote targeted delivery to the receptor. Therapeutic application is stunted by inefficient trafficking to the cytosol, endosomal degradation, immune recognition and clearance, vector stability, manufacturing scalability and regulatory issues. In conclusion, engineered bacteriophages are a promising and versatile tool for targeted gene delivery in HCC but more mechanistic, preclinical and translational research is needed to prove their therapeutic effectiveness and clinical usefulness for this purpose.",
+      "url": "https://doi.org/10.1186/s43046-026-00406-2",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Mitra S",
+        "Damini",
+        "Devi M",
+        "Niyogi SG",
+        "Singh UP",
+        "Lo D",
+        "Bishtania HC",
+        "Thakur S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-04",
+      "doi": "10.1186/s43046-026-00406-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42696079",
+      "subject_terms": [
+        "Hepatocellular carcinoma",
+        "Bacteriophages",
+        "Gene delivery",
+        "Oncology",
+        "Genome Editing",
+        "Immunotherapies",
+        "Crispr-cas Systems",
+        "Phage Vectors",
+        "Animals",
+        "Humans",
+        "Carcinoma, Hepatocellular",
+        "Liver Neoplasms",
+        "Gene Transfer Techniques",
+        "Genetic Vectors",
+        "Genetic Therapy",
+        "Gene Therapy Agents"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nanomedicines for resistant tumours in the central nervous system: novel materials and mechanisms of action.",
+      "snippet": "Central nervous system (CNS) tumours have a dismal prognosis, primarily due to the systemic therapeutic resistance that tumours develop through complex multidimensional networks. Factors related to therapeutic efficacy include: (i) natural physical barriers (e.g., the blood-brain barrier (BBB)) and the blood-brain tumour barrier, and cellular resistance mechanisms (e.g., efflux pumps, subcellular compartmentalisation, and metabolic inactivation)-which contribute to insufficient effective intracellular concentrations; (ii) molecular escape via DNA damage repair, target mutations, extrachromosom",
+      "full_text": "Central nervous system (CNS) tumours have a dismal prognosis, primarily due to the systemic therapeutic resistance that tumours develop through complex multidimensional networks. Factors related to therapeutic efficacy include: (i) natural physical barriers (e.g., the blood-brain barrier (BBB)) and the blood-brain tumour barrier, and cellular resistance mechanisms (e.g., efflux pumps, subcellular compartmentalisation, and metabolic inactivation)-which contribute to insufficient effective intracellular concentrations; (ii) molecular escape via DNA damage repair, target mutations, extrachromosomal DNA, and aberrant splicing; (iii) intrinsic drivers such as cancer stem cell dormancy, subtype switching, epigenetic remodelling, metabolic reprogramming, and resistance to multiple cell death modes; and (iv) microenvironmental factors (hypoxia, immunosuppression, and exosomes) alongside intertumoural neural-like physical networks and connections with host neurons, which ultimately facilitate shared toxicity and malignant regeneration. Nanomaterials enable potent sensitisation through the following multidimensional synergistic strategies: breaching the BBB and precisely targeting tumour cells to circumvent efflux pumps; co-delivering small-molecule inhibitors and nucleic acid drugs to silence resistance pathways; utilising physicochemical energy interventions to inhibit thermotolerant/drug-resistant proteins; and remodelling the microenvironment while switching apoptosis to novel death modes such as ferroptosis and pyroptosis. This article systematically reviews the application of five categories of nanomaterials-lipid-based, polymeric, inorganic, hybrid, and bioderived/biomimetic nanosystems-as methods to overcome drug resistance in CNS tumours, with a focus on analysing their inherent advantages, critical defects (e.g., carrier toxicity, in vivo stability, scale-up challenges, and clinical translation bottlenecks), and potential strategies for improvement. This paper aims to critically discuss the challenges and prospects of the clinical translation of various nanomaterials in reversing drug resistance, providing a reference for basic research and clinical practice.",
+      "url": "https://doi.org/10.1186/s12943-026-02783-7",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Li G",
+        "Chan YT",
+        "Xiong F",
+        "Xin Y",
+        "Hong R",
+        "Xie Z",
+        "Zhou W",
+        "Zhang C",
+        "Zhang R",
+        "Wang N",
+        "Huang Q"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-09",
+      "doi": "10.1186/s12943-026-02783-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43114492",
+      "subject_terms": [
+        "Treatment Strategies",
+        "nanomaterials",
+        "Clinical Translation",
+        "Chemoradiotherapy Resistance",
+        "Central Nervous System Tumour",
+        "Blood-Brain Barrier",
+        "Animals",
+        "Humans",
+        "Central Nervous System Neoplasms",
+        "Antineoplastic Agents",
+        "Drug Resistance, Neoplasm",
+        "Nanomedicine",
+        "Tumor Microenvironment"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "From Cloning Vectors to Phage Display: Engineering Principles and Translational Applications of Bacteriophage Display Platforms.",
+      "snippet": "Bacteriophage technologies have evolved from classical cloning vectors into programmable platforms for genome engineering and molecular selection. Phage display couples a surface-presented binding phenotype to its encoding genotype, enabling iterative selection, sequence recovery, and optimization of peptides, antibody fragments, and other protein binders. This review links phage morphology, genome organization, infection strategy, host defense, and engineering method to practical platform choice. It compares λ, N15, M13, and T7 systems; examines biopanning bias and candidate developability; a",
+      "full_text": "Bacteriophage technologies have evolved from classical cloning vectors into programmable platforms for genome engineering and molecular selection. Phage display couples a surface-presented binding phenotype to its encoding genotype, enabling iterative selection, sequence recovery, and optimization of peptides, antibody fragments, and other protein binders. This review links phage morphology, genome organization, infection strategy, host defense, and engineering method to practical platform choice. It compares λ, N15, M13, and T7 systems; examines biopanning bias and candidate developability; and evaluates artificial intelligence-assisted, sequencing-guided, and structure-guided workflows. Vaccine applications are considered alongside constraints arising from anti-phage immunity, antigen density, route of administration, and repeat dosing. Progress will depend on experimentally validated closed-loop workflows that integrate library design, selection, high-throughput analytics, structural characterization, and early manufacturability assessment.",
+      "url": "https://doi.org/10.3390/ijms27167124",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Hong T",
+        "Chen N",
+        "Yang Y",
+        "Wang Y",
+        "Yao Y",
+        "Zheng C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-08",
+      "doi": "10.3390/ijms27167124",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42653131",
+      "subject_terms": [
+        "Phage display",
+        "Biopanning",
+        "Bacteriophages",
+        "Vaccine design",
+        "Antibody Discovery",
+        "Phage Engineering",
+        "Animals",
+        "Humans",
+        "Peptide Library",
+        "Cloning, Molecular",
+        "Genetic Engineering",
+        "Genetic Vectors",
+        "Cell Surface Display Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Advances in Therapeutic Applications of CRISPR Genome Editing for Spinal Pain Management.",
+      "snippet": "Neuropathic pain remains a significant clinical challenge due to the limited efficacy and sustainability of existing pharmacological treatments, underscoring the urgent need for mechanism-based therapeutic strategies. In recent years, gene-targeted interventions have emerged as promising modalities capable of modulating key molecular pathways implicated in chronic pain. Approaches such as antisense oligonucleotides and RNA interference have demonstrated encouraging preclinical results by selectively downregulating pain-associated genes. Based on these developments, genome-editing technologies-",
+      "full_text": "Neuropathic pain remains a significant clinical challenge due to the limited efficacy and sustainability of existing pharmacological treatments, underscoring the urgent need for mechanism-based therapeutic strategies. In recent years, gene-targeted interventions have emerged as promising modalities capable of modulating key molecular pathways implicated in chronic pain. Approaches such as antisense oligonucleotides and RNA interference have demonstrated encouraging preclinical results by selectively downregulating pain-associated genes. Based on these developments, genome-editing technologies-particularly the clustered regularly interspaced short palindromic repeats (CRISPR) system-have enabled more precise and long-lasting modifications at both the DNA and RNA levels. This review highlights how CRISPR-based approaches in addressing the critical issues of specificity and long-term efficacy in pain gene therapy and exploring the functional roles of key gene targets and regulatory elements. Although challenges such as off-target activity and immunogenic responses remain, growing preclinical evidence supports the feasibility of CRISPR-based approaches in neuropathic pain. Collectively, these developments position CRISPR as a transformative tool to innovate the standard care for persistent pain syndromes and contribute to broader biomedical and pharmaceutical developments through continued refinement of targeting strategies and safety profiles.",
+      "url": "https://doi.org/10.14245/ns.2550462.231",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kang CY",
+        "Been KW",
+        "Kang MH",
+        "Choi MS",
+        "Kang RH",
+        "Hur JW",
+        "Hur JK"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-06-30",
+      "doi": "10.14245/ns.2550462.231",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40625007",
+      "subject_terms": [
+        "Gene therapy",
+        "Spine",
+        "Neuropathic pain",
+        "Crispr"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "CRISPR and gene editing technologies for bleeding disorders.",
+      "snippet": "The first gene therapy products for hemophilia A and B have recently been approved by the regulatory authorities. Although this is an important milestone for people with hemophilia, there is still a need to further improve on the efficacy, safety, and stability of expression and to ultimately include pediatric patients before the onset of arthropathy and other complications caused by uncontrolled bleeding. To overcome some of the limitations of conventional gene therapy strategies, gene editing is currently being explored in preclinical studies. Gene editing allows for targeted modifications o",
+      "full_text": "The first gene therapy products for hemophilia A and B have recently been approved by the regulatory authorities. Although this is an important milestone for people with hemophilia, there is still a need to further improve on the efficacy, safety, and stability of expression and to ultimately include pediatric patients before the onset of arthropathy and other complications caused by uncontrolled bleeding. To overcome some of the limitations of conventional gene therapy strategies, gene editing is currently being explored in preclinical studies. Gene editing allows for targeted modifications of the human genome with unprecedented specificity based on zinc finger nuclease, meganuclease, transcription activator-like endonuclease, or clustered regularly interspaced short palindromic repeats (CRISPR) technologies that induce double-strand DNA breaks (DSB). Next-generation gene editing strategies, such as those dependent on CRISPR-derived base or prime editors, allow targeted genetic modification independent of the induction of DSBs, offering a potential safer alternative. Sustained efficacy and production of factor VIII or factor IX can be achieved after gene editing in patient-derived cells or in adult or newborn hemophilia A or B mouse models. These preclinical studies pave the way toward phase I/II clinical trials in patients with severe hemophilia. The potential risk of undesired off-target modifications of the human genome and adverse immune reactions, and the need for efficient delivery of the gene editing components, need to be rigorously addressed before the promise of gene editing for hemophilia can ultimately be fulfilled.",
+      "url": "https://doi.org/10.1177/20406207251387402",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "VandenDriessche T",
+        "Janssens M",
+        "Chuah MK"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-10-27",
+      "doi": "10.1177/20406207251387402",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41179948",
+      "subject_terms": [
+        "Hemophilia",
+        "Nanoparticles",
+        "Factor VIII",
+        "Factor IX",
+        "Crispr",
+        "Talen",
+        "Zfn",
+        "Adeno-associated",
+        "Base Editing"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "CRISPR-Cas editing technologies for viral-mediated gene therapies of human diseases: Mechanisms, progress, and challenges.",
+      "snippet": "The gene therapy landscape has evolved substantially in recent years, beginning with the approval of the first adeno-associated virus-based gene therapy, Luxterna, in 2017. Since then, the US FDA has approved nearly 30 new viral gene therapy programs, with notable examples including Zolgensma, Spinraza, Hemgenix, Zynteglo, Lyfgenia, Kymriah, Skysona, and Tecelra. Remarkably, all these products rely on delivery via adeno-associated vectors (AAVs) and lentiviral vectors (LVs). Improvements in viral-mediated gene transfer efficiency and clinical-scale manufacturing, together with immense commerci",
+      "full_text": "The gene therapy landscape has evolved substantially in recent years, beginning with the approval of the first adeno-associated virus-based gene therapy, Luxterna, in 2017. Since then, the US FDA has approved nearly 30 new viral gene therapy programs, with notable examples including Zolgensma, Spinraza, Hemgenix, Zynteglo, Lyfgenia, Kymriah, Skysona, and Tecelra. Remarkably, all these products rely on delivery via adeno-associated vectors (AAVs) and lentiviral vectors (LVs). Improvements in viral-mediated gene transfer efficiency and clinical-scale manufacturing, together with immense commercial interest, have greatly propelled the clinical adoption of gene therapy products. In recent years, clustered regularly interspaced short palindromic repeats (CRISPR) and its related Cas proteins (CRISPR-Cas) have made significant advances in gene therapy, offering next-generation approaches for curative gene editing to treat genetic diseases and disorders. In this review, we examine the range of these therapeutics and their viral carriers, focusing primarily on LVs and AAVs. We provide a snapshot of the current status of the field and highlight some of the current challenges in the clinical application of gene therapy, with particular emphasis on viral CRISPR-Cas-based technologies and their future potential.",
+      "url": "https://doi.org/10.1016/j.omtn.2025.102786",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kantor B",
+        "Duke L",
+        "Bhide PG"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-11-27",
+      "doi": "10.1016/j.omtn.2025.102786",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41496894",
+      "subject_terms": [
+        "Gene therapy",
+        "AAV",
+        "Gene delivery",
+        "Clinical Trials",
+        "Lentiviral Vectors",
+        "Crispr-cas9",
+        "Adeno-associated Vectors",
+        "Clustered Regularly-interspaced Short Palindromic Repeats",
+        "Crispr-associated Protein 9",
+        "Mt: Delivery Strategies",
+        "Base Editing",
+        "Prime Editing",
+        "All-In-One Delivery System",
+        "Epigenome-Based Editing"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Therapeutic Gene Editing in Dyslipidemias.",
+      "snippet": "Dyslipidemia, characterized by abnormal lipid levels in the blood, significantly escalates the risk of atherosclerotic cardiovascular disease and requires effective treatment strategies. While existing therapies can be effective, long-term adherence is often challenging. There has been an interest in developing enduring and more efficient solutions. In this context, gene editing, particularly clustered regularly interspaced short palindromic repeats (CRISPR)/CRISPR-associated protein 9 (Cas9) technology, emerges as a groundbreaking approach, offering potential long-term control of dyslipidemia",
+      "full_text": "Dyslipidemia, characterized by abnormal lipid levels in the blood, significantly escalates the risk of atherosclerotic cardiovascular disease and requires effective treatment strategies. While existing therapies can be effective, long-term adherence is often challenging. There has been an interest in developing enduring and more efficient solutions. In this context, gene editing, particularly clustered regularly interspaced short palindromic repeats (CRISPR)/CRISPR-associated protein 9 (Cas9) technology, emerges as a groundbreaking approach, offering potential long-term control of dyslipidemia by directly modifying gene expression. This review delves into the mechanistic insights of various gene-editing tools. We comprehensively analyze various pre-clinical and clinical studies, evaluating the safety, efficacy, and therapeutic implications of gene editing in dyslipidemia management. Key genetic targets, such as low-density lipoprotein receptor (<i>LDLR</i>), proprotein convertase subtilisin/kexin type 9 (<i>PCSK9</i>), angiopoietin-like protein 3 (<i>ANGPTL3</i>), apolipoprotein C3 (<i>APOC3</i>), and lipoprotein (a) (Lp(a)), known for their pivotal roles in lipid metabolism, are scrutinized. The paper highlights the promising outcomes of gene editing in achieving sustained lipid homeostasis, discusses the challenges and ethical considerations in genome editing, and envisions the future of gene therapy in revolutionizing dyslipidemia treatment and cardiovascular risk reduction.",
+      "url": "https://doi.org/10.31083/j.rcm2508286",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Tamehri Zadeh SS",
+        "Shapiro MD"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-08-15",
+      "doi": "10.31083/j.rcm2508286",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "39228490",
+      "subject_terms": [
+        "Dyslipidemia",
+        "Pcsk9",
+        "Ldlr",
+        "Gene Editing",
+        "Lp(a)",
+        "Apoc3",
+        "Crispr/cas9",
+        "Angptl3"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Clustered regularly interspaced short palindromic repeats as an advanced treatment for Parkinson's disease\"",
+      "snippet": "Review for \"Clustered regularly interspaced short palindromic repeats as an advanced treatment for Parkinson's disease\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/brb3.2280/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1002/brb3.2280/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A Clustered Regularly Interspaced Short Palindromic Repeats Knockout Method to Reveal methyl-CpG Binding Domain 4 Function",
+      "snippet": "DNA methylation is an epigenetic mechanism tailored for DNA repression, engineered for regulating genetic expression without direct manipulation of the nucleotide sequence. One component of this process includes methyl-binding proteins (MBD), which have an affinity for methyl groups, and they competitively inhibit transcription factors from binding with genetic promoters. Interestingly, MBD4 is unique because, as opposed to transcriptional repression, it promotes gene repair &amp; demethylation and is associated with various methylation-related diseases, such as Autism. By further studying MBD",
+      "full_text": "DNA methylation is an epigenetic mechanism tailored for DNA repression, engineered for regulating genetic expression without direct manipulation of the nucleotide sequence. One component of this process includes methyl-binding proteins (MBD), which have an affinity for methyl groups, and they competitively inhibit transcription factors from binding with genetic promoters. Interestingly, MBD4 is unique because, as opposed to transcriptional repression, it promotes gene repair &amp; demethylation and is associated with various methylation-related diseases, such as Autism. By further studying MBD4, we can identify a potential therapeutic target for MRD and further understand the role of methylation on the epigenome in regards to seasonal plasticity. Therefore, this paper describes a CRISPR Knockout screen to isolate &amp; repress MBD4 from its customary functionality with optimized gRNA targets in Astatotilapia burtoni Cichlid. I expect a morphological change in the Cichlid’s skin color (such change can be identified with computer vision COCO-Style-Dataset-Generator-GUI), which substantiates my belief that MBD4 does, in fact, play a significant role in seasonally-regulated epigenetic switches and can be targeted in methylation treatments. However, the exogenous factors relating to MBD4’s role in methylation remain to be investigated.",
+      "url": "https://doi.org/10.33140/aewmr.05.03.12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Advance in Environmental Waste Management &amp; Recycling",
+      "publication_date": "2022",
+      "doi": "10.33140/aewmr.05.03.12",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The revolution of clustered regularly interspaced short palindromic repeats -based therapies: From genetic diseases to cancer investigating how clustered regularly interspaced short palindromic repeats technology is being applied to treat genetic disorders and cancer",
+      "snippet": "The advent of clustered regularly interspaced short palindromic repeats (CRISPR) technology has revolutionized the field of genetic engineering and molecular biology, offering unprecedented opportunities for precise genome editing. Initially discovered as a natural defense mechanism in bacteria, CRISPR-Cas9 technology enables targeted modifications of DNA, paving the way for significant advancements in gene therapy. This review article explores the multifaceted applications of CRISPR, focusing on its transformative potential in treating genetic diseases and various forms of cancer. We delve in",
+      "full_text": "The advent of clustered regularly interspaced short palindromic repeats (CRISPR) technology has revolutionized the field of genetic engineering and molecular biology, offering unprecedented opportunities for precise genome editing. Initially discovered as a natural defense mechanism in bacteria, CRISPR-Cas9 technology enables targeted modifications of DNA, paving the way for significant advancements in gene therapy. This review article explores the multifaceted applications of CRISPR, focusing on its transformative potential in treating genetic diseases and various forms of cancer. We delve into the mechanisms by which CRISPR operates, emphasizing its dual-step process of targeting and cutting DNA, and highlighting its versatility in investigating gene functions and developing therapeutic strategies. Specific applications in genetic disorders, including sickle cell disease and cystic fibrosis, showcase the promising outcomes of ongoing pre-clinical and clinical trials. In the realm of oncology, CRISPR’s ability to edit oncogenes and enhance immune cell functions exemplifies its role in developing personalized cancer therapies. However, the rapid advancement of CRISPR technology also necessitates critical discussions around ethical considerations and regulatory challenges, particularly concerning off-target effects and the implications of germline editing. Looking ahead, innovations such as CRISPR 2.0, base editing, and prime editing are set to further expand the therapeutic landscape, enhancing the precision and safety of gene editing. This article underscores the importance of collaborative efforts across scientific, ethical, and regulatory domains to navigate the complexities of CRISPR technology while maximizing its benefits for patients and society.",
+      "url": "https://doi.org/10.31690/ipplanet.2024.v012i04.018",
+      "_adapter": "crossref",
+      "authors": [
+        "Swaroop Lahoti"
+      ],
+      "venue": "Innovations in Pharmacy Planet",
+      "publication_date": "2024",
+      "doi": "10.31690/ipplanet.2024.v012i04.018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Clustered regularly interspaced short palindromic repeats as an advanced treatment for Parkinson's disease\"",
+      "snippet": "Decision letter for \"Clustered regularly interspaced short palindromic repeats as an advanced treatment for Parkinson's disease\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/brb3.2280/v1/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1002/brb3.2280/v1/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Clustered regularly interspaced short palindromic repeats as an advanced treatment for Parkinson's disease\"",
+      "snippet": "Decision letter for \"Clustered regularly interspaced short palindromic repeats as an advanced treatment for Parkinson's disease\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/brb3.2280/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1002/brb3.2280/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Detection of Campylobacter jejuni diversity by clustered regularly interspaced short palindromic repeats (CRISPR) from an animal farm\"",
+      "snippet": "Review for \"Detection of Campylobacter jejuni diversity by clustered regularly interspaced short palindromic repeats (CRISPR) from an animal farm\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/vms3.622/v4/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1002/vms3.622/v4/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A clustered regularly interspaced short palindromic repeats knockout method to reveal methyl-CpG binding domain 4 function",
+      "snippet": "DNA methylation is an epigenetic mechanism tailored for DNA repression, engineered for regulating genetic expression without direct manipulation of the nucleotide sequence. One component of this process includes methyl-binding proteins (MBD), which have an affinity for methyl groups, and they competitively inhibit transcription factors from binding with genetic promoters. Interestingly, MBD4 is unique because, as opposed to transcriptional repression, it promotes gene repair &amp; demethylation and is associated with various methylation-related diseases, such as Autism. By further studying MBD",
+      "full_text": "DNA methylation is an epigenetic mechanism tailored for DNA repression, engineered for regulating genetic expression without direct manipulation of the nucleotide sequence. One component of this process includes methyl-binding proteins (MBD), which have an affinity for methyl groups, and they competitively inhibit transcription factors from binding with genetic promoters. Interestingly, MBD4 is unique because, as opposed to transcriptional repression, it promotes gene repair &amp; demethylation and is associated with various methylation-related diseases, such as Autism. By further studying MBD4, we can identify a potential therapeutic target for MRD and further understand the role of methylation on the epigenome in regards to seasonal plasticity. Therefore, this paper describes a CRISPR Knockout screen to isolate &amp; repress MBD4 from its customary functionality with gRNA targets GGAAGGGGGUGCUUGUGAUG and GGAAGGGGGTGCTTGTGATGTGG in Astatotilapia burtoni Cichlid. I expect a morphological change in the Cichlid’s skin color (such change can be identified with computer vision COCO-Style-Dataset-Generator-GUI), which substantiates our belief that MBD4 does, in fact, play a significant role in seasonally-regulated epigenetic switches and can be targeted in methylation treatments. However, the exogenous factors relating to MBD4’s role in methylation remain to be investigated.",
+      "url": "https://doi.org/10.14293/s2199-1006.1.sor-.pprduyu.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Ayden Ng"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.14293/s2199-1006.1.sor-.pprduyu.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Longest Gapped Repeats and Palindromes",
+      "snippet": "A gapped repeat (respectively, palindrome) occurring in a word $w$ is a factor $uvu$ (respectively, $u^Rvu$) of $w$. In such a repeat (palindrome) $u$ is called the arm of the repeat (respectively, palindrome), while $v$ is called the gap. We show how to compute efficiently, for every position $i$ of the word $w$, the longest gapped repeat and palindrome occurring at that position, provided that the length of the gap is subject to various types of restrictions. That is, that for each position $i$ we compute the longest prefix $u$ of $w[i..n]$ such that $uv$ (respectively, $u^Rv$) is a suffix o",
+      "full_text": "A gapped repeat (respectively, palindrome) occurring in a word $w$ is a factor $uvu$ (respectively, $u^Rvu$) of $w$. In such a repeat (palindrome) $u$ is called the arm of the repeat (respectively, palindrome), while $v$ is called the gap. We show how to compute efficiently, for every position $i$ of the word $w$, the longest gapped repeat and palindrome occurring at that position, provided that the length of the gap is subject to various types of restrictions. That is, that for each position $i$ we compute the longest prefix $u$ of $w[i..n]$ such that $uv$ (respectively, $u^Rv$) is a suffix of $w[1..i-1]$ (defining thus a gapped repeat $uvu$ -- respectively, palindrome $u^Rvu$), and the length of $v$ is subject to the aforementioned restrictions.",
+      "url": "https://arxiv.org/abs/1511.07180v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marius Dumitran",
+        "Paweł Gawrychowski",
+        "Florin Manea"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-11-23",
+      "doi": "10.23638/DMTCS-19-4-4",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1511.07180v4",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Learning with Clustering Structure",
+      "snippet": "We study supervised learning problems using clustering constraints to impose structure on either features or samples, seeking to help both prediction and interpretation. The problem of clustering features arises naturally in text classification for instance, to reduce dimensionality by grouping words together and identify synonyms. The sample clustering problem on the other hand, applies to multiclass problems where we are allowed to make multiple predictions and the performance of the best answer is recorded. We derive a unified optimization formulation highlighting the common structure of th",
+      "full_text": "We study supervised learning problems using clustering constraints to impose structure on either features or samples, seeking to help both prediction and interpretation. The problem of clustering features arises naturally in text classification for instance, to reduce dimensionality by grouping words together and identify synonyms. The sample clustering problem on the other hand, applies to multiclass problems where we are allowed to make multiple predictions and the performance of the best answer is recorded. We derive a unified optimization formulation highlighting the common structure of these problems and produce algorithms whose core iteration complexity amounts to a k-means clustering step, which can be approximated efficiently. We extend these results to combine sparsity and clustering constraints, and develop a new projection algorithm on the set of clustered sparse vectors. We prove convergence of our algorithms on random instances, based on a union of subspaces interpretation of the clustering structure. Finally, we test the robustness of our methods on artificial data sets as well as real data extracted from movie reviews.",
+      "url": "https://arxiv.org/abs/1506.04908v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vincent Roulet",
+        "Fajwel Fogel",
+        "Alexandre d'Aspremont",
+        "Francis Bach"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-06-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1506.04908v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Safety in Batches? Understanding and Mitigating Safety Failures in Batch Prompting",
+      "snippet": "Batch prompting is a practical inference strategy for large language models, but its safety implications remain underexplored. We show that the success of batch prompting for utility does not extend to safety: a harmful question that is reliably refused in isolation can elicit a harmful response when embedded in a batch of benign questions. We identify this as a distinct safety failure mode -- not reducible to known vulnerabilities such as in-context learning or long-context effects -- and analyze its causes from two complementary perspectives: alignment signal weakening and refusal signal dil",
+      "full_text": "Batch prompting is a practical inference strategy for large language models, but its safety implications remain underexplored. We show that the success of batch prompting for utility does not extend to safety: a harmful question that is reliably refused in isolation can elicit a harmful response when embedded in a batch of benign questions. We identify this as a distinct safety failure mode -- not reducible to known vulnerabilities such as in-context learning or long-context effects -- and analyze its causes from two complementary perspectives: alignment signal weakening and refusal signal dilution. Across widely used open-source and frontier commercial models, batch prompting consistently achieves high attack success rates as a simple black-box attack. We further show that batch-aware preference optimization effectively mitigates the vulnerability. These findings highlight a blind spot in current safety alignment and point to batch-aware alignment as a necessary step toward robust deployment. Code is available at https://github.com/96kihyun/batch_jailbreak",
+      "url": "https://arxiv.org/abs/2608.02681v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kihyun Kim",
+        "Hee-Seon Kim",
+        "Wonjun Lee",
+        "Changick Kim"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-03",
+      "doi": "10.18653/2026.aacl-long.193",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.02681v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fundamental Diagram of Pedestrian Dynamics by Safety Interspace Model",
+      "snippet": "The NaSch model is a classical one-dimensional cellular automata (CA) model of freeway traffic. However, it is not suitable for simulating pedestrian dynamics due to the kinetic difference between vehicles and pedestrians. Based on NaSch model, we proposed a new safety interspace model to investigate the single-file pedestrian stream. We simulated and reproduced Seyfried's experiment in 2006 quantitatively and use the empirical data to validate our model. We defined the safety interspace as a linear function of current velocity and introduced a normal distributed random variable to describe th",
+      "full_text": "The NaSch model is a classical one-dimensional cellular automata (CA) model of freeway traffic. However, it is not suitable for simulating pedestrian dynamics due to the kinetic difference between vehicles and pedestrians. Based on NaSch model, we proposed a new safety interspace model to investigate the single-file pedestrian stream. We simulated and reproduced Seyfried's experiment in 2006 quantitatively and use the empirical data to validate our model. We defined the safety interspace as a linear function of current velocity and introduced a normal distributed random variable to describe the randomness of spatial cognition. Meanwhile, we extended NaSch model in space partition from single-grid mode to multi-gird mode to increase spatial resolution. It was found that through three model perimeters with appropriate values, the new model could reproduce faithfully the typical form of the fundamental diagram from empirical data. The velocity-density curve in simulation could indicate the discontinuity areas in fundamental diagram observed from empirical data. In addition, we reproduced the stop-and-go waves and phase separation into a stopping area and an area where pedestrians walk slowly at high density.",
+      "url": "https://arxiv.org/abs/1206.2127v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jun Fang",
+        "Zheng Qin",
+        "Zhengcai Lu",
+        "Fengfei Zhao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-06-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1206.2127v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SafeCasa: A Benchmark Dataset for Physical Safety in Household Robotic Manipulation",
+      "snippet": "Robot manipulation policies are commonly evaluated by task success, yet successful task completion does not necessarily imply safe execution. A robot may complete the assigned task while still exhibiting physically unsafe behaviors, such as drops or unintended collisions. To address this gap, we introduce SafeCasa, a benchmark dataset for visual safety reasoning in household robot manipulation. SafeCasa explicitly disentangles task outcomes from physical safety through four trajectory categories: safe-success, safe-failure, unsafe-success, and unsafe-failure. The dataset covers drop- and colli",
+      "full_text": "Robot manipulation policies are commonly evaluated by task success, yet successful task completion does not necessarily imply safe execution. A robot may complete the assigned task while still exhibiting physically unsafe behaviors, such as drops or unintended collisions. To address this gap, we introduce SafeCasa, a benchmark dataset for visual safety reasoning in household robot manipulation. SafeCasa explicitly disentangles task outcomes from physical safety through four trajectory categories: safe-success, safe-failure, unsafe-success, and unsafe-failure. The dataset covers drop- and collision-related hazards and provides fine-grained annotations. Using SafeCasa, we evaluate pretrained vision-language models and fine-tune them to predict safety outcomes and localize unsafe onset events from multi-view trajectory observations. Experiments show that fine-tuning with SafeCasa improves unsafe behavior detection and onset localization compared with zero-shot inference. However, the remaining gap on the Policy-Rollout test set shows that physical safety reasoning remains challenging, positioning SafeCasa as a useful benchmark for evaluating safety-aware embodied foundation models.",
+      "url": "https://arxiv.org/abs/2611.38430v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yunsu Kim",
+        "Harim Lee",
+        "Sehoon Park",
+        "Doyoung Kim",
+        "Alexander W. Olson",
+        "Tanmana Sadhu",
+        "Ali Pesaranghader"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.38430v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Methodology for Testing and Evaluation of Safety Analytics Approaches",
+      "snippet": "There has been a significant increase in the development of data-driven safety analytics approaches in recent years. In light of these advances it has become imperative to evaluate such approaches in a principled way to determine their merits and limitations. To that end, we propose an evaluation methodology underpinned by a simulated environment that allows for a comprehensive assessment of safety analytics approaches. While assessing those approaches with historical field data is undoubtedly important, such an assessment has limited statistical power because it corresponds to only one realiz",
+      "full_text": "There has been a significant increase in the development of data-driven safety analytics approaches in recent years. In light of these advances it has become imperative to evaluate such approaches in a principled way to determine their merits and limitations. To that end, we propose an evaluation methodology underpinned by a simulated environment that allows for a comprehensive assessment of safety analytics approaches. While assessing those approaches with historical field data is undoubtedly important, such an assessment has limited statistical power because it corresponds to only one realization. The proposed methodology enables validation over a large number of realizations, thereby circumventing the statistical limitations of evaluation on historical data. Moreover, by using a simulated environment one is able to clearly distinguish between the variability in the observed data and differences in performance between safety approaches. A simulated environment does this by comparing the approaches under controlled circumstances, resulting in a fair and systematic evaluation of the potential long-term benefits. We demonstrate the utility of the proposed methodology via a case study that compares a few candidate safety analytics approaches. These approaches differ in how they assimilate field safety data to assess safety risk and suggest mitigative actions. We show that the proposed methodology indeed reveals useful insights and quantifies the relative merits and drawbacks of the different approaches, which would be otherwise difficult to objectively determine in a real-world scenario.",
+      "url": "https://arxiv.org/abs/2203.10416v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Antonio R. Paiva",
+        "Ashutosh Tewari"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-03-20",
+      "doi": "10.1016/j.ssci.2022.105737",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2203.10416v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Piecewise linear homeomorphisms of the real line",
+      "snippet": "Brin and Squier described how to classify the elements of the group of piecewise linear homeomorphisms of the real line according to conjugacy. We supply a short account of the key step in their classification. The results in this document are unoriginal. The proofs are a little sketchy in places.",
+      "full_text": "Brin and Squier described how to classify the elements of the group of piecewise linear homeomorphisms of the real line according to conjugacy. We supply a short account of the key step in their classification. The results in this document are unoriginal. The proofs are a little sketchy in places.",
+      "url": "https://arxiv.org/abs/math/0703516v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ian Short"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-03-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0703516v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Model-Based Safety and Security Engineering",
+      "snippet": "By exploiting the increasing surface attack of systems, cyber-attacks can cause catastrophic events, such as, remotely disable safety mechanisms. This means that in order to avoid hazards, safety and security need to be integrated, exchanging information, such as, key hazards/threats, risk evaluations, mechanisms used. This white paper describes some steps towards this integration by using models. We start by identifying some key technical challenges. Then we demonstrate how models, such as Goal Structured Notation (GSN) for safety and Attack Defense Trees (ADT) for security, can address these",
+      "full_text": "By exploiting the increasing surface attack of systems, cyber-attacks can cause catastrophic events, such as, remotely disable safety mechanisms. This means that in order to avoid hazards, safety and security need to be integrated, exchanging information, such as, key hazards/threats, risk evaluations, mechanisms used. This white paper describes some steps towards this integration by using models. We start by identifying some key technical challenges. Then we demonstrate how models, such as Goal Structured Notation (GSN) for safety and Attack Defense Trees (ADT) for security, can address these challenges. In particular, (1) we demonstrate how to extract in an automated fashion security relevant information from safety assessments by translating GSN-Models into ADTs; (2) We show how security results can impact the confidence of safety assessments; (3) We propose a collaborative development process where safety and security assessments are built by incrementally taking into account safety and security analysis; (4) We describe how to carry out trade-off analysis in an automated fashion, such as identifying when safety and security arguments contradict each other and how to solve such contradictions. We conclude pointing out that these are the first steps towards a wide range of techniques to support Safety and Security Engineering. As a white paper, we avoid being too technical, preferring to illustrate features by using examples and thus being more accessible.",
+      "url": "https://arxiv.org/abs/1810.04866v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vivek Nigam",
+        "Alexander Pretschner",
+        "Harald Ruess"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-10-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.04866v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:27:28+0100",
@@ -3217,5 +4831,127 @@
       "problems"
     ],
     "captured_at": "2026-12-08T06:38:16Z"
+  },
+  "second": {
+    "query": "Clustered Regularly Interspaced Short Palindromic Repeats remaining safety problems",
+    "head": "Clustered Regularly Interspaced Short Palindromic Repeats",
+    "source": "acronym",
+    "facet": [
+      "remaining",
+      "safety",
+      "problems"
+    ],
+    "long_forms": {
+      "CRISPR": "Clustered Regularly Interspaced Short Palindromic Repeats"
+    },
+    "term": null,
+    "candidates": [
+      "CRISPR and Genetic Engineering",
+      "CRISPR/Cas9",
+      "genome editing",
+      "off-target effects",
+      "Virus-based gene therapy research",
+      "Ai-guided Nanomedicine",
+      "Antimicrobial resistance",
+      "Bacteriophage Therapy",
+      "cancer immunotherapy",
+      "cancer therapy",
+      "CAR-T cell therapy research",
+      "Clinical Translation",
+      "Crispr Delivery Systems",
+      "Epigenetics",
+      "ex vivo gene editing",
+      "gene delivery",
+      "hematopoietic cells",
+      "homology-directed repair",
+      "immune activation",
+      "Immune modulation",
+      "in vivo gene editing",
+      "Induced Pluripotent Stem Cells",
+      "Infectious diseases",
+      "inorganic nanoparticles",
+      "lipid nanoparticles",
+      "microtechnology",
+      "Nanoparticle Therapeutics",
+      "nanotechnology",
+      "non-homologous end joining",
+      "Non-integrative Vectors",
+      "polymeric nanoparticles",
+      "precision oncology",
+      "Regenerative Medicine",
+      "Reprogramming",
+      "ribonucleoprotein complexes",
+      "RNA Interference and Gene Delivery",
+      "synthetic vectors",
+      "targeted delivery",
+      "therapeutic gene editing",
+      "transfection efficiency",
+      "tumor suppressor inactivation",
+      "viral vectors"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:26:43Z"
+  },
+  "second_production": {
+    "query": "Clustered Regularly-Interspaced Short Palindromic Repeats remaining safety problems",
+    "head": "Clustered Regularly-Interspaced Short Palindromic Repeats",
+    "source": "acronym",
+    "facet": [
+      "remaining",
+      "safety",
+      "problems"
+    ],
+    "long_forms": {
+      "CRISPR": "Clustered Regularly-Interspaced Short Palindromic Repeats"
+    },
+    "term": null,
+    "candidates": [
+      "CRISPR and Genetic Engineering",
+      "adeno-associated virus vectors",
+      "CRISPR/Cas9",
+      "Virus-based gene therapy research",
+      "gene therapy",
+      "off-target effects",
+      "Animals",
+      "Humans",
+      "adenoviral vector",
+      "base editing",
+      "beta-thalassemia",
+      "cancer gene therapy",
+      "Casgevy",
+      "chromosomal integration",
+      "clinical trials",
+      "CRISPR-Cas",
+      "CRISPR/Cas9 delivery",
+      "electroporation",
+      "epigenetic modifications",
+      "gene delivery",
+      "gene delivery systems",
+      "gene therapy clinical trials",
+      "genome editing",
+      "genome editing tools",
+      "germline editing",
+      "gold nanoparticles",
+      "hepatotoxicity",
+      "HIV gene therapy",
+      "immunogenicity",
+      "in vivo gene editing",
+      "in vivo gene therapy",
+      "lentiviral vectors",
+      "lipid nanoparticles",
+      "liposomes",
+      "long-term safety",
+      "microinjection",
+      "off-target mutagenesis",
+      "polyplexes",
+      "prime editing",
+      "RNA Interference and Gene Delivery",
+      "sickle cell disease",
+      "TALEN",
+      "virus-like particles",
+      "zinc finger nucleases"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:26:34Z"
   }
 }

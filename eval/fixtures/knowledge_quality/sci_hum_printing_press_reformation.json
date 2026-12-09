@@ -956,5 +956,10 @@
       "role"
     ],
     "captured_at": "2026-12-08T06:44:42Z"
+  },
+  "second_production": {
+    "query": null,
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:32:43Z"
   }
 }

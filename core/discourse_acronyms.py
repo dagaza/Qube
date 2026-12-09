@@ -112,6 +112,17 @@ def _definitions_in(text: str) -> Iterable[tuple[str, str]]:
             yield acronym, _normalise_long_form(inner)
 
 
+def is_acronym_token(token: str) -> bool:
+    """True for a token with at least two capitals that starts with a letter ("RCV", "GLP-1")."""
+    return _is_acronym_token(token)
+
+
+def acronym_definitions_in(text: str) -> list[tuple[str, str]]:
+    """``(acronym, long form)`` pairs ``text`` defines, as the history's own extraction reads them
+    ("ranked choice voting (RCV)", "RCV (ranked choice voting)")."""
+    return list(_definitions_in(str(text or "")))
+
+
 def _message_text(message: Any) -> str:
     if isinstance(message, dict):
         content = message.get("content")

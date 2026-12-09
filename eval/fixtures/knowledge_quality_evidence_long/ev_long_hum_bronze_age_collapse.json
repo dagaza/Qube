@@ -34,6 +34,11 @@
       "openalex": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously",
       "crossref": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously",
       "arxiv": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously"
+    },
+    "second": {
+      "openalex": "Ancient Mediterranean Archaeology and History caused taken seriously",
+      "crossref": "Ancient Mediterranean Archaeology and History caused taken seriously",
+      "arxiv": "Ancient Mediterranean Archaeology and History caused taken seriously"
     }
   },
   "routes": {
@@ -87,6 +92,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -104,6 +126,11 @@
       "openalex": 669.6,
       "crossref": 2732.4,
       "arxiv": 5721.8
+    },
+    "second": {
+      "openalex": 694.4,
+      "crossref": 5173.1,
+      "arxiv": 748.2
     }
   },
   "gold_route_discipline": "general_science",
@@ -382,6 +409,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -1250,6 +1282,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1729,6 +1766,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2129,6 +2171,661 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "THE TWILIGHT OF THE GODS? GENOMIC HISTORY AND THE RETURN OF RACE IN THE STUDY OF THE ANCIENT MEDITERRANEAN",
+      "snippet": "This article discusses the impact of genomic history, a subdiscipline that emerged in the study of the ancient Mediterranean in the 2010s. In 2014, scientists first published a method for extracting genetic material, which they christened aDNA (ancient DNA), from ancient human remains in hot climates. After a decade of research, genomic history is now poised to transform our understanding of Mediterranean premodernity, centering migration and conflict as the key mechanisms for cultural change. Despite years of critique, aDNA researchers have failed to seriously examine the bioessentialist assu",
+      "full_text": "This article discusses the impact of genomic history, a subdiscipline that emerged in the study of the ancient Mediterranean in the 2010s. In 2014, scientists first published a method for extracting genetic material, which they christened aDNA (ancient DNA), from ancient human remains in hot climates. After a decade of research, genomic history is now poised to transform our understanding of Mediterranean premodernity, centering migration and conflict as the key mechanisms for cultural change. Despite years of critique, aDNA researchers have failed to seriously examine the bioessentialist assumptions implicit in their work—a failure that has led many to deploy language that is strikingly evocative of pre‐World War II racialism. Even worse, some genomic historians continue to make troubling overtures toward the ethnonationalist Right, which has been ascendant across Europe and North America since the 2010s. This article traces the intellectual genealogy of genomic history from World War II to the present, examines recent attempts to answer criticism from the humanities and social sciences, and suggests paths for responsible use of aDNA in historical and prehistorical scholarship.",
+      "url": "https://openalex.org/W4387451084",
+      "_adapter": "openalex",
+      "authors": [
+        "Christopher Stedman Parmenter"
+      ],
+      "venue": "History and Theory",
+      "publication_date": "2023",
+      "doi": "10.1111/hith.12328",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ancient DNA",
+        "ancient Mediterranean",
+        "race",
+        "racialism",
+        "ethnic nationalism",
+        "migration",
+        "conflict",
+        "cultural change",
+        "premodern period",
+        "intellectual genealogy",
+        "Race, Genetics, and Society",
+        "Forensic and Genetic Research",
+        "Philosophy, History, and Historiography"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Overview of the Underwater Archaeological Evidence for the Maritime Transport of Sculptures in the Ancient Mediterranean",
+      "snippet": "This paper presents the results of new research on underwater archaeological evidence for the maritime transport of sculptures in the ancient Mediterranean. Through the creation of a Mediterranean-wide database and with a focus on information from surviving archaeological deposits, this study explores ancient Greek and Roman sculptures from under water as a dataset of transported artefacts that had a specific function within the maritime context of their discovery. This documentation, analysis and interpretation of underwater deposits with sculptures provide previously unexplored data regardin",
+      "full_text": "This paper presents the results of new research on underwater archaeological evidence for the maritime transport of sculptures in the ancient Mediterranean. Through the creation of a Mediterranean-wide database and with a focus on information from surviving archaeological deposits, this study explores ancient Greek and Roman sculptures from under water as a dataset of transported artefacts that had a specific function within the maritime context of their discovery. This documentation, analysis and interpretation of underwater deposits with sculptures provide previously unexplored data regarding the geographical extent, date, reasons and circumstances of maritime movement of sculptural artefacts during Antiquity.",
+      "url": "https://openalex.org/W4382195338",
+      "_adapter": "openalex",
+      "authors": [
+        "Katerina Velentza"
+      ],
+      "venue": "The International Journal of Nautical Archaeology",
+      "publication_date": "2023",
+      "doi": "10.1080/10572414.2023.2200144",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ancient Greek sculpture",
+        "Roman sculpture",
+        "ancient Mediterranean",
+        "maritime archaeology",
+        "antiquities",
+        "Maritime and Coastal Archaeology",
+        "Ancient Mediterranean Archaeology and History",
+        "Classical Antiquity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Purity and the Forming of Religious Traditions in the Ancient Mediterranean World and Ancient Judaism",
+      "snippet": "Focusing on concepts, practices and images associated with purity in the ancient Mediterranean, this volume contributes new aspects to the current discussion about the forming of religious traditions, from a comparative perspective that acknowldges individual developments, mutual exchanges, as well as transcultural processes.; Readership: Scholars interested in the history of religions, religious contacts and social-cultural interactions in Antiquity, purity and impurity in the ancient Mediterranean world, as well as mechanisms of social control and regulation in ancient societies.",
+      "full_text": "Focusing on concepts, practices and images associated with purity in the ancient Mediterranean, this volume contributes new aspects to the current discussion about the forming of religious traditions, from a comparative perspective that acknowldges individual developments, mutual exchanges, as well as transcultural processes.; Readership: Scholars interested in the history of religions, religious contacts and social-cultural interactions in Antiquity, purity and impurity in the ancient Mediterranean world, as well as mechanisms of social control and regulation in ancient societies.",
+      "url": "https://openalex.org/W2478632537",
+      "_adapter": "openalex",
+      "authors": [
+        "Christian Frevel",
+        "Christophe Nihan"
+      ],
+      "venue": "BRILL eBooks",
+      "publication_date": "2013",
+      "doi": "10.1163/9789004232297",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "purity",
+        "impurities",
+        "religious traditions",
+        "ancient Mediterranean",
+        "ancient Judaism",
+        "religious contact",
+        "social control",
+        "religious regulation",
+        "transcultural exchange",
+        "Biblical Studies and Interpretation",
+        "Classical Antiquity Studies",
+        "Study and Philosophy of Religion"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DATAM: Digital Approaches to Teaching the Ancient Mediterranean",
+      "snippet": "DATAM: Digital Approaches to Teaching the Ancient Mediterranean provides a series of new critical studies that explore digital practices for teaching the Ancient Mediterranean world at a wide range of institutions and levels. These practical examples demonstrate how gaming, coding, immersive video, and 3D imaging can bridge the disciplinary and digital divide between the Ancient world and contemporary technology, information literacy, and student engagement. While the articles focus on Classics, Ancient History, and Mediterranean archaeology, the issues and approaches considered throughout thi",
+      "full_text": "DATAM: Digital Approaches to Teaching the Ancient Mediterranean provides a series of new critical studies that explore digital practices for teaching the Ancient Mediterranean world at a wide range of institutions and levels. These practical examples demonstrate how gaming, coding, immersive video, and 3D imaging can bridge the disciplinary and digital divide between the Ancient world and contemporary technology, information literacy, and student engagement. While the articles focus on Classics, Ancient History, and Mediterranean archaeology, the issues and approaches considered throughout this book are relevant for anyone who thinks critically and practically about the use of digital technology in the college level classroom. DATAM features contributions from Sebastian Heath, Lisl Walsh, David Ratzan, Patrick Burns, Sandra Blakely, Eric Poehler, William Caraher, Marie-Claire Beaulieu and Anthony Bucci as well as a critical introduction by Shawn Graham and preface by Society of Classical Studies Executive Director Helen Cullyer.",
+      "url": "https://openalex.org/W3210521458",
+      "_adapter": "openalex",
+      "authors": [
+        "Heath, Sebastian"
+      ],
+      "venue": "The Digital Press at the University of North Dakota eBooks",
+      "publication_date": "2020",
+      "doi": "10.31356/dpb016",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "digital pedagogy",
+        "ancient Mediterranean",
+        "classics education",
+        "ancient history teaching",
+        "Mediterranean archaeology",
+        "educational gaming",
+        "immersive video",
+        "3D imaging",
+        "information literacy",
+        "student engagement",
+        "digital divide",
+        "university teaching",
+        "Digital Humanities and Scholarship",
+        "Classical Antiquity Studies",
+        "Classical Studies and Philology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Archaeology at the Interface: Studies in Archaeology's Relationships with History, Geography, Biology and Physical Science",
+      "snippet": "Archaeology at the Interface: Studies in Archaeology's Relationships with History, Geography, Biology and Physical Science",
+      "full_text": null,
+      "url": "https://openalex.org/W2129881936",
+      "_adapter": "openalex",
+      "authors": [
+        "John L. Bintliff",
+        "Chris Gaffney"
+      ],
+      "venue": "University of Michigan Press eBooks",
+      "publication_date": "1986",
+      "doi": "10.30861/9780860543879",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "archaeology and history",
+        "interdisciplinary archaeology",
+        "Historical and Cultural Archaeology Studies",
+        "Archaeology and ancient environmental studies",
+        "Ancient and Medieval Archaeology Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Visions of Substance: 3D Imaging in Mediterranean Archaeology",
+      "snippet": "With the advent of low-cost and easy to use 3D imaging tools, the discipline of archaeology is on the cusp of a major change in how we document, study, and publish archaeological contexts. While there are a growing number of volumes dedicated to this subject, Visions of Substance: 3D Imaging in Mediterranean Archaeology represents an accessible and conversational introduction to the theory and practice of 3D imaging techniques in a Mediterranean and European context.",
+      "full_text": "With the advent of low-cost and easy to use 3D imaging tools, the discipline of archaeology is on the cusp of a major change in how we document, study, and publish archaeological contexts. While there are a growing number of volumes dedicated to this subject, Visions of Substance: 3D Imaging in Mediterranean Archaeology represents an accessible and conversational introduction to the theory and practice of 3D imaging techniques in a Mediterranean and European context.",
+      "url": "https://openalex.org/W2615078283",
+      "_adapter": "openalex",
+      "authors": [
+        "Brandon R. Olson",
+        "Caraher, William R."
+      ],
+      "venue": "The Digital Press at the University of North Dakota eBooks",
+      "publication_date": "2015",
+      "doi": "10.31356/dpb006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D imaging",
+        "3D scanning",
+        "archaeological documentation",
+        "digital archaeology",
+        "Mediterranean archaeology",
+        "European archaeology",
+        "archaeological publishing",
+        "3D Surveying and Cultural Heritage",
+        "Image Processing and 3D Reconstruction",
+        "Archaeological Research and Protection"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Beyond metrics of resilience and survival in Mediterranean landscape archaeologies",
+      "snippet": "In recent years, alongside increasing interest in collapse narratives, Mediterranean landscape archaeologists have turned to resilience theory and concepts like sustainability to examine the complexity of social responses to environmental stress and to counter a predominant focus on catastrophism and decline. Yet the revamping of systems theory has its pitfalls, most notably in its reductionist language, its sidelining of human agency and its privileging of normative claims of success or failure. In this paper I build on cross-disciplinary critiques of resilience to highlight problems with met",
+      "full_text": "In recent years, alongside increasing interest in collapse narratives, Mediterranean landscape archaeologists have turned to resilience theory and concepts like sustainability to examine the complexity of social responses to environmental stress and to counter a predominant focus on catastrophism and decline. Yet the revamping of systems theory has its pitfalls, most notably in its reductionist language, its sidelining of human agency and its privileging of normative claims of success or failure. In this paper I build on cross-disciplinary critiques of resilience to highlight problems with metrics of stability or vulnerability, macrohistorical functionalism, patchy material chronologies and the obscuring of social dynamics. I argue that research on past human–environment relationships needs more attention to landscape time and smaller-scale practices, and advocate studying the political dimensions that structured how past communities created and managed liveable conditions in uneven ways.",
+      "url": "https://openalex.org/W7151000217",
+      "_adapter": "openalex",
+      "authors": [
+        "Catherine Kearns"
+      ],
+      "venue": "Archaeological Dialogues",
+      "publication_date": "2025",
+      "doi": "10.1017/s1380203826100257",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "resilience theory",
+        "sustainability",
+        "human-environment relationship",
+        "social dynamics",
+        "environmental stress",
+        "human agency",
+        "Archaeology and Natural History",
+        "Archaeology and ancient environmental studies",
+        "Environmental, Ecological, and Cultural Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Of Pathways Taken and Not Taken:",
+      "snippet": "Of Pathways Taken and Not Taken:",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctv170x3nm.4",
+      "_adapter": "crossref",
+      "authors": [
+        "Gregory E. Areshian",
+        "Levon H. Abrahamian",
+        "Emily Uyeda Kantrim"
+      ],
+      "venue": "Bridging Times and Spaces: Papers in Ancient Near Eastern, Mediterranean and Armenian Studies",
+      "publication_date": "2017",
+      "doi": "10.2307/j.ctv170x3nm.4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Interludes Taken Seriously",
+      "snippet": "A collection of photographs of metal sculptures.",
+      "full_text": "A collection of photographs of metal sculptures.",
+      "url": "https://doi.org/10.58809/mnvn3216",
+      "_adapter": "crossref",
+      "authors": [
+        "JoAnn Nelson"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.58809/mnvn3216",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Frontmatter",
+      "snippet": "Frontmatter",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110557596-fm",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Lived Religion in the Ancient Mediterranean World",
+      "publication_date": "2020",
+      "doi": "10.1515/9783110557596-fm",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Index",
+      "snippet": "Index",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110557596-029",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Lived Religion in the Ancient Mediterranean World",
+      "publication_date": "2020",
+      "doi": "10.1515/9783110557596-029",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Contents",
+      "snippet": "Contents",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110557596-toc",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Lived Religion in the Ancient Mediterranean World",
+      "publication_date": "2020",
+      "doi": "10.1515/9783110557596-toc",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fertility Cult in Ancient Ugarit",
+      "snippet": "Fertility Cult in Ancient Ugarit",
+      "full_text": null,
+      "url": "https://doi.org/10.1075/zg.15.21lip",
+      "_adapter": "crossref",
+      "authors": [
+        "Edward Lipiński"
+      ],
+      "venue": "Archaeology and Fertility Cult in the Ancient Mediterranean",
+      "publication_date": "1986",
+      "doi": "10.1075/zg.15.21lip",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ancient Mediterranean Sewn-Boat Traditions",
+      "snippet": "Ancient Mediterranean Sewn-Boat Traditions",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/1095-9270.12337",
+      "_adapter": "crossref",
+      "authors": [
+        "Patrice Pomey",
+        "Giulia Boetto"
+      ],
+      "venue": "International Journal of Nautical Archaeology",
+      "publication_date": "2019",
+      "doi": "10.1111/1095-9270.12337",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Biographical Notes",
+      "snippet": "Biographical Notes",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110557596-028",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Lived Religion in the Ancient Mediterranean World",
+      "publication_date": "2020",
+      "doi": "10.1515/9783110557596-028",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "First Demonstration of Underground Muon Imaging at an Archaeological Site in Ancient Jerusalem",
+      "snippet": "We present a novel underground imaging system that utilizes cosmic-ray muons to explore the subsurface environment at the City of David archaeological site in ancient Jerusalem. This report details the initial findings from measurements conducted at a large cistern, commonly called \"Jeremiah's cistern\" (referenced in Jeremiah 38:6). The system aims to locate and map hidden voids and structural anomalies within the overburden. Our primary outcome is the derivation of the angular ground depth, which serves as a proxy for understanding the integrated density distribution of the overburden. This w",
+      "full_text": "We present a novel underground imaging system that utilizes cosmic-ray muons to explore the subsurface environment at the City of David archaeological site in ancient Jerusalem. This report details the initial findings from measurements conducted at a large cistern, commonly called \"Jeremiah's cistern\" (referenced in Jeremiah 38:6). The system aims to locate and map hidden voids and structural anomalies within the overburden. Our primary outcome is the derivation of the angular ground depth, which serves as a proxy for understanding the integrated density distribution of the overburden. This work represents a significant interdisciplinary effort to deepen our understanding of this historically important site.",
+      "url": "https://arxiv.org/abs/2504.03078v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yan Benhammou",
+        "Erez Etzion",
+        "Yuval Gadot",
+        "Gilad Mizrachi",
+        "Oded Lipschits",
+        "Yiftah Shalev",
+        "Yiftah Silver",
+        "Amir Weissbein",
+        "Igor Zolkin"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-03",
+      "doi": "10.1063/5.0273376",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.03078v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The satellite archaeological survey of Egypt",
+      "snippet": "A recent announcement of some pyramids, buried under the sand of Egypt and discovered by means of infrared remote sensing, renewed the interest on the archaeological surveys aided by satellites. Here we propose the use of images, obtained from those of Google Maps after some processing to enhance their details, to locate archaeological remains in Egypt.",
+      "full_text": "A recent announcement of some pyramids, buried under the sand of Egypt and discovered by means of infrared remote sensing, renewed the interest on the archaeological surveys aided by satellites. Here we propose the use of images, obtained from those of Google Maps after some processing to enhance their details, to locate archaeological remains in Egypt.",
+      "url": "https://arxiv.org/abs/1105.6315v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Amelia Carolina Sparavigna"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-05-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1105.6315v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Archaeology in a Vacuum: Obstacles to and Solutions for Developing a Real Space Archaeology",
+      "snippet": "This paper outlines some of the difficulties faced by archaeologists studying human activity in outer space. The International Space Station Archaeological Project has identified solutions to these problems, including the use of historic photographic archives and documentation of discard practices such as processes associated with the return of space-flown items to Earth.",
+      "full_text": "This paper outlines some of the difficulties faced by archaeologists studying human activity in outer space. The International Space Station Archaeological Project has identified solutions to these problems, including the use of historic photographic archives and documentation of discard practices such as processes associated with the return of space-flown items to Earth.",
+      "url": "https://arxiv.org/abs/2009.02471v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "International Space Station Archaeological Project",
+        ":",
+        "Alice C. Gorman",
+        "Justin St. P. Walsh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-09-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2009.02471v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Explainable Coarse-to-Fine Ancient Manuscript Duplicates Discovery",
+      "snippet": "Ancient manuscripts are the primary source of ancient linguistic corpora. However, many ancient manuscripts exhibit duplications due to unintentional repeated publication or deliberate forgery. The Dead Sea Scrolls, for example, include counterfeit fragments, whereas Oracle Bones (OB) contain both republished materials and fabricated specimens. Identifying ancient manuscript duplicates is of great significance for both archaeological curation and ancient history study. In this work, we design a progressive OB duplicate discovery framework that combines unsupervised low-level keypoints matching",
+      "full_text": "Ancient manuscripts are the primary source of ancient linguistic corpora. However, many ancient manuscripts exhibit duplications due to unintentional repeated publication or deliberate forgery. The Dead Sea Scrolls, for example, include counterfeit fragments, whereas Oracle Bones (OB) contain both republished materials and fabricated specimens. Identifying ancient manuscript duplicates is of great significance for both archaeological curation and ancient history study. In this work, we design a progressive OB duplicate discovery framework that combines unsupervised low-level keypoints matching with high-level text-centric content-based matching to refine and rank the candidate OB duplicates with semantic awareness and interpretability. We compare our model with state-of-the-art content-based image retrieval and image matching methods, showing that our model yields comparable recall performance and the highest simplified mean reciprocal rank scores for both Top-5 and Top-15 retrieval results, and with significantly accelerated computation efficiency. We have discovered over 60 pairs of new OB duplicates in real-world deployment, which were missed by domain experts for decades. Code, model and real-world results are available at: https://github.com/cszhangLMU/OBD-Finder/.",
+      "url": "https://arxiv.org/abs/2505.03836v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chongsheng Zhang",
+        "Shuwen Wu",
+        "Yingqi Chen",
+        "Yi Men",
+        "Gaojuan Fan",
+        "Matthias Aßenmacher",
+        "Christian Heumann",
+        "João Gama"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.03836v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the history of the isomorphism problem of dynamical systems with special regard to von Neumann's contribution",
+      "snippet": "This paper reviews some major episodes in the history of the spatial isomorphism problem of dynamical systems theory (ergodic theory). In particular, by analysing, both systematically and in historical context, a hitherto unpublished letter written in 1941 by John von Neumann to Stanislaw Ulam, this paper clarifies von Neumann's contribution to discovering the relationship between spatial isomorphism and spectral isomorphism. The main message of the paper is that von Neumann's argument described in his letter to Ulam is the very first proof that spatial isomorphism and spectral isomorphism are",
+      "full_text": "This paper reviews some major episodes in the history of the spatial isomorphism problem of dynamical systems theory (ergodic theory). In particular, by analysing, both systematically and in historical context, a hitherto unpublished letter written in 1941 by John von Neumann to Stanislaw Ulam, this paper clarifies von Neumann's contribution to discovering the relationship between spatial isomorphism and spectral isomorphism. The main message of the paper is that von Neumann's argument described in his letter to Ulam is the very first proof that spatial isomorphism and spectral isomorphism are not equivalent because spectral isomorphism is weaker than spatial isomorphism: von Neumann shows that spectrally isomorphic ergodic dynamical systems with mixed spectra need not be spatially isomorphic.",
+      "url": "https://arxiv.org/abs/1110.0625v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Miklos Redei",
+        "Charlotte Werndl"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-10-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1110.0625v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unbiased Cultural Transmission in Time-Averaged Archaeological Assemblages",
+      "snippet": "Unbiased models are foundational in the archaeological study of cultural transmission. Applications have as- sumed that archaeological data represent synchronic samples, despite the accretional nature of the archaeological record. I document the circumstances under which time-averaging alters the distribution of model predictions. Richness is inflated in long-duration assemblages, and evenness is \"flattened\" compared to unaveraged samples. Tests of neutrality, employed to differentiate biased and unbiased models, suffer serious problems with Type I error under time-averaging. Finally, the time",
+      "full_text": "Unbiased models are foundational in the archaeological study of cultural transmission. Applications have as- sumed that archaeological data represent synchronic samples, despite the accretional nature of the archaeological record. I document the circumstances under which time-averaging alters the distribution of model predictions. Richness is inflated in long-duration assemblages, and evenness is \"flattened\" compared to unaveraged samples. Tests of neutrality, employed to differentiate biased and unbiased models, suffer serious problems with Type I error under time-averaging. Finally, the time-scale over which time-averaging alters predictions is determined by the mean trait lifetime, providing a way to evaluate the impact of these effects upon archaeological samples.",
+      "url": "https://arxiv.org/abs/1204.2043v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mark E. Madsen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-04-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1204.2043v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:21:14+0100",
@@ -2152,5 +2849,28 @@
       "seriously"
     ],
     "captured_at": "2026-12-08T06:42:53Z"
+  },
+  "second": {
+    "query": "Ancient Mediterranean Archaeology and History caused taken seriously",
+    "head": "Ancient Mediterranean Archaeology and History",
+    "source": "term",
+    "facet": [
+      "caused",
+      "taken",
+      "seriously"
+    ],
+    "long_forms": {},
+    "term": "Ancient Mediterranean Archaeology and History",
+    "candidates": [
+      "Ancient Mediterranean Archaeology and History",
+      "Early Iron Age"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:31:05Z"
+  },
+  "second_production": {
+    "query": null,
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:33Z"
   }
 }

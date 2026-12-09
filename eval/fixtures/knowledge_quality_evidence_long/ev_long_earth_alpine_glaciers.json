@@ -46,6 +46,22 @@
       "ipcc": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
       "copernicus_cds": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
       "usgs": "fast glaciers Alps shrinking compared twenty years ago models predict end century"
+    },
+    "second": {
+      "openalex": "glacier shrinkage fast twenty years ago end century",
+      "crossref": "glacier shrinkage fast twenty years ago end century",
+      "arxiv": "glacier shrinkage fast twenty years ago end century",
+      "ipcc": "glacier shrinkage fast twenty years ago end century",
+      "copernicus_cds": "glacier shrinkage fast twenty years ago end century",
+      "usgs": "glacier shrinkage fast twenty years ago end century"
+    },
+    "second_production": {
+      "openalex": "Alpine Convention fast twenty years ago end century",
+      "crossref": "Alpine Convention fast twenty years ago end century",
+      "arxiv": "Alpine Convention fast twenty years ago end century",
+      "ipcc": "Alpine Convention fast twenty years ago end century",
+      "copernicus_cds": "Alpine Convention fast twenty years ago end century",
+      "usgs": "Alpine Convention fast twenty years ago end century"
     }
   },
   "routes": {
@@ -105,6 +121,44 @@
         "usgs",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "ipcc",
+        "copernicus_cds",
+        "usgs",
+        "arxiv"
+      ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "ipcc",
+        "copernicus_cds",
+        "usgs",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -131,6 +185,22 @@
       "ipcc": 1060.1,
       "copernicus_cds": 1908.9,
       "usgs": 539.1
+    },
+    "second": {
+      "openalex": 837.1,
+      "crossref": 7842.7,
+      "arxiv": 664.7,
+      "ipcc": 1260.9,
+      "copernicus_cds": 1768.2,
+      "usgs": 681.1
+    },
+    "second_production": {
+      "openalex": 785.9,
+      "crossref": 5323.4,
+      "arxiv": 692.7,
+      "ipcc": 1493.4,
+      "copernicus_cds": 2349.7,
+      "usgs": 673.3
     }
   },
   "gold_route_discipline": "earth_environment",
@@ -332,6 +402,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -372,6 +447,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1449,6 +1529,12 @@
           "adapter": "ipcc",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1473,6 +1559,12 @@
           "query": "standalone",
           "adapter": "copernicus_cds",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -2484,6 +2576,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2614,6 +2711,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -2902,6 +3004,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -2938,6 +3045,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3087,6 +3199,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -3111,6 +3228,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -3133,6 +3260,16 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 1
         }
@@ -3188,6 +3325,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3214,6 +3361,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3240,6 +3397,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -3292,6 +3459,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3325,6 +3502,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -3446,6 +3633,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -3473,6 +3670,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -3536,6 +3743,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3590,6 +3807,18 @@
           "query": "topic",
           "adapter": "ipcc",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -3759,6 +3988,18 @@
           "adapter": "ipcc",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3781,6 +4022,18 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "copernicus_cds",
           "rank": 1,
           "route_added": true
@@ -3809,6 +4062,18 @@
           "adapter": "copernicus_cds",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3834,6 +4099,18 @@
           "adapter": "copernicus_cds",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -3856,6 +4133,18 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "copernicus_cds",
           "rank": 4,
           "route_added": true
@@ -3938,6 +4227,1172 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "The Randolph Glacier Inventory: a globally complete inventory of glaciers",
+      "snippet": "The Randolph Glacier Inventory (RGI) is a globally complete collection of digital outlines of glaciers, excluding the ice sheets, developed to meet the needs of the Fifth Assessment of the Intergovernmental Panel on Climate Change for estimates of past and future mass balance. The RGI was created with limited resources in a short period. Priority was given to completeness of coverage, but a limited, uniform set of attributes is attached to each of the ~198 000 glaciers in its latest version, 3.2. Satellite imagery from 1999–2010 provided most of the outlines. Their total extent is estimated as",
+      "full_text": "The Randolph Glacier Inventory (RGI) is a globally complete collection of digital outlines of glaciers, excluding the ice sheets, developed to meet the needs of the Fifth Assessment of the Intergovernmental Panel on Climate Change for estimates of past and future mass balance. The RGI was created with limited resources in a short period. Priority was given to completeness of coverage, but a limited, uniform set of attributes is attached to each of the ~198 000 glaciers in its latest version, 3.2. Satellite imagery from 1999–2010 provided most of the outlines. Their total extent is estimated as 726 800 ± 34 000 km 2. The uncertainty, about ±5%, is derived from careful single-glacier and basin-scale uncertainty estimates and comparisons with inventories that were not sources for the RGI. The main contributors to uncertainty are probably misinterpretation of seasonal snow cover and debris cover. These errors appear not to be normally distributed, and quantifying them reliably is an unsolved problem. Combined with digital elevation models, the RGI glacier outlines yield hypsometries that can be combined with atmospheric data or model outputs for analysis of the impacts of climatic change on glaciers. The RGI has already proved its value in the generation of significantly improved aggregate estimates of glacier mass changes and total volume, and thus actual and potential contributions to sea-level rise.",
+      "url": "https://openalex.org/W2150948381",
+      "_adapter": "openalex",
+      "authors": [
+        "W. T. Pfeffer",
+        "A. A. Arendt",
+        "Andrew K. Bliss",
+        "Tobias Bolch",
+        "J. Graham Cogley",
+        "Alex Gardner",
+        "Jon-Ove Hagen",
+        "Regine Hock",
+        "Georg Kaser",
+        "Christian Kienholz",
+        "Evan Stewart Miles",
+        "Geir Moholdt",
+        "Nico Mölg",
+        "Frank Paul",
+        "Valentina Radić",
+        "Philipp Rastner",
+        "Bruce H. Raup",
+        "Justin Rich",
+        "Martin J. Sharp"
+      ],
+      "venue": "Journal of Glaciology",
+      "publication_date": "2014",
+      "doi": "10.3189/2014jog13j176",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Randolph Glacier Inventory",
+        "glacier outlines",
+        "glacier inventory",
+        "glacier mass balance",
+        "glacier volume",
+        "sea level rise",
+        "glacier hypsometry",
+        "satellite imagery",
+        "debris cover",
+        "seasonal snow cover",
+        "uncertainty estimation",
+        "digital elevation model",
+        "climate change impacts on glaciers",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Geophysics and Gravity Measurements"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The glaciers of the Dolomites: the last 40 years of melting",
+      "snippet": "Small Alpine glaciers located below the regional equilibrium line altitude are experiencing considerable ice loss and are expected to fragment into smaller glacial bodies and eventually disappear. Monitoring such glaciers by satellite remote sensing is often challenging because their size and surrounding topography are incompatible with the current spatial resolution of non-commercial satellites. The Italian Dolomites (southeastern Alps) are a region clearly illustrating such challenges and where no long-term glacier mass balance data are available. This renowned Alpine sector hosted tens of g",
+      "full_text": "Small Alpine glaciers located below the regional equilibrium line altitude are experiencing considerable ice loss and are expected to fragment into smaller glacial bodies and eventually disappear. Monitoring such glaciers by satellite remote sensing is often challenging because their size and surrounding topography are incompatible with the current spatial resolution of non-commercial satellites. The Italian Dolomites (southeastern Alps) are a region clearly illustrating such challenges and where no long-term glacier mass balance data are available. This renowned Alpine sector hosted tens of glaciers up until a few decades ago, with now only 12 remaining. This study presents a multi-decadal (1980s–2023) estimation of surface elevation change and geodetic mass balance of the current mountain glaciers present in the area. Calculations are based on geodetic data: high resolution and accuracy are obtained with uncrewed aerial vehicle (UAV), structure from motion (SfM), and airborne light detection and ranging (lidar) methods, from 2010 to 2023. SfM on historical aerial imagery is used for previous decades. We found an average cumulative surface elevation change of -28.7±2.6 m from 1980s to 2023, 33 % of which occurred between 2010–2023. The average geodetic mass balance rate for the whole period is -0.64±0.06 mw.e.yr-1 (water equivalent), varies widely among sites, and is less negative than the Alpine reference glaciers' mass balance. Regionally, 66 % of the volume loss is related to the Marmolada glacier alone. Losses of ice mass and area show that the Dolomites are rapidly losing their glaciers.",
+      "url": "https://openalex.org/W4408802739",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrea Securo",
+        "Costanza Del Gobbo",
+        "Giovanni Baccolo",
+        "Carlo Barbante",
+        "Michele Citterio",
+        "Fabrizio De Blasi",
+        "Marco Marcer",
+        "Mauro Valt",
+        "Renato Roberto Colucci"
+      ],
+      "venue": "The Cryosphere",
+      "publication_date": "2025",
+      "doi": "10.5194/tc-19-1335-2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glacier mass balance",
+        "glacier elevation change",
+        "glacier retreat",
+        "geodetic mass balance",
+        "UAV photogrammetry",
+        "structure from motion",
+        "airborne laser scanning",
+        "historical aerial photographs",
+        "ice mass loss",
+        "Cryospheric studies and observations",
+        "Landslides and related hazards",
+        "Geology and Paleoclimatology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review of the status and mass changes of Himalayan-Karakoram glaciers",
+      "snippet": "We present a comprehensive review of the status and changes in glacier length (since the 1850s), area and mass (since the 1960s) along the Himalayan-Karakoram (HK) region and their climate-change context. A quantitative reliability classification of the field-based mass-balance series is developed. Glaciological mass balances agree better with remotely sensed balances when we make an objective, systematic exclusion of likely flawed mass-balance series. The Himalayan mean glaciological mass budget was similar to the global average until 2000, and likely less negative after 2000. Mass wastage in",
+      "full_text": "We present a comprehensive review of the status and changes in glacier length (since the 1850s), area and mass (since the 1960s) along the Himalayan-Karakoram (HK) region and their climate-change context. A quantitative reliability classification of the field-based mass-balance series is developed. Glaciological mass balances agree better with remotely sensed balances when we make an objective, systematic exclusion of likely flawed mass-balance series. The Himalayan mean glaciological mass budget was similar to the global average until 2000, and likely less negative after 2000. Mass wastage in the Himalaya resulted in increasing debris cover, the growth of glacial lakes and possibly decreasing ice velocities. Geodetic measurements indicate nearly balanced mass budgets for Karakoram glaciers since the 1970s, consistent with the unchanged extent of supraglacial debris-cover. Himalayan glaciers seem to be sensitive to precipitation partly through the albedo feedback on the short-wave radiation balance. Melt contributions from HK glaciers should increase until 2050 and then decrease, though a wide range of present-day area and volume estimates propagates large uncertainties in the future runoff. This review reflects an increasing understanding of HK glaciers and highlights the remaining challenges.",
+      "url": "https://openalex.org/W2783298993",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohd Farooq Azam",
+        "Patrick Wagnon",
+        "Étienne Berthier",
+        "Christian Vincent",
+        "Koji Fujita",
+        "Jeffrey S. Kargel"
+      ],
+      "venue": "Journal of Glaciology",
+      "publication_date": "2018",
+      "doi": "10.1017/jog.2017.86",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glacier mass balance",
+        "glacier length change",
+        "glacier area change",
+        "mass budget",
+        "debris cover",
+        "glacial lakes",
+        "ice velocity",
+        "albedo feedback",
+        "precipitation sensitivity",
+        "meltwater runoff",
+        "climate change",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Landslides and related hazards"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observations on the Glaciers of the Ruwenzori",
+      "snippet": "The glaciological work of six expeditions from Makerere University College to the Ruwenzori between December 1957 and July 1961 is described and some results are given. The history of glaciological research in the Ruwenzori mountain range is outlined and the present ice distribution is described. A variety of evidence is presented to illustrate the pattern of change over the last 50 years, and all the glaciers examined are shown to have been drastically reduced in size, with an apparent acceleration in melting since the 1940’s. Six glaciers are known to have disappeared completely, whilst seve",
+      "full_text": "The glaciological work of six expeditions from Makerere University College to the Ruwenzori between December 1957 and July 1961 is described and some results are given. The history of glaciological research in the Ruwenzori mountain range is outlined and the present ice distribution is described. A variety of evidence is presented to illustrate the pattern of change over the last 50 years, and all the glaciers examined are shown to have been drastically reduced in size, with an apparent acceleration in melting since the 1940’s. Six glaciers are known to have disappeared completely, whilst several others have split into smaller units. A detailed survey of the Speke Glacier on Mount Speke was made, and calculations show that if the present trends continue all the ice below 4,573 in. on Mount Speke can he expected to disappear within the next 40 years. The Elena and Savoia Glaciers on Mount Stanley and the Moore Glacier on Mount Baker are described, and recessional rates for each glacier are calculated. Measurements of the ice movement of the Elena Glacier demonstrate that it is still a fairly active glacier, although the Moore Glacier is thought to be completely stagnant. Other scientific measurements of glaciological significance include subglacial temperatures for the Elena Glacier, melt-water flow rates from the Speke Glacier and solar radiation measurements for several stations near the Ruwenzori ice margins.",
+      "url": "https://openalex.org/W1632874351",
+      "_adapter": "openalex",
+      "authors": [
+        "John B. Whittow",
+        "A. Shepherd",
+        "J. E. Goldthorpe",
+        "Paul H. Temple"
+      ],
+      "venue": "Journal of Glaciology",
+      "publication_date": "1963",
+      "doi": "10.3189/s0022143000028124",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glacier retreat",
+        "Mount Baker",
+        "glacier movement",
+        "solar radiation",
+        "ice distribution",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Polar Research and Ecology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observations on some Holocene glacier fluctuations in West Greenland.",
+      "snippet": "Historical and contemporary data record a major fluctuation of the position of the Inland Ice and local glaciation ice margins in the area. Regardless of the glacier type these frontal fluctuations are mostly in phase, with glacial readvances occurring around 1650(?), 1750(?), 1850(?), 1890 and 1920 A.D. Correlation with meteorological data suggests the operation of a delay of a few to twenty years before glacier response to climatic fluctuation. Whilst the individual readvances generally are recognisable throughout the area their magnitude shows a regional variation. Thus, near the coast and ",
+      "full_text": "Historical and contemporary data record a major fluctuation of the position of the Inland Ice and local glaciation ice margins in the area. Regardless of the glacier type these frontal fluctuations are mostly in phase, with glacial readvances occurring around 1650(?), 1750(?), 1850(?), 1890 and 1920 A.D. Correlation with meteorological data suggests the operation of a delay of a few to twenty years before glacier response to climatic fluctuation. Whilst the individual readvances generally are recognisable throughout the area their magnitude shows a regional variation. Thus, near the coast and in South Greenland the readvances before 1850 produced the historical maximum extent of glaciers, whilst in the northernmost part of the area, Nûgssuaq peninsula and Umanak district, the advance of 1920 in part was responsible for the maximum extent. The historical frontal fluctuation corresponded with a fluctuation of the glaciation limits of 100-200 m. As a whole the deposits of the historical glacier advance form a zone marking a single stage in the extent of the glaciers. Zones of Inland Ice margin deposits of a similar magnitude of prehistoric age, have been widely recognized in the area. Three zones have been distinguished; an inner zone, an outer zone and a nunatak zone. The inner zone possibly includes several stages, but the main features date from subboreal or early subatlantic times. The outer zone comprises two stages formed at 7,500-8,500 and 9,000-9,500 B.P., whilst the nunatak zone (comprising several stages) was formed before or around 10,000 B.P. Prehistoric ice margin stages of local glaciers have been less extensively investigated. In general, they indicate only late and slight development of local glaciers due, it is believed, to the glaciation limit at the time of the retreat of the continental glaciation being already too high for their widespread development. An exception from this general trend is in the Julianehåb district where the more rapid disappearance of the continental glaciers may have favoured the better development of local glaciers.",
+      "url": "https://openalex.org/W3168076785",
+      "_adapter": "openalex",
+      "authors": [
+        "Anker Weidick"
+      ],
+      "venue": "Grønlands Geologiske Undersøgelse Bulletin",
+      "publication_date": "1968",
+      "doi": "10.34194/bullggu.v73.6611",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Holocene glacier fluctuations",
+        "inland ice",
+        "glacier readvance",
+        "glacier front position",
+        "West Greenland",
+        "deglaciation",
+        "Geology and Paleoclimatology Research",
+        "Cryospheric studies and observations",
+        "Polar Research and Ecology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glacier",
+      "snippet": "Glacier",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/17450140802062045",
+      "_adapter": "crossref",
+      "authors": [
+        "Gillian Clarke"
+      ],
+      "venue": "Twenty-First Century Society",
+      "publication_date": "2008",
+      "doi": "10.1080/17450140802062045",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Warwick woodlands; or, Things as they were twenty years ago",
+      "snippet": "The Warwick woodlands; or, Things as they were twenty years ago",
+      "full_text": null,
+      "url": "https://doi.org/10.5962/bhl.title.23479",
+      "_adapter": "crossref",
+      "authors": [
+        "Henry William Herbert"
+      ],
+      "venue": null,
+      "publication_date": "1851",
+      "doi": "10.5962/bhl.title.23479",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Performance of FAST with an Ultra-Wide Bandwidth Receiver at 500-3300 MHz",
+      "snippet": "The Five-hundred-meter Aperture Spherical radio Telescope (FAST) has been running for several years. A new Ultra-Wide Bandwidth (UWB) receiver, simultaneously covering 500-3300 MHz, has been mounted in the FAST feed cabin and passed a series of observational tests. The whole UWB band is separated into four independent bands. Each band has 1048576 channels in total, resulted in a spectral resolution of 1 kHz. At 500-3300 MHz, the antenna gain is around 14.3-7.7 K/Jy, the aperture efficiency is around 0.56-0.30, the system temperature is around 88-130 K, and the HPBW is around 7.6-1.6 arcmin. Th",
+      "full_text": "The Five-hundred-meter Aperture Spherical radio Telescope (FAST) has been running for several years. A new Ultra-Wide Bandwidth (UWB) receiver, simultaneously covering 500-3300 MHz, has been mounted in the FAST feed cabin and passed a series of observational tests. The whole UWB band is separated into four independent bands. Each band has 1048576 channels in total, resulted in a spectral resolution of 1 kHz. At 500-3300 MHz, the antenna gain is around 14.3-7.7 K/Jy, the aperture efficiency is around 0.56-0.30, the system temperature is around 88-130 K, and the HPBW is around 7.6-1.6 arcmin. The measured standard deviation of pointing accuracy is better than ~7.9 arcsec, when zenith angle (ZA) is within 26.4deg. The sensitivity and stability of the UWB receiver are confirmed to satisfy expectation by spectral observations, e.g., HI and OH. The FAST UWB receiver already has a good performance for taking sensitive observations in various scientific goals.",
+      "url": "https://arxiv.org/abs/2304.11895v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chuan-Peng Zhang",
+        "Peng Jiang",
+        "Ming Zhu",
+        "Jun Pan",
+        "Cheng Cheng",
+        "Hong-Fei Liu",
+        "Yan Zhu",
+        "Chun Sun",
+        "FAST Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-04-24",
+      "doi": "10.1088/1674-4527/acd58e",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.11895v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flexible shrinkage in high-dimensional Bayesian spatial autoregressive models",
+      "snippet": "This article introduces two absolutely continuous global-local shrinkage priors to enable stochastic variable selection in the context of high-dimensional matrix exponential spatial specifications. Existing approaches as a means to dealing with overparameterization problems in spatial autoregressive specifications typically rely on computationally demanding Bayesian model-averaging techniques. The proposed shrinkage priors can be implemented using Markov chain Monte Carlo methods in a flexible and efficient way. A simulation study is conducted to evaluate the performance of each of the shrinka",
+      "full_text": "This article introduces two absolutely continuous global-local shrinkage priors to enable stochastic variable selection in the context of high-dimensional matrix exponential spatial specifications. Existing approaches as a means to dealing with overparameterization problems in spatial autoregressive specifications typically rely on computationally demanding Bayesian model-averaging techniques. The proposed shrinkage priors can be implemented using Markov chain Monte Carlo methods in a flexible and efficient way. A simulation study is conducted to evaluate the performance of each of the shrinkage priors. Results suggest that they perform particularly well in high-dimensional environments, especially when the number of parameters to estimate exceeds the number of observations. For an empirical illustration we use pan-European regional economic growth data.",
+      "url": "https://arxiv.org/abs/1805.10822v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michael Pfarrhofer",
+        "Philipp Piribauer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-28",
+      "doi": "10.1016/j.spasta.2018.10.004",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.10822v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Half century of black-hole theory: from physicists' purgatory to mathematicians' paradise",
+      "snippet": "Although implicit in the discovery of the Schwarzschild solution 40 years earlier, the issues raised by the theory of what are now known as black holes were so unsettling to physicists of Einstein's generation that the subject remained in a state of semiclandestine gestation until his demise. That turning point -- just half a century after Einstein's original foundation of relativity theory, and just half a century ago today -- can be considered to mark the birth of black hole theory as a subject of systematic development by physicists of a new and less inhibited generation, whose enthusastic ",
+      "full_text": "Although implicit in the discovery of the Schwarzschild solution 40 years earlier, the issues raised by the theory of what are now known as black holes were so unsettling to physicists of Einstein's generation that the subject remained in a state of semiclandestine gestation until his demise. That turning point -- just half a century after Einstein's original foundation of relativity theory, and just half a century ago today -- can be considered to mark the birth of black hole theory as a subject of systematic development by physicists of a new and less inhibited generation, whose enthusastic investigations have revealed structures of unforeseen mathematical beauty, even though questions about the physical significance of the concomitant singularities remain controversial.",
+      "url": "https://arxiv.org/abs/gr-qc/0604064v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Brandon Carter"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-04-15",
+      "doi": "10.1063/1.2218167",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "gr-qc/0604064v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Pilot Study of Interplanetary Scintillation with FAST",
+      "snippet": "Observations of Interplanetary Scintillation (IPS) are an efficient remote-sensing method to study the solar wind and inner heliosphere. From 2016 to 2018, some distinctive observations of IPS sources like 3C 286 and 3C 279 were accomplished with the Five-hundred-meter Aperture Spherical radio Telescope (FAST), the largest single-dish telescope in the world. Due to the 270-1620 MHz wide frequency coverage of the Ultra-Wideband (UWB) receiver, one can use both single-frequency and dual-frequency analyses to determine the projected velocity of the solar wind. Moreover, based on the extraordinary",
+      "full_text": "Observations of Interplanetary Scintillation (IPS) are an efficient remote-sensing method to study the solar wind and inner heliosphere. From 2016 to 2018, some distinctive observations of IPS sources like 3C 286 and 3C 279 were accomplished with the Five-hundred-meter Aperture Spherical radio Telescope (FAST), the largest single-dish telescope in the world. Due to the 270-1620 MHz wide frequency coverage of the Ultra-Wideband (UWB) receiver, one can use both single-frequency and dual-frequency analyses to determine the projected velocity of the solar wind. Moreover, based on the extraordinary sensitivity owing to the large collecting surface area of FAST, we can observe weak IPS signals. With the advantages of both the wider frequency coverage and high sensitivity, also with our radio frequency interference (RFI) mitigation strategy and an optimized model-fitting method developed, in this paper, we analyze the fitting confidence intervals of the solar wind velocity, and present some preliminary results achieved using FAST, which points to the current FAST system being highly capable of carrying out observations of IPS",
+      "url": "https://arxiv.org/abs/2105.02783v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Li-Jia Liu",
+        "Bo Peng",
+        "Lei Yu",
+        "Ye-Zhao Yu",
+        "Ji-Guang Lu",
+        "Bin Liu",
+        "O. Chang",
+        "M. M. Bisi",
+        "FAST Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-04-21",
+      "doi": "10.1093/mnras/stab1139",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2105.02783v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glacier contributions to rivers and oceans in the early twenty first century: Data Archive",
+      "snippet": "<p>Collection of files for \"Glacier contributions to rivers and oceans in the early twenty first century\"</p>\n<table>\n<tbody>\n<tr>\n<td>Gardner2025_DataReadMe.txt</td>\n<td>Text file describing all variables in all data files</td>\n</tr>\n<tr>\n<td>Gardner2025_geotiles_rates_myr.gpkg</td>\n<td>GIS file containing geotile-level glacier component change rates (area-averaged)</td>\n</tr>\n<tr>\n<td>Gardner2025_regional_timseries.nc</td>\n<td>Regional time series of glacier mass and volume change</td>\n</tr>\n<tr>\n<td>Gardner2025_endorheic_fraction.csv</td>\n<td>Fraction of glacier mass change and runoff drain",
+      "full_text": "<p>Collection of files for \"Glacier contributions to rivers and oceans in the early twenty first century\"</p>\n<table>\n<tbody>\n<tr>\n<td>Gardner2025_DataReadMe.txt</td>\n<td>Text file describing all variables in all data files</td>\n</tr>\n<tr>\n<td>Gardner2025_geotiles_rates_myr.gpkg</td>\n<td>GIS file containing geotile-level glacier component change rates (area-averaged)</td>\n</tr>\n<tr>\n<td>Gardner2025_regional_timseries.nc</td>\n<td>Regional time series of glacier mass and volume change</td>\n</tr>\n<tr>\n<td>Gardner2025_endorheic_fraction.csv</td>\n<td>Fraction of glacier mass change and runoff draining to endorheic (inland) basins by region</td>\n</tr>\n<tr>\n<td>Gardner2025_regional_results.csv</td>\n<td>Trend, amplitude, and phase with errors of regional glacier change variables</td>\n</tr>\n<tr>\n<td>Gardner2025_gmax_buffer_population.nc</td>\n<td>Population living within a given buffer distance of glacier rivers meeting a range of gmax and glacier runoff input criteria</td>\n</tr>\n<tr>\n<td>Gardner2025_glacier_summary_gmax.gpkg</td>\n<td>GIS file containing gmax, runoff and county information for individual river reaches.</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "url": "https://zenodo.org/api/records/20709086",
+      "_adapter": "ipcc",
+      "authors": [
+        "Gardner, Alex"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-06-15",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.20709086",
+      "zenodo_id": "20709086",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Laryngoscope Twenty-Five Years Ago:",
+      "snippet": "n/a",
+      "full_text": "n/a",
+      "url": "https://zenodo.org/api/records/2518673",
+      "_adapter": "ipcc",
+      "authors": [
+        "Lederman, M. D."
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "1921-01-01",
+      "document_type": "assessment_report",
+      "doi": "10.1288/00005537-192107000-00019",
+      "zenodo_id": "2518673",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MONITORING GLACIER DISPLACEMENT IN BARKRAK, UZBEKISTAN USING SENTINEL-1 INSAR FROM 2017 TO 2023",
+      "snippet": "<p><em><span lang=\"EN-US\">Glaciers in Central Asia are critical freshwater sources and indicators of climate change, yet detailed monitoring in Uzbekistan remains limited. Here we analyze seven years (2017&ndash;2023) of Sentinel-1 synthetic aperture radar data using InSAR processing in SNAP to assess glacier displacement and retreat in the Barkrak region of the Pskem range. Our results reveal significant glacier thinning and retreat, particularly at lower elevations, with surface displacement reductions up to 0.8 meters, indicating ongoing ice mass loss consistent with regional warming. These",
+      "full_text": "<p><em><span lang=\"EN-US\">Glaciers in Central Asia are critical freshwater sources and indicators of climate change, yet detailed monitoring in Uzbekistan remains limited. Here we analyze seven years (2017&ndash;2023) of Sentinel-1 synthetic aperture radar data using InSAR processing in SNAP to assess glacier displacement and retreat in the Barkrak region of the Pskem range. Our results reveal significant glacier thinning and retreat, particularly at lower elevations, with surface displacement reductions up to 0.8 meters, indicating ongoing ice mass loss consistent with regional warming. These findings corroborate previous studies of glacier shrinkage in the Tian Shan and Pamir mountains and highlight the vulnerability of Uzbekistan's water resources to climate-driven glacier changes. Continuous SAR-based monitoring offers valuable insights for managing water security and developing climate adaptation policies in Central Asia.</span></em></p>",
+      "url": "https://zenodo.org/api/records/17151605",
+      "_adapter": "ipcc",
+      "authors": [
+        "Laleh Jafari 1, Gulomjon Umirzakov 2, Sarkorbek Suvongulov 3, Daniyar Turgunov 2 and Ben Jarihani 1,4,5*"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2025-09-18",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.17151605",
+      "zenodo_id": "17151605",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Daily temperature and stake-based mass balance observed at Glacier AX010 in 1978 and the 1990s in the Shorong region, Nepal Himalaya",
+      "snippet": "<p>Air temperature was observed at Glacier AX010 in the SHorong region, Nepal Himalaya during the monsoon seasons of 1978 and 1995, and for the period 1997-1999. This archive (obs_at.csv) contains daily mean temperature. During the same period, specific mass balance of the glacier was also observed (obs_mb.csv).</p>\n<p>Description of the datasheet (obs_at.csv)<br>year: Year<br>month: Month<br>day: Day<br>doy: Day of year<br>at: Air temperature (degC)<br>78: 1978<br>95: 1995<br>9799: 1997-1999</p>\n<p>Description of the datasheet (obs_mb.csv)<br>z: Elevation (m a.s.l.)<br>b: Mass balance (mm w.e",
+      "full_text": "<p>Air temperature was observed at Glacier AX010 in the SHorong region, Nepal Himalaya during the monsoon seasons of 1978 and 1995, and for the period 1997-1999. This archive (obs_at.csv) contains daily mean temperature. During the same period, specific mass balance of the glacier was also observed (obs_mb.csv).</p>\n<p>Description of the datasheet (obs_at.csv)<br>year: Year<br>month: Month<br>day: Day<br>doy: Day of year<br>at: Air temperature (degC)<br>78: 1978<br>95: 1995<br>9799: 1997-1999</p>\n<p>Description of the datasheet (obs_mb.csv)<br>z: Elevation (m a.s.l.)<br>b: Mass balance (mm w.e.)<br>sd: Measurement error (mm w.e.)<br>78: period from 30 Jun. 1978 to 15 Sep. 1978<br>95: period from 20 Jun. 1995 to 10 Oct. 1995<br>9596: period from 10 Oct. 1995 to 15 Oct. 1996<br>9697: period from 15 Oct. 1996 to 05 Nov. 1997<br>9798: period from 05 Nov. 1997 to 28 Oct. 1998<br>9899: period from 28 Oct. 1998 to 26 Oct. 1999</p>\n<p>Citation:<br>Ageta Y, Ohata T, Tanaka Y, Ikegami K, Higuchi K (1980) Mass balance of Glacier AX010 in Shorong Himal, east Nepal during the summer monsoon season. Journal of the Japanese Society of Snow and Ice, 41, 34-41.<br>Fujita K, Kadota T, Rana B, Kayastha RB, Ageta Y (2001) Shrinkage of Glacier AX010 in Shorong region, Nepal Himalayas in the 1990s. Bulletin of Glaciological Research, 18, 51.<br>Fujita K, Kayashta RB (2026) Temperature-driven shrinkage of a disappearing Himalayan glacier. The Cryoshpere, 20(7), 4005-4015, doi:10.5194/tc-20-4005-2026</p>",
+      "url": "https://zenodo.org/api/records/18503128",
+      "_adapter": "ipcc",
+      "authors": [
+        "Fujita, Koji"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-02-06",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.18503128",
+      "zenodo_id": "18503128",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "One hundred and twenty-seven years ago",
+      "snippet": "(Uploaded by Plazi from the Biodiversity Heritage Library) No abstract provided.",
+      "full_text": "(Uploaded by Plazi from the Biodiversity Heritage Library) No abstract provided.",
+      "url": "https://zenodo.org/api/records/16274520",
+      "_adapter": "ipcc",
+      "authors": [
+        "Le Souef, William Henry Dudley"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2011",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.16274520",
+      "zenodo_id": "16274520",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "ipcc",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "insitu-gridded-observations-alpine-precipitation — Alpine gridded monthly precipitation data since 1871 derived from in-situ observations",
+      "snippet": "This dataset, also known as the Long-term Alpine Precipitation Reconstruction (LAPrec), provides gridded fields of monthly precipitation for the Alpine region (eight countries). The dataset is derived from station observations and is provided in two issues: \n\nLAPrec1871 starts in 1871 and is based on data from 85 input series;\nLAPrec1901 starts in 1901 and is based on data from 165 input series. \n\nThis allows user flexibility in terms of requirements defined by temporal extent or spatial accuracy. LAPrec was constructed to satisfy high climatological standards, such as temporal consistency and",
+      "full_text": "This dataset, also known as the Long-term Alpine Precipitation Reconstruction (LAPrec), provides gridded fields of monthly precipitation for the Alpine region (eight countries). The dataset is derived from station observations and is provided in two issues: \n\nLAPrec1871 starts in 1871 and is based on data from 85 input series;\nLAPrec1901 starts in 1901 and is based on data from 165 input series. \n\nThis allows user flexibility in terms of requirements defined by temporal extent or spatial accuracy. LAPrec was constructed to satisfy high climatological standards, such as temporal consistency and the realistic reproduction of spatial patterns in complex terrain. As the dataset covers over one-hundred years in temporal extent, it is a qualified basis for historical climate analysis in a mountain region that is highly affected by climate change.\nThe production of LAPrec combines two data sources: \n\n\nHISTALP (Historical Instrumental Climatological Surface Time Series of the Greater Alpine Region) offers homogenised station series of monthly precipitation reaching back into the 19th century.\n\n\nAPGD (Alpine Precipitation Grid Dataset) provides daily precipitation gridded data for the period 1971–2008 built from more than 8500 rain gauges. \n\n\nThe adopted reconstruction method, Reduced Space Optimal Interpolation (RSOI), establishes a linear model between station and grid data, calibrated over the period when both are available. RSOI involves a Principal Component Analysis (PCA) of the high-resolution grid data, followed by an Optimal Interpolation (OI) using the long-term station data.\nThe LAPrec dataset is updated on a two-year basis, by no later than the end of February each second year. The latest version of the dataset will extend until the end of the year before its release date.\nLAPrec has been developed in the framework of the Copernicus Climate Change Service in a collaboration between the national meteorological services of Switzerland (MeteoSwiss, Federal Office of Meteorology and Climatology) and Austria (ZAMG, Zentralanstalt für Meteorologie und Geodynamik).\nFor more information on input data, methodical construction, applicability, versioning and data access, see the product user guide in the Documentation tab.\nThe latest version of the dataset will temporally extend until the end of the year before its release date.",
+      "url": "https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-alpine-precipitation",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "insitu-gridded-observations-alpine-precipitation",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "satellite-sea-ice-edge-type — Sea ice edge and type daily gridded data from 1978 to present derived from satellite observations",
+      "snippet": "This dataset provides daily gridded data of sea ice edge and sea ice type derived from brightness temperatures measured by satellite passive microwave radiometers. Sea ice is an important component of our climate system and a sensitive indicator of climate change. Its presence or its retreat has a strong impact on air-sea interactions, the Earth’s energy budget as well as marine ecosystems. It is recognized by the Global Climate Observing System as an Essential Climate Variable. Sea ice edge and type are some of the parameters used to characterise sea ice. Other parameters include sea ice conc",
+      "full_text": "This dataset provides daily gridded data of sea ice edge and sea ice type derived from brightness temperatures measured by satellite passive microwave radiometers. Sea ice is an important component of our climate system and a sensitive indicator of climate change. Its presence or its retreat has a strong impact on air-sea interactions, the Earth’s energy budget as well as marine ecosystems. It is recognized by the Global Climate Observing System as an Essential Climate Variable. Sea ice edge and type are some of the parameters used to characterise sea ice. Other parameters include sea ice concentration and sea ice thickness, also available in the Climate Data Store.\nSea ice edge and type are defined as follows:\n\nSea ice edge classifies the sea surface into open water, open ice, and closed ice depending on the amount of sea ice present in each grid cell. This variable is provided for both the Northern and Southern Hemispheres. Note that a sea ice concentration threshold of 30% is used to distinguish between open water and open ice, which differs from the 15% threshold commonly used for other sea ice products such as sea ice extent.\nSea ice type classifies ice-covered areas into two categories based on the age of the sea ice: multiyear ice versus seasonal first-year ice. This variable is provided for both the Northern and Southern Hemispheres, and is limited to the extended winter months; October to April in the Northern Hemisphere, and February to August in the Southern Hemisphere. Sea ice type classification during summer is difficult due to the effect of melting at the ice surface which disturbs the passive microwave signature.\n\nThis dataset combines Climate Data Records (CDRs), which are intended to have sufficient length, consistency, and continuity to assess climate variability and change, and Interim Climate Data Records (ICDRs), which provide regular temporal extensions to the CDRs and where consistency with the CDRs is expected but not extensively checked. The CDRs of sea ice edge and type currently extend from 25 October 1978 to 31 December 2020 whereas the corresponding ICDRs extend to present (with a 16-day latency behind real time).\nVersions 1.0, 2.0, 3.0 and the CDRs of 4.0 are based on observations from the series of Scanning Multichannel Microwave Radiometer (SMMR), Special Sensor Microwave/Imager (SSM/I), and Special Sensor Microwave Imager/Sounder (SSMIS) sensors and share the same algorithm baseline. Following the deprecation of the SSMIS data stream in September 2025, Advanced Microwave Scanning Radiometer 2 (AMSR2) data is used as input for the version 4.0 ICDRs. The AMSR2-based ICDRs is produced independently from the historical SMMR–SSM/I–SSMIS CDRs and is not inter-calibrated with the existing CDRs. To support continuity assessment and facilitate user transition, the AMSR2 ICDRs are provided from 2019 onward, yielding an overlapperiod of approximately two years with the existing CDRs ending in 2020.\nAll data from versions 2.0, 3.0 and 4.0 are Level-4 products, in which data gaps are filled by temporal and spatial interpolation. For product limitations and known issues, please consult the Product User Guide.\nThis dataset is produced on behalf of Copernicus Climate Change Service (C3S), with heritage from the operational products generated by EUMETSAT Ocean and Sea Ice Satellite Application Facility (OSI SAF).",
+      "url": "https://cds.climate.copernicus.eu/datasets/satellite-sea-ice-edge-type",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "satellite-sea-ice-edge-type",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "reanalysis-oras5-timeseries — ORAS5 global ocean reanalysis monthly time-series data from 1958 to present",
+      "snippet": "This catalogue entry provides monthly mean time series from the global ocean and sea-ice reanalysis ORAS5 (Ocean Reanalysis System 5), with data organised to prioritise temporal access at grid point locations rather than full spatial fields. The dataset enables users to efficiently retrieve long, continuous time series for individual ocean points, supporting analyses of ocean variability and change without the need to download and process large global gridded datasets.\nThe data originate from the European Centre for Medium-range Weather Forecasts (ECMWF) OCEAN5 ocean analysis–reanalysis system",
+      "full_text": "This catalogue entry provides monthly mean time series from the global ocean and sea-ice reanalysis ORAS5 (Ocean Reanalysis System 5), with data organised to prioritise temporal access at grid point locations rather than full spatial fields. The dataset enables users to efficiently retrieve long, continuous time series for individual ocean points, supporting analyses of ocean variability and change without the need to download and process large global gridded datasets.\nThe data originate from the European Centre for Medium-range Weather Forecasts (ECMWF) OCEAN5 ocean analysis–reanalysis system and represent one ensemble member from a five-member ensemble. Reanalysis combines numerical model output with a wide range of observations using data assimilation techniques to produce a temporally and spatially consistent record that respects physical laws. ORAS5 provides gap-free monthly information over the global ocean and sea-ice domain.\nThe underlying reanalysis is produced using the Nucleus for European Modelling of the Ocean (NEMO) ocean model coupled with the NEMOVAR data assimilation system, which applies a 3D-Var First Guess at Appropriate Time (FGAT) approach. The assimilation incorporates observations of subsurface temperature and salinity, sea-ice concentration, sea-level anomalies, sea surface temperature, and sea surface salinity, ensuring physically consistent estimates of the ocean state through time.\nTwo production streams are included. The consolidated product uses reanalysis atmospheric forcing (ERA-40 up to 1978 and ERA-Interim from 1979 to 2014) together with reprocessed observations, providing a temporally consistent historical record. The operational product, available from 2015 onward, is updated monthly with a latency of approximately 15 days and uses ECMWF operational atmospheric forcing and near-real-time observations. These two streams balance long-term consistency and near-real-time availability.\nThe dataset presented here is a regridded subset of ORAS5 (see related datasets) stored in an Analysis-Ready, Cloud-Optimised (ARCO) format, specifically designed for rapid extraction of long time series at individual points. When a requested location does not coincide exactly with a model grid point, the nearest grid point is automatically selected. This design ensures fast response times and minimal data handling overhead, making the dataset well suited for workflows focused on temporal variability, trend analysis, and location-specific diagnostics.\nThis time-series-oriented access is particularly valuable for users interested in ocean climate indicators, long-term monitoring at fixed locations (e.g. moorings, transects, or regions of interest), and applications where temporal evolution is more important than full spatial coverage, such as validation studies, climate services, and operational monitoring.\nORAS5 is produced by ECMWF and funded by the Copernicus Climate Change Service (C3S).",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-oras5-timeseries",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "reanalysis-oras5-timeseries",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "copernicus_cds",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Poetics of Remote Transmission: Considering the Sublime in the Twenty-first Century",
+      "snippet": "Within a short space of time, the spread of the Internet has completely altered the world in which we live. In our high tech, real-time streaming society, Michel Foucault’s panopticon has been realised within the digital realm (Foucault [1975] 1991). It is easy to get lost in this frenetic, consumerist—and, at times, tyrannical— computerised environment. However, as film theorist Andrew Utterson has observed, the “webcam’s intermittent streams of visuals encourage in the spectator/user a distinct sense of reverie” (2003, 197). This reverie generates an alternative space, a place of imagination",
+      "full_text": "Within a short space of time, the spread of the Internet has completely altered the world in which we live. In our high tech, real-time streaming society, Michel Foucault’s panopticon has been realised within the digital realm (Foucault [1975] 1991). It is easy to get lost in this frenetic, consumerist—and, at times, tyrannical— computerised environment. However, as film theorist Andrew Utterson has observed, the “webcam’s intermittent streams of visuals encourage in the spectator/user a distinct sense of reverie” (2003, 197). This reverie generates an alternative space, a place of imagination where one may lose themselves, where new landscapes can be visited, and where endless horizons traversed (if only in a virtual manner). Informed by this concept, this doctoral research project explores the transportive capabilities of outdoor streaming webcams, not only in regard to vicarious travel but also in the manner that the spaces of the imagination and the virtual can overlap and interweave. Specifically, I have investigated the aesthetics of pixelated scenes in relation to the ‘sublime’, both as a multi-faceted, evolving, philosophical concept and as a visual, codified, art-historical trope. This research contends that the webcam belongs to the lineage of the panorama and other optical devices of the eighteenth and nineteenth centuries that enabled the viewer to escape into another world, relating it to our enduring desire to see beyond the horizon.",
+      "url": "https://openalex.org/W2782177643",
+      "_adapter": "openalex",
+      "authors": [
+        "Alannah Margaret Gunter"
+      ],
+      "venue": "Griffith Research Online",
+      "publication_date": "2016",
+      "doi": "10.25904/1912/1254",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sublime",
+        "webcam",
+        "panopticon",
+        "panorama",
+        "optical instruments",
+        "virtual space",
+        "imagination",
+        "horizon",
+        "Visual Culture and Art Theory",
+        "Art, Aesthetics, and Perception",
+        "Art, Technology, and Culture"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Climate change impacts on the Alpine ecosystem: an overview with focus on the soil",
+      "snippet": "The Alpine ecosystem is very sensitive to climatic changes, which have an influence on glaciers, snow, vegetation and soils. The aim of this review is to illustrate the effects of global change on the Alpine soil ecosystem, which is an optimal marker to record them. The manuscript enhances our understanding of the global change effect on the Alpine environment: on morphology, on ice, on vegetation and points out how the cycles of soil nutrients equilibrium have been changed with a direct effect on soils that support plant species. The changes in cryosphere, glacier reduction and periglacial en",
+      "full_text": "The Alpine ecosystem is very sensitive to climatic changes, which have an influence on glaciers, snow, vegetation and soils. The aim of this review is to illustrate the effects of global change on the Alpine soil ecosystem, which is an optimal marker to record them. The manuscript enhances our understanding of the global change effect on the Alpine environment: on morphology, on ice, on vegetation and points out how the cycles of soil nutrients equilibrium have been changed with a direct effect on soils that support plant species. The changes in cryosphere, glacier reduction and periglacial environment as glaciers retreat, decrease in the snow cover extent and earlier snowmelt, determine an effect on soils (on the structure, organic matter and humus forms, soil processes and soil types) from the top of the Alpine horizon to the bottom. The processes induced by climate change (such as erosion and tree line shifting) have a direct effect on water balance that can be observed on soil profile characters with an effect on upward migration, change in phenology, extensive losses of species. The equilibrium of the biogeochemical cycles has been changed and this has a direct effect on soils that support plant species.",
+      "url": "https://openalex.org/W2473742735",
+      "_adapter": "openalex",
+      "authors": [
+        "Silvia Chersich",
+        "Klement Rejšek",
+        "Valerie Vranová",
+        "Massimiliano Bordoni",
+        "Claudia Meisina"
+      ],
+      "venue": "Journal of Forest Science",
+      "publication_date": "2015",
+      "doi": "10.17221/47/2015-jfs",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "climate change impacts",
+        "alpine soils",
+        "soil ecosystems",
+        "glacier retreat",
+        "cryosphere",
+        "snow cover",
+        "periglacial environments",
+        "soil organic matter",
+        "soil structure",
+        "soil erosion",
+        "treeline shift",
+        "water balance",
+        "phenology",
+        "species extinction",
+        "biogeochemical cycles",
+        "vegetation change"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Changing resource uses, changing Alpine communities",
+      "snippet": "Local knowledge in the Alps about traditional crops and local varieties: Examples from Eastern Tyrol (Lienz district), Austria Bernard Pecqueur Territorial resources and sustainability: What does post-Fordism have to offer? Davide Pettenella Branding of natural products and the mountain regions Workshop 1.1 Valorisation of natural and cultural heritage for local development 1.2 How to better use and conserve the Alpine geoheritage resource?1.3 Alpine branding and mountain branding: Preliminary research and good practices in food and non-food mountain products 1.4The role of mountain cultural a",
+      "full_text": "Local knowledge in the Alps about traditional crops and local varieties: Examples from Eastern Tyrol (Lienz district), Austria Bernard Pecqueur Territorial resources and sustainability: What does post-Fordism have to offer? Davide Pettenella Branding of natural products and the mountain regions Workshop 1.1 Valorisation of natural and cultural heritage for local development 1.2 How to better use and conserve the Alpine geoheritage resource?1.3 Alpine branding and mountain branding: Preliminary research and good practices in food and non-food mountain products 1.4The role of mountain cultural and landscape heritage in economic development and quality of life 1.5 Feeding the Alps: An intangible heritage and a cultural asset to be preserved 1.6 Walking and dreaming in \"minority\" Alpine valleys: Proposals for an emotional tourism before Expo 2015 and beyond (Emozion-Alpi) 1.7 Abstract not available --1.8The management of architectural heritage: The co-evolution of landscape and society in the contemporary Alps Session 2 The use of Alpine resources: From past to present Aleksander Panjek Natural resource use in the Alps: A historical perspective Valentina Porcellana Changing resource uses, changing Alpine communities Andreas Rigling Future paths of Alpine regions: Lessons from the Mountland-Project Workshop 2.1 Small ski resorts: Conditions for remaining competitive in a mature market 2.2 Natural assets in the Alps: Social and environmental sustainability of communities of the past 2.3 Social diversity and resilience in Alpine regions 2.4 The recorded state and fate of Alpine glaciers in the archives of the Alpine Clubs 2.5 Water in Valle Camonica: The Oglio River from the Middle Ages to the present 2.6 Abstract not available --2.7 Unique tradition, possible modernity Session 3 Governance of Alpine Resources Stéphane Nahrath Institutional Resource Regimes: A new approach for a more sustainable management of Alpine resources Mojca Golobic Participation: Do we still have to talk about it -and why? Stefan Marzelli Regional governance of Alpine environmental resources -perspectives and a capitalisation approach for sustainable spatial development projects Workshop 3.1 Drawing on mountain policy experiences in the Alps: How to shape common strategies?3.2 Learning lessons the easy way -improving access to and transferring project results in the Alpine Space: Experiences from the WIKIAlps project Contents 3.3 Alpine added value in resource management and environmental governance 3.4 Good governance and the role of public participation in the Alpine Region 3.5 Energy efficiency in Alpine communities 3.6 New approaches and perspectives for managing hydrogeological risks and soil erosion in mountain areas Session 4 The use of Alpine resources from present to future Stefan Lauber AlpFUTUR -Prospects for Alpine summer farming Arne Arnberger Alpine landscapes as resources for human health and well-being: Research results and potentials for sustainable development",
+      "url": "https://openalex.org/W2460120651",
+      "_adapter": "openalex",
+      "authors": [
+        "Valentina Porcellana",
+        "Fassio Giulia",
+        "Roberta Clara Zanini",
+        "Pier Paolo Viazzo"
+      ],
+      "venue": "Institutional Research Information System University of Turin (University of Turin)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "alpine communities",
+        "resource utilization (natural resources)",
+        "local knowledge",
+        "traditional crops",
+        "post-Fordism",
+        "natural heritage",
+        "cultural heritage",
+        "intangible cultural heritage",
+        "mountain tourism",
+        "architectural heritage",
+        "landscape heritage",
+        "glaciers",
+        "Oglio River",
+        "water management",
+        "mountain policy",
+        "citizen participation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twenty-Five Years of Progress in Sea Floor Mapping by Satellite Altimetry",
+      "snippet": "Although ships equipped with deep-water multi-beam echo-sounding (MBES) swath mapping systems and satellite (GPS) navigation have been around for the last 25 years, they rarely collect data in unexplored ocean areas. The most accurate and detailed sea floor sounding data are mostly confined to shallow coastal areas around developed countries, and a few deepwater areas that have been the focus of particular efforts (such as the search for the missing Malasia Airlines flight MH370 aircraft). Almost all the global ocean floor area lies more than a few hundred kilometers from the nearest GPS-navig",
+      "full_text": "Although ships equipped with deep-water multi-beam echo-sounding (MBES) swath mapping systems and satellite (GPS) navigation have been around for the last 25 years, they rarely collect data in unexplored ocean areas. The most accurate and detailed sea floor sounding data are mostly confined to shallow coastal areas around developed countries, and a few deepwater areas that have been the focus of particular efforts (such as the search for the missing Malasia Airlines flight MH370 aircraft). Almost all the global ocean floor area lies more than a few hundred kilometers from the nearest GPS-navigated MBES data, and global ocean floor depth models must rely on older, low-tech single-wide-beam echo soundings recorded on analog scrolls and often positioned with only celestial navigation (most of the available data in the remote oceans was collected prior to 1965). If the ocean floor area is divided into squares one nautical mile (1.85 km) on a side, and all data, both GPS-MBES and old, low-tech data, are combined, only 8 percent of squares have any data at all. For this reason, global ocean floor mapping relies on satellite altimetry to guide the interpolation of gaps in unmapped areas. The largest variations in sea surface topography are time-invariant and exhibit geoid height anomalies produced by the Earth's gravity field. At high wavenumber (full wavelengths approximately 10 to 160 km) these anomalies are usually correlated with sea floor topography, but can also arise from sub-seafloor tectonic structure buried beneath seafloor sediment. Resolving anomalies at this scale requires satellite altimeter profiles of sea surface height along a dense network of ground tracks, so that the inter-track spacing adequately samples scales as short as 5 km or less. The first altimeter mission to yield a dense network of tracks was the European Space Agency's ERS-1 mission, completed in March of 1995. Marine gravity maps made from these data were exhibited at the Spring 1995 Americal Geophysical Union meeting, and this may have prompted the U.S. Navy to release the Geosat dense track data, collected in 1985-86 but classified Secret until July 1995. Some southern ocean Geosat data had been previously released in 1990 and 1992, allowing algorithm development for bathymetric estimation from dense track altimetry. After the 1990s there was a long period with no new dense-track altimetry, and so seafloor mapping made incremental improvements as geodesists learned to improve the along-track resolution at high wavenumber using specialized retrackers and high-data-rate filters designed to extract the seafloor topography signal. With CryoSat-2 in a long-repeat orbit since 2010, and the Jason-1, Jason-2, and SARAL/AltiKa missions also going into dense-track orbits at the end of their primary missions, there is now a rennaissance in seafloor mapping. Efforts are underway to see how many previously uncharted seamounts may be found, and how much resolution may be squeezed out of the newer mission data.",
+      "url": "https://openalex.org/W3158972447",
+      "_adapter": "openalex",
+      "authors": [
+        "Walter H. F. Smith",
+        "David T. Sandwell",
+        "Karen M. Marks",
+        "Ole Andersen"
+      ],
+      "venue": "Technical University of Denmark, DTU Orbit (Technical University of Denmark, DTU)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "seafloor mapping",
+        "satellite altimetry",
+        "bathymetry",
+        "marine gravity",
+        "Geosat",
+        "ERS-1",
+        "GPS navigation",
+        "multibeam echo sounding",
+        "bathymetric interpolation",
+        "sea surface height",
+        "gravity field",
+        "Southern Ocean",
+        "Geophysics and Gravity Measurements",
+        "Underwater Acoustics Research",
+        "Oceanographic and Atmospheric Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alpine Resources - Use, valorisation and management from local to macro-regional scale",
+      "snippet": "Now in its eleventh edition, ForumAlpinum 2014, a biennial international scientific conference, focused its debate on the use, development and management of Alpine resources at local and macro-regional levels. The background to the discussion was the creation of a macro-regional strategy that meets the challenge of the future management of such resources. ForumAlpinum 2014 provided a platform for dialogue between the worlds of politics and science through the participation of policy-makers from the Alpine Countries and regions, who debated prospects for the integration of policies relating to ",
+      "full_text": "Now in its eleventh edition, ForumAlpinum 2014, a biennial international scientific conference, focused its debate on the use, development and management of Alpine resources at local and macro-regional levels. The background to the discussion was the creation of a macro-regional strategy that meets the challenge of the future management of such resources. ForumAlpinum 2014 provided a platform for dialogue between the worlds of politics and science through the participation of policy-makers from the Alpine Countries and regions, who debated prospects for the integration of policies relating to Alpine resources.",
+      "url": "https://openalex.org/W4249612964",
+      "_adapter": "openalex",
+      "authors": [
+        "Giorgi Anna &#x2013",
+        "Borsdorf Axel &#x2013",
+        "Köck Günter &#x2013",
+        "Scheurer Thomas &#x2013",
+        "Adobati Fulvio &#x2013",
+        "Agnelli Guido &#x2013",
+        "Angelini Paolo &#x2013",
+        "Arnberger Arne&#x2013",
+        "Ballnus Florian &#x2013",
+        "Bischetti Gian Battista &#x2013",
+        "Bocchi Stefano &#x2013",
+        "Bolzoni Luciano &#x2013",
+        "Böni Rosa &#x2013",
+        "Philippe Bourdeau",
+        "Jean‐Jacques Brun",
+        "Busatta Maurizio &#x2013",
+        "Busin Cristina &#x2013",
+        "Castellazzi Aldo &#x2013",
+        "Cetara Luca &#x2013",
+        "Colombo Daniele &#x2013",
+        "Coratza Paola &#x2013",
+        "Corradini Giulia &#x2013",
+        "Corsi Stefano &#x2013",
+        "Cottini Andrea &#x2013",
+        "Dax Thomas &#x2013",
+        "Di Bella Elena &#x2013",
+        "Diolaiuti Guglielmina Adele &#x2013",
+        "Duglio Stefano",
+        "Eder Renate &#x2013",
+        "Eggenberger Peter &#x2013",
+        "Fassio Giulia &#x2013",
+        "Federici Maurizio &#x2013",
+        "Ferrario Viviana &#x2013",
+        "Ferrazzi Giovanni &#x2013",
+        "Fischer Andrea &#x2013",
+        "Freppaz Michele &#x2013",
+        "Galli Stefano Bruno &#x2013",
+        "Gasparotti Claudio &#x2013",
+        "Gloersen Erik &#x2013",
+        "Golobic Mojca &#x2013",
+        "Gretter Alessandro &#x2013",
+        "Herzog Felix",
+        "Robert Huber",
+        "Hurni Hans &#x2013",
+        "Kupper Patrick &#x2013",
+        "Lauber Stefan &#x2013",
+        "Lorenzetti Luigi &#x2013",
+        "Lozzia Giuseppe Carlo &#x2013",
+        "Macchiavelli Andrea &#x2013",
+        "Machold Ingrid &#x2013",
+        "Maino Federica &#x2013",
+        "Marchetti Marco &#x2013",
+        "Marelli Beatrice &#x2013",
+        "Marzelli Stefan &#x2013",
+        "Mattiucci Cristina &#x2013",
+        "Meazza Renata &#x2013",
+        "Nahrath Stéphane &#x2013",
+        "Panjek Aleksander &#x2013",
+        "Anthony Patt",
+        "Pecci Massimo &#x2013",
+        "Pecher Caroline &#x2013",
+        "Bernard Pecqueur",
+        "Petitta Marcello &#x2013",
+        "Pettenella Davide &#x2013",
+        "Pfefferkorn Wolfgang &#x2013",
+        "Pietta Antonella &#x2013",
+        "Porcellana Valentina &#x2013",
+        "Raja Raffaele &#x2013",
+        "Regolini Géraldine &#x2013",
+        "Emmanuel Reynard",
+        "Andreas Rigling",
+        "Ruoss Engelbert &#x2013",
+        "Salletmaier Christian &#x2013",
+        "Scolozzi Rocco &#x2013",
+        "Seidl Irmi &#x2013",
+        "Signaroli Simone &#x2013",
+        "Silveri Luana &#x2013",
+        "Staniscia Stefania &#x2013",
+        "Stare Eva &#x2013",
+        "Strobl Margit &#x2013",
+        "Udovc Andrej &#x2013",
+        "Urbanc Mimi &#x2013",
+        "Vaninetti Franesco",
+        "Viazzo Pier Paolo &#x2013",
+        "Vogl Christian R. &#x2013",
+        "Vogl-Lukasser Brigitte &#x2013",
+        "Vrevc Simona &#x2013",
+        "Vuillermoz Elisa Maria &#x2013",
+        "Zanini Roberta Clara &#x2013",
+        "Zecca Oreste"
+      ],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.1553/forumalpinum2014s1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "resource management",
+        "macro-regional strategies",
+        "local governance",
+        "policy integration",
+        "Alpine countries",
+        "natural resource use",
+        "science-policy dialogue",
+        "Ecology, Conservation, and Geographical Studies",
+        "Cross-Border Cooperation and Integration",
+        "Forest Management and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nineteenth-Century Theatrical Adaptations of Nineteenth-Century Literature",
+      "snippet": "The theatre in the nineteenth century was a source of entertainment similar in popularity to today's film culture, but critics, of both that age and today, often look down on nineteenth-century theatre as lacking in aesthetic merit. Just as many of the films now being produced in Hollywood are adapted from popular or classic literature, many theatrical productions in the early 1800s were based on popular literary works, and it is in that practice of adaptation that value in nineteenth-century theatre can be discerned. The abundance of theatrical adaptations during the nineteenth century expand",
+      "full_text": "The theatre in the nineteenth century was a source of entertainment similar in popularity to today's film culture, but critics, of both that age and today, often look down on nineteenth-century theatre as lacking in aesthetic merit. Just as many of the films now being produced in Hollywood are adapted from popular or classic literature, many theatrical productions in the early 1800s were based on popular literary works, and it is in that practice of adaptation that value in nineteenth-century theatre can be discerned. The abundance of theatrical adaptations during the nineteenth century expanded the arena in which the public could experience and interact with the great popular literature produced during the period. Additionally, theatrical adaptations afforded audiences the opportunity of considering how the medium of theatre functions artistically, since a story on stage is communicated differently than a story in print. Studying theatrical work as adaptation – especially when we focus on the manner in which the subject is communicated rather than on alterations in the subject itself – reminds us that the theatrical medium is not constituted of the same formal elements as literature and should not be judged according to the same criteria. The stage of the early nineteenth century, perhaps more than in any other age, was defined by its appeal to the sense of sight rather than by attempts to be literary by using literary devices on the stage. Instead, theatre of this age found ways of communicating the subject material of popular literature in an entirely new \"language\" system, with varying degrees of success. Considering adaptation as a process of translation from one aesthetic language to another reveals that some creative minds were more attuned to the unique aesthetic capabilities of each medium than others. Two case studies of theatrical adaptations produced in nineteenth-century England apply this model of adaptation while considering the unique stage conventions, expectations, and culture of the day. These analyses reveal differing degrees of sensitivity to the mode of communication in literature and theatre.",
+      "url": "https://openalex.org/W792376567",
+      "_adapter": "openalex",
+      "authors": [
+        "Kathryn Hartvigsen"
+      ],
+      "venue": "ScholarsArchive  (Brigham Young University)",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "stage adaptation",
+        "19th-century theatre",
+        "literary adaptation",
+        "popular literature",
+        "theatrical conventions",
+        "English theatre",
+        "nineteenth-century England",
+        "19th-century literature",
+        "Shakespeare, Adaptation, and Literary Criticism",
+        "Theatre and Performance Studies",
+        "Theater, Performance, and Music History"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Palaeolithic occupation of Britain 850,000 to 11,500 years ago",
+      "snippet": "The Palaeolithic occupation of Britain 850,000 to 11,500 years ago",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780429445521-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Paul Pettitt",
+        "Mark White"
+      ],
+      "venue": "The Archaeology of Britain",
+      "publication_date": "2025",
+      "doi": "10.4324/9780429445521-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "legli/GeoKur_UseCase1: v1.0.0",
+      "snippet": "No description provided.",
+      "full_text": "No description provided.",
+      "url": "https://zenodo.org/api/records/7380760",
+      "_adapter": "ipcc",
+      "authors": [
+        "Stefano Della Chiesa",
+        "legli"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-11-30",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.7380760",
+      "zenodo_id": "7380760",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "KST v1.0.2",
+      "snippet": "<p>Update the readme file with</p>",
+      "full_text": "<p>Update the readme file with</p>",
+      "url": "https://zenodo.org/api/records/7016217",
+      "_adapter": "ipcc",
+      "authors": [
+        "Stefano Della Chiesa"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-08-23",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.7016217",
+      "zenodo_id": "7016217",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "euracresearch/browser: v2.3.0",
+      "snippet": "What's Changed\n<ul>\n<li>go: upgrade dependencies <a href=\"https://github.com/euracresearch/browser/pull/46\">https://github.com/euracresearch/browser/pull/46</a></li>\n<li>internal/influx: add new maintenance parameters <a href=\"https://github.com/euracresearch/browser/pull/47\">https://github.com/euracresearch/browser/pull/47</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0\">https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0</a></p>",
+      "full_text": "What's Changed\n<ul>\n<li>go: upgrade dependencies <a href=\"https://github.com/euracresearch/browser/pull/46\">https://github.com/euracresearch/browser/pull/46</a></li>\n<li>internal/influx: add new maintenance parameters <a href=\"https://github.com/euracresearch/browser/pull/47\">https://github.com/euracresearch/browser/pull/47</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0\">https://github.com/euracresearch/browser/compare/v2.2.9...v2.3.0</a></p>",
+      "url": "https://zenodo.org/api/records/8012614",
+      "_adapter": "ipcc",
+      "authors": [
+        "Martin Palma",
+        "Giulio Genova",
+        "lucacattani-euracedu",
+        "Stefano Della Chiesa"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2023-06-07",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.8012614",
+      "zenodo_id": "8012614",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reference to an Unusual Case Occurring Twenty Years Ago:",
+      "snippet": "n/a",
+      "full_text": "n/a",
+      "url": "https://zenodo.org/api/records/2495289",
+      "_adapter": "ipcc",
+      "authors": [
+        "Benedict, Samuel R."
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "1915-01-01",
+      "document_type": "assessment_report",
+      "doi": "10.1097/00007611-191509010-00031",
+      "zenodo_id": "2495289",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "ipcc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "multi-origin-igcc-climate-change-indicators — Indicators of global climate change (IGCC) from 1750 to present",
+      "snippet": "This dataset provides annual updates of eleven headline indicators of the state of the climate system\nand of the human influence on it. The indicators combine several origins: emission inventories, in situ and satellite\nobservations (such as surface temperature, ocean heat content, sea level and sea surface temperature records),\nthe ERA5 reanalysis, and established statistical and model-based methods used to estimate radiative forcing,\nto attribute the observed warming to human activity and to derive the remaining carbon budget. The indicators follow the chain from cause to effect: greenhouse ",
+      "full_text": "This dataset provides annual updates of eleven headline indicators of the state of the climate system\nand of the human influence on it. The indicators combine several origins: emission inventories, in situ and satellite\nobservations (such as surface temperature, ocean heat content, sea level and sea surface temperature records),\nthe ERA5 reanalysis, and established statistical and model-based methods used to estimate radiative forcing,\nto attribute the observed warming to human activity and to derive the remaining carbon budget. The indicators follow the chain from cause to effect: greenhouse gas\nemissions, atmospheric greenhouse gas concentrations, effective radiative forcing, the Earth energy\nimbalance, observed global temperature, human-induced warming (temperature attribution), the remaining\ncarbon budget (CO2 budget), and a set of climatic impact-drivers comprising sea level rise, marine\nheatwaves, land temperature extremes and land precipitation. For each indicator, the dataset includes\nthe assessed synthesis and, where relevant, the individual input datasets and attribution methods on\nwhich it is based, so that both the headline values and the underlying estimates are available.\nThe dataset is the data record of the Indicators of Global Climate Change (IGCC) initiative, which each\nyear updates the key indicators assessed by the Intergovernmental Panel on Climate Change (IPCC) Sixth\nAssessment Report (AR6), bridging the gap between IPCC reporting cycles. It is aimed at policymakers,\nscientists and the public who need authoritative, traceable estimates of how far and how fast the\nclimate is changing, and of the human contribution to that change. It is intended to inform international\nclimate policy and is an assessment built on existing records rather than a primary climate observation record.\nThe indicators are produced with methods directly traceable to those of AR6. Most are annual time\nseries extending from the pre-industrial period or the start of the observational record to the latest\ncomplete year; temperature and sea level indicators are expressed as anomalies relative to clearly\nstated baseline periods, and uncertainty is provided either as percentile ranges or as explicit\nuncertainty variables accompanying the central estimate.\nThe dataset complements other annual climate assessments, such as the World Meteorological Organization\n(WMO) State of the Global Climate, through the process-level estimates it provides: effective radiative\nforcing, attributed human-induced warming and the remaining carbon budget.\nThe indicators are produced by the IGCC author team, an international group of scientists including many\nIPCC authors, coordinated by the University of Leeds, and are updated annually following publication of\nthe peer-reviewed IGCC assessment.",
+      "url": "https://cds.climate.copernicus.eu/datasets/multi-origin-igcc-climate-change-indicators",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "multi-origin-igcc-climate-change-indicators",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "copernicus_cds",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:59+0100",
@@ -3961,5 +5416,64 @@
       "century"
     ],
     "captured_at": "2026-12-08T06:42:44Z"
+  },
+  "second": {
+    "query": "glacier shrinkage fast twenty years ago end century",
+    "head": "glacier shrinkage",
+    "source": "term",
+    "facet": [
+      "fast",
+      "twenty",
+      "years",
+      "ago",
+      "end",
+      "century"
+    ],
+    "long_forms": {},
+    "term": "glacier shrinkage",
+    "candidates": [
+      "Cryospheric studies and observations",
+      "Geology and Paleoclimatology Research",
+      "degree-day factor",
+      "glacier mass balance",
+      "alpine glaciers",
+      "climate policy",
+      "Climate variability and models",
+      "glacier melt",
+      "glacier shrinkage",
+      "Paris Agreement"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:58Z"
+  },
+  "second_production": {
+    "query": "Alpine Convention fast twenty years ago end century",
+    "head": "Alpine Convention",
+    "source": "term",
+    "facet": [
+      "fast",
+      "twenty",
+      "years",
+      "ago",
+      "end",
+      "century"
+    ],
+    "long_forms": {},
+    "term": "Alpine Convention",
+    "candidates": [
+      "Alpine Convention",
+      "alpine water resources",
+      "Environmental and Sediment Control",
+      "Integrated Water Resources Management",
+      "mountainous terrain",
+      "snow and ice",
+      "Transboundary Water Resource Management",
+      "water balance",
+      "Water Framework Directive",
+      "water management",
+      "water resource protection"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:33Z"
   }
 }

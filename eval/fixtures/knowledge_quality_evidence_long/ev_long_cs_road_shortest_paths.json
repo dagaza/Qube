@@ -46,6 +46,14 @@
       "dblp": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
       "openreview": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
       "acl_anthology": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use"
+    },
+    "second": {
+      "openalex": "shortest path search faster use",
+      "crossref": "shortest path search faster use",
+      "arxiv": "shortest path search faster use",
+      "dblp": "shortest path search faster use",
+      "openreview": "shortest path search faster use",
+      "acl_anthology": "shortest path search faster use"
     }
   },
   "routes": {
@@ -105,6 +113,25 @@
         "acl_anthology",
         "openalex"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -131,6 +158,14 @@
       "dblp": 141.2,
       "openreview": 2262.2,
       "acl_anthology": 1125.6
+    },
+    "second": {
+      "openalex": 991.3,
+      "crossref": 6554.2,
+      "arxiv": 695.7,
+      "dblp": 374.8,
+      "openreview": 1224.5,
+      "acl_anthology": 2030.4
     }
   },
   "gold_route_discipline": "computer_science",
@@ -1222,6 +1257,12 @@
           "adapter": "acl_anthology",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1265,6 +1306,12 @@
           "query": "topic",
           "adapter": "acl_anthology",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 7,
           "route_added": true
         }
       ],
@@ -1583,6 +1630,11 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1731,6 +1783,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1771,6 +1828,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1808,6 +1870,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1840,6 +1907,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1906,6 +1978,11 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2784,6 +2861,1004 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Optimization Shortest One-Way Path for Energy Saving Auto Robot Collecting Floating Garbage using Fast Approximate Nearest Neighbor Search",
+      "snippet": "Floating garbage is a global problem that needs to be cleared and disposed of from the sea and rivers or canals. Mostly the floating plastic garbage directly affects the ecology and the aquatic animals. This paper proposes to develop a low-cost auto robot from waste materials in the household, school, or agriculture, then combines with the Internet of Things technology and focusing on the power energy saving with the highest accuracy in operation of floating garbage collection. ESP32 development kit board is the primary controller with a camera module and ultrasonic sensor for detecting the fl",
+      "full_text": "Floating garbage is a global problem that needs to be cleared and disposed of from the sea and rivers or canals. Mostly the floating plastic garbage directly affects the ecology and the aquatic animals. This paper proposes to develop a low-cost auto robot from waste materials in the household, school, or agriculture, then combines with the Internet of Things technology and focusing on the power energy saving with the highest accuracy in operation of floating garbage collection. ESP32 development kit board is the primary controller with a camera module and ultrasonic sensor for detecting the floating garbage while moving on the water’s surface in the boundary of the specified area, including the small canal, rectangle area, and no rectangle area. The mixed mode is a new method to define the shortest one-way path using a fast approximate nearest neighbor search for the auto robot to detect and collect the floating garbage on the water surface. It was combined between the stationary and the cover model. The mixed mode can eliminate the blind spot area that occurs when using the stationary mode and cover mode. As a result, the auto robot system’s accuracy in mixed mode is 98.3%. It was found that the development of the shortest one-way path for the auto robot collecting floating garbage by mixed mode provides the highest efficiency in detecting floating garbage and also helps to save overall costs, and the resource consumption is nearly half of cover mode consumption.",
+      "url": "https://openalex.org/W3157108630",
+      "_adapter": "openalex",
+      "authors": [
+        "Sumitra Nuanmeesri",
+        "Lap Poomhiran"
+      ],
+      "venue": "International Journal on Advanced Science Engineering and Information Technology",
+      "publication_date": "2021",
+      "doi": "10.18517/ijaseit.11.2.13191",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "autonomous robots",
+        "energy conservation",
+        "low-cost robot",
+        "ESP32 microcontroller",
+        "ultrasonic sensors",
+        "camera module",
+        "Internet of Things",
+        "plastic pollution",
+        "blind spot elimination",
+        "waste",
+        "Arduino and IoT Applications",
+        "Maritime Navigation and Safety",
+        "Microplastics and Plastic Pollution"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multiple Object Tracking Using K-Shortest Paths Optimization",
+      "snippet": "Multi-object tracking can be achieved by detecting objects in individual frames and then linking detections across frames. Such an approach can be made very robust to the occasional detection failure: If an object is not detected in a frame but is in previous and following ones, a correct trajectory will nevertheless be produced. By contrast, a false-positive detection in a few frames will be ignored. However, when dealing with a multiple target problem, the linking step results in a difficult optimization problem in the space of all possible families of trajectories. This is usually dealt wit",
+      "full_text": "Multi-object tracking can be achieved by detecting objects in individual frames and then linking detections across frames. Such an approach can be made very robust to the occasional detection failure: If an object is not detected in a frame but is in previous and following ones, a correct trajectory will nevertheless be produced. By contrast, a false-positive detection in a few frames will be ignored. However, when dealing with a multiple target problem, the linking step results in a difficult optimization problem in the space of all possible families of trajectories. This is usually dealt with by sampling or greedy search based on variants of Dynamic Programming which can easily miss the global optimum. In this paper, we show that reformulating that step as a constrained flow optimization results in a convex problem. We take advantage of its particular structure to solve it using the k-shortest paths algorithm, which is very fast. This new approach is far simpler formally and algorithmically than existing techniques and lets us demonstrate excellent performance in two very different contexts.",
+      "url": "https://openalex.org/W2171243491",
+      "_adapter": "openalex",
+      "authors": [
+        "Jérôme Berclaz",
+        "François Fleuret",
+        "Engin Türetken",
+        "Pascal Fua"
+      ],
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "publication_date": "2011",
+      "doi": "10.1109/tpami.2011.21",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "multi-target tracking",
+        "k-shortest paths",
+        "convex optimization",
+        "data association",
+        "false positive detection",
+        "dynamic programming",
+        "Video Surveillance and Tracking Methods",
+        "Target Tracking and Data Fusion in Sensor Networks",
+        "Autonomous Vehicle Technology and Safety"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A fast algorithm for finding K shortest paths using generalized spur path reuse technique",
+      "snippet": "The problem of finding the K shortest paths (KSPs) between a pair of nodes in a road network is an important network optimization problem with broad applications. Yen's algorithm is a classical algorithm for exactly solving the KSP problem. However, it requires numerous shortest path searches, which can be computationally intensive for real large networks. This study proposes a fast algorithm by introducing a generalized spur path reuse technique. Using this technique, shortest paths calculated during the KSP finding process are stored. Accordingly, many shortest path searches can be avoided b",
+      "full_text": "The problem of finding the K shortest paths (KSPs) between a pair of nodes in a road network is an important network optimization problem with broad applications. Yen's algorithm is a classical algorithm for exactly solving the KSP problem. However, it requires numerous shortest path searches, which can be computationally intensive for real large networks. This study proposes a fast algorithm by introducing a generalized spur path reuse technique. Using this technique, shortest paths calculated during the KSP finding process are stored. Accordingly, many shortest path searches can be avoided by reusing these stored paths. The results of computational experiments on several large‐scale road networks show that the introduced generalized spur path reuse technique can avoid more than 98% of shortest path searches in the KSP finding process. The proposed algorithm speeds up Yen's algorithm by up to 98.7 times in experimental networks.",
+      "url": "https://openalex.org/W3094709987",
+      "_adapter": "openalex",
+      "authors": [
+        "Bi Yu Chen",
+        "Xiaowei Chen",
+        "Huiping Chen",
+        "William H. K. Lam"
+      ],
+      "venue": "Transactions in GIS",
+      "publication_date": "2020",
+      "doi": "10.1111/tgis.12699",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "k-shortest paths",
+        "Yen's algorithm",
+        "road network",
+        "shortest path search",
+        "path reuse",
+        "algorithm acceleration",
+        "large-scale networks",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Transportation Planning and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A New Fast Unweighted All-pairs Shortest Path Search Algorithm Based on Pruning by Shortest Path Trees",
+      "snippet": "We present a new fast all-pairs shortest path algorithm for unweighted graphs. In breadth-first search which is said to representative and fast in unweighted graphs, the average number of accesses to adjacent vertices (expressed by α) is about equal to the average degree of the graph. On the other hand, our algorithm utilizes the shortest path trees of adjacent vertices of each source vertex, and reduce α drastically. Roughly speaking α is reduced to the value close to 1, because the average degree of a tree is about 2, and one is used to come in and the other is used to go out, although that ",
+      "full_text": "We present a new fast all-pairs shortest path algorithm for unweighted graphs. In breadth-first search which is said to representative and fast in unweighted graphs, the average number of accesses to adjacent vertices (expressed by α) is about equal to the average degree of the graph. On the other hand, our algorithm utilizes the shortest path trees of adjacent vertices of each source vertex, and reduce α drastically. Roughly speaking α is reduced to the value close to 1, because the average degree of a tree is about 2, and one is used to come in and the other is used to go out, although that does not hold true when the depth of the shortest path trees is small. We compared our algorithm with breadth-first search algorithm, and our results showed that ours outperforms breadth-first search on speed and α.",
+      "url": "https://openalex.org/W2968792473",
+      "_adapter": "openalex",
+      "authors": [
+        "Yasuo Yamane",
+        "Kenichi P. KOBAYASHI"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019",
+      "doi": "10.48550/arxiv.1908.06806",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "all-pairs shortest paths",
+        "unweighted graphs",
+        "shortest path tree",
+        "pruning",
+        "breadth-first search",
+        "search algorithms",
+        "average degree",
+        "graph traversal",
+        "Graph Theory and Algorithms",
+        "Complexity and Algorithms in Graphs",
+        "Algorithms and Data Compression"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A New Fast Weighted All-pairs Shortest Path Search Algorithm Based on Pruning by Shortest Path Trees",
+      "snippet": "Recently we submitted a paper, whose title is A New Fast Unweighted All-pairs Shortest Path Search Algorithm Based on Pruning by Shortest Path Trees, to arXiv. This is related to unweighted graphs. This paper also presents a new fast all-pairs shortest path algorithm for weighted graph based on the same idea. In Dijkstra algorithm which is said to be fast in weighted graphs, the average number of accesses to adjacent vertices (expressed by α) is about equal to the average degree of the graph. On the other hand, our algorithm utilizes the shortest path trees of adjacent vertices of each source ",
+      "full_text": "Recently we submitted a paper, whose title is A New Fast Unweighted All-pairs Shortest Path Search Algorithm Based on Pruning by Shortest Path Trees, to arXiv. This is related to unweighted graphs. This paper also presents a new fast all-pairs shortest path algorithm for weighted graph based on the same idea. In Dijkstra algorithm which is said to be fast in weighted graphs, the average number of accesses to adjacent vertices (expressed by α) is about equal to the average degree of the graph. On the other hand, our algorithm utilizes the shortest path trees of adjacent vertices of each source vertex in the same manner as the algorithm for unweighted graphs, and reduce α drastically in comparison with Dijkstra algorithm. Roughly speaking α is reduced to the value close to 1, because the average degree of a tree is about 2, and one is used to come in and the other is used to go out, although that does not hold true when the depth of the short path trees is small. In case of weighted graphs, a problem which does not occur in unweighted graphs occurs. It is waiting for the generation of the shortest path tree of an adjacent vertex. Therefore, it is possible that a deadlock occurs. We prove our algorithm is deadlock-free. We compared our algorithm with Dijkstra and Peng algorithms. On Dijkstra algorithm ours outperforms it on speed and α except that Dijkstra algorithm slightly outperforms ours or they are almost the same on CPU time in sparse scale-free graphs. The result on Peng algorithm is as follows: In speed and α, ours outperforms Peng algorithm in hypercube-shaped and dense scale-free graphs, but conversely Peng algorithm outperforms ours in sparse scale-free graphs.",
+      "url": "https://openalex.org/W4288260554",
+      "_adapter": "openalex",
+      "authors": [
+        "Yasuo Yamane",
+        "Kenichi P. KOBAYASHI"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019",
+      "doi": "10.48550/arxiv.1908.06798",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "all-pairs shortest paths",
+        "weighted graphs",
+        "shortest path tree",
+        "pruning",
+        "Dijkstra's algorithm",
+        "scale-free networks",
+        "hypercube graphs",
+        "sparse graphs",
+        "dense graphs",
+        "average degree",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Algorithms and Data Compression"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Point-to-Point Shortest Path Search Algorithm for Digraph",
+      "snippet": "This paper suggests an algorithm that improves the disadvantages of the Dijkstra algorithm that is commonly used in GPS navigation system, searching for the shortest path. Dijkstra algorithm, first of all, requires much memory for the performance of the algorithm. It has to carry out number of node minus 1, since it determines the shortest path from all the nodes in the graph, starting from the first node. Therefore, Dijkstra algorithm might not be able to provide the information on every second, searching for the shortest path between the roads of the congested city and the destination. In or",
+      "full_text": "This paper suggests an algorithm that improves the disadvantages of the Dijkstra algorithm that is commonly used in GPS navigation system, searching for the shortest path. Dijkstra algorithm, first of all, requires much memory for the performance of the algorithm. It has to carry out number of node minus 1, since it determines the shortest path from all the nodes in the graph, starting from the first node. Therefore, Dijkstra algorithm might not be able to provide the information on every second, searching for the shortest path between the roads of the congested city and the destination. In order to solve these problems, this paper chooses a method of searching a number of nodes at once by means of choosing the shortest path of all the path nodes (select of minimum weight arc in-degree and out-degree), excluding the departure and destination nodes, and of choosing all the arcs that coincide with the shortest path of the path nodes, from all the node outgoing arcs starting from the departure node. On applying the suggested algorithm to 14 various digraphs, we succeeded to search the shortest path. In addition, the result was obtained at the speed of 2 to 3 times faster than that of Dijkstra algorithm, and the memory required was less than that of Dijkstra algorithm.",
+      "url": "https://openalex.org/W2031116793",
+      "_adapter": "openalex",
+      "authors": [
+        "Sang-Un Lee"
+      ],
+      "venue": "Journal of Korean institute of intelligent systems",
+      "publication_date": "2007",
+      "doi": "10.5391/jkiis.2007.17.7.893",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shortest path search",
+        "directed graphs",
+        "Dijkstra's algorithm",
+        "GPS navigation",
+        "memory efficiency",
+        "speedup",
+        "urban road networks",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Vehicle Routing Optimization Methods"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A Heuristic Algorithm for Shortest Path Search",
+      "snippet": "The Single-Source Shortest Path (SSSP) problem is well-known for the challenges in developing fast, practical, and work-efficient parallel algorithms. This work introduces a novel shortest path search method. It allows paths with different lengths to be extended in parallel at the cost of almost negligible repeated relaxations. A dynamic-stepping heuristic is proposed for the method to efficiently reduce the extended paths and the synchronizations. A traversal-optimization heuristic is proposed to improve the method by efficiently reducing the created paths and alleviating the load imbalance. ",
+      "full_text": "The Single-Source Shortest Path (SSSP) problem is well-known for the challenges in developing fast, practical, and work-efficient parallel algorithms. This work introduces a novel shortest path search method. It allows paths with different lengths to be extended in parallel at the cost of almost negligible repeated relaxations. A dynamic-stepping heuristic is proposed for the method to efficiently reduce the extended paths and the synchronizations. A traversal-optimization heuristic is proposed to improve the method by efficiently reducing the created paths and alleviating the load imbalance. Based on the method, the two heuristics are used to develop a practical SSSP algorithm, which tactfully reduces workload and overhead. The heuristics and the algorithm were evaluated on 73 real-world and synthetic graphs. The algorithm was also compared with five state-of-the-art SSSP implementations. On each GAP benchmark suite graph except Road, its speedup to the best achieved by these five implementations is 2.5x to 5.83x.",
+      "url": "https://openalex.org/W4414683827",
+      "_adapter": "openalex",
+      "authors": [
+        "Huashan Yu",
+        "Xiaolin Wang",
+        "Yingwei Luo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025",
+      "doi": "10.48550/arxiv.2506.19349",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "single-source shortest path",
+        "heuristic algorithms",
+        "load balancing",
+        "synchronization reduction",
+        "graph algorithms",
+        "Graph Theory and Algorithms",
+        "Complexity and Algorithms in Graphs",
+        "Parallel Computing and Optimization Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fast shortest path distance estimation in large networks",
+      "snippet": "In this paper we study approximate landmark-based methods for point-to-point distance estimation in very large networks. These methods involve selecting a subset of nodes as landmarks and computing offline the distances from each node in the graph to those landmarks. At runtime, when the distance between a pair of nodes is needed, it can be estimated quickly by combining the precomputed distances. We prove that selecting the optimal set of landmarks is an NP-hard problem, and thus heuristic solutions need to be employed. We therefore explore theoretical insights to devise a variety of simple m",
+      "full_text": "In this paper we study approximate landmark-based methods for point-to-point distance estimation in very large networks. These methods involve selecting a subset of nodes as landmarks and computing offline the distances from each node in the graph to those landmarks. At runtime, when the distance between a pair of nodes is needed, it can be estimated quickly by combining the precomputed distances. We prove that selecting the optimal set of landmarks is an NP-hard problem, and thus heuristic solutions need to be employed. We therefore explore theoretical insights to devise a variety of simple methods that scale well in very large networks. The efficiency of the suggested techniques is tested experimentally using five real-world graphs having millions of edges. While theoretical bounds support the claim that random landmarks work well in practice, our extensive experimentation shows that smart landmark selection can yield dramatically more accurate results: for a given target accuracy, our methods require as much as 250 times less space than selecting landmarks at random. In addition, we demonstrate that at a very small accuracy loss our techniques are several orders of magnitude faster than the state-of-the-art exact methods. Finally, we study an application of our methods to the task of social search in large graphs.",
+      "url": "https://openalex.org/W2172107427",
+      "_adapter": "openalex",
+      "authors": [
+        "Michalis Potamias",
+        "Francesco Bonchi",
+        "Carlos Castillo",
+        "Aristides Gionis"
+      ],
+      "venue": "ACM International Conference on Information and Knowledge Management (CIKM)",
+      "publication_date": "2009",
+      "doi": "10.1145/1645953.1646063",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "landmark selection",
+        "large-scale networks",
+        "NP-hardness",
+        "social search",
+        "Graph Theory and Algorithms",
+        "Complexity and Algorithms in Graphs",
+        "Complex Network Analysis Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Accelerating all-pairs shortest path search on GPUs",
+      "snippet": "Accelerating all-pairs shortest path search on GPUs",
+      "full_text": null,
+      "url": "https://doi.org/10.14711/thesis-b1255217",
+      "_adapter": "crossref",
+      "authors": [
+        "Junkai Wu"
+      ],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.14711/thesis-b1255217",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A faster algorithm for the single source shortest path problem with few distinct positive lengths",
+      "snippet": "A faster algorithm for the single source shortest path problem with few distinct positive lengths",
+      "full_text": null,
+      "url": "https://doi.org/10.33915/etd.4551",
+      "_adapter": "crossref",
+      "authors": [
+        "Matthew D. Williamson"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.33915/etd.4551",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Shortest Path Algorithms of Hypergraphs Based on Search Strategies",
+      "snippet": "The Shortest Path Algorithms of Hypergraphs Based on Search Strategies",
+      "full_text": null,
+      "url": "https://doi.org/10.17706/jsw.10.1.94-105",
+      "_adapter": "crossref",
+      "authors": [
+        "Xinquan Chen"
+      ],
+      "venue": "Journal of Software",
+      "publication_date": "2015",
+      "doi": "10.17706/jsw.10.1.94-105",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Shortest path search in road network with incomplete information",
+      "snippet": "Shortest path search in road network with incomplete information",
+      "full_text": null,
+      "url": "https://doi.org/10.3724/sp.j.1087.2011.00651",
+      "_adapter": "crossref",
+      "authors": [
+        "Ke-jun LONG",
+        "Lee D HAN",
+        "Sai-zheng WANG"
+      ],
+      "venue": "Journal of Computer Applications",
+      "publication_date": "2011",
+      "doi": "10.3724/sp.j.1087.2011.00651",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Figure 5: The shortest path lengths achieved for the ε and δ parameters in grid search.",
+      "snippet": "Figure 5: The shortest path lengths achieved for the ε and δ parameters in grid search.",
+      "full_text": null,
+      "url": "https://doi.org/10.7717/peerj-cs.3945/fig-5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.7717/peerj-cs.3945/fig-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Persistence Search - A New Search Strategy for the Dynamic Shortest Path Problem",
+      "snippet": "Persistence Search - A New Search Strategy for the Dynamic Shortest Path Problem",
+      "full_text": null,
+      "url": "https://doi.org/10.21236/ada238741",
+      "_adapter": "crossref",
+      "authors": [
+        "Man-Tak Shing",
+        "Michael M. Mayer"
+      ],
+      "venue": null,
+      "publication_date": "1991",
+      "doi": "10.21236/ada238741",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Faster parallel algorithm for approximate shortest path",
+      "snippet": "Faster parallel algorithm for approximate shortest path",
+      "full_text": null,
+      "url": "https://doi.org/10.1145/3357713.3384268",
+      "_adapter": "crossref",
+      "authors": [
+        "Jason Li"
+      ],
+      "venue": "Proceedings of the 52nd Annual ACM SIGACT Symposium on Theory of Computing",
+      "publication_date": "2020",
+      "doi": "10.1145/3357713.3384268",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Evolving A* to Efficiently Solve the k Shortest-Path Problem (Extended Version)",
+      "snippet": "The problem of finding the shortest path in a graph G(V, E) has been widely studied. However, in many applications it is necessary to compute an arbitrary number of them, k. Even though the problem has raised a lot of interest from different research communities and many applications of it are known, it has not been addressed to the same extent as the single shortest path problem. The best algorithm known for efficiently solving this task has a time complexity of O (|E| + |V|log{|V|}+k|V|)$ when computing paths in explicit form, and is based on best-first search. This paper introduces a new se",
+      "full_text": "The problem of finding the shortest path in a graph G(V, E) has been widely studied. However, in many applications it is necessary to compute an arbitrary number of them, k. Even though the problem has raised a lot of interest from different research communities and many applications of it are known, it has not been addressed to the same extent as the single shortest path problem. The best algorithm known for efficiently solving this task has a time complexity of O (|E| + |V|log{|V|}+k|V|)$ when computing paths in explicit form, and is based on best-first search. This paper introduces a new search algorithm with the same time complexity, which results from a natural evolution of A* thus, it preserves all its interesting properties, making it widely applicable to many different domains. Experiments in various testbeds show a significant improvement in performance over the state of the art, often by one or two orders of magnitude.",
+      "url": "https://arxiv.org/abs/2408.08227v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carlos Linares López",
+        "Ian Herman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.08227v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Faster all-pairs shortest paths via circuit complexity",
+      "snippet": "We present a new randomized method for computing the min-plus product (a.k.a., tropical product) of two $n \\times n$ matrices, yielding a faster algorithm for solving the all-pairs shortest path problem (APSP) in dense $n$-node directed graphs with arbitrary edge weights. On the real RAM, where additions and comparisons of reals are unit cost (but all other operations have typical logarithmic cost), the algorithm runs in time \\[\\frac{n^3}{2^{Ω(\\log n)^{1/2}}}\\] and is correct with high probability. On the word RAM, the algorithm runs in $n^3/2^{Ω(\\log n)^{1/2}} + n^{2+o(1)}\\log M$ time for edg",
+      "full_text": "We present a new randomized method for computing the min-plus product (a.k.a., tropical product) of two $n \\times n$ matrices, yielding a faster algorithm for solving the all-pairs shortest path problem (APSP) in dense $n$-node directed graphs with arbitrary edge weights. On the real RAM, where additions and comparisons of reals are unit cost (but all other operations have typical logarithmic cost), the algorithm runs in time \\[\\frac{n^3}{2^{Ω(\\log n)^{1/2}}}\\] and is correct with high probability. On the word RAM, the algorithm runs in $n^3/2^{Ω(\\log n)^{1/2}} + n^{2+o(1)}\\log M$ time for edge weights in $([0,M] \\cap {\\mathbb Z})\\cup\\{\\infty\\}$. Prior algorithms used either $n^3/(\\log^c n)$ time for various $c \\leq 2$, or $O(M^αn^β)$ time for various $α> 0$ and $β> 2$. The new algorithm applies a tool from circuit complexity, namely the Razborov-Smolensky polynomials for approximately representing ${\\sf AC}^0[p]$ circuits, to efficiently reduce a matrix product over the $(\\min,+)$ algebra to a relatively small number of rectangular matrix products over ${\\mathbb F}_2$, each of which are computable using a particularly efficient method due to Coppersmith. We also give a deterministic version of the algorithm running in $n^3/2^{\\log^δ n}$ time for some $δ> 0$, which utilizes the Yao-Beigel-Tarui translation of ${\\sf AC}^0[m]$ circuits into \"nice\" depth-two circuits.",
+      "url": "https://arxiv.org/abs/1312.6680v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ryan Williams"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-12-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1312.6680v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A New Fast Unweighted All-pairs Shortest Path Search Algorithm Based on Pruning by Shortest Path Trees",
+      "snippet": "We present a new fast all-pairs shortest path algorithm for unweighted graphs. In breadth-first search which is said to representative and fast in unweighted graphs, the average number of accesses to adjacent vertices (expressed by α) is about equal to the average degree of the graph. On the other hand, our algorithm utilizes the shortest path trees of adjacent vertices of each source vertex, and reduce α drastically. Roughly speaking α is reduced to the value close to 1, because the average degree of a tree is about 2, and one is used to come in and the other is used to go out, although that ",
+      "full_text": "We present a new fast all-pairs shortest path algorithm for unweighted graphs. In breadth-first search which is said to representative and fast in unweighted graphs, the average number of accesses to adjacent vertices (expressed by α) is about equal to the average degree of the graph. On the other hand, our algorithm utilizes the shortest path trees of adjacent vertices of each source vertex, and reduce α drastically. Roughly speaking α is reduced to the value close to 1, because the average degree of a tree is about 2, and one is used to come in and the other is used to go out, although that does not hold true when the depth of the shortest path trees is small. We compared our algorithm with breadth-first search algorithm, and our results showed that ours outperforms breadth-first search on speed and α.",
+      "url": "https://arxiv.org/abs/1908.06806v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yasuo Yamane",
+        "Kenichi Kobayashi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-08-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1908.06806v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multidimensional Data Visualization Based on the Shortest Unclosed Path Search",
+      "snippet": "The paper considers methods of multidimensional data visualization based on the search for the shortest unclosed path between the objects of the study sample and its mapping to a two-dimensional plane as an unclosed graph (chain), a columnar chart of the objects distribution along the found path or projection onto the path. The shortest unclosed path computing is executed with distance matrix between objects, which allows to use the method for both multidimensional data and data represented only by paired comparisons of objects functions. In this work an algorithm for greedy search of a quasi-",
+      "full_text": "The paper considers methods of multidimensional data visualization based on the search for the shortest unclosed path between the objects of the study sample and its mapping to a two-dimensional plane as an unclosed graph (chain), a columnar chart of the objects distribution along the found path or projection onto the path. The shortest unclosed path computing is executed with distance matrix between objects, which allows to use the method for both multidimensional data and data represented only by paired comparisons of objects functions. In this work an algorithm for greedy search of a quasi-shortest unclosed path is implements and also its modifications are proposed. The algorithms are tested on model and real-world data and also data obtained during the study of the problem of detecting falls using Microsoft Kinect V2.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-030-97610-1_23.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Oleg Seredin'}",
+        "{'fullname': 'Egor Surkov', 'username': '~Egor_Surkov1'}",
+        "{'fullname': 'Andrei Kopylov'}",
+        "{'fullname': 'Sergey Dvoenko'}"
+      ],
+      "venue": "Crossref",
+      "publication_date": "1640",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "wIX4YB0FFd",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Skeleton-Guided Learning for Shortest Path Search",
+      "snippet": "Shortest path search is a core operation in graph-based applications, yet existing methods face important limitations. Classical algorithms such as Dijkstra's and A* become inefficient as graphs grow more complex, while index-based techniques often require substantial preprocessing and storage. Recent learning-based approaches typically focus on spatial graphs and rely on context-specific features like geographic coordinates, limiting their general applicability. We propose a versatile learning-based framework for shortest path search on generic graphs, without requiring domain-specific featur",
+      "full_text": "Shortest path search is a core operation in graph-based applications, yet existing methods face important limitations. Classical algorithms such as Dijkstra's and A* become inefficient as graphs grow more complex, while index-based techniques often require substantial preprocessing and storage. Recent learning-based approaches typically focus on spatial graphs and rely on context-specific features like geographic coordinates, limiting their general applicability. We propose a versatile learning-based framework for shortest path search on generic graphs, without requiring domain-specific features. At the core of our approach is the construction of a skeleton graph that captures multi-level distance and hop information in a compact form. A Skeleton Graph Neural Network (SGNN) operates on this structure to learn node embeddings and predict distances and hop lengths between node pairs. These predictions support LSearch, a guided search algorithm that uses model-driven pruning to reduce the search space while preserving accuracy. To handle larger graphs, we introduce a hierarchical training strategy that partitions the graph into subgraphs with individually trained SGNNs. This structure enables HLSearch, an extension of our method for efficient path search across graph partitions. Experiments on five diverse real-world graphs demonstrate that our framework achieves strong performance across graph types, offering a flexible and effective solution for learning-based shortest path search.",
+      "url": "https://arxiv.org/pdf/2508.02270v1",
+      "_adapter": "openreview",
+      "authors": [
+        "Tiantian Liu",
+        "Xiao Li",
+        "Huan Li",
+        "Hua Lu",
+        "Christian S. Jensen",
+        "Jianliang Xu"
+      ],
+      "venue": "CoRR 2025",
+      "publication_date": "1735",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "openreview_forum_id": "sKVxJYiALh",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Engineering Label-Constrained Shortest-Path Algorithms",
+      "snippet": "Engineering Label-Constrained Shortest-Path Algorithms",
+      "full_text": null,
+      "url": "http://www.ams.org/dimacs/074/dimacs074.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Christopher L. Barrett",
+        "Keith R. Bisset",
+        "Martin Holzer",
+        "Goran Konjevod",
+        "Madhav V. Marathe",
+        "Dorothea Wagner"
+      ],
+      "venue": "The Shortest Path Problem 2006",
+      "publication_date": "1167",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "2Bb0NpGNY3",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Distance Closures: Unifying Search- and Lookup-based Shortest Path Speedup Techniques",
+      "snippet": "Most popular speed-up techniques for shortest path queries in road networks are based either on pruned graph search or clever lookup schemes and allow for answering of shortest path distance queries within continent-sized road networks in less than a milli-(search-based) or even microsecond (lookup-based) compared to several seconds of a normal Dijkstra run. While both paradigms previously have been considered mostly separately, we present a framework that unifies these seemingly different views on shortest path computations. Apart from the conceptual novelty, this allows for new and (practica",
+      "full_text": "Most popular speed-up techniques for shortest path queries in road networks are based either on pruned graph search or clever lookup schemes and allow for answering of shortest path distance queries within continent-sized road networks in less than a milli-(search-based) or even microsecond (lookup-based) compared to several seconds of a normal Dijkstra run. While both paradigms previously have been considered mostly separately, we present a framework that unifies these seemingly different views on shortest path computations. Apart from the conceptual novelty, this allows for new and (practically very attractive) space-time tradeoffs for shortest-path computation. To our knowledge we are also the first to report on computational results for the largest connected component of the Open-StreetMap planet road network with more than half a billion nodes.",
+      "url": "https://epubs.siam.org/doi/epdf/10.1137/1.9781611977042.1",
+      "_adapter": "openreview",
+      "authors": [
+        "Daniel Bahrdt",
+        "Stefan Funke",
+        "Sokol Makolli",
+        "Claudius Proissl"
+      ],
+      "venue": "ALENEX 2022",
+      "publication_date": "1642",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "8NoRMi5Rt0",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Engineering Label-Constrained Shortest-Path Algorithms",
+      "snippet": "We consider a generalization of the shortest-path problem: given an alphabet Σ, a graph G whose edges are weighted and Σ-labeled, and a regular language L ⊆ Σ *, the L-constrained shortest-path problem consists of finding a shortest path p in G such that the concatenated labels along p form a word of L. This definition allows to model, e. g., many traffic-planning problems. We present extensions of well-known speed-up techniques for the standard shortest-path problem, and conduct an extensive experimental study of their performance with various networks and language constraints. Our results sh",
+      "full_text": "We consider a generalization of the shortest-path problem: given an alphabet Σ, a graph G whose edges are weighted and Σ-labeled, and a regular language L ⊆ Σ *, the L-constrained shortest-path problem consists of finding a shortest path p in G such that the concatenated labels along p form a word of L. This definition allows to model, e. g., many traffic-planning problems. We present extensions of well-known speed-up techniques for the standard shortest-path problem, and conduct an extensive experimental study of their performance with various networks and language constraints. Our results show that depending on the network type, both goal-directed and bidirectional search speed up the search considerably, while combinations of these do not.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-540-68880-8_5.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Christopher L. Barrett",
+        "Keith R. Bisset",
+        "Martin Holzer",
+        "Goran Konjevod",
+        "Madhav V. Marathe",
+        "Dorothea Wagner"
+      ],
+      "venue": "AAIM 2008",
+      "publication_date": "1230",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "0regA0FEbu",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Constrained shortest path search with graph convolutional neural networks",
+      "snippet": "Planning for Autonomous Unmanned Ground Ve- hicles (AUGV) is still a challenge, especially in dif- ficult, off-road critical situations. Automatic plan- ning can be used to reach mission objectives, to per- form navigation or maneuvers. Most of the time, the problem consists in finding a path from a source to a destination, while satisfying some operational constraints. In a graph without negative cycles, the computation of the single-pair shortest path from a start node to an end node is solved in polynomial time. Additional constraints on the solution path can however make the problem harder",
+      "full_text": "Planning for Autonomous Unmanned Ground Ve- hicles (AUGV) is still a challenge, especially in dif- ficult, off-road critical situations. Automatic plan- ning can be used to reach mission objectives, to per- form navigation or maneuvers. Most of the time, the problem consists in finding a path from a source to a destination, while satisfying some operational constraints. In a graph without negative cycles, the computation of the single-pair shortest path from a start node to an end node is solved in polynomial time. Additional constraints on the solution path can however make the problem harder to solve. That becomes the case if we require the path to pass by a few mandatory nodes without requiring a specific order of visit. The complexity grows ex- ponentially as we require more nodes to visit. In this paper, we focus on shortest path search with mandatory nodes on a given connected graph. We propose a hybrid model that combines a constraint- based solver and a graph convolutional neural net- work to improve search performance. Promising results are obtained on realistic scenarios.",
+      "url": "https://openreview.net/forum?id=wOeJlBfqIx",
+      "_adapter": "openreview",
+      "authors": [
+        "Kevin Osanlou"
+      ],
+      "venue": "OpenReview",
+      "publication_date": "1706",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "wOeJlBfqIx",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fast bidirectional shortest path on GPU",
+      "snippet": "The bidirectional shortest path problem has important applications in VLSI floor planning and other areas. We introduce a new algorithm to solve bidirectional shortest path problems using parallel architectures provided by general purpose computing on graphics processing units. The algorithm performs parallel searches from the source and sink using Dijkstra’s classic approach modified with pruning and early termination. We achieve substantial speedup over a parallel method that performs a single parallel search on the GPGPU from the source to all other nodes but early terminates when the short",
+      "full_text": "The bidirectional shortest path problem has important applications in VLSI floor planning and other areas. We introduce a new algorithm to solve bidirectional shortest path problems using parallel architectures provided by general purpose computing on graphics processing units. The algorithm performs parallel searches from the source and sink using Dijkstra’s classic approach modified with pruning and early termination. We achieve substantial speedup over a parallel method that performs a single parallel search on the GPGPU from the source to all other nodes but early terminates when the shortest path to the specified target node is found. Experimental results demonstrate a speedup of nearly 2× over the parallel method that performs a parallel search from the source with early termination on the GPGPU.",
+      "url": "https://www.jstage.jst.go.jp/article/elex/13/6/13_13.20160036/_pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Lalinthip Tangjittaweechai",
+        "Mongkol Ekpanyapong",
+        "Thaisiri Watewai",
+        "Krit Athikulwongse",
+        "Sung Kyu Lim",
+        "Adriano Tavares"
+      ],
+      "venue": "IEICE Electron. Express 2016",
+      "publication_date": "1451",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "vZR0ySSMwD",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Learning to Summarise Related Sentences",
+      "snippet": "## 3.2 Shortest Path Algorithms\n\nGiven a directed weighted graph G = ( V , E , cost ) where V is the set of vertices and E ⊆ V × V the set of edges. The function cost : ( v, v ′ ) ↦→ /Rfractur + assigns positive weights to every edge ( v, v ′ ) ∈ E . A path p from a vertex v s ∈ V to a vertex v e ∈ V is a sequence of edges connecting vertices of G . We write P ( v s , v e ) to denote the set of all possible paths starting in v s and terminating in v e . The cost of a path is given by the sum of",
+      "full_text": "## 3.2 Shortest Path Algorithms\n\nGiven a directed weighted graph G = ( V , E , cost ) where V is the set of vertices and E ⊆ V × V the set of edges. The function cost : ( v, v ′ ) ↦→ /Rfractur + assigns positive weights to every edge ( v, v ′ ) ∈ E . A path p from a vertex v s ∈ V to a vertex v e ∈ V is a sequence of edges connecting vertices of G . We write P ( v s , v e ) to denote the set of all possible paths starting in v s and terminating in v e . The cost of a path is given by the sum of",
+      "url": "https://aclanthology.org/C14-1155/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Emmanouil Tzouridis",
+        "Jamal Nasir",
+        "Ulf Brefeld"
+      ],
+      "venue": "Proceedings of COLING 2014, the 25th International Conference on Computational Linguistics: Technical Papers",
+      "publication_date": "2014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "C14-1155",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GraDaSE: Graph-Based Dataset Search with Examples",
+      "snippet": "## C.3 Scalability Analysis\n\nTo analyze the scalability of target-biased dataset representation in GraDaSE, for different values of n s , we measured the mean running time of this search of n s shortest paths on dataset graphs of different sizes. We conducted this experiment on Xeon Gold 6326. Figure 4 presents the results.\n\nNot surprisingly, running time increased as n s increased. However, even for n s = 20 , each search took an average of less than 10 milliseconds on DataFinder-E which contai",
+      "full_text": "## C.3 Scalability Analysis\n\nTo analyze the scalability of target-biased dataset representation in GraDaSE, for different values of n s , we measured the mean running time of this search of n s shortest paths on dataset graphs of different sizes. We conducted this experiment on Xeon Gold 6326. Figure 4 presents the results.\n\nNot surprisingly, running time increased as n s increased. However, even for n s = 20 , each search took an average of less than 10 milliseconds on DataFinder-E which contai",
+      "url": "https://aclanthology.org/2025.emnlp-main.353/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Jing He",
+        "Mingyang Lv",
+        "Qing Shi",
+        "Gong Cheng"
+      ],
+      "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.emnlp-main.353",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficient Dynamic Programming Search Algorithms for Phrase-Based SMT",
+      "snippet": "## 3 DP Shortest PathAlgorithm f or dag\n\n☛\n\n➡\n\nThissection analyzes therelationship betweentheblock decodingalgorithms in thispaper and a single-source shortest path finding algorithmfor a directed acyclic graphs(dag). W e closely follo w thepresentation in(Cor men etal., 2001) and onlysketchthealgorithm here:a dag ➟➠✎/a114☎✞➡ ✗✷➢ isa weightedgraphforwhich a topological sort ofits verte x set exists: all theverte xescanbe enumeratedinlinear order . For such a weightedgraph, theshortest pathfrom",
+      "full_text": "## 3 DP Shortest PathAlgorithm f or dag\n\n☛\n\n➡\n\nThissection analyzes therelationship betweentheblock decodingalgorithms in thispaper and a single-source shortest path finding algorithmfor a directed acyclic graphs(dag). W e closely follo w thepresentation in(Cor men etal., 2001) and onlysketchthealgorithm here:a dag ➟➠✎/a114☎✞➡ ✗✷➢ isa weightedgraphforwhich a topological sort ofits verte x set exists: all theverte xescanbe enumeratedinlinear order . For such a weightedgraph, theshortest pathfrom",
+      "url": "https://aclanthology.org/W06-3602/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Christoph Tillmann"
+      ],
+      "venue": "Proceedings of the Workshop on Computationally Hard Problems and Joint Inference in Speech and Language Processing",
+      "publication_date": "2006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "W06-3602",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Training Data Recipe to Accelerate A* Search with Language Models",
+      "snippet": "## 5 Proposed Solution\n\nThe Utility of a Node in Accelerating Search We propose to quantify the utility of a node in reducing the search length as,\n\n<!-- formula-not-decoded -->\n\nC ( · ) assigns higher values to nodes closer to the goal. While there can be nodes with g ( n ) ≥ | π ∗ | , since they are never added to the tree, C ( · ) is not defined for them. Considerations and other choices for C ( · ) are discussed in subsection A.4.\n\nPlanner-aware Sampling We have shown that accurate predictio",
+      "full_text": "## 5 Proposed Solution\n\nThe Utility of a Node in Accelerating Search We propose to quantify the utility of a node in reducing the search length as,\n\n<!-- formula-not-decoded -->\n\nC ( · ) assigns higher values to nodes closer to the goal. While there can be nodes with g ( n ) ≥ | π ∗ | , since they are never added to the tree, C ( · ) is not defined for them. Considerations and other choices for C ( · ) are discussed in subsection A.4.\n\nPlanner-aware Sampling We have shown that accurate predictio",
+      "url": "https://aclanthology.org/2024.findings-emnlp.391/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Devaansh Gupta",
+        "Boyang Li"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.findings-emnlp.391",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dynamic Parallel Tree Search for Efficient LLM Reasoning",
+      "snippet": "## C.3 Distribution of Best Path Index\n\nWe use a histogram to visualize the earliest (blue bar) and shortest (green bar) best path index. Through an ablation study, we examine how the best solution in the search path evolves as our method is progressively introduced.\n\nIn the baseline method, the best path typically appears around the 8th terminated path. Incorporating the parallelism streamline does not directly affect the accuracy of the search path. However, after adding the searching and tran",
+      "full_text": "## C.3 Distribution of Best Path Index\n\nWe use a histogram to visualize the earliest (blue bar) and shortest (green bar) best path index. Through an ablation study, we examine how the best solution in the search path evolves as our method is progressively introduced.\n\nIn the baseline method, the best path typically appears around the 8th terminated path. Incorporating the parallelism streamline does not directly affect the accuracy of the search path. However, after adding the searching and tran",
+      "url": "https://aclanthology.org/2025.acl-long.550/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Yifu Ding",
+        "Wentao Jiang",
+        "Shunyu Liu",
+        "Yongcheng Jing",
+        "Jinyang Guo",
+        "Yingjie Wang",
+        "Jing Zhang",
+        "Zengmao Wang",
+        "Ziwei Liu",
+        "Bo Du",
+        "Xianglong Liu",
+        "Dacheng Tao"
+      ],
+      "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.acl-long.550",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-Sentence Compression: Finding Shortest Paths in Word Graphs",
+      "snippet": "## 2.2 Shortest Path as Compression\n\nWhat properties are characteristic of a good compression? It should neither be too long, nor too short. It should go through the nodes which represent important concepts but should not pass the same node several times. It should correspond to a likely word sequence. To satisfy these constraints we invert edge weights, i.e., link frequencies, and search for the shortest path (i.e., lightest in terms of the edge weights) from start to end of a predefined minimu",
+      "full_text": "## 2.2 Shortest Path as Compression\n\nWhat properties are characteristic of a good compression? It should neither be too long, nor too short. It should go through the nodes which represent important concepts but should not pass the same node several times. It should correspond to a likely word sequence. To satisfy these constraints we invert edge weights, i.e., link frequencies, and search for the shortest path (i.e., lightest in terms of the edge weights) from start to end of a predefined minimu",
+      "url": "https://aclanthology.org/C10-1037/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Katja Filippova"
+      ],
+      "venue": "Proceedings of the 23rd International Conference on Computational Linguistics (Coling 2010)",
+      "publication_date": "2010",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "C10-1037",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:53+0100",
@@ -2807,5 +3882,36 @@
       "use"
     ],
     "captured_at": "2026-12-08T06:41:21Z"
+  },
+  "second": {
+    "query": "shortest path search faster use",
+    "head": "shortest path search",
+    "source": "term",
+    "facet": [
+      "faster",
+      "use"
+    ],
+    "long_forms": {},
+    "term": "shortest path search",
+    "candidates": [
+      "Transportation Planning and Optimization",
+      "constrained optimization",
+      "Data Management and Algorithms",
+      "loss function design",
+      "navigation",
+      "ride-hailing",
+      "route planning",
+      "route ranking",
+      "shortest path search",
+      "Traffic Prediction and Management Techniques",
+      "user preferences"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:29:02Z"
+  },
+  "second_production": {
+    "query": null,
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:29:21Z"
   }
 }

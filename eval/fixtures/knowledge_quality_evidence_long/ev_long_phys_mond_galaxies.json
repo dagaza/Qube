@@ -38,6 +38,18 @@
       "crossref": "galaxy ruled MOND alternative dark matter hold",
       "arxiv": "galaxy ruled MOND alternative dark matter hold",
       "inspire_hep": "galaxy ruled MOND alternative dark matter hold"
+    },
+    "second": {
+      "openalex": "Dark Matter and Cosmic Phenomena hold",
+      "crossref": "Dark Matter and Cosmic Phenomena hold",
+      "arxiv": "Dark Matter and Cosmic Phenomena hold",
+      "inspire_hep": "Dark Matter and Cosmic Phenomena hold"
+    },
+    "second_production": {
+      "openalex": "dark matter halos hold",
+      "crossref": "dark matter halos hold",
+      "arxiv": "dark matter halos hold",
+      "inspire_hep": "dark matter halos hold"
     }
   },
   "routes": {
@@ -94,6 +106,42 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +162,18 @@
       "crossref": 3106.8,
       "arxiv": 1201.9,
       "inspire_hep": 255.0
+    },
+    "second": {
+      "openalex": 1070.3,
+      "crossref": 4337.4,
+      "arxiv": 704.4,
+      "inspire_hep": 641.3
+    },
+    "second_production": {
+      "openalex": 988.4,
+      "crossref": 4583.1,
+      "arxiv": 637.8,
+      "inspire_hep": 464.0
     }
   },
   "gold_route_discipline": "physics",
@@ -1489,6 +1549,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1597,6 +1667,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1631,6 +1711,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1658,6 +1743,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1713,6 +1803,16 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1912,6 +2012,1561 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "Dark matter and cosmic structure",
+      "snippet": "The current standard model for the evolution of cosmic structure is reviewed, tracing its development over the last forty years and focussing specifically on the role played by numerical simulations and on aspects related to the nature of dark matter.",
+      "full_text": "The current standard model for the evolution of cosmic structure is reviewed, tracing its development over the last forty years and focussing specifically on the role played by numerical simulations and on aspects related to the nature of dark matter.",
+      "url": "https://openalex.org/W2111438709",
+      "_adapter": "openalex",
+      "authors": [
+        "Carlos Silvestre Frenk",
+        "S. D. M. White"
+      ],
+      "venue": "Annalen der Physik",
+      "publication_date": "2012",
+      "doi": "10.1002/andp.201200212",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "structure formation",
+        "LambdaCDM model",
+        "numerical simulation",
+        "large-scale structure",
+        "galaxy formation",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New physics from the polarized light of the cosmic microwave background",
+      "snippet": "New physics from the polarized light of the cosmic microwave background",
+      "full_text": null,
+      "url": "https://openalex.org/W4280535916",
+      "_adapter": "openalex",
+      "authors": [
+        "Eiichiro Komatsu"
+      ],
+      "venue": "Nature Reviews Physics",
+      "publication_date": "2022",
+      "doi": "10.1038/s42254-022-00452-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CMB polarization",
+        "cosmic birefringence",
+        "parity violation",
+        "dark matter",
+        "dark energy",
+        "primordial gravitational waves",
+        "cosmic inflation",
+        "early universe",
+        "CMB polarization rotation",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Noncommutative and Quantum Gravity Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Indirect dark matter searches in gamma and cosmic rays",
+      "snippet": "Indirect dark matter searches in gamma and cosmic rays",
+      "full_text": null,
+      "url": "https://openalex.org/W2594203908",
+      "_adapter": "openalex",
+      "authors": [
+        "Jan Conrad",
+        "Olaf Reimer"
+      ],
+      "venue": "Nature Physics",
+      "publication_date": "2017",
+      "doi": "10.1038/nphys4049",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "indirect dark matter detection",
+        "dark matter annihilation",
+        "dark matter decay",
+        "WIMPs",
+        "gamma-ray observations",
+        "cosmic rays",
+        "positrons",
+        "antiprotons",
+        "neutrinos",
+        "antinuclei",
+        "Dark Matter and Cosmic Phenomena",
+        "Astrophysics and Cosmic Phenomena",
+        "Particle physics theoretical and experimental studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cosmic Visions Dark Energy: Science",
+      "snippet": "Cosmic surveys provide crucial information about high energy physics including strong evidence for dark energy, dark matter, and inflation. Ongoing and upcoming surveys will start to identify the underlying physics of these new phenomena, including tight constraints on the equation of state of dark energy, the viability of modified gravity, the existence of extra light species, the masses of the neutrinos, and the potential of the field that drove inflation. Even after the Stage IV experiments, DESI and LSST, complete their surveys, there will still be much information left in the sky. This ad",
+      "full_text": "Cosmic surveys provide crucial information about high energy physics including strong evidence for dark energy, dark matter, and inflation. Ongoing and upcoming surveys will start to identify the underlying physics of these new phenomena, including tight constraints on the equation of state of dark energy, the viability of modified gravity, the existence of extra light species, the masses of the neutrinos, and the potential of the field that drove inflation. Even after the Stage IV experiments, DESI and LSST, complete their surveys, there will still be much information left in the sky. This additional information will enable us to understand the physics underlying the dark universe at an even deeper level and, in case Stage IV surveys find hints for physics beyond the current Standard Model of Cosmology, to revolutionize our current view of the universe. There are many ideas for how best to supplement and aid DESI and LSST in order to access some of this remaining information and how surveys beyond Stage IV can fully exploit this regime. These ideas flow to potential projects that could start construction in the 2020's.",
+      "url": "https://openalex.org/W4301483273",
+      "_adapter": "openalex",
+      "authors": [
+        "Scott Dodelson",
+        "Katrin Heitmann",
+        "Christopher M. Hirata",
+        "K. Honscheid",
+        "Aaron J. Roodman",
+        "Uroš Seljak",
+        "Anže Slosar",
+        "Mark Trodden"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016",
+      "doi": "10.48550/arxiv.1604.07626",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark energy",
+        "dark matter",
+        "dark energy equation of state",
+        "modified gravity",
+        "neutrino mass",
+        "inflation (cosmology)",
+        "DESI",
+        "LSST",
+        "Stage IV surveys",
+        "beyond the Standard Model",
+        "cosmology",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "History of dark matter",
+      "snippet": "The standard model of modern cosmology is unthinkable without dark matter, although direct detections are still missing. A broad perspective of how dark matter was postulated and became accepted is presented, from prehistory, over observations of galaxy clusters, galaxy rotation curves, the search for baryonic dark matter, possible alternative explanations via modified gravity, up to the hunt for dark matter particles. The interplay is described between observational discoveries and theoretical arguments which led finally to the adoption of this paradigm.",
+      "full_text": "The standard model of modern cosmology is unthinkable without dark matter, although direct detections are still missing. A broad perspective of how dark matter was postulated and became accepted is presented, from prehistory, over observations of galaxy clusters, galaxy rotation curves, the search for baryonic dark matter, possible alternative explanations via modified gravity, up to the hunt for dark matter particles. The interplay is described between observational discoveries and theoretical arguments which led finally to the adoption of this paradigm.",
+      "url": "https://openalex.org/W2403089519",
+      "_adapter": "openalex",
+      "authors": [
+        "Gianfranco Bertone",
+        "Dan Hooper"
+      ],
+      "venue": "Reviews of Modern Physics",
+      "publication_date": "2018",
+      "doi": "10.1103/revmodphys.90.045002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "galaxy rotation curves",
+        "galaxy clusters",
+        "baryonic dark matter",
+        "modified gravity",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter",
+      "snippet": "We review observational, experimental and theoretical results related to Dark Matter.",
+      "full_text": "We review observational, experimental and theoretical results related to Dark Matter.",
+      "url": "https://openalex.org/W4399404957",
+      "_adapter": "openalex",
+      "authors": [
+        "Marco Cirelli",
+        "Алессандро Струмиа",
+        "Jure Zupan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2406.01705",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark matter",
+        "observational cosmology",
+        "dark matter detection",
+        "dark matter theory",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark matter properties through cosmic history",
+      "snippet": "We perform the first test of dark matter (DM) stress-energy evolution through cosmic history, using cosmic microwave background measurements supplemented with baryon acoustic oscillation data and the Hubble Space Telescope key project data. We constrain the DM equation of state (EoS) in 8 redshift bins, and its sound speed and (shear) viscosity in 9 redshift bins, finding no convincing evidence for non-$\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ values in any of the redshift bins. Despite this enlarged parameter space, the sound speed and viscosity are constrained relatively well at late times",
+      "full_text": "We perform the first test of dark matter (DM) stress-energy evolution through cosmic history, using cosmic microwave background measurements supplemented with baryon acoustic oscillation data and the Hubble Space Telescope key project data. We constrain the DM equation of state (EoS) in 8 redshift bins, and its sound speed and (shear) viscosity in 9 redshift bins, finding no convincing evidence for non-$\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ values in any of the redshift bins. Despite this enlarged parameter space, the sound speed and viscosity are constrained relatively well at late times (due to the inclusion of CMB lensing), whereas the EoS is most strongly constrained around recombination. These results constrain for the first time the level of ``coldness'' required of DM across various cosmological epochs at both the background and perturbative levels. We show that simultaneously allowing time dependence for both the EoS and sound speed parameters shifts the posterior of the DM abundance before recombination to a higher value, while keeping the present day DM abundance similar to the $\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ value. This shifts the posterior for the present day Hubble constant compared to $\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$, suggesting that DM with time-dependent parameters is well-suited to explore possible solutions to persistent tensions within the $\\mathrm{\\ensuremath{\\Lambda}}\\mathrm{CDM}$ model. We perform a detailed comparison with our previous study involving a vanishing sound speed and viscosity using the same datasets in order to explain the physical mechanism behind these shifts.",
+      "url": "https://openalex.org/W3020039832",
+      "_adapter": "openalex",
+      "authors": [
+        "S. Ilić",
+        "Michael Kopp",
+        "Constantinos Skordis",
+        "Daniel B. Thomas"
+      ],
+      "venue": "Physical review. D/Physical review. D.",
+      "publication_date": "2021",
+      "doi": "10.1103/physrevd.104.043520",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter equation of state",
+        "dark matter abundance",
+        "Hubble tension",
+        "CMB lensing",
+        "baryon acoustic oscillations",
+        "recombination epoch",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter Signals In Cosmic Rays?",
+      "snippet": "The flux of the diffuse gamma-ray background radiation (GBR) does not confirm that the excess in the flux of cosmic ray electrons between 300-800 GeV, which was measured locally with the ATIC instrument in balloon flights over Antartica, is universal as expected from dark matter annihilation. Neither does the increase with energy of the fraction of positrons in the cosmic ray flux of electrons in the 10-100 GeV range that was measured by PAMELA imply a dark matter origin: It is consistent with that expected from the sum of the two major sources of Galactic cosmic rays, non relativistic spheric",
+      "full_text": "The flux of the diffuse gamma-ray background radiation (GBR) does not confirm that the excess in the flux of cosmic ray electrons between 300-800 GeV, which was measured locally with the ATIC instrument in balloon flights over Antartica, is universal as expected from dark matter annihilation. Neither does the increase with energy of the fraction of positrons in the cosmic ray flux of electrons in the 10-100 GeV range that was measured by PAMELA imply a dark matter origin: It is consistent with that expected from the sum of the two major sources of Galactic cosmic rays, non relativistic spherical ejecta and highly relativistic jets from supernova explosions.",
+      "url": "https://openalex.org/W3027991389",
+      "_adapter": "openalex",
+      "authors": [
+        "S. Dado",
+        "Arnon Dar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009",
+      "doi": "10.48550/arxiv.0903.0165",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark matter annihilation",
+        "cosmic ray electrons",
+        "gamma-ray background",
+        "positron fraction",
+        "PAMELA",
+        "galactic cosmic rays",
+        "supernova ejecta",
+        "cosmic ray origin",
+        "Dark Matter and Cosmic Phenomena",
+        "Astrophysics and Cosmic Phenomena",
+        "Particle physics theoretical and experimental studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark matter phenomena",
+      "snippet": "Dark matter phenomena",
+      "full_text": null,
+      "url": "https://doi.org/10.22323/1.236.0014",
+      "_adapter": "crossref",
+      "authors": [
+        "Marco Cirelli"
+      ],
+      "venue": "Proceedings of The 34th International Cosmic Ray Conference  — PoS(ICRC2015)",
+      "publication_date": "2016",
+      "doi": "10.22323/1.236.0014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Investigating dark matter with cosmic gamma rays",
+      "snippet": "Investigating dark matter with cosmic gamma rays",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/978-1-6817-4269-4ch3",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrea Albert"
+      ],
+      "venue": "Searching for Dark Matter with Cosmic Gamma Rays",
+      "publication_date": "2016",
+      "doi": "10.1088/978-1-6817-4269-4ch3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Five. What Is Dark Matter?",
+      "snippet": "Five. What Is Dark Matter?",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-006",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afterword: Dark Stars",
+      "snippet": "Afterword: Dark Stars",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-011",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "snippet": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075",
+      "_adapter": "crossref",
+      "authors": [
+        "Katherine Freese"
+      ],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SEARCHES FOR DARK MATTER PARTICLES THROUGH COSMIC RAY MEASUREMENTS",
+      "snippet": "SEARCHES FOR DARK MATTER PARTICLES THROUGH COSMIC RAY MEASUREMENTS",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789812776808_0019",
+      "_adapter": "crossref",
+      "authors": [
+        "PIERO ULLIO"
+      ],
+      "venue": "Matter, Anti-Matter and Dark Matter",
+      "publication_date": "2002",
+      "doi": "10.1142/9789812776808_0019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Seven. The Experimental Hunt for Dark Matter Particles",
+      "snippet": "Seven. The Experimental Hunt for Dark Matter Particles",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-008",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-008",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Frontmatter",
+      "snippet": "Frontmatter",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400850075-fm",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Cosmic Cocktail: Three Parts Dark Matter",
+      "publication_date": "2014",
+      "doi": "10.1515/9781400850075-fm",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter in the Coming Decade: Complementary Paths to Discovery and Beyond",
+      "snippet": "In this report we summarize the many dark matter searches currently being pursued through four complementary approaches: direct detection, indirect detection, collider experiments, and astrophysical probes. The essential features of broad classes of experiments are described, each with their own strengths and weaknesses. The complementarity of the different dark matter searches is discussed qualitatively and illustrated quantitatively in two simple theoretical frameworks. Our primary conclusion is that the diversity of possible dark matter candidates requires a balanced program drawing from al",
+      "full_text": "In this report we summarize the many dark matter searches currently being pursued through four complementary approaches: direct detection, indirect detection, collider experiments, and astrophysical probes. The essential features of broad classes of experiments are described, each with their own strengths and weaknesses. The complementarity of the different dark matter searches is discussed qualitatively and illustrated quantitatively in two simple theoretical frameworks. Our primary conclusion is that the diversity of possible dark matter candidates requires a balanced program drawing from all four approaches.",
+      "url": "https://arxiv.org/abs/1305.1605v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Bauer",
+        "James Buckley",
+        "Matthew Cahill-Rowley",
+        "Randel Cotta",
+        "Alex Drlica-Wagner",
+        "Jonathan L. Feng",
+        "Stefan Funk",
+        "JoAnne Hewett",
+        "Dan Hooper",
+        "Ahmed Ismail",
+        "Manoj Kaplinghat",
+        "Alexander Kusenko",
+        "Konstantin Matchev",
+        "Daniel McKinsey",
+        "Tom Rizzo",
+        "William Shepherd",
+        "Tim M. P. Tait",
+        "Alexander M. Wijangco",
+        "Matthew Wood"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-05-07",
+      "doi": "10.1016/j.dark.2015.04.001",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1305.1605v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ultrahigh energy cosmic rays from dark matter annihilation",
+      "snippet": "Annihilation of clumped superheavy dark matter provides an interesting explanation for the origin of ultrahigh energy cosmic rays. The predicted anisotropy signal provides a unique signature for this scenario.",
+      "full_text": "Annihilation of clumped superheavy dark matter provides an interesting explanation for the origin of ultrahigh energy cosmic rays. The predicted anisotropy signal provides a unique signature for this scenario.",
+      "url": "https://arxiv.org/abs/astro-ph/0205158v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "R. Dick",
+        "P. Blasi",
+        "E. W. Kolb"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2002-05-10",
+      "doi": "10.1016/S0920-5632(03)02106-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0205158v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-wavelength Searches for Particle Dark Matter",
+      "snippet": "If dark matter particles pair annihilate into stable Standard Model particles, a population of energetic, non-thermal electrons and positrons is necessarily produced. The secondary radiation resulting from the energy losses of this non-standard population (including synchrotron and inverse Compton up-scattering of background radiation photons) in turn produces a peculiar multi-wavelength spectrum, extending from radio to gamma-ray frequencies. We give here an overview of multi-wavelength searches for dark matter, including the expected injection spectrum and production rate of electrons and po",
+      "full_text": "If dark matter particles pair annihilate into stable Standard Model particles, a population of energetic, non-thermal electrons and positrons is necessarily produced. The secondary radiation resulting from the energy losses of this non-standard population (including synchrotron and inverse Compton up-scattering of background radiation photons) in turn produces a peculiar multi-wavelength spectrum, extending from radio to gamma-ray frequencies. We give here an overview of multi-wavelength searches for dark matter, including the expected injection spectrum and production rate of electrons and positrons from dark matter annihilation, the computation of the effects of propagation and energy losses and the actual multi-wavelength emission. We then outline the application of this general framework to the case of galaxy clusters (specifically Coma, 1E 0657-56 - the so-called Bullet cluster - and Ophiuchus) and of dwarf spheroidal galaxies (including Draco, Fornax, Ursa Minor and Carina). We also review the application of multi-wavelength search strategies to our own Milky Way, and more specifically to the Galactic center environment, to dark galactic mini-halos and to the so-called WMAP haze and other radio data. We argue that multi-wavelength observations will complement gamma-ray observations as probes of particle dark matter, since the expected luminosities at different frequencies are generically comparable. The indirect search for dark matter with astronomical observations at various frequencies is therefore a crucial and indispensable element in the quest for the fundamental nature of dark matter.",
+      "url": "https://arxiv.org/abs/1001.4086v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stefano Profumo",
+        "Piero Ullio"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-01-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1001.4086v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Indirect Dark Matter Signatures in the Cosmic Dark Ages I. Generalizing the Bound on s-wave Dark Matter Annihilation from Planck",
+      "snippet": "Recent measurements of the cosmic microwave background (CMB) anisotropies by Planck provide a sensitive probe of dark matter annihilation during the cosmic dark ages, and specifically constrain the annihilation parameter $f_\\mathrm{eff} \\langle σv \\rangle/m_χ$. Using new results (Paper II) for the ionization produced by particles injected at arbitrary energies, we calculate and provide $f_\\mathrm{eff}$ values for photons and $e^+e^-$ pairs injected at keV-TeV energies; the $f_\\mathrm{eff}$ value for any dark matter model can be obtained straightforwardly by weighting these results by the spect",
+      "full_text": "Recent measurements of the cosmic microwave background (CMB) anisotropies by Planck provide a sensitive probe of dark matter annihilation during the cosmic dark ages, and specifically constrain the annihilation parameter $f_\\mathrm{eff} \\langle σv \\rangle/m_χ$. Using new results (Paper II) for the ionization produced by particles injected at arbitrary energies, we calculate and provide $f_\\mathrm{eff}$ values for photons and $e^+e^-$ pairs injected at keV-TeV energies; the $f_\\mathrm{eff}$ value for any dark matter model can be obtained straightforwardly by weighting these results by the spectrum of annihilation products. This result allows the sensitive and robust constraints on dark matter annihilation presented by the Planck Collaboration to be applied to arbitrary dark matter models with $s$-wave annihilation. We demonstrate the validity of this approach using principal component analysis. As an example, we integrate over the spectrum of annihilation products for a range of Standard Model final states to determine the CMB bounds on these models as a function of dark matter mass, and demonstrate that the new limits generically exclude models proposed to explain the observed high-energy rise in the cosmic ray positron fraction. We make our results publicly available at http://nebel.rc.fas.harvard.edu/epsilon.",
+      "url": "https://arxiv.org/abs/1506.03811v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tracy R. Slatyer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-06-11",
+      "doi": "10.1103/PhysRevD.93.023527",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1506.03811v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Cuspy Dark-matter-dominated Halos Hold Cored Stellar Mass Distributions?",
+      "snippet": "According to the current concordance cosmological model, dark matter (DM) particles are collisionless and produce self-gravitating structures with a central cusp, which, generally, is not observed. The observed density tends to a central plateau or core, explained within the cosmological model through the gravitational feedback of baryons on DM. This mechanism becomes inefficient when decreasing the galaxy’s stellar mass so that in the low-mass regime (M ⋆ ≪ 10 6 M ⊙) the energy provided by the baryons is insufficient to modify cusps into cores. Thus, if cores exist in these galaxies they have",
+      "full_text": "According to the current concordance cosmological model, dark matter (DM) particles are collisionless and produce self-gravitating structures with a central cusp, which, generally, is not observed. The observed density tends to a central plateau or core, explained within the cosmological model through the gravitational feedback of baryons on DM. This mechanism becomes inefficient when decreasing the galaxy’s stellar mass so that in the low-mass regime (M ⋆ ≪ 10 6 M ⊙) the energy provided by the baryons is insufficient to modify cusps into cores. Thus, if cores exist in these galaxies they have to reflect departures from the collisionless nature of DM. Measuring the DM mass distribution in these faint galaxies is extremely challenging; however, their stellar mass distribution can be characterized through deep photometry. Here we provide a way of using only the stellar mass distribution to constrain the underlying DM distribution. The so-called Eddington inversion method allows us to discard pairs of stellar distributions and DM potentials requiring (unphysical) negative distribution functions in the phase space. In particular, cored stellar density profiles are incompatible with the Navarro–Frenk–White (NFW) potential expected from collisionless DM if the velocity distribution is isotropic and the system spherically symmetric. Through a case-by-case analysis, we are able to relax these assumptions to consider anisotropic velocity distributions and systems that do not have exact cores. In general, stellar distributions with radially biased orbits are difficult to reconcile with NFW-like potentials, and cores in the baryon distribution tend to require cores in the DM distribution.",
+      "url": "https://openalex.org/W4386533252",
+      "_adapter": "openalex",
+      "authors": [
+        "J. Sánchez Alméida",
+        "Angel Ricardo Plastino",
+        "Ignacio Trujillo"
+      ],
+      "venue": "The Astrophysical Journal",
+      "publication_date": "2023",
+      "doi": "10.3847/1538-4357/ace534",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter halos",
+        "cusp-core transition",
+        "stellar mass distribution",
+        "Navarro-Frenk-White profile",
+        "collisionless dark matter",
+        "anisotropic velocity distribution",
+        "low-mass galaxies",
+        "baryonic feedback",
+        "phase-space distribution function",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EVOLUTION OF THE GALAXY–DARK MATTER CONNECTION AND THE ASSEMBLY OF GALAXIES IN DARK MATTER HALOS",
+      "snippet": "We present a new model to describe the galaxy–dark matter connection across cosmic time, which unlike the popular subhalo abundance-matching technique is self-consistent in that it takes account of the facts that (1) subhalos are accreted at different times and (2) the properties of satellite galaxies may evolve after accretion. Using observations of galaxy stellar mass functions (SMFs) out to z ∼ 4, the conditional SMF at z ∼ 0.1 obtained from Sloan Digital Sky Survey galaxy group catalogs, and the two-point correlation function (2PCF) of galaxies at z ∼ 0.1 as a function of stellar mass, we ",
+      "full_text": "We present a new model to describe the galaxy–dark matter connection across cosmic time, which unlike the popular subhalo abundance-matching technique is self-consistent in that it takes account of the facts that (1) subhalos are accreted at different times and (2) the properties of satellite galaxies may evolve after accretion. Using observations of galaxy stellar mass functions (SMFs) out to z ∼ 4, the conditional SMF at z ∼ 0.1 obtained from Sloan Digital Sky Survey galaxy group catalogs, and the two-point correlation function (2PCF) of galaxies at z ∼ 0.1 as a function of stellar mass, we constrain the relation between galaxies and dark matter halos over the entire cosmic history from z ∼ 4 to the present. This relation is then used to predict the median assembly histories of different stellar mass components within dark matter halos (central galaxies, satellite galaxies, and halo stars). We also make predictions for the 2PCFs of high- z galaxies as function of stellar mass. Our main findings are the following: (1) Our model reasonably fits all data within the observational uncertainties, indicating that the ΛCDM concordance cosmology is consistent with a wide variety of data regarding the galaxy population across cosmic time. (2) At low- z , the stellar mass of central galaxies increases with halo mass as M 0.3 and M ≳ 4.0 at the massive and low-mass ends, respectively. The ratio M *, c / M reveals a maximum of ∼0.03 at a halo mass M ∼ 10 11.8 h −1 M ☉ , much lower than the universal baryon fraction (∼0.17). At higher redshifts the maximum in M *, c / M remains close to ∼0.03, but shifts to higher halo mass. (3) The inferred timescale for the disruption of satellite galaxies is about the same as the dynamical friction timescale of their subhalos. (4) The stellar mass assembly history of central galaxies is completely decoupled from the assembly history of its host halo; the ratio M *, c / M initially increases rapidly with time until the halo mass reaches ∼10 12 h −1 M ☉ , at which point M *, c / M ∼ 0.03. Once M ≳ 10 12 h −1 M ☉ , there is little growth in M *, c , causing the ratio M *, c / M to decline. In Milky Way (MW)-sized halos more than half of the central stellar mass is assembled at z ≲ 0.5. (5) In low-mass halos, the accretion of satellite galaxies contributes little to the formation of their central galaxies, indicating that most of their stars must have formed in situ. In massive halos more than half of the stellar mass of the central galaxy has to be formed in situ, and the accretion of satellites can only become significant at z ≲ 2. (6) The total mass in halo stars is more than twice that of the central galaxy in massive halos, but less than 10% of M *, c in MW-sized halos. (7) The 2PCFs of galaxies on small scales hold important information regarding the evolution of satellite galaxies, which at high- z is predicted to be much steeper than at low- z , especially for more massive galaxies. We discuss various implications of our findings regarding the formation and evolution of galaxies in a ΛCDM cosmology.",
+      "url": "https://openalex.org/W2073501758",
+      "_adapter": "openalex",
+      "authors": [
+        "Xiaohu Yang",
+        "Houjun J. Mo",
+        "Frank C. van den Bosch",
+        "Youcai Zhang",
+        "Jiaxin Han"
+      ],
+      "venue": "The Astrophysical Journal",
+      "publication_date": "2012",
+      "doi": "10.1088/0004-637x/752/1/41",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter halos",
+        "galaxy assembly history",
+        "satellite galaxy disruption",
+        "stellar mass function",
+        "two-point correlation function",
+        "subhalo abundance matching",
+        "halo occupation distribution",
+        "dynamical friction",
+        "high-redshift galaxies",
+        "halo stars",
+        "galaxy groups",
+        "galaxy clusters",
+        "galaxy evolution",
+        "cosmological evolution",
+        "baryon fraction",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dynamical insight into dark matter haloes",
+      "snippet": "We investigate, using the spherical Jeans equation, self-gravitating dynamical equilibria satisfying a relation ρ/σ3r∝r−α, which holds for simulated dark matter haloes over their whole resolved radial range. Considering first the case of velocity isotropy, we find that this problem has only one solution for which the density profile is not truncated or otherwise unrealistic. This solution occurs only for a critical value of , which is consistent with the empirical value of 1.9 ± 0.05. We extend our analysis in two ways: first, we introduce a parameter ε to allow for a more general relation ρ/σ",
+      "full_text": "We investigate, using the spherical Jeans equation, self-gravitating dynamical equilibria satisfying a relation ρ/σ3r∝r−α, which holds for simulated dark matter haloes over their whole resolved radial range. Considering first the case of velocity isotropy, we find that this problem has only one solution for which the density profile is not truncated or otherwise unrealistic. This solution occurs only for a critical value of , which is consistent with the empirical value of 1.9 ± 0.05. We extend our analysis in two ways: first, we introduce a parameter ε to allow for a more general relation ρ/σεr∝r−α; and secondly, we consider velocity anisotropy parametrized by Binney's β(r) = 1 −σ2θ/σ2r. If we assume β to be linearly related to the logarithmic density slope γ(r) =−(d ln ρ/d ln r), which is in agreement with simulations, the problem remains analytically tractable and is equivalent to the simpler isotropic case: there exists only one physical solution, which occurs at a critical a value. Remarkably, this value of α, and the density and velocity-dispersion profiles, depend only on ε and the value β0=β(r= 0), but not on the value β∞=β(r→∞) (or, equivalently, the slope dβ/dγ of the adopted linear β-γ relation). For ε= 3, αcrit= 35/18 − 2β0/9 and the resulting density profile is fully analytic (as are the velocity dispersion and circular speed) with an inner cusp and a very smooth transition to a steeper outer power-law asymptote. These models are in excellent agreement with the density, velocity-dispersion and anisotropy profiles of simulated dark matter haloes over their full resolved radial range. If ε= 3 is a universal constant, some scatter in β0≈ 0 may account for some diversity in the density profiles, provided a relation always holds.",
+      "url": "https://openalex.org/W2157048646",
+      "_adapter": "openalex",
+      "authors": [
+        "Walter Dehnen",
+        "Dean E. McLaughlin"
+      ],
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "publication_date": "2005",
+      "doi": "10.1111/j.1365-2966.2005.09510.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter halos",
+        "velocity anisotropy",
+        "density profile",
+        "velocity dispersion profiles",
+        "power-law density profile",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Stellar, planetary, and galactic studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fuzzy Dark Matter and Dark Matter Halo Cores",
+      "snippet": "Whereas cold dark matter (CDM) simulations predict central dark matter cusps with densities that diverge as ρ(r) ∼ 1/r, observations often indicate constant-density cores with finite central densities ρ 0 and a flat density distribution within a core radius r 0. This paper investigates whether this core–cusp problem can be solved by fuzzy dark matter (FDM), a hypothetical particle with a mass of the order of m ≈ 10−22 eV and a corresponding de Broglie wavelength on astrophysical scales. We show that galaxies with CDM halo virial masses M vir ≤ 1011 M ⊙ follow two core-scaling relations. In add",
+      "full_text": "Whereas cold dark matter (CDM) simulations predict central dark matter cusps with densities that diverge as ρ(r) ∼ 1/r, observations often indicate constant-density cores with finite central densities ρ 0 and a flat density distribution within a core radius r 0. This paper investigates whether this core–cusp problem can be solved by fuzzy dark matter (FDM), a hypothetical particle with a mass of the order of m ≈ 10−22 eV and a corresponding de Broglie wavelength on astrophysical scales. We show that galaxies with CDM halo virial masses M vir ≤ 1011 M ⊙ follow two core-scaling relations. In addition to the well-known universal core column density Σ0 ≡ ρ 0 × r 0 = 75 pc−2, core radii increase with virial masses as r 0 ∼ with γ of order unity. Using the simulations by Schive et al. we demonstrate that FDM can explain the r 0–M vir scaling relation if the virial masses of the observed galaxy sample scale with the formation redshift z as M vir ∼ (1 + z)−0.4. The observed constant Σ0 is however in complete disagreement with FDM cores which are characterized by a steep dependence Σ0 ∼ r, independent of z. More high-resolution simulations are now required to confirm the simulations of Schive et al. and explore the transition region between the soliton core and the surrounding halo. If these results hold, FDM can be ruled out as the origin of observed dark matter cores and other physical processes are required to account for their formation.",
+      "url": "https://openalex.org/W3036976380",
+      "_adapter": "openalex",
+      "authors": [
+        "Andreas M. Burkert"
+      ],
+      "venue": "The Astrophysical Journal",
+      "publication_date": "2020",
+      "doi": "10.3847/1538-4357/abb242",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fuzzy dark matter",
+        "core-cusp problem",
+        "soliton cores",
+        "dark matter halos",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Structure of Dark Matter Halos in Hierarchical Clustering Theories",
+      "snippet": "During hierarchical clustering, smaller masses generally collapse earlier than larger masses and so are denser on the average. The core of a small-mass halo could be dense enough to resist disruption and survive undigested when it is incorporated into a larger object. We explore the possibility that a nested sequence of undigested cores in the center of the halo that have survived the hierarchical, inhomogeneous collapse to form larger and larger objects determines the halo structure in the inner regions. For a flat universe with P ( k ) ∝ k n , scaling arguments then suggest that the core den",
+      "full_text": "During hierarchical clustering, smaller masses generally collapse earlier than larger masses and so are denser on the average. The core of a small-mass halo could be dense enough to resist disruption and survive undigested when it is incorporated into a larger object. We explore the possibility that a nested sequence of undigested cores in the center of the halo that have survived the hierarchical, inhomogeneous collapse to form larger and larger objects determines the halo structure in the inner regions. For a flat universe with P ( k ) ∝ k n , scaling arguments then suggest that the core density profile is ρ ∝ r -α , with α = (9 + 3 n )/(5 + n ). For any n < 1, the signature of undigested cores is a core density profile shallower than ρ ∝ 1/ r 2 and dependent on the power spectrum. For typical objects formed from a cold dark matter (CDM)-like power spectrum, the effective value of n is close to -2, and thus α could typically be near 1, the Navarro, Frenk, & White (NFW) value. Velocity dispersions should also decrease with decreasing radius within the core. However, whether such behavior holds depends on detailed dynamics. We first examine the dynamics using a fluid approach to the self-similar collapse solutions for the dark matter phase-space density, including the effect of velocity dispersions. We highlight the importance of tangential velocity dispersions to obtain density profiles shallower than 1/ r 2 in the core regions. If tangential velocity dispersions in the core are constrained to be less than the radial dispersion, a cuspy core density profile shallower than 1/ r cannot hold in self-similar collapse. We then look at the profiles of the outer halos in low-density cosmological models in which the total halo mass is convergent. We find a limiting r -4 outer profile for the open case and a limiting outer profile for the Λ-dominated case, which approaches the form [1 - ( r / λ ) -3 ] 1/2 , where 3 is the logarithmic slope of the initial density profile. Finally, we analyze a suite of dark halo density and velocity dispersion profiles obtained in cosmological N -body simulations of models with n = 0, -1, and -2. The core-density profiles show considerable scatter in their properties, but nevertheless do appear to reflect a memory of the initial power spectrum, with steeper initial spectra producing flatter core profiles. These results apply as well for low-density cosmological models (Ω matter = 0.2-0.3), since high-density cores were formed early, where Ω matter ≈ 1.",
+      "url": "https://openalex.org/W1969264865",
+      "_adapter": "openalex",
+      "authors": [
+        "Kandaswamy Subramanian",
+        "Renyue Cen",
+        "Jeremiah P. Ostriker"
+      ],
+      "venue": "The Astrophysical Journal",
+      "publication_date": "2000",
+      "doi": "10.1086/309152",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter halos",
+        "hierarchical clustering",
+        "Navarro-Frenk-White profile",
+        "velocity dispersion profiles",
+        "self-similar collapse",
+        "power spectrum",
+        "cold dark matter",
+        "halo structure",
+        "N-body simulations",
+        "phase space density",
+        "open universe",
+        "flat universe",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Properties of Dark Matter Halos",
+      "snippet": "We discuss the universal relation between density and size of observed dark matter halos that was recently shown to hold on a wide range of scales, from dwarf galaxies to galaxy clusters. Predictions of cold dark matter (ΛCDM) N-body simulations are consistent with this relation. We demonstrate that this property of ΛCDM can be understood analytically in the secondary infall model. Qualitative understanding given by this model provides a new way to predict which deviations from ΛCDM or large-scale modifications of gravity can affect universal behavior and, therefore, to constrain them observat",
+      "full_text": "We discuss the universal relation between density and size of observed dark matter halos that was recently shown to hold on a wide range of scales, from dwarf galaxies to galaxy clusters. Predictions of cold dark matter (ΛCDM) N-body simulations are consistent with this relation. We demonstrate that this property of ΛCDM can be understood analytically in the secondary infall model. Qualitative understanding given by this model provides a new way to predict which deviations from ΛCDM or large-scale modifications of gravity can affect universal behavior and, therefore, to constrain them observationally.",
+      "url": "https://openalex.org/W2039984306",
+      "_adapter": "openalex",
+      "authors": [
+        "Alexey Boyarsky",
+        "Andrii Neronov",
+        "Oleg Ruchayskiy",
+        "Igor I. Tkachev"
+      ],
+      "venue": "Physical Review Letters",
+      "publication_date": "2010",
+      "doi": "10.1103/physrevlett.104.191301",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter halos",
+        "universal scaling relations",
+        "cold dark matter",
+        "dwarf galaxies",
+        "galaxy clusters",
+        "modified gravity",
+        "N-body simulations",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Collisional baryonic dark matter haloes",
+      "snippet": "If dark haloes are composed of dense gas clouds, as has recently been inferred, then collisions between clouds lead to galaxy evolution. Collisions introduce a core in an initially singular dark matter distribution, and can thus help to reconcile scale-free initial conditions — such as are found in simulations — with observed haloes, which have cores. A pseudo-Tully—Fisher relation, between halo circular speed and visible mass (not luminosity), emerges naturally from the model: Mvis∝V7/2. Published data conform astonishingly well to this theoretical prediction. For our sample of galaxies, the ",
+      "full_text": "If dark haloes are composed of dense gas clouds, as has recently been inferred, then collisions between clouds lead to galaxy evolution. Collisions introduce a core in an initially singular dark matter distribution, and can thus help to reconcile scale-free initial conditions — such as are found in simulations — with observed haloes, which have cores. A pseudo-Tully—Fisher relation, between halo circular speed and visible mass (not luminosity), emerges naturally from the model: Mvis∝V7/2. Published data conform astonishingly well to this theoretical prediction. For our sample of galaxies, the mass—velocity relationship has much less scatter than the Tully—Fisher relation, and holds as well for dwarf galaxies (where diffuse gas makes a sizeable contribution to the total visible mass) as it does for giants. It seems very likely that this visible-mass/velocity relationship is the underlying physical basis for the Tully—Fisher relation, and this discovery in turn suggests that the dark matter is both baryonic and collisional.",
+      "url": "https://openalex.org/W2136545837",
+      "_adapter": "openalex",
+      "authors": [
+        "Mark A. Walker"
+      ],
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "publication_date": "1999",
+      "doi": "10.1046/j.1365-8711.1999.02814.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "baryonic dark matter",
+        "dark matter halos",
+        "halo cores",
+        "dense gas clouds",
+        "galaxy mergers",
+        "galaxy evolution",
+        "Tully-Fisher relation",
+        "mass-velocity relation",
+        "dwarf galaxies",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The growth and structure of dark matter haloes",
+      "snippet": "In this paper, we analyse in detail the mass-accretion histories and structural properties of dark haloes in high-resolution N-body simulations. We model the density distribution in individual haloes using the Navarro—Frenk—White (NFW) profile. For a given halo, there is a tight correlation between its inner-scale radius rs and the mass within it, Ms, for all its main progenitors. Using this correlation, one can predict quite well the structural properties of a dark halo at any time in its history from its mass-accretion history, implying that the structure properties and the mass-accretion hi",
+      "full_text": "In this paper, we analyse in detail the mass-accretion histories and structural properties of dark haloes in high-resolution N-body simulations. We model the density distribution in individual haloes using the Navarro—Frenk—White (NFW) profile. For a given halo, there is a tight correlation between its inner-scale radius rs and the mass within it, Ms, for all its main progenitors. Using this correlation, one can predict quite well the structural properties of a dark halo at any time in its history from its mass-accretion history, implying that the structure properties and the mass-accretion history are closely correlated. The predicted growing rate of concentration c with time tends to increase with decreasing mass-accretion rate. The build-up of dark haloes in cold dark matter (CDM) models generally consists of an early phase of fast accretion (where the halo mass Mh increases with time much faster than the expansion rate of the Universe) and a late phase of slow accretion (where Mh increases with time approximately as the expansion rate). These two phases are separated at a time when c ∼ 4 and the typical binding energy of the halo is approximately equal to that of a singular isothermal sphere with the same circular velocity. Haloes in the two accretion phases show systematically different properties, for example, the circular velocity vh increases rapidly with time in the fast accretion phase but remains almost constant in the slow accretion phase, the inner properties of a halo, such as rs and Ms increase rapidly with time in the fast accretion phase but change only slowly in the slow accretion phase, the inner circular velocity vs is approximately equal to vh in the fast accretion phase but is larger in the slow accretion phase. The potential well associated with a halo is built up mainly in the fast accretion phase, while a large amount of mass can be accreted in the slow accretion phase without changing the potential well significantly. We discuss our results in connection with the formation of dark haloes and galaxies in hierarchical models.",
+      "url": "https://openalex.org/W2148882585",
+      "_adapter": "openalex",
+      "authors": [
+        "Dong Zhao",
+        "Houjun J. Mo",
+        "Y. P. Jing",
+        "Gerhard Börner"
+      ],
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "publication_date": "2003",
+      "doi": "10.1046/j.1365-8711.2003.06135.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter halos",
+        "halo structure",
+        "mass accretion history",
+        "Navarro-Frenk-White profile",
+        "halo concentration",
+        "cold dark matter",
+        "circular velocity",
+        "binding energy",
+        "potential well",
+        "hierarchical structure formation",
+        "galaxy formation",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SHAPES OF DARK MATTER HALOS",
+      "snippet": "SHAPES OF DARK MATTER HALOS",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789812778017_0018",
+      "_adapter": "crossref",
+      "authors": [
+        "J. S. Bullock"
+      ],
+      "venue": "The Shapes of Galaxies and Their Dark Halos",
+      "publication_date": "2002",
+      "doi": "10.1142/9789812778017_0018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wakes in Dark Matter Halos",
+      "snippet": "Wakes in Dark Matter Halos",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/3-540-26373-x_5",
+      "_adapter": "crossref",
+      "authors": [
+        "Burkhard Fuchs"
+      ],
+      "venue": "Dark Matter in Astro- and Particle Physics",
+      "publication_date": "2006",
+      "doi": "10.1007/3-540-26373-x_5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MEASURING THE FLATTENING OF DARK MATTER HALOS",
+      "snippet": "MEASURING THE FLATTENING OF DARK MATTER HALOS",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789812778017_0002",
+      "_adapter": "crossref",
+      "authors": [
+        "Priyamvada Natarajan"
+      ],
+      "venue": "The Shapes of Galaxies and Their Dark Halos",
+      "publication_date": "2002",
+      "doi": "10.1142/9789812778017_0002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark halos",
+      "snippet": "Dark halos",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/0-387-27618-1_4",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Springer Praxis Books",
+      "publication_date": "2006",
+      "doi": "10.1007/0-387-27618-1_4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Phase-space Density Distribution of Dark Matter Halos",
+      "snippet": "The Phase-space Density Distribution of Dark Matter Halos",
+      "full_text": null,
+      "url": "https://doi.org/10.22323/1.014.0020",
+      "_adapter": "crossref",
+      "authors": [
+        "Liliya L. R. Williams",
+        "Crystal Austin",
+        "Eric Barnes",
+        "Arif Babul",
+        "Julianne Dalcanton"
+      ],
+      "venue": "Proceedings of Baryons in Dark Matter Halos — PoS(BDMH2004)",
+      "publication_date": "2004",
+      "doi": "10.22323/1.014.0020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cold Dark Matter: Galactic Halos",
+      "snippet": "Cold Dark Matter: Galactic Halos",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-4772-6_52",
+      "_adapter": "crossref",
+      "authors": [
+        "C. S. Frenk"
+      ],
+      "venue": "Dark Matter in the Universe",
+      "publication_date": "1987",
+      "doi": "10.1007/978-94-009-4772-6_52",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark molecular hydrogen",
+      "snippet": "Dark molecular hydrogen",
+      "full_text": null,
+      "url": "https://doi.org/10.22323/1.014.0087",
+      "_adapter": "crossref",
+      "authors": [
+        "D. Pfenniger"
+      ],
+      "venue": "Proceedings of Baryons in Dark Matter Halos — PoS(BDMH2004)",
+      "publication_date": "2004",
+      "doi": "10.22323/1.014.0087",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Baryonic Dark Matter in the Milky Way",
+      "snippet": "Baryonic Dark Matter in the Milky Way",
+      "full_text": null,
+      "url": "https://doi.org/10.22323/1.014.0018",
+      "_adapter": "crossref",
+      "authors": [
+        "Peter Kalberla"
+      ],
+      "venue": "Proceedings of Baryons in Dark Matter Halos — PoS(BDMH2004)",
+      "publication_date": "2004",
+      "doi": "10.22323/1.014.0018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gravitational, lensing, and stability properties of Bose-Einstein condensate dark matter halos",
+      "snippet": "The possibility that dark matter, whose existence is inferred from the study of the galactic rotation curves, and from the mass deficit in galaxy clusters, can be in a form of a Bose-Einstein Condensate, has been extensively investigated lately. In the present work, we consider a detailed analysis of the astrophysical properties of the Bose-Einstein Condensate dark matter halos that could provide clear observational signatures that help discriminate between different dark matter models. In the Bose-Einstein condensation model dark matter can be described as a non-relativistic, gravitationally ",
+      "full_text": "The possibility that dark matter, whose existence is inferred from the study of the galactic rotation curves, and from the mass deficit in galaxy clusters, can be in a form of a Bose-Einstein Condensate, has been extensively investigated lately. In the present work, we consider a detailed analysis of the astrophysical properties of the Bose-Einstein Condensate dark matter halos that could provide clear observational signatures that help discriminate between different dark matter models. In the Bose-Einstein condensation model dark matter can be described as a non-relativistic, gravitationally confined Newtonian gas, whose density and pressure are related by a polytropic equation of state with index $n=1$. The mass and gravitational properties of the condensate halos are obtained in a systematic form, including the mean logarithmic slopes of the density and of the tangential velocity. The lensing properties of the condensate dark matter are investigated in detail. In particular, a general analytical formula for the surface density, an important quantity that defines the lensing properties of a dark matter halos, is obtained in the form of series expansions. This enables arbitrary-precision calculations of the surface mass density, deflection angle, deflection potential, and of the magnification factor, thus giving the possibility of the comparison of the predicted lensing properties of the condensate dark matter halos with observations. The stability properties of the condensate halos are also investigated by using the scalar and the tensor virial theorems, respectively, and the virial perturbation equation for condensate dark matter halos is derived.",
+      "url": "https://arxiv.org/abs/1505.00944v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tiberiu Harko",
+        "Francisco S. N. Lobo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-05-05",
+      "doi": "10.1103/PhysRevD.92.043011",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1505.00944v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Galaxy Galaxy Lensing as a Probe of Galaxy Dark Matter Halos",
+      "snippet": "Gravitational lensing has now become a popular tool to measure the mass distribution of structures in the Universe on various scales. Here we focus on the study of galaxy's scale dark matter halos with galaxy-galaxy lensing techniques: observing the shapes of distant background galaxies which have been lensed by foreground galaxies allows us to map the mass distribution of the foreground galaxies. The lensing effect is small compared to the intrinsic ellipticity distribution of galaxies, thus a statistical approach is needed to derive some constraints on an average lens population. An advantag",
+      "full_text": "Gravitational lensing has now become a popular tool to measure the mass distribution of structures in the Universe on various scales. Here we focus on the study of galaxy's scale dark matter halos with galaxy-galaxy lensing techniques: observing the shapes of distant background galaxies which have been lensed by foreground galaxies allows us to map the mass distribution of the foreground galaxies. The lensing effect is small compared to the intrinsic ellipticity distribution of galaxies, thus a statistical approach is needed to derive some constraints on an average lens population. An advantage of this method is that it provides a probe of the gravitational potential of the halos of galaxies out to very large radii, where few classical methods are viable, since dynamical and hydrodynamical tracers of the potential cannot be found at this radii. We will begin by reviewing the detections of galaxy-galaxy lensing obtained so far. Next we will present a maximum likelihood analysis of simulated data we performed to evaluate the accuracy and robustness of constraints that can be obtained on galaxy halo properties. Then we will apply this method to study the properties of galaxies which stand in massive cluster lenses at z~0.2. The main result of this work is to find dark matter halos of cluster galaxies to be significantly more compact compared to dark matter halos around field galaxies of equivalent luminosity, in agreement with early galaxy-galaxy lensing studies and with theoretical expectations, in particular with the tidal stripping scenario. We thus provide a strong confirmation of tidal truncation from a homogeneous sample of galaxy clusters. Moreover, it is the first time that cluster galaxies are probed successfully using galaxy-galaxy lensing techniques from ground based data.",
+      "url": "https://arxiv.org/abs/astro-ph/0606447v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Limousin",
+        "J-P. Kneib",
+        "P. Natarajan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-06-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0606447v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Evolution of dark-matter haloes in a variety of dark-energy cosmologies",
+      "snippet": "High-resolution, numerical simulations of 17 cluster-sized dark-matter haloes in eight different cosmologies with and without dynamical dark energy confirm the picture that core halo densities are imprinted early during their formation by the mean cosmological density. Quite independent of cosmology, halo concentrations have a log-normal distribution with a scatter of ~0.2 about the mean. We propose a simple scaling relation for halo concentrations in dark-energy cosmologies.",
+      "full_text": "High-resolution, numerical simulations of 17 cluster-sized dark-matter haloes in eight different cosmologies with and without dynamical dark energy confirm the picture that core halo densities are imprinted early during their formation by the mean cosmological density. Quite independent of cosmology, halo concentrations have a log-normal distribution with a scatter of ~0.2 about the mean. We propose a simple scaling relation for halo concentrations in dark-energy cosmologies.",
+      "url": "https://arxiv.org/abs/astro-ph/0404489v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Bartelmann",
+        "K. Dolag",
+        "F. Perrotta",
+        "C. Baccigalupi",
+        "L. Moscardini",
+        "M. Meneghetti",
+        "G. Tormen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-04-26",
+      "doi": "10.1016/j.newar.2005.01.014",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0404489v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the structure and nature of dark matter halos",
+      "snippet": "The structure of dark matter halos as predicted from cosmological models is discussed and compared with observed rotation curves of dark matter-dominated dwarf galaxies. The theoretical models predict that dark matter halos represent a one-parameter family with a universal density profile. Observations of dark matter-dominated rotation curves indeed confirm the universal structure of dark halos. They are even in excellent agreement with the expected mass-radius scaling relations for the currently favoured cosmological model (standard cold dark matter with Omega_0=0.25 and Omega_{Lambda}=0.75).",
+      "full_text": "The structure of dark matter halos as predicted from cosmological models is discussed and compared with observed rotation curves of dark matter-dominated dwarf galaxies. The theoretical models predict that dark matter halos represent a one-parameter family with a universal density profile. Observations of dark matter-dominated rotation curves indeed confirm the universal structure of dark halos. They are even in excellent agreement with the expected mass-radius scaling relations for the currently favoured cosmological model (standard cold dark matter with Omega_0=0.25 and Omega_{Lambda}=0.75). The rotation profiles however disagree with the predicted dark matter density distributions. Secular processes which might affect the inner halo structure do not seem to provide a good solution to this problem. We discuss, as an alternative, the possibility that dark halos consist of two separate components, a dark baryonic and a dark non-baryonic component.",
+      "url": "https://arxiv.org/abs/astro-ph/9904159v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andreas Burkert",
+        "Joseph Silk"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1999-04-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/9904159v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Constraints on field galaxy halos from weak lensing and satellite dynamics",
+      "snippet": "Here I summarize constraints on the nature of the dark matter halos of field galaxies that have been obtained from the most recent investigations of (i) weak galaxy‐galaxy lensing and (ii) the dynamics of satellite galaxies in orbit about large host galaxies. Both of these techniques are statistical in their nature (i.e., large samples of galaxies are required to obtain a “signal”), but since they have inherently different selection biases and systematic errors, they are quite complementary to each other. Results of work over the last several years on weak lensing and satellite dynamics is rev",
+      "full_text": "Here I summarize constraints on the nature of the dark matter halos of field galaxies that have been obtained from the most recent investigations of (i) weak galaxy‐galaxy lensing and (ii) the dynamics of satellite galaxies in orbit about large host galaxies. Both of these techniques are statistical in their nature (i.e., large samples of galaxies are required to obtain a “signal”), but since they have inherently different selection biases and systematic errors, they are quite complementary to each other. Results of work over the last several years on weak lensing and satellite dynamics is revealing a remarkably consistent picture regarding the dark matter halos of bright field galaxies (L ≳ L*). The halos extend to large physical radii (≳ 150 h−1 kpc) and are flattened in projection on the sky, there is a marked difference in the depths of the potential wells of early‐type galaxies and late‐type galaxies, and the velocity dispersion profiles of the halos, σ v(rp), decrease at large projected radii. All of these are expected to hold true in a cold dark matter universe and, while neither technique can address the possible small‐scale (≲ 5 h−1 kpc) conflicts between cold dark matter and observed galaxies, on scales ≳ 50 h−1 kpc both techniques yield results that are consistent with each other, and with the predictions of cold dark matter.",
+      "url": "https://arxiv.org/abs/astro-ph/0411244",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Brainerd, Tereasa G."
+      ],
+      "venue": "AIP Conf.Proc.",
+      "publication_date": "2004",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "664143",
+      "citation_count": 7,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ward identities and consistency relations for the large scale structure with multiple species",
+      "snippet": "We present fully nonlinear consistency relations for the squeezed bispectrum ofLarge Scale Structure. These relations hold when the matter component of the Universe is composed of one or more species, and generalize those obtained in [1,2] in the single species case. The multi-species relations apply to the standard dark matter + baryons scenario, as well as to the case in which some of the fields are auxiliary quantities describing a particular population, such as dark matter halos or a specific galaxy class.If a large scale velocity bias exists between the different populations new terms app",
+      "full_text": "We present fully nonlinear consistency relations for the squeezed bispectrum ofLarge Scale Structure. These relations hold when the matter component of the Universe is composed of one or more species, and generalize those obtained in [1,2] in the single species case. The multi-species relations apply to the standard dark matter + baryons scenario, as well as to the case in which some of the fields are auxiliary quantities describing a particular population, such as dark matter halos or a specific galaxy class.If a large scale velocity bias exists between the different populations new terms appear in the consistency relations with respect to the single species case. As an illustration, we discuss two physical cases in which such a velocity bias can exist: (1) a new long range scalar force in the dark matter sector (resulting in a violation of the equivalence principle in the dark matter-baryon system), and (2) the distribution of dark matter halos relative to that of the underlying dark matter field.",
+      "url": "https://arxiv.org/abs/1310.7915",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Peloso, Marco",
+        "Pietroni, Massimo"
+      ],
+      "venue": "JCAP",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "1262500",
+      "citation_count": 61,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Multistream Radial Structures of Cold Dark Matter Halos",
+      "snippet": "Virialized halos of cold dark matter generically exhibit multistream structures of accreted dark matter within an outermost radial caustic known as the splashback radius. By tracking the particle trajectories that accrete onto the halos in cosmological N-body simulations, we count their number of apocenter passages (p) and use them to characterize the multistream structure of dark matter particles. We find that the radial density profile for each stream, classified by the number of apocenter passages, exhibits universal features and can be described by a double power-law function comprising sh",
+      "full_text": "Virialized halos of cold dark matter generically exhibit multistream structures of accreted dark matter within an outermost radial caustic known as the splashback radius. By tracking the particle trajectories that accrete onto the halos in cosmological N-body simulations, we count their number of apocenter passages (p) and use them to characterize the multistream structure of dark matter particles. We find that the radial density profile for each stream, classified by the number of apocenter passages, exhibits universal features and can be described by a double power-law function comprising shallow inner slopes and steep outer slopes of indices of −1 and −8, respectively. Surprisingly, these properties hold over a wide range of halo masses. The double power-law feature is persistent when dividing the sample by concentration or accretion rate. The dependence of the characteristic scale and amplitude of the profile on p cannot be replicated by known self-similar solutions, requiring consideration of complexities such as the distribution of angular momentum or mergers.",
+      "url": "https://arxiv.org/abs/2302.01531",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Enomoto, Yohsuke",
+        "Nishimichi, Takahiro",
+        "Taruya, Atsushi"
+      ],
+      "venue": "Astrophys.J.Lett.",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2629500",
+      "citation_count": 6,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Probing the Early Universe Using Dark Matter Minihalos",
+      "snippet": "Through their observable properties, the first and smallest dark matter halos represent a rare probe of subkiloparsec-scale variations in the density of the early Universe. These density variations could hold clues to the nature of inflation, the postinflationary cosmic history, and the identity of dark matter. However, the dynamical complexity of these minihalos hinders their usage as cosmological probes. A theoretical understanding of the minihalo-cosmology connection demands numerical simulation, but minihalos are too small and dense to simulate up to the present day in full cosmological co",
+      "full_text": "Through their observable properties, the first and smallest dark matter halos represent a rare probe of subkiloparsec-scale variations in the density of the early Universe. These density variations could hold clues to the nature of inflation, the postinflationary cosmic history, and the identity of dark matter. However, the dynamical complexity of these minihalos hinders their usage as cosmological probes. A theoretical understanding of the minihalo-cosmology connection demands numerical simulation, but minihalos are too small and dense to simulate up to the present day in full cosmological context. This dissertation meets this challenge by using controlled numerical simulations to develop (semi)analytic models of dark matter structure. These models describe the formation of the first halos and their subsequent evolution as they accrete onto larger systems, both through tidal forces and encounters with other objects. I also explore two observational applications of the minihalo-cosmology connection: breaking a degeneracy between the properties of thermal-relic dark matter and the postinflationary history, and probing inflation's late stages via the small-scale primordial power spectrum.",
+      "url": "https://inspirehep.net/literature/1805197",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Delos, M. Sten"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "1805197",
+      "citation_count": 1,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal properties of Dark Matter halos",
+      "snippet": "We discuss the universal relation between density and size of observed Dark Matter halos that was recently shown to hold on a wide range of scales, from dwarf galaxies to galaxy clusters. Predictions of LambdaCDM N-body simulations are consistent with this relation. We demonstrate that this property of LambdaCDM can be understood analytically in the secondary infall model. Qualitative understanding given by this model provides a new way to predict which deviations from LambdaCDM or large-scale modifications of gravity can affect universal behavior and, therefore, to constrain them observationa",
+      "full_text": "We discuss the universal relation between density and size of observed Dark Matter halos that was recently shown to hold on a wide range of scales, from dwarf galaxies to galaxy clusters. Predictions of LambdaCDM N-body simulations are consistent with this relation. We demonstrate that this property of LambdaCDM can be understood analytically in the secondary infall model. Qualitative understanding given by this model provides a new way to predict which deviations from LambdaCDM or large-scale modifications of gravity can affect universal behavior and, therefore, to constrain them observationally.",
+      "url": "https://arxiv.org/abs/0911.3396",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Boyarsky, A.",
+        "Neronov, A.",
+        "Ruchayskiy, O.",
+        "Tkachev, I."
+      ],
+      "venue": "Phys.Rev.Lett.",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "837209",
+      "citation_count": 47,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cores of dark matter halos correlate with disk scale lengths",
+      "snippet": "We investigate in detail the mass distribution obtained by means of high resolution rotation curves of 25 galaxies of different morphological types. The dark matter contribution to the circular rotation velocity is well-described by resorting to a dark component whose density shows an inner core, i.e. a central constant density region. We find a very strong correlation between the core radius size $R_C$ and the stellar exponential scale length $R_D$: $R_C \\simeq 13 (\\frac {R_D} {5 {\\rm kpc}})^{1.05} {\\rm kpc} $, and between $R_C$ and the galaxy dynamical mass at this distance, $M_{dyn}(R_C)$. ",
+      "full_text": "We investigate in detail the mass distribution obtained by means of high resolution rotation curves of 25 galaxies of different morphological types. The dark matter contribution to the circular rotation velocity is well-described by resorting to a dark component whose density shows an inner core, i.e. a central constant density region. We find a very strong correlation between the core radius size $R_C$ and the stellar exponential scale length $R_D$: $R_C \\simeq 13 (\\frac {R_D} {5 {\\rm kpc}})^{1.05} {\\rm kpc} $, and between $R_C$ and the galaxy dynamical mass at this distance, $M_{dyn}(R_C)$. These relationships would not be expected if the core radii were the product of an incorrect decomposition procedure, or the biased result of wrong or misunderstood observational data. The very strong correlation between the dark and luminous scale lengths found here seems to hold also for different Hubble types and opens new scenarios for the nature of the dark matter in galaxies.",
+      "url": "https://arxiv.org/abs/astro-ph/0403206",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Donato, Fiorenza",
+        "Salucci, Paolo"
+      ],
+      "venue": "Mon.Not.Roy.Astron.Soc.",
+      "publication_date": "2004",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "645900",
+      "citation_count": 93,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The robustness of dark matter density profiles in dissipationless mergers",
+      "snippet": "We present a comprehensive series of dissipationless N-body simulations to investigate the evolution of density distribution in equal-mass mergers between dark matter (DM) halos and multicomponent galaxies. The DM halo models are constructed with various asymptotic power-law indices ranging from steep cusps to core-like profiles and the structural properties of the galaxy models are motivated by the LCDM paradigm of structure formation. The adopted force resolution allows robust density profile estimates in the inner ~1% of the virial radii of the simulated systems. We demonstrate that the cen",
+      "full_text": "We present a comprehensive series of dissipationless N-body simulations to investigate the evolution of density distribution in equal-mass mergers between dark matter (DM) halos and multicomponent galaxies. The DM halo models are constructed with various asymptotic power-law indices ranging from steep cusps to core-like profiles and the structural properties of the galaxy models are motivated by the LCDM paradigm of structure formation. The adopted force resolution allows robust density profile estimates in the inner ~1% of the virial radii of the simulated systems. We demonstrate that the central slopes and overall shapes of the remnant density profiles are virtually identical to those of the initial systems suggesting that the remnants retain a remarkable memory of the density structure of their progenitors, despite the relaxation that accompanies merger activity. We also find that halo concentrations remain approximately constant through hierarchical merging involving identical systems and show that remnants contain significant fractions of their bound mass well beyond their formal virial radii. These conclusions hold for a wide variety of initial asymptotic density slopes, orbital energies, and encounter configurations, including sequences of consecutive merger events, simultaneous mergers of severals ystems, and mergers of halos with embedded cold baryonic components in the form of disks, spheroids, or both. As an immediate consequence, the net effect of gas cooling, which contracts and steepens the inner density profiles of DM halos, should be preserved through a period of dissipationless major merging. Our results imply that the characteristic universal shape of DM density profiles may be set early in the evolution of halos.",
+      "url": "https://arxiv.org/abs/astro-ph/0510583",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Kazantzidis, Stelios",
+        "Zentner, Andrew R.",
+        "Kravtsov, Andrey V."
+      ],
+      "venue": "Astrophys.J.",
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "695679",
+      "citation_count": 87,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Infall regions of galaxy clusters",
+      "snippet": "In hierarchical clustering, galaxy clusters accrete mass through the aggregation of smaller systems. Thus, the velocity field of the infall regions of clusters contains significant random motion superimposed on radial infall. Because the purely spherical infall model does not predict the amplitude of the velocity field correctly, methods estimating the cosmological density parameter Omega_0 based on this model yield unreliable biased results. In fact, the amplitude of the velocity field depends on local dynamics and only very weakly on the global properties of the universe. We use N-body simul",
+      "full_text": "In hierarchical clustering, galaxy clusters accrete mass through the aggregation of smaller systems. Thus, the velocity field of the infall regions of clusters contains significant random motion superimposed on radial infall. Because the purely spherical infall model does not predict the amplitude of the velocity field correctly, methods estimating the cosmological density parameter Omega_0 based on this model yield unreliable biased results. In fact, the amplitude of the velocity field depends on local dynamics and only very weakly on the global properties of the universe. We use N-body simulations of flat and open universes to show that the amplitude of the velocity field of the infall regions of dark matter halos is a direct measure of the escape velocity within these regions. We can use this amplitude to estimate the mass of dark matter halos within a few megaparsecs from the halo center. In this region dynamical equilibrium assumptions do not hold. The method yields a mass estimate with better than 30% accuracy. If galaxies trace the velocity field of the infall regions of clusters reliably, this method provides a straightforward way to estimate the amount of mass surrounding rich galaxy clusters from redshift data alone.",
+      "url": "https://arxiv.org/abs/astro-ph/9701034",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Diaferio, Antonaldo",
+        "Geller, Margaret J."
+      ],
+      "venue": "Astrophys.J.",
+      "publication_date": "1997",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "460622",
+      "citation_count": 241,
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "inspire_hep",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:17+0100",
@@ -1930,5 +3585,67 @@
       "hold"
     ],
     "captured_at": "2026-12-08T06:40:24Z"
+  },
+  "second": {
+    "query": "Dark Matter and Cosmic Phenomena hold",
+    "head": "Dark Matter and Cosmic Phenomena",
+    "source": "term",
+    "facet": [
+      "hold"
+    ],
+    "long_forms": {},
+    "term": "Dark Matter and Cosmic Phenomena",
+    "candidates": [
+      "Cosmology and Gravitation Theories",
+      "Dark Matter and Cosmic Phenomena",
+      "Galaxies: Formation, Evolution, Phenomena",
+      "cosmology",
+      "galaxy rotation curves",
+      "cluster dynamics",
+      "cold dark matter",
+      "dwarf spheroidal galaxies",
+      "modified gravity",
+      "scalar-tensor gravity",
+      "structure formation",
+      "superclusters",
+      "Tully-Fisher relation"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:28:05Z"
+  },
+  "second_production": {
+    "query": "dark matter halos hold",
+    "head": "dark matter halos",
+    "source": "term",
+    "facet": [
+      "hold"
+    ],
+    "long_forms": {},
+    "term": "dark matter halos",
+    "candidates": [
+      "Cosmology and Gravitation Theories",
+      "Galaxies: Formation, Evolution, Phenomena",
+      "Dark Matter and Cosmic Phenomena",
+      "cluster dynamics",
+      "cold dark matter",
+      "cold dark matter comparison",
+      "cosmology",
+      "dark energy",
+      "dark matter halos",
+      "dwarf elliptical galaxies",
+      "dwarf spheroidal galaxies",
+      "dynamical friction",
+      "Fornax cluster",
+      "galaxy dynamics",
+      "galaxy rotation curves",
+      "globular clusters",
+      "modified gravity",
+      "phenomenology (physics)",
+      "scalar-tensor gravity",
+      "Stellar, planetary, and galactic studies",
+      "two-component model"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:28:57Z"
   }
 }

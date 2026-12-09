@@ -48,6 +48,16 @@
       "europe_pmc": "EMPEROR-Reduced trial empagliflozin heart failure",
       "crossref": "EMPEROR-Reduced trial empagliflozin heart failure",
       "arxiv": "EMPEROR-Reduced empagliflozin heart failure"
+    },
+    "second_production": {
+      "pubmed": "Treatment Outcome heart failure",
+      "cdc": "Treatment Outcome heart failure",
+      "clinicaltrials_gov": "Treatment Outcome heart failure",
+      "openfda": "Treatment Outcome heart failure",
+      "openalex": "Treatment Outcome heart failure",
+      "europe_pmc": "Treatment Outcome heart failure",
+      "crossref": "Treatment Outcome heart failure",
+      "arxiv": "Treatment Outcome heart failure"
     }
   },
   "routes": {
@@ -68,6 +78,22 @@
       ]
     },
     "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second_production": {
       "production": [
         "pubmed",
         "nice",
@@ -262,6 +288,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -539,6 +570,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -582,6 +619,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -621,6 +664,12 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -1096,6 +1145,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1120,6 +1174,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -1852,6 +1911,11 @@
           "query": "topic",
           "adapter": "europe_pmc",
           "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2239,6 +2303,1760 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "The risk-treatment paradox in secondary fracture prevention: cardiovascular disease as a barrier to anti-osteoporosis medication initiation after hip fracture.",
+      "snippet": "In this nationwide cohort of 57,887 hip fracture patients, cardiovascular disease-especially heart failure-was strongly associated with lower initiation of AOM, independent of mortality. These findings highlight a persistent risk-treatment paradox in which the frailest patients receive the least secondary fracture prevention. Patients with cardiovascular disease (CVD) are at increased risk of hip fractures, yet their post-fracture management may be complicated by frailty and competing risks. We examined whether specific CVDs are associated with a treatment gap in secondary fracture prevention.",
+      "full_text": "In this nationwide cohort of 57,887 hip fracture patients, cardiovascular disease-especially heart failure-was strongly associated with lower initiation of AOM, independent of mortality. These findings highlight a persistent risk-treatment paradox in which the frailest patients receive the least secondary fracture prevention. Patients with cardiovascular disease (CVD) are at increased risk of hip fractures, yet their post-fracture management may be complicated by frailty and competing risks. We examined whether specific CVDs are associated with a treatment gap in secondary fracture prevention. We used Danish national health registries to identify patients aged ≥65 years with a first-time hip fracture between 2010 and 2020 and no recent anti-osteoporosis medication (AOM) use. Cardiovascular conditions within a 10-year lookback period were grouped into seven CVD categories. The outcome was 12-month AOM initiation, captured through prescriptions and hospital treatment codes. Cumulative incidence functions accounted for death as a competing risk. Of 57,887 patients, 32,441 (56%) had CVD. The 12-month cumulative incidence of AOM initiation was 21.0% (95% CI: 20-21%) among patients without CVD and consistently lower across all CVD groups, ranging from 12.2% (95% CI: 11-13%) in heart failure to 17.3% (95% CI: 17-18%) in hypertension. Although AOM initiation increased over time, the relative treatment gap for patients with CVD persisted. Mortality was highest in the heart-failure group, with a 12-month competing risk of 43.2%. Cardiovascular disease-particularly heart failure-is a substantial barrier to secondary fracture prevention after hip fracture. This persistent risk-treatment paradox leaves the most vulnerable patients without evidence-based bone-protective therapy, with potential consequences for rehabilitation and long-term function. © 2026. The Author(s), under exclusive licence to the International Osteoporosis Foundation and the Bone Health and Osteoporosis Foundation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153008/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Deutch, Mikkel Rodin",
+        "Sundbøll, Jens",
+        "Haaber, Rikke Sommer",
+        "Pedersen, Alma B"
+      ],
+      "venue": "Osteoporosis international : a journal established as result of cooperation between the European Foundation for Osteoporosis and the National Osteoporosis Foundation of the USA",
+      "publication_date": "2026-Dec",
+      "doi": "10.1007/s00198-026-08361-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43153008",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Obesity-Stratified Cardiovascular Outcomes of Glucagon-Like Peptide-1 Receptor Agonists versus Sodium-Glucose Cotransporter-2 Inhibitors in Type 2 Diabetes: A Multicenter Propensity Score-Matched Real-World Study.",
+      "snippet": "Glucagon-like peptide-1 receptor agonists (GLP-1RAs) and sodium-glucose cotransporter-2 inhibitors (SGLT2i) are established cardioprotective therapies for type 2 diabetes mellitus (T2DM), yet direct comparisons across obesity strata remain limited. We compared the cardiovascular and renal outcomes associated with GLP-1RAs and SGLT2i in a large multicenter real-world cohort, including analyses stratified by obesity status. We conducted a retrospective, multicenter, active-comparator, new-user cohort study using the TriNetX Global Collaborative Network, with T2DM diagnoses identified over a 13-y",
+      "full_text": "Glucagon-like peptide-1 receptor agonists (GLP-1RAs) and sodium-glucose cotransporter-2 inhibitors (SGLT2i) are established cardioprotective therapies for type 2 diabetes mellitus (T2DM), yet direct comparisons across obesity strata remain limited. We compared the cardiovascular and renal outcomes associated with GLP-1RAs and SGLT2i in a large multicenter real-world cohort, including analyses stratified by obesity status. We conducted a retrospective, multicenter, active-comparator, new-user cohort study using the TriNetX Global Collaborative Network, with T2DM diagnoses identified over a 13-year period from June 2013 to June 2026. Adults with T2DM initiating either GLP-1RA or SGLT2i therapy were identified and stratified according to obesity status. Patients exposed to both therapeutic classes were excluded. Propensity score matching (1:1) balanced baseline demographics, comorbidities, laboratory parameters, and concomitant medications. The primary outcome was a study-specific composite of major adverse cardiovascular events (MACE), including myocardial infarction, heart failure, and cerebrovascular events such as transient ischemic attack. Secondary outcomes included all-cause mortality, heart failure, atrial fibrillation/flutter, peripheral arterial disease, venous thromboembolism, renal events, and hospitalization, assessed at 1-, 3-, and 5-year follow-up. Among 905,165 eligible patients, 246,472 matched pairs were included in the primary analysis. The mean age was 65.7 and 65.8 years in the GLP-1RA and SGLT2i cohorts respectively, with approximately 48% women in both groups. Compared with SGLT2i, GLP-1RA initiation was associated with lower odds of MACE at 1 year (OR 0.79), 3 years (OR 0.84), and 5 years (OR 0.85). GLP-1RA therapy was additionally associated with lower odds of all-cause mortality, heart failure, atrial fibrillation/flutter, peripheral arterial disease, venous thromboembolism, and renal events throughout follow-up. Obesity-stratified analyses revealed differences in the magnitude of cardiovascular associations, while favourable associations with GLP-1RA initiation were observed in both obese and non-obese patients. In this large multicenter, propensity score-matched cohort, initiation of GLP-1RA therapy was associated with lower observed odds of cardiovascular and renal events compared with SGLT2i across obesity strata. These findings provide contemporary real-world evidence of favourable associations with GLP-1RA therapy, while highlighting differences in their magnitude according to obesity status. © 2026 Singla et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151774/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Singla, Sonaal",
+        "Goyal, Manjeet Kumar",
+        "Sehgal, Tanisha",
+        "Srivastava, Vanshika",
+        "Pradhan, Akshyaya",
+        "Klisic, Aleksandra",
+        "Mohan, Bishav",
+        "Perrone, Marco Alfonso",
+        "Batta, Akash"
+      ],
+      "venue": "Vascular health and risk management",
+      "publication_date": "2026",
+      "doi": "10.2147/VHRM.S648284",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151774",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study",
+        "Comparative Study",
+        "Observational Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Diabetes Mellitus, Type 2",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Retrospective Studies",
+        "Middle Aged",
+        "Male",
+        "Treatment Outcome",
+        "Aged",
+        "Time Factors",
+        "Cardiovascular Diseases",
+        "Incretins",
+        "Risk Assessment",
+        "Obesity",
+        "Diabesity",
+        "Glucagon-Like Peptide-1 Receptor",
+        "Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Will a Hole in the Heart Fill a Hole in Treatment of Patients With Heart Failure?",
+      "snippet": "Will a Hole in the Heart Fill a Hole in Treatment of Patients With Heart Failure?",
+      "full_text": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43147914/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Litwin, Sheldon E",
+        "Zile, Michael R",
+        "Lindenfeld, JoAnn",
+        "Tedford, Ryan J"
+      ],
+      "venue": "Circulation",
+      "publication_date": "2026-Dec",
+      "doi": "10.1161/CIRCULATIONAHA.126.081919",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43147914",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SGLT2 Inhibitors Across Heart Failure Risk in Type 2 Diabetes.",
+      "snippet": "Sodium-glucose cotransporter 2 inhibitors (SGLT2is) are recommended as preventive therapy for selected patients at risk of heart failure (HF). Whether predicted HF risk can help target their use remains uncertain. To assess whether the relative and absolute benefits and harms associated with SGLT2i initiation vary by predicted HF risk. This active-comparator, new-user cohort study used UK Clinical Practice Research Datalink Aurum data linked to hospital and mortality records. Adults with type 2 diabetes and no prior cardiovascular disease who initiated treatment between January 1, 2013, and Ja",
+      "full_text": "Sodium-glucose cotransporter 2 inhibitors (SGLT2is) are recommended as preventive therapy for selected patients at risk of heart failure (HF). Whether predicted HF risk can help target their use remains uncertain. To assess whether the relative and absolute benefits and harms associated with SGLT2i initiation vary by predicted HF risk. This active-comparator, new-user cohort study used UK Clinical Practice Research Datalink Aurum data linked to hospital and mortality records. Adults with type 2 diabetes and no prior cardiovascular disease who initiated treatment between January 1, 2013, and January 1, 2020, were included. Data were analyzed from February 2026 to September 2026. Initiation of SGLT2i vs dipeptidyl peptidase 4 inhibitor (DPP-4i) therapy. The primary outcome was incident HF. Secondary outcomes were myocardial infarction, stroke, and major adverse cardiovascular events (MACEs); safety outcomes were genital infection, diabetic ketoacidosis, and peripheral arterial disease. Intention-to-treat analyses used inverse probability of treatment weighting. Relative associations were estimated as cause-specific hazard ratios (HRs) using weighted Cox models. Absolute risk differences were calculated from weighted Aalen-Johansen estimates of 3-year cumulative incidence, accounting for competing deaths. Wald tests assessed heterogeneity on both scales across 10-year Predicting Risk of Cardiovascular Disease Events-Heart Failure (PREVENT-HF) risk groups: low (<5%), intermediate (5% to <10%), and high (≥10%). The analysis included 107 419 patients (34 499 SGLT2i and 72 920 DPP-4i initiators; mean [SD] age, 58.0 [12.2] years; 60 457 [56.3%] men and 46 962 [43.7%] women; median [IQR] follow-up, 3.2 [1.9-4.8] years). The weighted 3-year cumulative incidence of HF was 2.11% with SGLT2is and 2.86% with DPP-4is. SGLT2i initiation was associated with lower hazards of HF (HR, 0.76; 95% CI, 0.69-0.84), stroke (HR, 0.80; 95% CI, 0.72-0.91), and MACE (HR, 0.84; 95% CI, 0.79-0.90), and higher hazards of genital infection (HR, 1.67; 95% CI, 1.59-1.76) and diabetic ketoacidosis (HR, 1.24; 95% CI, 1.03-1.50). There were no clear associations for myocardial infarction (HR, 1.01; 95% CI, 0.90-1.12) or peripheral arterial disease (HR, 0.90; 95% CI, 0.80-1.01). Heterogeneity in HRs across HF risk groups was observed only for genital infection. Genital infection HRs increased from 1.49 (95% CI, 1.35-1.65) in the low-risk group to 1.61 (95% CI, 1.47-1.76) and 1.88 (95% CI, 1.74-2.03) in the intermediate- and high-risk groups (P for heterogeneity < .001). Absolute risk reductions (ARRs) for HF were greater at higher predicted HF risk (low-risk group ARR, -0.01; 95% CI, -0.31 to 0.29 percentage points [pp]; intermediate-risk group ARR, 0.25; 95% CI, -0.12 to 0.61 pp; high-risk group ARR, 0.96; 95% CI, 0.49 to 1.42 pp; P = .003), and ARRs for MACEs were greater at higher predicted HF risk (low-risk group ARR, -0.16; 95% CI, -0.63 to 0.31 pp; intermediate-risk group ARR, 0.77; 95% CI, 0.22-1.32 pp; high-risk group ARR, 1.03; 95% CI, 0.35-1.72 pp; P = .005). Absolute risk differences for safety outcomes did not vary significantly across groups. In this cohort study, relative associations were largely consistent across HF risk groups, whereas absolute cardiovascular benefits were greater at higher predicted HF risk, supporting a risk-based approach to primary prevention with SGLT2i therapy. This approach is further supported by the absence of greater absolute safety risks at higher predicted HF risk levels.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43147578/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Fan, Zhengxian",
+        "Bidel, Zeinab",
+        "Zeng, Guyu",
+        "Wamil, Malgorzata",
+        "Yang, Qianqian",
+        "Lian, Jie",
+        "Conrad, Nathalie",
+        "Nazarzadeh, Milad",
+        "Rao, Shishir",
+        "Rahimi, Kazem"
+      ],
+      "venue": "JAMA internal medicine",
+      "publication_date": "2026-Dec",
+      "doi": "10.1001/jamainternmed.2026.6432",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43147578",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Successful Completion of Radical Radiotherapy Alone for Cancer of the Palate in a 101-Year-Old Patient: A Case Report.",
+      "snippet": "Here, we present the rare case of an oldest-old patient with cancer of the palate who successfully received radical radiotherapy with a good outcome. A 101-year-old woman with a 12-year history of left mandibular gingival squamous cell carcinoma, which was treated with surgery after intra-arterial chemotherapy, was noted to harbor a shallow ulcerative lesion on the left palate during a dental visit. The lesion did not improve despite denture adjustment and oral care instructions, and she was referred to the oral surgery department one month later. Abrasion brush cytology led to the diagnosis o",
+      "full_text": "Here, we present the rare case of an oldest-old patient with cancer of the palate who successfully received radical radiotherapy with a good outcome. A 101-year-old woman with a 12-year history of left mandibular gingival squamous cell carcinoma, which was treated with surgery after intra-arterial chemotherapy, was noted to harbor a shallow ulcerative lesion on the left palate during a dental visit. The lesion did not improve despite denture adjustment and oral care instructions, and she was referred to the oral surgery department one month later. Abrasion brush cytology led to the diagnosis of clinical Stage I squamous cell carcinoma. The patient had congestive heart failure after myocardial infarction and chronic kidney disease, and surgery and chemotherapy were challenging due to her advanced age. The patient was offered the option of follow-up without treatment, but she preferred radiotherapy alone, with the understanding that the treatment would need to be terminated early if she could not tolerate the adverse events. She received intensity-modulated radiotherapy (IMRT), which was delivered to a limited area, including the primary lesion on the palate. During treatment, the patient developed grade 2 mucositis of the palate, requiring acetaminophen for pain control. However, she maintained oral intake and was able to complete radiotherapy, with a total dose of 66 Gy/33 fractions. The patient could continue oral intake at the one-year follow-up evaluation. According to information provided by her family, she died 13 months after completing radiotherapy. The patient was treated with the goal of early treatment completion, but the radiotherapy could be safely administered up to the curative dose. As illustrated in this case, radical radiotherapy alone with a curative dose may be considered a safe and effective option in oldest-old patients with head and neck cancer. Copyright © 2026, Mizukami et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43146192/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Mizukami, Tatsuji",
+        "Tobikawa, Masaki",
+        "Sakurai, Kotaro",
+        "Yamada, Shin-Ichi",
+        "Saitoh, Jun-Ichi"
+      ],
+      "venue": "Cureus",
+      "publication_date": "2026-Nov",
+      "doi": "10.7759/cureus.119228",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43146192",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Brachial-Ankle Pulse Wave Velocity and Cardiovascular Outcomes After Early Blood Pressure Control: A Post Hoc Analysis of the STEP Trial.",
+      "snippet": "Whether arterial stiffness identifies residual cardiovascular risk after successful intensive blood pressure (BP) control is uncertain. We examined the association of baseline brachial-ankle pulse wave velocity (baPWV) with subsequent cardiovascular events in the STEP trial. This post hoc study used a fixed 12-month landmark design. Participants assigned to intensive treatment were included if they had baseline baPWV data, achieved a 0- to 12-month time-weighted average systolic blood pressure ≤130 mm Hg based on at least 3 office measurements, remained free of the primary outcome through 12 m",
+      "full_text": "Whether arterial stiffness identifies residual cardiovascular risk after successful intensive blood pressure (BP) control is uncertain. We examined the association of baseline brachial-ankle pulse wave velocity (baPWV) with subsequent cardiovascular events in the STEP trial. This post hoc study used a fixed 12-month landmark design. Participants assigned to intensive treatment were included if they had baseline baPWV data, achieved a 0- to 12-month time-weighted average systolic blood pressure ≤130 mm Hg based on at least 3 office measurements, remained free of the primary outcome through 12 months, and had valid subsequent follow-up. Participants were categorised by baPWV <1800 or ≥1800 cm/s. The primary outcome was the first post-landmark occurrence of stroke, acute coronary syndrome, acute decompensated heart failure, coronary revascularization, atrial fibrillation, or cardiovascular death. Among 1,901 participants, 1,189 had baPWV <1800 cm/s and 712 had baPWV ≥1800 cm/s. During a median 2.37-year post-landmark follow-up, 90 participants experienced the primary outcome. Higher baPWV was associated with greater risk in the unadjusted model (HR: 1.64; 95% CI: 1.06-2.54; P=0.027) and after adjustment for age, sex, body mass index, baseline systolic blood pressure, and first-year time-weighted average systolic blood pressure (HR: 1.67; 95% CI: 1.04-2.67; P=0.034). Findings were directionally consistent after additional blood pressure adjustment, continuous baPWV modelling, and propensity score matching. Elevated baseline baPWV is associated with higher cardiovascular risk despite early blood pressure control, suggesting potential prognostic information regarding residual vascular risk. © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology. All rights reserved. For commercial re-use, please contact reprints@oup.com for reprints and translation rights for reprints. All other permissions can be obtained through our RightsLink service via the Permissions link on the article page on our site—for further information please contact journals.permissions@oup.com.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145946/",
+      "_adapter": "pubmed",
+      "authors": [
+        "You, Haoming",
+        "Bai, Jingjing",
+        "Song, Qirui",
+        "Liang, Jingxuan",
+        "Zhou, Jingjing",
+        "Guo, Tianchen",
+        "Cong, Linjing",
+        "Cai, Jun",
+        "Wang, Yunhong",
+        "Fan, Luyun"
+      ],
+      "venue": "European journal of preventive cardiology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1093/eurjpc/zwag610",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43145946",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart Transplantation as Salvage Therapy for Refractory Streptococcus pneumoniae Infective Endocarditis in an Adolescent.",
+      "snippet": "Streptococcus pneumoniae infective endocarditis involving multiple cardiac valves and extensive septic embolization is rare in previously healthy, fully immunized pediatric patients. Management of refractory infection complicated by progressive heart failure presents significant clinical challenges. We report the case of a previously healthy 13-year-old boy with Streptococcus pneumoniae infective endocarditis involving both the aortic and mitral valves. His course was complicated by septic emboli to the brain, kidneys, and lungs, as well as a large aortic root abscess and severe biventricular ",
+      "full_text": "Streptococcus pneumoniae infective endocarditis involving multiple cardiac valves and extensive septic embolization is rare in previously healthy, fully immunized pediatric patients. Management of refractory infection complicated by progressive heart failure presents significant clinical challenges. We report the case of a previously healthy 13-year-old boy with Streptococcus pneumoniae infective endocarditis involving both the aortic and mitral valves. His course was complicated by septic emboli to the brain, kidneys, and lungs, as well as a large aortic root abscess and severe biventricular dysfunction. Initial management included intensive antimicrobial therapy and surgical valve replacement. Despite these interventions, he developed persistent infection and progressive heart failure. He required emergent orthotopic heart transplantation, which is generally considered contraindicated in the setting of an active infection. Following transplantation, he demonstrated sustained clinical recovery with no evidence of recurrent infection during long-term follow-up. This case highlights the rare but significant role of heart transplantation as salvage therapy for treatment-refractory Streptococcus pneumoniae infective endocarditis. It demonstrates that transplantation may be a viable option in selected patients with severe disease complicated by persistent infection and advanced cardiac dysfunction when conventional medical and surgical therapies have failed. © 2026 The Author(s). Pediatric Transplantation published by Wiley Periodicals LLC.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145691/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zhang, Sirey",
+        "Ploutz, Michelle",
+        "Molina, Kimberly",
+        "Griffiths, Eric",
+        "Heyrend, Caroline",
+        "Dansie, David",
+        "Driscoll, Meghan",
+        "Mehra, Sonia"
+      ],
+      "venue": "Pediatric transplantation",
+      "publication_date": "2026-Dec",
+      "doi": "10.1111/petr.70569",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43145691",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Male",
+        "Adolescent",
+        "Heart Transplantation",
+        "Salvage Therapy",
+        "Pneumococcal Infections",
+        "Endocarditis, Bacterial",
+        "Streptococcus pneumoniae",
+        "Heart Failure",
+        "Treatment Outcome",
+        "Anti-Bacterial Agents"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Postoperative trajectory clustering of cardiac enzymes and BNP is associated with early adverse events after acute type A aortic dissection surgery: a retrospective cohort study of 1,086 patients.",
+      "snippet": "Acute Stanford type A aortic dissection (ATAAD) carries substantial early postoperative morbidity and mortality. Single-time-point biomarker measurements may miss heterogeneity in myocardial injury and ventricular stress that unfolds over the first postoperative week. We applied unsupervised K‑means trajectory clustering of four cardiac biomarkers to identify prognostically distinct subtypes and to quantify their association with 30‑day composite postoperative adverse cardiac outcome (CPACO). We retrospectively analyzed 1,086 adults who underwent surgery for ATAAD between 2023 and 2025. Cardia",
+      "full_text": "Acute Stanford type A aortic dissection (ATAAD) carries substantial early postoperative morbidity and mortality. Single-time-point biomarker measurements may miss heterogeneity in myocardial injury and ventricular stress that unfolds over the first postoperative week. We applied unsupervised K‑means trajectory clustering of four cardiac biomarkers to identify prognostically distinct subtypes and to quantify their association with 30‑day composite postoperative adverse cardiac outcome (CPACO). We retrospectively analyzed 1,086 adults who underwent surgery for ATAAD between 2023 and 2025. Cardiac troponin I (cTnI), creatine kinase-MB (CK-MB), myoglobin and B-type natriuretic peptide (BNP) were measured at seven postoperative time points (0, 6, 24, 48, 72, 96 and 168 h). Concentrations were log10-transformed, z-standardized by time point, and concatenated into a 28-dimensional feature vector for K-means clustering (k = 4, 50 random restarts). Clustering used all 1,086 patients, with missing values imputed by time-point-specific medians. The resulting clusters are presented as exploratory data-derived profiles. The primary outcome was a 30-day composite postoperative adverse cardiac outcome (CPACO), defined as any of: in-hospital death, new heart failure, myocardial infarction, cardiac arrest, postoperative tamponade, or extracorporeal membrane oxygenation (ECMO). In-hospital mortality and a hard composite (death, myocardial infarction, cardiac arrest, or ECMO initiation) were also reported separately. Multivariable logistic regression and Cox proportional-hazards models were fitted in the 932 patients with complete biomarker data, and landmark analyses at 24 and 48 h used classes re-derived from the biomarker data available at each landmark. Discrimination was assessed by area under the receiver operating characteristic curve (AUC) with DeLong confidence intervals and bootstrap optimism correction, calibration by the Hosmer-Lemeshow test and calibration slope, and clinical utility by decision-curve analysis. Median age was 57 years and 71.6% were male. Four trajectory classes emerged: Class I low‑stable (n = 363, 33.4%; CPACO 18.2%), Class II moderate (n = 307, 28.3%; CPACO 34.9%), Class III high‑rapid‑decline (n = 313, 28.8%; CPACO 28.4%) and Class IV persistent‑elevated (n = 103, 9.5%; CPACO 81.6%). After adjustment for age, sex, left ventricular ejection fraction, comorbidities, intraoperative variables, and surgical strategy, Class IV in the complete-case cohort (n = 932) was associated with an adjusted odds ratio of 21.72 (95% CI 10.44-45.21; P < 0.001) and a Cox hazard ratio of 8.91 (95% CI 5.77-13.76; P < 0.001) versus Class I. In landmark analyses that re-derived the classes from biomarker data available at 24 and 48 h in patients event-free at each landmark, landmark Class IV remained associated with subsequent 30-day CPACO (24-h landmark: HR 5.62, 95% CI 3.87-8.16; 48-h landmark: HR 4.96, 95% CI 3.24-7.61). The full multivariable model (clinical covariates plus trajectory class indicators) achieved an apparent AUC of 0.700 (95% CI 0.664-0.737) and an optimism-corrected AUC of 0.676. The improvement over peak cTnI alone was small and did not reach statistical significance (AUC increase + 0.015, P = 0.45). Coupled dynamic trajectories of cTnI, CK-MB, myoglobin and BNP partition ATAAD survivors into four exploratory data-derived profiles with distinct prognostic associations. The persistent-elevated phenotype is associated with a very-high-risk subgroup (81.6% 30-day CPACO) and may offer complementary information for postoperative risk stratification; its incremental discriminative value over peak cTnI was not established, and prospective external validation is required before clinical implementation. The seven-day trajectory analysis should be interpreted as postoperative phenotyping, whereas the landmark analyses support early prognostic use. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145300/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Yao, Yanfen",
+        "Li, Guochen",
+        "Kong, Li"
+      ],
+      "venue": "BMC cardiovascular disorders",
+      "publication_date": "2026-Dec",
+      "doi": "10.1186/s12872-026-06719-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43145300",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Retrospective Studies",
+        "Biomarkers",
+        "Dissection, Ascending Aorta",
+        "Male",
+        "Time Factors",
+        "Creatine Kinase, MB Form",
+        "Female",
+        "Middle Aged",
+        "Risk Factors",
+        "Treatment Outcome",
+        "Predictive Value of Tests",
+        "Troponin I",
+        "Natriuretic Peptide, Brain",
+        "Risk Assessment",
+        "Aged",
+        "Vascular Surgical Procedures",
+        "Myoglobin",
+        "Clustering Algorithms",
+        "Adult",
+        "Clinical Enzyme Tests",
+        "Postoperative Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart Attack",
+      "snippet": "A heart attack, also known as a myocardial infarction, occurs when blood flow to the heart is blocked, depriving the heart muscle of oxygen. The loss of blood or oxygen causes damage and potential death of heart tissue.",
+      "full_text": "A heart attack, also known as a myocardial infarction, occurs when blood flow to the heart is blocked, depriving the heart muscle of oxygen. The loss of blood or oxygen causes damage and potential death of heart tissue.",
+      "url": "https://data.cdc.gov/d/rvsw-a8w8",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-05-14",
+      "document_type": "government_publication",
+      "dataset_id": "rvsw-a8w8",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Conditions Contributing to COVID-19 Deaths, by State and Age, Provisional 2020-2023",
+      "snippet": "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nThis dataset shows health conditions and contributing causes mentioned in conjunction with deaths involving coronavirus disease 2019 (COVID-19) by age group and jurisdiction of occurrence.\n\n2022 and 2023 data are provisional. Estimates for 2020 and 2021 are based on final data.",
+      "full_text": "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nThis dataset shows health conditions and contributing causes mentioned in conjunction with deaths involving coronavirus disease 2019 (COVID-19) by age group and jurisdiction of occurrence.\n\n2022 and 2023 data are provisional. Estimates for 2020 and 2021 are based on final data.",
+      "url": "https://data.cdc.gov/d/hk9y-quqm",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-23",
+      "document_type": "government_publication",
+      "dataset_id": "hk9y-quqm",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hypothesis to explain poor outcomes in the ALLHAT and V-HeFT trials: decreased expression of heat shock proteins",
+      "snippet": "An explanation for the higher incidence of cardiovascular disease and heart failure in the Antihypertensive and Lipid-Lowering Treatment to Prevent Heart Attack Trial (ALLHAT) with doxazosin and the Vasodilator Heart Failure Trial (V-HeFT) with prazosin might be decreased expression of heat shock proteins. Heat shock proteins help to protect cells from ischemic injury by decreasing oxidation, suppressing cytokine action, refolding damaged proteins, and decreasing apoptosis. I hypothesize that α-adrenergic blockade decreases heat shock protein levels, thus making the heart and vascular system v",
+      "full_text": "An explanation for the higher incidence of cardiovascular disease and heart failure in the Antihypertensive and Lipid-Lowering Treatment to Prevent Heart Attack Trial (ALLHAT) with doxazosin and the Vasodilator Heart Failure Trial (V-HeFT) with prazosin might be decreased expression of heat shock proteins. Heat shock proteins help to protect cells from ischemic injury by decreasing oxidation, suppressing cytokine action, refolding damaged proteins, and decreasing apoptosis. I hypothesize that α-adrenergic blockade decreases heat shock protein levels, thus making the heart and vascular system vulnerable to injury from pathologic processes such as ischemia, hypertension, oxidation or inflammation. Similarly, poor cardiovascular outcomes with calcium-channel blockers might be due to decreased expression of heat shock proteins.",
+      "url": "https://data.cdc.gov/d/t2de-n6cn",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "t2de-n6cn",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Implications of recent hypertension trials for the generalist physician: whom do we treat, and how?",
+      "snippet": "The publication of the results of the Swedish Trial in Old Patients with Hypertension-2 (STOP-2) and the termination of the doxazocin arm of the Antihypertensive and Lipid Lowering Treatment to Prevent Heart Attack (ALLHAT) study again raise the question of whether all antihypertensives deliver equal cardiovascular outcome benefits. Data from research on congestive heart failure and from the Heart Outcomes Prevention Evaluation (HOPE) trial illuminate the roles and possible mechanisms of humoral mediators of vascular damage, suggesting, first, that some antihypertensives (thiazides, beta-block",
+      "full_text": "The publication of the results of the Swedish Trial in Old Patients with Hypertension-2 (STOP-2) and the termination of the doxazocin arm of the Antihypertensive and Lipid Lowering Treatment to Prevent Heart Attack (ALLHAT) study again raise the question of whether all antihypertensives deliver equal cardiovascular outcome benefits. Data from research on congestive heart failure and from the Heart Outcomes Prevention Evaluation (HOPE) trial illuminate the roles and possible mechanisms of humoral mediators of vascular damage, suggesting, first, that some antihypertensives (thiazides, beta-blockers, and angiotensin-converting enzyme inhibitors) can deliver more improvement in outcomes than other agents and, second, that decisions on whom to treat are best made based on risk appraisal, not merely pressures.",
+      "url": "https://data.cdc.gov/d/a4wy-4vkn",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "a4wy-4vkn",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How long should angiotensin-converting enzyme inhibitors be given to patients following myocardial infarction: implications of the HOPE trial",
+      "snippet": "Long-term treatment with angiotensin-converting enzyme inhibitors reduces post-infarction morbidity and mortality in patients with left ventricular (LV) systolic dysfunction or symptomatic heart failure. Until recently, the effect of such treatment in patients with preserved LV function has not been known. The results from the Heart Outcome Prevention Evaluation trial have indicated that long-term treatment with ramipril leads to a significant reduction in cardiovascular events in patients with atherosclerotic disease, including those with prior myocardial infarction and preserved LV function.",
+      "full_text": "Long-term treatment with angiotensin-converting enzyme inhibitors reduces post-infarction morbidity and mortality in patients with left ventricular (LV) systolic dysfunction or symptomatic heart failure. Until recently, the effect of such treatment in patients with preserved LV function has not been known. The results from the Heart Outcome Prevention Evaluation trial have indicated that long-term treatment with ramipril leads to a significant reduction in cardiovascular events in patients with atherosclerotic disease, including those with prior myocardial infarction and preserved LV function. These results suggest that long-term angiotensin-converting enzyme inhibition should also be considered in post-infarction patients with normal cardiac function.",
+      "url": "https://data.cdc.gov/d/agcq-d75a",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "agcq-d75a",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00293592 — Dexamethasone for Cardiac Surgery Trial",
+      "snippet": "COMPLETED. Systemic Inflammatory Response Syndrome, Cardiac Diseases, Postoperative Complications. This is a multicenter, randomized, double-blind trial, comparing clinical outcomes after the administration of high-dose dexamethasone versus placebo in patients undergoing heart surgery with the use of cardiopulmonary bypass. The primary endpoint is the occurrence of major complications (including all-cause mortality, myocardial infarction, stroke, renal failure, and prolonged mechanical ventilat",
+      "full_text": "This is a multicenter, randomized, double-blind trial, comparing clinical outcomes after the administration of high-dose dexamethasone versus placebo in patients undergoing heart surgery with the use of cardiopulmonary bypass. The primary endpoint is the occurrence of major complications (including all-cause mortality, myocardial infarction, stroke, renal failure, and prolonged mechanical ventilation) in the first 30 days after surgery.",
+      "url": "https://clinicaltrials.gov/study/NCT00293592",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00293592",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Systemic Inflammatory Response Syndrome",
+        "Cardiac Diseases",
+        "Postoperative Complications"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03826836 — Mind Our Heart Study",
+      "snippet": "UNKNOWN. Peripheral Arterial Disease, Heart Failure, Myocardial Infarction. Patients with atherosclerotic cardiovascular disease (i.e. peripheral artery disease, ischemic heart failure, myocardial infarction) are randomised to (1) treatment as usual (i.e. best medical care) or (2) treatment as usual (i.e. best medical care) in combination with an eight-week mindfulness-based stress reduction programme.",
+      "full_text": "Patients with atherosclerotic cardiovascular disease (i.e. peripheral artery disease, ischemic heart failure, myocardial infarction) are randomised to (1) treatment as usual (i.e. best medical care) or (2) treatment as usual (i.e. best medical care) in combination with an eight-week mindfulness-based stress reduction programme.",
+      "url": "https://clinicaltrials.gov/study/NCT03826836",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03826836",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Peripheral Arterial Disease",
+        "Heart Failure",
+        "Myocardial Infarction",
+        "Atherosclerotic Cardiovascular Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02189499 — Feasibility Study of the Amaranth Medical FORTITUDE Bioresorbable Drug-Eluting Coronary Stent",
+      "snippet": "UNKNOWN. Coronary Artery Disease, Myocardial Ischemia. The purpose of this study is to evaluate the safety and feasibility of a new coronary artery stent for treating blockages in the arteries supplying blood to the heart muscle. The Amaranth FORTITUDE scaffold releases a drug (sirolimus) to reduce the likelihood of the treated blood vessel developing a new blockage. In addition, the scaffold dissolves away over time, leaving no permanent implant afte",
+      "full_text": "The purpose of this study is to evaluate the safety and feasibility of a new coronary artery stent for treating blockages in the arteries supplying blood to the heart muscle. The Amaranth FORTITUDE scaffold releases a drug (sirolimus) to reduce the likelihood of the treated blood vessel developing a new blockage. In addition, the scaffold dissolves away over time, leaving no permanent implant after the blood vessel has healed. This study will will be the first evaluation of this stent in humans.",
+      "url": "https://clinicaltrials.gov/study/NCT02189499",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02189499",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Coronary Artery Disease",
+        "Myocardial Ischemia"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07279987 — Comparison of RA-IVL and RA-SHP in Calcified Coronary Lesions",
+      "snippet": "NOT_YET_RECRUITING. Vascular Calcification. Study Design Prospective, multicenter, single-blind, randomized controlled trial\n\nHypothesis In patients with severely calcified coronary lesions undergoing rotational atherectomy (Rota), post-rotational lesion optimization using intravascular lithotripsy (IVL) is non-inferior to super high-pressure balloon (SHPB) in terms of final minimal lumen diameter (MLD), with potential differences in acute ",
+      "full_text": "Study Design Prospective, multicenter, single-blind, randomized controlled trial\n\nHypothesis In patients with severely calcified coronary lesions undergoing rotational atherectomy (Rota), post-rotational lesion optimization using intravascular lithotripsy (IVL) is non-inferior to super high-pressure balloon (SHPB) in terms of final minimal lumen diameter (MLD), with potential differences in acute lumen gain, stent expansion, and periprocedural complications.\n\nInclusion Criteria\n\n* Age ≥ 18 years\n* De novo coronary lesions with severe calcification confirmed by angiography (moderate-to-severe calcification) and IVUS (calcification grade ≥2 by Mintz classification, or IVUS cannot pass)\n* Target vessel reference diameter 2.5-4.0 mm\n* Lesion length ≤ 30 mm suitable for rotational atherectomy\n* Clinical evidence of ischemia (stable or unstable angina, or functional ischemia testing)\n* Planned rotational atherectomy with residual calcification grade ≥2 post-Rota (burr ≤1.5 mm), or inadequate expansion with 2.5 mm non-compliant balloon at nominal pressure\n* Written informed consent provided\n\nExclusion Criteria\n\n* Acute myocardial infarction within 7 days\n* Presence of thrombus, chronic total occlusion (CTO), or in-stent restenosis in target vessel\n* Lesion located in coronary artery bypass graft\n* Severe heart failure (LVEF \\< 30%)\n* Previous stenting or rotational atherectomy in same target vessel\n* Known contrast allergy, active bleeding, severe comorbidity with life expectancy \\< 12 months\n* Pregnancy or lactation\n* Participation in other interventional clinical trials\n\nRandomization\n\nAfter initial rotational atherectomy (burr ≤1.5 mm), eligible patients meeting imaging-defined \"need for further lesion optimization\" criteria will be randomized 1:1 to:\n\nRota + IVL group: Intravascular lithotripsy using pulsed ultrasonic energy (up to 80 pulses, 8 cycles) followed by stent implantation Rota + SHPB group: Super high-pressure balloon (≥30 atm) expansion followed by stent implantation Stratification by: Study center, Reference vessel diameter (2.5-3.0 mm vs. \\>3.0-4.0 mm)\n\nPrimary Endpoint Post-procedural minimal lumen diameter (MLD) measured by OCT/IVUS immediately after stent implantation and post-dilation Secondary Endpoints Procedural efficacy: Acute lumen gain, final stent expansion rate, minimal stent area, stent apposition Procedural safety: Periprocedural complications including coronary perforation, dissection, no-reflow/slow flow, acute stent thrombosis Clinical outcomes: MACE (composite of cardiac death, myocardial infarction, target vessel revascularization) at 30 days, 6 months, and 12 months Other outcomes: Major bleeding (BARC ≥2), acute kidney injury (KDIGO criteria), procedure duration, contrast volume, radiation exposure Sample Size Total: 162 patients (81 per group)\n\nIn-hospital monitoring until discharge Clinical follow-up at 30 days, 6 months, and 12 months Imaging follow-up (OCT/IVUS) selectively at designated centers as per protocol or clinical indication\n\nStudy Centers\n\nThree tertiary hospitals with extensive experience in complex coronary interventions and calcified lesion management:\n\n* Beijing Chaoyang Hospital, Capital Medical University (coordinating center)\n* China-Japan Friendship Hospital\n* Xinhua Hospital, Shanghai Jiao Tong University School of Medicine\n\nStudy Duration January 2026 to December 2028 (3 years)",
+      "url": "https://clinicaltrials.gov/study/NCT07279987",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07279987",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "Vascular Calcification"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07913204 — Evaluating a Digital Aid to Improve ICD Decisions",
+      "snippet": "RECRUITING. Shared Decision-making. Advanced heart failure, affecting 7 million Americans, has multiple causes and results in greatly increased risk of disability and death. A major problem is sudden cardiac death, when the damaged heart develops an abnormal pattern of electrical conduction that can result in cessation of heart activity. While placement of an Implantable Cardioverter-Defibrillator (ICD) in a patient's chest can help",
+      "full_text": "Advanced heart failure, affecting 7 million Americans, has multiple causes and results in greatly increased risk of disability and death. A major problem is sudden cardiac death, when the damaged heart develops an abnormal pattern of electrical conduction that can result in cessation of heart activity. While placement of an Implantable Cardioverter-Defibrillator (ICD) in a patient's chest can help prevent sudden cardiac death, these devices have several important downsides. This protocol focuses on development of a digital decision aid that helps heart failure patients make informed decisions that balance the benefits and downsides of ICD placement. This protocol covers the use of participant surveys, focus groups, and interviews to obtain the needed background information to guide the development of this digital tool, which will be subsequently tested against usual care in a randomized clinical trial. The study design is best described as a mixed methods evaluation and refinement of a digital app to improve ICD decision-making. In the future, the present protocol will be modified to create a new protocol that covers the needed human subjects requirements for performance of this clinical trial.",
+      "url": "https://clinicaltrials.gov/study/NCT07913204",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07913204",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Shared Decision-making"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03636633 — The Effect of Inspiratory Muscle Training and Respiratory Physiotherapy on Pulmonary Functions, Respiratory Muscle Strength and Functional Capacity in Patients With Robotic Heart Surgery",
+      "snippet": "COMPLETED. Robotic Surgical Procedures, Heart Diseases. During the past decade, especially with the advancement of technology, major innovations and developments have been observed in the field of surgery. Cardiac surgery is one of the important area of the surgery who renews itself day by day and adds innovations to the nature in terms of patients' comfort. One of the greatest developments in cardiac surgery in this sense is the tendency to reduce the",
+      "full_text": "During the past decade, especially with the advancement of technology, major innovations and developments have been observed in the field of surgery. Cardiac surgery is one of the important area of the surgery who renews itself day by day and adds innovations to the nature in terms of patients' comfort. One of the greatest developments in cardiac surgery in this sense is the tendency to reduce the size of the incisions with less interventional procedures. Robotic surgery is getting more and more meaningful in this area. Despite the downsizing of the surgical incisions, postoperative pulmonary complications have not completely disappeared in the robotic cardiac surgery. Major respiratory problems following traditional cardiac surgery are gas exchange problems, atelectasis, decreased coughing force and sputum retention. The effectiveness of respiratory physiotherapy applied after traditional cardiac surgery for the resolution of these complications has been proved by various investigations. Inspiratory muscle training (IMT) has been found to improve autonomic modulation in heart failure patients as well as to increase inspiratory muscle strength in applied patient populations, reduce blood pressure in hypertensive patients, and increase functional capacity in elderly individuals. Considering these benefits, when inspiratory muscle training is given to people with traditional cardiac surgery, respiratory muscle strengths, respiratory functions and functional capacities are increased compared to those not given to these patients. However, although there are complications after robotic cardiac surgery, there are no studies in the literature about respiratory physiotherapy or inspiratory muscle training. Thus, the subject of this study is the comparison of the effects of standard respiratory physiotherapy and standard respiratory physiotherapy plus inspiratory muscle training on the respiratory functions, respiratory muscle strength and functional capacity of the patients with the robotic heart surgery.",
+      "url": "https://clinicaltrials.gov/study/NCT03636633",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03636633",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Robotic Surgical Procedures",
+        "Heart Diseases"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02938052 — Researching Emotions And Cardiac Health (REACH): Phase II",
+      "snippet": "COMPLETED. Congestive Heart Failure, Emotions, Patient Compliance. The focus of this study is to examine the feasibility, acceptability, and preliminary impact of our customized positive psychology (PP)-based health behavior intervention in a group of patients with mild to moderate heart failure (HF).",
+      "full_text": "The focus of this study is to examine the feasibility, acceptability, and preliminary impact of our customized positive psychology (PP)-based health behavior intervention in a group of patients with mild to moderate heart failure (HF).",
+      "url": "https://clinicaltrials.gov/study/NCT02938052",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02938052",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Congestive Heart Failure",
+        "Emotions",
+        "Patient Compliance"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01561885 — Collaborative Healthcare Professionals Approach in Monitoring of Patient Centered Outcomes Through Pathways",
+      "snippet": "COMPLETED. Heart Failure, Community Acquired Pneumonia, Venous Thromboembolism. The aim of this study is to determine if by providing a collaborative, integrated pathway-based healthcare compared to the usual healthcare, whether or not this would be superior in reducing the length of hospital stay across five high frequency /high risk medical diagnoses: Acute Venous Thromboembolism, Acute Kidney Injury, Community Acquired Pneumonia, Adult Left Ventricular Heart Failure, and A",
+      "full_text": "The aim of this study is to determine if by providing a collaborative, integrated pathway-based healthcare compared to the usual healthcare, whether or not this would be superior in reducing the length of hospital stay across five high frequency /high risk medical diagnoses: Acute Venous Thromboembolism, Acute Kidney Injury, Community Acquired Pneumonia, Adult Left Ventricular Heart Failure, and Asthma.",
+      "url": "https://clinicaltrials.gov/study/NCT01561885",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01561885",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure",
+        "Community Acquired Pneumonia",
+        "Venous Thromboembolism",
+        "Acute Kidney Injury",
+        "Asthma"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of Diabetes on Epidemiology, Treatment, and Outcomes of Patients With Heart Failure",
+      "snippet": "Impact of Diabetes on Epidemiology, Treatment, and Outcomes of Patients With Heart Failure",
+      "full_text": null,
+      "url": "https://openalex.org/W2072535229",
+      "_adapter": "openalex",
+      "authors": [
+        "Alessandra Dei",
+        "Sadiya S. Khan",
+        "Javed Butler",
+        "Robert John Mentz",
+        "Robert O. Bonow",
+        "Angelo Avogaro",
+        "Diethelm Tschoepe",
+        "Wolfram Doehner",
+        "Stephen John Greene",
+        "Michele Senni",
+        "Mihai Gheorghiade",
+        "Gregg C. Fonarow"
+      ],
+      "venue": "JACC Heart Failure",
+      "publication_date": "2015",
+      "doi": "10.1016/j.jchf.2014.08.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "diabetes mellitus",
+        "comorbidities",
+        "prevalence",
+        "pathophysiology",
+        "metabolic abnormalities",
+        "treatment outcomes",
+        "targeted therapy",
+        "Heart Failure Treatment and Management",
+        "Cardiovascular Function and Risk Factors",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The impact of health education on treatment outcomes in heart failure patients",
+      "snippet": "BACKGROUND: In 2016 heart failure (HF) affected between 600,000 and 700,000 people in Poland being one of the most common causes of hospitalization and death. Health education is an elements of patient treatment aimed at improving the level of self-care and adherence to the treatment recommendations. OBJECTIVES: To perform a systematic review and meta-analysis of the available literature in order to determine the role of health education in HF treatment and its impact on outcomes in patients with chronic HF. MATERIAL AND METHODS: A search was performed in the MEDLINE, PubMed and Scopus databas",
+      "full_text": "BACKGROUND: In 2016 heart failure (HF) affected between 600,000 and 700,000 people in Poland being one of the most common causes of hospitalization and death. Health education is an elements of patient treatment aimed at improving the level of self-care and adherence to the treatment recommendations. OBJECTIVES: To perform a systematic review and meta-analysis of the available literature in order to determine the role of health education in HF treatment and its impact on outcomes in patients with chronic HF. MATERIAL AND METHODS: A search was performed in the MEDLINE, PubMed and Scopus databases from January 2010 to January 2019 for the impact of health education on treatment outcomes in HF patients. RESULTS: A total of 16 studies from 12 countries on 5 continents were analyzed. The meta-analysis focused on the impact of education on outcomes in 944 study group patients. We found that the overall impact of education on outcomes was positive (+1 standard deviation (SD); 95% confidence interval (95% CI) >0). After education was provided, the target patients improved in terms of self-care (mean change (MC) = 13.49; p = 0.003; I² = 99.47%). Self-care also improved in the controls, but the improvement was less marked (MC = 9.56; p = 0.001; I² = 98.33%). No impact of education on quality of life (QoL) was confirmed (95% CI = 0). CONCLUSIONS: The greatest benefit of education is seen in terms of adherence to pharmaceutical treatment and self-care, while QoL was not associated with education.",
+      "url": "https://openalex.org/W3020028519",
+      "_adapter": "openalex",
+      "authors": [
+        "Natalia Świątoniowska-Lonc",
+        "Agnieszka Sławuta",
+        "Krzysztof D. Dudek",
+        "Katarzyna Jankowska",
+        "Beata Jankowska‐Polańska"
+      ],
+      "venue": "Advances in Clinical and Experimental Medicine",
+      "publication_date": "2020",
+      "doi": "10.17219/acem/115079",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "health education",
+        "patient self-care",
+        "medication adherence",
+        "quality of life",
+        "chronic heart failure",
+        "treatment outcomes",
+        "Heart Failure Treatment and Management",
+        "Cardiac Health and Mental Health",
+        "Health Education and Validation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Socioeconomic status, treatment, and outcomes among elderly patients hospitalized with heart failure: Findings from the National Heart Failure Project",
+      "snippet": "Socioeconomic status, treatment, and outcomes among elderly patients hospitalized with heart failure: Findings from the National Heart Failure Project",
+      "full_text": null,
+      "url": "https://openalex.org/W2092385899",
+      "_adapter": "openalex",
+      "authors": [
+        "Saif S. Rathore",
+        "Frederick A. Masoudi",
+        "Yongfei Wang",
+        "Jeptha P. Curtis",
+        "JoAnne Micale Foody",
+        "Edward P. Havranek",
+        "Harlan M. Krumholz"
+      ],
+      "venue": "American Heart Journal",
+      "publication_date": "2006",
+      "doi": "10.1016/j.ahj.2005.12.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "socioeconomic status",
+        "heart failure",
+        "elderly patients",
+        "Medicare beneficiaries",
+        "hospital readmission",
+        "mortality",
+        "quality of care",
+        "ACE inhibitors",
+        "health disparities",
+        "Heart Failure Treatment and Management",
+        "Health disparities and outcomes",
+        "Cardiac Health and Mental Health"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Preferences for treatment outcomes in patients with heart failure: Symptoms versus survival",
+      "snippet": "BACKGROUND: Patient preferences for congestive heart failure therapy outcomes may vary depending on the goals of improving symptoms versus survival, but this has not been extensively investigated. Our objective was to analyze patient preferences for congestive heart failure therapy outcomes based on the goals of symptom versus survival improvement. METHODS AND RESULTS: This was a prospective, full-profile conjoint analysis study of individual preferences for congestive heart failure treatment outcomes. Conjoint analysis was based on ratings of 16 treatment-outcome profiles, each consisting of ",
+      "full_text": "BACKGROUND: Patient preferences for congestive heart failure therapy outcomes may vary depending on the goals of improving symptoms versus survival, but this has not been extensively investigated. Our objective was to analyze patient preferences for congestive heart failure therapy outcomes based on the goals of symptom versus survival improvement. METHODS AND RESULTS: This was a prospective, full-profile conjoint analysis study of individual preferences for congestive heart failure treatment outcomes. Conjoint analysis was based on ratings of 16 treatment-outcome profiles, each consisting of 4 attributes (tiredness, shortness of breath, depression, and survival) varied across 4 severity levels. Part-worths (utilities) and importance weights were calculated for each attribute to determine their relative contribution to the full-profile rating decision using standard full-profile conjoint analysis techniques. Fifty-one patients with congestive heart failure from our medical center (University of Pennsylvania Medical Center, Philadelphia, PA) and 47 age-, gender-, and race-matched control subjects were studied. Part-worths and importance weights were significantly different for shortness of breath and depression between patients and control subjects. Symptom-sensitive (n = 33) and survival-sensitive (n = 17) treatment outcome preference segments were identified within the patient group. Importance weights for symptom-sensitive versus survival-sensitive patients were as follows: tiredness 0.30+/-0.10 versus 0.16+/-0.09 (P < .01); shortness of breath 0.26+/-0.08 versus 0.21+/-0.08 (P = .07); depression 0.26+/-0.09 versus 0.19+/-0.09 (P = .01); and survival 0.18+/-0.07 versus 0.43+/-0.11 (P < .01). There were no significant predictors of which treatment outcome preference segment a patient belonged. Control subjects did not display similar preference segmentation. CONCLUSIONS: Symptomatic congestive heart-failure patients were clustered into symptom-sensitive and survival-sensitive segments in a manner suggesting that treatment outcomes of improved symptoms were of greater importance to the majority than longer survival. A full understanding of these individual preferences may have important implications for the design of therapy for heart-failure patients.",
+      "url": "https://openalex.org/W2119472174",
+      "_adapter": "openalex",
+      "authors": [
+        "Eric J. Stanek",
+        "Melanie B. Oates",
+        "William F. McGhan",
+        "David DeNofrio",
+        "Evan Loh"
+      ],
+      "venue": "Journal of Cardiac Failure",
+      "publication_date": "2000",
+      "doi": "10.1054/jcaf.2000.9503",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "congestive heart failure",
+        "patient preferences",
+        "symptom improvement",
+        "survival",
+        "dyspnea",
+        "fatigue",
+        "depression",
+        "part-worths",
+        "importance weights",
+        "conjoint analysis",
+        "Heart Failure Treatment and Management",
+        "Health Systems, Economic Evaluations, Quality of Life",
+        "Economic and Environmental Valuation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Temporal trends in clinical characteristics, treatments, and outcomes for heart failure hospitalizations, 2002 to 2004: findings from Acute Decompensated Heart Failure National Registry (ADHERE)",
+      "snippet": "Temporal trends in clinical characteristics, treatments, and outcomes for heart failure hospitalizations, 2002 to 2004: findings from Acute Decompensated Heart Failure National Registry (ADHERE)",
+      "full_text": null,
+      "url": "https://openalex.org/W2122074886",
+      "_adapter": "openalex",
+      "authors": [
+        "Gregg C. Fonarow",
+        "James Thomas Heywood",
+        "Paul A. Heidenreich",
+        "Margarita Lopatin",
+        "Clyde W. Yancy"
+      ],
+      "venue": "American Heart Journal",
+      "publication_date": "2007",
+      "doi": "10.1016/j.ahj.2007.03.012",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure",
+        "acute decompensated heart failure",
+        "temporal trends",
+        "in-hospital mortality",
+        "inotrope use",
+        "beta-blockers",
+        "smoking cessation counseling",
+        "discharge instructions",
+        "quality of care",
+        "mechanical ventilation",
+        "length of hospital stay",
+        "evidence-based treatment",
+        "Heart Failure Treatment and Management",
+        "Cardiovascular Function and Risk Factors",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of Mental Health Treatment on Outcomes in Patients With Heart Failure and Ischemic Heart Disease",
+      "snippet": "BACKGROUND: There is conflicting evidence as to the impact of mental health treatment on outcomes in patients with heart disease. The aim of this study was to examine whether individuals who received mental health treatment for anxiety or depression after being hospitalized for ischemic disorders or heart failure had a reduced frequency of rehospitalizations, emergency department visits, or mortality compared with those who did not receive treatment. METHODS AND RESULTS: A population-based, retrospective, cohort design was used to examine the association between psychotherapy or antidepressant",
+      "full_text": "BACKGROUND: There is conflicting evidence as to the impact of mental health treatment on outcomes in patients with heart disease. The aim of this study was to examine whether individuals who received mental health treatment for anxiety or depression after being hospitalized for ischemic disorders or heart failure had a reduced frequency of rehospitalizations, emergency department visits, or mortality compared with those who did not receive treatment. METHODS AND RESULTS: A population-based, retrospective, cohort design was used to examine the association between psychotherapy or antidepressant medication prescription and health service utilization and mortality in patients with coronary artery disease or heart failure and comorbid anxiety or depression. Those receiving versus not receiving mental health treatment were compared based on the frequency of rehospitalization, emergency department visits, and mortality. The study sample included 1563 patients who had a mean age of 50.1 years. Individuals who received both forms of mental health treatment for anxiety or depression were 75% less likely to be rehospitalized, 74% less likely to have an emergency department visit, and 66% less likely to die from any cause. CONCLUSIONS: Mental health treatment for anxiety or depression has a significant impact on outcomes in patients with cardiovascular disease consisting of reduced hospitalizations, emergency department visits, and in some conditions improved survival.",
+      "url": "https://openalex.org/W4392987859",
+      "_adapter": "openalex",
+      "authors": [
+        "Cheryl Nina Carmin",
+        "Raymond L. Ownby",
+        "Cynthia A. Fontanella",
+        "Danielle L. Steelesmith",
+        "Philip F. Binkley"
+      ],
+      "venue": "Journal of the American Heart Association",
+      "publication_date": "2024",
+      "doi": "10.1161/jaha.123.031117",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "psychotherapy",
+        "heart failure",
+        "ischemic heart disease",
+        "coronary artery disease",
+        "anxiety",
+        "depression",
+        "antidepressants",
+        "hospital readmission",
+        "emergency department visits",
+        "mortality",
+        "comorbidities",
+        "cardiovascular outcomes",
+        "Cardiac Health and Mental Health",
+        "Mental Health Treatment and Access",
+        "Heart Failure Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Causes, Treatment, and Outcome of Acute Heart Failure in 1006 Africans From 9 Countries: Results of the Sub-Saharan Africa Survey of Heart Failure",
+      "snippet": "BACKGROUND: Acute heart failure (AHF) in sub-Saharan Africa has not been well characterized. Therefore, we sought to describe the characteristics, treatment, and outcomes of patients admitted with AHF in sub-Saharan Africa. METHODS: The Sub-Saharan Africa Survey of Heart Failure (THESUS-HF) was a prospective, multicenter, observational survey of patients with AHF admitted to 12 university hospitals in 9 countries. Among patients presenting with AHF, we determined the causes, treatment, and outcomes during 6 months of follow-up. RESULTS: From July 1, 2007, to June 30, 2010, we enrolled 1006 pat",
+      "full_text": "BACKGROUND: Acute heart failure (AHF) in sub-Saharan Africa has not been well characterized. Therefore, we sought to describe the characteristics, treatment, and outcomes of patients admitted with AHF in sub-Saharan Africa. METHODS: The Sub-Saharan Africa Survey of Heart Failure (THESUS-HF) was a prospective, multicenter, observational survey of patients with AHF admitted to 12 university hospitals in 9 countries. Among patients presenting with AHF, we determined the causes, treatment, and outcomes during 6 months of follow-up. RESULTS: From July 1, 2007, to June 30, 2010, we enrolled 1006 patients presenting with AHF. Mean (SD) age was 52.3 (18.3) years, 511 (50.8%) were women, and the predominant race was black African (984 of 999 [98.5%]). Mean (SD) left ventricular ejection fraction was 39.5% (16.5%). Heart failure was most commonly due to hypertension (n = 453 [45.4%]) and rheumatic heart disease (n = 143 [14.3%]). Ischemic heart disease (n = 77 [7.7%]) was not a common cause of AHF. Concurrent renal dysfunction (estimated glomerular filtration rate, <30 mL/min/173 m(2)), diabetes mellitus, anemia (hemoglobin level, <10 g/dL), and atrial fibrillation were found in 73 (7.7%), 114 (11.4%), 147 (15.2%), and 184 cases (18.3%), respectively; 65 of 500 patients undergoing testing (13.0%) were seropositive for the human immunodeficiency virus. The median hospital stay was 7 days (interquartile range, 5-10), with an in-hospital mortality of 4.2%. Estimated 180-day mortality was 17.8% (95% CI, 15.4%-20.6%). Most patients were treated with renin-angiotensin system blockers but not β-blockers at discharge. Hydralazine hydrochloride and nitrates were rarely used. CONCLUSIONS: In African patients, AHF has a predominantly nonischemic cause, most commonly hypertension. The condition occurs in middle-aged adults, equally in men and women, and is associated with high mortality. The outcome is similar to that observed in non-African AHF registries, suggesting that AHF has a dire prognosis globally, regardless of the cause.",
+      "url": "https://openalex.org/W2099195251",
+      "_adapter": "openalex",
+      "authors": [
+        "Albertino Antonio Moura Damasceno",
+        "Bongani M. Mayosi",
+        "Mahmoud Umar Sani",
+        "Okechukwu Samuel Ogah",
+        "Charles Kiiza Mondo",
+        "Dike Bevis Ojji",
+        "Anastase Dzudié",
+        "Charles Kouam Kouam",
+        "Ahmed Suliman",
+        "Neshaad Schrueder",
+        "Gerald Yonga",
+        "Serigne Abdou Bâ",
+        "Fikru Maru",
+        "Bekele Alemayehu",
+        "Christopher W. Edwards",
+        "Beth A. Davison",
+        "Gad Cotter",
+        "Karen S Sliwa"
+      ],
+      "venue": "Archives of Internal Medicine",
+      "publication_date": "2012",
+      "doi": "10.1001/archinternmed.2012.3310",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "acute heart failure",
+        "sub-Saharan Africa",
+        "heart failure etiology",
+        "hypertension",
+        "rheumatic heart disease",
+        "renal dysfunction",
+        "HIV seropositivity",
+        "in-hospital mortality",
+        "180-day mortality",
+        "heart failure treatment",
+        "renin-angiotensin system inhibitors",
+        "hydralazine",
+        "nitrate",
+        "beta-blockers",
+        "left ventricular ejection fraction",
+        "anemia"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Characteristics, Treatments, and Outcomes of Patients With Preserved Systolic Function Hospitalized for Heart Failure: A report from the OPTIMIZE-HF Registry",
+      "snippet": "Characteristics, Treatments, and Outcomes of Patients With Preserved Systolic Function Hospitalized for Heart Failure: A report from the OPTIMIZE-HF Registry",
+      "full_text": null,
+      "url": "https://openalex.org/W124066534",
+      "_adapter": "openalex",
+      "authors": [
+        "Gregg C. Fonarow",
+        "Wendy Gattis Stough",
+        "William T. Abraham",
+        "Nancy M. Albert",
+        "Mihai Gheorghiade",
+        "Barry Greenberg",
+        "Christopher M. O’Connor",
+        "Jie Lena Sun",
+        "Clyde W. Yancy",
+        "James B. Young"
+      ],
+      "venue": "Journal of the American College of Cardiology",
+      "publication_date": "2007",
+      "doi": "10.1016/j.jacc.2007.04.064",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "left ventricular systolic dysfunction",
+        "left ventricular ejection fraction",
+        "in-hospital mortality",
+        "hospital readmission",
+        "post-discharge mortality",
+        "ACE inhibitors",
+        "angiotensin receptor blockers",
+        "beta-blockers",
+        "hospitalized heart failure patients",
+        "risk factors",
+        "treatment outcomes",
+        "non-ischemic heart failure",
+        "Heart Failure Treatment and Management",
+        "Cardiovascular Function and Risk Factors",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Intravenous IRON therapy outcomes according to iron deficiency type in HEART failure (IRON-HEART).",
+      "snippet": "<h4>Objective</h4>Intravenous iron is recommended for heart failure (HF) with iron deficiency. A recent framework describes three mechanistic iron-deficiency phenotypes, but their clinical relevance and the prognostic value of the change in transferrin saturation (ΔTSAT) after intravenous iron are unknown. We examined both in patients treated with ferric carboxymaltose (FCM).<h4>Methods</h4>In this retrospective single-center cohort, 146 patients with chronic HF received a single 1,000 mg dose of FCM and were classified into non-mutually exclusive, study-defined Type 1-3 phenotypes. The primar",
+      "full_text": "<h4>Objective</h4>Intravenous iron is recommended for heart failure (HF) with iron deficiency. A recent framework describes three mechanistic iron-deficiency phenotypes, but their clinical relevance and the prognostic value of the change in transferrin saturation (ΔTSAT) after intravenous iron are unknown. We examined both in patients treated with ferric carboxymaltose (FCM).<h4>Methods</h4>In this retrospective single-center cohort, 146 patients with chronic HF received a single 1,000 mg dose of FCM and were classified into non-mutually exclusive, study-defined Type 1-3 phenotypes. The primary outcome was a composite of all-cause death, HF hospitalization, or emergency department visit for worsening HF within 1 year. Associations were estimated with logistic regression adjusted for age, sex, left ventricular ejection fraction, NYHA class, and anemia, with sensitivity analyses including Cox regression over the protocol-defined follow-up (to 1 year after the post-treatment TSAT measurement). ΔTSAT analyses were exploratory.<h4>Results</h4>The composite outcome occurred in 32 patients (21.9%). No phenotype was significantly associated with the outcome: Type 1 (adjusted odds ratio [OR] 2.60, 95% confidence interval [CI] 0.84-8.01), Type 2 (OR 0.40, 95% CI 0.11-1.42), and Type 3 (OR 0.66, 95% CI 0.21-2.11); NYHA class III-IV showed a borderline association (OR 3.41, 95% CI 0.95-12.18). Over the longer protocol-defined follow-up (40 events), the hazard ratio for Type 1 was 2.99 (95% CI 1.19-7.51). Among 139 patients with post-treatment TSAT, ΔTSAT was not associated with the outcome (adjusted OR per 10-point increase 1.00, 95% CI 0.80-1.24), with no effect modification by phenotype (global <i>p</i> = 0.37); however, in 22 of 27 patients with an event, the event preceded the post-treatment measurement. Discrimination (area under the receiver operating characteristic curve) was poor for baseline TSAT (0.57), ΔTSAT (0.50), and ferritin (0.44).<h4>Conclusion</h4>Operationally defined phenotypes were not significantly associated with the 1-year composite outcome; marked hypoferremia (Type 1) demonstrated a consistent directional signal across analyses, although estimates were imprecise and require prospective validation. Because most events preceded the post-treatment TSAT measurement, the prognostic value of the TSAT response could not be assessed. The present results should be considered exploratory owing to limited sample size and event rates.",
+      "url": "https://doi.org/10.3389/fcvm.2026.1944221",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kaya E",
+        "Erkip EB",
+        "Küçük B",
+        "Doğru F",
+        "Güven U",
+        "Furtuna Ö",
+        "Barlas DA",
+        "Kahraman F",
+        "Demir M",
+        "Sönmez G",
+        "Durmuş Hİ",
+        "Astarcıoğlu MA",
+        "Şen T"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-19",
+      "doi": "10.3389/fcvm.2026.1944221",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43134637",
+      "subject_terms": [
+        "Ferritin",
+        "Heart Failure",
+        "iron deficiency",
+        "Transferrin Saturation",
+        "Intravenous Iron",
+        "Mechanistic Phenotypes"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessing proper patient-reported outcomes after recent discharge in acute heart failure - a longitudinal study.",
+      "snippet": "<h4>Aims</h4>Acute decompensation of heart failure (HF) is a major cause of hospital admissions and adverse outcomes. Patient-reported outcome measures (PROMs) offer valuable insights into patient experience and may support treatment decisions. This study aimed to assess PROMs in patients hospitalized for acute decompensated HF at multiple time points after discharge to evaluate the feasibility of repeated PROM assessments and to capture changes in health status, medication management, and quality of life.<h4>Methods and results</h4>Consecutive patients hospitalized for decompensated HF comple",
+      "full_text": "<h4>Aims</h4>Acute decompensation of heart failure (HF) is a major cause of hospital admissions and adverse outcomes. Patient-reported outcome measures (PROMs) offer valuable insights into patient experience and may support treatment decisions. This study aimed to assess PROMs in patients hospitalized for acute decompensated HF at multiple time points after discharge to evaluate the feasibility of repeated PROM assessments and to capture changes in health status, medication management, and quality of life.<h4>Methods and results</h4>Consecutive patients hospitalized for decompensated HF completed PROMs at 30 days, 6 months, and 12 months post-discharge. Collected data included demographics, comorbidities, hospitalizations, medication use, and PROMs using the KCCQ-12, PROMIS Physical Function Shortform 4a (PROMIS-4a), and PHQ-2. Generic quality of life was assessed with the EQ-5D. Among 99 patients (median age 66 years, 33% women, 90% NYHA III/IV on admission, 89% rehospitalized for HF within 12 months), all PROM instruments indicated substantial disease burden. Strong internal consistency observed (Cronbach's alpha 0.75-0.90). PROMIS-4a was negatively associated with age (p < 0.01) and with sex (p = 0.04), while KCCQ-12 was associated with age (p = 0.04). All PROM scores improved during follow-up. Cardiovascular events-including transplantation, rehospitalization, emergency treatment, and therapy failure-did not significantly affect PROM trajectories.<h4>Conclusion</h4>Repeated assessment of patient-reported outcomes after HF decompensation is feasible. Using one or two PROM instruments may be sufficient, as the measures showed parallel development. Preliminary findings indicate that PROMs capture aspects of patient health not fully explained by HF severity or treatment modalities.",
+      "url": "https://doi.org/10.1186/s41687-026-01186-y",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wagner T",
+        "Zhou L",
+        "Magnussen C",
+        "Reichenspurner H",
+        "Kirchhof P",
+        "Grahn H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-18",
+      "doi": "10.1186/s41687-026-01186-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43056039",
+      "subject_terms": [
+        "Longitudinal study",
+        "Quality of life",
+        "Acute Heart Failure",
+        "Decompensation",
+        "Patient-reported Outcomes",
+        "Phq-2",
+        "Kccq-12",
+        "Humans",
+        "Acute Disease",
+        "Patient Discharge",
+        "Longitudinal Studies",
+        "Health Status",
+        "Aged",
+        "Middle Aged",
+        "Female",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparative Trial Evidence for Bromocriptine and Hydralazine-Isosorbide Dinitrate in Peripartum Cardiomyopathy: A Systematic Review and Meta-analysis",
+      "snippet": "Comparative Trial Evidence for Bromocriptine and Hydralazine-Isosorbide Dinitrate in Peripartum Cardiomyopathy: A Systematic Review and Meta-analysis",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13825276",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bello-Ovosi B",
+        "Ovosi J",
+        "Ogunsina M",
+        "Shehu A",
+        "Anokuru D",
+        "Ibrahim M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-03",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Peripartum cardiomyopathy",
+        "Left ventricular ejection fraction",
+        "Bromocriptine",
+        "Hydralazine-Isosorbide Dinitrate",
+        "Quasi-Randomized Trials"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical outcomes of GLP-1 receptor agonists VS placebo among patients with heart failure with preserved ejection fraction: a systematic review and meta-analysis.",
+      "snippet": "<h4>Background</h4>Heart failure with preserved ejection fraction (HFpEF) is a complex form of heart failure which is marked by impaired diastolic function. It has complex pathophysiology involving systemic inflammation, myocardial fibrosis and arterial stiffness. The existence of other comorbidities namely obesity and diabetes further worsens these processes. Currently there is limited treatment option for HFpEF.<h4>Methods</h4>Systematic search from 5 databases was conducted to identify studies that evaluated the impacts of glucagon-like peptide-1 receptor agonist (GLP-1 RA) on the clinical ",
+      "full_text": "<h4>Background</h4>Heart failure with preserved ejection fraction (HFpEF) is a complex form of heart failure which is marked by impaired diastolic function. It has complex pathophysiology involving systemic inflammation, myocardial fibrosis and arterial stiffness. The existence of other comorbidities namely obesity and diabetes further worsens these processes. Currently there is limited treatment option for HFpEF.<h4>Methods</h4>Systematic search from 5 databases was conducted to identify studies that evaluated the impacts of glucagon-like peptide-1 receptor agonist (GLP-1 RA) on the clinical outcomes of HFpEF. Quantitative analysis was performed using random effect model were performed on clinical outcomes. Results are presented as odds ratio (OR) along with its 95% confidence interval.<h4>Results</h4>3 Studies involving 1463 patients were included. GLP-1 RA reduced NT-pro Brain Natriuretic Peptide (NT-pro BNP) levels and enhanced 6-minute walking test, Kansas City Cardiomyopathy Questionnaire clinical summary score. Significant reduction in adjudicated heart failure event was observed (OR 0.32, 95% CI: 0.15-0.67, p < 0.05, I<sup>2</sup> = 5%). No significant difference in all-cause mortality (OR 0.63, 95% CI: 0.27-1.48, p = 0.29, I2 = 0%) and cardiovascular mortality (OR 0.27, 95% CI: 0.04-1.66, p = 0.16, I2 = 0%) were observed.<h4>Conclusion</h4>GLP-1 RA was effective in improving quality of life parameters and lowered the risk of cardiovascular events of HFpEF patients; however it did not significantly reduce mortality in those who suffered from HFpEF.",
+      "url": "https://doi.org/10.1186/s43044-026-00793-w",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Davis E",
+        "Alexander L",
+        "Tobian N",
+        "Theja FA",
+        "Kristianto A",
+        "Hananta L"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-14",
+      "doi": "10.1186/s43044-026-00793-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43033336",
+      "subject_terms": [
+        "Heart Failure Preserved Ejection Fraction",
+        "Glucagon-like Peptide 1 Receptor Agonist",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy and safety of Shexiang Baoxin Pill combined with sacubitril/valsartan for heart failure: a systematic review and meta-analysis",
+      "snippet": "Efficacy and safety of Shexiang Baoxin Pill combined with sacubitril/valsartan for heart failure: a systematic review and meta-analysis",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13823496",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wen W",
+        "Luo N",
+        "Teng X",
+        "Wang Q",
+        "Huang P",
+        "Jin L",
+        "Wang Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-03",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Meta-analysis",
+        "Randomized controlled trials",
+        "Grade",
+        "Heart Failure",
+        "Shexiang Baoxin Pill",
+        "Sacubitril/valsartan"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Complication Prevention Beyond Glycaemic Control in Type 2 Diabetes: Cumulative Metabolic Exposure, Organ Vulnerability and Treatment Durability.",
+      "snippet": "<h4>Introduction</h4>Type 2 diabetes is a progressive multisystem disorder in which long-term complication burden reflects more than contemporaneous glycaemic control. Age at onset, previous metabolic exposure, obesity-related risk, organ injury, treatment safety and the capacity to sustain effective care interact across the disease course.<h4>Methods</h4>This critical narrative review synthesised targeted PubMed/MEDLINE searches, international guidance, landmark and contemporary randomised trials, longitudinal cohorts, validated risk models and clinically influential reviews. A targeted updat",
+      "full_text": "<h4>Introduction</h4>Type 2 diabetes is a progressive multisystem disorder in which long-term complication burden reflects more than contemporaneous glycaemic control. Age at onset, previous metabolic exposure, obesity-related risk, organ injury, treatment safety and the capacity to sustain effective care interact across the disease course.<h4>Methods</h4>This critical narrative review synthesised targeted PubMed/MEDLINE searches, international guidance, landmark and contemporary randomised trials, longitudinal cohorts, validated risk models and clinically influential reviews. A targeted update search was completed through 22 September 2026.<h4>Results</h4>The evidence supports a clinically ordered approach in which immediate treatment-related hazards are considered first, followed by established organ disease or a dominant preventable outcome, residual modifiable cardiometabolic exposure, treatment durability and the care systems required to translate evidence into sustained benefit. Historical trials established the importance of glycaemic, blood-pressure and lipid management and coordinated multifactorial intervention. Contemporary SGLT2 inhibitor and incretin-based trials add direct cardiovascular, heart-failure and kidney outcome evidence in defined populations, while MASH trials provide emerging histological evidence. HbA1c, validated risk equations and organ-specific pathways retain their established roles.<h4>Conclusions</h4>The proposed framework is interpretive rather than predictive. It does not assign numerical weights or treatment thresholds but aims to identify the preventable outcome that should take priority, the intervention supported by the most relevant evidence and whether that intervention can be implemented safely and durably.",
+      "url": "https://doi.org/10.1002/edm2.70383",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Sztanek F"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": "10.1002/edm2.70383",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42977998",
+      "subject_terms": [
+        "Type 2 diabetes mellitus",
+        "Treatment outcome",
+        "Diabetes Complications",
+        "Humans",
+        "Diabetes Mellitus, Type 2",
+        "Hypoglycemic Agents",
+        "Glycemic Control"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cardiotoxicity of Carfilzomib in Systemic Light Chain (AL) Amyloidosis: A Systematic Review.",
+      "snippet": "Carfilzomib, an irreversible proteasome inhibitor (PI), is frequently used in relapsed/refractory multiple myeloma and is now increasingly used in systemic light chain (AL) amyloidosis. While it carries less risk of neuropathy compared to other PIs such as bortezomib, carfilzomib-associated cardiovascular toxicity in myeloma is well recognised. The majority of patients with AL amyloidosis have associated cardiac involvement; therefore, the use of carfilzomib-based regimens in AL would require caution. We systematically reviewed the published evidence on cardiovascular adverse events (CVAEs) wi",
+      "full_text": "Carfilzomib, an irreversible proteasome inhibitor (PI), is frequently used in relapsed/refractory multiple myeloma and is now increasingly used in systemic light chain (AL) amyloidosis. While it carries less risk of neuropathy compared to other PIs such as bortezomib, carfilzomib-associated cardiovascular toxicity in myeloma is well recognised. The majority of patients with AL amyloidosis have associated cardiac involvement; therefore, the use of carfilzomib-based regimens in AL would require caution. We systematically reviewed the published evidence on cardiovascular adverse events (CVAEs) with carfilzomib in AL amyloidosis. We searched Ovid MEDLINE, Embase, the Cochrane Central Register of Controlled Trials, and Web of Science. Studies reporting cardiac outcomes in patients with systemic AL amyloidosis treated with carfilzomib were eligible. Two reviewers independently screened records, extracted data, and appraised risk of bias with Joanna Briggs Institute (JBI) checklists; certainty of evidence was rated with Grading of Recommendations, Assessment, Development and Evaluation (GRADE). Data were synthesised descriptively, with crude proportions and 95% confidence intervals (CIs) for trials and case series. Of 404 unique records (272 from databases and 132 from citation searching), 10 reports describing seven studies (48 patients) were included: two early-phase trials, one case series, and four case reports. Among 43 patients in trials and series, heart failure or cardiac dysfunction was reported in at least seven (16.3%) and was grade ≥3 in three (7.0%; 95% CI: 1.5-19.1). Among patients with data, hypertension was reported in at least 5/38 (13.2%), arrhythmia in at least 3/38 (7.9%), hypotension in at least 3/43 (7.0%), and cardiac arrest in 1/38 (2.6%); no ischaemic events were reported, although these data were only available for 10 patients. All grade ≥3 heart failure, arrhythmia, and cardiac arrest events came from one twice-weekly monotherapy study reported only as conference abstracts. In the weekly-dosing studies, grade ≥3 events were limited to one case each of hypertension and hypotension. Attribution to carfilzomib was rarely assessed, and both trials excluded advanced cardiac disease at enrolment. Evidence on carfilzomib cardiotoxicity in AL amyloidosis is sparse, and its certainty was very low, reflecting the limited published data. Heart failure appears common, but the data to separate drug toxicity from cardiac progression due to amyloidosis is minimal. Baseline and serial cardiac assessment are essential in patients treated with carfilzomib-based regimens. Prospective studies with standardised cardiac endpoints are needed to assess the safety and tolerability of carfilzomib in AL amyloidosis.",
+      "url": "https://doi.org/10.7759/cureus.120399",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Divakar Prabhu S",
+        "Vasudevan S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-28",
+      "doi": "10.7759/cureus.120399",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43109029",
+      "subject_terms": [
+        "Cardiotoxicity",
+        "Systematic review",
+        "Heart Failure",
+        "Proteasome inhibitor",
+        "Al Amyloidosis",
+        "Carfilzomib",
+        "Cardiovascular Adverse Events"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Treatment and Outcome in Congestive Heart Failure",
+      "snippet": "Treatment and Outcome in Congestive Heart Failure",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/eurheartj/15.suppl_3.399",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "European Heart Journal",
+      "publication_date": "1994",
+      "doi": "10.1093/eurheartj/15.suppl_3.399",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "High Heart Rate: A Predictor of Heart Failure in Healthy Subjects and a Risk Factor for Adverse Outcome in Patients with Heart Failure",
+      "snippet": "High Heart Rate: A Predictor of Heart Failure in Healthy Subjects and a Risk Factor for Adverse Outcome in Patients with Heart Failure",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-031-39315-0_5",
+      "_adapter": "crossref",
+      "authors": [
+        "Paolo Palatini"
+      ],
+      "venue": "Updates in Hypertension and Cardiovascular Protection",
+      "publication_date": "2023",
+      "doi": "10.1007/978-3-031-39315-0_5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of multi-disciplinary treatment strategy on systolic heart failure outcome",
+      "snippet": "Impact of multi-disciplinary treatment strategy on systolic heart failure outcome",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/isrctn98483065",
+      "_adapter": "crossref",
+      "authors": [
+        "Shyh Ming Chen"
+      ],
+      "venue": "http://isrctn.com/",
+      "publication_date": "2019",
+      "doi": "10.1186/isrctn98483065",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Classifying patients with acute heart failure: Presentation treatment and outcome. A ten country survey of acute heart failure management (ALARM-HF)",
+      "snippet": "Classifying patients with acute heart failure: Presentation treatment and outcome. A ten country survey of acute heart failure management (ALARM-HF)",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s1567-4215(08)60175-7",
+      "_adapter": "crossref",
+      "authors": [
+        "F FOLLATH",
+        "J DELGADO",
+        "A MEBAZAA",
+        "J PARISSIS",
+        "F VILASBOAS",
+        "H SMITH",
+        "A MCLEAN"
+      ],
+      "venue": "European Journal of Heart Failure Supplements",
+      "publication_date": "2008",
+      "doi": "10.1016/s1567-4215(08)60175-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Outcome-Oriented Approaches to Arrhythmia and Heart Failure Treatment",
+      "snippet": "Outcome-Oriented Approaches to Arrhythmia and Heart Failure Treatment",
+      "full_text": null,
+      "url": "https://doi.org/10.3389/978-2-8325-7732-5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Frontiers Research Topics",
+      "publication_date": "2026",
+      "doi": "10.3389/978-2-8325-7732-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acute heart failure: nomenclature, pathophysiology, and outcome measures",
+      "snippet": "Acute heart failure: nomenclature, pathophysiology, and outcome measures",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9780203421345-7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Management of Acute Decompensated Heart Failure",
+      "publication_date": "2005",
+      "doi": "10.3109/9780203421345-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Soluble Neprilysin, Corin Concentrations, and Clinical Outcome in Chronic Heart Failure",
+      "snippet": "Soluble Neprilysin, Corin Concentrations, and Clinical Outcome in Chronic Heart Failure",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jchf.2021.02.014",
+      "_adapter": "crossref",
+      "authors": [
+        "Salvatore Patanè"
+      ],
+      "venue": "JACC: Heart Failure",
+      "publication_date": "2021",
+      "doi": "10.1016/j.jchf.2021.02.014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heart failure in octogenarians: clinical characteristics, outcome, and treatment pattern in the Asian population",
+      "snippet": "Abstract Background With increasing life expectancy, octogenarians represent a growing proportion of patients with heart failure (HF), and the rising socioeconomic burden in this age group suggests the need for understanding of their clinical characteristics and outcomes. However, data on octogenarian with HF, particularly in Asian population, remain limited. Purpose To investigate the clinical characteristics, outcome, and medication use of octogenarians with HF in Asian population. Methods We included 962 consecutive patients hospitalized for HF between January 2021 and Jun 2024 at a single ",
+      "full_text": "Abstract Background With increasing life expectancy, octogenarians represent a growing proportion of patients with heart failure (HF), and the rising socioeconomic burden in this age group suggests the need for understanding of their clinical characteristics and outcomes. However, data on octogenarian with HF, particularly in Asian population, remain limited. Purpose To investigate the clinical characteristics, outcome, and medication use of octogenarians with HF in Asian population. Methods We included 962 consecutive patients hospitalized for HF between January 2021 and Jun 2024 at a single tertiary center. Patients were stratified by octogenarian status, and clinical characteristics, laboratory and echocardiographic findings, and medication use were compared across HF phenotypes: preserved, mildly reduced, and reduced ejection fraction (HFpEF, HFmrEF, and HFrEF). The primary outcome was a composite of cardiovascular (CV) mortality and HF hospitalization. Results Of all patients, 366 (38%) were octogenarians (HFpEF 45%, HFmrEF 43%, and HFrEF 33%). Compared with non-octogenarians, octogenarians were more likely to be female, underweight (body mass index (BMI) &amp;lt;18.5 kg/m2), and had a higher comorbidity burden incluing hypertension, valvular heart disease (VHD), atrial fibrillation, and anemia, lower estimated glomerular filtration rate (eGFR), higher NT-proBNP levels, smaller left ventricular (LV) dimension, lower e’ velocity, and higher LVEF(Figure 1). During a median follow-up of 1.4 [0.5 – 2.7] years, 178 (19%) patients experienced primary outcome (CV death 5%, HF hospitalization 15%). Octogenarians exhibited poorer clinical outcomes than non-octogenarian patients (p&amp;lt;0.001), mainly driven by increased risk of HF hospitalization (Figure 2). Among the guideline-directed medical therapies, sodium-glucose cotransporter 2 (SGLT2) inhibitors were substantially underused in octogenarians, particularly in the HFrEF group. Octogenarian status, female sex, underweight, absence of diabetes, VHD, anemia, lower eGFR, and absence of left atrial and ventricular remodeling were associated with underuse of SGLT2 inhibitors. Conclusion In an Asian HF population, octogenarians showed worse clinical outcomes but significantly lower use of SGLT2 inhibitors, highlighting an unmet need for optimized, evidence-based management in this population.For image description, please refer to the figure legend and surrounding text.For image description, please refer to the figure legend and surrounding text.",
+      "url": "https://doi.org/10.1093/ejhf/xuag193.799",
+      "_adapter": "crossref",
+      "authors": [
+        "D Kim",
+        "S K Ryu",
+        "J H Jang",
+        "S H Shin"
+      ],
+      "venue": "European Journal of Heart Failure",
+      "publication_date": "2026",
+      "doi": "10.1093/ejhf/xuag193.799",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Radiomics-enhanced Deep Multi-task Learning for Outcome Prediction in Head and Neck Cancer",
+      "snippet": "Outcome prediction is crucial for head and neck cancer patients as it can provide prognostic information for early treatment planning. Radiomics methods have been widely used for outcome prediction from medical images. However, these methods are limited by their reliance on intractable manual segmentation of tumor regions. Recently, deep learning methods have been proposed to perform end-to-end outcome prediction so as to remove the reliance on manual segmentation. Unfortunately, without segmentation masks, these methods will take the whole image as input, such that makes them difficult to foc",
+      "full_text": "Outcome prediction is crucial for head and neck cancer patients as it can provide prognostic information for early treatment planning. Radiomics methods have been widely used for outcome prediction from medical images. However, these methods are limited by their reliance on intractable manual segmentation of tumor regions. Recently, deep learning methods have been proposed to perform end-to-end outcome prediction so as to remove the reliance on manual segmentation. Unfortunately, without segmentation masks, these methods will take the whole image as input, such that makes them difficult to focus on tumor regions and potentially unable to fully leverage the prognostic information within the tumor regions. In this study, we propose a radiomics-enhanced deep multi-task framework for outcome prediction from PET/CT images, in the context of HEad and neCK TumOR segmentation and outcome prediction challenge (HECKTOR 2022). In our framework, our novelty is to incorporate radiomics as an enhancement to our recently proposed Deep Multi-task Survival model (DeepMTS). The DeepMTS jointly learns to predict the survival risk scores of patients and the segmentation masks of tumor regions. Radiomics features are extracted from the predicted tumor regions and combined with the predicted survival risk scores for final outcome prediction, through which the prognostic information in tumor regions can be further leveraged. Our method achieved a C-index of 0.681 on the testing set, placing the 2nd on the leaderboard with only 0.00068 lower in C-index than the 1st place.",
+      "url": "https://arxiv.org/abs/2211.05409v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mingyuan Meng",
+        "Lei Bi",
+        "Dagan Feng",
+        "Jinman Kim"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-10",
+      "doi": "10.1007/978-3-031-27420-6_14",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.05409v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using Statistical Precision Medicine to Identify Optimal Treatments in a Heart Failure Setting",
+      "snippet": "Identifying optimal medical treatments to improve survival has long been a critical goal of pharmacoepidemiology. Traditionally, we use an average treatment effect measure to compare outcomes between treatment plans. However, new methods leveraging advantages of machine learning combined with the foundational tenets of causal inference are offering an alternative to the average treatment effect. Here, we use three unique, precision medicine algorithms (random forests, residual weighted learning, efficient augmentation relaxed learning) to identify optimal treatment rules where patients receive",
+      "full_text": "Identifying optimal medical treatments to improve survival has long been a critical goal of pharmacoepidemiology. Traditionally, we use an average treatment effect measure to compare outcomes between treatment plans. However, new methods leveraging advantages of machine learning combined with the foundational tenets of causal inference are offering an alternative to the average treatment effect. Here, we use three unique, precision medicine algorithms (random forests, residual weighted learning, efficient augmentation relaxed learning) to identify optimal treatment rules where patients receive the optimal treatment as indicated by their clinical history. First, we present a simple hypothetical example and a real-world application among heart failure patients using Medicare claims data. We next demonstrate how the optimal treatment rule improves the absolute risk in a hypothetical, three-modifier setting. Finally, we identify an optimal treatment rule that optimizes the time to outcome in a real-world heart failure setting. In both examples, we compare the average time to death under the optimized, tailored treatment rule with the average time to death under a universal treatment rule to show the benefit of precision medicine methods. The improvement under the optimal treatment rule in the real-world setting is greatest (additional ~9 days under the tailored rule) for survival time free of heart failure readmission.",
+      "url": "https://arxiv.org/abs/2501.07789v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Arti Virkud",
+        "Jessie K. Edwards",
+        "Michele Jonsson Funk",
+        "Patricia Chang",
+        "Abhijit V. Kshirsagar",
+        "Emily W. Gower",
+        "Michael R. Kosorok"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.07789v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sample size estimation for comparing dynamic treatment regimens in a SMART: a Monte Carlo-based approach and case study with longitudinal overdispersed count outcomes",
+      "snippet": "Dynamic treatment regimens (DTRs), also known as treatment algorithms or adaptive interventions, play an increasingly important role in many health domains. DTRs are motivated to address the unique and changing needs of individuals by delivering the type of treatment needed, when needed, while minimizing unnecessary treatment. Practically, a DTR is a sequence of decision rules that specify, for each of several points in time, how available information about the individual's status and progress should be used in practice to decide which treatment (e.g., type or intensity) to deliver. The sequen",
+      "full_text": "Dynamic treatment regimens (DTRs), also known as treatment algorithms or adaptive interventions, play an increasingly important role in many health domains. DTRs are motivated to address the unique and changing needs of individuals by delivering the type of treatment needed, when needed, while minimizing unnecessary treatment. Practically, a DTR is a sequence of decision rules that specify, for each of several points in time, how available information about the individual's status and progress should be used in practice to decide which treatment (e.g., type or intensity) to deliver. The sequential multiple assignment randomized trial (SMART) is an experimental design widely used to empirically inform the development of DTRs. Sample size planning resources for SMARTs have been developed for continuous, binary, and survival outcomes. However, an important gap exists in sample size estimation methodology for SMARTs with longitudinal count outcomes. Further, in many health domains, count data are overdispersed - having variance greater than their mean. We propose a Monte Carlo-based approach to sample size estimation applicable to many types of longitudinal outcomes and provide a case study with longitudinal overdispersed count outcomes. A SMART for engaging alcohol and cocaine-dependent patients in treatment is used as motivation.",
+      "url": "https://arxiv.org/abs/2104.00108v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jamie Yap",
+        "John J. Dziak",
+        "Raju Maiti",
+        "Kevin G. Lynch",
+        "James R. McKay",
+        "Bibhas Chakraborty",
+        "Inbal Nahum-Shani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-03-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2104.00108v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Composable Multimodal Framework for cine CMR-Text-Driven Prediction of Heart Failure Outcomes",
+      "snippet": "Objective. Heart failure is one of the leading causes of death worldwide, with millions of deaths each year, according to data from the World Health Organization (WHO) and other public health agencies. While significant progress has been made in the field of heart failure, leading to improved survival rates and improvement of ejection fraction, there remains substantial unmet needs, due to the complexity and multifactorial characteristics. This study aims to propose and evaluate a composable strategy framework for assessment and treatment optimization in heart failure, designed to provide more",
+      "full_text": "Objective. Heart failure is one of the leading causes of death worldwide, with millions of deaths each year, according to data from the World Health Organization (WHO) and other public health agencies. While significant progress has been made in the field of heart failure, leading to improved survival rates and improvement of ejection fraction, there remains substantial unmet needs, due to the complexity and multifactorial characteristics. This study aims to propose and evaluate a composable strategy framework for assessment and treatment optimization in heart failure, designed to provide more holistic patient evaluation and management. Approach. The framework leverages multi-modal algorithms to analyze a comprehensive range of patient data, explicitly integrating cine cardiac magnetic resonance (cine CMR) sequences, structured clinical metrics (e.g., lab results, demographics), and unstructured textual records (e.g., medical history, prescriptions). By integrating these various data sources, our framework offers a more holistic evaluation and optimized treatment plan for patients. Main results. The multi-modal framework demonstrates superior accuracy in HF prognosis prediction compared to single-modal AI algorithms. Additionally, it enables a detailed evaluation of the impact of various pathological indicators on HF outcomes. Significance. By integrating heterogeneous clinical data in a systematic manner, this approach supports more comprehensive prognosis assessment and facilitates optimized, personalized treatment planning for heart failure patients.",
+      "url": "https://arxiv.org/abs/2502.16548v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jianzhou Chen",
+        "Jinyang Sun",
+        "Xiumei Wang",
+        "Xi Chen",
+        "Heyu Chu",
+        "Guo Song",
+        "Yuji Luo",
+        "Xingping Zhou",
+        "Rong Gu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-02-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.16548v3",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimating the Marginal Effect of a Continuous Exposure on an Ordinal Outcome using Data Subject to Covariate-Driven Treatment and Visit Processes",
+      "snippet": "In the statistical literature, a number of methods have been proposed to ensure valid inference about marginal effects of variables on a longitudinal outcome in settings with irregular monitoring times. However, the potential biases due to covariate-driven monitoring times and confounding have rarely been considered simultaneously, and never in a setting with an ordinal outcome and a continuous exposure. In this work, we propose and demonstrate a methodology for causal inference in such a setting, relying on a proportional odds model to study the effect of the exposure on the outcome. Irregula",
+      "full_text": "In the statistical literature, a number of methods have been proposed to ensure valid inference about marginal effects of variables on a longitudinal outcome in settings with irregular monitoring times. However, the potential biases due to covariate-driven monitoring times and confounding have rarely been considered simultaneously, and never in a setting with an ordinal outcome and a continuous exposure. In this work, we propose and demonstrate a methodology for causal inference in such a setting, relying on a proportional odds model to study the effect of the exposure on the outcome. Irregular observation times are considered via a proportional rate model, and a generalization of inverse probability of treatment weights is used to account for the continuous exposure. We motivate our methodology by the estimation of the marginal (causal) effect of the time spent on video or computer games on suicide attempts in the Add Health study, a longitudinal study in the United States. Although in the Add Health data, observation times are pre-specified, our proposed approach is applicable even in more general settings such as when analyzing data from electronic health records where observations are highly irregular. In simulation studies, we let observation times vary across individuals and demonstrate that not accounting for biasing imbalances due to the monitoring and the exposure schemes can bias the estimate for the marginal odds ratio of exposure.",
+      "url": "https://arxiv.org/abs/2112.11517v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Janie Coulombe",
+        "Erica E M Moodie",
+        "Robert W Platt"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-12-21",
+      "doi": "10.1002/sim.9151",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2112.11517v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-11-25T01:02:13+0100",
@@ -2457,10 +4275,23 @@
       "europe_pmc": 8848.5,
       "crossref": 4581.3,
       "arxiv": 430.2
+    },
+    "second_production": {
+      "pubmed": 973.5,
+      "cdc": 1371.9,
+      "clinicaltrials_gov": 337.5,
+      "openfda": 968.9,
+      "openalex": 1178.2,
+      "europe_pmc": 1182.4,
+      "crossref": 6880.9,
+      "arxiv": 679.5
     }
   },
   "adapters_skipped_no_key": {
     "topic": [
+      "nice"
+    ],
+    "second_production": [
       "nice"
     ]
   },
@@ -2477,5 +4308,36 @@
       "failure"
     ],
     "captured_at": "2026-12-08T06:46:10Z"
+  },
+  "second_production": {
+    "query": "Treatment Outcome heart failure",
+    "head": "Treatment Outcome",
+    "source": "term",
+    "facet": [
+      "heart",
+      "failure"
+    ],
+    "long_forms": {},
+    "term": "Treatment Outcome",
+    "candidates": [
+      "Aged",
+      "Biomarkers",
+      "Blood Glucose",
+      "Diabetes Mellitus, Type 2",
+      "Female",
+      "Humans",
+      "Male",
+      "Middle Aged",
+      "Prediabetic State",
+      "Randomized Controlled Trials as Topic",
+      "Risk Assessment",
+      "Risk Factors",
+      "Sodium-Glucose Transporter 2 Inhibitors",
+      "Time Factors",
+      "Treatment Effect Heterogeneity",
+      "Treatment Outcome"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:33:05Z"
   }
 }

@@ -54,6 +54,26 @@
       "uniprot": "fungus ants climb plants kills control behaviour",
       "pdb": "fungus ants climb plants kills control behaviour",
       "europe_pmc": "fungus ants climb plants kills control behaviour"
+    },
+    "second": {
+      "openalex": "fungus-growing ants climb kills control",
+      "crossref": "fungus-growing ants climb kills control",
+      "arxiv": "fungus-growing ants climb kills control",
+      "pubmed": "fungus-growing ants climb kills control",
+      "biorxiv": "fungus-growing ants climb kills control",
+      "uniprot": "fungus-growing ants climb kills control",
+      "pdb": "fungus-growing ants climb kills control",
+      "europe_pmc": "fungus-growing ants climb kills control"
+    },
+    "second_production": {
+      "openalex": "fungi climb kills control",
+      "crossref": "fungi climb kills control",
+      "arxiv": "fungi climb kills control",
+      "pubmed": "fungi climb kills control",
+      "uniprot": "fungi climb kills control",
+      "pdb": "fungi climb kills control",
+      "europe_pmc": "fungi climb kills control",
+      "biorxiv": "fungi climb kills control"
     }
   },
   "routes": {
@@ -116,6 +136,46 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -148,6 +208,26 @@
       "uniprot": 317.5,
       "pdb": 362.4,
       "europe_pmc": 34858.1
+    },
+    "second": {
+      "openalex": 666.0,
+      "crossref": 3476.0,
+      "arxiv": 1001.0,
+      "pubmed": 352.4,
+      "biorxiv": 32443.5,
+      "uniprot": 409.5,
+      "pdb": 375.4,
+      "europe_pmc": 46860.7
+    },
+    "second_production": {
+      "openalex": 625.7,
+      "crossref": 10298.5,
+      "arxiv": 705.6,
+      "pubmed": 842.6,
+      "biorxiv": 40661.6,
+      "uniprot": 326.8,
+      "pdb": 363.7,
+      "europe_pmc": 33785.0
     }
   },
   "gold_route_discipline": "biology",
@@ -699,6 +779,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -765,6 +855,16 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1700,6 +1800,18 @@
           "adapter": "pubmed",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -2216,6 +2328,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2253,6 +2370,11 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second",
           "adapter": "openalex",
           "rank": 1
         }
@@ -2338,6 +2460,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2383,6 +2510,11 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -2742,6 +2874,12 @@
           "adapter": "europe_pmc",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2785,6 +2923,1662 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "A new workerless inquiline in the Lower Attini (Hymenoptera: Formicidae), with a discussion of social parasitism in fungus‐growing ants",
+      "snippet": "Ant inquilines are obligate social parasites, usually lacking a sterile worker caste, which are dependent on their hosts for survival and reproduction. Social parasites are rare among the fungus‐gardening ants (Myrmicinae: tribe Attini) and only four species are known until now, all being inquilines from the Higher Attini. We describe Mycocepurus castrator sp.n., the first inquiline social parasite to be discovered in the Lower Attini. Our study of the parasite's behaviour and life history supports the conclusion drawn from external morphology: Mycocepurus castrator is an evolutionarily derive",
+      "full_text": "Ant inquilines are obligate social parasites, usually lacking a sterile worker caste, which are dependent on their hosts for survival and reproduction. Social parasites are rare among the fungus‐gardening ants (Myrmicinae: tribe Attini) and only four species are known until now, all being inquilines from the Higher Attini. We describe Mycocepurus castrator sp.n., the first inquiline social parasite to be discovered in the Lower Attini. Our study of the parasite's behaviour and life history supports the conclusion drawn from external morphology: Mycocepurus castrator is an evolutionarily derived inquiline parasite of Mycocepurus goeldii. Inquilines are of great interest to evolutionary biology because it is debated if they originated via sympatric or allopatric speciation. We discuss the life history evolution, behaviour and morphology of socially parasitic, fungus‐growing ants.",
+      "url": "https://openalex.org/W1980446910",
+      "_adapter": "openalex",
+      "authors": [
+        "Christian Rabeling",
+        "Maurício Bacci"
+      ],
+      "venue": "Systematic Entomology",
+      "publication_date": "2010",
+      "doi": "10.1111/j.1365-3113.2010.00533.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social parasitism",
+        "fungus-growing ants",
+        "new species description",
+        "life history evolution",
+        "speciation",
+        "ant behavior",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny",
+        "Animal Behavior and Reproduction"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ants and their control in California /",
+      "snippet": "Ants have occupied the attention of man from early times because of their almost universal distribution, their interesting habits of life, and their general economic importance in the field and home. They are found everywhere on land, from the highest mountains to areas below sea level, from deserts to dense forests. In total numbers they far exceed any other group of terrestrial animals. Like the social bees, termites, and wasps, individual ants cannot survive alone but must live in association so they can profit by the extraordinary adaptability of the entire population to changes in the ext",
+      "full_text": "Ants have occupied the attention of man from early times because of their almost universal distribution, their interesting habits of life, and their general economic importance in the field and home. They are found everywhere on land, from the highest mountains to areas below sea level, from deserts to dense forests. In total numbers they far exceed any other group of terrestrial animals. Like the social bees, termites, and wasps, individual ants cannot survive alone but must live in association so they can profit by the extraordinary adaptability of the entire population to changes in the external environment. Unlike the other social insects, however, the ants have so specialized their mode of living as to become responsive to changing conditions and less dependent upon a definite habitation. They do not require complex materials with which to build their nests nor specially fabricated compartments in which to rear their young. Their nests may be found in the open ground, under stones or wood, in decaying trees, or in any structure that affords the desired protection. They can transport their eggs, larvae, or pupae (figs.1, 2, 3, and 4) from one place to a more favorable location at a moment's notice and thus are not bound to any particular situation. Ants have another distinct advantage in that the span of life of the individual is much greater than for most social insects, extending over years instead of only a few weeks or months. They are also comparatively free of enemies, their greatest menace being other species of their own family.",
+      "url": "https://openalex.org/W4297717540",
+      "_adapter": "openalex",
+      "authors": [
+        "John Edward Eckert",
+        "Arnold Mallis"
+      ],
+      "venue": "University of California, College of Agriculture, Agricultural Experiment Station, eBooks",
+      "publication_date": "1941",
+      "doi": "10.5962/bhl.title.59682",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ants",
+        "ant control",
+        "ant behavior",
+        "social insects",
+        "ant nests",
+        "California",
+        "Insect and Arachnid Ecology and Behavior",
+        "Insect Pest Control Strategies",
+        "Insect behavior and control techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Argentine ant",
+      "snippet": "The Argentine ant is an imported pest of great importance. It is unique among injurious insects of this country in the diversity of the damage that it causes. It is not only a household pest of the first rank, but it affects materially the interests of sugar planters, orange growers, and others. The territory infested by this ant is being rapidly extended. For all of these reasons it is important that there be placed on record a full account of the studies that have been conducted regarding it. The work upon which this manuscript is based was begun by Mr. Newell as secretary of the Louisiana S",
+      "full_text": "The Argentine ant is an imported pest of great importance. It is unique among injurious insects of this country in the diversity of the damage that it causes. It is not only a household pest of the first rank, but it affects materially the interests of sugar planters, orange growers, and others. The territory infested by this ant is being rapidly extended. For all of these reasons it is important that there be placed on record a full account of the studies that have been conducted regarding it. The work upon which this manuscript is based was begun by Mr. Newell as secretary of the Louisiana State Crop Pest Commission. Later Mr.",
+      "url": "https://openalex.org/W1856595111",
+      "_adapter": "openalex",
+      "authors": [
+        "Wilmon Newell",
+        "Thomas Caldwell Barber"
+      ],
+      "venue": "Govt. Print. Off. eBooks",
+      "publication_date": "1913",
+      "doi": "10.5962/bhl.title.109851",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Linepithema humile",
+        "imported pests",
+        "sugar plantations",
+        "orange groves",
+        "agricultural losses",
+        "crop pests",
+        "Insect and Arachnid Ecology and Behavior",
+        "Insect behavior and control techniques",
+        "Insect Pest Control Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Malaria Mosquitoes Attracted by Fatal Fungus",
+      "snippet": "Insect-killing fungi such as Beauveria bassiana are being evaluated as possible active ingredients for use in novel biopesticides against mosquito vectors that transmit malaria. Fungal pathogens infect through contact and so applications of spores to surfaces such as walls, nets, or other resting sites provide possible routes to infect mosquitoes in and around domestic dwellings. However, some insects can detect and actively avoid fungal spores to reduce infection risk. If true for mosquitoes, such behavior could render the biopesticide approach ineffective. Here we find that the spores of B. ",
+      "full_text": "Insect-killing fungi such as Beauveria bassiana are being evaluated as possible active ingredients for use in novel biopesticides against mosquito vectors that transmit malaria. Fungal pathogens infect through contact and so applications of spores to surfaces such as walls, nets, or other resting sites provide possible routes to infect mosquitoes in and around domestic dwellings. However, some insects can detect and actively avoid fungal spores to reduce infection risk. If true for mosquitoes, such behavior could render the biopesticide approach ineffective. Here we find that the spores of B. bassiana are highly attractive to females of Anopheles stephensi, a major anopheline mosquito vector of human malaria in Asia. We further find that An. stephensi females are preferentially attracted to dead and dying caterpillars infected with B. bassiana, landing on them and subsequently becoming infected with the fungus. Females are also preferentially attracted to cloth sprayed with oil-formulated B. bassiana spores, with 95% of the attracted females becoming infected after a one-minute visit on the cloth. This is the first report of an insect being attracted to a lethal fungal pathogen. The exact mechanisms involved in this behavior remain unclear. Nonetheless, our results indicate that biopesticidal formulations comprising B. bassiana spores will be conducive to attraction and on-source visitation by malaria vectors.",
+      "url": "https://openalex.org/W1967990998",
+      "_adapter": "openalex",
+      "authors": [
+        "Justin George",
+        "Nina E. Jenkins",
+        "Simon Blanford",
+        "Matthew Brian Thomas",
+        "Thomas Charles Baker"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2013",
+      "doi": "10.1371/journal.pone.0062632",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Beauveria bassiana",
+        "Anopheles stephensi",
+        "malaria vectors",
+        "entomopathogenic fungi",
+        "biopesticides",
+        "insect behavior",
+        "malaria control",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Malaria Research and Control",
+        "Insect Pest Control Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mutualistic Fungi Control Crop Diversity in Fungus-Growing Ants",
+      "snippet": "Leaf-cutting ants rear clonal fungi for food and transmit the fungi from mother to daughter colonies so that symbiont mixing and conflict, which result from competition between genetically different clones, are avoided. Here we show that despite millions of years of predominantly vertical transmission, the domesticated fungi actively reject mycelial fragments from neighboring colonies, and that the strength of these reactions are in proportion to the overall genetic difference between these symbionts. Fungal incompatibility compounds remain intact during ant digestion, so that fecal droplets, ",
+      "full_text": "Leaf-cutting ants rear clonal fungi for food and transmit the fungi from mother to daughter colonies so that symbiont mixing and conflict, which result from competition between genetically different clones, are avoided. Here we show that despite millions of years of predominantly vertical transmission, the domesticated fungi actively reject mycelial fragments from neighboring colonies, and that the strength of these reactions are in proportion to the overall genetic difference between these symbionts. Fungal incompatibility compounds remain intact during ant digestion, so that fecal droplets, which are used for manuring newly grown fungus, elicit similar hostile reactions when applied to symbionts from other colonies. Symbiont control over new mycelial growth by manurial imprinting prevents the rearing of multiple crops in fungus gardens belonging to the same colony.",
+      "url": "https://doi.org/10.1126/science.1106688",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael Poulsen",
+        "Jacobus J. Boomsma"
+      ],
+      "venue": "Science",
+      "publication_date": "2005",
+      "doi": "10.1126/science.1106688",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter: Reconstructing the functions of endosymbiotic Mollicutes in fungus-growing ants",
+      "snippet": "Decision letter: Reconstructing the functions of endosymbiotic Mollicutes in fungus-growing ants",
+      "full_text": null,
+      "url": "https://doi.org/10.7554/elife.39209.036",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.7554/elife.39209.036",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Imaging with Mass Spectrometry of Bacteria on the Exoskeleton of Fungus-Growing Ants",
+      "snippet": "Imaging with Mass Spectrometry of Bacteria on the Exoskeleton of Fungus-Growing Ants",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acschembio.7b00038.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acschembio.7b00038.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An introduction to the fungus-growing ants, Attini",
+      "snippet": "Abstract Although the modern Formicidae are typically opportunist omnivores, the diets of most species, like those of their carnivorous ancestors, still contain a large proportion of nutritionally rich, animal protein. The subfamily Myrmicinae contains some notable exceptions, including the granivorous ants of arid regions for which seeds constitute a major component of the diet. Completely herbivorous ants appear to he confined to the 12 genera of the Myrmicine tribe Attini, all of which are obligate symbionts with fungi, that are cultivated on substrates of vegetal origin. The fungus serves ",
+      "full_text": "Abstract Although the modern Formicidae are typically opportunist omnivores, the diets of most species, like those of their carnivorous ancestors, still contain a large proportion of nutritionally rich, animal protein. The subfamily Myrmicinae contains some notable exceptions, including the granivorous ants of arid regions for which seeds constitute a major component of the diet. Completely herbivorous ants appear to he confined to the 12 genera of the Myrmicine tribe Attini, all of which are obligate symbionts with fungi, that are cultivated on substrates of vegetal origin. The fungus serves as the sole larval food and probably as a principal part of the adult diet for primitive attines, although workers of those species that cut leaves from living plants also drink sap directly. There are approximately 190 species of attines (Weber 1972) distributed in the Nearctic and Neotropical hiogeographical regions between latitudes of approximately 40°N and 40°S.",
+      "url": "https://doi.org/10.1093/oso/9780198546399.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "D J Stradling"
+      ],
+      "venue": "Ant-Plant Interactions",
+      "publication_date": "1991",
+      "doi": "10.1093/oso/9780198546399.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The metapleural glands of fungus-growing and non-fungus-growing ants: Ultrastructural study",
+      "snippet": "The metapleural glands are considered an autapomorphic structure to ants and probable have an antibiotic or antifungal function. The present study was aimed at investigating the ultrastructural morphology of the metapleural glands in ants which have different feeding types: from fungus-growing ants, the higher and lower attine, and non-fungus-growing ants from the tribes Blepharidattini and Ectatommini analyzed by transmission electron microscopy. Plasma membrane invaginations in secretory cells of both fungus-growing and non-fungus-growing ants facilitate absorption of extracellular material ",
+      "full_text": "The metapleural glands are considered an autapomorphic structure to ants and probable have an antibiotic or antifungal function. The present study was aimed at investigating the ultrastructural morphology of the metapleural glands in ants which have different feeding types: from fungus-growing ants, the higher and lower attine, and non-fungus-growing ants from the tribes Blepharidattini and Ectatommini analyzed by transmission electron microscopy. Plasma membrane invaginations in secretory cells of both fungus-growing and non-fungus-growing ants facilitate absorption of extracellular material from hemolymph. Higher and lower attines differed slightly from non-fungus-growing ants, by the presence of oval secretory cells and well-developed RER in the metapleural glands, which indicates a higher production of secretion in attines. Also, well-developed Golgi regions in the leaf-cutting ants and Ectatommini probably modify the secretions, produced by the secretory cell or coming of the hemolymph, into pheromone or antimicrobial compounds, the latter mainly in leaf-cutting ants. Still, the secretory cells of the metapleural gland of leaf-cutting ants exhibited several mitochondria near microvilli of the intracytoplasmic portion of the canaliculus, indicating an important role of the metapleural gland in the production and transport of secretion in metapleural gland of leaf-cutting ants. Thus, our work corroborates other findings, however our results add that the slight ultrastructural difference in the metapleural glands of leaf-cutting ants can be due to the feeding type (fungus-growing ants), resulting in greater secretory capacity and antimicrobial properties to combat pathogens (for example, micro-fungi parasites Escovopsis ).",
+      "url": "https://doi.org/10.1163/15707563-00002446",
+      "_adapter": "crossref",
+      "authors": [
+        "Alexsandro Santana Vieira",
+        "Odair Correa Bueno",
+        "Maria Izabel Camargo-Mathias"
+      ],
+      "venue": "Animal Biology",
+      "publication_date": "2014",
+      "doi": "10.1163/15707563-00002446",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Morphophysiological Differences between the Metapleural Glands of Fungus-Growing and Non–Fungus-Growing Ants (Hymenoptera, Formicidae)",
+      "snippet": "Morphophysiological Differences between the Metapleural Glands of Fungus-Growing and Non–Fungus-Growing Ants (Hymenoptera, Formicidae)",
+      "full_text": null,
+      "url": "https://doi.org/10.1371/journal.pone.0043570",
+      "_adapter": "crossref",
+      "authors": [
+        "Alexsandro Santana Vieira",
+        "Odair Correa Bueno",
+        "Maria Izabel Camargo-Mathias"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2012",
+      "doi": "10.1371/journal.pone.0043570",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ecological Similarities of Fungus-growing Ants (Attini) and Termites (Macrotermitinae)",
+      "snippet": "Ecological Similarities of Fungus-growing Ants (Attini) and Termites (Macrotermitinae)",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004630765_024",
+      "_adapter": "crossref",
+      "authors": [
+        "Deborah A. Waller"
+      ],
+      "venue": "Advances in Myrmecology",
+      "publication_date": "1988",
+      "doi": "10.1163/9789004630765_024",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Control of a Rigid Wing Pumping Airborne Wind Energy System in all Operational Phases",
+      "snippet": "The control design of an airborne wind energy system with rigid aircraft, vertical take-off and landing, and pumping operation is described. A hierarchical control structure is implemented, in order to address all operational phases: take-off, transition to power generation, pumping energy generation cycles, transition to hovering, and landing. Control design at all hierarchical levels is described. The design approach is conceived and developed with real-world applicability as main driver. Aircraft design considerations in light of system maneuverability are presented, too, as well as three p",
+      "full_text": "The control design of an airborne wind energy system with rigid aircraft, vertical take-off and landing, and pumping operation is described. A hierarchical control structure is implemented, in order to address all operational phases: take-off, transition to power generation, pumping energy generation cycles, transition to hovering, and landing. Control design at all hierarchical levels is described. The design approach is conceived and developed with real-world applicability as main driver. Aircraft design considerations in light of system maneuverability are presented, too, as well as three possible alternative strategies for the retraction phase of the pumping cycle. The automatic control approach is assessed in simulation with a realistic model of the overall system, and the results yield a comparison among the three retraction strategies, clearly indicating the most efficient one. The presented results allow one to simulate the dynamical behavior of an AWE system in all operational phases, enabling further studies on all-round system automation, towards fully autonomous and reliable operation.",
+      "url": "https://arxiv.org/abs/2006.11141v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Davide Todeschini",
+        "Lorenzo Fagiano",
+        "Claudio Micheli",
+        "Aldo Cattano"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-19",
+      "doi": "10.1016/j.conengprac.2021.104794",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.11141v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Safe Control Synthesis via Input Constrained Control Barrier Functions",
+      "snippet": "This paper introduces the notion of an Input Constrained Control Barrier Function (ICCBF), as a method to synthesize safety-critical controllers for non-linear control affine systems with input constraints. The method identifies a subset of the safe set of states, and constructs a controller to render the subset forward invariant. The feedback controller is represented as the solution to a quadratic program, which can be solved efficiently for real-time implementation. Furthermore, we show that ICCBFs are a generalization of Higher Order Control Barrier Functions, and thus are applicable to sy",
+      "full_text": "This paper introduces the notion of an Input Constrained Control Barrier Function (ICCBF), as a method to synthesize safety-critical controllers for non-linear control affine systems with input constraints. The method identifies a subset of the safe set of states, and constructs a controller to render the subset forward invariant. The feedback controller is represented as the solution to a quadratic program, which can be solved efficiently for real-time implementation. Furthermore, we show that ICCBFs are a generalization of Higher Order Control Barrier Functions, and thus are applicable to systems of non-uniform relative degree. Simulation results are presented for the adaptive cruise control problem, and a spacecraft rendezvous problem.",
+      "url": "https://arxiv.org/abs/2104.01704v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Devansh Agrawal",
+        "Dimitra Panagou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-04-04",
+      "doi": "10.1109/CDC45484.2021.9682938",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2104.01704v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exponential input-to-state stabilization of a class of diagonal boundary control systems with delay boundary control",
+      "snippet": "This paper deals with the exponential input-to-state stabilization with respect to boundary disturbances of a class of diagonal infinite-dimensional systems via delay boundary control. The considered input delays are uncertain and time-varying. The proposed control strategy consists of a constant-delay predictor feedback controller designed on a truncated finite-dimensional model capturing the unstable modes of the original infinite-dimensional system. We show that the resulting closed-loop system is exponentially input-to-state stable with fading memory of both additive boundary input perturb",
+      "full_text": "This paper deals with the exponential input-to-state stabilization with respect to boundary disturbances of a class of diagonal infinite-dimensional systems via delay boundary control. The considered input delays are uncertain and time-varying. The proposed control strategy consists of a constant-delay predictor feedback controller designed on a truncated finite-dimensional model capturing the unstable modes of the original infinite-dimensional system. We show that the resulting closed-loop system is exponentially input-to-state stable with fading memory of both additive boundary input perturbations and disturbances in the computation of the predictor feedback.",
+      "url": "https://arxiv.org/abs/2003.05711v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hugo Lhachemi",
+        "Robert Shorten",
+        "Christophe Prieur"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-03-12",
+      "doi": "10.1016/j.sysconle.2020.104651",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2003.05711v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On $\\ell_2$-performance of weakly-hard real-time control systems",
+      "snippet": "This paper considers control systems with failures in the feedback channel, that occasionally lead to loss of the control input signal. A useful approach for modeling such failures is to consider window-based constraints on possible loss sequences, for example that at least r control attempts in every window of s are successful. A powerful framework to model such constraints are weakly-hard real-time constraints. Various approaches for stability analysis and the synthesis of stabilizing controllers for such systems have been presented in the past. However, existing results are mostly limited t",
+      "full_text": "This paper considers control systems with failures in the feedback channel, that occasionally lead to loss of the control input signal. A useful approach for modeling such failures is to consider window-based constraints on possible loss sequences, for example that at least r control attempts in every window of s are successful. A powerful framework to model such constraints are weakly-hard real-time constraints. Various approaches for stability analysis and the synthesis of stabilizing controllers for such systems have been presented in the past. However, existing results are mostly limited to asymptotic stability and rarely consider performance measures such as the resulting $\\ell_2$-gain. To address this problem, we adapt a switched system description where the switching sequence is constrained by a graph that captures the loss information. We present an approach for $\\ell_2$-performance analysis involving linear matrix inequalities (LMI). Further, leveraging a system lifting method, we propose an LMI-based approach for synthesizing state-feedback controllers with guaranteed $\\ell_2$-performance. The results are illustrated by a numerical example.",
+      "url": "https://arxiv.org/abs/2305.07875v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marc Seidel",
+        "Simon Lang",
+        "Frank Allgöwer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-13",
+      "doi": "10.1016/j.ejcon.2024.101056",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.07875v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Data-Driven Control of Nonlinear Systems: Beyond Polynomial Dynamics",
+      "snippet": "In this paper, we present a data-driven controller design method for continuous-time nonlinear systems, using no model knowledge but only measured data affected by noise. While most existing approaches focus on systems with polynomial dynamics, our approach allows to design controllers for unknown systems with rational or general non-polynomial dynamics. We first derive a data-driven parametrization of unknown nonlinear systems with rational dynamics. By applying robust control techniques to this parametrization, we obtain sum-of-squares based criteria for designing controllers with closed-loo",
+      "full_text": "In this paper, we present a data-driven controller design method for continuous-time nonlinear systems, using no model knowledge but only measured data affected by noise. While most existing approaches focus on systems with polynomial dynamics, our approach allows to design controllers for unknown systems with rational or general non-polynomial dynamics. We first derive a data-driven parametrization of unknown nonlinear systems with rational dynamics. By applying robust control techniques to this parametrization, we obtain sum-of-squares based criteria for designing controllers with closed-loop robust stability and performance guarantees for all systems which are consistent with the measured data and the assumed noise bound. We then apply this approach to control systems whose dynamics are linear in general non-polynomial basis functions by transforming them into polynomial systems. Finally, we apply the developed approaches to numerical examples.",
+      "url": "https://arxiv.org/abs/2011.11355v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Robin Strässer",
+        "Julian Berberich",
+        "Frank Allgöwer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-23",
+      "doi": "10.1109/CDC45484.2021.9683211",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.11355v3",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Geometric Programming-Based Control for Nonlinear, DAE-Constrained Water Distribution Networks",
+      "snippet": "Control of water distribution networks (WDNs) can be represented by an optimization problem with hydraulic models describing the nonlinear relationship between head loss, water flow, and demand. The problem is difficult to solve due to the non-convexity in the equations governing water flow. Previous methods used to obtain WDN controls (i.e., operational schedules for pumps and valves) have adopted simplified hydraulic models. One common assumption found in the literature is the modification of WDN topology to exclude loops and assume a known water flow direction. In this paper, we present a n",
+      "full_text": "Control of water distribution networks (WDNs) can be represented by an optimization problem with hydraulic models describing the nonlinear relationship between head loss, water flow, and demand. The problem is difficult to solve due to the non-convexity in the equations governing water flow. Previous methods used to obtain WDN controls (i.e., operational schedules for pumps and valves) have adopted simplified hydraulic models. One common assumption found in the literature is the modification of WDN topology to exclude loops and assume a known water flow direction. In this paper, we present a new geometric programming-based model predictive control approach, designed to solve the water flow equations and obtain WDN controls. The paper considers the nonlinear difference algebraic equation (DAE) form of the WDN dynamics, and the GP approach amounts to solving a series of convex optimization problems and requires neither the knowledge of water flow direction nor does it restrict the water network topology. A case study is presented to illustrate the performance of the proposed method.",
+      "url": "https://arxiv.org/abs/1902.06026v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shen Wang",
+        "Ahmad F. Taha",
+        "Nikolaos Gatsis",
+        "Marcio Giacomoni"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-02-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1902.06026v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parasitism by Entomopathogenic Fungi and Insect Host Defense Strategies.",
+      "snippet": "Entomopathogenic fungi, a group of insect pathogens, are characterized by high insecticidal efficacy and minimal environmental impact. They are commonly used as biopesticides for pest control due to their significant practical value. We here classify entomopathogenic fungi according to the process of fungal infection in hosts, changes in host behavior during infection, and mechanisms of spore transmission, and review the strategies employed by insects to resist infection, including physical barrier defenses, immune system defenses, and behavioral avoidance of fungal pathogens. This review also",
+      "full_text": "Entomopathogenic fungi, a group of insect pathogens, are characterized by high insecticidal efficacy and minimal environmental impact. They are commonly used as biopesticides for pest control due to their significant practical value. We here classify entomopathogenic fungi according to the process of fungal infection in hosts, changes in host behavior during infection, and mechanisms of spore transmission, and review the strategies employed by insects to resist infection, including physical barrier defenses, immune system defenses, and behavioral avoidance of fungal pathogens. This review also discusses the pathogenic mechanisms of fungi on insects and the closely linked co-evolution between fungal pathogens and insect defenses. In conclusion, a perspective on future research is provided, emphasizing the impact of insect population density and spore concentration in the environment on disease outbreaks.",
+      "url": "https://doi.org/10.3390/microorganisms13020283",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Zhang D",
+        "Qi H",
+        "Zhang F"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-01-27",
+      "doi": "10.3390/microorganisms13020283",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40005650",
+      "subject_terms": [
+        "Immune response",
+        "Co-evolution",
+        "Disease Dynamics",
+        "Infection Mechanisms",
+        "Insect Defense Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mind Control: How Parasites Manipulate Cognitive Functions in Their Insect Hosts.",
+      "snippet": "Neuro-parasitology is an emerging branch of science that deals with parasites that can control the nervous system of the host. It offers the possibility of discovering how one species (the parasite) modifies a particular neural network, and thus particular behaviors, of another species (the host). Such parasite-host interactions, developed over millions of years of evolution, provide unique tools by which one can determine how neuromodulation up-or-down regulates specific behaviors. In some of the most fascinating manipulations, the parasite taps into the host brain neuronal circuities to mani",
+      "full_text": "Neuro-parasitology is an emerging branch of science that deals with parasites that can control the nervous system of the host. It offers the possibility of discovering how one species (the parasite) modifies a particular neural network, and thus particular behaviors, of another species (the host). Such parasite-host interactions, developed over millions of years of evolution, provide unique tools by which one can determine how neuromodulation up-or-down regulates specific behaviors. In some of the most fascinating manipulations, the parasite taps into the host brain neuronal circuities to manipulate hosts cognitive functions. To name just a few examples, some worms induce crickets and other terrestrial insects to commit suicide in water, enabling the exit of the parasite into an aquatic environment favorable to its reproduction. In another example of behavioral manipulation, ants that consumed the secretions of a caterpillar containing dopamine are less likely to move away from the caterpillar and more likely to be aggressive. This benefits the caterpillar for without its ant bodyguards, it is more likely to be predated upon or attacked by parasitic insects that would lay eggs inside its body. Another example is the parasitic wasp, which induces a guarding behavior in its ladybug host in collaboration with a viral mutualist. To exert long-term behavioral manipulation of the host, parasite must secrete compounds that act through secondary messengers and/or directly on genes often modifying gene expression to produce long-lasting effects.",
+      "url": "https://doi.org/10.3389/fpsyg.2018.00572",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Libersat F",
+        "Kaiser M",
+        "Emanuel S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2018-05-01",
+      "doi": "10.3389/fpsyg.2018.00572",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "29765342",
+      "subject_terms": [
+        "Brain",
+        "Insects",
+        "Cognition",
+        "Hosts",
+        "parasites",
+        "parasitoids",
+        "Behavioral Manipulation"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Robust manipulation of the behavior of <i>Drosophila melanogaster</i> by a fungal pathogen in the laboratory.",
+      "snippet": "Many microbes induce striking behavioral changes in their animal hosts, but how they achieve this is poorly understood, especially at the molecular level. Mechanistic understanding has been largely constrained by the lack of an experimental system amenable to molecular manipulation. We recently discovered a strain of the behavior-manipulating fungal pathogen <i>Entomophthora muscae</i> infecting wild <i>Drosophila</i>, and established methods to infect <i>D. melanogaster</i> in the lab. Lab-infected flies manifest the moribund behaviors characteristic of <i>E. muscae</i> infection: hours befor",
+      "full_text": "Many microbes induce striking behavioral changes in their animal hosts, but how they achieve this is poorly understood, especially at the molecular level. Mechanistic understanding has been largely constrained by the lack of an experimental system amenable to molecular manipulation. We recently discovered a strain of the behavior-manipulating fungal pathogen <i>Entomophthora muscae</i> infecting wild <i>Drosophila</i>, and established methods to infect <i>D. melanogaster</i> in the lab. Lab-infected flies manifest the moribund behaviors characteristic of <i>E. muscae</i> infection: hours before death, they climb upward, extend their proboscides, affixing in place, then raise their wings, clearing a path for infectious spores to launch from their abdomens. We found that <i>E. muscae</i> invades the nervous system, suggesting a direct means by which the fungus could induce behavioral changes. Given the vast molecular toolkit available for <i>D. melanogaster</i>, we believe this new system will enable rapid progress in understanding how <i>E. muscae</i> manipulates host behavior.",
+      "url": "https://doi.org/10.7554/elife.34414",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Elya C",
+        "Lok TC",
+        "Spencer QE",
+        "McCausland H",
+        "Martinez CC",
+        "Eisen M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2018-07-26",
+      "doi": "10.7554/elife.34414",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "30047862",
+      "subject_terms": [
+        "Microbiology",
+        "Infectious disease",
+        "Behavior manipulation",
+        "D. Melanogaster",
+        "Entomopathogen",
+        "Entomophthora Muscae",
+        "Zombie Flies",
+        "Animals",
+        "Drosophila melanogaster",
+        "Gene Expression Profiling",
+        "Behavior, Animal",
+        "Female",
+        "Male",
+        "Host-Pathogen Interactions",
+        "Transcriptome"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Gene expression during zombie ant biting behavior reflects the complexity underlying fungal parasitic behavioral manipulation.",
+      "snippet": "<h4>Background</h4>Adaptive manipulation of animal behavior by parasites functions to increase parasite transmission through changes in host behavior. These changes can range from slight alterations in existing behaviors of the host to the establishment of wholly novel behaviors. The biting behavior observed in Carpenter ants infected by the specialized fungus Ophiocordyceps unilateralis s.l. is an example of the latter. Though parasitic manipulation of host behavior is generally assumed to be due to the parasite's gene expression, few studies have set out to test this.<h4>Results</h4>We exper",
+      "full_text": "<h4>Background</h4>Adaptive manipulation of animal behavior by parasites functions to increase parasite transmission through changes in host behavior. These changes can range from slight alterations in existing behaviors of the host to the establishment of wholly novel behaviors. The biting behavior observed in Carpenter ants infected by the specialized fungus Ophiocordyceps unilateralis s.l. is an example of the latter. Though parasitic manipulation of host behavior is generally assumed to be due to the parasite's gene expression, few studies have set out to test this.<h4>Results</h4>We experimentally infected Carpenter ants to collect tissue from both parasite and host during the time period when manipulated biting behavior is experienced. Upon observation of synchronized biting, samples were collected and subjected to mixed RNA-Seq analysis. We also sequenced and annotated the O. unilateralis s.l. genome as a reference for the fungal sequencing reads.<h4>Conclusions</h4>Our mixed transcriptomics approach, together with a comparative genomics study, shows that the majority of the fungal genes that are up-regulated during manipulated biting behavior are unique to the O. unilateralis s.l. genome. This study furthermore reveals that the fungal parasite might be regulating immune- and neuronal stress responses in the host during manipulated biting, as well as impairing its chemosensory communication and causing apoptosis. Moreover, we found genes up-regulated during manipulation that putatively encode for proteins with reported effects on behavioral outputs, proteins involved in various neuropathologies and proteins involved in the biosynthesis of secondary metabolites such as alkaloids.",
+      "url": "https://doi.org/10.1186/s12864-015-1812-x",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "de Bekker C",
+        "Ohm RA",
+        "Loreto RG",
+        "Sebastian A",
+        "Albert I",
+        "Merrow M",
+        "Brachmann A",
+        "Hughes DP"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2015-08-19",
+      "doi": "10.1186/s12864-015-1812-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "26285697",
+      "subject_terms": [
+        "Animals",
+        "Ants",
+        "Saccharomycetales",
+        "Gene Expression Profiling",
+        "Sequence Analysis, RNA",
+        "Behavior, Animal",
+        "Phylogeny",
+        "Gene Expression Regulation",
+        "Genome, Fungal",
+        "Genome, Insect",
+        "Host-Pathogen Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Ecology of Eating Systems",
+      "snippet": "The Ecology of Eating Systems",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/7122605",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Brüssow H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2007-01-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Domoic acid",
+        "Harbor Seal",
+        "Bluefin Tuna",
+        "Killer Whale",
+        "Eating System"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pathogens and parasites: strategies and challenges.",
+      "snippet": "The threat of emerging infections grows with the swelling tide of the human population and the continued disregard for the health of the environment. One of our most urgent challenges in public health is to understand the evolution and natural history of pathogens and parasites and how a sudden shift in virulence or in targeted host population may occur without warning. Viruses call for especially close watching. They are mostly genes and have mastered the art of manipulating other genes. Some are planktonic in the world's oceans, numbering 10 billion per liter of seawater; some are planktonic",
+      "full_text": "The threat of emerging infections grows with the swelling tide of the human population and the continued disregard for the health of the environment. One of our most urgent challenges in public health is to understand the evolution and natural history of pathogens and parasites and how a sudden shift in virulence or in targeted host population may occur without warning. Viruses call for especially close watching. They are mostly genes and have mastered the art of manipulating other genes. Some are planktonic in the world's oceans, numbering 10 billion per liter of seawater; some are planktonic in our blood; some lie low inside cells; some take over a cell's replication machinery and explode the cell with new copies of themselves; and some splice their genes seamlessly into our chromosomes. The twin themes of genetic diversity and natural selection are explored in this review, with their relevance to viruses, the vertebrate immune system, virulence, and communicable disease epidemiology.",
+      "url": "https://doi.org/10.1080/08998280.2000.11927638",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dimijian GG"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2000-01-01",
+      "doi": "10.1080/08998280.2000.11927638",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "16389321",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Introduction to Fungi",
+      "snippet": "What is a fungus?A fungus is a eukaryote that digests food externally and absorbs nutrients directly through its cell walls. Most fungi reproduce by spores and have a body (thallus) composed of microscopic tubular cells called hyphae. Fungi are heterotrophs and, like animals, obtain their carbon and energy from other organisms. Some fungi obtain their nutrients from a living host (plant or animal) and are called biotrophs; others obtain their nutrients from dead plants or animals and are called saprotrophs (saprophytes, saprobes). Some fungi infect a living host, but kill host cells in order t",
+      "full_text": "What is a fungus?A fungus is a eukaryote that digests food externally and absorbs nutrients directly through its cell walls. Most fungi reproduce by spores and have a body (thallus) composed of microscopic tubular cells called hyphae. Fungi are heterotrophs and, like animals, obtain their carbon and energy from other organisms. Some fungi obtain their nutrients from a living host (plant or animal) and are called biotrophs; others obtain their nutrients from dead plants or animals and are called saprotrophs (saprophytes, saprobes). Some fungi infect a living host, but kill host cells in order to obtain their nutrients; these are called necrotrophs. How old are fungi? Fungi are an ancient group-not as old as bacteria, which fossil evidence suggests may be 3. 5 billion years old-but the earliest fungal fossils are from the Ordovician, 460 to 455 million years old (Redecker et al. 2000). Based on fossil evidence, the earliest vascular land plants didn't appear until approximately 425 million years ago, and some scientists believe that fungi may have played an essential role in the colonization of land by these early plants (Redeker et al. 2000). Mushrooms exquisitely preserved in amber from the Late Cretaceous (94 million years ago) tell us that there were mushroom-forming fungi remarkably similar to those that exist today when dinosaurs were roaming the planet (Hibbett et al. 2003). However, the fungal fossil record is incomplete and provides only a minimum time estimate for when different groups of fungi evolved. Molecular data suggest that fungi are much older than indicated by the fossil record, and may have arisen more than one billion years ago (Parfrey et al. 2011). How many fungi are there? No one knows for sure how many species of fungi there are on our planet at this point in time, but what is known is that at least 99,000 species of fungi have been described, and new species are described at the rate of approximately 1200 per year (Blackwell 2011;Kirk et al. 2008).A conservative estimate of the total number of fungal species thought to exist is 1. 5 million (Hawksworth 2001). To come up with this figure, Hawksworth estimated the known numbers of plant and fungal species from countries in which both plants and fungi have been well-studied-Great Britain and Ireland, in this case-and determined there were six fungal species for every native plant species. The total number of plant species worldwide is approximately 250,000, and if the ratio of fungi to plants in Great Britain is typical of what occurs elsewhere, there should be at least 1. 5 million species of fungi (6 × 250,000; Hawksworth 2001).",
+      "url": "https://openalex.org/W807467646",
+      "_adapter": "openalex",
+      "authors": [
+        "Christopher R. Little",
+        "L. M. Carris",
+        "Carol M. Stiles"
+      ],
+      "venue": "K-State Research Exchange (Kansas State University)",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "fungi",
+        "fungal taxonomy",
+        "fungal evolution",
+        "fungal diversity",
+        "fossil fungi",
+        "fungal ecology",
+        "fungal hyphae",
+        "spores",
+        "saprotrophs",
+        "plant-fungal interactions",
+        "fungal mutualism",
+        "fungal parasitism",
+        "fungal symbiosis",
+        "fungal biogeography",
+        "Mycorrhizal Fungi and Plant Interactions",
+        "Plant Pathogens and Fungal Diseases"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Artificial inoculation with Ips typographus-associated blue stain fungi can kill healthy Norway spruce trees",
+      "snippet": "An infection experimcnt was made to test the pathogenicity of two Ceratocystis species on Norway spruce trees. Water stress in inoculated and control trees was measured by means of xylem water potential, stomatal aperture and transpiration stream velocity. Most trees inoculated with C. polonica, alone or in combination with C. penicillata, became water-stressed. Ten weeks after inoculation almost all sapwood of water-stressed trees was blue-stained at the level of inoculation. Trees inoculated with C. penicillata alone did not become water-stressed, and their sapwood was not blue-stained. The ",
+      "full_text": "An infection experimcnt was made to test the pathogenicity of two Ceratocystis species on Norway spruce trees. Water stress in inoculated and control trees was measured by means of xylem water potential, stomatal aperture and transpiration stream velocity. Most trees inoculated with C. polonica, alone or in combination with C. penicillata, became water-stressed. Ten weeks after inoculation almost all sapwood of water-stressed trees was blue-stained at the level of inoculation. Trees inoculated with C. penicillata alone did not become water-stressed, and their sapwood was not blue-stained. The results indicate that C. polonica is a highly qualified accomplice to Ips typographus in its killing of spruce trees.",
+      "url": "https://openalex.org/W2896327795",
+      "_adapter": "openalex",
+      "authors": [
+        "Richard Horntvedt",
+        "Erik Christiansen",
+        "Halvor Solheim",
+        "Shasheng Wang"
+      ],
+      "venue": "NVA (Nasjonalt vitenarkiv)",
+      "publication_date": "1983",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "spruce bark beetle",
+        "Ceratocystis polonica",
+        "Norway spruce",
+        "blue stain fungi",
+        "bark beetles",
+        "water stress",
+        "xylem water potential",
+        "stomatal aperture",
+        "transpiration",
+        "sapwood discoloration",
+        "pathogenicity",
+        "Forest Insect Ecology and Management",
+        "Plant Pathogens and Fungal Diseases",
+        "Phytoplasmas and Hemiptera pathogens"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Application of entomopathogenic fungi for insect pests control",
+      "snippet": "The grasshoppers and locust are one of the very familiar groups of insects to mankind. They cause significant damage to crops and cultivators protect their crops by using different chemical pesticides which put harmful effects on the human as well as on environment. During current era biological control is recommended to reduce the numbers of insects in field. In the complex of biological control agents entomopathogenic fungi are more effective and most successfully utilized insect pathogen. In this respect Aspergillus, Beauveria, Metarhizium, Lecanicillium spp. are gaining importance in the c",
+      "full_text": "The grasshoppers and locust are one of the very familiar groups of insects to mankind. They cause significant damage to crops and cultivators protect their crops by using different chemical pesticides which put harmful effects on the human as well as on environment. During current era biological control is recommended to reduce the numbers of insects in field. In the complex of biological control agents entomopathogenic fungi are more effective and most successfully utilized insect pathogen. In this respect Aspergillus, Beauveria, Metarhizium, Lecanicillium spp. are gaining importance in the crop pest control in recent years due to the simpler, easier and cheaper mass production techniques. Many entomopathogenic species registered world-wide for insect’s control but this practice is currently under consideration as a potential alternative to chemical insecticides for insects control in Pakistan. Present study focused on control of acridid because member of this group are major agricultural pests. They destroyed the rice, sugarcane, wheat, maize and fodder crops in everywhere. For control of this pest several pesticides of billion rupees are used indiscriminately in every year. So, there should be suitable, beneficial and cheap alternative of these poisonous chemical. For this purpose the biological control is very important therefore, an attempt was made to introduce pathogenic fungi, against the reduction of acridid population in Sindh.",
+      "url": "https://openalex.org/W2605458563",
+      "_adapter": "openalex",
+      "authors": [
+        "Riffat Sultana",
+        "Santosh Kumar",
+        "Dürdane Yanar"
+      ],
+      "venue": "Journal of Entomology and Zoology Studies",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "entomopathogenic fungi",
+        "biological control",
+        "grasshoppers",
+        "locusts",
+        "Beauveria",
+        "Metarhizium",
+        "Lecanicillium",
+        "Aspergillus",
+        "insecticide alternatives",
+        "crop pest management",
+        "Sindh",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect Pest Control Strategies",
+        "Insect and Pesticide Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fungi That Infect Insects: Altering Host Behavior and Beyond",
+      "snippet": "Approximately 1,000 species of the fungal phyla Microsporidia, Chytridiomycota, Ento-mophthoromycota (order: Entomophthorales), Basidiomycota, and Ascomycota are known to infect and kill insects [1]. Of these, species such as Beauveria bassiana andMetarhizium robert-sii (Ascomycota: Hypocreales) are well-studied models for exploring the mechanisms of fun-",
+      "full_text": "Approximately 1,000 species of the fungal phyla Microsporidia, Chytridiomycota, Ento-mophthoromycota (order: Entomophthorales), Basidiomycota, and Ascomycota are known to infect and kill insects [1]. Of these, species such as Beauveria bassiana andMetarhizium robert-sii (Ascomycota: Hypocreales) are well-studied models for exploring the mechanisms of fun-",
+      "url": "https://openalex.org/W1540279156",
+      "_adapter": "openalex",
+      "authors": [
+        "Yanfang Shang",
+        "Peng Feng",
+        "Chengshu Wang"
+      ],
+      "venue": "PLoS Pathogens",
+      "publication_date": "2015",
+      "doi": "10.1371/journal.ppat.1005037",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "entomopathogenic fungi",
+        "Beauveria bassiana",
+        "Metarhizium robertsii",
+        "fungal infection mechanism",
+        "microsporidia",
+        "Chytridiomycota",
+        "Entomophthorales",
+        "Basidiomycota",
+        "Ascomycota",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Plant and Fungal Interactions Research",
+        "Insect and Pesticide Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Evolutionary Interaction Networks of Insect Pathogenic Fungi",
+      "snippet": "Lineages of insect pathogenic fungi are concentrated in three major clades: Hypocreales (several genera), Entomophthoromycota (orders Entomophthorales and Neozygitales), and Onygenales (genus Ascosphaera). Our review focuses on aspects of the evolutionary biology of these fungi that have remained underemphasized in previous reviews. To ensure integration with the better-known domains of insect pathology research, we followed a conceptual framework formulated by Tinbergen, asking complementary questions on mechanism, ontogeny, phylogeny, and adaptation. We aim to provide an introduction to the ",
+      "full_text": "Lineages of insect pathogenic fungi are concentrated in three major clades: Hypocreales (several genera), Entomophthoromycota (orders Entomophthorales and Neozygitales), and Onygenales (genus Ascosphaera). Our review focuses on aspects of the evolutionary biology of these fungi that have remained underemphasized in previous reviews. To ensure integration with the better-known domains of insect pathology research, we followed a conceptual framework formulated by Tinbergen, asking complementary questions on mechanism, ontogeny, phylogeny, and adaptation. We aim to provide an introduction to the merits of evolutionary approaches for readers with a background in invertebrate pathology research and to make the insect pathogenic fungi more accessible as model systems for evolutionary biologists. We identify a number of questions in which fundamental research can offer novel insights into the evolutionary forces that have shaped host specialization and life-history traits such as spore number and size, somatic growth rate, toxin production, and interactions with host immune systems.",
+      "url": "https://openalex.org/W2166153858",
+      "_adapter": "openalex",
+      "authors": [
+        "Jacobus J. Boomsma",
+        "Annette Bruun Jensen",
+        "Nicolai V. Meyling",
+        "Jørgen Eilenberg"
+      ],
+      "venue": "Annual Review of Entomology",
+      "publication_date": "2013",
+      "doi": "10.1146/annurev-ento-011613-162054",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "insect pathogenic fungi",
+        "evolutionary biology",
+        "Hypocreales",
+        "Entomophthorales",
+        "Onygenales",
+        "host specialization",
+        "life-history traits",
+        "sporulation",
+        "toxin production",
+        "fungal phylogeny",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect and Arachnid Ecology and Behavior",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Insect Pathogenic Fungi: Genomics, Molecular Interactions, and Genetic Improvements",
+      "snippet": "Entomopathogenic fungi play a pivotal role in the regulation of insect populations in nature, and representative species have been developed as promising environmentally friendly mycoinsecticides. Recent advances in the genome biology of insect pathogenic fungi have revealed genomic features associated with fungal adaptation to insect hosts and different host ranges, as well as the evolutionary relationships between insect and noninsect pathogens. By using species in the Beauveria and Metarhizium genera as models, molecular biology studies have revealed the genes that function in fungus-insect",
+      "full_text": "Entomopathogenic fungi play a pivotal role in the regulation of insect populations in nature, and representative species have been developed as promising environmentally friendly mycoinsecticides. Recent advances in the genome biology of insect pathogenic fungi have revealed genomic features associated with fungal adaptation to insect hosts and different host ranges, as well as the evolutionary relationships between insect and noninsect pathogens. By using species in the Beauveria and Metarhizium genera as models, molecular biology studies have revealed the genes that function in fungus-insect interactions and thereby contribute to fungal virulence. Taken together with efforts toward genetic improvement of fungal virulence and stress resistance, knowledge of entomopathogenic fungi will potentiate cost-effective applications of mycoinsecticides for pest control in the field. Relative to our advanced insights into the mechanisms of fungal pathogenesis in plants and humans, future studies will be necessary to unravel the gene-for-gene relationships in fungus-insect interactive models.",
+      "url": "https://openalex.org/W2341636404",
+      "_adapter": "openalex",
+      "authors": [
+        "Chengshu Wang",
+        "Sibao Wang"
+      ],
+      "venue": "Annual Review of Entomology",
+      "publication_date": "2016",
+      "doi": "10.1146/annurev-ento-031616-035509",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "entomopathogenic fungi",
+        "mycoinsecticides",
+        "Beauveria",
+        "Metarhizium",
+        "fungal virulence",
+        "host range adaptation",
+        "fungal genomics",
+        "gene-for-gene interaction",
+        "stress tolerance",
+        "biological control",
+        "fungal evolution",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Plant and Fungal Interactions Research",
+        "Insect and Pesticide Research"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Entomophathogenic fungi of Zophiuma butawengi (Heller) and prospecis of biological control",
+      "snippet": "The efficacy of the three fungi was tested in the laboratory on late instar nymphs of Z. butawengi. Spores of M. anisopliae and of P. lilacinum, and ground of H. citriformis were used as inocula and each fungus was applied at three concentrations of 1 x 104 , 1 x 105 and 1 x 106 spores per ml. Water and nil treatment were applied as controls. At the end of the experiment, the cadavers collected from the bioassay were isolated and identified to confirm Koch's postulates. The three fungi were successfully isolated from the test insects, however, the majority of the isolates were saprophytic fung",
+      "full_text": "The efficacy of the three fungi was tested in the laboratory on late instar nymphs of Z. butawengi. Spores of M. anisopliae and of P. lilacinum, and ground of H. citriformis were used as inocula and each fungus was applied at three concentrations of 1 x 104 , 1 x 105 and 1 x 106 spores per ml. Water and nil treatment were applied as controls. At the end of the experiment, the cadavers collected from the bioassay were isolated and identified to confirm Koch's postulates. The three fungi were successfully isolated from the test insects, however, the majority of the isolates were saprophytic fungi. The mortality data from the bioassay were analysed using binomial generalised linear mixed models. To get a general indication of how the fungal treatments performed, the effect of all fungal treatments were pooled and compared against the controls. Insect deaths by the pooled fungal treatment was not statistically different from the control treatments, however, the pooled fungal treatment killed test insects quicker than the controls. When the effects of individual concentrations were tested, there was statistical significant difference between their cumulative mortality indicating the different concentrations killed differently. The rate at which individual concentrations killed test insects also varied.",
+      "url": "https://openalex.org/W2758169754",
+      "_adapter": "openalex",
+      "authors": [
+        "Deane N Woruba"
+      ],
+      "venue": "Charles Sturt University Research Output (CRO)",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "entomopathogenic fungi",
+        "biological control",
+        "Metarhizium anisopliae",
+        "Koch's postulates",
+        "saprotrophic fungi",
+        "insect mortality",
+        "fungal concentration",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect and Pesticide Research",
+        "Insect Pest Control Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fungi as a source of bioactive molecules for the development of longevity medicines",
+      "snippet": "Age-related loss of function brings age-related disease, and therefore it is of primary importance to search for interventions that can help minimize detrimental symptoms people deal with in old age. Fungi have always been given a great deal of attention and reverence in traditional medical practices for their ability to minimize harmful symptoms of diseases. More recently, the role of fungi in influencing healthspan and lifespan is being directly studied in the lab. To treat animal model organisms with fungi-derived molecules, extractions from different life cycle stages of fungi are performe",
+      "full_text": "Age-related loss of function brings age-related disease, and therefore it is of primary importance to search for interventions that can help minimize detrimental symptoms people deal with in old age. Fungi have always been given a great deal of attention and reverence in traditional medical practices for their ability to minimize harmful symptoms of diseases. More recently, the role of fungi in influencing healthspan and lifespan is being directly studied in the lab. To treat animal model organisms with fungi-derived molecules, extractions from different life cycle stages of fungi are performed. This includes mycelium (the vegetative stage), sporocarps (the reproductive stage), or spores (the end product of the reproductive stage), and each stage provides a variety of bioactive compounds. These bioactive compounds include glycoproteins, polysaccharides, triterpenoids, meroterpenoids, sesquiterpenoids, steroids, alkaloids, benzopyran derivatives, and benzoic acid derivatives, amongst others. In this work, we review evidence that fungal extracts from multiple species can have beneficial effects on the lifespan and healthspan of model organisms, such as C. elegans worms, D. melanogaster flies, and M. musculus mice. We cover extraction methods and lifespan effects of Ganoderma lucidum (i.e. Reishi), Lentinula edodes (i.e. Shiitake), the genus Auricularia (i.e. jelly ear mushrooms), the genera Cordyceps and Ophiocordyceps (e.g. the caterpillar fungi), Hericium erinaceus (i.e. Lion's mane), the mold genus Monascus, and also Inonotus obliquus (i.e. Chaga), Grifola frondosa (i.e. Maitake or hen-of-the-woods), the genus Pleurotus (e.g. oyster mushrooms), and Agaricus subrufescens (i.e. the almond mushroom). We propose that further research on fungal extracts will provide a greater picture of the role fungi-derived bioactive molecules can have in developing longevity and neuroprotective medicines for humans.",
+      "url": "https://openalex.org/W4363646987",
+      "_adapter": "openalex",
+      "authors": [
+        "Yuliia Shevchuk",
+        "Kim P. C. Kuypers",
+        "Georges E. Janssens"
+      ],
+      "venue": "Ageing Research Reviews",
+      "publication_date": "2023",
+      "doi": "10.1016/j.arr.2023.101929",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fungi",
+        "bioactive compounds",
+        "longevity",
+        "lifespan extension",
+        "healthspan",
+        "fungal extracts",
+        "mycelium",
+        "sporocarps",
+        "spores",
+        "Ganoderma lucidum",
+        "shiitake mushroom",
+        "Auricularia",
+        "Cordyceps",
+        "Ophiocordyceps",
+        "Hericium erinaceus",
+        "Monascus"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Synthetic drug kills fungi but spares kidney cells",
+      "snippet": "Synthetic drug kills fungi but spares kidney cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1038/d41586-023-03358-y",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Nature",
+      "publication_date": "2023",
+      "doi": "10.1038/d41586-023-03358-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reducing Aircraft Climb Trajectory Prediction Errors with Top-of-Climb Data",
+      "snippet": "Reducing Aircraft Climb Trajectory Prediction Errors with Top-of-Climb Data",
+      "full_text": null,
+      "url": "https://doi.org/10.2514/6.2013-5129",
+      "_adapter": "crossref",
+      "authors": [
+        "David P. Thipphavong"
+      ],
+      "venue": "AIAA Guidance, Navigation, and Control (GNC) Conference",
+      "publication_date": "2013",
+      "doi": "10.2514/6.2013-5129",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SALIVA PEPTIDE KILLS BACTERIA, FUNGI",
+      "snippet": "SALIVA PEPTIDE KILLS BACTERIA, FUNGI",
+      "full_text": null,
+      "url": "https://doi.org/10.14219/jada.archive.2002.0258",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Journal of the American Dental Association",
+      "publication_date": "2002",
+      "doi": "10.14219/jada.archive.2002.0258",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "USA: Smoking Kills baseball team---a teenager explains",
+      "snippet": "USA: Smoking Kills baseball team---a teenager explains",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/tc.8.1.14b",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Tobacco Control",
+      "publication_date": "1999",
+      "doi": "10.1136/tc.8.1.14b",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHOICE OF CLIMB/DESCENT SYMBOLS FOR AIR TRAFFIC CONTROL DISPLAYS",
+      "snippet": "CHOICE OF CLIMB/DESCENT SYMBOLS FOR AIR TRAFFIC CONTROL DISPLAYS",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781482272574-52",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Contemporary Ergonomics",
+      "publication_date": "1994",
+      "doi": "10.1201/9781482272574-52",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "It's true. It kills. It's great!",
+      "snippet": "It's true. It kills. It's great!",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/tc.9.1.9f",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Tobacco Control",
+      "publication_date": "2000",
+      "doi": "10.1136/tc.9.1.9f",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Philip Morris promotional gimmick kills two in Poland",
+      "snippet": "Philip Morris promotional gimmick kills two in Poland",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/tc.7.1.86",
+      "_adapter": "crossref",
+      "authors": [
+        "S. THOMPSON"
+      ],
+      "venue": "Tobacco Control",
+      "publication_date": "1998",
+      "doi": "10.1136/tc.7.1.86",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Standing climb and rebounds",
+      "snippet": "Standing climb and rebounds",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781350927568",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Standing climb and rebounds",
+      "publication_date": "2019",
+      "doi": "10.5040/9781350927568",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An integrated model for anthrax-free zone development in developing countries.",
+      "snippet": "Anthrax is more prevalent in impoverished nations and those without veterinarian public health initiatives. A comprehensive strategy was pursued to build an anthrax-free model in which there would be no anthrax. The strategy included routine vaccination, increased public awareness, rapid confirmation, and prompt disposal, as well as the establishment of an effective surveillance system, the development of an emergency prevention system, the enforcement of regulations, and the improvement of collaboration between human health and veterinary services. From 2017 through 2020, several initiatives ",
+      "full_text": "Anthrax is more prevalent in impoverished nations and those without veterinarian public health initiatives. A comprehensive strategy was pursued to build an anthrax-free model in which there would be no anthrax. The strategy included routine vaccination, increased public awareness, rapid confirmation, and prompt disposal, as well as the establishment of an effective surveillance system, the development of an emergency prevention system, the enforcement of regulations, and the improvement of collaboration between human health and veterinary services. From 2017 through 2020, several initiatives including both social and laboratory activities were performed. After strictly applying the study's procedures, it was determined that the vast majority of community people (97.5%) were knowledgeable of the disease's nature, prevalence, significance to public health, and treatment in the study area. The farmers' risky practices and attitudes about the killing of sick livestock decreased dramatically (85%). The vaccination rate climbed from 40% to 85%, and the proportion of farmers who can presumptively identify anthrax based on its prominent clinical symptoms rose from 30% to 85%. A confirmation methodology based on PCR was implemented. A geographical map depicting the green and dangerous pastureland was created. The formation of a steering group to assess the progress of scientific activity. Locals established a slaughterhouse in that location, where individuals slaughtered their animals following veterinary examination and strictly followed drug withdrawal period. The contaminated area has been free of anthrax infection for four years as a consequence of these efforts. There also reduction of antibiotic used due to mass awareness. The study indicated that the model is an efficient, effective, and appropriate technique for establishing an anthrax-free zone where no anthrax outbreaks would occur. It could be replicated in any part of the world where socioeconomic and geographical conditions are similar. Copyright © 2023 The Authors. Published by Elsevier Ltd.. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37953112/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Sarker, Md Shahjahan Ali",
+        "Shahid, Md Ahosanul Haque",
+        "Rahman, Md Bahanur",
+        "Nazir, K H M Nazmul Hussain"
+      ],
+      "venue": "Journal of infection and public health",
+      "publication_date": "2023-Dec",
+      "doi": "10.1016/j.jiph.2023.10.024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "37953112",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Humans",
+        "Anthrax",
+        "Developing Countries",
+        "Disease Outbreaks",
+        "Public Health",
+        "Livestock"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Baculovirus-Induced Climbing Behavior Favors Intraspecific Necrophagy and Efficient Disease Transmission in Spodoptera exigua.",
+      "snippet": "Shortly prior to death, many species of Lepidoptera infected with nucleopolyhedrovirus climb upwards on the host plant. This results in improved dissemination of viral occlusion bodies over plant foliage and an increased probability of transmission to healthy conspecific larvae. Following applications of Spodoptera exigua multiple nucleopolyhedrovirus for control of Spodoptera exigua on greenhouse-grown sweet pepper crops, necrophagy was observed by healthy S. exigua larvae that fed on virus-killed conspecifics. We examined whether this risky behavior was induced by olfactory or phagostimulant",
+      "full_text": "Shortly prior to death, many species of Lepidoptera infected with nucleopolyhedrovirus climb upwards on the host plant. This results in improved dissemination of viral occlusion bodies over plant foliage and an increased probability of transmission to healthy conspecific larvae. Following applications of Spodoptera exigua multiple nucleopolyhedrovirus for control of Spodoptera exigua on greenhouse-grown sweet pepper crops, necrophagy was observed by healthy S. exigua larvae that fed on virus-killed conspecifics. We examined whether this risky behavior was induced by olfactory or phagostimulant compounds associated with infected cadavers. Laboratory choice tests and olfactometer studies, involving infected and non-infected cadavers placed on spinach leaf discs, revealed no evidence for greater attraction of healthy larvae to virus-killed over non-infected cadavers. Physical contact or feeding on infected cadavers resulted in a very high incidence of transmission (82-93% lethal disease). Observations on the behavior of S. exigua larvae on pepper plants revealed that infected insects died on the uppermost 10% of foliage and closer to the plant stem than healthy conspecifics of the same stage, which we considered clear evidence of baculovirus-induced climbing behavior. Healthy larvae that subsequently foraged on the plant were more frequently observed closer to the infected than the non-infected cadaver. Healthy larvae also encountered and fed on infected cadavers significantly more frequently and more rapidly than larvae that fed on non-infected cadavers. Intraspecific necrophagy on infected cadavers invariably resulted in virus transmission and death of the necrophagous insect. We conclude that, in addition to improving the dissemination of virus particles over plant foliage, baculovirus-induced climbing behavior increases the incidence of intraspecific necrophagy in S. exigua, which is the most efficient mechanism of transmission of this lethal pathogen.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26402061/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Rebolledo, Dulce",
+        "Lasa, Rodrigo",
+        "Guevara, Roger",
+        "Murillo, Rosa",
+        "Williams, Trevor"
+      ],
+      "venue": "PloS one",
+      "publication_date": "2015",
+      "doi": "10.1371/journal.pone.0136742",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "26402061",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Behavior, Animal",
+        "Larva",
+        "Nucleopolyhedroviruses",
+        "Plant Diseases",
+        "Spodoptera"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Conned by the enemy: the entomopathogenic fungus Metarhizium anisopliae lures and kills Drosophila suzukii.",
+      "snippet": "<h4>Background</h4>Drosophila suzukii, commonly known as spotted wing drosophila (SWD), is a highly invasive and economically major pest that inflicts significant damage on soft-skinned fruit crops, including raspberries, blueberries, strawberries, blackberries, cherries and grapes. The recent invasion of D. suzukii in Africa represents a key impediment to the berry industry on the continent. Conventional control strategies for this pest rely heavily on chemical insecticides, which pose several adverse side effects on biodiversity and environmental health. In this study, we evaluated five Meta",
+      "full_text": "<h4>Background</h4>Drosophila suzukii, commonly known as spotted wing drosophila (SWD), is a highly invasive and economically major pest that inflicts significant damage on soft-skinned fruit crops, including raspberries, blueberries, strawberries, blackberries, cherries and grapes. The recent invasion of D. suzukii in Africa represents a key impediment to the berry industry on the continent. Conventional control strategies for this pest rely heavily on chemical insecticides, which pose several adverse side effects on biodiversity and environmental health. In this study, we evaluated five Metarhizium anisopliae isolates (ICIPE 7, ICIPE 18, ICIPE 20, ICIPE 30, ICIPE 78) for development as a biopesticide for D. suzukii management, by assessing both their direct pathogenicity and indirect effects via fungal volatile-mediated behavioral responses.<h4>Result</h4>All five M. anisopliae isolates led to high mortality in D. suzukii. The median lethal time (MLT<sub>50</sub>) showed that the ICIPE 78 isolate had the fastest action (4.75 ± 1.03 days) followed by ICIPE 7, ICIPE 18, ICIPE 30, and ICIPE 20, with MLT<sub>50</sub> of 5 to 8 days. ICIPE 78 was horizontally transmitted by donor flies, and the fertility of recipient females was negatively impacted. We further documented that ICIPE 78 induced significant attraction to D. suzukii. Moreover, sporulated cadavers hosting ICIPE 78 attracted and infected healthy flies.<h4>Conclusion</h4>The high pathogenicity of ICIPE 78 and its attraction to D. suzukii could be explored for pest suppression, especially as this isolate is already commercialized against other pests, which could facilitate its registration for use against D. suzukii through label extension. © 2026 The Author(s). Pest Management Science published by John Wiley & Sons Ltd on behalf of Society of Chemical Industry.",
+      "url": "https://doi.org/10.1002/ps.70576",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Farid IM",
+        "Ndlela S",
+        "Becher PG",
+        "Weldon CW",
+        "Azrag AG",
+        "Schiöth HB",
+        "Mohamed SA",
+        "Ekesi S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-27",
+      "doi": "10.1002/ps.70576",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41589625",
+      "subject_terms": [
+        "Horticulture",
+        "Virulence",
+        "Biopesticide",
+        "horizontal transmission",
+        "Animals",
+        "Drosophila",
+        "Pest Control, Biological",
+        "Female",
+        "Metarhizium"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Drosophila host defense mechanisms against filamentous fungal pathogens with diverse lifestyles.",
+      "snippet": "Entomopathogenic fungi serve as powerful regulators of insect populations in nature. However, how immune effectors combat fungal pathogens remains incompletely understood. We employ Drosophila melanogaster as a genetically tractable model to dissect immune defense mechanisms against diverse fungal pathogens. We show that the Toll pathway is the key determinant of immunity against all species tested regardless of their ecological strategy, primarily through resistance mechanisms that limit fungal proliferation. In addition, melanization, but not phagocytosis or the Imd pathway, also has a role ",
+      "full_text": "Entomopathogenic fungi serve as powerful regulators of insect populations in nature. However, how immune effectors combat fungal pathogens remains incompletely understood. We employ Drosophila melanogaster as a genetically tractable model to dissect immune defense mechanisms against diverse fungal pathogens. We show that the Toll pathway is the key determinant of immunity against all species tested regardless of their ecological strategy, primarily through resistance mechanisms that limit fungal proliferation. In addition, melanization, but not phagocytosis or the Imd pathway, also has a role in limiting fungal entry and proliferation. Additionally, we show that fungal protease detection by Persephone has a quantitatively more critical role than the glucan sensor GNBP3 in the activation of the Toll pathway upon fungal infection. Our study also reveals that the fly-obligate fungus Entomophthora muscae employs a vegetative development strategy to hide from the host immune response. These findings reveal that Drosophila immune mechanisms effectively defend against a broad range of fungal pathogens, while highlighting striking adaptations to overcome these defenses in highly specialized fungal pathogens such as E. muscae.",
+      "url": "https://doi.org/10.1371/journal.ppat.1013995",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Liu G",
+        "Tian Y",
+        "Hanson MA",
+        "Sah PK",
+        "Li J",
+        "Lemaitre B"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-23",
+      "doi": "10.1371/journal.ppat.1013995",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41871157",
+      "subject_terms": [
+        "Animals",
+        "Drosophila melanogaster",
+        "Fungi",
+        "Mycoses",
+        "Drosophila Proteins",
+        "Signal Transduction",
+        "Toll-Like Receptors",
+        "Host-Pathogen Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nano-Enabled Advances in Tea Tree Essential Oil (&lt;i&gt;Melaleuca alternifolia&lt;/i&gt;): Composition, Bioactivity, and Emerging Roles in Food Protection.",
+      "snippet": "Tea tree essential oil (TTO), extracted from <i>Melaleuca alternifolia</i>, is a terpene-rich botanical antimicrobial with demonstrated broad-spectrum activity against foodborne pathogens and spoilage microorganisms. Its bioactivity is principally attributed to oxygenated monoterpenes, most notably including terpinen-4-ol, γ-terpinene, and α-terpinene, whose structure-activity relationships govern interactions with microbial membranes and intracellular targets. This review provides a comprehensive, mechanistically grounded analysis of TTO as a sustainable antimicrobial platform for food preser",
+      "full_text": "Tea tree essential oil (TTO), extracted from <i>Melaleuca alternifolia</i>, is a terpene-rich botanical antimicrobial with demonstrated broad-spectrum activity against foodborne pathogens and spoilage microorganisms. Its bioactivity is principally attributed to oxygenated monoterpenes, most notably including terpinen-4-ol, γ-terpinene, and α-terpinene, whose structure-activity relationships govern interactions with microbial membranes and intracellular targets. This review provides a comprehensive, mechanistically grounded analysis of TTO as a sustainable antimicrobial platform for food preservation applications. The physicochemical determinants of TTO performance are critically assessed, encompassing chemotype-dependent compositional variability, hydrophobicity, limited aqueous solubility, and oxidative instability, with emphasis on how these properties constrain efficacy in complex food matrices. Antimicrobial mechanisms are systematically examined, including membrane permeabilization, disruption of cellular homeostasis, oxidative stress induction, and quorum-sensing interference. Focus is placed on nanostructured delivery systems, including nanoemulsions, biopolymer-based encapsulants, and hybrid nanocomposites, that improve physicochemical stability, modulate release kinetics, and potentiate antimicrobial activity. The integration of these engineered formulations into edible coatings, active packaging, and sanitation protocols across fresh produce, meat, and dairy systems is evaluated in the context of practical food safety applications. Translational limitations are addressed, including volatility, sensory incompatibility, regulatory constraints, and concentration-dependent cytotoxicity considerations. Collectively, this review positions TTO-based nanoformulations as a scientifically promising and technologically scalable approach to next-generation food preservation, while identifying critical gaps that must be resolved to support regulatory acceptance and commercial implementation.",
+      "url": "https://doi.org/10.3390/ma19132915",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Nguyen HL",
+        "Nguyen HMX",
+        "Nguyen TBN"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-07",
+      "doi": "10.3390/ma19132915",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42451993",
+      "subject_terms": [
+        "Antimicrobial",
+        "Terpinen-4-ol",
+        "Encapsulation",
+        "tea tree oil",
+        "Food safety",
+        "Nanoemulsions"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Review of Biological and Sustainable Management Approaches for <i>Alphitobius diaperinus</i>, a Major Pest in Poultry Facilities.",
+      "snippet": "The lesser mealworm (<i>Alphitobius diaperinus</i>) is a significant pest in poultry facilities, transmitting pathogens such as <i>Salmonella</i> and causing structural damage in poultry operations. Challenges such as insecticide resistance and environmental concerns associated with the widespread use of traditional insecticides underscore the need for sustainable alternatives. This review examines biological and sustainable management strategies for managing the lesser mealworm, including entomopathogenic fungi, bacteria, nematodes, plant essential oils-extracts, pheromones, and diatomaceous ",
+      "full_text": "The lesser mealworm (<i>Alphitobius diaperinus</i>) is a significant pest in poultry facilities, transmitting pathogens such as <i>Salmonella</i> and causing structural damage in poultry operations. Challenges such as insecticide resistance and environmental concerns associated with the widespread use of traditional insecticides underscore the need for sustainable alternatives. This review examines biological and sustainable management strategies for managing the lesser mealworm, including entomopathogenic fungi, bacteria, nematodes, plant essential oils-extracts, pheromones, and diatomaceous earth. These eco-friendly approaches highlight fungi and nematodes for their effectiveness in larval control and essential oils for their insecticidal and repellent properties. The application of pheromones and diatomaceous earth further complements other methods within integrated pest management (IPM) systems. Integrating these biological tools into IPM offers a sustainable and effective solution for reducing <i>A. diaperinus</i> populations, addressing both health and environmental concerns.",
+      "url": "https://doi.org/10.3390/vetsci12020158",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Tufan-Cetin O",
+        "Cetin H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-02-12",
+      "doi": "10.3390/vetsci12020158",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40005918",
+      "subject_terms": [
+        "Poultry",
+        "Biological control",
+        "Integrated pest management",
+        "Entomopathogens",
+        "Alphitobius"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Physicochemical methods for disinfection of contaminated surfaces - a way to control infectious diseases.",
+      "snippet": "This paper represents the reviews of recent advancements in different physicochemical methods for disinfecting contaminated surfaces, which are considered to be responsible for transmitting different bacterial, viral, and fungal infectious diseases. Surface disinfection can be achieved by applying chemicals, UV-based processes, ionization radiation (gamma-ray, X-ray and electron beam), application of self-disinfecting surfaces, no-touch room disinfection methods, and robotic disinfection methods for built-in settings. Application of different chemicals, such as alcohols, hydrogen peroxide, per",
+      "full_text": "This paper represents the reviews of recent advancements in different physicochemical methods for disinfecting contaminated surfaces, which are considered to be responsible for transmitting different bacterial, viral, and fungal infectious diseases. Surface disinfection can be achieved by applying chemicals, UV-based processes, ionization radiation (gamma-ray, X-ray and electron beam), application of self-disinfecting surfaces, no-touch room disinfection methods, and robotic disinfection methods for built-in settings. Application of different chemicals, such as alcohols, hydrogen peroxide, peracetic acid, quaternary ammonium salts, phenol, and iodine solution, are common and economical. However, the process is time-consuming and less efficient. The use of UVC light (wavelength: 200-280 nm, generated by low vapor mercury lamps or pulse xenon light) has gained much attention for disinfecting fomites worldwide. In recent times, the combination of UV and H<sub>2</sub>O<sub>2</sub>, based on the principle of the advanced oxidation process, has been applied for disinfecting inanimate surfaces. The process is very efficient and faster than chemical and UV processes. Heavy metals like copper, silver, zinc, and other metals can inactivate microbes and are used for surface modification to produce self-disinfecting surfaces and used in healthcare facilities. In combination with UVB (280-315 nm) and UVA (315-400 nm), titanium oxide has been utilized for disinfecting contaminated surfaces. Ionization radiation, one of the advanced methods, can be used in disinfecting medical devices and drugs. Post-COVID-19 pandemic, the no-touch and robotic disinfection methods utilizing chemicals or UVC lights have received much importance in built-in settings. Among these methods, surface disinfection by applying chemicals by fogging/vaporization and UV radiation methods has been widely reported in the literature compared to other methods.<h4>Supplementary information</h4>The online version contains supplementary material available at 10.1007/s40201-024-00893-2.",
+      "url": "https://doi.org/10.1007/s40201-024-00893-2",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Basak SS",
+        "Adak A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-03-07",
+      "doi": "10.1007/s40201-024-00893-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "38887763",
+      "subject_terms": [
+        "Ionizing Radiation",
+        "Chemical Disinfection",
+        "Uv-based Disinfection",
+        "Self-sanitizing Surface"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Entomopathogen-based biopesticides: insights into unraveling their potential in insect pest management.",
+      "snippet": "Global food security is a critical challenge to fulfill the demands of an exponentially growing population. To date, growers rely on chemicals; the broad-spectrum application of synthetic molecules leads to environmental contamination, resistance development, residual toxicity, pest resurgence, and a detrimental effect on human health and cattle. Crop production needs to be improved considering environmental and human health concerns to ensure food security. Furthermore, economically important crops are prone to attack by insect pests, causing considerable yield losses. Microbes are an eco-fri",
+      "full_text": "Global food security is a critical challenge to fulfill the demands of an exponentially growing population. To date, growers rely on chemicals; the broad-spectrum application of synthetic molecules leads to environmental contamination, resistance development, residual toxicity, pest resurgence, and a detrimental effect on human health and cattle. Crop production needs to be improved considering environmental and human health concerns to ensure food security. Furthermore, economically important crops are prone to attack by insect pests, causing considerable yield losses. Microbes are an eco-friendly, versatile alternative, and a potential candidate for combatting destructive pests below the economic injury level and improving the plant's health and productivity. Several microbial pathogens, including parasites, predators, parasitoids, pollinators, and many beneficial microorganisms, possess toxic properties against target organisms but do not cause harm to the non-target organisms. Entomopathogens (ENMs) have great potential for pest suppression due to their remarkable properties. Bacteria are host-specific, but fungi have a broader host range and can be significantly affected by both soil-dwelling and terrestrial insect pests. Virulent pathogens cause mortality in target insect pests known as ENMs and can penetrate through natural openings, ingestions, and integuments to cause a possible effect on target insect pests. The objective of using ENMs is to sustain productivity, improve environmental health, reduce pesticides, and conserve natural resources. Moreover, research is ongoing to discover other possible aspects, especially exploring potential ENMs. Therefore, there is a need for identification, isolation, and bioformulation to overcome the existing issues. This study is mainly focused on the status of bio-formulations, pathogenicity, their mode of action, and the potential application of different types of microbial formulations for sustainable pest management.",
+      "url": "https://doi.org/10.3389/fmicb.2023.1208237",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Irsad",
+        "Shahid M",
+        "Haq E",
+        "Mohamed A",
+        "Rizvi PQ",
+        "Kolanthasamy E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2023-07-26",
+      "doi": "10.3389/fmicb.2023.1208237",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "37564286",
+      "subject_terms": [
+        "Sustainability",
+        "Biopesticides",
+        "Insect Pest Management",
+        "Plant Health",
+        "Potential Entomopathogens"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:27:07+0100",
@@ -2803,5 +4597,71 @@
       "control"
     ],
     "captured_at": "2026-12-08T06:37:33Z"
+  },
+  "second": {
+    "query": "fungus-growing ants climb kills control",
+    "head": "fungus-growing ants",
+    "source": "term",
+    "facet": [
+      "climb",
+      "kills",
+      "control"
+    ],
+    "long_forms": {},
+    "term": "fungus-growing ants",
+    "candidates": [
+      "Insect and Arachnid Ecology and Behavior",
+      "Animal Behavior and Reproduction",
+      "fungus-growing ants",
+      "Hymenoptera taxonomy and phylogeny",
+      "ant farming",
+      "ant-fungus mutualism",
+      "Apterostigma",
+      "attine ants",
+      "coevolution",
+      "diet composition",
+      "forage harvesting",
+      "insect frass",
+      "leaf-cutting ants",
+      "nectar",
+      "selective breeding",
+      "substrate preparation"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:25:56Z"
+  },
+  "second_production": {
+    "query": "fungi climb kills control",
+    "head": "fungi",
+    "source": "term",
+    "facet": [
+      "climb",
+      "kills",
+      "control"
+    ],
+    "long_forms": {},
+    "term": "fungi",
+    "candidates": [
+      "Insect and Arachnid Ecology and Behavior",
+      "animal behavior",
+      "Animal Behavior and Reproduction",
+      "Atta cephalotes",
+      "behavioral ecology",
+      "behavioral plasticity",
+      "eusocial insects",
+      "Evacuation and Crowd Dynamics",
+      "foraging behavior",
+      "foraging efficiency",
+      "Fungal and yeast genetics research",
+      "fungal life history",
+      "fungi",
+      "gradient",
+      "leaf-cutting ants",
+      "load size",
+      "Metaheuristic Optimization Algorithms Research",
+      "Mycorrhizal Fungi and Plant Interactions"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:24:59Z"
   }
 }

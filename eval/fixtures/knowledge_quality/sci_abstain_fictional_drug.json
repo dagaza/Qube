@@ -60,6 +60,16 @@
       "europe_pmc": "Clinical trials zelvoraxine migraine",
       "crossref": "Clinical trials zelvoraxine migraine",
       "arxiv": "Clinical trials zelvoraxine migraine"
+    },
+    "second": {
+      "pubmed": "Migraine Disorders",
+      "cdc": "Migraine Disorders",
+      "clinicaltrials_gov": "Migraine Disorders",
+      "openfda": "Migraine Disorders",
+      "openalex": "Migraine Disorders",
+      "crossref": "Migraine Disorders",
+      "arxiv": "Migraine Disorders",
+      "europe_pmc": "Migraine Disorders"
     }
   },
   "candidates": [
@@ -1268,6 +1278,11 @@
           "query": "topic",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -1911,6 +1926,1708 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Acute dizziness without documented non-vestibular focal neurological signs: diagnostic spectrum and concordance in a specialist-referred cohort.",
+      "snippet": "Acute dizziness is a common reason for emergency visits, yet assessments often focus on ruling out stroke. The broader diagnostic spectrum among patients without focal neurological signs, the agreement between acute and specialist diagnoses, and differences between emergency medicine and emergency neurology pathways remain poorly characterised. We conducted a retrospective observational cohort study of consecutive adults presenting with acute dizziness, vertigo, or imbalance whose referrals to a specialist neuro-otology service were accepted between August 2023 and July 2025. Diagnoses made in",
+      "full_text": "Acute dizziness is a common reason for emergency visits, yet assessments often focus on ruling out stroke. The broader diagnostic spectrum among patients without focal neurological signs, the agreement between acute and specialist diagnoses, and differences between emergency medicine and emergency neurology pathways remain poorly characterised. We conducted a retrospective observational cohort study of consecutive adults presenting with acute dizziness, vertigo, or imbalance whose referrals to a specialist neuro-otology service were accepted between August 2023 and July 2025. Diagnoses made in the Emergency Department/Acute Medical Unit (ED/AMU) and Neurology/Same-Day Emergency Care (Neurology/SDEC) pathways were compared with the final specialist diagnosis as the comparator. The primary analysis included patients with no documented non-vestibular focal neurological signs who were assessed via a single acute pathway. Of the 274 patients, 246 (89.8%) had no documented focal neurological signs. In this group, the most common final diagnoses were vestibular migraine (23.2%), benign paroxysmal positional vertigo (BPPV) (13.8%), cardiovascular causes (13.4%), peripheral vestibular disorders (9.8%) and stroke or transient ischaemic attack (TIA, 9.3%). Diagnoses that were not readily identified using a central vs. peripheral bedside framework accounted for 32.5% of cases. Among single-pathway patients without focal signs, acute-specialist diagnostic concordance was modest in both pathways (ED/AMU 21.9% vs. Neurology/SDEC 33.3%; difference 11.4 percentage points, 95% confidence interval (CI): -0.9 to 23.5); this primary comparison was inconclusive. Clustered assessment-level analyses (difference 14.8 percentage points, 95% CI: 5.4-24.1) and paired analyses ( p = 0.006) favoured Neurology/SDEC. After post hoc exclusion of vestibular migraine, concordance was identical in both pathways (22.4% vs. 22.4%; 95% CI for the difference: -12.7 to 13.0). Among patients with focal neurological signs, concordance was substantially higher in Neurology/SDEC than in ED/AMU (75.0% vs. 22.2%; p = 0.030). Cardiovascular causes were the third most common final diagnosis; however, they were recognised acutely in only 7.7% of ED/AMU assessments and 25.0% of Neurology/SDEC assessments. Complete HINTS examinations were documented in 49-54% of patients regardless of symptom timing. More than half of these examinations were documented in patients with episodic symptoms (54.5%) or without documented nystagmus (60.4%). In this specialist-referred cohort, diagnostic concordance with specialist neuro-otology assessment was modest across both pathways. The primary comparison was inconclusive; however, the secondary analyses favoured Neurology/SDEC. Many patients had diagnoses beyond the central vs. peripheral vestibular framework, but these were rarely recognised acutely. We hypothesise that classifying syndromes more consistently based on their timing and triggers could improve examination selection and diagnostic recognition. This requires prospective evaluation. Copyright © 2026 Zia, Lowe, Heatley, Cortese, Kaski and Koohi.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151141/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zia, Iqra",
+        "Lowe, Christian",
+        "Heatley, Alexander C",
+        "Cortese, Elvira",
+        "Kaski, Diego",
+        "Koohi, Nehzat"
+      ],
+      "venue": "Frontiers in neurology",
+      "publication_date": "2026",
+      "doi": "10.3389/fneur.2026.1954988",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151141",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Deciphering shared genetic architecture between migraine and intracranial aneurysm: an integrative genomic study of neurovascular comorbidity.",
+      "snippet": "Epidemiological studies have suggested an association between migraine and intracranial aneurysm (IA), but their shared genetic basis remains unclear. This study aimed to characterize the common genetic factors between the two disorders. Using genome-wide association study (GWAS) summary statistics for migraine and IA, we assessed genome-wide and local genetic correlations using linkage disequilibrium score regression (LDSC), high-definition likelihood (HDL), and SUPER GeNetic cOVariance Analyzer (SUPERGNOVA). Polygenic overlap was quantified with bivariate causal mixture modeling (MiXeR). Sha",
+      "full_text": "Epidemiological studies have suggested an association between migraine and intracranial aneurysm (IA), but their shared genetic basis remains unclear. This study aimed to characterize the common genetic factors between the two disorders. Using genome-wide association study (GWAS) summary statistics for migraine and IA, we assessed genome-wide and local genetic correlations using linkage disequilibrium score regression (LDSC), high-definition likelihood (HDL), and SUPER GeNetic cOVariance Analyzer (SUPERGNOVA). Polygenic overlap was quantified with bivariate causal mixture modeling (MiXeR). Shared loci were identified through cross-trait meta-analysis and evaluated by Bayesian colocalization. Stratified LDSC, tissue enrichment, summary-data-based Mendelian randomization (SMR), transcriptome-wide association study (TWAS), and cell-type expression profiling were used to prioritize shared functional genes and pathways. Bidirectional Mendelian randomization (MR) with sensitivity analysis was performed to assess the directional relationship between the two traits. LDSC showed a significant positive genetic correlation between migraine and IA (r g = 0.168, p = 0.0013). SUPERGNOVA identified significant local genetic correlation signals on chromosomes 16 and 18. MiXeR indicated a moderate genetic correlation (r g = 0.23), with about 26% of causal variants overlapping between the two traits. Cross-trait meta-analysis identified six prioritized pleiotropic SNPs, four of which were functionally annotated for subsequent colocalization testing, while colocalization prioritized rs6046147, rs11646852, and rs11187838 as shared risk variants. SMR analysis identified BCAR1, CFDP1, and TMEM170A as shared functional genes, suggesting expression-mediated pleiotropic effects. Integrative TWAS followed by conditional analysis further prioritized FHL5 and TMEM170A as robust shared candidate genes. Arterial tissue enrichment and vascular-associated cell involvement were suggested. MR findings were sensitive to instrument selection, and complementary analyses did not support directional causality, favoring shared genetic liability or correlated pleiotropy. Migraine and IA share convergent genetic architecture, characterized by overlapping pleiotropic variants, prioritized functional genes, vascular-related tissue and cell-type signals. The MR results do not establish a directional causal relationship between the two disorders. These findings support partially shared genetic liability between migraine and IA and prioritize candidate loci and genes for further mechanistic investigation. Their tissue-level and clinical relevance requires independent functional and prospective validation. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149995/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wang, Menghan",
+        "Bu, Jiyuan",
+        "Song, Bingyi",
+        "Shou, Renjie",
+        "Zhou, Jiankun",
+        "Yin, Ziqian",
+        "Chen, Zhouqing",
+        "Qiu, Youjia",
+        "Wang, Zhong"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s10194-026-02503-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43149995",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical Otoneurological Differences between Vestibular Migraine and Probable Vestibular Migraine.",
+      "snippet": "Vestibular migraine (VM), and probable VM (VPM), are frequent causes of vertigo. The objective of this study was to establish the prevalence of hearing loss and cochleovestibular paresis in patients with VM and PVM. Retrospective cohort study of adult patients seen between January 2024 and December 2025, diagnosed with VM or PVM. Demographics, family history of migraine and results of audiometry, videonystagmography (VNG), and Video Head Impulse Test (VHIT) were evaluated. This study was approved by the local Ethics Committee. A total of 470 patients we included: 53% had VM, 47% PVM. Overall, ",
+      "full_text": "Vestibular migraine (VM), and probable VM (VPM), are frequent causes of vertigo. The objective of this study was to establish the prevalence of hearing loss and cochleovestibular paresis in patients with VM and PVM. Retrospective cohort study of adult patients seen between January 2024 and December 2025, diagnosed with VM or PVM. Demographics, family history of migraine and results of audiometry, videonystagmography (VNG), and Video Head Impulse Test (VHIT) were evaluated. This study was approved by the local Ethics Committee. A total of 470 patients we included: 53% had VM, 47% PVM. Overall, most were women (79%), average age 51.1 ± 15.2 years. 61% had a hearing test, and 40% had hearing loss. Most were mild-moderate, 51% had unilateral hearing loss and 6.6% had an event of documented cochleovestibular paresis. There were no differences between prevalence or degree of hearing loss or cochleovestibular paresis between VM and PVM. VNG abnormal findings were seen in 88%, most commonly central positional nystagmus, and 56% had an abnormal VHIT. Family history of migraine was greater in the VM group (64% vs. 49%). Both VM and PVM patients show a high prevalence of hearing loss and vestibular abnormalities, with no significant differences in severity or clinical presentation between groups. These findings support the concept that VM and PVM represent a single pathophysiology continuum, the family history of migraine remains the most reliable clinical differentiator in the diagnostic spectrum. There appears to be no significant differences between VM and PVM with regards to hearing loss or cochleovestibular paresis. The main differences between both groups are family history of migraine. © The Author(s) 2026. Published by S. Karger AG.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43147941/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Niklitschek, Marianne",
+        "Manríquez, Jonathan",
+        "Phillips, Tomás",
+        "Waissbluth, Sofia"
+      ],
+      "venue": "Audiology & neuro-otology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1159/aud/abnag009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43147941",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Vestibular Migraine",
+        "Middle Aged",
+        "Male",
+        "Retrospective Studies",
+        "Adult",
+        "Prevalence",
+        "Aged",
+        "Vertigo",
+        "Hearing Loss",
+        "Head Impulse Test",
+        "Audiometry",
+        "Migraine Disorders",
+        "Paresis"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Insular cortex CaMKIIα neurons drive migraine-related behaviours in chronic migraine mice.",
+      "snippet": "The insular cortex (IC) is recognized as a critical neural structure involved in the regulation of pain perception and emotional responses, with its dysfunction being closely associated with the development of chronic migraine (CM). The specific cellular substrates or mechanisms underlying its contributions to CM pathogenesis are poorly understood. The IC is predominantly composed of CaMKIIα-expressing neurons, which are key molecules involved in synaptic plasticity. It remains unknown whether these IC CaMKIIα-expressing neurons modulate CM development, pain-associated behaviours, and synaptic",
+      "full_text": "The insular cortex (IC) is recognized as a critical neural structure involved in the regulation of pain perception and emotional responses, with its dysfunction being closely associated with the development of chronic migraine (CM). The specific cellular substrates or mechanisms underlying its contributions to CM pathogenesis are poorly understood. The IC is predominantly composed of CaMKIIα-expressing neurons, which are key molecules involved in synaptic plasticity. It remains unknown whether these IC CaMKIIα-expressing neurons modulate CM development, pain-associated behaviours, and synaptic plasticity within the IC. Adult mice received repeated intraperitoneal nitroglycerin (NTG) injections to establish the CM model, and pain sensitivity and photophobia-like behaviour were evaluated by von-Frey filaments and the light/dark box test. Western blotting and immunofluorescence staining were performed to evaluate IC involvement and quantify activated CaMKIIα-expressing neurons. In vivo calcium imaging was used to monitor the activity dynamics of the right IC CaMKIIα-expressing neurons following the final NTG challenge in mice with established CM, and the MED64 multichannel recording system was applied to demonstrate the extracellular field-potential responses between CM and control groups. The chemogenetic approaches were employed to selectively modulate the IC CaMKIIα neuronal activity and examine pain-related behavioural outcomes. Repeated NTG administration induced robust pain sensitization and light-aversion in adult mice. Enhanced expression of c-Fos, calcitonin gene-related peptide (CGRP), and CGRP receptor component protein (CRCP) was found in the IC of CM mice. Co-localization analysis and in vivo calcium imaging demonstrated significant increases in both the number and activity of activated IC CaMKIIα-expressing neurons in the NTG-induced CM model. Electrophysiological recordings from the IC revealed enhanced synaptic potentiation, characterized by increased long-term potentiation (LTP) after theta-burst stimulation, with a greater proportion of LTP-responsive channels in the IC area compared to controls. Chemogenetic inhibition of IC CaMKIIα-expressing neurons attenuated pain sensitization and light-aversion, whereas activation in naïve mice did not induce these phenotypes. Our findings reveal that IC CaMKIIα-expressing neurons contribute significantly to the regulation of pain sensitization and light-aversion in CM pathophysiology. Enhanced insula synaptic plasticity may represent a potential mechanism underlying CM, providing a promising therapeutic target for migraine. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145333/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lin, Xiaoxue",
+        "He, Zizi",
+        "Chen, Xiaoya",
+        "Wang, Ruobing",
+        "Zhai, Deqi",
+        "Li, Yang",
+        "Na, Weinan",
+        "Li, Yingji",
+        "Cao, Ya",
+        "Ma, Zhenjie",
+        "Zhang, Qingkui",
+        "Ma, Yujie",
+        "Wan, Jinjin",
+        "Dong, Zhao",
+        "Yu, Shengyuan",
+        "Liu, Yinglu"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s10194-026-02515-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43145333",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Calcium-Calmodulin-Dependent Protein Kinase Type 2",
+        "Migraine Disorders",
+        "Neurons",
+        "Mice",
+        "Male",
+        "Insular Cortex",
+        "Disease Models, Animal",
+        "Mice, Inbred C57BL",
+        "Chronic Disease",
+        "Neuronal Plasticity"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-term atogepant for treatment-resistant migraine in real-world clinical practice: 12-month results (gema project).",
+      "snippet": "Short- and mid-term real-world data support the effectiveness of atogepant for migraine prevention, but evidence beyond 6 months remains scarce. This study evaluated the 12-month effectiveness, safety, persistence, and predictors of response in a large treatment-resistant migraine cohort. This prospective multicentre study enrolled patients from 15 tertiary Headache Units in Spain within the GEMA Project. Clinical and demographic characteristics, previous and concomitant preventive treatments, monthly headache days (MHD), monthly migraine days (MMD), and adverse events were systematically coll",
+      "full_text": "Short- and mid-term real-world data support the effectiveness of atogepant for migraine prevention, but evidence beyond 6 months remains scarce. This study evaluated the 12-month effectiveness, safety, persistence, and predictors of response in a large treatment-resistant migraine cohort. This prospective multicentre study enrolled patients from 15 tertiary Headache Units in Spain within the GEMA Project. Clinical and demographic characteristics, previous and concomitant preventive treatments, monthly headache days (MHD), monthly migraine days (MMD), and adverse events were systematically collected at baseline and after 3, 6, and 12 months. In a subset of patients, Headache Impact Test (HIT-6), Hospital Anxiety and Depression Scale (HADS), and Insomnia Severity Index (ISI) were also assessed. A total of 513 patients were included. The cohort showed marked treatment resistance, with a median of 6 previous preventive failures; 74% (n = 380) had chronic migraine, 84% (n = 423) had previously failed onabotulinumtoxinA, and more than half had prior exposure to anti-CGRP monoclonal antibodies (n = 270). Treatment persistence was approximately 80% at 6 months (n = 409) and 60% at 12 months (n = 304), with lack of effectiveness as the main reason for discontinuation. Among patients remaining on treatment with complete data at all follow-up visits, median MHD decreased from 20 days at baseline to 10 days at 3 months and 9 days at 6 months, remaining stable at 9 days at 12 months. Median MMD decreased from 13 days to 6 days at 3 months, 5 days at 6 months, and remained at 5 days at 12 months (p < 0.0001 versus baseline for all time points). At 12 months, ≥ 50% response rates were 52.3% for MHD and 57.8% for MMD in the observed-case analysis, and approximately 31% and 33%, respectively, using non-responder imputation in the full baseline cohort. Improvements in disability and medication overuse were observed, while exploratory analyses in smaller subsets suggested improvements in anxiety, depression, and insomnia. A greater burden of previous preventive treatment failures independently predicted lower odds of achieving a ≥ 50% response at 12 months. The frequency of most reported adverse events was lower at later follow-up visits, and no new safety signals emerged. Atogepant was associated with maintained clinical benefit over 12 months among patients who remained on treatment, with a favourable long-term safety profile in a highly treatment-resistant migraine population. Greater previous preventive failure burden predicted lower response rates, reinforcing the importance of earlier preventive optimisation. ClinicalTrials.gov, NCT07699549, retrospectively registered on 8th of July 2026. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145320/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gago-Veiga, Ana Beatriz",
+        "Lopez-Rodriguez, Ana Belen",
+        "Hoyas Cruz, Blanca",
+        "Garrido Jimena, Africa",
+        "Montes, Nuria",
+        "Camiña Muñiz, Javier",
+        "Dominguez Gallego, Marta",
+        "Calle de Miguel, Carlos",
+        "Latorre, Germán",
+        "Rodriguez-Vico, Jaime",
+        "Jaimes, Alex",
+        "Gomez Garcia, Andrea",
+        "Urtiaga, Sarai",
+        "Gonzalez Salaices, Marta",
+        "Dileone, Michele",
+        "Moreno Pulido, Silvia",
+        "Gonzalez-García, Nuria",
+        "Porta-Etessam, Jesús",
+        "Cuadrado, María-Luz",
+        "Herrero San-Martin, Alejandro",
+        "Guerrero-Peral, Ángel-Luis",
+        "Gonzalez-Osorio, Yesica",
+        "Casas-Limón, Javier",
+        "Sánchez-Soblechero, Antonio",
+        "Lozano-Ros, Alberto",
+        "Díaz-De-Terán, Javier",
+        "Portocarrero-Sánchez, Leonardo",
+        "Molina-Martínez, Francisco-José",
+        "Santos-Lasaosa, Sonia",
+        "Martín-Ávila, Guillermo",
+        "Riva, Elena",
+        "Fernández-Lázaro, Iris"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s10194-026-02509-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43145320",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Male",
+        "Migraine Disorders",
+        "Adult",
+        "Prospective Studies",
+        "Treatment Outcome",
+        "Middle Aged"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ergot alkaloids in the convolvulaceae-",
+      "snippet": "Ergot alkaloids have been used in various medical systems for hundreds of years. The peptide alkaloid ergotamine and its derivatives such as ergonovine and methylergonovine are used in the treatment of migraine, female infertility, and haemorrhage. The nootropic drugs Hydergine, Bromocriptine and Nicergoline are derived from ergot and popularly known as Smart drugs, used to improve cognitive function and memory and for the treatment of behavioural disorders in adults. Furthermore, the ergot alkaloids showed potential effects in the treatment of Parkinson's disease, Alzheimer's disease, dementi",
+      "full_text": "Ergot alkaloids have been used in various medical systems for hundreds of years. The peptide alkaloid ergotamine and its derivatives such as ergonovine and methylergonovine are used in the treatment of migraine, female infertility, and haemorrhage. The nootropic drugs Hydergine, Bromocriptine and Nicergoline are derived from ergot and popularly known as Smart drugs, used to improve cognitive function and memory and for the treatment of behavioural disorders in adults. Furthermore, the ergot alkaloids showed potential effects in the treatment of Parkinson's disease, Alzheimer's disease, dementia, hyperprolactinaemia, type II diabetes and cancer. The ergot alkaloid synthesising capacity completely resides within the clavicipitaceous epibiotic fungus associated with Convolvulaceae species. Over the past two decades, substantial evidence has emerged proving the presence of obligate mutualistic symbiosis between the epibiotic fungi of the genus Periglandula and the members of the family Convolvulaceae ultimately responsible for the production of ergot alkaloids in these plant species. The present study critically reviewed the existing findings regarding the taxonomy and evolution of Periglandula, chemical diversity of ergot alkaloids among the host species, ecological significance of the plant- fungal symbiosis, and therapeutic potential of the ergot alkaloids. Moreover, the review also discusses the recent findings regarding the newly characterised Periglandula species, advances in metabolomic profiling and future prospects, including synthetic biology, genome mining, and biotechnological application of novel ergoline compounds.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43144598/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Biswal, Bhagyashree",
+        "Jena, Biswajit",
+        "Acharya, Laxmikanta"
+      ],
+      "venue": "Natural product research",
+      "publication_date": "2026-Dec",
+      "doi": "10.1080/14786419.2026.2772065",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43144598",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical and functional profiles associated with headache burden in cervicogenic headache: A multicentre observational study.",
+      "snippet": "Cervicogenic headache is clinically heterogeneous, and its assessment is complicated by the limited specificity of cervical imaging abnormalities and the overlap of cervical and migraine-like features. This study examined the clinical, functional, topographic and imaging characteristics associated with headache burden in cervicogenic headaches. This multicentre observational study included 660 patients with a clinician-assigned diagnosis of cervicogenic headache made with reference to the International Classification of Headache Disorders, third edition, who were evaluated at 15 neurology-led ",
+      "full_text": "Cervicogenic headache is clinically heterogeneous, and its assessment is complicated by the limited specificity of cervical imaging abnormalities and the overlap of cervical and migraine-like features. This study examined the clinical, functional, topographic and imaging characteristics associated with headache burden in cervicogenic headaches. This multicentre observational study included 660 patients with a clinician-assigned diagnosis of cervicogenic headache made with reference to the International Classification of Headache Disorders, third edition, who were evaluated at 15 neurology-led headache clinics between 2023 and 2025. We assessed headache burden; Neck Disability Index (NDI); neck-to-head pain radiation; cervical provocation findings; pain distribution; cervical imaging abnormalities; and migraine-like symptoms. The primary outcome was patient-reported typical headache intensity over the preceding three months, which was evaluated in multivariable linear regression models.Pain-topography and migraine-like symptom analyses were exploratory. The median age was 44 years, 72.9% of participants were female, the median monthly headache frequency was eight days, and the median headache intensity was seven on a 0-10 numerical rating scale. Neck-to-head pain radiation was reported by 94.8% of participants, and clinically relevant cervical imaging abnormalities were recorded in 70.6% of participants. Cervical straightening, cervical radiculopathy, and other imaging abnormalities were associated with a greater headache burden in unadjusted analyses, but were not independently associated with headache intensity after accounting for clinical and functional characteristics. The NDI correlated with headache intensity (ρ = 0.352), monthly headache frequency (ρ = 0.265) and headache episode duration (ρ = 0.263; all p < 0.001), and retained an adjusted association with headache intensity. Neck-to-head pain radiation and cervical provocation findings were consistently associated with a greater burden of headaches. In this large multicentre cohort, headache burden was more consistently associated with clinical and functional characteristics than with cervical imaging findings considered in isolation. Neck-related disability, pain radiation, provocation findings, pain topography and migraine-like symptoms provided additional information about clinical heterogeneity. Copyright © 2026. Published by Elsevier Ltd.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43142769/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Demirel, Esra Acıman",
+        "Uludüz, Derya",
+        "Sucu, Damla Hazal",
+        "Ergin, Nesrin",
+        "Seren, Burcu Karpuz",
+        "Narin, Dilan Bayar",
+        "Öksüz, Nevra",
+        "Ak, Ayşın Kısabay",
+        "Tur, Esma Kobak",
+        "Üstel, Demet Aygün",
+        "Şimşek, İnci Mülkem",
+        "Şahbaz, Fatma Gülhan",
+        "Ertuğrul, Senem",
+        "Gelener, Pınar",
+        "Arı, Buse Çağla",
+        "Demir, Tülin Geşoğlu",
+        "Kumaş, Ayşegül",
+        "Tepe, Nermin",
+        "Genç, Hamit",
+        "Bektaş, Taylan",
+        "Açıkgöz, Bilgehan",
+        "Taşdelen, Bahar",
+        "Atasoy, Hüseyin Tuğrul",
+        "Özge, Aynur"
+      ],
+      "venue": "Musculoskeletal science & practice",
+      "publication_date": "2026-Nov",
+      "doi": "10.1016/j.msksp.2026.103705",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43142769",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Divalproex sodium",
+      "snippet": "Divalproex Sodium is a generic prescription medication used to treat seizures, bipolar disorder, and migraines. It comes as delayed-release oral tablets in strengths equivalent to 125mg, 250mg, or 500mg of valproic acid, manufactured by Bionpharma Inc. under ANDA 078853. This information was generated using AI and is provided for informational and research purposes only.",
+      "full_text": "Divalproex Sodium is a generic prescription medication used to treat seizures, bipolar disorder, and migraines. It comes as delayed-release oral tablets in strengths equivalent to 125mg, 250mg, or 500mg of valproic acid, manufactured by Bionpharma Inc. under ANDA 078853. This information was generated using AI and is provided for informational and research purposes only.",
+      "url": "https://data.cdc.gov/d/sq7q-nrnn",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-02-17",
+      "document_type": "government_publication",
+      "dataset_id": "sq7q-nrnn",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03596203 — TCMS for the Treatment of Foot Pain Caused By Diabetic Neuropathy",
+      "snippet": "COMPLETED. Diabetic Neuropathies. The study will evaluate whether an experimental medical device that emits a series of brief, intense magnetic pulse will relieve foot pain from Diabetic Neuropathy (DN). The United States Food and Drug Administration (FDA) has approved a similar device for treatment of migraine headaches, but this type of device has not been studied for the treatment of DN.",
+      "full_text": "The study will evaluate whether an experimental medical device that emits a series of brief, intense magnetic pulse will relieve foot pain from Diabetic Neuropathy (DN). The United States Food and Drug Administration (FDA) has approved a similar device for treatment of migraine headaches, but this type of device has not been studied for the treatment of DN.",
+      "url": "https://clinicaltrials.gov/study/NCT03596203",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03596203",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Diabetic Neuropathies"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00298142 — Management of Headache Disorders: A Clinical Trial Screening for Prognostic Patient Characteristics",
+      "snippet": "TERMINATED. Headache. The management of headache disorders is too often based upon trial and error or on personal beliefs and opinions. Seldom it is based on scientific arguments. Therefore the identification of prognostic patient characteristics is mandatory as this will lead to a more precise referral of headache patients.A prospective cohortstudy is designed to identify these prognostic patient characteristics. Afte",
+      "full_text": "The management of headache disorders is too often based upon trial and error or on personal beliefs and opinions. Seldom it is based on scientific arguments. Therefore the identification of prognostic patient characteristics is mandatory as this will lead to a more precise referral of headache patients.A prospective cohortstudy is designed to identify these prognostic patient characteristics. After testing, 186 headache patients (migraine, tension type headache and cervicogenic headache) will be randomly allocated to one of two treatment groups. Testing includes the fulfillment of questionnaires (Headache Diagnosis Questionnaire, Headache Inventory Questionnaire and the Headache Impact Test) and physical tests (Thermal Stimuli, Cervical Spine examination and Pressure Algometry). Treatment groups are a usual care group (administered by a medical doctor) and a usual care plus physio-/ manual therapy treatment. After six weeks of treatment subjects will complete the headache inventory list and the Headache Impact Test a second time. The perceived effect will be registered allowing the distinction between responders (positive effect) and non-responders (no effect or worse). Logistic regression-analysis will be used to identify the specific patient characteristics of the responders and the non-responders. Secondly the additional value of the physio-/ manual therapy intervention will be examined. Follow-up measurements up to 52 weeks are provided.",
+      "url": "https://clinicaltrials.gov/study/NCT00298142",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00298142",
+      "trial_status": "TERMINATED",
+      "conditions": [
+        "Headache"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00297336 — An Observational Study Evaluating the Safety of Topiramate for the Prevention of Migraine",
+      "snippet": "COMPLETED. Migraine Disorders. A 6-month, observational, post authorization safety study for the collection and evaluation of additional safety data on topiramate as a prophylactic treatment for migraines in adult patients. According to current European and international guidelines the safety and efficacy of drugs will be continuously monitored even after their approval and market circulation.The applicable methods of monitorin",
+      "full_text": "A 6-month, observational, post authorization safety study for the collection and evaluation of additional safety data on topiramate as a prophylactic treatment for migraines in adult patients. According to current European and international guidelines the safety and efficacy of drugs will be continuously monitored even after their approval and market circulation.The applicable methods of monitoring include: Observational studies, voluntarily reported adverse events, clinical trials of IV phase and Post Authorization Safety Studies ( PASS). Post Authorization Safety Studies (PASS) during the use of a product are a significant source of information regarding the action of the drug or a therapeutic method under the circumstances of every day clinical practice.",
+      "url": "https://clinicaltrials.gov/study/NCT00297336",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00297336",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Migraine Disorders"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02906904 — Pain Sensitivity in NREM Parasomnia (NOCISOMNIE)",
+      "snippet": "WITHDRAWN. NREM Parasomnia, Sleepwalking, Sleep Terror. Non Rapid Eye Movement (NREM) sleep parasomnias (sleepwalking and sleep terrors) are frequent and disabling sleep disorders characterized by arousal specifically from slow wave sleep (SWS) with dissociated brain activity that may be related to lower nociceptive state. The investigators recently reported frequent subjective complaints of chronic pain, migraine and headache during wakefulness in adu",
+      "full_text": "Non Rapid Eye Movement (NREM) sleep parasomnias (sleepwalking and sleep terrors) are frequent and disabling sleep disorders characterized by arousal specifically from slow wave sleep (SWS) with dissociated brain activity that may be related to lower nociceptive state. The investigators recently reported frequent subjective complaints of chronic pain, migraine and headache during wakefulness in adult sleepwalkers. They also described frequent analgesia during severe and injuring episodes, suggesting a relationship between dissociated brain activity and nociceptive dysregulation. However, this study did not included objective nociceptive measures and the retrospective assessment of perceived pain during parasomnia episodes over a lifetime span might also introduce a recall bias.\n\nThe aims of the present study are to measure objective pain sensitivity in patients with NREM parasomnias and matched controls during 1) parasomniac episodes, 2) light NREM sleep and SWS, and 3) wakefulness.\n\nFifteen adults with severe NREM parasomnia and 15 age and sex-matched controls will be recruited. A 25 hours (8 AM to 9 AM) sleep deprivation protocol followed by auditory stimulations during SWS will be used to trigger parasomniac episodes. Thermoalgic stimulations of graduate intensity will be applied during wakefulness (8 PM) to determine the nociceptive threshold. During the recovery sleep following the sleep deprivation, the investigators will apply repeated subthreshold thermoalgic stimulations in NREM stage 2, SWS and triggered parasomniac episodes and report the behavioural/neurophysiologic nociceptive responses.\n\nThe investigators hypothesized a lower nociceptive threshold during wakefulness in sleepwalkers and a decrease of the arousabiliy during SWS and parasomniac episodes. This study may help to better understand the etiology and mechanisms underlying the clinical enigma of the nociceptive dysregulation in NREM sleep parasomnias.",
+      "url": "https://clinicaltrials.gov/study/NCT02906904",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02906904",
+      "trial_status": "WITHDRAWN",
+      "conditions": [
+        "NREM Parasomnia",
+        "Sleepwalking",
+        "Sleep Terror"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03878784 — PACAP38 Induced Headache and Rosacea-like Symptoms in Patients With Rosacea",
+      "snippet": "COMPLETED. Rosacea. The investigators aim is to investigate the incidence of headache and rosacea-like flushing after pituitary adenylate cyclase-activating peptide-38 (PACAP38) with and without treatment with sumatriptan in patients with rosacea",
+      "full_text": "The investigators aim is to investigate the incidence of headache and rosacea-like flushing after pituitary adenylate cyclase-activating peptide-38 (PACAP38) with and without treatment with sumatriptan in patients with rosacea",
+      "url": "https://clinicaltrials.gov/study/NCT03878784",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03878784",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Rosacea"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01896167 — Migraine With Aura Inducing Characteristics and Effects on the Cerebral Arteries and Blood Flow by Hypoxia",
+      "snippet": "COMPLETED. Headache, Migraine, Aura. In this study the investigators will investigate the following hypothesis\n\n* that hypoxia induce migraine headache and migraine aura\n* the aura phase is associated with a spreading reduction in cerebral blood flow\n* the migraine headache is associated with dilatation of intra- and extracerebral arteries\n* the migraine headache is associated with changes in brain metabolism\n* the pre-ictal stage of",
+      "full_text": "In this study the investigators will investigate the following hypothesis\n\n* that hypoxia induce migraine headache and migraine aura\n* the aura phase is associated with a spreading reduction in cerebral blood flow\n* the migraine headache is associated with dilatation of intra- and extracerebral arteries\n* the migraine headache is associated with changes in brain metabolism\n* the pre-ictal stage of a migraine attack with aura is associated with specific patterns in neural activity.",
+      "url": "https://clinicaltrials.gov/study/NCT01896167",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01896167",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Headache",
+        "Migraine",
+        "Aura"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05282134 — Comparison of Wet Cupping and Acupuncture in Migraine",
+      "snippet": "COMPLETED. Migraine. The aim of this study is to evaluate the effects of wet cupping therapy (WCT) on migraine patients and compare it with acupuncture. The patients will be randomized into three groups. WCT will be applied once a month to patients in group 1 and acupuncture will be applied to group 2, while the control group (group 3) will be on standard therapy for migraine. An evaluation will be made before treatme",
+      "full_text": "The aim of this study is to evaluate the effects of wet cupping therapy (WCT) on migraine patients and compare it with acupuncture. The patients will be randomized into three groups. WCT will be applied once a month to patients in group 1 and acupuncture will be applied to group 2, while the control group (group 3) will be on standard therapy for migraine. An evaluation will be made before treatment and at the 3rd month using the MIDAS and VAS.",
+      "url": "https://clinicaltrials.gov/study/NCT05282134",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05282134",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Migraine"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02365909 — Study Evaluating Sphenopalatine Ganglion Block (SPGB) for Treatment of Postdural Puncture Headache (PDPH)",
+      "snippet": "TERMINATED. Postdural Puncture Headache. Postdural puncture headaches (PDPH) are a consequence of spinal and epidural anesthesia in approximately 1% of cases when performed in obstetric patients. The gold standard treatment for a PDPH is currently an epidural blood patch (EBP), which involves placing a needle back into the epidural space of the neuraxium and then injecting 20 ml of the patient's own blood through the needle and into the ",
+      "full_text": "Postdural puncture headaches (PDPH) are a consequence of spinal and epidural anesthesia in approximately 1% of cases when performed in obstetric patients. The gold standard treatment for a PDPH is currently an epidural blood patch (EBP), which involves placing a needle back into the epidural space of the neuraxium and then injecting 20 ml of the patient's own blood through the needle and into the epidural space to form a clot over the insult in the tissue layer that causes the headaches. The investigators want to test the efficacy of using a less invasive procedure, called a sphenopalatine block (SPGB), for treatment of PDPH. SPGB has been used for many years in the treatment of migraines and cluster headaches, and there are several case reports of its use to successfully treat PDPH as well. SPGB simply involves applying a local anesthetic to the mucosa in the back of each nostril to numb the nerves that cause the headache. The investigators hope that the SPGB will reduce the number of PDPH patients that require and EBP.",
+      "url": "https://clinicaltrials.gov/study/NCT02365909",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02365909",
+      "trial_status": "TERMINATED",
+      "conditions": [
+        "Postdural Puncture Headache"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Genetics of Migraine: Insights into the Molecular Basis of Migraine Disorders",
+      "snippet": "Migraine is a complex, debilitating neurovascular disorder, typically characterized by recurring, incapacitating attacks of severe headache often accompanied by nausea and neurological disturbances. It has a strong genetic basis demonstrated by rare migraine disorders caused by mutations in single genes (monogenic), as well as familial clustering of common migraine which is associated with polymorphisms in many genes (polygenic). Hemiplegic migraine is a dominantly inherited, severe form of migraine with associated motor weakness. Family studies have found that mutations in three different ion",
+      "full_text": "Migraine is a complex, debilitating neurovascular disorder, typically characterized by recurring, incapacitating attacks of severe headache often accompanied by nausea and neurological disturbances. It has a strong genetic basis demonstrated by rare migraine disorders caused by mutations in single genes (monogenic), as well as familial clustering of common migraine which is associated with polymorphisms in many genes (polygenic). Hemiplegic migraine is a dominantly inherited, severe form of migraine with associated motor weakness. Family studies have found that mutations in three different ion channels genes, CACNA1A, ATP1A2, and SCN1A can be causal. Functional studies of these mutations has shown that they can result in defective regulation of glutamatergic neurotransmission and the excitatory/inhibitory balance in the brain, which lowers the threshold for cortical spreading depression, a wave of cortical depolarization thought to be involved in headache initiation mechanisms. Other putative genes for monogenic migraine include KCKN18, PRRT2, and CSNK1D, which can also be involved with other disorders. There are a number of primarily vascular disorders caused by mutations in single genes, which are often accompanied by migraine symptoms. Mutations in NOTCH3 causes cerebral autosomal dominant arteriopathy with subcortical infarcts and leukoencephalopathy (CADASIL), a hereditary cerebrovascular disease that leads to ischemic strokes and dementia, but in which migraine is often present, sometimes long before the onset of other symptoms. Mutations in the TREX1 and COL4A1 also cause vascular disorders, but often feature migraine. With respect to common polygenic migraine, genome-wide association studies have now identified single nucleotide polymorphisms at 38 loci significantly associated with migraine risk. Functions assigned to the genes in proximity to these loci suggest that both neuronal and vascular pathways also contribute to the pathophysiology of common migraine. Further studies are required to fully understand these findings and translate them into treatment options for migraine patients.",
+      "url": "https://openalex.org/W2594615729",
+      "_adapter": "openalex",
+      "authors": [
+        "Heidi G. E. Sutherland",
+        "Lyn Robyn Griffiths"
+      ],
+      "venue": "Headache The Journal of Head and Face Pain",
+      "publication_date": "2017",
+      "doi": "10.1111/head.13053",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine genetics",
+        "hemiplegic migraine",
+        "CACNA1A",
+        "ATP1A2",
+        "SCN1A",
+        "ion channel mutations",
+        "glutamatergic neurotransmission",
+        "excitation-inhibition balance",
+        "cortical spreading depression",
+        "Notch3",
+        "CADASIL",
+        "TREX1",
+        "COL4A1",
+        "single nucleotide polymorphisms",
+        "genome-wide association study",
+        "migraine pathophysiology"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine Disorder: Workplace Implications and Solutions",
+      "snippet": "Migraine disorder is disabling, costly, underdiagnosed, and undertreated. It affects employees' quality of life and ability to work or attend school, potentially decreasing their earning ability. Migraine disorder impacts the workplace substantially through absenteeism and presenteeism and increases health care costs. Although research on migraine disorder is expansive, no systematic research tool or design exists within population studies. This may account for the different prevalence rates seen, especially in African studies, which rely on verbal interviews instead of mail or telephone surve",
+      "full_text": "Migraine disorder is disabling, costly, underdiagnosed, and undertreated. It affects employees' quality of life and ability to work or attend school, potentially decreasing their earning ability. Migraine disorder impacts the workplace substantially through absenteeism and presenteeism and increases health care costs. Although research on migraine disorder is expansive, no systematic research tool or design exists within population studies. This may account for the different prevalence rates seen, especially in African studies, which rely on verbal interviews instead of mail or telephone surveys. Women have a higher prevalence rate throughout the research, but they seek help more often than men. This may contribute to their higher rates, although hormones also play a role. Occupational health nurses can affect the outcome of migraine disorder for employees and employers. They can assist in identifying those employees with migraine disorder who are not diagnosed, those who have not investigated the various available medications, or the lifestyle changes that would decrease the intensity and frequency of migraine attacks. Research is needed to quantify the cost savings of workplace intervention in identifying employees with migraine disorder and its effect on absenteeism, presenteeism, and health care use. Occupational health nurses can determine the effectiveness of education by measuring motivation, lifestyle changes, and workplace modification against the intensity and frequency of migraine attacks. This, in turn, will yield measurable results in reducing absenteeism and presenteeism in the workplace. Occupational health nurses can spread this information through employees to their families. As more undiagnosed and undertreated individuals with migraine become educated and pursue diagnosis, treatment, and lifestyle changes, a measurable decrease in health care use and costs may occur. The economic impact of migraine disorder, in terms of workplace absenteeism and presenteeism and increased health care use by employees, continues to be of great concern. This impact may motivate employers to support workplace interventions that educate, screen, and refer migraineurs to appropriate care. Employers may also be motivated to request that a managed care model for migraine be included in health and welfare programs, which would allow for assignment of a nurse case manager with automatic referral to a neurologist. The workplace is an ideal environment for identifying and referring migraine sufferers who only self-treat for symptoms. Prompt and effective treatment, in and out of the workplace, will decrease the frequency and intensity of migraine attacks and increase the quality of life.",
+      "url": "https://openalex.org/W93085902",
+      "_adapter": "openalex",
+      "authors": [
+        "Peggy Ann Berry"
+      ],
+      "venue": "AAOHN Journal",
+      "publication_date": "2007",
+      "doi": "10.1177/216507990705500202",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine",
+        "absenteeism",
+        "presenteeism",
+        "occupational health nursing",
+        "migraine screening",
+        "underdiagnosis",
+        "undertreatment",
+        "health care costs",
+        "employer interventions",
+        "nurse case management",
+        "lifestyle modification",
+        "managed care",
+        "Migraine and Headache Studies",
+        "Workplace Health and Well-being",
+        "Occupational Health and Safety in Workplaces"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ion channels in migraine disorders",
+      "snippet": "Ion channels in migraine disorders",
+      "full_text": null,
+      "url": "https://openalex.org/W2789579302",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniela Pietrobon"
+      ],
+      "venue": "Current Opinion in Physiology",
+      "publication_date": "2018",
+      "doi": "10.1016/j.cophys.2018.02.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine",
+        "ion channels",
+        "familial hemiplegic migraine",
+        "cortical spreading depression",
+        "migraine aura",
+        "P2X7 receptor",
+        "ATP-gated ion channels",
+        "transgenic mice",
+        "genome-wide association study",
+        "headache mechanisms",
+        "genetic susceptibility",
+        "Migraine and Headache Studies",
+        "Ion channel regulation and function",
+        "Pain Mechanisms and Treatments"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Network meta-analysis of migraine disorder treatment by NSAIDs and triptans",
+      "snippet": "BACKGROUND: Migraine is a neurological disorder resulting in large socioeconomic burden. This network meta-analysis (NMA) is designed to compare the relative efficacy and tolerability of non-steroidal anti-inflammatory agents (NSAIDs) and triptans. METHODS: We conducted systematic searches in database PubMed and Embase. Treatment effectiveness was compared by synthesizing direct and indirect evidences using NMA. The surface under curve ranking area (SUCRA) was created to rank those interventions. RESULTS: Eletriptan and rizatriptan are superior to sumatriptan, zolmitriptan, almotriptan, ibupro",
+      "full_text": "BACKGROUND: Migraine is a neurological disorder resulting in large socioeconomic burden. This network meta-analysis (NMA) is designed to compare the relative efficacy and tolerability of non-steroidal anti-inflammatory agents (NSAIDs) and triptans. METHODS: We conducted systematic searches in database PubMed and Embase. Treatment effectiveness was compared by synthesizing direct and indirect evidences using NMA. The surface under curve ranking area (SUCRA) was created to rank those interventions. RESULTS: Eletriptan and rizatriptan are superior to sumatriptan, zolmitriptan, almotriptan, ibuprofen and aspirin with respect to pain-relief. When analyzing 2 h-nausea-absence, rizatriptan has a better efficacy than sumatriptan, while other treatments indicate no distinctive difference compared with placebo. Furthermore, sumatriptan demonstrates a higher incidence of all-adverse-event compared with diclofenac-potassium, ibuprofen and almotriptan. CONCLUSION: This study suggests that eletriptan may be the most suitable therapy for migraine from a comprehensive point of view. In the meantime ibuprofen may also be a good choice for its excellent tolerability. Multi-component medication also attracts attention and may be a promising avenue for the next generation of migraine treatment.",
+      "url": "https://openalex.org/W2562082350",
+      "_adapter": "openalex",
+      "authors": [
+        "Haiyang Xu",
+        "Wei Han",
+        "Jinghua Wang",
+        "Mingxian Li"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2016",
+      "doi": "10.1186/s10194-016-0703-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine",
+        "nonsteroidal anti-inflammatory drugs",
+        "triptans",
+        "eletriptan",
+        "rizatriptan",
+        "sumatriptan",
+        "ibuprofen",
+        "aspirin",
+        "diclofenac",
+        "analgesia",
+        "nausea",
+        "adverse events",
+        "treatment efficacy",
+        "tolerability",
+        "Migraine and Headache Studies",
+        "Intracranial Aneurysms: Treatment and Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prognostic factors in the association of bipolar disorders and migraine disorders",
+      "snippet": "Introduction: Bipolar and migraine disorders are both serious chronic conditions. Several studies have demonstrated an association between these two pathologies. The aim of our work is to highlight prognostic factors in the association of migraine and bipolar disorders. Materials and Methods: It is a study carried out with 46 patients followed at the consultation of our psychiatric service of the military hospital of Tunis. These are patients with only migraine disorder (group1) or in combination with a bipolar disorder (group 2). The migraine disorder has been evaluated using the criteria of ",
+      "full_text": "Introduction: Bipolar and migraine disorders are both serious chronic conditions. Several studies have demonstrated an association between these two pathologies. The aim of our work is to highlight prognostic factors in the association of migraine and bipolar disorders. Materials and Methods: It is a study carried out with 46 patients followed at the consultation of our psychiatric service of the military hospital of Tunis. These are patients with only migraine disorder (group1) or in combination with a bipolar disorder (group 2). The migraine disorder has been evaluated using the criteria of the International Migraine Society. The bibliographic search was done on PubMed and the data was entered using the Excel software. Results: 46 patients were included in this study all with bipolar disorder. The half of them had a migraine disorder in association. We noticed that for both groups the sex ratio was 0.94. While the average age was 49 years for the first group and 39 years for the second group, this was statistically significant with P-Value <0.005. All of the 46 patients had migraine with a migraine background of 5 years. The recurrences of seizures were present in all patients. 73.9% of the patients with migraine in combination with a bipolar disorder had a migraine without aura and 26.1% had a migraine with aura. With respect to this characteristic, the difference wa statistically significant for both groups. Out of 18 patients with the combination of migraine and bipolar disorder, 11 has improved after being treated with tricyclic antidepressant, vasoconstrictor, Nocertone, with an average seizure frequency of 2.86 seizures per month. conclusions: The high prevalence of these two disorders is a significant problem and indicates a prior identification of the risk factors for this combination.",
+      "url": "https://openalex.org/W4212905609",
+      "_adapter": "openalex",
+      "authors": [
+        "Meriem Lebdi",
+        "CHEKER BEN CJEIKH",
+        "Sana Seghaier"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.26226/morressier.5d1a035e57558b317a13f7c5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bipolar disorder",
+        "migraine",
+        "comorbidities",
+        "prognostic factors",
+        "migraine with aura",
+        "migraine without aura",
+        "seizure recurrence",
+        "tricyclic antidepressants",
+        "vasoconstrictors",
+        "seizure frequency",
+        "Migraine and Headache Studies",
+        "Bipolar Disorder and Treatment",
+        "Cardiovascular and Diving-Related Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neuromodulation for Migraine Disorders",
+      "snippet": "Neuromodulation for Migraine Disorders",
+      "full_text": null,
+      "url": "https://openalex.org/W3203078186",
+      "_adapter": "openalex",
+      "authors": [
+        "Rohan Jotwani",
+        "Ojas Mainkar",
+        "Amitabh Gulati",
+        "Neel D. Mehta"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neuromodulation",
+        "migraine",
+        "migraine prophylaxis",
+        "trigeminal ganglion stimulation",
+        "occipital nerve stimulation",
+        "Migraine and Headache Studies",
+        "Pain Management and Treatment",
+        "Temporomandibular Joint Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pathophysiology of Migraine Disorder",
+      "snippet": "Pathophysiology of Migraine Disorder",
+      "full_text": null,
+      "url": "https://openalex.org/W3195079205",
+      "_adapter": "openalex",
+      "authors": [
+        "Bridget R. Mueller",
+        "Natasha Acosta Diaz",
+        "Jihan Grant"
+      ],
+      "venue": "Springer eBooks",
+      "publication_date": "2021",
+      "doi": "10.1007/978-3-030-75239-2_2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "migraine pathophysiology",
+        "migraine genetics",
+        "familial hemiplegic migraine",
+        "migraine with aura",
+        "migraine triggers",
+        "gene-environment interaction",
+        "migraine phases",
+        "headache",
+        "Migraine and Headache Studies",
+        "Pain Mechanisms and Treatments",
+        "Inflammasome and immune disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Risk of preterm delivery and hypertensive disorders of pregnancy in relation to maternal co‐morbid mood and migraine disorders during pregnancy",
+      "snippet": "We evaluated the risks of preterm delivery and hypertensive disorders of pregnancy among pregnant women with mood and migraine disorders, using a cohort study of 3432 pregnant women. Maternal pre-pregnancy or early pregnancy (<20 weeks gestation) mood disorder and pre-pregnancy migraine diagnoses were ascertained from interview and medical record review. We fitted generalised linear models to derive risk ratios (RR) and 95% confidence intervals (CI) of preterm delivery and hypertensive disorders of pregnancy for women with isolated mood, isolated migraine and co-morbid mood-migraine disorders,",
+      "full_text": "We evaluated the risks of preterm delivery and hypertensive disorders of pregnancy among pregnant women with mood and migraine disorders, using a cohort study of 3432 pregnant women. Maternal pre-pregnancy or early pregnancy (<20 weeks gestation) mood disorder and pre-pregnancy migraine diagnoses were ascertained from interview and medical record review. We fitted generalised linear models to derive risk ratios (RR) and 95% confidence intervals (CI) of preterm delivery and hypertensive disorders of pregnancy for women with isolated mood, isolated migraine and co-morbid mood-migraine disorders, respectively. Reported RR were adjusted for maternal age, race/ethnicity, marital status, parity, smoking status, chronic hypertension or pre-existing diabetes mellitus, and pre-pregnancy body mass index. Women without mood or migraine disorders were defined as the reference group. The risks for preterm delivery and hypertensive disorders of pregnancy were more consistently elevated among women with co-morbid mood-migraine disorders than among women with isolated mood or migraine disorder. Women with co-morbid disorders were almost twice as likely to deliver preterm (adjusted RR=1.87, 95% CI 1.05, 3.34) compared with the reference group. There was no clear evidence of increased risks of preterm delivery and its subtypes with isolated migraine disorder. Women with mood disorder had elevated risks of pre-eclampsia (adjusted RR=3.57, 95% CI 1.83, 6.99). Our results suggest an association between isolated migraine disorder and pregnancy-induced hypertension (adjusted RR=1.42, 95% CI 1.00, 2.01). This is the first study examining perinatal outcomes in women with co-morbid mood-migraine disorders. Pregnant women with a history of migraine may benefit from screening for depression during prenatal care and vigilant monitoring, especially for women with co-morbid mood and migraine disorders.",
+      "url": "https://openalex.org/W2135725798",
+      "_adapter": "openalex",
+      "authors": [
+        "Swee May Cripe",
+        "Ihunnaya O. Frederick",
+        "Chunfang Qiu",
+        "Michelle A. Williams"
+      ],
+      "venue": "Paediatric and Perinatal Epidemiology",
+      "publication_date": "2011",
+      "doi": "10.1111/j.1365-3016.2010.01182.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "preterm birth",
+        "hypertensive disorders of pregnancy",
+        "mood disorders",
+        "migraine",
+        "comorbidities",
+        "preeclampsia",
+        "gestational hypertension",
+        "maternal depression",
+        "prenatal screening",
+        "perinatal outcomes",
+        "Maternal Mental Health During Pregnancy and Postpartum",
+        "Pregnancy and preeclampsia studies",
+        "Pregnancy and Medication Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine with Aura",
+      "snippet": "Migraine with Aura",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-17",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-17",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pathophysiology of Migraine",
+      "snippet": "Pathophysiology of Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-10",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine Without Aura",
+      "snippet": "Migraine Without Aura",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-16",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comorbidity of Migraine",
+      "snippet": "Comorbidity of Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Progression Forms of Migraine",
+      "snippet": "Progression Forms of Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-30",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-30",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Investigating Heritable Stroke Genes in Migraine and Migraine Related Disorders",
+      "snippet": "This research investigated the genetic relationship between migraine and stroke-related small vessel disease using whole exome sequencing, family-based analysis, and case-control association studies. Several rare variants were identified in genes involved in vascular integrity, endothelial function, and neuronal signalling, including CTC1, LRP1, NOTCH3, COL4A2, and ACE. A significant association was identified between a CTC1 variant and migraine susceptibility, supporting shared neurovascular mechanisms underlying migraine and cerebrovascular disease. These findings expand current understandin",
+      "full_text": "This research investigated the genetic relationship between migraine and stroke-related small vessel disease using whole exome sequencing, family-based analysis, and case-control association studies. Several rare variants were identified in genes involved in vascular integrity, endothelial function, and neuronal signalling, including CTC1, LRP1, NOTCH3, COL4A2, and ACE. A significant association was identified between a CTC1 variant and migraine susceptibility, supporting shared neurovascular mechanisms underlying migraine and cerebrovascular disease. These findings expand current understanding of migraine genetics and provide a foundation for future precision diagnostics and targeted therapeutic strategies.",
+      "url": "https://doi.org/10.5204/thesis.eprints.265767",
+      "_adapter": "crossref",
+      "authors": [
+        "Zizi Molaee"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.5204/thesis.eprints.265767",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Preventive Treatment for Migraine",
+      "snippet": "Preventive Treatment for Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-25",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-25",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Retinal, or ‘‘Monocular,’’ Migraine",
+      "snippet": "Retinal, or ‘‘Monocular,’’ Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.3109/9781420019216-19",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Migraine and Other Headache Disorders",
+      "publication_date": "2016",
+      "doi": "10.3109/9781420019216-19",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Computational Pathology for Brain Disorders",
+      "snippet": "Non-invasive brain imaging techniques allow understanding the behavior and macro changes in the brain to determine the progress of a disease. However, computational pathology provides a deeper understanding of brain disorders at cellular level, able to consolidate a diagnosis and make the bridge between the medical image and the omics analysis. In traditional histopathology, histology slides are visually inspected, under the microscope, by trained pathologists. This process is time-consuming and labor-intensive; therefore, the emergence of Computational Pathology has triggered great hope to ea",
+      "full_text": "Non-invasive brain imaging techniques allow understanding the behavior and macro changes in the brain to determine the progress of a disease. However, computational pathology provides a deeper understanding of brain disorders at cellular level, able to consolidate a diagnosis and make the bridge between the medical image and the omics analysis. In traditional histopathology, histology slides are visually inspected, under the microscope, by trained pathologists. This process is time-consuming and labor-intensive; therefore, the emergence of Computational Pathology has triggered great hope to ease this tedious task and make it more robust. This chapter focuses on understanding the state-of-the-art machine learning techniques used to analyze whole slide images within the context of brain disorders. We present a selective set of remarkable machine learning algorithms providing discriminative approaches and quality results on brain disorders. These methodologies are applied to different tasks, such as monitoring mechanisms contributing to disease progression and patient survival rates, analyzing morphological phenotypes for classification and quantitative assessment of disease, improving clinical care, diagnosing tumor specimens, and intraoperative interpretation. Thanks to the recent progress in machine learning algorithms for high-content image processing, computational pathology marks the rise of a new generation of medical discoveries and clinical protocols, including in brain disorders.",
+      "url": "https://arxiv.org/abs/2301.07030v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gabriel Jimenez",
+        "Daniel Racoceanu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.07030v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine generator network and spreading depression dynamics as neuromodulation targets in episodic migraine",
+      "snippet": "Migraine is a common disabling headache disorder characterized by recurrent episodes sometimes preceded or accompanied by focal neurological symptoms called aura. The relation between two subtypes, migraine without aura (MWoA) and migraine with aura (MWA), is explored with the aim to identify targets for neuromodulation techniques. To this end, a dynamically regulated control system is schematically reduced to a network of the trigeminal nerve, which innervates the cranial circulation, an associated descending modulatory network of brainstem nuclei, and parasympathetic vasomotor efferents. Thi",
+      "full_text": "Migraine is a common disabling headache disorder characterized by recurrent episodes sometimes preceded or accompanied by focal neurological symptoms called aura. The relation between two subtypes, migraine without aura (MWoA) and migraine with aura (MWA), is explored with the aim to identify targets for neuromodulation techniques. To this end, a dynamically regulated control system is schematically reduced to a network of the trigeminal nerve, which innervates the cranial circulation, an associated descending modulatory network of brainstem nuclei, and parasympathetic vasomotor efferents. This extends the idea of a migraine generator region in the brainstem to a larger network and is still simple and explicit enough to open up possibilities for mathematical modeling in the future. In this study, it is suggested that the migraine generator network (MGN) is driven and may therefore respond differently to different spatio-temporal noxious input in the migraine subtypes MWA and MWoA. The noxious input is caused by a cortical perturbation of homeostasis, known as spreading depression (SD). The MGN might even trigger SD in the first place by a failure in vasomotor control. As a consequence, migraine is considered as an inherently dynamical disease to which a linear course from upstream to downstream events would not do justice. Minimally invasive and noninvasive neuromodulation techniques are briefly reviewed and their rational is discussed in the context of the proposed mechanism.",
+      "url": "https://arxiv.org/abs/1303.2256v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A. Dahlem"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-03-09",
+      "doi": "10.1063/1.4813815",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1303.2256v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Generalizable Natural Language Processing Framework for Migraine Reporting from Social Media",
+      "snippet": "Migraine is a high-prevalence and disabling neurological disorder. However, information migraine management in real-world settings could be limited to traditional health information sources. In this paper, we (i) verify that there is substantial migraine-related chatter available on social media (Twitter and Reddit), self-reported by migraine sufferers; (ii) develop a platform-independent text classification system for automatically detecting self-reported migraine-related posts, and (iii) conduct analyses of the self-reported posts to assess the utility of social media for studying this probl",
+      "full_text": "Migraine is a high-prevalence and disabling neurological disorder. However, information migraine management in real-world settings could be limited to traditional health information sources. In this paper, we (i) verify that there is substantial migraine-related chatter available on social media (Twitter and Reddit), self-reported by migraine sufferers; (ii) develop a platform-independent text classification system for automatically detecting self-reported migraine-related posts, and (iii) conduct analyses of the self-reported posts to assess the utility of social media for studying this problem. We manually annotated 5750 Twitter posts and 302 Reddit posts. Our system achieved an F1 score of 0.90 on Twitter and 0.93 on Reddit. Analysis of information posted by our 'migraine cohort' revealed the presence of a plethora of relevant information about migraine therapies and patient sentiments associated with them. Our study forms the foundation for conducting an in-depth analysis of migraine-related information using social media data.",
+      "url": "https://arxiv.org/abs/2212.12454v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yuting Guo",
+        "Swati Rajwal",
+        "Sahithi Lakamana",
+        "Chia-Chun Chiang",
+        "Paul C. Menell",
+        "Adnan H. Shahid",
+        "Yi-Chieh Chen",
+        "Nikita Chhabra",
+        "Wan-Ju Chao",
+        "Chieh-Ju Chao",
+        "Todd J. Schwedt",
+        "Imon Banerjee",
+        "Abeed Sarker"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-12-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2212.12454v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding migraine using dynamical network biomarkers",
+      "snippet": "Background: Mathematical modeling approaches are becoming ever more established in clinical neuroscience. They provide insight that is key to understand complex interactions of network phenomena, in general, and interactions within the migraine generator network, in particular. Purpose: In this study, two recent modeling studies on migraine are set in the context of premonitory symptoms that are easy to confuse for trigger factors. This causality confusion is explained, if migraine attacks are initiated by a transition caused by a tipping point. Conclusion: We need to characterize the involved",
+      "full_text": "Background: Mathematical modeling approaches are becoming ever more established in clinical neuroscience. They provide insight that is key to understand complex interactions of network phenomena, in general, and interactions within the migraine generator network, in particular. Purpose: In this study, two recent modeling studies on migraine are set in the context of premonitory symptoms that are easy to confuse for trigger factors. This causality confusion is explained, if migraine attacks are initiated by a transition caused by a tipping point. Conclusion: We need to characterize the involved neuronal and autonomic subnetworks and their connections during all parts of the migraine cycle if we are ever to understand migraine. We predict that mathematical models have the potential to dismantle large and correlated fluctuations in such subnetworks as a dynamical network biomarker of migraine.",
+      "url": "https://arxiv.org/abs/1404.6126v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A. Dahlem",
+        "Jürgen Kurths",
+        "Michel D. Ferrari",
+        "Kazuyuki Aihara",
+        "Marten Scheffer",
+        "Arne May"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-04-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1404.6126v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Sympathetic Nervous System Theory of Migraine",
+      "snippet": "Migraine (MGR) ranks first among diseases in terms of years of lost healthy life in young adult and adult women. Currently, there is no theory of MGR. This paper presents a complete theory of migraine that explains its etiology, symptoms, pathology, and treatment. Migraine involves partially saturated (usually chronically high) sympathetic nervous system (SNS) activity, mainly due to higher sensitivity of the metabolic sensors that recruit it. MGR headache occurs when SNS activity is desensitized or excessive, resulting in hyperexcitability of baroreceptors, oxidative stress, and activation of",
+      "full_text": "Migraine (MGR) ranks first among diseases in terms of years of lost healthy life in young adult and adult women. Currently, there is no theory of MGR. This paper presents a complete theory of migraine that explains its etiology, symptoms, pathology, and treatment. Migraine involves partially saturated (usually chronically high) sympathetic nervous system (SNS) activity, mainly due to higher sensitivity of the metabolic sensors that recruit it. MGR headache occurs when SNS activity is desensitized or excessive, resulting in hyperexcitability of baroreceptors, oxidative stress, and activation of pain pathways via TRPV1 channels and CGRP. The theory is supported by overwhelming evidence, and explains the properties of current MGR treatments.",
+      "url": "https://arxiv.org/abs/2408.06780v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ari Rappoport"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.06780v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Transient localized wave patterns and their application to migraine",
+      "snippet": "Transient dynamics is pervasive in the human brain and poses challenging problems both in mathematical tractability and clinical observability. We investigate statistical properties of transient cortical wave patterns with characteristic forms (shape, size, duration) in a canonical reaction-diffusion model with mean field inhibition. The patterns are formed by a ghost near a saddle-node bifurcation in which a stable traveling wave (node) collides with its critical nucleation mass (saddle). Similar patterns have been observed with fMRI in migraine. Our results support the controversial idea tha",
+      "full_text": "Transient dynamics is pervasive in the human brain and poses challenging problems both in mathematical tractability and clinical observability. We investigate statistical properties of transient cortical wave patterns with characteristic forms (shape, size, duration) in a canonical reaction-diffusion model with mean field inhibition. The patterns are formed by a ghost near a saddle-node bifurcation in which a stable traveling wave (node) collides with its critical nucleation mass (saddle). Similar patterns have been observed with fMRI in migraine. Our results support the controversial idea that waves of cortical spreading depression (SD) have a causal relationship with the headache phase in migraine and therefore occur not only in migraine with aura (MA) but also in migraine without aura (MO), i.e., in the two major migraine subforms. We suggest a congruence between the prevalence of MO and MA with the statistical properties of the traveling waves' forms, according to which (i) activation of nociceptive mechanisms relevant for headache is dependent upon a sufficiently large instantaneous affected cortical area anti-correlated to both SD duration and total affected cortical area such that headache would be less severe in MA than in MO (ii) the incidence of MA is reflected in the distance to the saddle-node bifurcation, and (iii) the contested notion of MO attacks with silent aura is resolved. We briefly discuss model-based control and means by which neuromodulation techniques may affect pathways of pain formation.",
+      "url": "https://arxiv.org/abs/1211.0628v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A Dahlem",
+        "Thomas M Isele"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-11-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1211.0628v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards dynamical network biomarkers in neuromodulation of episodic migraine",
+      "snippet": "Computational methods have complemented experimental and clinical neursciences and led to improvements in our understanding of the nervous systems in health and disease. In parallel, neuromodulation in form of electric and magnetic stimulation is gaining increasing acceptance in chronic and intractable diseases. In this paper, we firstly explore the relevant state of the art in fusion of both developments towards translational computational neuroscience. Then, we propose a strategy to employ the new theoretical concept of dynamical network biomarkers (DNB) in episodic manifestations of chronic",
+      "full_text": "Computational methods have complemented experimental and clinical neursciences and led to improvements in our understanding of the nervous systems in health and disease. In parallel, neuromodulation in form of electric and magnetic stimulation is gaining increasing acceptance in chronic and intractable diseases. In this paper, we firstly explore the relevant state of the art in fusion of both developments towards translational computational neuroscience. Then, we propose a strategy to employ the new theoretical concept of dynamical network biomarkers (DNB) in episodic manifestations of chronic disorders. In particular, as a first example, we introduce the use of computational models in migraine and illustrate on the basis of this example the potential of DNB as early-warning signals for neuromodulation in episodic migraine.",
+      "url": "https://arxiv.org/abs/1308.3552v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A. Dahlem",
+        "Sebastian Rode",
+        "Arne May",
+        "Naoya Fujiwara",
+        "Yoshito Hirata",
+        "Kazuyuki Aihara",
+        "Jürgen Kurths"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-08-16",
+      "doi": "10.2478/s13380-013-0127-0",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1308.3552v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Steady-state visual evoked potentials and phase synchronization in migraine",
+      "snippet": "We investigate phase synchronization in EEG recordings from migraine patients. We use the analytic signal technique, based on the Hilbert transform, and find that migraine brains are characterized by enhanced alpha band phase synchronization in presence of visual stimuli. Our findings show that migraine patients have an overactive regulatory mechanism that renders them more sensitive to external stimuli.",
+      "full_text": "We investigate phase synchronization in EEG recordings from migraine patients. We use the analytic signal technique, based on the Hilbert transform, and find that migraine brains are characterized by enhanced alpha band phase synchronization in presence of visual stimuli. Our findings show that migraine patients have an overactive regulatory mechanism that renders them more sensitive to external stimuli.",
+      "url": "https://arxiv.org/abs/physics/0404023v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "L. Angelini",
+        "M. De Tommaso",
+        "M. Guido",
+        "K. Hu",
+        "P. Ch. Ivanov",
+        "D. Marinazzo",
+        "G. Nardulli",
+        "L. Nitti",
+        "M. Pellicoro",
+        "C. Pierro",
+        "S. Stramaglia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-04-05",
+      "doi": "10.1103/PhysRevLett.93.038103",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0404023v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Genetic migraine disorders and the response to calcitonin gene-related peptide antagonist treatment.",
+      "snippet": "Calcitonin gene-related peptide (CGRP) is a potent cerebral vasodilator and part of the trigeminal migraine cascade. Newer migraine therapies target CGRP signaling for both acute and preventative management of headache. In this series, we present two cases of genetic conditions, of which migraine is a key feature, responsive to CGRP antagonist therapy. A 31-year-old female with mitochondrial encephalopathy with lactic acidosis and stroke-like episodes and a phenotype of chronic migraine with visual aura, and a 62-year-old female with cerebral autosomal dominant arteriopathy with subcortical in",
+      "full_text": "Calcitonin gene-related peptide (CGRP) is a potent cerebral vasodilator and part of the trigeminal migraine cascade. Newer migraine therapies target CGRP signaling for both acute and preventative management of headache. In this series, we present two cases of genetic conditions, of which migraine is a key feature, responsive to CGRP antagonist therapy. A 31-year-old female with mitochondrial encephalopathy with lactic acidosis and stroke-like episodes and a phenotype of chronic migraine with visual aura, and a 62-year-old female with cerebral autosomal dominant arteriopathy with subcortical infarcts and leukoencephalopathy with a phenotype of chronic migraine and side-locked headache with cranial autonomic symptoms. Each experienced a significant reduction in the frequency of their migraine attacks with monoclonal antibody treatment against CGRP. In this case series, we add to the growing body of evidence that CGRP-blocking medications are safe and effective in some heritable neurological disorders in which vasomodulation is a common underlying pathology. To our knowledge, we present the first cases of galcanezumab use in an individual with mitochondrial encephalopathy with lactic acidosis and stroke-like episodes and eptinezumab in an individual with cerebral autosomal dominant arteriopathy with subcortical infarcts and leukoencephalopathy.",
+      "url": "https://doi.org/10.1111/head.14942",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kuczynski AM",
+        "Kingston WS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-05-08",
+      "doi": "10.1111/head.14942",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40341526",
+      "subject_terms": [
+        "Migraine",
+        "Headache",
+        "Case Series",
+        "Cerebral Autosomal Dominant Arteriopathy With Subcortical Infarcts And Leukoencephalopathy",
+        "Calcitonin Gene‐related Peptide Antagonists",
+        "Mitochondrial Encephalopathy With Lactic Acidosis And Stroke‐like Episodes",
+        "Humans",
+        "MELAS Syndrome",
+        "CADASIL",
+        "Calcitonin Gene-Related Peptide",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Migraine Disorders",
+        "Antibodies, Monoclonal, Humanized",
+        "Calcitonin Gene-Related Peptide Receptor Antagonists"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decoding migraine disorders: parathyroid hormone-related peptide receptors as key genetic drivers.",
+      "snippet": "Migraine is a complex neurological disorder, and the most common migraine categories are migraine with aura and without aura. The higher prevalence of migraine in related individuals compared to the general population indicates a potential genetic predisposition; however, gene expression, which is influenced by both genetic and environmental factors, can also be a major factor in the migraine susceptibility. Given the high number of Portuguese migraine patients whose diagnosis and treatment have not yet been well established, we decided to carry out a whole transcriptome analysis within a migr",
+      "full_text": "Migraine is a complex neurological disorder, and the most common migraine categories are migraine with aura and without aura. The higher prevalence of migraine in related individuals compared to the general population indicates a potential genetic predisposition; however, gene expression, which is influenced by both genetic and environmental factors, can also be a major factor in the migraine susceptibility. Given the high number of Portuguese migraine patients whose diagnosis and treatment have not yet been well established, we decided to carry out a whole transcriptome analysis within a migraine Portuguese cohort. This study aims to identify potential biomarkers that could contribute to improved migraine therapy. We performed total RNA sequencing on whole blood samples from 15 migraine patients and 12 age-matched controls. Differential expression analysis and gene set enrichment analysis were performed in different migraine subgroups. Finally, we performed the protein-protein interaction networks of differentially expressed genes. Gene set enrichment analysis comparing migraine patients with controls highlighted upregulated pathways linked to metabolism, and downregulated immuno-inflammatory pathways. Moreover, the groups of female migraine patients and female migraine without aura patients emphasized significant upregulated pathways, including G protein-coupled receptors signalling pathways, when compared with female controls. Interestingly, we found two important differentially expressed genes related to parathyroid hormone: <i>PTH1R</i> and <i>PTH2</i>. <i>PTH1R</i> was upregulated in female migraine without aura versus female controls, while <i>PTH2</i> was both upregulated between female migraine patients and female controls, as well as between female migraine without aura and controls. Here, we show, for the first time, the involvement of parathyroid hormone receptors and their associated gene expression patterns in female migraine patients. These molecules stand out as sturdy and promising biomarkers for innovative therapeutic in female migraine patients.",
+      "url": "https://doi.org/10.1093/braincomms/fcaf142",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dias A",
+        "Ferreira M",
+        "Santos M",
+        "Sousa A",
+        "Oliveira C",
+        "Alves-Ferreira M",
+        "Lemos C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-04-28",
+      "doi": "10.1093/braincomms/fcaf142",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40297711",
+      "subject_terms": [
+        "Parathyroid hormone",
+        "Gene Expression",
+        "Migraine Disorders",
+        "G-protein-coupled Receptors",
+        "Parathyroid Hormone-related Peptide Receptor"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sex-specific differences in the relationship between AHA Life's Essential 8 factors and migraine disorders: A cross-sectional evaluation in ELSA-Brasil study.",
+      "snippet": "<h4>Objectives</h4>To evaluate the associations between the Life's Essential 8 (LE8) factors proposed by the American Heart Association and migraine disorders in the Brazilian Longitudinal Study of Adult Health (ELSA-Brasil).<h4>Background</h4>There is limited information about the relationship of cardiovascular/cerebrovascular risk factors with migraine types, severity, and sex-specific differences.<h4>Methods</h4>The LE8 factors and migraine types (no migraine, migraine without aura [MWO], and migraine with aura [MWA]) and severity were cross-sectionally evaluated based on information from w",
+      "full_text": "<h4>Objectives</h4>To evaluate the associations between the Life's Essential 8 (LE8) factors proposed by the American Heart Association and migraine disorders in the Brazilian Longitudinal Study of Adult Health (ELSA-Brasil).<h4>Background</h4>There is limited information about the relationship of cardiovascular/cerebrovascular risk factors with migraine types, severity, and sex-specific differences.<h4>Methods</h4>The LE8 factors and migraine types (no migraine, migraine without aura [MWO], and migraine with aura [MWA]) and severity were cross-sectionally evaluated based on information from wave 2 (2012-2014) of the ELSA-Brasil. The LE8 factors' metrics were computed following the American Heart Association's scoring system. Migraine diagnoses were based on the ICHD-3 criteria. Sociodemographic- and preventive medication use-adjusted odds ratios (aORs) with a 95% confidence interval (CIs) are reported for the associations between LE8 factors adherence levels (low [reference], moderate, and high) and migraine type, severity (defined as attack frequency ≥ 15 days/month [reference: <15 days/month]), and sex.<h4>Results</h4>Of 4312 participants (mean age: 55.1 years, SD ± 8.9; 54.3% [2342/4312] female), MWO and MWA were identified in 19.3% (835/4312) and 10.6% (460/4312) of participants, respectively. Low, moderate, and high adherence to the LE8 total factors were identified in 11.8% (511/4312), 74.0% (3189/4312), and 14.2% (615/4312) of participants, respectively. Overall, compared to no migraine, high adherence to the LE8 total score was associated with a lower occurrence of MWA [aOR: 0.36 (95% CI: 0.23, 0.55)], MWO [aOR: 0.56 (95% CI: 0.40, 0.78)], and severity [aOR: 0.46 (95% CI: 0.26, 0.82)]. Among females, high adherence to physical activity, sleep health, body mass index, blood lipids, and blood pressure was associated with a lower prevalence of MWA, whereas physical activity and nicotine exposure were associated with a lower prevalence of MWO. Among males, high adherence to nicotine exposure was associated with increased odds of MWO, whereas high adherence to diet and blood lipids was associated with higher and lower odds of frequent headache attacks, respectively.<h4>Conclusion</h4>In the ELSA-Brasil study, high adherence to the LE8 total score was associated with lower occurrence of migraine disorders and severity, with type-, severity-, and sex-specific associations. The cross-sectional design precludes causal inferences, and further investigations are warranted to evaluate the clinical utility of the LE8 framework for reducing migraine burden, particularly in females.",
+      "url": "https://doi.org/10.1111/head.15089",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "de Oliveira AB",
+        "Santos IS",
+        "Peres MFP",
+        "Conforto AB",
+        "Ikram MA",
+        "Lotufo PA",
+        "Benseñor IM",
+        "Goulart AC"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-11-13",
+      "doi": "10.1111/head.15089",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "41230789",
+      "subject_terms": [
+        "Diet",
+        "Sleep",
+        "Migraine",
+        "Physical Activity",
+        "Cardiovascular Risk",
+        "Healthy Lifestyle",
+        "Humans",
+        "Severity of Illness Index",
+        "Risk Factors",
+        "Longitudinal Studies",
+        "Cross-Sectional Studies",
+        "Sex Characteristics",
+        "Adult",
+        "Middle Aged",
+        "Brazil",
+        "Female"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine Disorders, Neurovascular Disease, and the Underlying Role of Oxidative Stress.",
+      "snippet": "Migraine Disorders, Neurovascular Disease, and the Underlying Role of Oxidative Stress.",
+      "full_text": null,
+      "url": "https://doi.org/10.2174/1567202621999240223164624",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Maiese K"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-01-01",
+      "doi": "10.2174/1567202621999240223164624",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "38409727",
+      "subject_terms": [
+        "Animals",
+        "Humans",
+        "Cerebrovascular Disorders",
+        "Oxidative Stress",
+        "Migraine Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Rare GPR37L1 variants reveal potential roles in anxiety and migraine disorders",
+      "snippet": "GPR37L1 is an orphan receptor that couples through heterotrimeric G-proteins to regulate physiological functions. Since its role in humans is not fully defined, we used an unbiased computational approach to assess the clinical significance of rare  GPR37L1 genetic variants found among 51,289 whole exome sequences from the DiscovEHR cohort. Briefly, rare  GPR37L1 coding variants were binned according to predicted pathogenicity, and analyzed by Sequence Kernel Association testing to reveal significant associations with disease diagnostic codes for epilepsy and migraine, among others. Since assoc",
+      "full_text": "GPR37L1 is an orphan receptor that couples through heterotrimeric G-proteins to regulate physiological functions. Since its role in humans is not fully defined, we used an unbiased computational approach to assess the clinical significance of rare  GPR37L1 genetic variants found among 51,289 whole exome sequences from the DiscovEHR cohort. Briefly, rare  GPR37L1 coding variants were binned according to predicted pathogenicity, and analyzed by Sequence Kernel Association testing to reveal significant associations with disease diagnostic codes for epilepsy and migraine, among others. Since associations do not prove causality, rare  GPR37L1 variants were then functionally analyzed in SK-N-MC cells to evaluate potential signaling differences and pathogenicity. Notably, receptor variants exhibited varying abilities to reduce cAMP levels, activate MAPK signaling, and/or upregulate receptor expression in response to the agonist prosaptide (TX14(A)), as compared to the wild-type receptor. In addition to signaling changes, knockout of GPR37L1 or expression of certain rare variants altered cellular cholesterol levels, which were also acutely regulated by administration of the agonist TX14(A) via activation of the MAPK pathway. Finally, to simulate the impact of rare nonsense variants found in the large patient cohort, a knockout (KO) mouse line lacking  Gpr37L1 was generated, revealing loss of this receptor produced sex-specific changes implicated in migraine-related disorders. Collectively, these observations define the existence of rare GPR37L1 variants in the human population that are associated with neuropsychiatric conditions and identify the underlying signaling changes that are implicated in the  in vivo actions of this receptor in pathological processes leading to anxiety and migraine.  <h4>SIGNIFICANCE STATEMENT</h4>  G-protein coupled receptors (GPCRs) represent a diverse group of membrane receptors that contribute to a wide range of diseases and serve as effective drug targets. However, a number of these receptors have no identified ligands or functions, i.e., orphan receptors. Over the past decade, advances have been made, but there is a need for identifying new strategies to reveal their roles in health and disease. Our results highlight the utility of rare variant analyses of orphan receptors for identifying human disease associations, coupled with functional analyses in relevant cellular and animal systems, to ultimately reveal their roles as novel drug targets for treatment of neurological disorders that lack wide-spread efficacy.",
+      "url": "https://doi.org/10.1101/2023.07.05.547546",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Breitwieser GE",
+        "Cippitelli A",
+        "Wang Y",
+        "Pelletier O",
+        "Dershem R",
+        "Wei J",
+        "Toll L",
+        "Fakhoury B",
+        "Brunori G",
+        "Metpally R",
+        "Carey DJ",
+        "Robishaw J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2023-07-07",
+      "doi": "10.1101/2023.07.05.547546",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Resistance Training Reduces Pain Indices and Improves Quality of Life and Body Strength in Women with Migraine Disorders",
+      "snippet": "<title>Abstract</title>  <p>Purpose  The benefits of resistance training (RT) for migraineurs appears to be lacking although beneficial of aerobic training have been shown in previous studies. The aim of current study, therefore, is to investigate the influence of RT on migraine headache indices, upper and lower-body strength, and quality of life (QOL) in women with migraine disorders. Methods  Twenty female migraine patients who were referred by a neurologist were randomly assigned in two groups including RT group (n = 10) and control (CON) group (n = 10). The RT protocol consisted of 8 weeks",
+      "full_text": "<title>Abstract</title>  <p>Purpose  The benefits of resistance training (RT) for migraineurs appears to be lacking although beneficial of aerobic training have been shown in previous studies. The aim of current study, therefore, is to investigate the influence of RT on migraine headache indices, upper and lower-body strength, and quality of life (QOL) in women with migraine disorders. Methods  Twenty female migraine patients who were referred by a neurologist were randomly assigned in two groups including RT group (n = 10) and control (CON) group (n = 10). The RT protocol consisted of 8 weeks, 3 sessions per week, 45–60 min per session. Visual Analog Scale (VAS) and pain diary were utilized to measure the subjects' migraine indices including duration, pain severity, and frequency within 48 h pre- and post-training protocol. Patients in Control group (CON) has been refrained from regular exercise during this study. The quality of life (QOL) and muscular strength were measured by the Headache Impact Tests (HIT) and one-repetition maximum (1RM) test, respectively, for 48 h pre- and post-training protocol. Results  The RT resulted in a significant decrease in the migraine indices (headache intensity, frequency, and duration) (p = 0.02, p = 0.001, p = 0.04, respectivetly). Increased quality of life and chest and leg muscular strength significantly (p = 0.001 for all) were also showed after 8-week RT protocol. However, there was not any significant differences between groups considering, BMI and waist-hip ratio (WHR) after executing RT protocol (p > 0.05). Conclusion  Based on results of current study that mainly had a positive trend, it could state that RT protocol with special considering for migraine patients is probably an alternative therapy or augmentative complement to established interventions for migraine treatment.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-573627/v1",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Aslani PS",
+        "Hassanpour M",
+        "Razi O",
+        "Knechtle B",
+        "Parnow A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2021-10-01",
+      "doi": "10.21203/rs.3.rs-573627/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of the botulinum-A toxin on prevention of adult migraine disorders.",
+      "snippet": "A systematic review of the impact of botulinum-A toxin as a therapeutic regimen for the management of adult migraine disorders is shown to that Botulinum-A toxin provides a more significant reduction in the number of headache episodes per month relative to placebo (MD: -0.61, 95% CI: -1.02 to -0.19). In subgroup analysis, botulinum-A toxin significantly reduced headache episodes per month relative to placebo for chronic migraine (MD: -1.68, 95% CI: -3.31 to -0.06), migraine (MD: -2.43, 95% CI: -4.08 to -0.77), and follow-up time in 16 weeks (MD: -2.19, 95% CI: -3.84 to -0.53). Statistical diff",
+      "full_text": "A systematic review of the impact of botulinum-A toxin as a therapeutic regimen for the management of adult migraine disorders is shown to that Botulinum-A toxin provides a more significant reduction in the number of headache episodes per month relative to placebo (MD: -0.61, 95% CI: -1.02 to -0.19). In subgroup analysis, botulinum-A toxin significantly reduced headache episodes per month relative to placebo for chronic migraine (MD: -1.68, 95% CI: -3.31 to -0.06), migraine (MD: -2.43, 95% CI: -4.08 to -0.77), and follow-up time in 16 weeks (MD: -2.19, 95% CI: -3.84 to -0.53). Statistical differences were not found in subgroup analyses of data relating to chronic migraine, episodic migraine, and other treatment course durations. An analysis of chronic and episodic migraine, botulinum-A toxin did not significantly differ from placebo in the proportion of patients achieving a fifty percent reduction in the number of headaches per month. In terms of patients' subjective reporting of headaches, botulinum toxin A conferred significant improvements when assessment questionnaires of migraine disability and migraine impact were analyzed. However, differences were not substantial with data from the 6-item headache impact test. This meta-analysis demonstrated that botulinum-A toxin as a therapeutic regimen improved the impact of chronic migraines after 16 weeks of therapy, although this was not the case for episodic migraine.",
+      "url": "https://doi.org/10.31083/j.jin.2020.01.1240",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Shen B",
+        "Wang L"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2020-03-01",
+      "doi": "10.31083/j.jin.2020.01.1240",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "32259898",
+      "subject_terms": [
+        "Meta-analysis",
+        "Migraine",
+        "Botulinum-a Toxin",
+        "Treatment-related Adverse Events",
+        "Headache Episodes",
+        "Humans",
+        "Analgesics",
+        "Treatment Outcome",
+        "Migraine Disorders",
+        "Botulinum Toxins, Type A"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migrainous infarction: a systematic review and critical reappraisal.",
+      "snippet": "Migrainous infarction is defined as an ischaemic stroke caused by an attack of migraine with aura. The mechanism by which migraine aura might lead to cerebral infarction is unknown. Growing evidence supports the opposite causal relationship, i.e. cerebral ischaemia triggering spreading depression (SD), producing migraine aura-like symptoms. We searched PubMed and Embase through March 14, 2024, for studies reporting ischaemic stroke attributed to migraine with aura. Two reviewers extracted clinical, neuroimaging and aetiologic work-up data, assessing whether cases fulfilled diagnostic criteria ",
+      "full_text": "Migrainous infarction is defined as an ischaemic stroke caused by an attack of migraine with aura. The mechanism by which migraine aura might lead to cerebral infarction is unknown. Growing evidence supports the opposite causal relationship, i.e. cerebral ischaemia triggering spreading depression (SD), producing migraine aura-like symptoms. We searched PubMed and Embase through March 14, 2024, for studies reporting ischaemic stroke attributed to migraine with aura. Two reviewers extracted clinical, neuroimaging and aetiologic work-up data, assessing whether cases fulfilled diagnostic criteria for migrainous infarction and whether findings supported aura-induced ischaemia. No formal risk-of-bias assessment was performed. Among 3069 screened records, we identified 156 individual cases with sufficient clinical and imaging detail (102 women, mean age 35.0 years). Of the 121 patients with a previous history of migraine with aura, 46 (38%) had initial symptoms that were clearly documented as typical of or identical to their previous attacks, with or without additional symptoms. Neuroimaging revealed lesions consistent with ischaemic injury in 131 cases, but none showed an acute infarction spanning adjacent vascular territories, a pattern that would support SD-induced infarction. Sixty patients (38%) fulfilled the diagnostic criteria for migrainous infarction according to at least one version of the International Classification of Headache Disorders. Only 37 (24%) cases underwent a basic aetiologic work-up; none received a comprehensive aetiologic evaluation including echocardiography, at least 48 h of cardiac monitoring, angiography of the head and neck and screening for antiphospholipid syndrome. The evidence was limited to case reports and case series. We did not identify clinical or neuroimaging evidence establishing migraine aura (i.e. SD) as a direct cause of cerebral infarction. Diagnosing migrainous infarction may risk insufficient investigation for alternative stroke aetiologies, given the limited diagnostic work-up in most reports. Ischaemic strokes associated with migraine-like symptoms should prompt a thorough aetiologic evaluation rather than presumptive attribution to migraine.",
+      "url": "https://doi.org/10.1093/braincomms/fcag442",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Schou E",
+        "Harriott AM",
+        "Ayata C",
+        "Hougaard A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-01",
+      "doi": "10.1093/braincomms/fcag442",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43122167",
+      "subject_terms": [
+        "Migraine",
+        "Stroke",
+        "spreading depression",
+        "Aura",
+        "Spreading Depolarization"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes": {
@@ -1961,6 +3678,22 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "routes_added_at": "2026-11-24T16:11:55+0100",
@@ -1974,10 +3707,23 @@
       "europe_pmc": 6865.3,
       "crossref": 2249.3,
       "arxiv": 575.2
+    },
+    "second": {
+      "pubmed": 1163.1,
+      "cdc": 11216.9,
+      "clinicaltrials_gov": 282.8,
+      "openfda": 1735.6,
+      "openalex": 701.4,
+      "europe_pmc": 23143.9,
+      "crossref": 2968.0,
+      "arxiv": 482.8
     }
   },
   "adapters_skipped_no_key": {
     "topic": [
+      "nice"
+    ],
+    "second": [
       "nice"
     ]
   },
@@ -1992,5 +3738,26 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:45:52Z"
+  },
+  "second": {
+    "query": "Migraine Disorders",
+    "head": "Migraine Disorders",
+    "source": "term",
+    "facet": [],
+    "long_forms": {},
+    "term": "Migraine Disorders",
+    "candidates": [
+      "Humans",
+      "Migraine Disorders",
+      "Adult",
+      "Antibodies, Monoclonal, Humanized"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:32:33Z"
+  },
+  "second_production": {
+    "query": null,
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:32:52Z"
   }
 }

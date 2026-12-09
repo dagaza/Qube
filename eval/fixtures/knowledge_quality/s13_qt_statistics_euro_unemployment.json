@@ -2116,5 +2116,10 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:49:22Z"
+  },
+  "second_production": {
+    "query": null,
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:33:50Z"
   }
 }

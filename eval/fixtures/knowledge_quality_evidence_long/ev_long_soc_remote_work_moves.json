@@ -38,6 +38,18 @@
       "crossref": "work home shift changing neighbourhoods towns choose live",
       "arxiv": "work home shift changing neighbourhoods towns choose live",
       "socarxiv": "work home shift changing neighbourhoods towns choose live"
+    },
+    "second": {
+      "openalex": "neighborhood change work home shift changing choose live",
+      "crossref": "neighborhood change work home shift changing choose live",
+      "arxiv": "neighborhood change work home shift changing choose live",
+      "socarxiv": "neighborhood change work home shift changing choose live"
+    },
+    "second_production": {
+      "openalex": "neighborhood change work home shift changing choose live",
+      "crossref": "neighborhood change work home shift changing choose live",
+      "arxiv": "neighborhood change work home shift changing choose live",
+      "socarxiv": "neighborhood change work home shift changing choose live"
     }
   },
   "routes": {
@@ -91,6 +103,40 @@
         "crossref",
         "socarxiv"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -111,6 +157,18 @@
       "crossref": 3962.8,
       "arxiv": 826.8,
       "socarxiv": 1214.8
+    },
+    "second": {
+      "openalex": 767.9,
+      "crossref": 4636.5,
+      "arxiv": 998.1,
+      "socarxiv": 1166.6
+    },
+    "second_production": {
+      "openalex": 787.1,
+      "crossref": 4259.6,
+      "arxiv": 813.7,
+      "socarxiv": 928.7
     }
   },
   "gold_route_discipline": "sociology",
@@ -2076,6 +2134,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2100,6 +2168,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2124,6 +2202,16 @@
       "retrieved": [
         {
           "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
           "adapter": "crossref",
           "rank": 5
         }
@@ -2176,6 +2264,16 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2208,6 +2306,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2301,6 +2409,16 @@
           "query": "topic",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2390,6 +2508,749 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Accounting for central neighborhood change, 1980–2010",
+      "snippet": "Accounting for central neighborhood change, 1980–2010",
+      "full_text": null,
+      "url": "https://openalex.org/W2522600827",
+      "_adapter": "openalex",
+      "authors": [
+        "Nathaniel Brandt Baum-Snow",
+        "Daniel A. Hartley"
+      ],
+      "venue": "Journal of Urban Economics",
+      "publication_date": "2019",
+      "doi": "10.1016/j.jue.2019.103228",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gentrification",
+        "neighborhood change",
+        "racial differences",
+        "educational attainment",
+        "population decline",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Urbanization and City Planning",
+        "Agglomeration and Urban Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How low income neighborhoods change: Entry, exit, and enhancement",
+      "snippet": "How low income neighborhoods change: Entry, exit, and enhancement",
+      "full_text": null,
+      "url": "https://openalex.org/W3121661689",
+      "_adapter": "openalex",
+      "authors": [
+        "Ingrid Gould Ellen",
+        "Katherine M. O’Regan"
+      ],
+      "venue": "Regional Science and Urban Economics",
+      "publication_date": "2011",
+      "doi": "10.1016/j.regsciurbeco.2010.12.005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gentrification",
+        "low-income communities",
+        "neighborhood change",
+        "residential displacement",
+        "racial transition",
+        "homeownership",
+        "residential segregation",
+        "neighborhood satisfaction",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Housing Market and Economics",
+        "Urban Planning and Governance"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Who Are the People in Your Gayborhood? Understanding Population Change and Cultural Shifts in LGBTQ+ Neighborhoods",
+      "snippet": "Gay neighborhoods, like all neighborhoods, are in a state of continual change. The relevance of gay neighborhoods—originally formed to promote segregation of individuals who identify as sexual minorities—is lately challenged by advances in technology, experiences with pandemics, shifts in generational opinion and social values, increasing acceptance of LGBTQ+ individuals, and (in certain places) increased rights and protections for LGBTQ+ individuals. This confluence of change has created for many people anxiety related to the belief that gay neighborhoods may be dissolving or even disappearin",
+      "full_text": "Gay neighborhoods, like all neighborhoods, are in a state of continual change. The relevance of gay neighborhoods—originally formed to promote segregation of individuals who identify as sexual minorities—is lately challenged by advances in technology, experiences with pandemics, shifts in generational opinion and social values, increasing acceptance of LGBTQ+ individuals, and (in certain places) increased rights and protections for LGBTQ+ individuals. This confluence of change has created for many people anxiety related to the belief that gay neighborhoods may be dissolving or even disappearing altogether. Seeking to address these concerns, this opening chapter of the book The Life and Afterlife of Gay Neighborhoods: Renaissance and Resurgence presents eight important takeaway messages distilled from the chapters in this volume that, taken together, provide an in-depth overview of the formation, maturation, current challenges, and future prospects of LGBTQ+ spaces in urban environments. Findings suggest that shifts in patterns of residence, socialization, and entertainment for LGBTQ+ residents and visitors across metropolitan space have resulted in certain gay neighborhoods becoming less gay while other neighborhoods become more gay. In this time of social change, economic inequities, public health crises, and technological evolution, gay neighborhoods provide a culturally and historically significant template for communities in confronting adversity, fear, and discrimination. At this point in their maturity, gay neighborhoods have reached a plateau in their evolution; from here we pause to consider the current state of gay neighborhoods—and trajectories that might describe their future form—as we contemplate the importance of gay neighborhoods in the ongoing advancement of LGBTQ+ people everywhere. We conclude by observing that while gayborhoods have experienced a certain level of de-gaying, the trend toward viewing gayborhoods as inclusive and gay-friendly places de-emphasizes the self-segregation aspects of gayborhoods that were important to their initial formation; consequently, while gay neighborhoods may become less gay, other neighborhoods may also become more gay.",
+      "url": "https://openalex.org/W3137258779",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel Baldwin Hess",
+        "Alex Bitterman"
+      ],
+      "venue": "The urban book series",
+      "publication_date": "2021",
+      "doi": "10.1007/978-3-030-66073-4_1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gay neighborhoods",
+        "gayborhoods",
+        "neighborhood change",
+        "self-segregation",
+        "LGBTQ spaces",
+        "urban segregation",
+        "LGBT acceptance",
+        "COVID-19 pandemic",
+        "generational change",
+        "LGBT rights",
+        "Urban, Neighborhood, and Segregation Studies",
+        "LGBTQ Health, Identity, and Policy",
+        "Urban and sociocultural dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Jump-Diffusion Model of Home Price Dynamics and Neighborhood Change",
+      "snippet": "We develop a dynamical model that links the fluctuations of individual home prices to changes in the full distribution of home prices in an urban area. We model the price of an individual home as a jump-diffusion stochastic differential equation. To capture the dynamic and hyper-local economic conditions that drive the residential real estate market, we allow all parameters to depend on both time and neighborhood. In the mean-field limit, we derive the associated Fokker-Planck partial integro-differential equation (PIDE) governing the evolution of the home price distribution in a neighborhood.",
+      "full_text": "We develop a dynamical model that links the fluctuations of individual home prices to changes in the full distribution of home prices in an urban area. We model the price of an individual home as a jump-diffusion stochastic differential equation. To capture the dynamic and hyper-local economic conditions that drive the residential real estate market, we allow all parameters to depend on both time and neighborhood. In the mean-field limit, we derive the associated Fokker-Planck partial integro-differential equation (PIDE) governing the evolution of the home price distribution in a neighborhood. We quantify spatial heterogeneity within a city by using the Wasserstein-2 distance to compare home price distributions across the city's neighborhoods. We validate our model using data from Boston, Massachusetts as a case study.",
+      "url": "https://openalex.org/W7225640661",
+      "_adapter": "openalex",
+      "authors": [
+        "Ashley Peake",
+        "Adam Gilbert-Diamond",
+        "Jordan Kemp",
+        "Anette E. Hosoi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026",
+      "doi": "10.48550/arxiv.2611.08956",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "jump-diffusion model",
+        "neighborhood change",
+        "housing market",
+        "mean-field limit",
+        "2-Wasserstein distance",
+        "spatial heterogeneity",
+        "stochastic differential equations",
+        "Boston",
+        "Housing Market and Economics",
+        "Stochastic processes and financial applications",
+        "Urban, Neighborhood, and Segregation Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neighborhood change in metropolitan America",
+      "snippet": "This dissertation presents an integrated framework that was developed to examine trajectories of neighborhood change, mechanisms of suburban diversity, and the relationships between neighborhood change and employment accessibility. First, this dissertation extends the study of neighborhood change to a greater time and spatial span, systematically examining the trajectories of neighborhood change at the census tract level. The results show that neighborhood change is complicated and exhibits various trajectories. The dominant patterns do not always conform to classical models of neighborhood ch",
+      "full_text": "This dissertation presents an integrated framework that was developed to examine trajectories of neighborhood change, mechanisms of suburban diversity, and the relationships between neighborhood change and employment accessibility. First, this dissertation extends the study of neighborhood change to a greater time and spatial span, systematically examining the trajectories of neighborhood change at the census tract level. The results show that neighborhood change is complicated and exhibits various trajectories. The dominant patterns do not always conform to classical models of neighborhood change, providing counterpoints to some long-established assumptions. This dissertation also provides evidence of the mechanisms through which metropolitan and suburban characteristics influence suburban diversity. Most importantly, it highlights a remarkable increase in suburban diversity with respect to neighborhood composition. Finally, this dissertation investigates the relationships between neighborhood change, spatial transformation, and employment accessibility in the North Carolina Piedmont region during the last three decades. Spatial patterns of the neighborhood distributions suggest that job accessibility varies by neighborhood typology. A detailed analysis of the trajectories of neighborhood change shows interesting patterns in both central city and suburban ecological succession and transformation. These geographical shifts of neighborhoods were shown to be associated with changes in job accessibility to a certain extent. In sum, by introducing an integrated framework including social, spatial, and employment factors, this dissertation develops a more balanced understanding of neighborhood change in the United States.",
+      "url": "https://openalex.org/W2587572717",
+      "_adapter": "openalex",
+      "authors": [
+        "Fang Wei"
+      ],
+      "venue": "VTechWorks (Virginia Tech)",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "neighborhood change",
+        "suburban diversity",
+        "job accessibility",
+        "census tracts",
+        "spatial transformation",
+        "neighborhood typology",
+        "metropolitan areas",
+        "North Carolina Piedmont",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Urbanization and City Planning",
+        "Agglomeration and Urban Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Churches Change a Neighborhood? A Census Tract, Multilevel Analysis of Churches and Neighborhood Change",
+      "snippet": "This study examines the role of local churches in neighborhood change, analyzing the relationship between Christian churches and changes in household median incomes from 1990 to 2010 in the census tract in which each church is located. Based on a nationally representative sample of churches from 2006 and 2012, the study uses hierarchical linear modeling and statistical matching techniques to analyze how key church characteristics such as social service involvement, social capital generation, residential patterns of attendees, and demographic composition are related to changes in neighborhoods.",
+      "full_text": "This study examines the role of local churches in neighborhood change, analyzing the relationship between Christian churches and changes in household median incomes from 1990 to 2010 in the census tract in which each church is located. Based on a nationally representative sample of churches from 2006 and 2012, the study uses hierarchical linear modeling and statistical matching techniques to analyze how key church characteristics such as social service involvement, social capital generation, residential patterns of attendees, and demographic composition are related to changes in neighborhoods. Two primary research questions were addressed: 1) How have patterns of church location changed with respect to neighborhood types, and 2) How do churches impact neighborhood change? Findings indicate an overrepresentation of churches in gentrifying neighborhoods. A \"back to the city\" movement is occurring as church locational preferences have shifted from up-and-coming higher income neighborhoods in the 1980s to lower-income neighborhoods in the 2000s, reinforcing the overrepresentation in gentrifying neighborhoods. Churches on average are 1.6 times more segregated than our neighborhoods, with 87% of churches being less diverse than the neighborhood in which they are located, a figure that has not changed substantially from 1998 to 2012. This study finds that churches impact their neighborhoods' socioeconomic trajectory, sometimes positively, other times negatively. Highlights include: 1) a higher percentage of whites in churches in non-white neighborhoods is associated with more neighborhood gentrification, 2) on average white churches in low-income neighborhoods are responsible for about 10% of the relative income growth required for gentrification, 3) church social services do not reverse neighborhood decline but instead slow down the effects of gentrification by helping low-income residents stay in place, and 4) more geographically dispersed white congregations are associated with less white influx into neighborhoods. While commuter-style churches may not be contributing to gentrification, neither are they helping declining neighborhoods to become healthy.",
+      "url": "https://openalex.org/W2953758674",
+      "_adapter": "openalex",
+      "authors": [
+        "David Kresta"
+      ],
+      "venue": null,
+      "publication_date": "2000",
+      "doi": "10.15760/etd.6862",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "church",
+        "neighborhood change",
+        "gentrification",
+        "neighborhood decline",
+        "church location",
+        "residential segregation",
+        "church social services",
+        "social capital",
+        "congregational diversity",
+        "census tracts",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Religion and Society Interactions",
+        "Religion, Society, and Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Coupled Dynamics of Neighborhood and School Change",
+      "snippet": "A large body of research investigates the dynamics of racial segregation in schools and neighborhoods, typically treating them as separate contexts. These studies offer insight into local patterns of demographic change but rarely consider how neighborhoods and schools evolve together. Yet, in the United States, the two are structurally intertwined: Residence-based school assignment policies mean that choosing where to live is often a choice about children's schools. We develop a framework for studying coupled changes in neighborhoods and schools that articulates how choices and opportunities i",
+      "full_text": "A large body of research investigates the dynamics of racial segregation in schools and neighborhoods, typically treating them as separate contexts. These studies offer insight into local patterns of demographic change but rarely consider how neighborhoods and schools evolve together. Yet, in the United States, the two are structurally intertwined: Residence-based school assignment policies mean that choosing where to live is often a choice about children's schools. We develop a framework for studying coupled changes in neighborhoods and schools that articulates how choices and opportunities in both domains imply different degrees of linkage. From this, we derive a model of coupled tipping that generates testable predictions about how demographic change begins and how neighborhood and school composition relate over time. We evaluate these predictions using original longitudinal data from 14 large US school districts from 1990-2010. Our findings support our model and deepen understanding of segregation dynamics in urban areas.",
+      "url": "https://openalex.org/W7127644734",
+      "_adapter": "openalex",
+      "authors": [
+        "Elly Field",
+        "Elizabeth E. Bruch"
+      ],
+      "venue": "American Journal of Sociology",
+      "publication_date": "2026",
+      "doi": "10.1086/740798",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neighborhood change",
+        "school change",
+        "racial segregation",
+        "demographic change",
+        "Urban, Neighborhood, and Segregation Studies",
+        "School Choice and Performance",
+        "Intergenerational and Educational Inequality Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neighborhood Greenness and 2-Year Changes in Body Mass Index of Children and Youth",
+      "snippet": "Neighborhood Greenness and 2-Year Changes in Body Mass Index of Children and Youth",
+      "full_text": null,
+      "url": "https://openalex.org/W2099331432",
+      "_adapter": "openalex",
+      "authors": [
+        "Janice F. Bell",
+        "Jeffrey S. Wilson",
+        "Gilbert Chien Liu"
+      ],
+      "venue": "American Journal of Preventive Medicine",
+      "publication_date": "2008",
+      "doi": "10.1016/j.amepre.2008.07.006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neighborhood greenness",
+        "body mass index",
+        "childhood obesity",
+        "housing density",
+        "built environment",
+        "BMI z-score",
+        "children and young people",
+        "obesity prevention",
+        "walkability",
+        "physical activity",
+        "outdoor time",
+        "urban neighborhoods",
+        "Urban Green Space and Health",
+        "Urban Transport and Accessibility",
+        "Obesity, Physical Activity, Diet"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Agents of Neighborhood Change",
+      "snippet": "<p>This chapter looks into the agents of neighborhood change. It elaborates on how the processes of neighborhood change are fragmented, variable, and unstable. Although city government is not always the dominant actor in the neighborhood policy system, it is almost always a factor. Local governments, community development corporations, neighborhood associations, and other agents of change engage in intentional actions to stabilize or revive neighborhoods. The chapter also considers anchor institutions and private corporations as agents of change that sustain and rebuild neighborhoods. It menti",
+      "full_text": "<p>This chapter looks into the agents of neighborhood change. It elaborates on how the processes of neighborhood change are fragmented, variable, and unstable. Although city government is not always the dominant actor in the neighborhood policy system, it is almost always a factor. Local governments, community development corporations, neighborhood associations, and other agents of change engage in intentional actions to stabilize or revive neighborhoods. The chapter also considers anchor institutions and private corporations as agents of change that sustain and rebuild neighborhoods. It mentions the challenge of equity and accountability in the networked governance model due to the power imbalance between agents and other players in the system.</p>",
+      "url": "https://doi.org/10.7591/cornell/9781501770890.003.0010",
+      "_adapter": "crossref",
+      "authors": [
+        "Alan Mallach",
+        "Todd Swanstrom"
+      ],
+      "venue": "The Changing American Neighborhood",
+      "publication_date": "2023",
+      "doi": "10.7591/cornell/9781501770890.003.0010",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neighborhood Change in the Suburbs",
+      "snippet": "<p>This chapter considers the increasing challenges faced by many suburban neighborhoods. Suburbs today are racially and economically diverse and many share the same problems faced by cities. Fragmented suburban institutions act like echo chambers by magnifying the feedback effects of neighborhood dynamics and creating patterns of path dependency that widen the social and economic gaps between suburban neighborhoods. Governmental fragmentation drives an inequitable distribution of public goods and resources, allowing the wealthy residents of towns to claim a disproportionate share and forcing ",
+      "full_text": "<p>This chapter considers the increasing challenges faced by many suburban neighborhoods. Suburbs today are racially and economically diverse and many share the same problems faced by cities. Fragmented suburban institutions act like echo chambers by magnifying the feedback effects of neighborhood dynamics and creating patterns of path dependency that widen the social and economic gaps between suburban neighborhoods. Governmental fragmentation drives an inequitable distribution of public goods and resources, allowing the wealthy residents of towns to claim a disproportionate share and forcing the residents of towns to do with less. The chapter recognizes the role that racism plays in suburban inequities and the difficult challenges it raises.</p>",
+      "url": "https://doi.org/10.7591/cornell/9781501770890.003.0014",
+      "_adapter": "crossref",
+      "authors": [
+        "Alan Mallach",
+        "Todd Swanstrom"
+      ],
+      "venue": "The Changing American Neighborhood",
+      "publication_date": "2023",
+      "doi": "10.7591/cornell/9781501770890.003.0014",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Theory and Practice of Neighborhood Change",
+      "snippet": "<p>This chapter discusses the theory and practice of neighborhood changes. It explains that neighborhood studies foster the illusion that neighborhoods can be frozen in time or that neighborhood change is a zero-sum chronicle of invasion and succession. Neighborhood change reflects the impacts of three separate systems: economic, social, and institutional. Thus, a robust multidimensional understanding of how and why neighborhoods change can be a framework for more productive research and support creative, effective policies and practices by neighborhood change agents. The chapter then consider",
+      "full_text": "<p>This chapter discusses the theory and practice of neighborhood changes. It explains that neighborhood studies foster the illusion that neighborhoods can be frozen in time or that neighborhood change is a zero-sum chronicle of invasion and succession. Neighborhood change reflects the impacts of three separate systems: economic, social, and institutional. Thus, a robust multidimensional understanding of how and why neighborhoods change can be a framework for more productive research and support creative, effective policies and practices by neighborhood change agents. The chapter then considers the importance and threats of a good neighborhood that highlights the pervasive nature of racialized behavior.</p>",
+      "url": "https://doi.org/10.7591/cornell/9781501770890.003.0015",
+      "_adapter": "crossref",
+      "authors": [
+        "Alan Mallach",
+        "Todd Swanstrom"
+      ],
+      "venue": "The Changing American Neighborhood",
+      "publication_date": "2023",
+      "doi": "10.7591/cornell/9781501770890.003.0015",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Dynamic Systems Approach to Understanding Neighborhood Change",
+      "snippet": "<p>This chapter tackles a dynamic systems approach to understanding neighborhood change. It explains that American society and the suburbs are living in a complex age of simultaneous urban revival and decline. While some neighborhoods may be colonized by millennials, larger numbers of neighborhoods are losing ground and becoming areas of concentrated poverty. The chapter cites the four basic principles of context, history, interdisciplinary, and dynamic systems that capture the complexities of neighborhood change. It presents a figure showcasing a model of neighborhood change that includes the",
+      "full_text": "<p>This chapter tackles a dynamic systems approach to understanding neighborhood change. It explains that American society and the suburbs are living in a complex age of simultaneous urban revival and decline. While some neighborhoods may be colonized by millennials, larger numbers of neighborhoods are losing ground and becoming areas of concentrated poverty. The chapter cites the four basic principles of context, history, interdisciplinary, and dynamic systems that capture the complexities of neighborhood change. It presents a figure showcasing a model of neighborhood change that includes the key concepts of exogenous change, social actors, and political forces, social forces, and economic forces.</p>",
+      "url": "https://doi.org/10.7591/cornell/9781501770890.003.0003",
+      "_adapter": "crossref",
+      "authors": [
+        "Alan Mallach",
+        "Todd Swanstrom"
+      ],
+      "venue": "The Changing American Neighborhood",
+      "publication_date": "2023",
+      "doi": "10.7591/cornell/9781501770890.003.0003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Jump-Diffusion Model of Home Price Dynamics and Neighborhood Change",
+      "snippet": "We develop a dynamical model that links the fluctuations of individual home prices to changes in the full distribution of home prices in an urban area. We model the price of an individual home as a jump-diffusion stochastic differential equation. To capture the dynamic and hyper-local economic conditions that drive the residential real estate market, we allow all parameters to depend on both time and neighborhood. In the mean-field limit, we derive the associated Fokker-Planck partial integro-differential equation (PIDE) governing the evolution of the home price distribution in a neighborhood.",
+      "full_text": "We develop a dynamical model that links the fluctuations of individual home prices to changes in the full distribution of home prices in an urban area. We model the price of an individual home as a jump-diffusion stochastic differential equation. To capture the dynamic and hyper-local economic conditions that drive the residential real estate market, we allow all parameters to depend on both time and neighborhood. In the mean-field limit, we derive the associated Fokker-Planck partial integro-differential equation (PIDE) governing the evolution of the home price distribution in a neighborhood. We quantify spatial heterogeneity within a city by using the Wasserstein-2 distance to compare home price distributions across the city's neighborhoods. We validate our model using data from Boston, Massachusetts as a case study.",
+      "url": "https://arxiv.org/abs/2611.08956v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ashley Peake",
+        "Adam Gilbert-Diamond",
+        "Jordan T. Kemp",
+        "Anette E. Hosoi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.08956v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Precipitation extremes under climate change",
+      "snippet": "The response of precipitation extremes to climate change is considered using results from theory, modeling, and observations, with a focus on the physical factors that control the response. Observations and simulations with climate models show that precipitation extremes intensify in response to a warming climate. However, the sensitivity of precipitation extremes to warming remains uncertain when convection is important, and it may be higher in the tropics than the extratropics. Several physical contributions govern the response of precipitation extremes. The thermodynamic contribution is rob",
+      "full_text": "The response of precipitation extremes to climate change is considered using results from theory, modeling, and observations, with a focus on the physical factors that control the response. Observations and simulations with climate models show that precipitation extremes intensify in response to a warming climate. However, the sensitivity of precipitation extremes to warming remains uncertain when convection is important, and it may be higher in the tropics than the extratropics. Several physical contributions govern the response of precipitation extremes. The thermodynamic contribution is robust and well understood, but theoretical understanding of the microphysical and dynamical contributions is still being developed. Orographic precipitation extremes and snowfall extremes respond differently from other precipitation extremes and require particular attention. Outstanding research challenges include the influence of mesoscale convective organization, the dependence on the duration considered, and the need to better constrain the sensitivity of tropical precipitation extremes to warming.",
+      "url": "https://arxiv.org/abs/1503.07557v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Paul A. O'Gorman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-03-25",
+      "doi": "10.1007/s40641-015-0009-3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1503.07557v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Recognising the importance of preference change: A call for a coordinated multidisciplinary research effort in the age of AI",
+      "snippet": "As artificial intelligence becomes more powerful and a ubiquitous presence in daily life, it is imperative to understand and manage the impact of AI systems on our lives and decisions. Modern ML systems often change user behavior (e.g. personalized recommender systems learn user preferences to deliver recommendations that change online behavior). An externality of behavior change is preference change. This article argues for the establishment of a multidisciplinary endeavor focused on understanding how AI systems change preference: Preference Science. We operationalize preference to incorporat",
+      "full_text": "As artificial intelligence becomes more powerful and a ubiquitous presence in daily life, it is imperative to understand and manage the impact of AI systems on our lives and decisions. Modern ML systems often change user behavior (e.g. personalized recommender systems learn user preferences to deliver recommendations that change online behavior). An externality of behavior change is preference change. This article argues for the establishment of a multidisciplinary endeavor focused on understanding how AI systems change preference: Preference Science. We operationalize preference to incorporate concepts from various disciplines, outlining the importance of meta-preferences and preference-change preferences, and proposing a preliminary framework for how preferences change. We draw a distinction between preference change, permissible preference change, and outright preference manipulation. A diversity of disciplines contribute unique insights to this framework.",
+      "url": "https://arxiv.org/abs/2203.10525v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Matija Franklin",
+        "Hal Ashton",
+        "Rebecca Gorman",
+        "Stuart Armstrong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-03-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2203.10525v2",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Future Climate Change Projections over the Indian Region",
+      "snippet": "Assessments of impacts of climate change and future projections over the Indian region, have so far relied on a single regional climate model (RCM) - eg., the PRECIS RCM of the Hadley Centre, UK. While these assessments have provided inputs to various reports (e.g., INCCA 2010; NATCOMM2 2012), it is important to have an ensemble of climate projections drawn from multiple RCMs due to large uncertainties in regional-scale climate projections. Ensembles of multi-RCM projections driven under different perceivable socio-economic scenarios are required to capture the probable path of growth, and pro",
+      "full_text": "Assessments of impacts of climate change and future projections over the Indian region, have so far relied on a single regional climate model (RCM) - eg., the PRECIS RCM of the Hadley Centre, UK. While these assessments have provided inputs to various reports (e.g., INCCA 2010; NATCOMM2 2012), it is important to have an ensemble of climate projections drawn from multiple RCMs due to large uncertainties in regional-scale climate projections. Ensembles of multi-RCM projections driven under different perceivable socio-economic scenarios are required to capture the probable path of growth, and provide the behavior of future climate and impacts on various biophysical systems and economic sectors dependent on such systems. The Centre for Climate Change Research, Indian Institute of Tropical Meteorology (CCCR-IITM) has generated an ensemble of high resolution downscaled projections of regional climate and monsoon over South Asia until 2100 for the Intergovernmental Panel for Climate Change (IPCC)using a RCM (ICTP-RegCM4) at 50 km horizontal resolution, by driving the regional model with lateral and lower boundary conditions from multiple global atmosphere-ocean coupled models from the Coupled Model Intercomparison Project Phase 5 (CMIP5). The future projections are based on three Representation Concentration Pathway (RCP) scenarios (viz., RCP2.6, RCP4.5, RCP8.5) of the IPCC.",
+      "url": "https://arxiv.org/abs/2012.10386v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "J. Sanjay",
+        "R. Krishnan",
+        "M. V. S. Ramarao",
+        "R. Mahesh",
+        "Bhupendra Bahadur Singh",
+        "Jayashri Patel",
+        "Sandip Ingle",
+        "Preethi Bhaskar",
+        "J. V. Revadekar",
+        "T. P. Sabin",
+        "M. Mujumdar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-12-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2012.10386v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Zonally opposing shifts of the intertropical convergence zone in response to climate change",
+      "snippet": "Future changes in the location of the intertropical convergence zone (ITCZ) due to climate change are of high interest since they could substantially alter precipitation patterns in the tropics and subtropics. Although models predict a future narrowing of the ITCZ during the 21st century in response to climate warming, uncertainties remain large regarding its future position, with most past work focusing on the zonal-mean ITCZ shifts. Here we use projections from 27 state-of-the-art climate models (CMIP6) to investigate future changes in ITCZ location as a function of longitude and season, in ",
+      "full_text": "Future changes in the location of the intertropical convergence zone (ITCZ) due to climate change are of high interest since they could substantially alter precipitation patterns in the tropics and subtropics. Although models predict a future narrowing of the ITCZ during the 21st century in response to climate warming, uncertainties remain large regarding its future position, with most past work focusing on the zonal-mean ITCZ shifts. Here we use projections from 27 state-of-the-art climate models (CMIP6) to investigate future changes in ITCZ location as a function of longitude and season, in response to climate warming. We document a robust zonally opposing response of the ITCZ, with a northward shift over eastern Africa and the Indian Ocean, and a southward shift in the eastern Pacific and Atlantic Ocean by 2100, for the SSP3-7.0 scenario. Using a two-dimensional energetics framework, we find that the revealed ITCZ response is consistent with future changes in the divergent atmospheric energy transport over the tropics, and sector-mean shifts of the energy flux equator (EFE). The changes in the EFE appear to be the result of zonally opposing imbalances in the hemispheric atmospheric heating over the two sectors, consisting of increases in atmospheric heating over Eurasia and cooling over the Southern Ocean, which contrast with atmospheric cooling over the North Atlantic Ocean due to a model-projected weakening of the Atlantic meridional overturning circulation.",
+      "url": "https://arxiv.org/abs/2007.00239v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Antonios Mamalakis",
+        "James T. Randerson",
+        "Jin-Yi Yu",
+        "Michael S. Pritchard",
+        "Gudrun Magnusdottir",
+        "Padhraic Smyth",
+        "Paul A. Levine",
+        "Sungduk Yu",
+        "Efi Foufoula-Georgiou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-01",
+      "doi": "10.1038/s41558-020-00963-x",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.00239v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The impact of COVID-19, climate change and working from home on travel choices",
+      "snippet": "The COVID-19 pandemic changed various aspects of our daily lives, including the way in which we travel and commute. Working from home has become significantly more popular since the beginning of the pandemic and is expected to remain a reality for many people even when COVID-19 no longer poses a threat. Decreased commuting trips may also have environmental benefits as people will be able to reduce their overall travel. Working from home may present an opportunity to accelerate the Scottish Government's 'Mission Zero for transport', which aims to decarbonise the transport sector by 2045, howeve",
+      "full_text": "The COVID-19 pandemic changed various aspects of our daily lives, including the way in which we travel and commute. Working from home has become significantly more popular since the beginning of the pandemic and is expected to remain a reality for many people even when COVID-19 no longer poses a threat. Decreased commuting trips may also have environmental benefits as people will be able to reduce their overall travel. Working from home may present an opportunity to accelerate the Scottish Government's 'Mission Zero for transport', which aims to decarbonise the transport sector by 2045, however, meeting this target also depends on restoring faith in public transport, which saw significant decreases in usage during the pandemic, and increasing other forms of sustainable travel (e.g., walking and cycling). In this study we investigate various aspects of Scottish residents' climate change and COVID-19 perceptions using survey data (n=1,050) collected in Scotland during January 2022. Quota restraints were enforced for age and gender to ensure the survey sample was approximately representative of the Scottish population. The survey also included a discrete choice experiment to investigate mode preferences for commuting trips in different working from home and COVID-19 risk scenarios. Our findings show that some people still need to be convinced that their travel choices can have an effect on climate change and the spread of infectious diseases. The discrete choice experiment showed that the use of cars for commuting is relatively consistent regardless of the working from home situation, however, bicycles become more popular in high working from home scenarios. As expected, the attractiveness of public transport decreases with increased COVID-19 risk and private modes become more popular.",
+      "url": "https://arxiv.org/abs/2205.01027v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Torran Semple",
+        "Achille Fonzone",
+        "Greg Fountas"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-05-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2205.01027v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Neighborhood Change, Gentrification, and the Urbanization of College Graduates",
+      "snippet": "We study changing trends in within-city sorting by education over the last 40 years. We show that neighborhoods closest to the centers of large US cities rose from having the lowest levels of college attainment in 1980 to the highest in 2017. We discuss the determinants of changes in sorting patterns, focusing on the role of transportation technology and income growth. We outline various consequences of the recent urbanization of college graduates on neighborhood amenities, house prices, and segregation. We highlight the tendency of college graduates to cluster into select central neighborhood",
+      "full_text": "We study changing trends in within-city sorting by education over the last 40 years. We show that neighborhoods closest to the centers of large US cities rose from having the lowest levels of college attainment in 1980 to the highest in 2017. We discuss the determinants of changes in sorting patterns, focusing on the role of transportation technology and income growth. We outline various consequences of the recent urbanization of college graduates on neighborhood amenities, house prices, and segregation. We highlight the tendency of college graduates to cluster into select central neighborhoods, likely limiting opportunities for interactions across educational lines.",
+      "url": "https://openalex.org/W4381716957",
+      "_adapter": "openalex",
+      "authors": [
+        "Victor Couture",
+        "Jessie Handbury"
+      ],
+      "venue": "The Journal of Economic Perspectives",
+      "publication_date": "2023",
+      "doi": "10.1257/jep.37.2.29",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gentrification",
+        "university graduates",
+        "transportation technology",
+        "income growth",
+        "housing prices",
+        "neighborhood amenities",
+        "central neighborhoods",
+        "school segregation",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Agglomeration and Urban Systems",
+        "School Choice and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:10+0100",
@@ -2409,5 +3270,107 @@
       "live"
     ],
     "captured_at": "2026-12-08T06:42:20Z"
+  },
+  "second": {
+    "query": "neighborhood change work home shift changing choose live",
+    "head": "neighborhood change",
+    "source": "term",
+    "facet": [
+      "work",
+      "home",
+      "shift",
+      "changing",
+      "choose",
+      "live"
+    ],
+    "long_forms": {},
+    "term": "neighborhood change",
+    "candidates": [
+      "community participation",
+      "age structure",
+      "Aging, Elder Care, and Social Issues",
+      "Aging, Health, and Disability",
+      "basic amenities",
+      "crime",
+      "development corporations",
+      "East Kilbride",
+      "ethnic composition",
+      "ethnic minorities",
+      "family environment",
+      "financial conditions",
+      "grocery shopping",
+      "household composition",
+      "housing estates",
+      "housing units",
+      "immigrant welfare",
+      "Irvine",
+      "life satisfaction",
+      "livability",
+      "Livingston",
+      "neighborhood",
+      "neighborhood change",
+      "neighborhood cohesion",
+      "neighborhood environment",
+      "neighbourhood boundaries",
+      "Netherlands",
+      "new towns",
+      "older adults",
+      "person-centered approach",
+      "Place Attachment and Urban Studies",
+      "population turnover",
+      "residential mobility",
+      "safety",
+      "shopping patterns",
+      "socioeconomic segregation",
+      "socioeconomic status",
+      "South Africa",
+      "Urban, Neighborhood, and Segregation Studies",
+      "Urbanization and City Planning",
+      "white flight"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:31Z"
+  },
+  "second_production": {
+    "query": "neighborhood change work home shift changing choose live",
+    "head": "neighborhood change",
+    "source": "term",
+    "facet": [
+      "work",
+      "home",
+      "shift",
+      "changing",
+      "choose",
+      "live"
+    ],
+    "long_forms": {},
+    "term": "neighborhood change",
+    "candidates": [
+      "children's research",
+      "Children's Rights and Participation",
+      "children's social networks",
+      "concentrated poverty",
+      "ethical dilemmas",
+      "gentrification",
+      "health and well-being",
+      "neighborhood",
+      "neighborhood change",
+      "neighborhood revitalization",
+      "Participatory Visual Research Methods",
+      "policy implications",
+      "Qualitative Research Methods and Ethics",
+      "research dissemination",
+      "research ethics",
+      "research gaps",
+      "social capital",
+      "social deprivation",
+      "urban neighborhoods",
+      "Urban Planning and Governance",
+      "Urban, Neighborhood, and Segregation Studies",
+      "Urbanization and City Planning",
+      "youth"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:15Z"
   }
 }

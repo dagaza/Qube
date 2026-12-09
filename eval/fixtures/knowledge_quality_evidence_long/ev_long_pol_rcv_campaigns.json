@@ -34,6 +34,16 @@
       "openalex": "switching RCV city elections campaigns negative help moderate candidates win",
       "crossref": "switching RCV city elections campaigns negative help moderate candidates win",
       "arxiv": "switching RCV city elections campaigns negative help moderate candidates win"
+    },
+    "second": {
+      "openalex": "ranked-choice voting negative",
+      "crossref": "ranked-choice voting negative",
+      "arxiv": "ranked-choice voting negative"
+    },
+    "second_production": {
+      "openalex": "ranked-choice voting negative",
+      "crossref": "ranked-choice voting negative",
+      "arxiv": "ranked-choice voting negative"
     }
   },
   "routes": {
@@ -84,6 +94,38 @@
         "openalex",
         "crossref"
       ]
+    },
+    "second": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    },
+    "second_production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -101,6 +143,16 @@
       "openalex": 761.5,
       "crossref": 5185.4,
       "arxiv": 699.2
+    },
+    "second": {
+      "openalex": 646.2,
+      "crossref": 4717.2,
+      "arxiv": 4409.9
+    },
+    "second_production": {
+      "openalex": 995.1,
+      "crossref": 8369.3,
+      "arxiv": 493.5
     }
   },
   "gold_route_discipline": "political_science",
@@ -194,6 +246,16 @@
           "query": "topic",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -504,6 +566,16 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -544,6 +616,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "relevant",
@@ -583,6 +660,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "relevant",
@@ -1241,6 +1323,16 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -1268,6 +1360,16 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1295,6 +1397,16 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -1321,6 +1433,16 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -1345,6 +1467,16 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -1374,6 +1506,16 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1431,6 +1573,16 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1456,6 +1608,16 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -1582,6 +1744,16 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1610,6 +1782,16 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1725,6 +1907,428 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Negative Vote versus Ranked Choice Voting: Democratic Consent vs Preference Aggregation",
+      "snippet": "Negative Vote versus Ranked Choice Voting: Democratic Consent vs Preference Aggregation",
+      "full_text": null,
+      "url": "https://openalex.org/W7171701710",
+      "_adapter": "openalex",
+      "authors": [
+        "Tien-Shang Chang"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7107879",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ranked-choice voting",
+        "electoral reform",
+        "democratic consent",
+        "preference aggregation",
+        "strategic voting",
+        "voter turnout",
+        "single-candidate elections",
+        "democratic deficit",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Replication Data for: Mudslinging at the Margins: The Conditionality of Negative Campaigning Under Ranked-Choice Voting in the United States",
+      "snippet": "Manuscript along with replication data, reproducible R code, and supplemental information for an undergraduate thesis investigating the conditionality of negative campaigning in ranked-choice voting elections.",
+      "full_text": "Manuscript along with replication data, reproducible R code, and supplemental information for an undergraduate thesis investigating the conditionality of negative campaigning in ranked-choice voting elections.",
+      "url": "https://openalex.org/W4398960775",
+      "_adapter": "openalex",
+      "authors": [
+        "Mitchell Ransden"
+      ],
+      "venue": "Harvard Dataverse",
+      "publication_date": "2023",
+      "doi": "10.7910/dvn/xw95op",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "negative campaigning",
+        "ranked-choice voting",
+        "mudslinging",
+        "electoral strategy",
+        "United States elections",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Political Dynamics in Latin America"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ranked choice voting with different elimination procedures",
+      "snippet": "Ranked choice voting (RCV) is one of the fastest-growing electoral reforms in the United States, yet few scholars have considered the degree to which RCV could be improved with a different elimination procedure. This paper examines RCV with three different elimination procedures: plurality elimination, negative plurality elimination, and Borda elimination. After some analytical observations, we examine how often RCV with each of these procedures violates three criteria separately: the Condorcet winner criterion, independence of eliminated alternatives, and monotonicity using data from RCV elec",
+      "full_text": "Ranked choice voting (RCV) is one of the fastest-growing electoral reforms in the United States, yet few scholars have considered the degree to which RCV could be improved with a different elimination procedure. This paper examines RCV with three different elimination procedures: plurality elimination, negative plurality elimination, and Borda elimination. After some analytical observations, we examine how often RCV with each of these procedures violates three criteria separately: the Condorcet winner criterion, independence of eliminated alternatives, and monotonicity using data from RCV elections in the United States as well as simulated data from the Impartial Culture condition with some trailing rankings removed. Our results show that while there are few differences in US election data, Borda elimination consistently outperforms the traditional plurality elimination by a statistically significant amount in our simulations. Nevertheless, the magnitude of those difference are often small.",
+      "url": "https://openalex.org/W4416411394",
+      "_adapter": "openalex",
+      "authors": [
+        "Spencer Katzman",
+        "Keith L. Dougherty"
+      ],
+      "venue": "Public Choice",
+      "publication_date": "2026",
+      "doi": "10.1007/s11127-026-01427-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "elimination procedure",
+        "monotonicity",
+        "impartial culture",
+        "electoral reform",
+        "Game Theory and Voting Systems",
+        "Electoral Systems and Political Participation",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Constitutional Review on Political polarization and ranked-choice voting system",
+      "snippet": "This study starts from the perspective that increasing political polarization, as a crisis phenomenon in modern democracy, is a key factor that hinders the realization of constitutional community cohesion and democracy. It then proposes the need for electoral system reform to mitigate political polarization and examines the constitutional legitimacy and functionality of ranked choice voting system, one of the specific alternatives. South Korea's electoral system is a mix of several types of electoral systems, but it is dominated by the first-past-the-post electoral system. The first-past-the-p",
+      "full_text": "This study starts from the perspective that increasing political polarization, as a crisis phenomenon in modern democracy, is a key factor that hinders the realization of constitutional community cohesion and democracy. It then proposes the need for electoral system reform to mitigate political polarization and examines the constitutional legitimacy and functionality of ranked choice voting system, one of the specific alternatives. South Korea's electoral system is a mix of several types of electoral systems, but it is dominated by the first-past-the-post electoral system. The first-past-the-post electoral system has been criticized for causing negative consequences such as electoral disproportionality and political polarization, and it can be said that the current political outcomes in Korea are also showing the same pattern. In particular, political polarization shapes the entire political process into a confrontational structure, and extreme political tendencies are overrepresented, which hinders the political autonomy of the people and causes stalemate and confusion in the national agenda setting and legislative process. Ranked Choice Voting is being discussed as one of the reforms to the election system to resolve this political polarization, and it is spreading widely in the United States. Ranked choice voting can be said to have the effect of reducing political polarization, and at the same time, it is a system that enables more accurate and free expression of people's will in elections, thereby strengthening the realization of people's fundamental political rights. In this regard, it is necessary to continue to study the specific use of ranked-choice voting and its constitutional function.",
+      "url": "https://openalex.org/W4386200866",
+      "_adapter": "openalex",
+      "authors": [
+        "SeungTaek Lee"
+      ],
+      "venue": "Yonsei Law Journal",
+      "publication_date": "2023",
+      "doi": "10.33606/yla.42.13",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "political polarization",
+        "ranked-choice voting",
+        "electoral reform",
+        "first-past-the-post",
+        "constitutional legitimacy",
+        "electoral disproportionality",
+        "political rights",
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Law and Political Science"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The impact of voter confusion in ranked choice voting",
+      "snippet": "Objectives Election observers have expressed concerns about voter “confusion” under ranked choice voting (RCV) since the 1890s. What is the meaning of “confusing,” and how does it affect behavior? We argue (with much of the literature) that ranking candidates for public office is a cognitively complex task because of a lack of information. Methods We explore some observable implications of this perspective using exit poll data from the first RCV election in Santa Fe, New Mexico, in 2018. Results Sixteen percent of voters reported having felt very (6 percent) or somewhat (10 percent) confused, ",
+      "full_text": "Objectives Election observers have expressed concerns about voter “confusion” under ranked choice voting (RCV) since the 1890s. What is the meaning of “confusing,” and how does it affect behavior? We argue (with much of the literature) that ranking candidates for public office is a cognitively complex task because of a lack of information. Methods We explore some observable implications of this perspective using exit poll data from the first RCV election in Santa Fe, New Mexico, in 2018. Results Sixteen percent of voters reported having felt very (6 percent) or somewhat (10 percent) confused, and Hispanic voters were more likely to be confused than white voters. Confused voters report ranking fewer candidates, have lower confidence in ballot‐counting accuracy, and are less supportive of RCV than nonconfused voters. Conclusions These results raise questions about RCV's equity, participation costs for voters, ease of use, and longevity.",
+      "url": "https://openalex.org/W4393011175",
+      "_adapter": "openalex",
+      "authors": [
+        "Lonna Rae Atkeson",
+        "Eli McKown‐Dawson",
+        "Jack Santucci",
+        "Kyle L. Saunders"
+      ],
+      "venue": "Social Science Quarterly",
+      "publication_date": "2024",
+      "doi": "10.1111/ssqu.13366",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "voting behavior",
+        "exit polls",
+        "Hispanic voters",
+        "voter trust",
+        "electoral fairness",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Popular Discontent, Recall Elections, and Ranked-Choice Voting",
+      "snippet": "Consider a scenario in which voters select a candidate through a two-stage process: an intra-party stage in which only party members vote, followed by an inter-party stage in which all voters participate. In such a setting, the elected candidate may not be a Condorcet winner, potentially leading to significant voter dissatisfaction. Recall elections, which allow the public to remove a politician from office before the end of her term, can serve as a partial remedy for this discontent. This study examines the effectiveness of recall elections in selecting a Condorcet winner as a replacement can",
+      "full_text": "Consider a scenario in which voters select a candidate through a two-stage process: an intra-party stage in which only party members vote, followed by an inter-party stage in which all voters participate. In such a setting, the elected candidate may not be a Condorcet winner, potentially leading to significant voter dissatisfaction. Recall elections, which allow the public to remove a politician from office before the end of her term, can serve as a partial remedy for this discontent. This study examines the effectiveness of recall elections in selecting a Condorcet winner as a replacement candidate using two voting methods: the current first-past-the-post (FPP) system and an alternative, ranked-choice voting (RCV). Our results indicate that RCV generally outperforms FPP in selecting the Condorcet winner, especially in ideologically polarized societies. While challenges remain when the Condorcet winner is a compromise candidate for a majority, slight modifications to RCV improve its performance over FPP.",
+      "url": "https://doi.org/10.2139/ssrn.4819682",
+      "_adapter": "crossref",
+      "authors": [
+        "Guadalupe Correa-Lopera"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4819682",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Electoral Competition, Turnout, and Ranked Choice Voting",
+      "snippet": "<p>We compare multi-candidate elections under plurality rule versus ranked choice voting (RCV). In our framework candidates choose whether to pursue a narrow campaign that targets their base, or instead pursue a broad campaign that can appeal to the entire electorate. We present two main results comparing RCV to plurality. First, RCV can intensify candidates’ incentives to target their core supporters at the expense of a broader appeal. Second, RCV may increase the probability that a candidate who would lose any pairwise contest nonetheless wins a multi-candidate contest. Our results challenge",
+      "full_text": "<p>We compare multi-candidate elections under plurality rule versus ranked choice voting (RCV). In our framework candidates choose whether to pursue a narrow campaign that targets their base, or instead pursue a broad campaign that can appeal to the entire electorate. We present two main results comparing RCV to plurality. First, RCV can intensify candidates’ incentives to target their core supporters at the expense of a broader appeal. Second, RCV may increase the probability that a candidate who would lose any pairwise contest nonetheless wins a multi-candidate contest. Our results challenge widely held contentions about the benefits of adopting RCV.</p>",
+      "url": "https://doi.org/10.31235/osf.io/ukras",
+      "_adapter": "crossref",
+      "authors": [
+        "Peter Buisseret",
+        "Carlo Prato"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.31235/osf.io/ukras",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Secrecy and Verifiability: An Introduction to Electronic Voting",
+      "snippet": "Democracies are built upon secure and reliable voting systems. Electronic voting systems seek to replace ballot papers and boxes with computer hardware and software. Proposed electronic election schemes have been subjected to scrutiny, with researchers spotting inherent faults and weaknesses. Inspired by physical voting systems, we argue that any electronic voting system needs two essential properties: ballot secrecy and verifiability. These properties seemingly work against each other. An election scheme that is a complete black box offers ballot secrecy, but verification of the outcome is im",
+      "full_text": "Democracies are built upon secure and reliable voting systems. Electronic voting systems seek to replace ballot papers and boxes with computer hardware and software. Proposed electronic election schemes have been subjected to scrutiny, with researchers spotting inherent faults and weaknesses. Inspired by physical voting systems, we argue that any electronic voting system needs two essential properties: ballot secrecy and verifiability. These properties seemingly work against each other. An election scheme that is a complete black box offers ballot secrecy, but verification of the outcome is impossible. This challenge can be tackled using standard tools from modern cryptography, reaching a balance that delivers both properties. This tutorial makes these ideas accessible to readers outside electronic voting. We introduce fundamental concepts such as asymmetric and homomorphic encryption, which we use to describe a general electronic election scheme while keeping mathematical formalism minimal. We outline game-based cryptography, a standard approach in modern cryptography, and introduce notation for formulating elections as games. We then give precise definitions of ballot secrecy and verifiability in the framework of game-based cryptography. A principal aim is introducing modern research approaches to electronic voting.",
+      "url": "https://arxiv.org/abs/2602.12398v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Paul Keeler",
+        "Ben Smyth"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-02-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2602.12398v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nash Equilbria for Quadratic Voting",
+      "snippet": "Voters making a binary decision purchase votes from a centralized clearing house, paying the square of the number of votes purchased. The net payoff to an agent with utility $u$ who purchases $v$ votes is $Ψ(S_{n+1})u-v^{2}$, where $Ψ$ is a monotone function taking values between -1 and +1 and $S_{n+1}$ is the sum of all votes purchased by the $n+1$ voters participating in the election. The utilities of the voters are assumed to arise by random sampling from a probability distribution $F_{U}$ with compact support; each voter knows her own utility, but not those of the other voters, although sh",
+      "full_text": "Voters making a binary decision purchase votes from a centralized clearing house, paying the square of the number of votes purchased. The net payoff to an agent with utility $u$ who purchases $v$ votes is $Ψ(S_{n+1})u-v^{2}$, where $Ψ$ is a monotone function taking values between -1 and +1 and $S_{n+1}$ is the sum of all votes purchased by the $n+1$ voters participating in the election. The utilities of the voters are assumed to arise by random sampling from a probability distribution $F_{U}$ with compact support; each voter knows her own utility, but not those of the other voters, although she does know the sampling distribution $F_{U}$. Nash equilibria for this game are described. These results imply that the expected inefficiency of any Nash equilibrium decays like $1/n$.",
+      "url": "https://arxiv.org/abs/1409.0264v6",
+      "_adapter": "arxiv",
+      "authors": [
+        "Steven P. Lalley",
+        "E. Glen Weyl"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-08-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1409.0264v6",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acyclic Games and Iterative Voting",
+      "snippet": "We consider iterative voting models and position them within the general framework of acyclic games and game forms. More specifically, we classify convergence results based on the underlying assumptions on the agent scheduler (the order of players) and the action scheduler (which better-reply is played). Our main technical result is providing a complete picture of conditions for acyclicity in several variations of Plurality voting. In particular, we show that (a) under the traditional lexicographic tie-breaking, the game converges for any order of players under a weak restriction on voters' ac",
+      "full_text": "We consider iterative voting models and position them within the general framework of acyclic games and game forms. More specifically, we classify convergence results based on the underlying assumptions on the agent scheduler (the order of players) and the action scheduler (which better-reply is played). Our main technical result is providing a complete picture of conditions for acyclicity in several variations of Plurality voting. In particular, we show that (a) under the traditional lexicographic tie-breaking, the game converges for any order of players under a weak restriction on voters' actions; and (b) Plurality with randomized tie-breaking is not guaranteed to converge under arbitrary agent schedulers, but from any initial state there is \\emph{some} path of better-replies to a Nash equilibrium. We thus show a first separation between restricted-acyclicity and weak-acyclicity of game forms, thereby settling an open question from [Kukushkin, IJGT 2011]. In addition, we refute another conjecture regarding strongly-acyclic voting rules.",
+      "url": "https://arxiv.org/abs/1606.05837v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Reshef Meir",
+        "Maria Polukarov",
+        "Jeffrey S. Rosenschein",
+        "Nicholas R. Jennings"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-06-19",
+      "doi": "10.1016/j.artint.2017.08.002",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1606.05837v1",
+      "retrieved": [
+        {
+          "query": "second",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Negative Vote Eliminates Strategic Voting",
+      "snippet": "Negative Vote Eliminates Strategic Voting",
+      "full_text": null,
+      "url": "https://openalex.org/W7153228730",
+      "_adapter": "openalex",
+      "authors": [
+        "Tien-Shang Chang"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6273358",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "strategic voting",
+        "Gibbard-Satterthwaite theorem",
+        "plurality voting",
+        "ranked-choice voting",
+        "approval voting",
+        "social choice",
+        "electoral systems",
+        "Game Theory and Voting Systems",
+        "Electoral Systems and Political Participation",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:19:30+0100",
@@ -1746,5 +2350,69 @@
       "negative"
     ],
     "captured_at": "2026-12-08T06:42:06Z"
+  },
+  "second": {
+    "query": "ranked-choice voting negative",
+    "head": "ranked-choice voting",
+    "source": "acronym",
+    "facet": [
+      "negative"
+    ],
+    "long_forms": {
+      "RCV": "ranked-choice voting"
+    },
+    "term": null,
+    "candidates": [
+      "Electoral Systems and Political Participation",
+      "Game Theory and Voting Systems",
+      "local elections",
+      "ranked-choice voting",
+      "electoral reform",
+      "electoral rules",
+      "Names, Identity, and Discrimination Research",
+      "partisan affiliation",
+      "plurality rule",
+      "political participation",
+      "Political Theory and Democracy",
+      "racial representation",
+      "voter mobilization",
+      "voter preferences",
+      "young voters",
+      "youth voter turnout"
+    ],
+    "first_pool": "topic",
+    "captured_at": "2026-12-08T11:30:19Z"
+  },
+  "second_production": {
+    "query": "ranked-choice voting negative",
+    "head": "ranked-choice voting",
+    "source": "acronym",
+    "facet": [
+      "negative"
+    ],
+    "long_forms": {
+      "RCV": "ranked-choice voting"
+    },
+    "term": null,
+    "candidates": [
+      "Electoral Systems and Political Participation",
+      "Game Theory and Voting Systems",
+      "local elections",
+      "ranked-choice voting",
+      "electoral reform",
+      "electoral rules",
+      "Names, Identity, and Discrimination Research",
+      "partisan affiliation",
+      "plurality rule",
+      "political participation",
+      "Political Theory and Democracy",
+      "racial representation",
+      "voter mobilization",
+      "voter preferences",
+      "young voters",
+      "youth voter turnout"
+    ],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:31:02Z"
   }
 }

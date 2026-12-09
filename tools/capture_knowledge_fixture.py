@@ -29,6 +29,10 @@ Usage::
     .venv/bin/python tools/capture_knowledge_fixture.py --add-routes --case sci_sts_scot
     .venv/bin/python tools/capture_knowledge_fixture.py --topic-arm \\
         --corpus eval/retrieval_corpus/v1_evidence_long.json --case <id>
+    .venv/bin/python tools/capture_knowledge_fixture.py --second-arm \\
+        --corpus eval/retrieval_corpus/v1_evidence_long.json --case <id>
+    .venv/bin/python tools/capture_knowledge_fixture.py --second-arm --second-first-pool production \\
+        --corpus eval/retrieval_corpus/v1_evidence_long.json --case <id>
     .venv/bin/python tools/capture_knowledge_fixture.py --refresh-routes --refresh-stage S22 \\
         --path scientific_evidence
 
@@ -561,6 +565,108 @@ def add_topic_arm(fixture: dict[str, Any], *, depth: int) -> int:
     }
     if not fixture[TOPIC_VARIANT]["unanswered"]:
         fixture[TOPIC_VARIANT].pop("unanswered")
+    return added
+
+
+SECOND_VARIANT = "second"
+SECOND_PRODUCTION_VARIANT = "second_production"  # D132: the second search drawn from production's first pool
+SECOND_FIRST_POOLS = {TOPIC_VARIANT: SECOND_VARIANT, "production": SECOND_PRODUCTION_VARIANT}
+
+
+def add_second_arm(
+    fixture: dict[str, Any], *, depth: int, score_terms: Any = None, first_pool: str = TOPIC_VARIANT
+) -> int:
+    """Plan S51 (D130): search the second query built from a first pool, as a ``second`` arm (in place).
+
+    The first pool is the topic arm's (D129; arm ``second``) or, with
+    ``first_pool="production"``, production's own whole-question pool (D132; arm
+    ``second_production``), replayed as the eval replays it
+    (``quality_eval.fixture_pool``, widened). The second query
+    (``core.knowledge.field_terms.second_search``) is the expanded acronym the
+    pool defines, else the field term the reranker scores highest against the
+    question, plus the topic's facet words; no term, no search. It is searched
+    over the first pool's routes, every arm. Every case with a query is searched,
+    whatever its gate state, so the trigger is replayed offline. A re-run keeps
+    the recorded query and fills only the sources that did not answer. Existing
+    rows keep their labels; new rows have ``label: null``. Returns the number of
+    new candidate rows.
+    """
+    from core.knowledge.adapter_key_gate import split_keyless
+    from core.knowledge.field_terms import second_search
+    from core.knowledge.quality_eval import fixture_pool
+    from core.knowledge.scientific_adapters import ROUTE_PRODUCTION
+    from core.knowledge.scientific_query_planner import plan_scientific_second_query
+
+    if fixture.get("path") != "scientific_evidence":
+        raise SystemExit(f"{fixture.get('id')}: --second-arm is for scientific fixtures only")
+    variant = SECOND_FIRST_POOLS.get(first_pool)
+    if variant is None:
+        raise SystemExit(f"--second-first-pool must be one of {sorted(SECOND_FIRST_POOLS)}")
+    if first_pool == TOPIC_VARIANT and not isinstance(fixture.get(TOPIC_VARIANT), dict):
+        raise SystemExit(f"{fixture.get('id')}: no topic arm to build on (run --topic-arm first)")
+    query = str(fixture.get("retrieval_query") or fixture.get("query_clean") or "").strip()
+    record = fixture.get(variant) or {}
+    if record.get("query"):
+        built = dict(record)
+    else:
+        first = fixture_pool(fixture, query_mode=first_pool, pool_mode="widened")
+        search = second_search(query, first, score_terms=score_terms)
+        if search is None:
+            fixture[variant] = {"query": None, "first_pool": first_pool,
+                                "captured_at": record.get("captured_at") or _utc_now()}
+            print(f"  [{variant}] no second search: no acronym defined and no field term, or no row names the subject")
+            return 0
+        built = {**search.diag(), "first_pool": first_pool}
+    plan = plan_scientific_second_query(str(built["query"]))
+    if plan is None:
+        raise SystemExit(f"{fixture.get('id')}: empty second query")
+    routes_out = fixture.setdefault("routes", {})
+    stored = routes_out.get(first_pool) or routes_out.get("production") or {}
+    routes = {arm: list(ids) for arm, ids in stored.items()} if ROUTE_PRODUCTION in stored else _scientific_routes(
+        query, fixture.get("gold_route_discipline") or None
+    )
+    union = list(dict.fromkeys(aid for ids in routes.values() for aid in ids))
+    runnable, skips = split_keyless(union)
+    adapter_queries = fixture.setdefault("adapter_queries", {})
+    have = set((adapter_queries.get(variant) or {}).keys())
+    missing = [aid for aid in runnable if aid not in have and aid not in _DEFERRED]
+    print(f"  [{variant}] {built['query']!r} ({built['source']}): searching {missing or 'nothing'}")
+    results, aq = _query_scientific_adapters(query, missing, depth, plan=plan)
+    adapter_queries.setdefault(variant, {}).update(aq)
+    if _last_latency:
+        latency_out = fixture.setdefault("adapter_latency_ms", {})
+        latency_out.setdefault(variant, {}).update(_last_latency)
+    if skips:
+        fixture.setdefault("adapters_skipped_no_key", {})[variant] = [str(x["adapter"]) for x in skips]
+    by_key = {_row_key(c): c for c in fixture.get("candidates") or [] if isinstance(c, dict)}
+    depths = fixture.setdefault("production_depth", {})
+    per_adapter = _per_adapter_production()
+    production_route = set(routes.get(ROUTE_PRODUCTION) or ())
+    added = 0
+    for adapter, rows in results.items():
+        print(f"    {adapter}: {len(rows)} rows")
+        depths.setdefault(adapter, per_adapter)
+        for rank, row in enumerate(rows):
+            key = _row_key(row)
+            cand = by_key.get(key)
+            if cand is None:
+                cand = dict(row)
+                cand["retrieved"] = []
+                cand["label"] = None
+                by_key[key] = cand
+                fixture["candidates"].append(cand)
+                added += 1
+            hit = {"query": variant, "adapter": adapter, "rank": rank}
+            if adapter not in production_route:
+                hit["route_added"] = True
+            cand.setdefault("retrieved", []).append(hit)
+    routes_out[variant] = routes
+    answered = set(adapter_queries.get(variant) or {})
+    built["captured_at"] = record.get("captured_at") or _utc_now()
+    built["unanswered"] = [aid for aid in runnable if aid not in answered]
+    if not built["unanswered"]:
+        built.pop("unanswered")
+    fixture[variant] = built
     return added
 
 
@@ -1876,6 +1982,17 @@ def main() -> int:
         "'topic'; a re-run fills only the sources that did not answer",
     )
     parser.add_argument(
+        "--second-arm", action="store_true",
+        help="Live, scientific only (plan S51, D130): search the second query built from each "
+        "fixture's topic pool (expanded acronym or field term, plus the topic's facet words) as "
+        "arm 'second'; needs the reranker; a re-run fills only the sources that did not answer",
+    )
+    parser.add_argument(
+        "--second-first-pool", choices=("topic", "production"), default="topic",
+        help="With --second-arm: the first pool the second query is drawn from; 'production' "
+        "(D132) uses the whole question's pool and writes arm 'second_production'",
+    )
+    parser.add_argument(
         "--refresh-routes", action="store_true",
         help="Offline: re-derive scientific fixtures' routes after an adapter-policy change",
     )
@@ -2054,6 +2171,28 @@ def main() -> int:
             added = add_topic_arm(fixture, depth=args.depth)
             out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             left = (fixture.get(TOPIC_VARIANT) or {}).get("unanswered")
+            print(f"  wrote {out.relative_to(ROOT)} (+{added} candidates)" + (f"; unanswered {left}" if left else ""))
+        return 0
+
+    if args.second_arm:
+        from core.knowledge.ranking import rerank
+
+        reason = rerank.unavailable_reason()
+        if reason is not None:
+            raise SystemExit(f"--second-arm ranks field terms with the reranker, which is unavailable ({reason})")
+        for entry in selected:
+            out = ROOT / str(entry.get("fixture") or "")
+            if entry.get("path") != "scientific_evidence" or not out.is_file():
+                print(f"skip {entry['id']}: not a captured scientific fixture", file=sys.stderr)
+                continue
+            fixture = json.loads(out.read_text(encoding="utf-8"))
+            if fixture.get("history"):
+                print(f"skip {entry['id']}: a follow-up (rewritten before search, S6)", file=sys.stderr)
+                continue
+            print(f"second arm {entry['id']} (first pool: {args.second_first_pool})")
+            added = add_second_arm(fixture, depth=args.depth, first_pool=args.second_first_pool)
+            out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            left = (fixture.get(SECOND_FIRST_POOLS[args.second_first_pool]) or {}).get("unanswered")
             print(f"  wrote {out.relative_to(ROOT)} (+{added} candidates)" + (f"; unanswered {left}" if left else ""))
         return 0
 

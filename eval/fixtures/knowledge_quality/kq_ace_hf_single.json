@@ -60,6 +60,16 @@
       "europe_pmc": "ACE inhibitors heart failure outcomes randomized trials",
       "crossref": "ACE inhibitors heart failure outcomes randomized trials",
       "arxiv": "ACE inhibitors heart failure"
+    },
+    "second_production": {
+      "pubmed": "angiotensin-converting enzyme",
+      "cdc": "angiotensin-converting enzyme",
+      "clinicaltrials_gov": "angiotensin-converting enzyme",
+      "openfda": "angiotensin-converting enzyme",
+      "openalex": "angiotensin-converting enzyme",
+      "europe_pmc": "angiotensin-converting enzyme",
+      "crossref": "angiotensin-converting enzyme",
+      "arxiv": "angiotensin-converting enzyme"
     }
   },
   "candidates": [
@@ -476,6 +486,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -515,6 +530,11 @@
         },
         {
           "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
+        },
+        {
+          "query": "second_production",
           "adapter": "cdc",
           "rank": 1
         }
@@ -558,6 +578,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -650,6 +675,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -708,6 +738,11 @@
           "query": "topic",
           "adapter": "cdc",
           "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2677,6 +2712,11 @@
           "query": "topic",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2719,6 +2759,11 @@
           "query": "topic",
           "adapter": "pubmed",
           "rank": 1
+        },
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -3634,6 +3679,1833 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Reduced Plasma Bradykinin and an Elevated Angiotensin converting enzyme/Bradykinin Ratio are Associated with Disease Severity in COVID-19: A Retrospective Study of 224 Severity-Stratified Patients.",
+      "snippet": "Dysregulation of kallikrein-kinin system (KKS) has been suggested to play a role in the pathophysiology of Coronavirus disease 2019 (COVID-19) and contribute to COVID-19-related inflammation, coagulation, vasodilatation, and vascular permeability. Therefore, in the present study, plasma levels of bradykinin, a major KKS peptide, and angiotensin converting enzyme (ACE), a primary enzyme degrading bradykinin were investigated. In this retrospective study, plasma bradykinin was measured by ELISA method in a stratified cohort of 224 COVID-19 patients spanning the full WHO severity range, from asym",
+      "full_text": "Dysregulation of kallikrein-kinin system (KKS) has been suggested to play a role in the pathophysiology of Coronavirus disease 2019 (COVID-19) and contribute to COVID-19-related inflammation, coagulation, vasodilatation, and vascular permeability. Therefore, in the present study, plasma levels of bradykinin, a major KKS peptide, and angiotensin converting enzyme (ACE), a primary enzyme degrading bradykinin were investigated. In this retrospective study, plasma bradykinin was measured by ELISA method in a stratified cohort of 224 COVID-19 patients spanning the full WHO severity range, from asymptomatic infection to critical illness. Unlike most previous studies limited to hospitalized patients, ACE was also quantified in the same specimens, enabling calculation of the ACE/bradykinin ratio. Plasma bradykinin levels progressively decreased across the five severity strata. Severe/critical patients had significantly lower levels than asymptomatic/mild patients (p < 0.001), while mild pneumonia patients had lower levels than those with mild symptomatic disease (p < 0.001). Bradykinin levels did not differ between severe and critical illness (p = 0.348). In this study, bradykinin showed a strong negative correlation with disease severity, whereas the ACE/bradykinin ratio showed a strong positive correlation with the severity of COVID-19 suggesting a potential utility of the ACE/bradykinin ratio as a marker of disease severity. © The Author(s) 2026. Published by S. Karger AG.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152511/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Oz, Murat",
+        "Chehadeh, Wassim",
+        "Alfarisi, Omamah",
+        "Javed, Haadin",
+        "Hashem, Ibrahim El-Arabi",
+        "A Karen, Abdelrahman",
+        "Parray, Aijaz",
+        "Cyprian, Farhan S"
+      ],
+      "venue": "Medical principles and practice : international journal of the Kuwait University, Health Science Centre",
+      "publication_date": "2026-Nov",
+      "doi": "10.1159/mpp/adpag043",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43152511",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Maximal renin-angiotensin system blockade for optimal management of cardiovascular-kidney-metabolic syndrome.",
+      "snippet": "Maximal renin-angiotensin system (RAS) blockade is increasingly supported as a strategy for cardiorenal protection rather than simple blood pressure reduction. Contemporary guidelines recommend angiotensin-converting enzyme inhibitors or angiotensin receptor blockers at the maximum tolerated dose in chronic kidney disease, particularly when albuminuria or type 2 diabetes is present, and an angiotensin receptor-neprilysin inhibitor at its target dose in heart failure (HF), to slow kidney function decline and reduce cardiovascular risk. Evidence from HF and high-risk cardiovascular populations i",
+      "full_text": "Maximal renin-angiotensin system (RAS) blockade is increasingly supported as a strategy for cardiorenal protection rather than simple blood pressure reduction. Contemporary guidelines recommend angiotensin-converting enzyme inhibitors or angiotensin receptor blockers at the maximum tolerated dose in chronic kidney disease, particularly when albuminuria or type 2 diabetes is present, and an angiotensin receptor-neprilysin inhibitor at its target dose in heart failure (HF), to slow kidney function decline and reduce cardiovascular risk. Evidence from HF and high-risk cardiovascular populations indicates that low-dose RAS blockade often fails to reproduce the outcome advantages of target or maximally tolerated doses, and that the adverse effects most feared by clinicians are largely dose-independent rather than avoided by under-dosing. This review defines ultralow, low, standard, and maximal doses for individual RAS inhibitors, examines the dose-response relationships for blood pressure, proteinuria, and clinical outcomes, and addresses the counterargument that low-dose therapy is preferable in uncomplicated hypertension. It further identifies the specific patient groups-the elderly and frail, those with low body weight or volume depletion, and others-in whom a lower starting dose or closer monitoring is genuinely warranted, and provides a risk-stratified algorithm for managing a rise in creatinine or hyperkalemia after dose escalation. Copyright © 2026 The Korean Society of Hypertension.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152162/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lee, Hae-Young"
+      ],
+      "venue": "Clinical hypertension",
+      "publication_date": "2026",
+      "doi": "10.5646/ch.2026.32.e48",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43152162",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Proteomic profiling of respiratory symptoms in subjects from the general population.",
+      "snippet": "Proteomic profiling might add to the understanding of mechanisms of respiratory symptoms and help identify novel candidate biomarkers for disease. We aimed to study associations between respiratory symptoms and cardiovascular and inflammatory protein markers, in a general population sample. A cross-sectional analysis in the Swedish CArdioPulmonary bioImage Study (SCAPIS) (n=5016) as discovery cohort and SCAPIS Pilot study (n=1068) as replication cohort. Associations between respiratory symptoms and plasma protein expression (184 proteins: Olink CVDII and CVDIII panels) were analysed in adjuste",
+      "full_text": "Proteomic profiling might add to the understanding of mechanisms of respiratory symptoms and help identify novel candidate biomarkers for disease. We aimed to study associations between respiratory symptoms and cardiovascular and inflammatory protein markers, in a general population sample. A cross-sectional analysis in the Swedish CArdioPulmonary bioImage Study (SCAPIS) (n=5016) as discovery cohort and SCAPIS Pilot study (n=1068) as replication cohort. Associations between respiratory symptoms and plasma protein expression (184 proteins: Olink CVDII and CVDIII panels) were analysed in adjusted regression models and stratified by presence or absence of respiratory disease. Respiratory symptoms were significantly associated with altered levels of 22 proteins. Wheeze, reported by 3.6%, was associated with four proteins; breathlessness, reported by 4.0%, was associated with 16 proteins; and chronic bronchitis, reported by 4.4%, was associated with 10 proteins. Increased levels of urokinase plasminogen activator surface receptor (U-PAR) and fatty acid-binding protein, adipocyte (FABP4) were associated with all three symptoms. In the group without respiratory disease, U-PAR was still associated with breathlessness and chronic bronchitis, angiotensin-converting enzyme 2 (ACE2) with wheeze and chronic bronchitis, and cystatin-B with chronic bronchitis. We identified several proteins associated with respiratory symptoms. In the group without respiratory disease, symptoms were significantly associated with increased levels of the inflammatory marker U-PAR as well as with ACE2 and cystatin-B. The results highlight the role of inflammation and, possibly, also infection in respiratory symptoms, and suggest these proteins as potential markers of early subclinical respiratory disease. Copyright ©The authors 2026.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151578/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ljunggren, Mirjam",
+        "Zhou, Xingwu",
+        "Blomberg, Anders",
+        "Emilsson, Össur Ingi",
+        "Grote, Ludger",
+        "Sköld, Magnus",
+        "Zaigham, Suneela",
+        "Östgren, Carl Johan",
+        "Malinovschi, Andrei"
+      ],
+      "venue": "ERJ open research",
+      "publication_date": "2026-Nov",
+      "doi": "10.1183/23120541.00430-2026",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43151578",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Divergent spike protein with a remodeled receptor-binding interface in an unclassified bat-associated alphacoronavirus from Brazil.",
+      "snippet": "Bats harbor the greatest known diversity of alphacoronaviruses (alphaCoVs), yet this diversity remains poorly sampled in the Neotropics. Characterizing divergent bat-associated alphaCoVs is central to understanding coronavirus (CoV) evolution, Spike protein diversification, and the molecular basis of host adaptation. We characterized the virome profiles of samples from Brazilian bats and jaguars, identified previously undescribed bat-associated alphaCoVs, and modeled the Spike protein of one unclassified alphaCoV for which a complete Spike gene was recovered. Individual samples were first scre",
+      "full_text": "Bats harbor the greatest known diversity of alphacoronaviruses (alphaCoVs), yet this diversity remains poorly sampled in the Neotropics. Characterizing divergent bat-associated alphaCoVs is central to understanding coronavirus (CoV) evolution, Spike protein diversification, and the molecular basis of host adaptation. We characterized the virome profiles of samples from Brazilian bats and jaguars, identified previously undescribed bat-associated alphaCoVs, and modeled the Spike protein of one unclassified alphaCoV for which a complete Spike gene was recovered. Individual samples were first screened for CoVs using a pan-CoVs PCR assay, and for influenza A virus (IAV) and rabies virus (RABV). CoV amplicons were subsequently sequenced using the Sanger method. Samples were then pooled, and metatranscriptomic sequencing was performed on bat tissues (Molossus molossus and Uroderma bilobatum) and whole-blood samples from jaguar (Panthera onca). Viral contigs were assembled, manually curated, and analyzed using maximum-likelihood and Bayesian phylogenetic inference, nucleotide similarity profiling, and recombination screening. The complete Spike protein was modeled with AlphaFold3 and compared with experimentally determined alphaCoV Spike structures by structural superposition, electrostatic surface mapping, and prediction of complexes with the human receptors angiotensin-converting enzyme 2 (ACE2) and aminopeptidase N (APN). All inferences were based exclusively on sequence and structural analyses; no virus isolation, receptor-binding assays, or cell-entry experiments were performed. AlphaCoV sequences were detected in M. molossus and U. bilobatum bats, from which 13 partial alphaCoV contigs were recovered and analyzed individually. Phylogenetic analyses placed most of these sequences within divergent bat-associated alphaCoV clades that could not be assigned to any recognized ICTV species or subgenus; one short gastrointestinal tract-derived sequence from U. bilobatum instead clustered within the clade corresponding to the recognized subgenus Amalacovirus. The recovered Spike gene was highly divergent from all characterized alphaCoVs, with no evidence of recent recombination. Despite this divergence, the predicted Spike structure retained the overall receptor-binding domain (RBD) fold, while exhibiting extensive remodeling of the receptor-binding motif and of surface electrostatic properties. AlphaFold3 predicted sterically compatible complexes with both ACE2 and APN, but the predicted interfaces were formed by residue sets and geometries distinct from those of experimentally determined human alphaCoV complexes. Non-CoV sequences recovered from jaguar whole blood were reported as taxonomic matches of uncertain provenance; they do not establish infection, and the absence of CoV sequences in blood does not establish that these animals were uninfected. These findings extend the known diversity of bat-associated alphaCoVs in Brazil and identify sequences that could not be assigned to any recognized subgenus of the genus Alphacoronavirus. The conservation of the RBD fold, despite extensive remodeling of the receptor-binding interface, is consistent with a model in which the receptor-binding surface of alphaCoVs can diversify while the underlying structural scaffold is retained. Because the structural analyses are entirely computational, they generate hypotheses for experimental testing rather than evidence of human receptor usage. Overall, these findings provide new insights into alphaCoV evolution and offer a framework for investigating how extensive remodeling of the Spike receptor-binding interface can occur while preserving the underlying structural scaffold. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150240/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Duro, Rodrigo Lopes Sanz",
+        "Vaz, Raquel de Oliveira",
+        "Martins, Junior Olimpio",
+        "Slobosk, Bruna Stefanie Silvério de Lima",
+        "de Sousa, Larissa Leão Férrer",
+        "de Athayde, Clara Lacerda",
+        "Maranhão, Louise",
+        "Ramalho, Emiliano Esterci",
+        "Boa, Nelda Deisy",
+        "Guilardi, Mariana Dias",
+        "Cabral-Miranda, Gustavo",
+        "Janini, Luiz Mário Ramos",
+        "Fraternali, Franca",
+        "da Cruz, Carlos Henrique Bezerra",
+        "Durães-Carvalho, Ricardo"
+      ],
+      "venue": "BMC genomics",
+      "publication_date": "2026-Nov",
+      "doi": "10.1186/s12864-026-13556-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43150240",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Structural coupling of homomeric and heteromeric interfaces drives higher-order assembly of ACE2-SLC6A19 complex in intact cell membranes.",
+      "snippet": "Angiotensin-converting enzyme 2 (ACE2) forms a heteromeric complex with the neutral amino acid transporter SLC6A19 (B 0 AT1), structurally resolved as a heterotetramer of two ACE2-SLC6A19 heterodimers. However, how individual interfaces contribute to its organization in living cells remain unclear. We combined NanoBiT and NanoBiT-coupled bioluminescence resonance energy transfer (BRET) with mutagenesis guided by published cryo-EM structures to examine ACE2-SLC6A19 organization. The ACE2-SLC6A19 pair yielded the strongest NanoBiT signal among the combinations tested, whereas the ACE2-ACE2 signa",
+      "full_text": "Angiotensin-converting enzyme 2 (ACE2) forms a heteromeric complex with the neutral amino acid transporter SLC6A19 (B 0 AT1), structurally resolved as a heterotetramer of two ACE2-SLC6A19 heterodimers. However, how individual interfaces contribute to its organization in living cells remain unclear. We combined NanoBiT and NanoBiT-coupled bioluminescence resonance energy transfer (BRET) with mutagenesis guided by published cryo-EM structures to examine ACE2-SLC6A19 organization. The ACE2-SLC6A19 pair yielded the strongest NanoBiT signal among the combinations tested, whereas the ACE2-ACE2 signal was weak, potentially reflecting topological constraints on reporter complementation. Individual substitutions at ACE2 homomeric-interface residues Q139, R652, and R710 markedly reduced ACE2-SLC6A19 NanoBiT complementation. At the heteromeric interface, most single substitutions had little effect, except R678A, whereas combined substitutions produced greater signal reduction. Complementary NanoBiT-coupled BRET analysis detected energy transfer from the reconstituted ACE2-SLC6A19 donor to NanoBRET618-labeled ACE2-Halo, consistent with higher-order organization. Homomeric-interface mutations in ACE2-Halo markedly reduced BRET, supporting a contribution of these residues to higher-order organization. Together, these findings support a hierarchical, potentially cooperative assembly model in which ACE2-SLC6A19 heterodimers serve as principal structural units that associate through ACE2 homomeric interface contacts to generate higher-order complexes. This study links cryo-EM architecture to molecular organization in living cells and highlights structural coupling between heteromeric and homomeric interfaces during higher-order membrane protein assembly. Copyright © 2026. Published by Elsevier B.V.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148745/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Moriyama, Natsuho",
+        "Fukushima, Takeru",
+        "Sato, Haya",
+        "Nishi, Hafumi",
+        "Gould, Gwyn",
+        "Kanzaki, Makoto"
+      ],
+      "venue": "Biochimica et biophysica acta. Biomembranes",
+      "publication_date": "2026-Dec",
+      "doi": "10.1016/j.bbamem.2026.184598",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43148745",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Risk of Stroke, Myocardial Infarction, Dementia, and Mortality Differs Between Antihypertensive Medication Classes: A Longitudinal Cohort Study in the Netherlands.",
+      "snippet": "Angiotensin receptor blockers (ARBs), dihydropyridine calcium channel blockers (dCCBs), and thiazide diuretics have been associated with lower dementia risk compared with other antihypertensive medication (AHM) classes. However, the long-term associations with other poor outcomes-the primary reasons for AHM treatment-are unclear. We aimed to comprehensively study the associations between AHM subclasses and major adverse events (MAEs) comprising stroke, myocardial infarction, dementia, and mortality, in community-dwelling older people. Observational longitudinal cohort study with time-varying c",
+      "full_text": "Angiotensin receptor blockers (ARBs), dihydropyridine calcium channel blockers (dCCBs), and thiazide diuretics have been associated with lower dementia risk compared with other antihypertensive medication (AHM) classes. However, the long-term associations with other poor outcomes-the primary reasons for AHM treatment-are unclear. We aimed to comprehensively study the associations between AHM subclasses and major adverse events (MAEs) comprising stroke, myocardial infarction, dementia, and mortality, in community-dwelling older people. Observational longitudinal cohort study with time-varying covariates. We studied 84,254 AHM users in a primary care setting, aged ≥65 years, with primary hypertension without major comorbidities, from 3 Dutch general practitioner registration networks from 1998 to 2020. Exposures were prescription of angiotensin-converting enzyme inhibitors (ACEis), ARBs, dCCBs, and thiazide(-like) diuretics, using ACEis as reference. Outcomes were the first-recorded MAE. We performed Cox regression analyses with time-varying covariates, adjusting for (changes in) medication and patient characteristics during follow-up. During a median follow-up of 5.6 years (524,482 person-years), 11,380 individuals (13.5%) experienced an MAE: 3316 (29.1%) a stroke, 2129 (18.7%) a myocardial infarction, 2615 (23.0%) dementia, and 3479 (30.6%) death. Compared with ACEi, MAE risk was lower for thiazides (hazard ratio [HR], 0.71; 95% CI, 0.67-0.75), ARBs (HR, 0.86; 95% CI, 0.82-0.91), and dCCBs (HR, 0.93; 95% CI, 0.90-0.97). The lower risks for thiazide diuretics and ARBs were robust across extensive subgroup and sensitivity analyses, including adjustment for blood pressure during exposure. In these observational analyses, older individuals using thiazide diuretics and ARBs had a lower MAE risk than ACEi users. If these relationships are causal, preferentially prescribing these cheap and widely available AHMC classes might provide a safe, cost-effective strategy to improve antihypertensive treatment outcomes. Since confounding by indication cannot be excluded, the consistently lower risk with ARBs vs ACEis is particularly noteworthy given their identical indications. To establish causality, a randomized controlled trial confirming these findings seems warranted. Copyright © 2026 The Author(s). Published by Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148449/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Schroevers, Jakob L",
+        "Hoevenaar-Blom, Marieke P",
+        "Richard, Edo",
+        "Van Gool, Willem A",
+        "Moll van Charante, Eric P",
+        "Van Dalen, Jan Willem"
+      ],
+      "venue": "Journal of the American Medical Directors Association",
+      "publication_date": "2026-Dec",
+      "doi": "10.1016/j.jamda.2026.106577",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43148449",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pearls & Oy-sters: Not All Post-Thrombolysis Deterioration Is Neurologic: A Case of Tenecteplase-Associated Orolingual Angioedema.",
+      "snippet": "Tenecteplase (TNK), a recombinant tissue plasminogen activator, was endorsed as a first-line thrombolytic for acute ischemic stroke in the 2026 American Heart Association guidelines. As TNK use expands, clinicians must remain vigilant for rare but potentially life-threatening complications, including orolingual angioedema. Hyperglycemia and concurrent angiotensin-converting enzyme (ACE) inhibitor therapy have been identified as risk factors of angioedema after TNK administration. Current evidence suggests a predominantly bradykinin-mediated mechanism, although histamine release may also contri",
+      "full_text": "Tenecteplase (TNK), a recombinant tissue plasminogen activator, was endorsed as a first-line thrombolytic for acute ischemic stroke in the 2026 American Heart Association guidelines. As TNK use expands, clinicians must remain vigilant for rare but potentially life-threatening complications, including orolingual angioedema. Hyperglycemia and concurrent angiotensin-converting enzyme (ACE) inhibitor therapy have been identified as risk factors of angioedema after TNK administration. Current evidence suggests a predominantly bradykinin-mediated mechanism, although histamine release may also contribute. We report a patient with type 2 diabetes mellitus on ACE inhibitor therapy who presented with worsening dysarthria after TNK administration for acute ischemic stroke due to moderate, ipsilateral orolingual angioedema. This was an atypical presentation because most reported cases occur contralateral to the affected cerebral hemisphere. Per current guidelines, he was treated with corticosteroids and antihistamines. After treatment, he experienced quick resolution of symptoms. Our case highlights the generally mild-to-moderate clinical course of TNK-associated angioedema and underscores the importance of recognition of angioedema in this patient population, with special attention to thorough physical examination, including oral cavity, when deficits progress after thrombolytic therapy.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148121/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Barroso Machado, Gustavo Dalto",
+        "Haerr-Hartmann, Geordi",
+        "Johnson, Elise",
+        "Attar, Hatim"
+      ],
+      "venue": "Neurology",
+      "publication_date": "2027-Jan",
+      "doi": "10.1212/WNL.0000000000218879",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43148121",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Angioedema",
+        "Male",
+        "Tenecteplase",
+        "Fibrinolytic Agents",
+        "Tissue Plasminogen Activator",
+        "Ischemic Stroke",
+        "Thrombolytic Therapy",
+        "Diabetes Mellitus, Type 2",
+        "Aged"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Discontinuation of Renin-Angiotensin System Inhibitors and Clinical Outcomes: A Systematic Review and Meta-Analysis of Randomized Controlled Trial.",
+      "snippet": "Renin-angiotensin system inhibitors (RASi) are critical for cardiovascular diseases (CVD), but adverse effects sometimes lead to discontinuation, raising concerns about impacts on major outcomes. Although the observational studies have suggested continuation or restarting of RASi, the evidence from randomized controlled trials (RCTs) and systematic reviews based on RCTs are not sufficient. We performed a systematic review and meta-analysis including only RCTs. We searched MEDLINE, EMBASE, CENTRAL, ClinicalTrials.gov, and EU Clinical Trials Register for the full text review analysis. Primary ou",
+      "full_text": "Renin-angiotensin system inhibitors (RASi) are critical for cardiovascular diseases (CVD), but adverse effects sometimes lead to discontinuation, raising concerns about impacts on major outcomes. Although the observational studies have suggested continuation or restarting of RASi, the evidence from randomized controlled trials (RCTs) and systematic reviews based on RCTs are not sufficient. We performed a systematic review and meta-analysis including only RCTs. We searched MEDLINE, EMBASE, CENTRAL, ClinicalTrials.gov, and EU Clinical Trials Register for the full text review analysis. Primary outcomes included all-cause death and CVD events. Risk of bias was assessed using version 2 of the Cochrane Risk of bias tool (RoB2), and the certainty of evidence was evaluated using the Grading of Recommendations Assessment, Development, and Evaluation approach. Among the seven included RCTs (n = 928), three studies (n = 745) reported all-cause mortality and two studies (n = 697) reported CVD events. The meta-analysis did not show difference in all-cause mortality between intervention and control groups (RR 0.95, 95% CI: 0.54 to 1.65, I2 = 0%) and CVD events (RR 1.22, 95% CI: 1.00 to 1.50, I2 = 0%) between intervention and control groups. The certainty of evidence was rated as very low for both outcomes due to RoB, imprecision, and clinical heterogeneity. In this systematic review and meta-analysis, there might not be deference in the risk of all-cause mortality or CVD events following RASi discontinuation compared with continuation. The number of enrolled studies was limited, and the certainty of evidence was very low, thus our results should be interpreted carefully. © 2025 S. Karger AG, Basel.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43147956/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Suzuki, Taihei",
+        "Nishiwaki, Hiroki",
+        "Abe, Yoshifusa",
+        "Watanabe, Yoshitaka",
+        "Yoshida, Shunsuke",
+        "Kanazawa, Nobuhiro",
+        "Noma, Hisashi",
+        "Ota, Erika",
+        "Honda, Hirokazu",
+        "Hasegawa, Takeshi"
+      ],
+      "venue": "American journal of nephrology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1159/000549804",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43147956",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review",
+        "Meta-Analysis"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Randomized Controlled Trials as Topic",
+        "Cardiovascular Diseases",
+        "Angiotensin-Converting Enzyme Inhibitors",
+        "Renin-Angiotensin System",
+        "Treatment Interruption",
+        "Withholding Treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin converting enzyme inhibitor therapy in children with Alport syndrome: effect on urinary albumin, TGF-β, and nitrite excretion",
+      "snippet": "Background\n          Angiotensin converting enzyme inhibitors are routinely prescribed to patients with chronic kidney disease because of their known renoprotective effects. We evaluated the effect of short-term therapy with the angiotensin converting enzyme inhibitor, enalapril, in early Alport syndrome, defined as disease duration less than 10 years and a normal glomerular filtration rate.\n        \n        \n          Methods\n          11 children with early Alport syndrome were investigated. Two consecutive early morning urine specimens were collected at the start of the study for measuremen",
+      "full_text": "Background\n          Angiotensin converting enzyme inhibitors are routinely prescribed to patients with chronic kidney disease because of their known renoprotective effects. We evaluated the effect of short-term therapy with the angiotensin converting enzyme inhibitor, enalapril, in early Alport syndrome, defined as disease duration less than 10 years and a normal glomerular filtration rate.\n        \n        \n          Methods\n          11 children with early Alport syndrome were investigated. Two consecutive early morning urine specimens were collected at the start of the study for measurement of urinary creatinine, total protein, albumin, TGF-β, and nitrite excretion. Patients were treated with enalapril, ≅ 0.2 mg/kg/day, once a day for 14 days. Two early morning urine specimens were collected on days 13 and 14 of enalapril treatment and two weeks later for measurement of urinary creatinine, total protein, albumin, TGF-β, and nitrite excretion.\n        \n        \n          Results\n          Prior to treatment, urinary excretion of transforming growth factor-β and nitrite, the major metabolite of nitric oxide, was within normal limits in all patients. Administration of enalapril for 2 weeks did not alter urinary albumin, transforming growth factor-β, or nitrite excretion.\n        \n        \n          Conclusion\n          These findings suggest that early Alport syndrome represents a disease involving exclusively intrinsic glomerular barrier dysfunction. At this stage of the illness, there is no evidence of angiotensin II-mediated proteinuria or increased production of transforming growth factor-β and, therefore, routine treatment with an angiotensin converting enzyme inhibitor may not be warranted.",
+      "url": "https://data.cdc.gov/d/a5du-8m88",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "a5du-8m88",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The relationship of the factor V Leiden mutation or the deletion-deletion polymorphism of the angiotensin converting enzyme to postoperative thromboembolic events following total joint arthroplasty",
+      "snippet": "Background\n          Although all patients undergoing total joint arthroplasty are subjected to similar risk factors that predispose to thromboembolism, only a subset of patients develop this complication. The objective of this study was to determine whether a specific genetic profile is associated with a higher risk of developing a postoperative thromboembolic complication. Specifically, we examined if the Factor V Leiden (FVL) mutation or the deletion polymorphism of the angiotensin-converting enzyme (ACE) gene increased a patient's risk for postoperative thromboembolic events. The FVL mutat",
+      "full_text": "Background\n          Although all patients undergoing total joint arthroplasty are subjected to similar risk factors that predispose to thromboembolism, only a subset of patients develop this complication. The objective of this study was to determine whether a specific genetic profile is associated with a higher risk of developing a postoperative thromboembolic complication. Specifically, we examined if the Factor V Leiden (FVL) mutation or the deletion polymorphism of the angiotensin-converting enzyme (ACE) gene increased a patient's risk for postoperative thromboembolic events. The FVL mutation has been associated with an increased risk of idiopathic thromboembolism and the deletion polymorphism of the ACE gene has been associated with increased vascular tone, attenuated fibrinolysis and increased platelet aggregation.\n        \n        \n          Methods\n          The presence of these genetic profiles was determined for 38 patients who had a postoperative symptomatic pulmonary embolus or proximal deep venous thrombosis and 241 control patients without thrombosis using molecular biological techniques.\n        \n        \n          Results\n          The Factor V Leiden mutation was present in none of the 38 experimental patients and in 3% or 8 of the 241 controls (p = 0.26). Similarly there was no difference detected in the distribution of polymorphisms for the ACE gene with the deletion-deletion genotype present in 36% or 13 of the 38 experimental patients and in 31% or 74 of the 241 controls (p = 0.32).\n        \n        \n          Conclusions\n          Our results suggest that neither of these potentially hypercoaguable states are associated with an increased risk of symptomatic thromboembolic events following total hip or knee arthroplasty in patients receiving pharmacological thromboprophylaxis.",
+      "url": "https://data.cdc.gov/d/d7p8-5fas",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "d7p8-5fas",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Evidence for modulation of pericryptal sheath myofibroblasts in rat descending colon by Transforming Growth Factor β and Angiotensin II.",
+      "snippet": "Background\n          Absorption of water and Na+ in descending colonic crypts is dependent on the barrier function of the surrounding myofibroblastic pericryptal sheath. Here the effects of high and low Na+ diets and exposure to whole body ionising radiation on the growth and activation of the descending colonic pericryptal myofibroblasts are evaluated. In addition the effect of a post-irradiation treatment with the angiotensin converting enzyme inhibitor Captopril was investigated.\n        \n        \n          Methods\n          The levels of Angiotensin II type 1 receptor (AT1), ACE, collagen ",
+      "full_text": "Background\n          Absorption of water and Na+ in descending colonic crypts is dependent on the barrier function of the surrounding myofibroblastic pericryptal sheath. Here the effects of high and low Na+ diets and exposure to whole body ionising radiation on the growth and activation of the descending colonic pericryptal myofibroblasts are evaluated. In addition the effect of a post-irradiation treatment with the angiotensin converting enzyme inhibitor Captopril was investigated.\n        \n        \n          Methods\n          The levels of Angiotensin II type 1 receptor (AT1), ACE, collagen type IV, transforming growth factor-β type 1 receptor (TGF-βR1), OB cadherin and α-smooth muscle actin in both descending colon and caecum were evaluated, using immunocytochemistry and confocal microscopy, in rats fed on high and low Na+ diets (LS). These parameters were also determined during 3 months post-irradiation with 8Gy from a 60Co source in the presence and absence of the angiotensin converting enzyme inhibitor, Captopril.\n        \n        \n          Results\n          Increases in AT1 receptor (135.6% ± 18.3, P < 0.001); ACE (70.1% ± 13.1, P < 0.001); collagen type IV (49.6% ± 15.3, P < 0.001); TGF-β1 receptors (291.0% ± 26.5, P < 0.001); OB-cadherin (26.3% ± 13.8, P < 0.05) and α-smooth muscle actin (82.5% ± 12.4, P < 0.001) were observed in the pericryptal myofibroblasts of the descending colon after LS diet. There are also increases in AT1 receptor and TGF-β1 receptor, smooth muscle actin and collagen type IV after irradiation. Captopril reduced all these effects of irradiation on the pericryptal sheath and also decreased the amount of collagen and smooth muscle actin in control rats (P < 0.001).\n        \n        \n          Conclusions\n          These results demonstrate an activation of descending colonic myofibroblasts to trophic stimuli, or irradiation, which can be attenuated by Captopril, indicative of local trophic control by angiotensin II and TGF-β release.",
+      "url": "https://data.cdc.gov/d/xzz2-s4z5",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "xzz2-s4z5",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00936234 — Functional Improvement of Progenitor Cells and Endothelial Function by Vildagliptin in Diabetes Mellitus (FINNjA-DM).",
+      "snippet": "WITHDRAWN. SDF-1 is an Important Cytokine for Neovascularization. Cleavage of SDF-1 is Reduced by DPPIV Inhibitors. SDF-1, an important cytokine for neovascularisation is cleaved by (dipeptidyl peptidase IV) DPPIV.\n\nThe aim of this study is to assess the effect of the dipeptidyl peptidase IV inhibitor vildagliptin (Galvus®) on endothelial function as well as number and functional activity of progenitor cells in patients with documented diabetes mellitus.",
+      "full_text": "SDF-1, an important cytokine for neovascularisation is cleaved by (dipeptidyl peptidase IV) DPPIV.\n\nThe aim of this study is to assess the effect of the dipeptidyl peptidase IV inhibitor vildagliptin (Galvus®) on endothelial function as well as number and functional activity of progenitor cells in patients with documented diabetes mellitus.",
+      "url": "https://clinicaltrials.gov/study/NCT00936234",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00936234",
+      "trial_status": "WITHDRAWN",
+      "conditions": [
+        "SDF-1 is an Important Cytokine for Neovascularization. Cleavage of SDF-1 is Reduced by DPPIV Inhibitors"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT00572663 — Optimalization of Nephroprotection Using N-Acetylcysteine",
+      "snippet": "COMPLETED. Chronic Kidney Disease, Proteinuria. The main purpose of the study is find whether the addition of N-acetylcysteine (antioxidant) to dual renin-angiotensin-aldosterone system blockade involving angiotensin converting enzyme inhibitor and AT-1 angiotensin II receptor blocker leads to the reduction of proteinuria, main prognostic marker of chronic kidney disease progression.",
+      "full_text": "The main purpose of the study is find whether the addition of N-acetylcysteine (antioxidant) to dual renin-angiotensin-aldosterone system blockade involving angiotensin converting enzyme inhibitor and AT-1 angiotensin II receptor blocker leads to the reduction of proteinuria, main prognostic marker of chronic kidney disease progression.",
+      "url": "https://clinicaltrials.gov/study/NCT00572663",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT00572663",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Chronic Kidney Disease",
+        "Proteinuria"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01069549 — Association of AGTR1 and ACACB Gene Polymorphism and Diabetic Nephropathy in Type 2 Diabetes",
+      "snippet": "COMPLETED. Diabetes Mellitus, Type 2. India is the \"Diabetes Capital of the World\" with 41 million Indians having diabetes, with every fifth diabetic in the world being an Indian and type 2 Diabetes Mellitus (T2DM) constitutes the major chunk of diabetes. One of the most severe complications of diabetes is the development of diabetic nephropathy. Diabetic nephropathy (DN) is the leading cause of end-stage renal disease (ESRD) worldwid",
+      "full_text": "India is the \"Diabetes Capital of the World\" with 41 million Indians having diabetes, with every fifth diabetic in the world being an Indian and type 2 Diabetes Mellitus (T2DM) constitutes the major chunk of diabetes. One of the most severe complications of diabetes is the development of diabetic nephropathy. Diabetic nephropathy (DN) is the leading cause of end-stage renal disease (ESRD) worldwide. There are many identifiable risk factors of diabetic nephropathy like hyperglycemia, hyperlipidemia, hypertension, and proteinuria, the genetic factor is the main among all. Long-term observational studies show that nearly 30-35% of type 2 diabetic patients develop nephropathy, irrespective of glycemic control. The regional variation in diabetes prevalence and in the proclivity for diabetes induced renal disease; along with reports of familial clustering of nephropathy suggest a possible genetic basis. The renin-angiotensin system (RAS) has been strongly implicated in the pathogenesis of progressive renal diseases. In addition, the blockage of angiotensin II with either ACE inhibitor or an angiotensin type-I receptor antagonist has been found to prevent or delay the progression of renal injury associated with diabetes 5 and now these drugs are first-choice drugs for the treatment of diabetic subjects with hypertension. The genes encoding the renin-angiotensin system (RAS), such as angiotensin-converting enzyme (ACE), angiotensinogen (AGT) and angiotensin II receptor type 1 (AGTR1), have been reported to be the most probable candidate genes for diabetic nephropathy. As there is no data available for AGTR1 polymorphism and DN in the north Indian T2DM, its out attempt to fill the scientific gap.",
+      "url": "https://clinicaltrials.gov/study/NCT01069549",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01069549",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03249506 — Cardiovascular Outcomes in Participants With Type 2 Diabetes Mellitus (T2DM)",
+      "snippet": "COMPLETED. Diabetes Mellitus, Type 2. The purpose of this study is to identify and evaluate the event rate of the composite endpoint of all-cause mortality (ACM) or hospitalization for heart failure (HF) for participants with Type 2 Diabetes mellitus (T2DM) and established cardiovascular (CV) disease among new users of sodium-glucose co-transporter 2 inhibitor (SGLT2i) as compared with new users of non-SGLT2i anti-hyperglycemic agent ",
+      "full_text": "The purpose of this study is to identify and evaluate the event rate of the composite endpoint of all-cause mortality (ACM) or hospitalization for heart failure (HF) for participants with Type 2 Diabetes mellitus (T2DM) and established cardiovascular (CV) disease among new users of sodium-glucose co-transporter 2 inhibitor (SGLT2i) as compared with new users of non-SGLT2i anti-hyperglycemic agent (AHA).",
+      "url": "https://clinicaltrials.gov/study/NCT03249506",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03249506",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04791358 — Decision Impact Trial of KidneyIntelX",
+      "snippet": "ACTIVE_NOT_RECRUITING. Diabetic Kidney Disease. The current trial is designed to evaluate how the results of KidneyIntelX test impacts on the clinical management of type 2 diabetes patients identified as increased risk for rapid kidney function decline within 5-years.",
+      "full_text": "The current trial is designed to evaluate how the results of KidneyIntelX test impacts on the clinical management of type 2 diabetes patients identified as increased risk for rapid kidney function decline within 5-years.",
+      "url": "https://clinicaltrials.gov/study/NCT04791358",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04791358",
+      "trial_status": "ACTIVE_NOT_RECRUITING",
+      "conditions": [
+        "Diabetic Kidney Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01152567 — Effects of Angiotensin Converting Enzyme (ACE) Inhibitors Versus Candesartan in Reducing Cardiovascular Events in Primary Treatment of Hypertension",
+      "snippet": "COMPLETED. Hypertension, Cardiovascular Disease. The planned Study will be a retrospective study on the effect of ACE's vs. candesartan on cardiovascular events and on health economic effects in a \"real life\" setting in Sweden.",
+      "full_text": "The planned Study will be a retrospective study on the effect of ACE's vs. candesartan on cardiovascular events and on health economic effects in a \"real life\" setting in Sweden.",
+      "url": "https://clinicaltrials.gov/study/NCT01152567",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01152567",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Hypertension",
+        "Cardiovascular Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04992936 — Effect of an Extract From the Wine Industry on Blood Pressure (HYPERGRAPES)",
+      "snippet": "COMPLETED. Cardiovascular Diseases, Hypertension. By-products from the wine industry pose serious problems of management, both from an economic and environmental point of view. Although traditionally the use of by-products of the wine sector has been limited to the production of biogas and energy, or its use as animal feed or agricultural fertilizer, there is greater interest in the use of these by-products as a potential source of functional ing",
+      "full_text": "By-products from the wine industry pose serious problems of management, both from an economic and environmental point of view. Although traditionally the use of by-products of the wine sector has been limited to the production of biogas and energy, or its use as animal feed or agricultural fertilizer, there is greater interest in the use of these by-products as a potential source of functional ingredients.\n\nCardiovascular diseases (CVD) are the main cause of mortality in Europe, with hypertension being one of the main CVD risk factors. It has been shown that lowering blood pressure through behavioral and pharmacological interventions significantly improves CVD. Currently, one of the most widely used pharmacological therapies to treat hypertension is based on the use of angiotensin converting enzyme (ACE) inhibitors such as Captopril or Enalapril. ACE plays a key role in arterial pressure regulation, catalyzing the production of angiotensin II, an octapeptide with potent vasoconstrictor activity. In addition, ACE catalyzes the inactivation of bradykinin, peptide with vasodilator activity. The evaluation of various potential by-products of the wine industry for the generation of functional ingredients showed that an extract from the wine industry presented beneficial effects on blood pressure in in vitro models as well as in vivo models using rats with hypertension.",
+      "url": "https://clinicaltrials.gov/study/NCT04992936",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04992936",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Cardiovascular Diseases",
+        "Hypertension"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05304702 — Lung Injury (Pulmonary Edema) in COVID-19: Treatment With Furosemide and Negative Fluid Balance (NEGBAL)",
+      "snippet": "COMPLETED. COVID-19. In COVID-19, pulmonary edema has been attributed to \"cytokine storm\". However, it is known that SARS-CoV-2 promotes angiotensin-converting enzyme 2 deficiency, it increases angiotensin II and this triggers volume overload. The current study is based on patients with COVID-19, tomographic evidence of pulmonary edema and volume overload. These patients received a standard goal-guided diuretic (furos",
+      "full_text": "In COVID-19, pulmonary edema has been attributed to \"cytokine storm\". However, it is known that SARS-CoV-2 promotes angiotensin-converting enzyme 2 deficiency, it increases angiotensin II and this triggers volume overload. The current study is based on patients with COVID-19, tomographic evidence of pulmonary edema and volume overload. These patients received a standard goal-guided diuretic (furosemide) treatment: Negative Fluid Balance (NEGBAL) approach. This retrospective observational study consists of comparing two groups. The cases show patients with COVID-19 and lung injury treated with NEGBAL approach comparing it to the control group consisting of patients with COVID-19 and lung injury receiving standard treatment. Medical records of 120 critically ill patients (60 in NEGBAL group and 60 in control group) were reviewed: demographic, clinical, laboratory, blood gas and chest tomography (CT) before and during NEGBAL.\n\nOnce NEGBAL strategy started, different aspects were evaluated: clinical, gasometric and biochemical evolution until the 8th day, tomography until the 12th day, ICU stay, hospital stay and morbidity and mortality until the 30th day.",
+      "url": "https://clinicaltrials.gov/study/NCT05304702",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05304702",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "COVID-19"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS & USAGE Hypertension Lisinopril tablets USP are indicated for the treatment of hypertension to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including lisinop. WARNINGS",
+      "full_text": "INDICATIONS & USAGE Hypertension Lisinopril tablets USP are indicated for the treatment of hypertension to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including lisinopril. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education ProgramJoint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in Black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Lisinopril tablets USP may be administered alone or with other antihypertensive agents Heart Failure Lisinopril tablets USP are indicated as adjunctive therapy in the management of heart failure in patients who are not responding adequately to diuretics and digitalis. Acute Myocardial Infarction Lisinopril tablets USP are indicated for the treatment of hemodynamically stable patients within 24 hours of acute myocardial infarction, to improve survival. Patients should receive, as appropriate, the standard recommended treatments such as thrombolytics, aspirin and beta-blockers. In using lisinopril tablets USP, consideration should be given to the fact that another angiotensin-converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that lisinopril tablets USP do not have a similar risk (see WARNINGS). In considering the use of lisinopril tablets USP, it should be noted that in controlled clinical trials, ACE inhibitors have an effect on blood pressure that is less in Black patients than in non-Blacks. In addition, ACE inhibitors have been associated with a higher rate of angioedema in Black than in non-Black patients (see WARNINGS, Anaphylactoid and Possibly Related Reactions).",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=001d880e-c468-4639-ad22-65e7bdba111d",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20170125",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Hypertension Enalapril maleate tablets, USP are indicated for the treatment of hypertension. Enalapril maleate tablets, USP are effective alone or in combination with other antihypertensive agents, especially thiazide-type diuretics. The blood pressure lowering effects of enalapril maleate and thiazides are approximately additive. Heart Failure Enalapril maleate tablets, USP . WARNINGS Anaphylactoid and Possibly Related Reactions Presumably because angiotensin-converting enzyme inhibitors affect the metabolism of eicosanoids and polypeptides, including endogenous bradykin",
+      "full_text": "INDICATIONS AND USAGE Hypertension Enalapril maleate tablets, USP are indicated for the treatment of hypertension. Enalapril maleate tablets, USP are effective alone or in combination with other antihypertensive agents, especially thiazide-type diuretics. The blood pressure lowering effects of enalapril maleate and thiazides are approximately additive. Heart Failure Enalapril maleate tablets, USP are indicated for the treatment of symptomatic congestive heart failure, usually in combination with diuretics and digitalis. In these patients enalapril maleate improves symptoms, increases survival, and decreases the frequency of hospitalization (see CLINICAL PHARMACOLOGY, Heart Failure, Mortality Trials for details and limitations of survival trials). Asymptomatic Left Ventricular Dysfunction In clinically stable asymptomatic patients with left ventricular dysfunction (ejection fraction ≤35 percent), enalapril maleate tablets, USP decreases the rate of development of overt heart failure and decreases the incidence of hospitalization for heart failure (see CLINICAL PHARMACOLOGY, Heart Failure, Mortality Trials for details and limitations of survival trials). In using enalapril maleate, consideration should be given to the fact that another angiotensin-converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that enalapril maleate does not have a similar risk (see WARNINGS , Neutropenia/Agranulocytosis ). In considering use of enalapril maleate, it should be noted that in controlled clinical trials ACE inhibitors have an effect on blood pressure that is less in black patients than in non-blacks. In addition, it should be noted that black patients receiving ACE inhibitors have been reported to have a higher incidence of angioedema compared to non-blacks (see WARNINGS, Head and Neck Angioedema ).",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=001f4c8f-adbe-4409-9bf8-702e83a32783",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20250808",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lisinopril and Hydrochlorothiazide",
+      "snippet": "INDICATIONS AND USAGE Lisinopril and hydrochlorothiazide tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes includi. WARNINGS General Lisinopril Anaphylactoid and Possibly Related Reactions: Presumably because angiotensin-converting enzyme inhibitors affect the metabolism of eicosanoids and polypeptides, including",
+      "full_text": "INDICATIONS AND USAGE Lisinopril and hydrochlorothiazide tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including lisinopril and hydrochlorothiazide. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program’s Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. These fixed-dose combinations are not indicated for initial therapy (see DOSAGE AND ADMINISTRATION ). In using lisinopril and hydrochlorothiazide tablets, consideration should be given to the fact that an angiotensin converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that lisinopril does not have a similar risk. (See WARNINGS .) In considering use of lisinopril and hydrochlorothiazide tablets, it should be noted that Black patients receiving ACE inhibitors have been reported to have a higher incidence of angioedema compared to non-Black. (See WARNINGS, Head and Neck Angioedema .)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00b266d9-ac4a-e931-e063-6294a90a6a0b",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20261001",
+      "document_type": "regulatory_label",
+      "brand_names": [
+        "Lisinopril and Hydrochlorothiazide"
+      ],
+      "generic_names": [
+        "LISINOPRIL AND HYDROCHLOROTHIAZIDE TABLETS"
+      ],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Reduction in Risk of Myocardial Infarction, Stroke, and Death from Cardiovascular Causes Ramipril capsules are indicated in patients 55 years or older at high risk of developing a major cardiovascular event because of a history of coronary artery disease, stroke, peripheral vascular disease, or diabetes that is accompanied by at least one other cardiovascular risk factor (hyp. WARNINGS Anaphylactoid and Possibly Related Reactions Presumably because angiotensin-converting enzyme inhibitors affect the metabolism of eicosanoids and polypeptides, including endogenous bradykin",
+      "full_text": "INDICATIONS AND USAGE Reduction in Risk of Myocardial Infarction, Stroke, and Death from Cardiovascular Causes Ramipril capsules are indicated in patients 55 years or older at high risk of developing a major cardiovascular event because of a history of coronary artery disease, stroke, peripheral vascular disease, or diabetes that is accompanied by at least one other cardiovascular risk factor (hypertension, elevated total cholesterol levels, low HDL levels, cigarette smoking, or documented microalbuminuria), to reduce the risk of myocardial infarction, stroke, or death from cardiovascular causes. Ramipril capsules can be used in addition to other needed treatment (such as antihypertensive, antiplatelet or lipid-lowering therapy). Hypertension Ramipril capsules are indicated for the treatment of hypertension. It may be used alone or in combination with thiazide diuretics. In using ramipril capsules, consideration should be given to the fact that another angiotensin converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen-vascular disease. Available data are insufficient to show that ramipril capsules do not have a similar risk. (See WARNINGS. ) In considering use of ramipril capsules, it should be noted that in controlled trials ACE inhibitors have an effect on blood pressure that is less in black patients than in non-blacks. In addition, ACE inhibitors (for which adequate data are available) cause a higher rate of angioedema in black than in non-black patients. (See WARNINGS, Angioedema. )",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00bdb48f-8b8f-4cc5-bb63-77213f2279cb",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20101111",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "INDICATIONS AND USAGE Lisinopril and hydrochlorothiazide tablets USP are indicated for the treatment of hypertension. These fixed-dose combinations are not indicated for initial therapy (see DOSAGE AND ADMINISTRATION ). In using lisinopril and hydrochlorothiazide tablets USP, consideration should be given to the fact that an angiotensin converting enzyme inhibitor, captopril, has caused agranulocy. WARNINGS General Lisinopril Anaphylactoid and Possibly Related Reactions: Presumably because angiotensin-converting enzyme inhibitors affect the metabolism of eicosanoids and polypeptides, including",
+      "full_text": "INDICATIONS AND USAGE Lisinopril and hydrochlorothiazide tablets USP are indicated for the treatment of hypertension. These fixed-dose combinations are not indicated for initial therapy (see DOSAGE AND ADMINISTRATION ). In using lisinopril and hydrochlorothiazide tablets USP, consideration should be given to the fact that an angiotensin converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that lisinopril does not have a similar risk. (See WARNINGS .) In considering use of lisinopril and hydrochlorothiazide tablets USP, it should be noted that Black patients receiving ACE inhibitors have been reported to have a higher incidence of angioedema compared to non-Blacks. (See WARNINGS, Head and Neck Angioedema .)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c3be4a-c9a4-4ad8-8b0b-431098943256",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20170623",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "1 INDICATIONS AND USAGE Digoxin Tablets, USP are a cardiac glycoside indicated for: Treatment of mild to moderate heart failure in adults. ( 1.1 ) Increasing myocardial contractility in pediatric patients with heart failure. ( 1.2 ) Control of resting ventricular rate in patients with chronic atrial fibrillation in adults. ( 1.3 ) 1.1 Heart Failure in Adults Digoxin Tablets, USP are indicated for ",
+      "full_text": "1 INDICATIONS AND USAGE Digoxin Tablets, USP are a cardiac glycoside indicated for: Treatment of mild to moderate heart failure in adults. ( 1.1 ) Increasing myocardial contractility in pediatric patients with heart failure. ( 1.2 ) Control of resting ventricular rate in patients with chronic atrial fibrillation in adults. ( 1.3 ) 1.1 Heart Failure in Adults Digoxin Tablets, USP are indicated for the treatment of mild to moderate heart failure in adults. Digoxin Tablets, USP increase left ventricular ejection fraction and improve heart failure symptoms as evidenced by improved exercise capacity and decreased heart failure-related hospitalizations and emergency care, while having no effect on mortality. Where possible, Digoxin Tablets, USP should be used in combination with a diuretic and an angiotensin-converting enzyme (ACE) inhibitor. 1.2 Heart Failure in Pediatric Patients Digoxin Tablets, USP increase myocardial contractility in pediatric patients with heart failure. 1.3 Atrial Fibrillation in Adults Digoxin Tablets, USP are indicated for the control of ventricular response rate in adult patients with chronic atrial fibrillation.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00d8b2a1-064b-4b33-a1ca-cbf1b0aa294f",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20190711",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lisinopril and Hydrochlorothiazide",
+      "snippet": "INDICATIONS AND USAGE Lisinopril and hydrochlorothiazide tablets USP are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes inc. WARNINGS Lisinopril Anaphylactoid and Possibly Related Reactions: Presumably because angiotensin-converting enzyme inhibitors affect the metabolism of eicosanoids and polypeptides, including endogen",
+      "full_text": "INDICATIONS AND USAGE Lisinopril and hydrochlorothiazide tablets USP are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including lisinopril and hydrochlorothiazide. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (eg., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. These fixed-dose combinations are not indicated for initial therapy (see DOSAGE AND ADMINISTRATION ). In using lisinopril and hydrochlorothiazide tablets USP, consideration should be given to the fact that an angiotensin converting enzyme inhibitor, captopril, has caused agranulocytosis, particularly in patients with renal impairment or collagen vascular disease, and that available data are insufficient to show that lisinopril does not have a similar risk. (See WARNINGS ). In considering the use of lisinopril and hydrochlorothiazide tablets USP, it should be noted that ACE inhibitors have been associated with a higher rate of angioedema in black than in nonblack patients. (See WARNINGS , Lisinopril ).",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00f67e1a-6999-4295-9c9f-fcb1ce9711b8",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20260107",
+      "document_type": "regulatory_label",
+      "brand_names": [
+        "Lisinopril and Hydrochlorothiazide"
+      ],
+      "generic_names": [
+        "LISINOPRIL AND HYDROCHLOROTHIAZIDE"
+      ],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA drug label",
+      "snippet": "1 INDICATIONS AND USAGE Lisinopril tablets are an angiotensin converting enzyme (ACE) inhibitor indicated for: • Treatment of hypertension in adults and pediatric patients 6 years of age and older (1.1) • Adjunct therapy for heart failure (1.2) • Treatment of Acute Myocardial Infarction (1.3) 1.1 Hypertension Lisinopril tablets are indicated for the treatment of hypertension in adult patients and . WARNING: FETAL TOXICITY • When pregnancy is detected, discontinue lisinopril as soon as possible [see Warnings and Precautions (5.1) ]. • Drugs that act directly on the renin-angiotensin system can ",
+      "full_text": "1 INDICATIONS AND USAGE Lisinopril tablets are an angiotensin converting enzyme (ACE) inhibitor indicated for: • Treatment of hypertension in adults and pediatric patients 6 years of age and older (1.1) • Adjunct therapy for heart failure (1.2) • Treatment of Acute Myocardial Infarction (1.3) 1.1 Hypertension Lisinopril tablets are indicated for the treatment of hypertension in adult patients and pediatric patients 6 years of age and older to lower blood pressure. Lowering blood pressure lowers the risk of fatal and non-fatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program’s Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. Some antihypertensive drugs have smaller blood pressure effects (as monotherapy) in Black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy. Lisinopril tablets may be administered alone or with other antihypertensive agents [see Clinical Studies (14.1) ]. 1.2 Heart Failure Lisinopril tablets are indicated to reduce signs and symptoms of systolic heart failure [see Clinical Studies (14.2) ]. 1.3 Reduction of Mortality in Acute Myocardial Infarction Lisinopril tablets are indicated for the reduction of mortality in treatment of hemodynamically stable patients within 24 hours of acute myocardial infarction. Patients should receive, as appropriate, the standard recommended treatments such as thrombolytics, aspirin and beta-blockers [see Clinical Studies (14.3) ].",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0121efa7-789a-4e78-b9e6-09a2b93f1767",
+      "_adapter": "openfda",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "venue": "openFDA",
+      "publication_date": "20181126",
+      "document_type": "regulatory_label",
+      "brand_names": [],
+      "generic_names": [],
+      "retrieval_method": "openfda_drug_label_search",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openfda",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The angiotensin converting enzyme (ACE)",
+      "snippet": "The angiotensin converting enzyme (ACE)",
+      "full_text": null,
+      "url": "https://openalex.org/W1975836528",
+      "_adapter": "openalex",
+      "authors": [
+        "David Coates"
+      ],
+      "venue": "The International Journal of Biochemistry & Cell Biology",
+      "publication_date": "2003",
+      "doi": "10.1016/s1357-2725(02)00309-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme",
+        "renin-angiotensin system",
+        "male fertility",
+        "substrate specificity",
+        "ACE inhibitors",
+        "membrane proteins",
+        "comparative biology",
+        "knockout mice",
+        "Renin-Angiotensin System Studies",
+        "Coagulation, Bradykinin, Polyphosphates, and Angioedema",
+        "Eicosanoids and Hypertension Pharmacology"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Signaling by the Angiotensin-Converting Enzyme",
+      "snippet": "Inhibition of the angiotensin-converting enzyme (ACE) protects against the progression of several cardiovascular diseases. Because of its dual role in regulating angiotensin II and bradykinin levels, the positive clinical effects of ACE inhibitors were thought to be the consequence of concomitant reductions in the production of angiotensin II and the degradation of bradykinin. Recent evidence suggests that some of the beneficial effects of ACE inhibitors on cardiovascular function and homeostasis can be attributed to novel mechanisms. These include the accumulation of the ACE substrate N-acety",
+      "full_text": "Inhibition of the angiotensin-converting enzyme (ACE) protects against the progression of several cardiovascular diseases. Because of its dual role in regulating angiotensin II and bradykinin levels, the positive clinical effects of ACE inhibitors were thought to be the consequence of concomitant reductions in the production of angiotensin II and the degradation of bradykinin. Recent evidence suggests that some of the beneficial effects of ACE inhibitors on cardiovascular function and homeostasis can be attributed to novel mechanisms. These include the accumulation of the ACE substrate N-acetyl-seryl-aspartyl-lysyl-proline, which blocks collagen deposition in the injured heart, as well as the activation of an ACE signaling cascade that involves the activation of the kinase CK2 and the c-Jun N-terminal kinase in endothelial cells and leads to changes in gene expression. Moreover, at least one other ACE homologue (ACE2) is proposed to counteract the detrimental effects associated with the activation of the classical renin-angiotensin system. These data reveal hitherto unexpected levels of internal regulation of the renin-angiotensin system.",
+      "url": "https://openalex.org/W2043200338",
+      "_adapter": "openalex",
+      "authors": [
+        "Ingrid Fleming"
+      ],
+      "venue": "Circulation Research",
+      "publication_date": "2006",
+      "doi": "10.1161/01.res.0000217340.40936.53",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme",
+        "ACE inhibitors",
+        "renin-angiotensin system",
+        "angiotensin II",
+        "bradykinin",
+        "AcSDKP",
+        "casein kinase 2",
+        "c-Jun N-terminal kinase",
+        "endothelial cells",
+        "gene expression regulation",
+        "ACE2",
+        "cardiovascular disease",
+        "collagen deposition",
+        "Renin-Angiotensin System Studies",
+        "Coagulation, Bradykinin, Polyphosphates, and Angioedema",
+        "Eicosanoids and Hypertension Pharmacology"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin-Converting Enzyme: Vascular Endothelial Localization",
+      "snippet": "Fluorescein-labeled antibody to rabbit pulmonary angiotensin-converting enzyme localized in the vascular endothelium of rabbit lung, liver, adrenal cortex, pancreas, kidney, and spleen. Epithelial cells of the renal proximal tubules were the only parenchymal cells among the organs studied that demonstrated immunoreactivity.",
+      "full_text": "Fluorescein-labeled antibody to rabbit pulmonary angiotensin-converting enzyme localized in the vascular endothelium of rabbit lung, liver, adrenal cortex, pancreas, kidney, and spleen. Epithelial cells of the renal proximal tubules were the only parenchymal cells among the organs studied that demonstrated immunoreactivity.",
+      "url": "https://openalex.org/W2005348762",
+      "_adapter": "openalex",
+      "authors": [
+        "P. R. B. Caldwell",
+        "Beatrice Carrier Seegal",
+        "Konrad C. Hsu",
+        "Manjusri Das",
+        "R L Soffer"
+      ],
+      "venue": "Science",
+      "publication_date": "1976",
+      "doi": "10.1126/science.175444",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme",
+        "vascular endothelium",
+        "immunolocalization",
+        "proximal tubular epithelial cells",
+        "rabbit organs",
+        "Renin-Angiotensin System Studies",
+        "Eicosanoids and Hypertension Pharmacology",
+        "Coagulation, Bradykinin, Polyphosphates, and Angioedema"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin-converting enzyme and male fertility",
+      "snippet": "The angiotensin-converting enzyme (ACE; EC 3.4.15.1) gene (Ace) encodes both a somatic isozyme found in blood and several other tissues, including the epididymis, and a testis-specific isozyme (testis ACE) found only in developing spermatids and mature sperm. We recently used gene targeting to disrupt the gene coding for both ACE isozymes in mice and reported that male homozygous mutants mate normally but have reduced fertility; the mutant females are fertile. Here we explore the male fertility defect. We demonstrate that ACE is important for achieving in vivo fertilization and that sperm from",
+      "full_text": "The angiotensin-converting enzyme (ACE; EC 3.4.15.1) gene (Ace) encodes both a somatic isozyme found in blood and several other tissues, including the epididymis, and a testis-specific isozyme (testis ACE) found only in developing spermatids and mature sperm. We recently used gene targeting to disrupt the gene coding for both ACE isozymes in mice and reported that male homozygous mutants mate normally but have reduced fertility; the mutant females are fertile. Here we explore the male fertility defect. We demonstrate that ACE is important for achieving in vivo fertilization and that sperm from mice lacking both ACE isozymes show defects in transport within the oviducts and in binding to zonae pellucidae. Males generated by gene targeting that lack somatic ACE but retain testis ACE are normally fertile, establishing that somatic ACE in males is not essential for their fertility. Furthermore, male and female mice lacking angiotensinogen have normal fertility, indicating that angiotensin I is not a necessary substrate for testis ACE. Males heterozygous for the mutation inactivating both ACE isozymes sire wild-type and heterozygous offspring at an indistinguishable frequency, indicating no selection against sperm carrying the mutation.",
+      "url": "https://openalex.org/W2144292929",
+      "_adapter": "openalex",
+      "authors": [
+        "John R. Hagaman",
+        "Jeffrey S. Moyer",
+        "Eric Scott Bachman",
+        "Mathilde Sibony",
+        "Patricia L. Magyar",
+        "Jeffrey E. Welch",
+        "Oliver Smithies",
+        "John Henry Krege",
+        "Deborah A. O’Brien"
+      ],
+      "venue": "Proceedings of the National Academy of Sciences",
+      "publication_date": "1998",
+      "doi": "10.1073/pnas.95.5.2552",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme",
+        "male fertility",
+        "in vivo fertilization",
+        "zona pellucida binding",
+        "angiotensinogen",
+        "angiotensin I",
+        "spermatids",
+        "spermatozoa",
+        "Sperm and Testicular Function",
+        "Renin-Angiotensin System Studies",
+        "Reproductive biology and impacts on aquatic species"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A continuous spectrophotometric assay for angiotensin converting enzyme",
+      "snippet": "A continuous spectrophotometric assay for angiotensin converting enzyme",
+      "full_text": null,
+      "url": "https://openalex.org/W2062282696",
+      "_adapter": "openalex",
+      "authors": [
+        "Barton Holmquist",
+        "Peter Bünning",
+        "James F Riordan"
+      ],
+      "venue": "Analytical Biochemistry",
+      "publication_date": "1979",
+      "doi": "10.1016/0003-2697(79)90769-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme",
+        "continuous spectrophotometric assay",
+        "substrate specificity",
+        "dipeptidyl carboxypeptidase",
+        "enzyme activity assay",
+        "Renin-Angiotensin System Studies",
+        "Peptidase Inhibition and Analysis",
+        "Protease and Inhibitor Mechanisms"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glomerular Localization and Expression of Angiotensin-Converting Enzyme 2 and Angiotensin-Converting Enzyme: Implications for Albuminuria in Diabetes",
+      "snippet": "Angiotensin-converting enzyme 2 (ACE2) expression has been shown to be altered in renal tubules from diabetic mice. This study examined the localization of ACE and ACE2 within the glomerulus of kidneys from control (db/m) and diabetic (db/db) mice and the effect of chronic pharmacologic ACE2 inhibition. ACE2 co-localized with glomerular epithelial cell (podocyte) markers, and its localization within the podocyte was confirmed by immunogold labeling. ACE, by contrast, was seen only in glomerular endothelial cells. By immunohistochemistry, in glomeruli from db/db mice, strong ACE staining was fo",
+      "full_text": "Angiotensin-converting enzyme 2 (ACE2) expression has been shown to be altered in renal tubules from diabetic mice. This study examined the localization of ACE and ACE2 within the glomerulus of kidneys from control (db/m) and diabetic (db/db) mice and the effect of chronic pharmacologic ACE2 inhibition. ACE2 co-localized with glomerular epithelial cell (podocyte) markers, and its localization within the podocyte was confirmed by immunogold labeling. ACE, by contrast, was seen only in glomerular endothelial cells. By immunohistochemistry, in glomeruli from db/db mice, strong ACE staining was found more frequently than in control mice (db/db 64.6 +/- 6.3 versus db/m 17.8 +/- 3.4%; P < 0.005). By contrast, strong ACE2 staining in glomeruli from diabetic mice was less frequently seen than in controls (db/db 4.3 +/- 2.4 versus db/m 30.6 +/- 13.6%; P < 0.05). For investigation of the significance of reduced glomerular ACE2 expression, db/db mice were treated for 16 wk with a specific ACE2 inhibitor (MLN-4760) alone or combined with telmisartan, a specific angiotensin II type 1 receptor blocker. At the end of the study, glomerular staining for fibronectin, an extracellular matrix protein, was increased in both db/db and db/m mice that were treated with MLN-4760. Urinary albumin excretion (UAE) increased significantly in MLN-4760-treated as compared with vehicle-treated db/db mice (743 +/- 200 versus 247 +/- 53.9 microg albumin/mg creatinine, respectively; P < 0.05), and the concomitant administration of telmisartan completely prevented the increase in UAE associated with the ACE2 inhibitor (161 +/- 56; P < 0.05). It is concluded that ACE2 is localized in the podocyte and that in db/db mice glomerular expression of ACE2 is reduced whereas glomerular ACE expression is increased. The finding that chronic ACE2 inhibition increases UAE suggests that ACE2, likely by modulating the levels of glomerular angiotensin II via its degradation, may be a target for therapeutic interventions that aim to reduce albuminuria and glomerular injury.",
+      "url": "https://openalex.org/W2104899725",
+      "_adapter": "openalex",
+      "authors": [
+        "Minghao Ye",
+        "Jan A Wysocki",
+        "Josette William",
+        "María José Soler",
+        "Ivan Cokic",
+        "Daniel C. Batlle"
+      ],
+      "venue": "Journal of the American Society of Nephrology",
+      "publication_date": "2006",
+      "doi": "10.1681/asn.2006050423",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme 2",
+        "angiotensin-converting enzyme",
+        "glomeruli",
+        "podocytes",
+        "albuminuria",
+        "diabetic nephropathy",
+        "db/db mice",
+        "MLN-4760",
+        "telmisartan",
+        "angiotensin II type 1 receptor",
+        "ACE2 inhibition",
+        "extracellular matrix",
+        "fibronectin",
+        "glomerular endothelial cells",
+        "Renin-Angiotensin System Studies",
+        "Chronic Kidney Disease and Diabetes"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of Angiotensin-Converting Enzyme Inhibition and Angiotensin II Receptor Blockers on Cardiac Angiotensin-Converting Enzyme 2",
+      "snippet": "BACKGROUND: Angiotensin-converting enzyme 2 (ACE2) has emerged as a novel regulator of cardiac function and arterial pressure by converting angiotensin II (Ang II) into the vasodilator and antitrophic heptapeptide, angiotensin-(1-7) [Ang-(1-7)]. As the only known human homolog of ACE, the demonstration that ACE2 is insensitive to blockade by ACE inhibitors prompted us to define the effect of ACE inhibition on the ACE2 gene. METHODS AND RESULTS: Blood pressure, cardiac rate, and plasma and cardiac tissue levels of Ang II and Ang-(1-7), together with cardiac ACE2, neprilysin, Ang II type 1 recep",
+      "full_text": "BACKGROUND: Angiotensin-converting enzyme 2 (ACE2) has emerged as a novel regulator of cardiac function and arterial pressure by converting angiotensin II (Ang II) into the vasodilator and antitrophic heptapeptide, angiotensin-(1-7) [Ang-(1-7)]. As the only known human homolog of ACE, the demonstration that ACE2 is insensitive to blockade by ACE inhibitors prompted us to define the effect of ACE inhibition on the ACE2 gene. METHODS AND RESULTS: Blood pressure, cardiac rate, and plasma and cardiac tissue levels of Ang II and Ang-(1-7), together with cardiac ACE2, neprilysin, Ang II type 1 receptor (AT1), and mas receptor mRNAs, were measured in Lewis rats 12 days after continuous administration of vehicle, lisinopril, losartan, or both drugs combined in their drinking water. Equivalent decreases in blood pressure were obtained in rats given lisinopril or losartan alone or in combination. ACE inhibitor therapy caused a 1.8-fold increase in plasma Ang-(1-7), decreased plasma Ang II, and increased cardiac ACE2 mRNA but not cardiac ACE2 activity. Losartan increased plasma levels of both Ang II and Ang-(1-7), as well as cardiac ACE2 mRNA and cardiac ACE2 activity. Combination therapy duplicated the effects found in rats medicated with lisinopril, except that cardiac ACE2 mRNA fell to values found in vehicle-treated rats. Losartan treatment but not lisinopril increased cardiac tissue levels of Ang II and Ang-(1-7), whereas none of the treatments had an effect on cardiac neprilysin mRNA. CONCLUSIONS: Selective blockade of either Ang II synthesis or activity induced increases in cardiac ACE2 gene expression and cardiac ACE2 activity, whereas the combination of losartan and lisinopril was associated with elevated cardiac ACE2 activity but not cardiac ACE2 mRNA. Although the predominant effect of ACE inhibition may result from the combined effect of reduced Ang II formation and Ang-(1-7) metabolism, the antihypertensive action of AT1 antagonists may in part be due to increased Ang II metabolism by ACE2.",
+      "url": "https://openalex.org/W2028521865",
+      "_adapter": "openalex",
+      "authors": [
+        "Carlos Maria Ferrario",
+        "Jewell A. Jessup",
+        "Mark C. Chappell",
+        "David B. Averill",
+        "K. Bridget Brosnihan",
+        "Elisabeth Ann Tallant",
+        "Debra I. Diz",
+        "Patricia E. Gallagher"
+      ],
+      "venue": "Circulation",
+      "publication_date": "2005",
+      "doi": "10.1161/circulationaha.104.510461",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme 2",
+        "ACE inhibitors",
+        "angiotensin receptor blockers",
+        "lisinopril",
+        "losartan",
+        "angiotensin-(1-7)",
+        "angiotensin II",
+        "neprilysin",
+        "Mas receptor",
+        "angiotensin II type 1 receptor",
+        "antihypertensive effect",
+        "combination therapy",
+        "blood pressure regulation",
+        "Renin-Angiotensin System Studies",
+        "Coagulation, Bradykinin, Polyphosphates, and Angioedema",
+        "Eicosanoids and Hypertension Pharmacology"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A simple radioassay for angiotensin-converting enzyme",
+      "snippet": "Angiotensin-converting enzyme can be measured by the rate of release of 3H-labelled hippurate from p-[3H]benzoylglycylglycylglycine. The product is separable from the substrate by extraction of acidified reaction mixtures with ethyl acetate. Assay results for human serum angiotensin-converting enzyme can be obtained within 1.5 h of receipt of serum samples. Within the limits tested, the assay appears to be specific. However, interference by hitherto unrecognized enzymes of abnormal sera must be ruled out.",
+      "full_text": "Angiotensin-converting enzyme can be measured by the rate of release of 3H-labelled hippurate from p-[3H]benzoylglycylglycylglycine. The product is separable from the substrate by extraction of acidified reaction mixtures with ethyl acetate. Assay results for human serum angiotensin-converting enzyme can be obtained within 1.5 h of receipt of serum samples. Within the limits tested, the assay appears to be specific. However, interference by hitherto unrecognized enzymes of abnormal sera must be ruled out.",
+      "url": "https://openalex.org/W120943192",
+      "_adapter": "openalex",
+      "authors": [
+        "James W. Ryan",
+        "A Chung",
+        "C Ammons",
+        "Mark Carlton"
+      ],
+      "venue": "Biochemical Journal",
+      "publication_date": "1977",
+      "doi": "10.1042/bj1670501",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angiotensin-converting enzyme",
+        "radioassay",
+        "enzyme activity assay",
+        "human serum",
+        "assay interference",
+        "ethyl acetate extraction",
+        "Renin-Angiotensin System Studies",
+        "Coagulation, Bradykinin, Polyphosphates, and Angioedema",
+        "Peptidase Inhibition and Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin-Converting Enzyme in Patients With Early-Stage Psychosis.",
+      "snippet": "<h4>Importance</h4>A major challenge in the management of psychotic disorders is the lack of objective biomarkers. While angiotensin-converting enzyme (ACE) has been identified as a risk gene for schizophrenia, a major knowledge gap remains regarding whether and how this genetic impact results in biological dysfunction through its protein product.<h4>Objective</h4>To compare ACE levels, enzymatic activity, and genetic variations between patients with early-stage psychosis and healthy controls and between patient subgroups with and without treatment-resistant psychosis.<h4>Design, setting, and ",
+      "full_text": "<h4>Importance</h4>A major challenge in the management of psychotic disorders is the lack of objective biomarkers. While angiotensin-converting enzyme (ACE) has been identified as a risk gene for schizophrenia, a major knowledge gap remains regarding whether and how this genetic impact results in biological dysfunction through its protein product.<h4>Objective</h4>To compare ACE levels, enzymatic activity, and genetic variations between patients with early-stage psychosis and healthy controls and between patient subgroups with and without treatment-resistant psychosis.<h4>Design, setting, and participants</h4>This cross-sectional study included patients aged 13 to 35 years with early-stage psychosis (onset within the prior 2 years) who were recruited at the Johns Hopkins Schizophrenia Center in Baltimore, Maryland, between October 30, 2013, and February 9, 2018. Data were analyzed from June 1, 2018, to June 22, 2026.<h4>Exposure</h4>Early-stage psychosis.<h4>Main outcomes and measures</h4>The main outcomes were ACE protein levels in cerebrospinal fluid and serum, genomewide and ACE gene-specific polygenic risk scores, and ACE canonical enzymatic activity in serum.<h4>Results</h4>The study included data from 200 participants (mean [SD] age, 22.8 [4.1] years; 129 [64.5%] male), including 78 healthy controls and 122 patients with early-stage psychosis. ACE protein levels were significantly lower in both cerebrospinal fluid (Cohen d = -1.16; P = .005) and serum (Cohen d = -0.92; P < .001) in patients compared with controls, with significant correlations between biofluids (r = 0.34; P = .04). In patients with psychosis, higher ACE genetic burden for schizophrenia was associated with lower ACE protein levels (r = -0.35; P = .002) but not with ACE canonical (renin-angiotensin system) enzymatic activity. Patients with treatment-resistant cases had lower serum ACE protein levels than patients with non-treatment-resistant cases (Cohen d = -0.50; P = .03). There was no difference in canonical enzymatic activity between these 2 patient subgroups.<h4>Conclusions and relevance</h4>This cross-sectional study found that ACE protein levels were significantly lower in cerebrospinal fluid and serum in patients with early-stage psychosis compared with controls. Between patient subgroups, ACE protein levels were significantly lower in serum in patients with treatment-resistant psychosis compared with those with non-treatment-resistant psychosis. A contrast was observed between ACE protein levels and catalytic function, where ACE genetic variations showed a significant correlation with protein levels but not with enzymatic activity.",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2026.2588",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Yang K",
+        "Longo L",
+        "Di Carlo P",
+        "Lam M",
+        "Wang R",
+        "Etyemez S",
+        "Mihaljevic M",
+        "Cascella NG",
+        "Nucifora FC Jr",
+        "Coughlin JM",
+        "Nestadt G",
+        "Sedlak TW",
+        "Hayes L",
+        "Sawa A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": "10.1001/jamapsychiatry.2026.2588",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42714889",
+      "subject_terms": [
+        "Humans",
+        "Genetic Predisposition to Disease",
+        "Peptidyl-Dipeptidase A",
+        "Cross-Sectional Studies",
+        "Psychotic Disorders",
+        "Schizophrenia",
+        "Adolescent",
+        "Adult",
+        "Female",
+        "Male",
+        "Young Adult",
+        "Biomarkers",
+        "Genetic Risk Score"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angioedema Induced by Racecadotril in a Patient Treated With an Angiotensin-Converting Enzyme Inhibitor.",
+      "snippet": "Angioedema Induced by Racecadotril in a Patient Treated With an Angiotensin-Converting Enzyme Inhibitor.",
+      "full_text": null,
+      "url": "https://doi.org/10.18176/jiaci.1208",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Álvarez-Sala P",
+        "Vazquez-Revuelta P",
+        "Andrés-López B",
+        "Dordal-Culla MT",
+        "Rodríguez-Cumplido D",
+        "Lleonart-Bellfill R"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-12-03",
+      "doi": "10.18176/jiaci.1208",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43130126",
+      "subject_terms": [
+        "Bradykinin",
+        "Angiotensin-converting enzyme inhibitors",
+        "Angioedema",
+        "Racecadotril",
+        "Drug-induced Angioedema"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Diagnoses associated with elevated angiotensin-converting enzyme in cerebrospinal fluid.",
+      "snippet": "<h4>Background</h4>Cerebrospinal fluid (CSF) angiotensin-converting enzyme (ACE) is commonly tested when neurosarcoidosis is suspected. However, diagnostic utility is debatable. CSF ACE elevation has been reported with other conditions, but has not been well-studied. We aimed to systematically investigate what diagnoses are associated with elevated CSF ACE.<h4>Methods</h4>This was a single-center retrospective review of adult patients who underwent CSF ACE testing. IRB-approved institutional analytic tools identified patients and electronic medical records were manually reviewed. Patients with",
+      "full_text": "<h4>Background</h4>Cerebrospinal fluid (CSF) angiotensin-converting enzyme (ACE) is commonly tested when neurosarcoidosis is suspected. However, diagnostic utility is debatable. CSF ACE elevation has been reported with other conditions, but has not been well-studied. We aimed to systematically investigate what diagnoses are associated with elevated CSF ACE.<h4>Methods</h4>This was a single-center retrospective review of adult patients who underwent CSF ACE testing. IRB-approved institutional analytic tools identified patients and electronic medical records were manually reviewed. Patients with elevated CSF ACE (>2.5 U/L) underwent additional data extraction, and relevant diagnoses categorized.<h4>Results</h4>Total of 1186 patients underwent CSF ACE testing with elevation in 66 (median level: 4.4 U/L, range 2.6-40.0 U/L). Forty (60.6%) female, 26 (39.4%) male, mean age 55.7 ± 14.2. Diagnostic categories included: meningitis (n = 13), central nervous system (CNS) tumors (n = 10), miscellaneous neurologic (n = 10), neurosarcoidosis (n = 9; 8 probable, 1 possible), structural pathology (n = 7), neuromuscular (n = 7), unclassified (n = 7; 5 incomplete workup, 2 lost to follow-up), CNS demyelinating diseases (n = 6), idiopathic meningeal enhancement (n = 4). Six noted to be taking neuroleptic medications. Twenty-four (36.4%) demonstrated meningeal enhancement on magnetic resonance imaging (10 leptomeningeal, 10 pachymeningeal, 4 both).<h4>Conclusions</h4>Elevated CSF ACE was found in association with a variety of neurologic diagnoses, more often with meningitis (19.7%) or CNS tumors (15.2%) than neurosarcoidosis (13.6%), illustrating this biomarker is not unique to neurosarcoidosis. Furthermore, meningeal enhancement was a relatively common finding (36.4%), indicating CSF ACE may be more associated with meningeal pathology. Our findings can help clinicians with differential diagnostic considerations when CSF ACE is elevated.",
+      "url": "https://doi.org/10.1016/j.jneuroim.2026.579116",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dao A",
+        "Liang A",
+        "Walsh R"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": "10.1016/j.jneuroim.2026.579116",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42994137",
+      "subject_terms": [
+        "Cerebrospinal fluid",
+        "Angiotensin converting enzyme",
+        "Neurosarcoidosis",
+        "Meningeal Enhancement",
+        "Csf Ace"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combined Calcium Channel Blocker And Angiotensin-Converting Enzyme Inhibitor Overdose.",
+      "snippet": "<h4>Introduction</h4>Combined overdoses of angiotensin-converting enzyme inhibitors and calcium channel blockers are rare but associated with more severe toxicity than either agent alone.<h4>Case description</h4>A 48-year-old woman presented to the emergency department nine hours after intentionally ingesting 40 tablets of amlodipine (10 mg) and 40 tablets of ramipril (10 mg). On arrival, she was hypotensive and tachycardic. Initial management included fluids, intravenous calcium and insulin bolus followed by high-dose insulin euglycaemic therapy (HIET). Despite escalating vasopressor support,",
+      "full_text": "<h4>Introduction</h4>Combined overdoses of angiotensin-converting enzyme inhibitors and calcium channel blockers are rare but associated with more severe toxicity than either agent alone.<h4>Case description</h4>A 48-year-old woman presented to the emergency department nine hours after intentionally ingesting 40 tablets of amlodipine (10 mg) and 40 tablets of ramipril (10 mg). On arrival, she was hypotensive and tachycardic. Initial management included fluids, intravenous calcium and insulin bolus followed by high-dose insulin euglycaemic therapy (HIET). Despite escalating vasopressor support, she developed mixed vasoplegic and cardiogenic shock complicated by acute kidney injury, fluid overload, respiratory failure and metabolic acidosis, necessitating intubation and continuous renal replacement therapy. Improvement in haemodynamics was only achieved by day 9. She was transferred from the intensive care unit (ICU) on day 20 with residual weakness from ICU-acquired myopathy and was ultimately discharged after 66 days, with a prolonged hospitalisation attributed to delirium and deconditioning.<h4>Discussion</h4>Severe combined angiotensin-converting enzyme inhibitors (ACEI) and calcium channel blockers (CCB) overdose may cause prolonged, refractory haemodynamic instability requiring extended high-dose insulin euglycaemic therapy (HIET), vasoactive support and fluid administration. Concentrated insulin, dextrose and vasopressor preparations may help mitigate fluid overload. Angiotensin II may be a potential treatment for refractory vasoplegia, although evidence and availability remain limited. Secondary complications can prolong recovery beyond the duration of drug toxicity.<h4>Conclusion</h4>This case highlights the need for individualised, multidisciplinary management, early HIET, vasoactive support and fluid-sparing strategies in severe combined ACEI and CCB overdose.<h4>Learning points</h4>Management of severe combined calcium channel blocker and angiotensin-converting enzyme inhibitor overdose may require prolonged resuscitation with high-dose insulin euglycaemic therapy, vasoactive support and fluid administration. The cumulative fluid requirements of these therapies, combined with complications such as acute kidney injury, can contribute to severe fluid overload. The use of concentrated insulin, dextrose and vasopressor preparations may help limit the iatrogenic fluid accumulation.Clinicians should anticipate and proactively manage secondary complications, including acute kidney injury, volume overload, respiratory failure and infection, as these complications may independently prolong recovery beyond the expected duration of drug toxicity.Combined angiotensin-converting enzyme inhibitor and calcium channel blocker overdose lacks established management guidelines and requires individualised, multidisciplinary care based on clinical severity and response to therapy.",
+      "url": "https://doi.org/10.12890/2026_007381",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kahal F",
+        "Guérard-Poirier N",
+        "Ji C",
+        "Gursahaney A",
+        "Perreault M",
+        "Moussa G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-16",
+      "doi": "10.12890/2026_007381",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43012017",
+      "subject_terms": [
+        "Ramipril",
+        "amlodipine",
+        "Calcium Channel Blocker And Angiotensin-Converting Enzyme Inhibitor Overdose",
+        "High-dose Insulin Euglycaemic Therapy",
+        "Refractory Vasoplegia"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Retraction: In Silico identification of angiotensin-converting enzyme inhibitory peptides from MRJP1.",
+      "snippet": "Retraction: In Silico identification of angiotensin-converting enzyme inhibitory peptides from MRJP1.",
+      "full_text": null,
+      "url": "https://doi.org/10.1371/journal.pone.0361833",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-02",
+      "doi": "10.1371/journal.pone.0361833",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42970493",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Correction: Angiotensin-Converting Enzyme Inhibitors or Angiotensin-Receptor Blockers for Advanced Chronic Kidney Disease.",
+      "snippet": "Correction: Angiotensin-Converting Enzyme Inhibitors or Angiotensin-Receptor Blockers for Advanced Chronic Kidney Disease.",
+      "full_text": null,
+      "url": "https://doi.org/10.7326/annals-26-04685",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-24",
+      "doi": "10.7326/annals-26-04685",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43071966",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin Converting Enzyme",
+      "snippet": "Angiotensin Converting Enzyme",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/springerreference_34329",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SpringerReference",
+      "publication_date": "2011",
+      "doi": "10.1007/springerreference_34329",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin Converting Enzyme",
+      "snippet": "Angiotensin Converting Enzyme",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/springerreference_37456",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SpringerReference",
+      "publication_date": "2011",
+      "doi": "10.1007/springerreference_37456",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin Converting Enzyme",
+      "snippet": "Angiotensin Converting Enzyme",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/springerreference_138157",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SpringerReference",
+      "publication_date": "2012",
+      "doi": "10.1007/springerreference_138157",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fig. 1. Localization of expression of angiotensin-converting enzyme type 2 in human tissues (adapted [9]): ACE2 - Angiotensin-converting enzyme 2.",
+      "snippet": "Fig. 1. Localization of expression of angiotensin-converting enzyme type 2 in human tissues (adapted [9]): ACE2 - Angiotensin-converting enzyme 2.",
+      "full_text": null,
+      "url": "https://doi.org/10.14341/dm12418-5509",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.14341/dm12418-5509",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin-Converting Enzyme 2 Activation Is Not a Common Feature of Angiotensin-Converting Enzyme Inhibitory Peptides",
+      "snippet": "Angiotensin-Converting Enzyme 2 Activation Is Not a Common Feature of Angiotensin-Converting Enzyme Inhibitory Peptides",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acs.jafc.2c04211.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acs.jafc.2c04211.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fig. 2. Causal angiotensin-converting enzyme inhibitors / angiotensin receptor blockers.",
+      "snippet": "Fig. 2. Causal angiotensin-converting enzyme inhibitors / angiotensin receptor blockers.",
+      "full_text": null,
+      "url": "https://doi.org/10.36691/rja1460-444",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.36691/rja1460-444",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fig. 2. Causal angiotensin-converting enzyme inhibitors / angiotensin receptor blockers.",
+      "snippet": "Fig. 2. Causal angiotensin-converting enzyme inhibitors / angiotensin receptor blockers.",
+      "full_text": null,
+      "url": "https://doi.org/10.36691/rja1460-423",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.36691/rja1460-423",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "กลไกระดับเหนือพันธุกรรมและพันธุกรรมในการควบคมุการแสดงออกของยีน Angiotensin-converting enzyme ของมนุษย์",
+      "snippet": "โรคซึมเศร้าเป็นปัญหาสุขภาพที่ทวีความรุนแรงมากขึ้นเรื่อยๆ และมีหลักฐานแสดงว่า Angiotensin-Converting Enzyme (ACE) มีผลต่อการทำงานของระบบ Hypothalamic-Pituitary-Adrenocortical (HPA) ซึ่งพบว่าผู้ป่วยโรคซึมเศร้ามีการแสดงออกของยีน ACE ที่สูง กว่าปกติ คณะผู้วิจัยมีวัตถุประสงค์ เพื่อศึกษาบทบาทของกลไกระดับเหนือพันธุกรรมและ พันธุกรรมในการควบคุมการแสดงออกของยีน ACE ต่อการเกิดโรคซึมเศร้าในมนุษย์ โดยแบ่งเป็น 3 ส่วน คือ ส่วนที่ 1 ศึกษากลไกระดับเหนือพันธุกรรม โดยวิเคราะห์รูปแบบการเกิด DNA methylation ในท่อนโปรโมเตอร์ของยีน ACE ที่มีลำดับเบส CmCWGG ณ ตำแหน่ง -122 และ- 316 ในเซลล์มนุษย์เพาะเลี้ยง 6 ชนิด ด้วยเ",
+      "full_text": "โรคซึมเศร้าเป็นปัญหาสุขภาพที่ทวีความรุนแรงมากขึ้นเรื่อยๆ และมีหลักฐานแสดงว่า Angiotensin-Converting Enzyme (ACE) มีผลต่อการทำงานของระบบ Hypothalamic-Pituitary-Adrenocortical (HPA) ซึ่งพบว่าผู้ป่วยโรคซึมเศร้ามีการแสดงออกของยีน ACE ที่สูง กว่าปกติ คณะผู้วิจัยมีวัตถุประสงค์ เพื่อศึกษาบทบาทของกลไกระดับเหนือพันธุกรรมและ พันธุกรรมในการควบคุมการแสดงออกของยีน ACE ต่อการเกิดโรคซึมเศร้าในมนุษย์ โดยแบ่งเป็น 3 ส่วน คือ ส่วนที่ 1 ศึกษากลไกระดับเหนือพันธุกรรม โดยวิเคราะห์รูปแบบการเกิด DNA methylation ในท่อนโปรโมเตอร์ของยีน ACE ที่มีลำดับเบส CmCWGG ณ ตำแหน่ง -122 และ- 316 ในเซลล์มนุษย์เพาะเลี้ยง 6 ชนิด ด้วยเทคนิค methylation-sensitive isoschizomers ส่วนที่ 2 ศึกษาความสัมพันธ์ระหว่าง SNPs (-240A/T, -93T/C) และโรคซึมเศร้าในคนไทย โดยการ วิเคราะห์แบบ case-control ประกอบด้วยกลุ่มผู้ป่วยโรคซึมเศร้า 187 ราย และกลุ่มผู้ที่มีสุขภาพดี 207 ราย ด้วยเทคนิค PCR-RFLP ส่วนที่ 3 ศึกษาบทบาทของ SNPs ของยีน ACE ณ ตำแหน่ง-93 T/C ต่อการควบคุมการแสดงออกของยีน ACE ในเซลล์เพาะเลี้ยง 3 ชนิด ด้วยเทคนิค functional reporter gene assays ผลการศึกษาพบว่า การเกิด hypermethylation ที่ตำแหน่ง -316 บนโปรโมเตอร์ของยีน ACE สัมพันธ์กับการแสดงออกที่ลดลงของยีน ACE ส่วนผลของความสัมพันธ์ระหว่าง SNPs ของยีน ACE และโรคซึมเศร้า เมื่อวิเคราะห์เปรียบเทียบความถี่อัลลีลระหว่างทั้งสองกลุ่ม พบว่า เฉพาะกรณีของ -240 A/T ที่มีความแตกต่างกันอย่างมีนัยสำคัญทางสถิติ (P = 0.040, OR = 0.702, CI = 0.508 - 0.971) และผลการศึกษา promoter activity ของยีน ACE ที่มีความหลากหลายทางพันธุกรรมของยีน ณ ตำแหน่ง -93 แบบอัลลีล T และอัลลีล C ในเซลล์ HEK293 และ SH-SY5Y พบว่าอัลลีล T ส่งผลให้มีการแสดงออกที่สูงกว่าอัลลีล C ประมาณ 2 และ 4 เท่า ตามลำดับ ดังนั้น การศึกษานี้สะท้อนให้เห็นว่ากลไกระดับเหนือพันธุกรรมและพันธุกรรมมีผลต่อการควบคุมการแสดงออกของยีน ACE และการเกิดโรคในมนุษย์",
+      "url": "https://doi.org/10.58837/chula.the.2008.1853",
+      "_adapter": "crossref",
+      "authors": [
+        "ฤดี องุ่นศรี"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.58837/chula.the.2008.1853",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A hydrophobic-interaction-based mechanism trigger docking between the SARS CoV 2 spike and angiotensin-converting enzyme 2",
+      "snippet": "A recent experimental study found that the binding affinity between the cellular receptor human angiotensin converting enzyme 2 (ACE2) and receptor-binding domain (RBD) in spike (S) protein of novel severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) is more than 10-fold higher than that of the original severe acute respiratory syndrome coronavirus (SARS-CoV). However, main-chain structures of the SARS-CoV-2 RBD are almost the same with that of the SARS-CoV RBD. Understanding physical mechanism responsible for the outstanding affinity between the SARS-CoV-2 S and ACE2 is the \"urgent c",
+      "full_text": "A recent experimental study found that the binding affinity between the cellular receptor human angiotensin converting enzyme 2 (ACE2) and receptor-binding domain (RBD) in spike (S) protein of novel severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) is more than 10-fold higher than that of the original severe acute respiratory syndrome coronavirus (SARS-CoV). However, main-chain structures of the SARS-CoV-2 RBD are almost the same with that of the SARS-CoV RBD. Understanding physical mechanism responsible for the outstanding affinity between the SARS-CoV-2 S and ACE2 is the \"urgent challenge\" for developing blockers, vaccines and therapeutic antibodies against the coronavirus disease 2019 (COVID-19) pandemic. Considering the mechanisms of hydrophobic interaction, hydration shell, surface tension, and the shielding effect of water molecules, this study reveals a hydrophobic-interaction-based mechanism by means of which SARS-CoV-2 S and ACE2 bind together in an aqueous environment. The hydrophobic interaction between the SARS-CoV-2 S and ACE2 protein is found to be significantly greater than that between SARS-CoV S and ACE2. At the docking site, the hydrophobic portions of the hydrophilic side chains of SARS-CoV-2 S are found to be involved in the hydrophobic interaction between SARS-CoV-2 S and ACE2. We propose a method to design live attenuated viruses by mutating several key amino acid residues of the spike protein to decrease the hydrophobic surface areas at the docking site. Mutation of a small amount of residues can greatly reduce the hydrophobic binding of the coronavirus to the receptor, which may be significant reduce infectivity and transmissibility of the virus.",
+      "url": "https://arxiv.org/abs/2008.11883v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jiacheng Li",
+        "Xiaoliang Ma",
+        "Shuai Guo",
+        "Chengyu Hou",
+        "Liping Shi",
+        "Hongchi Zhang",
+        "Bing Zheng",
+        "Chencheng Liao",
+        "Lin Yang",
+        "Lin Ye",
+        "Xiaodong He"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.11883v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Modeling the molecular impact of SARS-CoV-2 infection on the renin-angiotensin system",
+      "snippet": "SARS-CoV-2 coronavirus infection is mediated by the binding of its spike protein to the angiotensin-converting enzyme 2 (ACE2), which plays a pivotal role in the renin-angiotensin system (RAS). The study of RAS dysregulation due to SARS-CoV-2 infection is fundamentally important for a better understanding of the pathogenic mechanisms and risk factors associated with COVID-19 coronavirus disease, and to design effective therapeutic strategies. In this context, we developed a mathematical model of RAS based on data regarding protein and peptide concentrations; the model was tested on clinical da",
+      "full_text": "SARS-CoV-2 coronavirus infection is mediated by the binding of its spike protein to the angiotensin-converting enzyme 2 (ACE2), which plays a pivotal role in the renin-angiotensin system (RAS). The study of RAS dysregulation due to SARS-CoV-2 infection is fundamentally important for a better understanding of the pathogenic mechanisms and risk factors associated with COVID-19 coronavirus disease, and to design effective therapeutic strategies. In this context, we developed a mathematical model of RAS based on data regarding protein and peptide concentrations; the model was tested on clinical data from healthy normotensive and hypertensive individuals. We then used our model to analyze the impact of SARS-CoV-2 infection on RAS, which we modeled through a down-regulation of ACE2 as a function of viral load. We also used it to predict the effect of RAS-targeting drugs, such as RAS-blockers, human recombinant ACE2, and angiotensin 1-7 peptide, on COVID-19 patients; the model predicted an improvement of the clinical outcome for some drugs and a worsening for others.",
+      "url": "https://arxiv.org/abs/2006.02772v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Fabrizio Pucci",
+        "Philippe Bogaerts",
+        "Marianne Rooman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.02772v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Optimal enzyme rhythms in cells",
+      "snippet": "Cells can use periodic enzyme activities to adapt to periodic environments or existing internal rhythms and to establish metabolic cycles that schedule biochemical processes in time. A periodically changing allocation of the protein budget between reactions or pathways may increase the overall metabolic efficiency. To study this hypothesis, I quantify the possible benefits of small-amplitude enzyme rhythms in kinetic models. Starting from an enzyme-optimised steady state, I score the effects of possible enzyme rhythms on a metabolic objective and optimise their amplitudes and phase shifts. Ass",
+      "full_text": "Cells can use periodic enzyme activities to adapt to periodic environments or existing internal rhythms and to establish metabolic cycles that schedule biochemical processes in time. A periodically changing allocation of the protein budget between reactions or pathways may increase the overall metabolic efficiency. To study this hypothesis, I quantify the possible benefits of small-amplitude enzyme rhythms in kinetic models. Starting from an enzyme-optimised steady state, I score the effects of possible enzyme rhythms on a metabolic objective and optimise their amplitudes and phase shifts. Assuming small-amplitude rhythms around an optimal reference state, optimal phases and amplitudes can be computed by solving a quadratic optimality problem. In models without amplitude constraints, general periodic enzyme profiles can be obtained by Fourier synthesis. The theory of optimal enzyme rhythms combines the dynamics and economics of metabolic systems and explains how optimal small-amplitude enzyme profiles are shaped by network structure, kinetics, external rhythms, and the metabolic objective. The formulae show how orchestrated enzyme rhythms can exploit synergy effects to improve metabolic performance and that optimal enzyme profiles are not simply adapted to existing metabolic rhythms, but that they actively shape these rhythms to improve their own (and other enzymes') efficiency. The resulting optimal enzyme profiles \"portray\" the enzymes' dynamic effects in the network: for example, enzymes that act synergistically may be coexpressed, periodically and with some optimal phase shifts. The theory yields optimality conditions for enzyme rhythms in metabolic cycles, with static enzyme adaptation as a special case, and predicts how cells should combine transcriptional and posttranslational regulation to realise enzyme rhythms at different frequencies.",
+      "url": "https://arxiv.org/abs/1602.05167v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Wolfram Liebermeister"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1602.05167v2",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Structures, Functions, and Mechanisms of Filament Forming Enzymes: A Renaissance of Enzyme Filamentation",
+      "snippet": "Filament formation by non-cytoskeletal enzymes has been known for decades, yet only relatively recently has its wide-spread role in enzyme regulation and biology come to be appreciated. This comprehensive review summarizes what is known for each enzyme confirmed to form filamentous structures in vitro, and for the many that are known only to form large self-assemblies within cells. For some enzymes, studies describing both the in vitro filamentous structures and cellular self-assembly formation are also known and described. Special attention is paid to the detailed structures of each type of e",
+      "full_text": "Filament formation by non-cytoskeletal enzymes has been known for decades, yet only relatively recently has its wide-spread role in enzyme regulation and biology come to be appreciated. This comprehensive review summarizes what is known for each enzyme confirmed to form filamentous structures in vitro, and for the many that are known only to form large self-assemblies within cells. For some enzymes, studies describing both the in vitro filamentous structures and cellular self-assembly formation are also known and described. Special attention is paid to the detailed structures of each type of enzyme filament, as well as the roles the structures play in enzyme regulation and in biology. Where it is known or hypothesized, the advantages conferred by enzyme filamentation are reviewed. Finally, the similarities, differences, and comparison to the SgrAI system are also highlighted.",
+      "url": "https://arxiv.org/abs/1909.13141v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chad K. Park",
+        "Nancy C. Horton"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-09-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1909.13141v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Accuracy Paradox: Empirical Diagnostic of Default Decision Thresholds in Multi-Label Enzyme Commission Prediction [With Code]",
+      "snippet": "Automated prediction of Enzyme Commission (EC) numbers plays a central role in functional annotation and computational drug discovery. However, standard multi-label machine learning pipelines frequently rely on default decision thresholds (t=0.50), assuming balanced prior distributions across target heads. In this study, we present a systematic empirical diagnostic of uncalibrated fixed decision boundaries operating under severe class imbalance across N = 14,096 annotated compounds categorized into six primary EC classes (EC1-EC6). Our results highlight a pronounced Accuracy Paradox: while the",
+      "full_text": "Automated prediction of Enzyme Commission (EC) numbers plays a central role in functional annotation and computational drug discovery. However, standard multi-label machine learning pipelines frequently rely on default decision thresholds (t=0.50), assuming balanced prior distributions across target heads. In this study, we present a systematic empirical diagnostic of uncalibrated fixed decision boundaries operating under severe class imbalance across N = 14,096 annotated compounds categorized into six primary EC classes (EC1-EC6). Our results highlight a pronounced Accuracy Paradox: while the multi-label system achieves a deceivingly high mean accuracy of 77.16%, the macro F1-score (0.3976) and macro recall (0.3872) reveal severe predictive breakdown. Majority target classes suffer from hyper-sensitivity and over-prediction, whereas minority classes exhibit sharp recall decay, culminating in a total decision boundary collapse for EC6 (Recall = 0.00%) despite underlying discriminative power (ROC-AUC = 0.5857). Feature correlation analysis further reveals high linear redundancy among topological indices relative to fingerprint density metrics. Ultimately, this diagnostic study demonstrates that standard point predictions mask critical errors in bioinformatics workflows. We establish target-specific threshold optimization and post-hoc conformal calibration as essential, open-source post-processing safeguards for reliable applied machine learning and deep learning architectures.",
+      "url": "https://arxiv.org/abs/2609.07897v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bilal Ahmad",
+        "Rajed Mehmood"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.07897v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the reproducibility of enzyme reactions and kinetic modelling",
+      "snippet": "Enzyme reactions are highly dependent on reaction conditions. To ensure reproducibility of enzyme reaction parameters, experiments need to be carefully designed and kinetic modelling meticulously executed. Furthermore, to enable the judgement of the quality of enzyme reaction parameters, the experimental conditions, the modelling process as well as the raw data need to be reported comprehensively. By taking these steps, enzyme reaction parameters can be open and FAIR (findable, accessible, interoperable, re-usable) as well as repeatable, replicable and reproducible. This review discusses these",
+      "full_text": "Enzyme reactions are highly dependent on reaction conditions. To ensure reproducibility of enzyme reaction parameters, experiments need to be carefully designed and kinetic modelling meticulously executed. Furthermore, to enable the judgement of the quality of enzyme reaction parameters, the experimental conditions, the modelling process as well as the raw data need to be reported comprehensively. By taking these steps, enzyme reaction parameters can be open and FAIR (findable, accessible, interoperable, re-usable) as well as repeatable, replicable and reproducible. This review discusses these issues and provides a practical guide to designing initial rate experiments for the determination of enzyme reaction parameters and gives an open, FAIR and re-editable example of the kinetic modelling of an enzyme reaction. Both the guide and example are scripted with Python in Jupyter Notebooks and are publicly available (https://fairdomhub.org/investigations/483). Finally, the prerequisites of automated data analysis and machine learning algorithms are briefly discussed to provide further motivation for the comprehensive, open and FAIR reporting of enzyme reaction parameters.",
+      "url": "https://arxiv.org/abs/2110.10419v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gudrun Gygli"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.10419v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multimodal Regression for Enzyme Turnover Rates Prediction",
+      "snippet": "The enzyme turnover rate is a fundamental parameter in enzyme kinetics, reflecting the catalytic efficiency of enzymes. However, enzyme turnover rates remain scarce across most organisms due to the high cost and complexity of experimental measurements. To address this gap, we propose a multimodal framework for predicting the enzyme turnover rate by integrating enzyme sequences, substrate structures, and environmental factors. Our model combines a pre-trained language model and a convolutional neural network to extract features from protein sequences, while a graph neural network captures infor",
+      "full_text": "The enzyme turnover rate is a fundamental parameter in enzyme kinetics, reflecting the catalytic efficiency of enzymes. However, enzyme turnover rates remain scarce across most organisms due to the high cost and complexity of experimental measurements. To address this gap, we propose a multimodal framework for predicting the enzyme turnover rate by integrating enzyme sequences, substrate structures, and environmental factors. Our model combines a pre-trained language model and a convolutional neural network to extract features from protein sequences, while a graph neural network captures informative representations from substrate molecules. An attention mechanism is incorporated to enhance interactions between enzyme and substrate representations. Furthermore, we leverage symbolic regression via Kolmogorov-Arnold Networks to explicitly learn mathematical formulas that govern the enzyme turnover rate, enabling interpretable and accurate predictions. Extensive experiments demonstrate that our framework outperforms both traditional and state-of-the-art deep learning approaches. This work provides a robust tool for studying enzyme kinetics and holds promise for applications in enzyme engineering, biotechnology, and industrial biocatalysis.",
+      "url": "https://arxiv.org/abs/2509.11782v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bozhen Hu",
+        "Cheng Tan",
+        "Siyuan Li",
+        "Jiangbin Zheng",
+        "Sizhe Qiu",
+        "Jun Xia",
+        "Stan Z. Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.11782v1",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Enhanced Diffusion and Chemotaxis of Enzymes",
+      "snippet": "Many enzymes appear to diffuse faster in the presence of substrate and to drift either up or down a concentration gradient of their substrate. Observations of these phenomena, termed enhanced enzyme diffusion (EED) and enzyme chemotaxis, respectively, lead to a novel view of enzymes as active matter. Enzyme chemotaxis and EED may be important in biology, and they could have practical applications in biotechnology and nanotechnology. They also are of considerable biophysical interest; indeed, their physical mechanisms are still quite uncertain. This review provides an analytic summary of experi",
+      "full_text": "Many enzymes appear to diffuse faster in the presence of substrate and to drift either up or down a concentration gradient of their substrate. Observations of these phenomena, termed enhanced enzyme diffusion (EED) and enzyme chemotaxis, respectively, lead to a novel view of enzymes as active matter. Enzyme chemotaxis and EED may be important in biology, and they could have practical applications in biotechnology and nanotechnology. They also are of considerable biophysical interest; indeed, their physical mechanisms are still quite uncertain. This review provides an analytic summary of experimental studies of these phenomena and of the mechanisms that have been proposed to explain them, and offers a perspective of future directions for the field.",
+      "url": "https://arxiv.org/abs/1907.08909v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mudong Feng",
+        "Michael K. Gilson"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.08909v4",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes": {
@@ -3670,6 +5542,22 @@
       ]
     },
     "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second_production": {
       "production": [
         "pubmed",
         "nice",
@@ -3881,10 +5769,23 @@
       "europe_pmc": 3897.6,
       "crossref": 3407.2,
       "arxiv": 444.0
+    },
+    "second_production": {
+      "pubmed": 955.5,
+      "cdc": 1520.4,
+      "clinicaltrials_gov": 345.3,
+      "openfda": 1527.2,
+      "openalex": 789.6,
+      "europe_pmc": 41654.9,
+      "crossref": 6446.5,
+      "arxiv": 645.2
     }
   },
   "adapters_skipped_no_key": {
     "topic": [
+      "nice"
+    ],
+    "second_production": [
       "nice"
     ]
   },
@@ -3902,5 +5803,18 @@
     ],
     "facet": [],
     "captured_at": "2026-12-08T06:44:18Z"
+  },
+  "second_production": {
+    "query": "angiotensin-converting enzyme",
+    "head": "angiotensin-converting enzyme",
+    "source": "acronym",
+    "facet": [],
+    "long_forms": {
+      "ACE": "angiotensin-converting enzyme"
+    },
+    "term": null,
+    "candidates": [],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:32:43Z"
   }
 }

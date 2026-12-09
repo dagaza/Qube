@@ -31,6 +31,12 @@
       "crossref": "social construction technology SCOT",
       "socarxiv": "social construction technology SCOT",
       "arxiv": "social construction technology SCOT"
+    },
+    "second_production": {
+      "openalex": "social construction of technology",
+      "crossref": "social construction of technology",
+      "socarxiv": "social construction of technology",
+      "arxiv": "social construction of technology"
     }
   },
   "candidates": [
@@ -119,6 +125,11 @@
           "query": "topic",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -266,6 +277,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -296,6 +313,12 @@
         },
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
@@ -334,6 +357,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -364,6 +393,12 @@
         },
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -401,6 +436,12 @@
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -432,6 +473,12 @@
         },
         {
           "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "second_production",
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
@@ -942,6 +989,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -974,9 +1027,453 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "second_production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Social Construction of Technology: Structural Considerations",
+      "snippet": "Although scholarship in the social construction of technology (SCOT) has contributed much to illuminating technological development, most work using this theoretical approach is committed to an agency-centered approach. SCOT scholars have made only limited contributions to illustrating the influence of social structures. In this article, the authors argue for the importance of structural concepts to understanding technological development. They summarize the SCOT conceptual framework defined by Trevor Pinch and Wiebe Bijker and survey some of the methodological and explanatory difficulties tha",
+      "full_text": "Although scholarship in the social construction of technology (SCOT) has contributed much to illuminating technological development, most work using this theoretical approach is committed to an agency-centered approach. SCOT scholars have made only limited contributions to illustrating the influence of social structures. In this article, the authors argue for the importance of structural concepts to understanding technological development. They summarize the SCOT conceptual framework defined by Trevor Pinch and Wiebe Bijker and survey some of the methodological and explanatory difficulties that arise with their approach. Then the authors present concepts from organizational sociology and political economy that illuminate structural influences in shaping phenomena of interest to SCOT scholars. These structural concepts can be applied to the study of the design, development, and transformation of technology. The authors conclude that the limited amount of scholarship on structural factors in the social shaping of technological development presents numerous opportunities for research.",
+      "url": "https://openalex.org/W2100647802",
+      "_adapter": "openalex",
+      "authors": [
+        "Hans K. Klein",
+        "Daniel Lee Kleinman"
+      ],
+      "venue": "Science Technology & Human Values",
+      "publication_date": "2002",
+      "doi": "10.1177/016224390202700102",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "social structure",
+        "technological progress",
+        "sociology of organizations",
+        "political economy",
+        "technological change",
+        "Information Systems Theories and Implementation",
+        "Innovation, Technology, and Society",
+        "Historical Studies and Socio-cultural Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Deepfake: a social construction of technology perspective",
+      "snippet": "The advent of deepfake videos, a new form of media manipulation, took the world by storm. Malicious use of this technology for fraud, misrepresentation, and abuse created more perils than opportunities for various stakeholders. However, little is known about Generative Adversarial Networks utilized by deepfake to manipulate videos. Viewing from the social construction of technology theory, we explore the redress of the adversarial purposes of deepfake. At the moment, there are more misgivings than credence about the possible application of this technology. Our research note provides a discours",
+      "full_text": "The advent of deepfake videos, a new form of media manipulation, took the world by storm. Malicious use of this technology for fraud, misrepresentation, and abuse created more perils than opportunities for various stakeholders. However, little is known about Generative Adversarial Networks utilized by deepfake to manipulate videos. Viewing from the social construction of technology theory, we explore the redress of the adversarial purposes of deepfake. At the moment, there are more misgivings than credence about the possible application of this technology. Our research note provides a discourse on the rapid advances of deepfake and its potential impact on tourism and raises the call for research on the beneficial uses of deepfake.",
+      "url": "https://openalex.org/W3010887396",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrei O. J. Kwok",
+        "Sharon G. M. Koh"
+      ],
+      "venue": "Current Issues in Tourism",
+      "publication_date": "2020",
+      "doi": "10.1080/13683500.2020.1738357",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "deepfake videos",
+        "social construction of technology",
+        "generative adversarial networks",
+        "media manipulation",
+        "tourism",
+        "ethics of technology",
+        "Misinformation and Its Impacts",
+        "Digital Media Forensic Detection",
+        "Generative Adversarial Networks and Image Synthesis"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Construction of Technology",
+      "snippet": "Social Construction of Technology",
+      "full_text": null,
+      "url": "https://openalex.org/W1515817458",
+      "_adapter": "openalex",
+      "authors": [
+        "Wiebe E. Bijker"
+      ],
+      "venue": "Wiley eBooks",
+      "publication_date": "2009",
+      "doi": "10.1002/9781444310795.ch15",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "technology and society",
+        "technology studies",
+        "sociology of technology",
+        "Information Systems Theories and Implementation",
+        "Innovation, Technology, and Society",
+        "Education, Politics, and Culture Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reframing Social Groups, Closure, and Stabilization in the Social Construction of Technology",
+      "snippet": "This paper complicates, extends, and modifies Pinch and Bijker’s original social construction of technology, specifically their concepts of relevant social groups, closure, and stabilization, in order to gain insight into long‐term processes of how we use and understand technology. First, this paper identifies four broad categories of relevant social groups in the social construction of technology based on stake holdings and compares them according to their activities, resources, and directionality. Second, the paper discusses the distinctions between closure and stabilization of technological",
+      "full_text": "This paper complicates, extends, and modifies Pinch and Bijker’s original social construction of technology, specifically their concepts of relevant social groups, closure, and stabilization, in order to gain insight into long‐term processes of how we use and understand technology. First, this paper identifies four broad categories of relevant social groups in the social construction of technology based on stake holdings and compares them according to their activities, resources, and directionality. Second, the paper discusses the distinctions between closure and stabilization of technological artifacts, introducing temporary closure and structural flexibility as a means of understanding how different technologies can relate to each other. Third, using Rosch’s cognitive approach to categorization, the paper suggests structural flexibility as a means of operationalizing stabilization. These reconceptualizations offer researchers a broader scale with which to understand the social construction of technology.",
+      "url": "https://openalex.org/W2099677203",
+      "_adapter": "openalex",
+      "authors": [
+        "Lee Humphreys"
+      ],
+      "venue": "Social Epistemology",
+      "publication_date": "2005",
+      "doi": "10.1080/02691720500145449",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "closure",
+        "stabilization",
+        "structural flexibility",
+        "temporary closure",
+        "categorization",
+        "Rosch",
+        "technological artifacts",
+        "Information Systems Theories and Implementation",
+        "Education, Politics, and Culture Studies",
+        "Cybernetics and Technology in Society"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sociology of innovation: Social construction of technology perspective",
+      "snippet": "This theoretical paper describes the effect of social action on technological artifacts and explores how innovation may flourish or be diminished in society. Using the Social Construction of Technology (SCOT) perspective, three main elements namely, flexibility of interpretation, relevant social groups and technological frame are described and their impact on innovation is discussed. The paper proposes that in developing societies, flexibility is hardly pressed by technological frames and concrete social norms do not allow the alternative designs and the useage of artifacts. This paper propose",
+      "full_text": "This theoretical paper describes the effect of social action on technological artifacts and explores how innovation may flourish or be diminished in society. Using the Social Construction of Technology (SCOT) perspective, three main elements namely, flexibility of interpretation, relevant social groups and technological frame are described and their impact on innovation is discussed. The paper proposes that in developing societies, flexibility is hardly pressed by technological frames and concrete social norms do not allow the alternative designs and the useage of artifacts. This paper proposes that innovation might flourish in a society if technological frame change, and entrepreneurship become technological frames that can change the fixed meaning of artifacts and create a path for alternative designs and interpretations.",
+      "url": "https://openalex.org/W2798647910",
+      "_adapter": "openalex",
+      "authors": [
+        "Sara Yousefikhah"
+      ],
+      "venue": "AD-minister",
+      "publication_date": "2017",
+      "doi": "10.17230/ad-minister.30.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sociology of innovation",
+        "social construction of technology",
+        "technological artifacts",
+        "technological frames",
+        "social groups",
+        "entrepreneurship",
+        "social norms",
+        "alternative design",
+        "developing societies",
+        "Innovation, Technology, and Society",
+        "Information Systems Theories and Implementation",
+        "Innovation and Socioeconomic Development"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The social construction of technology",
+      "snippet": "Pinch asserts that there was a radical impulse that informed all the work carried out under the “constructivist” mantle, and that this radical impulse perhaps matters more than the specific labels used. The social construction of technology (SCOT) emerged directly from the earlier sociology of scientific knowledge. As part of the sociology of technology approach, it seeks to understand how technology (like sound, Pinch’s current field of research) is socially constructed or shaped. Berger and Luckmann (1966/1967) supported a “constructivist” view on science and technology. Although Pinch does ",
+      "full_text": "Pinch asserts that there was a radical impulse that informed all the work carried out under the “constructivist” mantle, and that this radical impulse perhaps matters more than the specific labels used. The social construction of technology (SCOT) emerged directly from the earlier sociology of scientific knowledge. As part of the sociology of technology approach, it seeks to understand how technology (like sound, Pinch’s current field of research) is socially constructed or shaped. Berger and Luckmann (1966/1967) supported a “constructivist” view on science and technology. Although Pinch does not follow Berger and Luckmann’s argumentation in detail, he acknowledges that it paved the way for the social construction of technology. Pinch especially highlights the inherent methodological foundation that The Social Construction of Reality provides for science and technology studies in the mundane practices of humans.",
+      "url": "https://openalex.org/W2961436142",
+      "_adapter": "openalex",
+      "authors": [
+        "Trevor Pinch"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2018",
+      "doi": "10.4324/9780429467714-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "sociology of technology",
+        "constructivism",
+        "sociology of scientific knowledge",
+        "Berger and Luckmann",
+        "The Social Construction of Reality",
+        "sound",
+        "Education, Politics, and Culture Studies",
+        "Information Systems Theories and Implementation",
+        "Cybernetics and Technology in Society"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The social construction of technology: a review",
+      "snippet": "The social construction of technology: a review",
+      "full_text": null,
+      "url": "https://openalex.org/W4232204124",
+      "_adapter": "openalex",
+      "authors": [],
+      "venue": "Routledge eBooks",
+      "publication_date": "2012",
+      "doi": "10.4324/9780203059463-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "technology and society",
+        "sociology of technology",
+        "technological change",
+        "Information Systems Theories and Implementation",
+        "Innovation, Technology, and Society",
+        "Education, Politics, and Culture Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Social Construction of Technology",
+      "snippet": "This chapter examines the social construction of technology (SCOT) perspective. This perspective examines how people shape technology use toward their own ends, and why deterministic models of media use fail to account for how people actually use technology. This chapter contrasts a relational approach from competing perspectives, especially technology-centered ones. Technological determinism and media domestication are examined. The SCOT perspective is brought into dialogue with constructivist theories of personal relationships and with dialectical and ironic perspectives on media’s influence",
+      "full_text": "This chapter examines the social construction of technology (SCOT) perspective. This perspective examines how people shape technology use toward their own ends, and why deterministic models of media use fail to account for how people actually use technology. This chapter contrasts a relational approach from competing perspectives, especially technology-centered ones. Technological determinism and media domestication are examined. The SCOT perspective is brought into dialogue with constructivist theories of personal relationships and with dialectical and ironic perspectives on media’s influence on relationships. Three social factors influencing the use of technology are explored: norms of technology use, using technology to access important others, and make-do or seemfulness.",
+      "url": "https://openalex.org/W3162064834",
+      "_adapter": "openalex",
+      "authors": [
+        "Jeffrey A. Hall"
+      ],
+      "venue": "Cambridge University Press eBooks",
+      "publication_date": "2020",
+      "doi": "10.1017/9781108629935.003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "technological determinism",
+        "media use",
+        "interpersonal relationships",
+        "constructivism",
+        "dialectical perspective",
+        "irony",
+        "Media and Digital Communication",
+        "Cybernetics and Technology in Society",
+        "Information Systems Theories and Implementation"
+      ],
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Construction of Technology",
+      "snippet": "<p>The chapter focuses on the Social Construction of Technology approach (SCOT) by Trevor Pinch and Wiebe Bijker, introducing the reader to its initial formulation (1984), and to the subsequent extensions – and sometimes reformulations – elaborated in more than 30 year of empirical research. It first clarifies how the Empirical Programme of Relativism, elaborated by the Bath School to address the social construction of scientific facts, was adapted to technological artifacts. In particular the concepts of relevant social groups, interpretative flexibility, closure or stabilization are in-depth",
+      "full_text": "<p>The chapter focuses on the Social Construction of Technology approach (SCOT) by Trevor Pinch and Wiebe Bijker, introducing the reader to its initial formulation (1984), and to the subsequent extensions – and sometimes reformulations – elaborated in more than 30 year of empirical research. It first clarifies how the Empirical Programme of Relativism, elaborated by the Bath School to address the social construction of scientific facts, was adapted to technological artifacts. In particular the concepts of relevant social groups, interpretative flexibility, closure or stabilization are in-depth discussed. Regarding relevant social groups, the chapter dedicates a peculiar attention to users, sellers and testers, all understudied in the original formulation of SCOT. The chapter then clarifies SCOT’s take on materiality, and discusses its main differences with the idea of nonhuman agency proposed by Actor-Network Theory (ANT). Finally, it goes back to the Golem Trilogy to discuss with the author the specific take on politics implied by SCOT.</p>",
+      "url": "https://doi.org/10.7551/mitpress/9780262035279.003.0003",
+      "_adapter": "crossref",
+      "authors": [
+        "Simone Tosoni",
+        "Trevor Pinch"
+      ],
+      "venue": "Entanglements",
+      "publication_date": "2016",
+      "doi": "10.7551/mitpress/9780262035279.003.0003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Social Construction of Technology",
+      "snippet": "The Social Construction of Technology",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-0-230-34395-5_6",
+      "_adapter": "crossref",
+      "authors": [
+        "Steve Matthewman"
+      ],
+      "venue": "Technology and Social Theory",
+      "publication_date": "2011",
+      "doi": "10.1007/978-0-230-34395-5_6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Construction of Technology",
+      "snippet": "Social Construction of Technology",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781412975704.n99",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Green Technology: An A-to-Z Guide",
+      "publication_date": "2011",
+      "doi": "10.4135/9781412975704.n99",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Construction Of Social Media Technology In Community In Indonesia",
+      "snippet": "<p>Technology has become a necessity for human life. With its rapid development, technology has a real influence and impact on all aspects of social life. Technology is here to simplify all human affairs in carrying out daily life. One of the technological developments is the existence of social media. Now social media has become a necessity in all circles, especially people in Indonesia. Whether it is used for communication, entertainment media, trade media, and other information media. This study intends to find out about the social construction of social media technology that occurs in peop",
+      "full_text": "<p>Technology has become a necessity for human life. With its rapid development, technology has a real influence and impact on all aspects of social life. Technology is here to simplify all human affairs in carrying out daily life. One of the technological developments is the existence of social media. Now social media has become a necessity in all circles, especially people in Indonesia. Whether it is used for communication, entertainment media, trade media, and other information media. This study intends to find out about the social construction of social media technology that occurs in people in Indonesia and the positive and negative impacts that result from the use of social media. The Social construction of technology is a situation where humans need technology based on their social needs. This means that humans and technology are interdependent. Humans need technology and create technology to facilitate humans in all aspects of life. This research uses descriptive qualitative research with phenomenological methods and literature study. The results show that social media is very important and so influential in people's lives.</p>",
+      "url": "https://doi.org/10.31219/osf.io/g2nsa",
+      "_adapter": "crossref",
+      "authors": [
+        "Ade Irma Noviani"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.31219/osf.io/g2nsa",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Social construction of technology",
+      "snippet": "Social construction of technology",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781317353836-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Mary Manjikian"
+      ],
+      "venue": "Technology and World Politics",
+      "publication_date": "2017",
+      "doi": "10.4324/9781317353836-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "second_production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
       "label_source": "model"
     }
   ],
@@ -994,6 +1491,18 @@
       ]
     },
     "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "second_production": {
       "production": [
         "openalex",
         "crossref",
@@ -1136,6 +1645,12 @@
       "crossref": 2428.0,
       "socarxiv": 374.6,
       "arxiv": 512.0
+    },
+    "second_production": {
+      "openalex": 1017.5,
+      "crossref": 6835.6,
+      "socarxiv": 380.6,
+      "arxiv": 606.9
     }
   },
   "topic": {
@@ -1150,5 +1665,18 @@
       "construction"
     ],
     "captured_at": "2026-12-08T06:44:46Z"
+  },
+  "second_production": {
+    "query": "social construction of technology",
+    "head": "social construction of technology",
+    "source": "acronym",
+    "facet": [],
+    "long_forms": {
+      "SCOT": "social construction of technology"
+    },
+    "term": null,
+    "candidates": [],
+    "first_pool": "production",
+    "captured_at": "2026-12-09T07:32:52Z"
   }
 }

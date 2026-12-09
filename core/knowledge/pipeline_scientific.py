@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import logging
 import re
 import time
 from typing import Any
@@ -54,6 +55,8 @@ from core.knowledge.retrieval_profiles import (
     scientific_cache_enabled,
 )
 from core.knowledge.types import EvidenceBundle, RetrievalContext, SERVICE_SCIENTIFIC_EVIDENCE
+
+logger = logging.getLogger(__name__)
 
 
 def _normalize_title(title: str) -> str:
@@ -193,8 +196,9 @@ def _rank_candidates_gated(
     if result is None:
         return _legacy(rerank.SKIP_ERROR)
     diag["model"] = result.model_id
+    scores = _with_topic_scores(q, rows, to_score, result, cap=cap, keep=thresholds.keep, diag=diag)
 
-    for row, score in zip(to_score, result.scores):
+    for row, score in zip(to_score, scores):
         row["_token_relevance"] = row.get("_scientific_relevance")
         row["_rerank_score"] = round(float(score), 4)
         # Plan S10: the coverage note counts rows that directly address the question.
@@ -202,7 +206,7 @@ def _rank_candidates_gated(
         # One meaning everywhere (MMR, bundle, UI): p(relevant).
         row["_scientific_relevance"] = relevance_probability(score)
 
-    pool_result = assess_sufficiency(result.scores, thresholds)
+    pool_result = assess_sufficiency(scores, thresholds)
     kept_idx = set(pool_result.kept_indices)
     survivors = [to_score[i] for i in pool_result.kept_indices]
     dropped = sorted(
@@ -216,11 +220,11 @@ def _rank_candidates_gated(
         mmr_select_rows(survivors, max_results=max_results, normalize=False)
     )
     final = _final_sufficiency(selected, pool_result, thresholds)
-    ranked_scores = sorted((float(s) for s in result.scores), reverse=True)
+    ranked_scores = sorted((float(s) for s in scores), reverse=True)
     diag.update(
         {
             "latency_ms": round(result.latency_ms, 1),
-            "scored": len(result.scores),
+            "scored": len(scores),
             "unscored": len(unscored),
             "text_chars": result.text_chars,
             "top_scores": [round(s, 3) for s in ranked_scores[:5]],
@@ -238,6 +242,54 @@ def _rank_candidates_gated(
         dropped=dropped,
         rerank_diag=diag,
     )
+
+
+def _with_topic_scores(
+    question: str,
+    rows: list[dict[str, Any]],
+    to_score: list[dict[str, Any]],
+    result: Any,
+    *,
+    cap: int,
+    keep: float,
+    diag: dict[str, Any],
+) -> tuple[float, ...]:
+    """Plan S52 (D131, D133): each row's score is the higher of the whole question's
+    and the topic's, behind the guard (``ranking.topic_gate``).
+
+    The topic is scored with the model the question chose, and only English
+    questions scored by MiniLM-L-6 get one (S52 measured English questions; a
+    Danish question MiniLM-L-6 scores while the multilingual model is missing,
+    D88, keeps today's gate). Without a topic, or when scoring it fails, the
+    scores are the whole question's, as before S52.
+    """
+    from core.knowledge.ranking import rerank
+    from core.knowledge.ranking.topic_gate import combine_scores, topic_wording
+
+    scores = tuple(float(s) for s in result.scores)
+    if result.model != rerank.MODEL_ENGLISH or rerank.needs_multilingual(question):
+        return scores
+    try:
+        wording = topic_wording(question, rows)
+    except Exception:
+        logger.debug("Topic wording failed; the gate scores the whole question only", exc_info=True)
+        return scores
+    if wording is None or not wording.wording.strip():
+        return scores
+    topic = rerank.rerank_rows(
+        wording.wording, to_score, max_rows=cap, calibration=rerank.CALIBRATION_SCIENTIFIC, model=result.model
+    )
+    if topic is None or len(topic.scores) != len(scores):
+        diag["topic_gate"] = {**wording.diag(), "skipped": rerank.SKIP_ERROR}
+        return scores
+    combined = combine_scores(to_score, scores, topic.scores, wording, keep=keep)
+    diag["topic_gate"] = {
+        **wording.diag(),
+        "latency_ms": round(topic.latency_ms, 1),
+        "passed_by_topic": combined.passed_by_topic,
+        "guarded": combined.guarded,
+    }
+    return combined.scores
 
 
 def _final_sufficiency(
