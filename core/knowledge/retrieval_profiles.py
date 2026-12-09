@@ -117,7 +117,7 @@ _PROFILES: dict[str, RetrievalProfileSpec] = {
     PROFILE_EVIDENCE_FIRST: RetrievalProfileSpec(
         id=PROFILE_EVIDENCE_FIRST,
         label="Evidence-first",
-        short_description="Favors well-cited sources when ranking; web stays snippet-first.",
+        short_description="Waits a little longer for scholarly sources; on web, search snippets only.",
         budget=RetrievalBudget(max_results=3, max_adapter_calls=4, max_latency_ms=10000),
         max_parallel_adapters=3,
         cache_policy="default",
