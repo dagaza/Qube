@@ -7,6 +7,7 @@ import os
 import threading
 import time
 from collections.abc import Callable
+from contextvars import ContextVar
 from pathlib import Path
 
 import requests
@@ -14,8 +15,10 @@ from huggingface_hub import hf_hub_url
 
 from core.app_settings import get_llm_models_dir
 from core.auxiliary_cognition import get_cognition_models_dir
+from core.bootstrap_download_progress import BootstrapDownloadProgress, OverallProgressCallback
 from core.bootstrap_manifest import (
     BOOTSTRAP_MODELS,
+    SEARCH_RERANKER_SIZE_BYTES,
     BootstrapModelId,
     format_byte_size,
     total_selected_bytes,
@@ -33,6 +36,15 @@ logger = logging.getLogger("Qube.Bootstrap.Download")
 
 DownloadProgressCallback = Callable[[str, str, int, str], None]
 # step_label, filename, percent, source_display
+
+# The run-wide byte counter while ``download_bootstrap_models`` fetches one model.
+# Set per model around its download, so the streaming helpers below count every
+# file of that model, however deep the call that fetches it (search presets,
+# reranker, Whisper weights). Unset outside a run: Settings downloads count nothing.
+_byte_meter: ContextVar[BootstrapDownloadProgress | None] = ContextVar(
+    "qube_bootstrap_byte_meter",
+    default=None,
+)
 
 # Simulated throughput for first-run / mock splash downloads (~640 Mbps, 80 MiB/s).
 # Keeps progress visible while avoiding multi-minute waits for multi-GB selections.
@@ -136,8 +148,13 @@ def simulate_bootstrap_downloads(
     *,
     bandwidth_bytes_per_sec: float = _MOCK_GOOD_BANDWIDTH_BYTES_PER_SEC,
     speed_multiplier: float | None = None,
+    on_overall: OverallProgressCallback | None = None,
 ) -> list[str]:
-    """Simulate sequential download progress without writing files."""
+    """Simulate sequential download progress without writing files.
+
+    ``on_overall`` gets the run's size-weighted fraction, as for real downloads;
+    every selected model counts at its catalogue size.
+    """
     multiplier = (
         mock_download_speed_multiplier() if speed_multiplier is None else max(0.1, speed_multiplier)
     )
@@ -155,6 +172,10 @@ def simulate_bootstrap_downloads(
         multiplier,
     )
 
+    overall = BootstrapDownloadProgress(
+        {mid: BOOTSTRAP_MODELS[mid].size_bytes for mid in ordered},
+        on_overall,
+    )
     for model_id in ordered:
         spec = BOOTSTRAP_MODELS[model_id]
         step_label = f"Downloading {spec.label}"
@@ -162,6 +183,9 @@ def simulate_bootstrap_downloads(
         size = spec.size_bytes
         duration = max(_MOCK_MIN_MODEL_SEC, size / effective_bps) if size > 0 else _MOCK_MIN_MODEL_SEC
         elapsed = 0.0
+        sent = 0
+        overall.begin_model(model_id)
+        overall.file_started(size)
         on_progress(step_label, filename, 0, spec.source_display)
         while elapsed < duration:
             pct = min(99, int(elapsed / duration * 100))
@@ -169,7 +193,11 @@ def simulate_bootstrap_downloads(
             sleep_time = min(_MOCK_TICK_SEC, duration - elapsed)
             time.sleep(sleep_time)
             elapsed += sleep_time
+            now_sent = int(size * min(1.0, elapsed / duration))
+            overall.add_bytes(now_sent - sent)
+            sent = now_sent
         on_progress(step_label, filename, 100, spec.source_display)
+        overall.finish_model(model_id)
 
     return []
 
@@ -210,6 +238,24 @@ def selected_models_needing_download(
     ):
         out.add(BootstrapModelId.SEARCH_PRESET_BALANCED)
     return out
+
+
+def estimated_download_bytes(model_id: BootstrapModelId) -> int:
+    """Bytes ``download_bootstrap_models`` will fetch for ``model_id``, by catalogue size.
+
+    0 when the model is on disk. Balanced search counts its embedding preset and its
+    reranker apart, as either can be missing on its own.
+    """
+    spec = BOOTSTRAP_MODELS.get(model_id)
+    if spec is None:
+        return 0
+    if model_id == BootstrapModelId.SEARCH_PRESET_BALANCED:
+        from core.bootstrap_search_models import balanced_search_preset_present
+
+        reranker = SEARCH_RERANKER_SIZE_BYTES if search_reranker_missing() else 0
+        preset = 0 if balanced_search_preset_present() else spec.size_bytes - SEARCH_RERANKER_SIZE_BYTES
+        return preset + reranker
+    return 0 if model_is_present(model_id) else spec.size_bytes
 
 
 def model_is_present(model_id: BootstrapModelId) -> bool:
@@ -270,6 +316,7 @@ def _download_url_streaming(
 
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
     on_progress(step_label, filename, 0, source_display)
+    meter = _byte_meter.get()
     with requests.get(
         url,
         stream=True,
@@ -277,6 +324,8 @@ def _download_url_streaming(
     ) as resp:
         resp.raise_for_status()
         total = int(resp.headers.get("content-length") or 0)
+        if meter is not None:
+            meter.file_started(total)
         done = 0
         with open(tmp_path, "wb") as handle:
             for chunk in resp.iter_content(chunk_size=1024 * 1024):
@@ -284,6 +333,8 @@ def _download_url_streaming(
                     continue
                 handle.write(chunk)
                 done += len(chunk)
+                if meter is not None:
+                    meter.add_bytes(len(chunk))
                 if total > 0:
                     pct = int(done * 100 / total)
                 else:
@@ -328,10 +379,13 @@ def _download_hf_hub_file(
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
     url = hf_hub_url(repo_id=repo, filename=fname, repo_type="model", revision=revision)
     on_progress(step_label, display_name, 0, source_display)
+    meter = _byte_meter.get()
 
     with requests.get(url, stream=True, timeout=(30, 300)) as resp:
         resp.raise_for_status()
         total = int(resp.headers.get("content-length") or 0)
+        if meter is not None:
+            meter.file_started(total)
         done = 0
         with open(tmp_path, "wb") as handle:
             for chunk in resp.iter_content(chunk_size=1024 * 1024 * 4):
@@ -339,6 +393,8 @@ def _download_hf_hub_file(
                     continue
                 handle.write(chunk)
                 done += len(chunk)
+                if meter is not None:
+                    meter.add_bytes(len(chunk))
                 if total > 0:
                     pct = int(done * 100 / total)
                 else:
@@ -634,10 +690,21 @@ def multilingual_reranker_downloading() -> bool:
 def download_bootstrap_models(
     selected: set[BootstrapModelId],
     on_progress: DownloadProgressCallback,
+    *,
+    on_overall: OverallProgressCallback | None = None,
 ) -> list[str]:
-    """Download missing assets for ``selected``. Returns human-readable errors."""
+    """Download missing assets for ``selected``. Returns human-readable errors.
+
+    ``on_progress`` reports each file. ``on_overall`` gets the whole run's fraction
+    (0.0–1.0): bytes received, with each model weighted by what it still had to
+    fetch when the run started (``estimated_download_bytes``). It only goes up.
+    """
     errors: list[str] = []
     ordered = [mid for mid in BootstrapModelId if mid in selected]
+    overall = BootstrapDownloadProgress(
+        {mid: estimated_download_bytes(mid) for mid in ordered} if on_overall is not None else {},
+        on_overall,
+    )
 
     for model_id in ordered:
         spec = BOOTSTRAP_MODELS[model_id]
@@ -645,6 +712,8 @@ def download_bootstrap_models(
         from core.bootstrap_trace import record_bootstrap_trace
 
         record_bootstrap_trace("download_model_start", model_id=model_id.value, label=spec.label)
+        overall.begin_model(model_id)
+        meter_token = _byte_meter.set(overall)
         try:
             if model_id == BootstrapModelId.WHISPER_SMALL:
                 _download_whisper(on_progress, spec)
@@ -687,6 +756,9 @@ def download_bootstrap_models(
                 error=str(exc),
             )
             errors.append(f"{spec.label}: {exc}")
+        finally:
+            _byte_meter.reset(meter_token)
+            overall.finish_model(model_id)
 
     return errors
 

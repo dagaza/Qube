@@ -72,11 +72,17 @@ _BOOTSTRAP_FALLBACK_MS = _FADE_IN_MS + 200
 _EMBEDDER_POLL_MS = 40
 _EMBEDDER_LOAD_TIMEOUT_SEC = 180.0
 _SPINNER_INTERVAL_MS = 16
+# Main bar stages when nothing has to be downloaded: the model check ends at 10 %,
+# the search model load at 22 %, then the boot phases below take it to 100 %.
 _DOWNLOAD_DONE_PERCENT = 10
 _EMBEDDER_DONE_PERCENT = 22
 # Step indices 1–7 in SPLASH_STEP_LABELS; percent jumps at each phase start.
 _PHASE_STEPS = (1, 2, 3, 4, 5, 6, 7)
 _PHASE_PERCENTS = (22, 38, 52, 70, 82, 92, 100)
+# When models have to be downloaded, they fill this much of the bar, by size, and
+# the stages above (from _DOWNLOAD_DONE_PERCENT on) share the rest: downloads take
+# minutes, the rest of startup seconds.
+_DOWNLOAD_SHARE_PERCENT = 80
 _SPLASH_CHROME_MARGIN = 8
 _SPLASH_CHROME_BTN_GAP = 6
 _SPLASH_MINIMIZE_BTN_SIZE = 28
@@ -179,6 +185,7 @@ class _DownloadProgressBridge(QObject):
     """Thread-safe bridge for download progress callbacks from worker threads."""
 
     progress = pyqtSignal(str, str, int, str, str)
+    overall = pyqtSignal(float)
 
     def publish(
         self,
@@ -189,6 +196,9 @@ class _DownloadProgressBridge(QObject):
         detail: str,
     ) -> None:
         self.progress.emit(step_label, filename, percent, source_display, detail)
+
+    def publish_overall(self, fraction: float) -> None:
+        self.overall.emit(fraction)
 
 
 class _StartupSplashShell(QWidget):
@@ -378,21 +388,45 @@ class StartupSplashController(QObject):
         self._spinner_timer.setTimerType(Qt.TimerType.PreciseTimer)
         self._spinner_timer.timeout.connect(self._advance_spinner)
 
+        # Main bar: only moves forward (see _set_progress). _download_share is set
+        # once, when the first model check finds models to download (or none).
+        self._progress_percent = 0
+        self._download_share: int | None = None
+
         self._download_progress_bridge = _DownloadProgressBridge(self)
         self._download_progress_bridge.progress.connect(self._apply_download_progress)
+        self._download_progress_bridge.overall.connect(self._apply_download_overall)
 
     def _apply_download_progress(
         self,
         _step_label: str,
         _filename: str,
-        percent: int,
+        _percent: int,
         _source_display: str,
         detail: str,
     ) -> None:
         self._set_logo_rotating(True)
         self._view.set_download_detail(detail)
-        overall = int(percent * _DOWNLOAD_DONE_PERCENT / 100)
-        self._view.set_progress_percent(overall)
+
+    def _apply_download_overall(self, fraction: float) -> None:
+        share = self._download_share or 0
+        if share > 0:
+            self._set_progress(int(fraction * share))
+
+    def _stage_percent(self, percent: int) -> int:
+        """Place a startup stage's percent on the bar, after the downloads' share."""
+        share = self._download_share or 0
+        if share <= 0:
+            return percent
+        span = 100 - _DOWNLOAD_DONE_PERCENT
+        past_downloads = max(0, percent - _DOWNLOAD_DONE_PERCENT)
+        return share + round(past_downloads * (100 - share) / span)
+
+    def _set_progress(self, percent: int) -> None:
+        """Move the main bar forward. It never goes back: a repair download that
+        starts over holds it where it is, and the detail line says what is happening."""
+        self._progress_percent = max(self._progress_percent, max(0, min(100, int(percent))))
+        self._view.set_progress_percent(self._progress_percent)
 
     @property
     def _view(self) -> QubeSplashCard | QubeFirstRunSplitSplash:
@@ -557,7 +591,7 @@ class StartupSplashController(QObject):
             if step_index > 0:
                 view.complete_step(step_index - 1)
             view.set_active_step(step_index)
-            view.set_progress_percent(percent)
+            self._set_progress(self._stage_percent(percent))
             if self._split is not None and percent > 0:
                 self._set_logo_rotating(True)
         finally:
@@ -696,11 +730,12 @@ class StartupSplashController(QObject):
             return
         self._bootstrap_running = True
         self._set_logo_rotating(True)
-        self._view.set_progress_percent(0)
         if self._mock_downloads:
             pending = set(self._selected_models)
         else:
             pending = self._models_needing_download()
+        if self._download_share is None:
+            self._download_share = _DOWNLOAD_SHARE_PERCENT if pending else 0
         from core.bootstrap_trace import record_startup_progress
 
         pending_ids = sorted(mid.value for mid in pending)
@@ -741,11 +776,13 @@ class StartupSplashController(QObject):
                 errors = simulate_bootstrap_downloads(
                     self._selected_models,
                     on_progress=self._emit_download_progress,
+                    on_overall=self._emit_download_overall,
                 )
             else:
                 errors = download_bootstrap_models(
                     self._selected_models,
                     on_progress=self._emit_download_progress,
+                    on_overall=self._emit_download_overall,
                 )
             if errors:
                 self._download_outcome = (False, errors)
@@ -766,7 +803,7 @@ class StartupSplashController(QObject):
         size_label = ""
         for mid in self._selected_models:
             spec = BOOTSTRAP_MODELS.get(mid)
-            if spec and filename in {spec.hf_filename, spec.label, "Whisper Small"}:
+            if spec and filename in {spec.hf_filename, spec.label}:
                 from core.bootstrap_manifest import format_byte_size
 
                 size_label = format_byte_size(spec.size_bytes)
@@ -779,6 +816,11 @@ class StartupSplashController(QObject):
             source_display,
             detail,
         )
+
+    def _emit_download_overall(self, fraction: float) -> None:
+        if self._exit_requested:
+            return
+        self._download_progress_bridge.publish_overall(fraction)
 
     @staticmethod
     def _load_embedder_worker() -> object | None:
@@ -862,7 +904,7 @@ class StartupSplashController(QObject):
         if not self._splash_should_load_embedder():
             record_startup_progress("embedder_skip")
             self._view.set_download_detail("Skipping search model load (not selected).")
-            self._view.set_progress_percent(_DOWNLOAD_DONE_PERCENT)
+            self._set_progress(self._stage_percent(_DOWNLOAD_DONE_PERCENT))
             QTimer.singleShot(0, lambda: self._finish_bootstrap(None))
             return
         if self._block_embedder_until_search_preset_ready():
@@ -873,7 +915,7 @@ class StartupSplashController(QObject):
         )
         self._set_logo_rotating(True)
         self._view.set_download_detail("Preparing search models (Balanced)…")
-        self._view.set_progress_percent(_DOWNLOAD_DONE_PERCENT)
+        self._set_progress(self._stage_percent(_DOWNLOAD_DONE_PERCENT))
         self._embedder_outcome = None
         self._embedder_started_mono = time.monotonic()
         self._embedder_thread = threading.Thread(
@@ -928,7 +970,7 @@ class StartupSplashController(QObject):
                     self._view.set_download_detail(
                         f"Download failed — continuing with available models.\n{payload}"
                     )
-            self._view.set_progress_percent(_DOWNLOAD_DONE_PERCENT)
+            self._set_progress(self._stage_percent(_DOWNLOAD_DONE_PERCENT))
             from core.bootstrap_trace import record_startup_progress
 
             record_startup_progress(
@@ -1008,7 +1050,7 @@ class StartupSplashController(QObject):
             return
         self._view.complete_step(0)
         self._view.set_download_detail("")
-        self._view.set_progress_percent(_EMBEDDER_DONE_PERCENT)
+        self._set_progress(self._stage_percent(_EMBEDDER_DONE_PERCENT))
         app = QApplication.instance()
         if app is not None:
             app.processEvents()
@@ -1067,7 +1109,7 @@ class StartupSplashController(QObject):
         self._bootstrap_running = False
         self._bootstrap_result = qube
         self._view.complete_step(7)
-        self._view.set_progress_percent(100)
+        self._set_progress(100)
         logger.info("Splash bootstrap finished.")
         self._schedule_dismiss()
 

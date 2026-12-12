@@ -65,6 +65,10 @@ class BootstrapModelSpec:
 _MB = 1024 * 1024
 _GB = 1024 * _MB
 
+# The cross-encoder relevance reranker's part of Balanced search's size (S3, D1).
+# On its own it is what an install that has the embedding preset still fetches.
+SEARCH_RERANKER_SIZE_BYTES = 87 * _MB
+
 BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
     BootstrapModelId.SIDECAR_QWEN17: BootstrapModelSpec(
         model_id=BootstrapModelId.SIDECAR_QWEN17,
@@ -126,7 +130,7 @@ BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
         model_id=BootstrapModelId.SEARCH_PRESET_BALANCED,
         label="Balanced search",
         # 130 MB embedding preset + ~87 MB cross-encoder relevance reranker (S3, D1).
-        size_bytes=217 * _MB,
+        size_bytes=130 * _MB + SEARCH_RERANKER_SIZE_BYTES,
         description_recommended=(
             "Default search quality for library uploads, memory retrieval and "
             "source relevance ranking (Required)"
