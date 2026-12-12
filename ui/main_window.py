@@ -4932,6 +4932,11 @@ class MainWindow(QMainWindow):
                 # Mic gate closed — STT/LLM may still be running; do not tear down the turn UI.
                 if msg_upper != "VOICE CAPTURE IDLE" or not (voice_turn_active or llm_in_progress):
                     conv.on_turn_complete_idle()
+                elif voice_capture_active:
+                    # The worker says "Working..." when it hands speech to STT, so this
+                    # capture closed with none (no speech, a cancel, the time limit): end
+                    # it. A reply in progress keeps its own Stop.
+                    conv.on_voice_capture_ended()
             elif new_state == "listening":
                 conv.on_voice_capture_started()
             elif _is_assistant_working_message(msg_upper) and (
