@@ -1,26 +1,27 @@
 """Think fixes in the chat view: the collapsed reasoning block and its routing."""
 from __future__ import annotations
 
-import os
 import unittest
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+from PyQt6.QtWidgets import QApplication
 
-from PyQt6.QtWidgets import QApplication  # noqa: E402
-
-from ui.views.conversations_view import (  # noqa: E402
+from ui.views.conversations_view import (
     AgentMessageContainer,
     AgentMessageLabel,
     ConversationsView,
     ReasoningBlock,
 )
 
-_APP = QApplication.instance() or QApplication([])
-
 
 class TestReasoningBlock(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        # Made here, not at import: an app made while pytest collects comes
+        # before conftest's QubeApplication and stays for the whole run.
+        cls._app = QApplication.instance() or QApplication([])
+
     def test_collapsed_while_streaming_then_titled(self) -> None:
         block = ReasoningBlock()
         self.assertTrue(block.title().startswith("Thinking…"))
