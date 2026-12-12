@@ -187,8 +187,13 @@ class DeepResearchWorker(QThread):
         max_tokens: int,
         should_stop=None,
         on_progress=None,
+        think: bool = False,
     ) -> HelperCallResult:
-        """The synthesis call: waits for as long as the model makes progress (S62, D148)."""
+        """The synthesis call: waits for as long as the model makes progress (S62, D148).
+
+        ``think`` (S63, D149): the user had Think on as the request started, so the call may
+        reason; the result carries the reasoning, or why there was none.
+        """
         llm = self._synthesis_llm
         if llm is None or not hasattr(llm, "generate"):
             return HelperCallResult("", STATUS_FAILED)
@@ -203,10 +208,19 @@ class DeepResearchWorker(QThread):
         try:
             if hasattr(llm, "generate_with_progress"):
                 res = llm.generate_with_progress(
-                    **kw, should_stop=should_stop, on_progress=on_progress
+                    **kw,
+                    should_stop=should_stop,
+                    on_progress=on_progress,
+                    **({"think": True} if think else {}),
                 )
+                reasoning = getattr(res, "reasoning", None)
                 return HelperCallResult(
-                    str(res.text or "").strip(), res.status, res.seconds, res.tokens
+                    str(res.text or "").strip(),
+                    res.status,
+                    res.seconds,
+                    res.tokens,
+                    reasoning=dict(reasoning) if isinstance(reasoning, dict) else None,
+                    reasoning_skipped=str(getattr(res, "reasoning_skipped", "") or ""),
                 )
             text = str(llm.generate(**kw) or "").strip()
             return HelperCallResult(text, "ok" if text else STATUS_EMPTY)
@@ -223,6 +237,8 @@ class DeepResearchWorker(QThread):
                 message = (
                     f"Writing the findings · {format_elapsed(p.elapsed_s)} · {p.words} words"
                 )
+            elif p.phase in ("thinking", "rereading"):
+                message = f"Thinking about the sources · {format_elapsed(p.elapsed_s)}"
             else:
                 message = "Reading the sources…"
             now = time.monotonic()
@@ -244,7 +260,7 @@ class DeepResearchWorker(QThread):
         request_id: str,
         session_id: str,
         profile_spec,
-    ) -> tuple[str, list[dict], dict[str, Any], dict[str, Any]]:
+    ) -> tuple[str, list[dict], dict[str, Any], dict[str, Any], Any, dict | None]:
         if self._is_cancelled(request_id):
             raise DeepResearchCancelled()
 
@@ -257,6 +273,9 @@ class DeepResearchWorker(QThread):
         )
 
         generate_fn = None
+        # S63 (D149): the Think setting the user had as the request started.
+        think = bool(payload.get("think"))
+        last_call: dict[str, HelperCallResult] = {}
         if bundle and bundle.sources and self._synthesis_llm is not None:
             self._emit_progress(
                 DeepResearchProgress(
@@ -269,13 +288,16 @@ class DeepResearchWorker(QThread):
             on_progress = self._synthesis_progress_cb(request_id)
 
             def generate_fn(system: str, user: str) -> HelperCallResult:
-                return self._synthesis_generate(
+                res = self._synthesis_generate(
                     system=system,
                     user=user,
                     max_tokens=max_tokens,
                     should_stop=lambda: self._is_cancelled(request_id),
                     on_progress=on_progress,
+                    think=think,
                 )
+                last_call["result"] = res
+                return res
 
         synthesis = synthesize_deep_research_findings(
             result.query,
@@ -299,13 +321,15 @@ class DeepResearchWorker(QThread):
         diagnostics = dict(result.diagnostics)
         diagnostics["synthesis_applied"] = synthesis.synthesized
         diagnostics["synthesis_status"] = synthesis.status
+        reasoning = _synthesis_reasoning(last_call.get("result"), think=think)
+        diagnostics["synthesis_reasoning"] = reasoning["summary"]
         transparency = build_evidence_transparency(
             bundle,
             diagnostics=diagnostics,
             sub_queries=result.sub_queries,
         )
         bundle_dict = bundle_to_dict(bundle) if bundle is not None else None
-        return report, sources, diagnostics, transparency, bundle_dict
+        return report, sources, diagnostics, transparency, bundle_dict, reasoning["saved"]
 
     def run(self) -> None:
         while self.is_running:
@@ -366,7 +390,7 @@ class DeepResearchWorker(QThread):
                     profile_id=str(profile_id) if profile_id else None,
                     force_thorough=force_thorough,
                 )
-                report, sources, diagnostics, transparency, bundle_dict = self._finalize_report(
+                report, sources, diagnostics, transparency, bundle_dict, reasoning = self._finalize_report(
                     result,
                     payload,
                     request_id=request_id,
@@ -381,6 +405,7 @@ class DeepResearchWorker(QThread):
                 finished["bundle_dict"] = bundle_dict
                 finished["synthesis_applied"] = diagnostics.get("synthesis_applied", False)
                 finished["synthesis_status"] = diagnostics.get("synthesis_status", "")
+                finished["synthesis_reasoning"] = reasoning
                 finished["deep_research_profile"] = profile_spec.id
                 finished["deep_research_profile_downgraded"] = resolved_profile.downgraded
                 self.finished.emit(finished)
@@ -435,3 +460,26 @@ class DeepResearchWorker(QThread):
             "sources": sources,
             "synthesis_applied": False,
         }
+
+
+def _synthesis_reasoning(res: HelperCallResult | None, *, think: bool) -> dict[str, Any]:
+    """The synthesis's reasoning for the report (S63, D149).
+
+    ``saved`` is the block shown folded above the report and saved with it (text, seconds,
+    tokens, cut_short), only when the findings came with it. ``summary`` is for the
+    diagnostics, without the text: how the reasoning ended, or why there was none.
+    """
+    if not think:
+        return {"saved": None, "summary": {"skipped": "think_off"}}
+    if res is None:
+        return {"saved": None, "summary": {"skipped": "no_call"}}
+    reasoning = res.reasoning if isinstance(res.reasoning, dict) else None
+    if reasoning and str(reasoning.get("text") or "").strip():
+        summary = {
+            "tokens": int(reasoning.get("tokens") or 0),
+            "seconds": float(reasoning.get("seconds") or 0.0),
+            "cut_short": str(reasoning.get("cut_short") or ""),
+        }
+        saved = dict(reasoning) if res.status in ("ok", "cut_off") and res.text.strip() else None
+        return {"saved": saved, "summary": summary}
+    return {"saved": None, "summary": {"skipped": res.reasoning_skipped or "none"}}

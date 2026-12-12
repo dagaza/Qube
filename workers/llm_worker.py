@@ -2267,6 +2267,7 @@ class LLMWorker(QThread):
         on_progress=None,
         stall_after_s: float | None = None,
         quiet_phase_s: float | None = None,
+        think: bool = False,
     ):
         """Like ``generate``, but wait for as long as the job makes progress (S62, D148).
 
@@ -2275,6 +2276,10 @@ class LLMWorker(QThread):
         quiet phase past its allowance, or ``should_stop()``, ends the wait and cancels the job.
         Returns a ``HelperCallResult`` (text, status, seconds, tokens). Deep research's synthesis
         uses it; every other helper keeps ``generate``.
+
+        ``think`` (S63, D149): the user had Think on as the request started. On the internal
+        engine the job reasons when the model can and the context holds the budget; the result
+        carries the reasoning, or why there was none. An external engine never gets Qube's Think.
         """
         from core import helper_progress_wait as hpw
 
@@ -2307,6 +2312,7 @@ class LLMWorker(QThread):
                     debug_caller=debug_caller,
                     progress=progress,
                     cancel_event=job_cancel,
+                    **({"think": True} if think else {}),
                 )
             else:
                 threading.Thread(
@@ -2326,6 +2332,13 @@ class LLMWorker(QThread):
 
         seconds = time.monotonic() - t0
         tokens = int(progress.get("tokens") or 0)
+        reasoning = progress.get("reasoning") if internal else None
+        if not think:
+            skipped = ""
+        elif not internal:
+            skipped = "external"
+        else:
+            skipped = str(progress.get("reasoning_skipped") or "")
         if ended == hpw.WAIT_DONE:
             text = str((out[0] if out else "") or "")
             if internal:
@@ -2340,7 +2353,14 @@ class LLMWorker(QThread):
                 status = hpw.STATUS_FAILED
             else:
                 status = hpw.STATUS_EMPTY
-            return hpw.HelperCallResult(text, status, seconds, tokens)
+            return hpw.HelperCallResult(
+                text,
+                status,
+                seconds,
+                tokens,
+                reasoning=dict(reasoning) if isinstance(reasoning, dict) else None,
+                reasoning_skipped=skipped,
+            )
 
         # Stopped, stalled or quiet too long: cancel this job alone, so the engine stops writing it.
         job_cancel.set()
@@ -2354,11 +2374,15 @@ class LLMWorker(QThread):
             progress.get("phase"),
         )
         if ended == hpw.WAIT_STOPPED:
-            return hpw.HelperCallResult(partial, hpw.STATUS_STOPPED, seconds, tokens)
+            return hpw.HelperCallResult(
+                partial, hpw.STATUS_STOPPED, seconds, tokens, reasoning_skipped=skipped
+            )
         if ended == hpw.WAIT_STALLED:
             status = hpw.STATUS_CUT_OFF if partial.strip() else hpw.STATUS_STALLED
-            return hpw.HelperCallResult(partial, status, seconds, tokens)
-        return hpw.HelperCallResult(partial, hpw.STATUS_NO_FIRST_TOKEN, seconds, tokens)
+            return hpw.HelperCallResult(partial, status, seconds, tokens, reasoning_skipped=skipped)
+        return hpw.HelperCallResult(
+            partial, hpw.STATUS_NO_FIRST_TOKEN, seconds, tokens, reasoning_skipped=skipped
+        )
 
     def _stream_helper_over_http(
         self,
@@ -2409,7 +2433,12 @@ class LLMWorker(QThread):
                         ch0 = (json.loads(data).get("choices") or [{}])[0]
                     except Exception:
                         continue
-                    delta = str(((ch0.get("delta") or {}).get("content")) or "")
+                    delta_obj = ch0.get("delta") or {}
+                    delta = str(delta_obj.get("content") or "")
+                    # S63 (V235): a server may stream the model's reasoning in a field of its own.
+                    reasoning_piece = str(
+                        delta_obj.get("reasoning_content") or delta_obj.get("reasoning") or ""
+                    )
                     finish = ch0.get("finish_reason")
                     if delta or not finish:
                         t = time.monotonic()
@@ -2417,7 +2446,11 @@ class LLMWorker(QThread):
                         # Timestamps before the phase: the waiting side reads key by key.
                         progress.update(tokens=n_tokens, last_token_at=t)
                         if n_tokens == 1:
-                            progress.update(phase_at=t, first_token_at=t, phase="writing")
+                            progress.update(first_token_at=t)
+                        # A chunk with neither (a server's opening role chunk) keeps the phase.
+                        phase = "writing" if delta else ("thinking" if reasoning_piece else None)
+                        if phase and progress.get("phase") != phase:
+                            progress.update(phase_at=t, phase=phase)
                     if delta:
                         text += delta
                         progress["text"] = text

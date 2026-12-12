@@ -806,13 +806,14 @@ class Qube:
 
     def _on_deep_research_finished(self, payload: dict) -> None:
         logger.info(
-            "[DeepResearch] finished request_id=%s status=%s sources=%s latency_ms=%s synthesis=%s synthesis_status=%s",
+            "[DeepResearch] finished request_id=%s status=%s sources=%s latency_ms=%s synthesis=%s synthesis_status=%s reasoning=%s",
             payload.get("request_id"),
             payload.get("status"),
             payload.get("source_count"),
             payload.get("latency_ms"),
             payload.get("synthesis_applied"),
             payload.get("synthesis_status"),
+            (payload.get("diagnostics") or {}).get("synthesis_reasoning"),
         )
         conv = getattr(getattr(self, "window", None), "conversations_view", None)
         if conv is not None and hasattr(conv, "on_deep_research_finished"):

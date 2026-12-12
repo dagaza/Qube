@@ -14,7 +14,7 @@ import time
 import uuid
 from contextlib import nullcontext
 from dataclasses import replace
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, Optional
 
 from PyQt6.QtCore import QThread, pyqtSignal
 
@@ -521,6 +521,20 @@ class NativeLlamaEngine(QThread):
         self.execution_policy = pol
         return pol
 
+    def _policy_with_user_think(self, user_think: bool) -> ExecutionPolicy:
+        """The execution policy with the user's Think taken as ``user_think``.
+
+        S63 (D149): deep research's synthesis follows the Think setting the user had as the
+        request started, not the one at the moment it runs. The model and engine mode still
+        decide whether a call can reason. ``self.execution_policy`` is left as it is.
+        """
+        pol = resolve_execution_policy(
+            self._model_reasoning_profile,
+            bool(user_think),
+            get_engine_mode(),
+        )
+        return apply_behavior_override_to_policy(pol, self._model_behavior_override)
+
     def get_model_reasoning_telemetry(self) -> Dict[str, Any]:
         """
         Read-only snapshot for UI telemetry (main thread may read while engine thread updates).
@@ -829,11 +843,14 @@ class NativeLlamaEngine(QThread):
         debug_exchange_id: int | None = None,
         progress: dict | None = None,
         cancel_event: threading.Event | None = None,
+        think: bool = False,
     ) -> None:
         """Non-streaming completion for LLMWorker.generate() helpers (same thread as other ops).
 
         ``progress`` (S62): a dict this job updates as it runs (phase, tokens, text so far; see
         ``core.helper_progress_wait``). ``cancel_event``: set it to cancel this job alone.
+        ``think`` (S63): the user had Think on as the request started; the job reasons when the
+        model can and the context holds the reasoning budget (deep research's synthesis only).
         """
         self._purge_pending_profile_ops()
         self._stamp_enqueue_meta(
@@ -850,6 +867,7 @@ class NativeLlamaEngine(QThread):
                 "epoch": self._generation_epoch,
                 "progress": progress,
                 "cancel_event": cancel_event,
+                "think": bool(think),
             },
             priority=EnginePriority.background,
         )
@@ -1480,11 +1498,13 @@ class NativeLlamaEngine(QThread):
         debug_exchange_id: int | None = None,
         debug_session_id: str = "",
         allow_thinking: bool = True,
+        user_think: bool | None = None,
     ) -> tuple[PromptContract, dict[str, Any]]:
         """Resolve prompt contract, then emit prompt integrity validation + logs.
 
         ``allow_thinking=False`` renders the prompt with thinking off whatever the
-        chat's Think setting (helper tasks and one-shot completions).
+        chat's Think setting (helper tasks and one-shot completions). ``user_think``
+        (S63): resolve the call's policy with this Think setting instead of the live one.
         """
         assert self._llama is not None
         self._last_debug_exchange_id = debug_exchange_id
@@ -1632,7 +1652,11 @@ class NativeLlamaEngine(QThread):
                     getattr(self._llama, "chat_format", None),
                 )
 
-        pol = self.get_execution_policy()
+        pol = (
+            self.get_execution_policy()
+            if user_think is None
+            else self._policy_with_user_think(user_think)
+        )
         if not allow_thinking:
             pol = thinking_off_for_call(pol)
         self._last_call_policy = pol
@@ -2478,6 +2502,110 @@ class NativeLlamaEngine(QThread):
             self._end_active_job(cmd)
             done_event.set()
 
+    def _helper_reasoning_skip_reason(self, max_tokens: int) -> str:
+        """Why a helper job the user asked to reason will not (S63, D149), or ``""``.
+
+        ``"model"``: the call's policy allows no reasoning (the model cannot reason, or the engine
+        is not the internal one). ``"context"``: the loaded context cannot hold the prompt, the
+        full reasoning budget and the answer's limit.
+        """
+        call_pol = getattr(self, "_last_call_policy", None)
+        if call_pol is None or not bool(call_pol.allow_thinking_tokens):
+            return "model"
+        try:
+            from core.output_token_budget import count_prompt_tokens_for_budget
+
+            prompt_tokens = int(
+                count_prompt_tokens_for_budget(self._llama, self._last_formatted_prompt or "")
+            )
+        except Exception as exc:
+            _debug_logger.warning("[Think] helper context check skipped: %s", exc)
+            return ""
+        n_ctx = int(self.loaded_n_ctx() or 0)
+        if n_ctx and prompt_tokens + REASONING_TOKEN_BUDGET + int(max_tokens) > n_ctx:
+            logger.info(
+                "[Think] helper context too small for reasoning: prompt=%d budget=%d answer=%d n_ctx=%d",
+                prompt_tokens,
+                REASONING_TOKEN_BUDGET,
+                int(max_tokens),
+                n_ctx,
+            )
+            return "context"
+        return ""
+
+    def _helper_reasoning_stream(
+        self,
+        cmd: dict,
+        stream: Any,
+        *,
+        splitter: ReasoningChannelSplitter,
+        contract: PromptContract,
+        messages: list[dict],
+        temperature: float,
+        max_tokens: int,
+        cc_kw: dict[str, Any],
+        note: Callable[..., None],
+        track: bool,
+    ) -> Any:
+        """A helper job's stream through the reasoning channel (S63, D149).
+
+        The chat's channel: the same splitter, budget, loop guard and close. The budget is the
+        2,048 tokens alone, with no time limit, so the reasoning's length does not depend on the
+        hardware's speed (D149 a). Progress for the wait (``core.helper_progress_wait``): every
+        token counts; the phase is ``"thinking"`` while the model reasons, ``"rereading"`` while it
+        reads the prompt and its reasoning again after an early close (a quiet phase), and
+        ``"writing"`` from the first answer token. Timestamps are written before the phase.
+        """
+        state = {"phase": "reading", "tokens": 0, "answer": ""}
+
+        def _phase(name: str) -> None:
+            if track and state["phase"] != name:
+                state["phase"] = name
+                note(phase_at=time.monotonic(), phase=name)
+
+        def _on_raw_chunk(delta: str, finish_reason: Optional[str]) -> None:
+            if track and (delta or not finish_reason):
+                _t = time.monotonic()
+                state["tokens"] += 1
+                note(tokens=state["tokens"], last_token_at=_t)
+                if state["tokens"] == 1:
+                    note(first_token_at=_t)
+
+        def _on_answer(piece: str) -> None:
+            state["answer"] += piece
+            note(text=state["answer"])
+            _phase("writing")
+
+        def _abort() -> Optional[str]:
+            return "cancelled" if self._should_cancel_background_job(cmd) else None
+
+        def _continue(continuation: str):
+            _phase("rereading")
+            return self._continue_after_reasoning(
+                contract,
+                messages,
+                continuation,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                context_window=int(self.loaded_n_ctx() or 4096),
+                output_token_limit_enabled=True,
+                cc_kw=cc_kw,
+            )
+
+        return run_reasoning_stream(
+            stream,
+            splitter=splitter,
+            start_continuation=_continue,
+            on_reasoning=lambda _r: _phase("thinking"),
+            on_answer=_on_answer,
+            on_reasoning_end=lambda _info: None,
+            should_abort=_abort,
+            answer_token_budget=max_tokens,
+            reasoning_token_budget=REASONING_TOKEN_BUDGET,
+            reasoning_time_budget_s=float("inf"),
+            on_raw_chunk=_on_raw_chunk,
+        )
+
     def _do_chat_once(self, cmd: dict) -> None:
         out: list = cmd["out"]
         done_event: threading.Event = cmd["done_event"]
@@ -2513,6 +2641,9 @@ class NativeLlamaEngine(QThread):
         _note(started_at=_now, phase_at=_now, phase="reading")
         text = ""
         n_tokens = 0
+        think_requested = bool(cmd.get("think"))
+        reasoning_splitter: Optional[ReasoningChannelSplitter] = None
+        reasoning_payload: Optional[dict] = None
         try:
             contract, _cc_kw = self._prepare_validation_and_logs(
                 messages,
@@ -2522,9 +2653,34 @@ class NativeLlamaEngine(QThread):
                 task=cmd.get("task") or PrimaryEngineTask.chat,
                 debug_caller=str(cmd.get("debug_caller") or "helper"),
                 debug_exchange_id=cmd.get("debug_exchange_id"),
-                # Helper tasks never think: no reasoning display, small budgets.
-                allow_thinking=False,
+                # Helper tasks never think (no reasoning display, small budgets), except deep
+                # research's synthesis when the user had Think on as the request started (S63).
+                allow_thinking=think_requested,
+                user_think=True if think_requested else None,
             )
+            first_call_max_tokens = max_tokens
+            if think_requested:
+                skipped = self._helper_reasoning_skip_reason(max_tokens)
+                if skipped == "context":
+                    # D149 (b): the budget S60 measured or none; render the prompt without it.
+                    contract, _cc_kw = self._prepare_validation_and_logs(
+                        messages,
+                        temperature,
+                        max_tokens,
+                        stream=True,
+                        task=cmd.get("task") or PrimaryEngineTask.chat,
+                        debug_caller=str(cmd.get("debug_caller") or "helper"),
+                        debug_exchange_id=cmd.get("debug_exchange_id"),
+                        allow_thinking=False,
+                    )
+                if skipped:
+                    _note(reasoning_skipped=skipped)
+                    logger.info("[Think] helper reasoning skipped: %s", skipped)
+                else:
+                    reasoning_splitter = ReasoningChannelSplitter(
+                        prompt_opens_reasoning(self._last_formatted_prompt or "")
+                    )
+                    first_call_max_tokens = max_tokens + REASONING_TOKEN_BUDGET
             cf = str(getattr(self._llama, "chat_format", "") or "")
             pre = self._last_trace_preflight or {}
             gt_capture_ids: list[int] = []
@@ -2569,33 +2725,68 @@ class NativeLlamaEngine(QThread):
                     contract,
                     messages,
                     temperature=temperature,
-                    max_tokens=max_tokens,
+                    max_tokens=first_call_max_tokens,
                     cc_kw=_cc_kw,
                     stream=True,
                 )
-                for chunk in stream:
-                    if self._should_cancel_background_job(cmd):
-                        cancelled = True
-                        break
-                    try:
-                        ch0 = chunk.get("choices", [{}])[0]
-                        delta = ch0.get("text") or ""
-                        finish_reason = ch0.get("finish_reason")
-                    except Exception:
-                        delta = ""
-                        finish_reason = None
-                    if progress is not None and (delta or not finish_reason):
-                        _t = time.monotonic()
-                        n_tokens += 1
-                        # Timestamps before the phase: the waiting side reads key by key.
-                        _note(tokens=n_tokens, last_token_at=_t)
-                        if n_tokens == 1:
-                            _note(phase_at=_t, first_token_at=_t, phase="writing")
-                    if delta:
-                        text += delta
-                        _note(text=text)
-                    if finish_reason in ("stop", "length"):
-                        break
+                if reasoning_splitter is not None:
+                    reasoning_result = self._helper_reasoning_stream(
+                        cmd,
+                        stream,
+                        splitter=reasoning_splitter,
+                        contract=contract,
+                        messages=messages,
+                        temperature=temperature,
+                        max_tokens=max_tokens,
+                        cc_kw=_cc_kw,
+                        note=_note,
+                        track=progress is not None,
+                    )
+                    cancelled = reasoning_result.finish_reason == "cancelled"
+                    text = "" if cancelled else reasoning_result.answer_text
+                    n_tokens = int(progress.get("tokens") or 0) if progress is not None else 0
+                    if reasoning_result.saw_reasoning:
+                        reasoning_payload = {
+                            "text": reasoning_result.reasoning_text.strip(),
+                            "seconds": reasoning_result.reasoning_seconds,
+                            "tokens": reasoning_result.reasoning_tokens,
+                            "cut_short": reasoning_result.cut_short,
+                        }
+                    cmd["reasoning"] = reasoning_payload
+                    logger.info(
+                        "[Think] helper reasoning_tokens=%d reasoning_s=%.1f answer_tokens=%d "
+                        "cut_short=%s continued=%s finish=%s",
+                        reasoning_result.reasoning_tokens,
+                        reasoning_result.reasoning_seconds,
+                        reasoning_result.answer_tokens,
+                        reasoning_result.cut_short or "-",
+                        reasoning_result.continued,
+                        reasoning_result.finish_reason or "-",
+                    )
+                else:
+                    for chunk in stream:
+                        if self._should_cancel_background_job(cmd):
+                            cancelled = True
+                            break
+                        try:
+                            ch0 = chunk.get("choices", [{}])[0]
+                            delta = ch0.get("text") or ""
+                            finish_reason = ch0.get("finish_reason")
+                        except Exception:
+                            delta = ""
+                            finish_reason = None
+                        if progress is not None and (delta or not finish_reason):
+                            _t = time.monotonic()
+                            n_tokens += 1
+                            # Timestamps before the phase: the waiting side reads key by key.
+                            _note(tokens=n_tokens, last_token_at=_t)
+                            if n_tokens == 1:
+                                _note(phase_at=_t, first_token_at=_t, phase="writing")
+                        if delta:
+                            text += delta
+                            _note(text=text)
+                        if finish_reason in ("stop", "length"):
+                            break
                 cmd["inference_finished_at"] = time.monotonic()
                 if not cancelled:
                     _note(phase_at=time.monotonic(), phase="checking")
@@ -2604,6 +2795,8 @@ class NativeLlamaEngine(QThread):
                     exchange_id=cmd.get("debug_exchange_id"),
                 )
 
+            if reasoning_payload is not None and not cancelled:
+                _note(reasoning=reasoning_payload)
             if cancelled:
                 _note(cancelled=True)
                 text = ""

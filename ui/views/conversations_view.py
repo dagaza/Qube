@@ -171,6 +171,7 @@ from core.composer_mention_trigger import (
 from core.app_settings import (
     get_composer_at_mention_discovered,
     get_engine_mode,
+    get_native_reasoning_display_user_override,
     get_ui_assistant_message_background,
     set_composer_at_mention_discovered,
     set_native_reasoning_display_enabled,
@@ -4926,6 +4927,8 @@ class ConversationsView(QWidget):
                 "query": query,
                 "knowledge_service": SERVICE_SCIENTIFIC_EVIDENCE,
                 "deep_research_force_thorough": force_thorough,
+                # S63 (D149): the synthesis follows the Think setting the user has now.
+                "think": bool(get_native_reasoning_display_user_override()),
             }
         )
 
@@ -5003,12 +5006,17 @@ class ConversationsView(QWidget):
         bundle_id_str = str(bundle_id) if bundle_id else None
         assistant_msg_id: str | None = None
 
+        reasoning = payload.get("synthesis_reasoning")
+        if not (isinstance(reasoning, dict) and str(reasoning.get("text") or "").strip()):
+            reasoning = None
+
         if session_id and report:
             from core.knowledge.ui_sources_payload import encode_sources_payload
 
             src_payload = encode_sources_payload(
                 sources,
                 transparency=transparency or None,
+                reasoning=reasoning,
             )
             assistant_msg_id = self.db.add_message(
                 session_id,
@@ -5037,6 +5045,9 @@ class ConversationsView(QWidget):
                 evidence_transparency=transparency or None,
                 db_message_id=assistant_msg_id,
             )
+            if reasoning and getattr(self, "_is_agent_typing", False):
+                # S63: the synthesis's reasoning, folded above the report as on a chat reply.
+                self._ensure_reasoning_block(saved=reasoning)
             self._flush_agent_markdown_coalesce_immediate(finalize=True)
             self._is_agent_typing = False
             self.current_agent_msg = None

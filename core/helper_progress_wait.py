@@ -11,14 +11,18 @@ read here). Its ``phase`` moves through:
 
 * missing: still queued behind other engine jobs;
 * ``"reading"``: the engine started the job and is reading the prompt;
+* ``"thinking"`` (S63): the model reasons; its tokens arrive (``tokens``,
+  ``last_token_at``) but add no text;
+* ``"rereading"`` (S63): the reasoning was closed early, and the model reads the
+  prompt and its reasoning again before answering;
 * ``"writing"``: tokens are arriving (``tokens``, ``text``, ``last_token_at``);
 * ``"checking"``: the stream ended and output validation runs, which may
   retry without streaming.
 
 The wait gives up only when no new token arrives for ``stall_after_s`` once
-writing has begun, when any other phase (queued, reading, checking) lasts
-longer than ``quiet_phase_s``, or when ``should_stop`` says the user stopped
-the work. Everything else keeps waiting.
+the model is thinking or writing, when any other phase (queued, reading,
+rereading, checking) lasts longer than ``quiet_phase_s``, or when
+``should_stop`` says the user stopped the work. Everything else keeps waiting.
 """
 
 from __future__ import annotations
@@ -34,6 +38,9 @@ from dataclasses import dataclass
 STALL_AFTER_WRITING_S = 300.0
 QUIET_PHASE_S = 900.0
 POLL_S = 0.25
+
+# Phases whose tokens are progress: a gap without one is a stall (S63: reasoning counts).
+TOKEN_PHASES = frozenset({"thinking", "writing"})
 
 # The job's outcome, as the caller reports it (``HelperCallResult.status``).
 STATUS_OK = "ok"
@@ -65,12 +72,20 @@ WAIT_NO_FIRST_TOKEN = "no_first_token"
 
 @dataclass(frozen=True)
 class HelperCallResult:
-    """A helper call's text and how it ended."""
+    """A helper call's text and how it ended.
+
+    S63: ``reasoning`` is the call's reasoning when it reasoned (``text``, ``seconds``,
+    ``tokens``, ``cut_short``), shown folded above the report and never part of its text;
+    ``reasoning_skipped`` says why a call asked to reason did not (``"model"``,
+    ``"context"``, ``"external"``).
+    """
 
     text: str
     status: str
     seconds: float = 0.0
     tokens: int = 0
+    reasoning: dict | None = None
+    reasoning_skipped: str = ""
 
 
 @dataclass(frozen=True)
@@ -133,7 +148,7 @@ def wait_for_helper_job(
                 on_progress(_snapshot(progress, now))
             except Exception:
                 pass
-        if phase == "writing":
+        if phase in TOKEN_PHASES:
             last = max(float(progress.get("last_token_at") or 0.0), phase_since)
             if now - last > stall_after_s:
                 return WAIT_STALLED
