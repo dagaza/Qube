@@ -107,6 +107,18 @@ def _policy_hybrid_user_on() -> ExecutionPolicy:
     )
 
 
+def thinking_off_for_call(policy: ExecutionPolicy) -> ExecutionPolicy:
+    """The policy for one engine call that must not reason.
+
+    Helper tasks, one-shot completions and output-check retries never think,
+    whatever the chat's Think setting: they have no reasoning display and small
+    token budgets. A policy that already disallows thinking is returned as is.
+    """
+    if not policy.allow_thinking_tokens:
+        return policy
+    return _policy_thinking_user_off()
+
+
 def resolve_execution_policy(
     model_profile: Optional["ModelReasoningProfile"],
     user_think_enabled: Optional[bool],

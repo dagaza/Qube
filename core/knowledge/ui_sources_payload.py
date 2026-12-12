@@ -13,11 +13,14 @@ def encode_sources_payload(
     *,
     transparency: dict[str, Any] | None = None,
     forensics: dict[str, Any] | None = None,
+    reasoning: dict[str, Any] | None = None,
 ) -> str | None:
+    """``reasoning`` is the Think block shown above a reply: ``text``, ``seconds``,
+    ``tokens`` and ``cut_short`` (empty when the reasoning ended on its own)."""
     rows = [s for s in (sources or []) if isinstance(s, dict)]
-    if not rows and not transparency and not forensics:
+    if not rows and not transparency and not forensics and not reasoning:
         return None
-    if transparency or forensics:
+    if transparency or forensics or reasoning:
         payload: dict[str, Any] = {
             "_format": SOURCES_PAYLOAD_V2,
             "sources": rows,
@@ -26,6 +29,8 @@ def encode_sources_payload(
             payload["transparency"] = transparency
         if forensics:
             payload["forensics"] = forensics
+        if reasoning:
+            payload["reasoning"] = reasoning
         return json.dumps(payload, ensure_ascii=False)
     return json.dumps(rows, ensure_ascii=False)
 
@@ -50,6 +55,25 @@ def decode_sources_payload(raw: Any) -> tuple[list[dict], dict[str, Any] | None]
             return sources, transparency
         return sources, None
     return [], None
+
+
+def decode_reasoning_payload(raw: Any) -> dict[str, Any] | None:
+    """The saved Think block of a reply, or ``None``."""
+    if raw is None:
+        return None
+    parsed = raw
+    if isinstance(raw, str):
+        if not raw.strip():
+            return None
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+    if isinstance(parsed, dict) and parsed.get("_format") == SOURCES_PAYLOAD_V2:
+        reasoning = parsed.get("reasoning")
+        if isinstance(reasoning, dict) and str(reasoning.get("text") or "").strip():
+            return reasoning
+    return None
 
 
 def decode_forensics_payload(raw: Any) -> dict[str, Any] | None:

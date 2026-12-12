@@ -455,13 +455,20 @@ def deep_research_complete_event(
     query: str,
     source_count: int,
     synthesis_applied: bool = False,
+    synthesis_status: str = "",
 ) -> NotificationEvent:
+    from core.helper_progress_wait import NO_FINDINGS_STATUSES, STATUS_CUT_OFF
+
     preview = (query or "").strip()
     if len(preview) > 72:
         preview = preview[:69] + "…"
     detail = f"{source_count} source(s)"
-    if synthesis_applied:
+    if synthesis_status == STATUS_CUT_OFF:
+        detail = f"findings cut off · {detail}"
+    elif synthesis_applied:
         detail = f"synthesized report · {detail}"
+    elif synthesis_status in NO_FINDINGS_STATUSES:
+        detail = f"sources only, no findings · {detail}"
     body = f"{preview} — {detail}" if preview else detail
     return NotificationEvent(
         title="Deep research complete",

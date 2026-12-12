@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 
 from PyQt6.QtWidgets import (
     QApplication,
@@ -19,6 +20,7 @@ from PyQt6.QtWidgets import (
     QMenu,
     QGraphicsOpacityEffect,
     QFileDialog,
+    QToolButton,
 )
 from PyQt6.QtGui import (
     QAction,
@@ -169,6 +171,7 @@ from core.composer_mention_trigger import (
 from core.app_settings import (
     get_composer_at_mention_discovered,
     get_engine_mode,
+    get_native_reasoning_display_user_override,
     get_ui_assistant_message_background,
     set_composer_at_mention_discovered,
     set_native_reasoning_display_enabled,
@@ -1076,6 +1079,135 @@ class AgentMessageLabel(QTextBrowser):
         return self.plain_text_for_clipboard()
 
 
+class ReasoningBlock(QFrame):
+    """Think: the reply's reasoning, collapsed above the answer.
+
+    The title counts the seconds while the model reasons ("Thinking… 12 s"), then
+    reads "Thought for 34 s"; a click shows or hides the reasoning. The reasoning
+    is never part of the answer: it is not copied, spoken or sent back to the model.
+    """
+
+    _CUT_SHORT_KINDS = ("tokens", "time", "loop", "ended")
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("ReasoningBlock")
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 2, 0, 6)
+        layout.setSpacing(2)
+        self._toggle = QToolButton(self)
+        self._toggle.setObjectName("ReasoningBlockToggle")
+        self._toggle.setCheckable(True)
+        self._toggle.setChecked(False)
+        self._toggle.setAutoRaise(True)
+        self._toggle.setArrowType(Qt.ArrowType.RightArrow)
+        self._toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self._toggle.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._toggle.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self._toggle.setToolTip("Show the model's reasoning")
+        self._toggle.toggled.connect(self._on_toggled)
+        layout.addWidget(self._toggle, 0, Qt.AlignmentFlag.AlignLeft)
+        self._body = QLabel(self)
+        self._body.setObjectName("ReasoningBlockBody")
+        self._body.setWordWrap(True)
+        self._body.setTextFormat(Qt.TextFormat.PlainText)
+        self._body.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self._body.setVisible(False)
+        layout.addWidget(self._body)
+        self._text = ""
+        self._started = time.monotonic()
+        self._finished = False
+        self._seconds = 0.0
+        self._cut_short = ""
+        self._timer = QTimer(self)
+        self._timer.setInterval(1000)
+        self._timer.timeout.connect(self._refresh_title)
+        self._timer.start()
+        self._refresh_title()
+
+    @classmethod
+    def from_saved(cls, saved: dict, parent=None) -> "ReasoningBlock":
+        block = cls(parent)
+        block.append(str((saved or {}).get("text") or ""))
+        block.finish(
+            float((saved or {}).get("seconds") or 0.0),
+            str((saved or {}).get("cut_short") or ""),
+        )
+        return block
+
+    def text(self) -> str:
+        return self._text
+
+    def is_finished(self) -> bool:
+        return self._finished
+
+    def is_expanded(self) -> bool:
+        return self._toggle.isChecked()
+
+    def title(self) -> str:
+        return self._toggle.text()
+
+    def set_expanded(self, expanded: bool) -> None:
+        self._toggle.setChecked(bool(expanded))
+
+    def append(self, piece: str) -> None:
+        if not piece:
+            return
+        self._text += piece
+        if self._body.isVisible():
+            self._body.setText(self._text.strip())
+
+    def finish(self, seconds: float | None = None, cut_short: str = "") -> None:
+        if self._finished:
+            return
+        self._finished = True
+        self._timer.stop()
+        if seconds is None or seconds <= 0:
+            seconds = time.monotonic() - self._started
+        self._seconds = max(0.0, float(seconds))
+        self._cut_short = str(cut_short or "")
+        self._refresh_title()
+
+    def apply_style(self, *, muted: str, rule: str, font_pt: float) -> None:
+        pt = max(7.0, float(font_pt) * 0.9)
+        self._toggle.setStyleSheet(
+            f"QToolButton {{ color: {muted}; border: none; background: transparent; "
+            f"font-size: {pt:.1f}pt; padding: 0px; }}"
+        )
+        self._body.setStyleSheet(
+            f"QLabel {{ color: {muted}; background: transparent; "
+            f"border-left: 2px solid {rule}; padding: 2px 0px 2px 10px; "
+            f"font-size: {pt:.1f}pt; }}"
+        )
+
+    def _on_toggled(self, expanded: bool) -> None:
+        self._toggle.setArrowType(
+            Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow
+        )
+        self._toggle.setToolTip(
+            "Hide the model's reasoning" if expanded else "Show the model's reasoning"
+        )
+        if expanded:
+            self._body.setText(self._text.strip())
+        self._body.setVisible(bool(expanded))
+
+    def _refresh_title(self) -> None:
+        if not self._finished:
+            secs = int(max(0.0, time.monotonic() - self._started))
+            self._toggle.setText(f"Thinking… {secs} s")
+            return
+        secs = int(round(self._seconds))
+        title = f"Thought for {secs} s" if secs >= 1 else "Thought for a moment"
+        if self._cut_short in self._CUT_SHORT_KINDS:
+            title += " (cut short)"
+            self._toggle.setToolTip(
+                "The reasoning ran long, so Qube asked the model for its answer. "
+                "Click to show the reasoning."
+            )
+        self._toggle.setText(title)
+
+
 class AgentMessageContainer(QFrame):
     """Assistant turn body: markdown bubble + per-message actions share one width."""
 
@@ -1089,11 +1221,20 @@ class AgentMessageContainer(QFrame):
         self._layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         self._agent: AgentMessageLabel | None = None
         self._actions_bar: QWidget | None = None
+        self._reasoning: ReasoningBlock | None = None
 
     def attach_agent(self, agent: AgentMessageLabel) -> None:
         self._agent = agent
         self._layout.addWidget(agent, 0)
         agent.installEventFilter(self)
+
+    def attach_reasoning(self, block: ReasoningBlock) -> None:
+        """Think: the reasoning block goes above the answer."""
+        self._reasoning = block
+        self._layout.insertWidget(0, block, 0)
+
+    def reasoning_block(self) -> ReasoningBlock | None:
+        return self._reasoning
 
     def attach_actions_bar(self, actions_bar: QWidget) -> None:
         self._actions_bar = actions_bar
@@ -1817,6 +1958,9 @@ class ConversationsView(QWidget):
         self._pending_citation_sources = None
         self._pending_evidence_transparency = None
         self._pending_stream_tokens_by_session: dict[str, str] = {}
+        # Think: reasoning (and its end) that arrived while the chat was off-screen.
+        self._pending_stream_reasoning_by_session: dict[str, str] = {}
+        self._pending_stream_reasoning_end_by_session: dict[str, dict] = {}
         self._pending_stream_sources_by_session: dict[str, list] = {}
         self._pending_stream_transparency_by_session: dict[str, dict] = {}
         self._user_turn_id = 0
@@ -2758,6 +2902,9 @@ class ConversationsView(QWidget):
                     container = w.bubble
                     if isinstance(container, AgentMessageContainer):
                         self._style_agent_message_container(container)
+                        reasoning_block = container.reasoning_block()
+                        if reasoning_block is not None:
+                            self._style_reasoning_block(reasoning_block)
                     for agent in w.findChildren(AgentMessageLabel):
                         self._style_agent_message_shell(agent)
                         if agent._md_layout_source:
@@ -2783,6 +2930,9 @@ class ConversationsView(QWidget):
                     container = w.bubble
                     if isinstance(container, AgentMessageContainer):
                         self._style_agent_message_container(container)
+                        reasoning_block = container.reasoning_block()
+                        if reasoning_block is not None:
+                            self._style_reasoning_block(reasoning_block)
                     for agent in w.findChildren(AgentMessageLabel):
                         self._style_agent_message_shell(agent)
                         if agent._md_layout_source:
@@ -3369,7 +3519,7 @@ class ConversationsView(QWidget):
         self.think_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
         self.think_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.think_btn.setToolTip(
-            "Show the model's reasoning process in responses (internal engine only)"
+            "Reason before answering (slower)"
         )
         self.think_btn.toggled.connect(self._on_think_toggled)
 
@@ -3737,56 +3887,16 @@ class ConversationsView(QWidget):
         self._hide_agent_typing_row()
         self._clear_placeholders()
 
-        is_dark = True
-        if self.window() and hasattr(self.window(), '_is_dark_theme'):
-            is_dark = self.window()._is_dark_theme
-            
-        header_color = self._qube_response_header_color(is_dark)
-        hdr_pt = self._scaled_chat_font_pt()
-
         if not getattr(self, '_is_agent_typing', False):
-            header = QLabel("QUBE")
-            header.setStyleSheet(
-                f"color: {header_color}; font-weight: bold; font-size: {hdr_pt:.1f}pt; margin-top: 6px; background: transparent;"
+            self._begin_agent_bubble(
+                citation_sources=citation_sources,
+                evidence_transparency=evidence_transparency,
+                db_message_id=db_message_id,
             )
-            self.transcript_layout.addWidget(header)
-
-            self.agent_msg_container = AgentMessageContainer()
-
-            self.current_agent_msg = AgentMessageLabel()
-            self.current_agent_msg.setSizePolicy(
-                QSizePolicy.Policy.Expanding,
-                QSizePolicy.Policy.Preferred,
-            )
-            self.current_agent_msg._assistant_turn_id = self._user_turn_id
-            if db_message_id:
-                self.current_agent_msg._db_message_id = str(db_message_id)
-            self.current_agent_msg.attach_citation_handling(self)
-            self._style_agent_message_shell(self.current_agent_msg)
-
-            # Per-bubble citation context (survives new turns and session reloads)
-            if citation_sources is not _UNSET_SOURCES:
-                self.current_agent_msg._citation_sources = _snapshot_citation_sources(citation_sources)
-            else:
-                self._attach_pending_citation_sources(self.current_agent_msg)
-            if evidence_transparency:
-                self.current_agent_msg._evidence_transparency = copy.deepcopy(
-                    evidence_transparency
-                )
-            else:
-                self._attach_pending_evidence_transparency(self.current_agent_msg)
-
-            self.agent_msg_container.attach_agent(self.current_agent_msg)
-            self._add_agent_copy_button(self.agent_msg_container, self.current_agent_msg)
-            self._style_agent_message_container(self.agent_msg_container)
-
-            wrapper = MessageWrapper(self.agent_msg_container, is_user=False)
-            self._register_reader_focus_tracking(wrapper)
-            self.transcript_layout.addWidget(wrapper)
-            self._sync_agent_actions_bar_widths()
-            
-            self._agent_text_buffer = ""
-            self._is_agent_typing = True
+        cur = getattr(self, "current_agent_msg", None)
+        if cur is not None and cur.isHidden():
+            # Think: the answer label waits under the reasoning until the answer starts.
+            cur.show()
 
         self._agent_text_buffer += token
 
@@ -3794,6 +3904,116 @@ class ConversationsView(QWidget):
         # escaped so partial ** / list / table syntax renders literally until complete.
         self._schedule_coalesced_agent_markdown()
         self._refresh_conversation_action_buttons()
+
+    def log_agent_reasoning(self, piece: str) -> None:
+        """Think: stream reasoning into the collapsed block above the answer."""
+        piece = str(piece or "")
+        if not piece:
+            return
+        self._hide_agent_typing_row()
+        self._clear_placeholders()
+        if not getattr(self, '_is_agent_typing', False):
+            self._begin_agent_bubble()
+            cur = getattr(self, "current_agent_msg", None)
+            if cur is not None and not (getattr(self, "_agent_text_buffer", "") or "").strip():
+                cur.hide()
+        block = self._ensure_reasoning_block()
+        if block is not None:
+            block.append(piece)
+
+    def finish_agent_reasoning(self, info: dict | None = None) -> None:
+        """Think: the reasoning ended; the title shows how long it took."""
+        container = getattr(self, "agent_msg_container", None)
+        block = container.reasoning_block() if container is not None else None
+        if block is None:
+            return
+        info = info or {}
+        seconds = info.get("seconds")
+        block.finish(
+            float(seconds) if seconds is not None else None,
+            str(info.get("cut_short") or ""),
+        )
+
+    def _ensure_reasoning_block(self, saved: dict | None = None) -> "ReasoningBlock | None":
+        container = getattr(self, "agent_msg_container", None)
+        if container is None:
+            return None
+        block = container.reasoning_block()
+        if block is None:
+            block = (
+                ReasoningBlock.from_saved(saved, container)
+                if saved
+                else ReasoningBlock(container)
+            )
+            self._style_reasoning_block(block)
+            container.attach_reasoning(block)
+        return block
+
+    def _style_reasoning_block(self, block: "ReasoningBlock") -> None:
+        theme = self._theme(getattr(self.window(), "_is_dark_theme", True))
+        block.apply_style(
+            muted=str(theme.text_muted),
+            rule=str(theme.border_subtle),
+            font_pt=self._scaled_chat_font_pt(),
+        )
+
+    def _begin_agent_bubble(
+        self,
+        *,
+        citation_sources=_UNSET_SOURCES,
+        evidence_transparency=None,
+        db_message_id: str | None = None,
+    ) -> None:
+        """Header, bubble and actions for a new assistant turn."""
+        is_dark = True
+        if self.window() and hasattr(self.window(), '_is_dark_theme'):
+            is_dark = self.window()._is_dark_theme
+
+        header_color = self._qube_response_header_color(is_dark)
+        hdr_pt = self._scaled_chat_font_pt()
+
+        header = QLabel("QUBE")
+        header.setStyleSheet(
+            f"color: {header_color}; font-weight: bold; font-size: {hdr_pt:.1f}pt; margin-top: 6px; background: transparent;"
+        )
+        self.transcript_layout.addWidget(header)
+
+        self.agent_msg_container = AgentMessageContainer()
+
+        self.current_agent_msg = AgentMessageLabel()
+        self.current_agent_msg.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Preferred,
+        )
+        self.current_agent_msg._assistant_turn_id = self._user_turn_id
+        if db_message_id:
+            self.current_agent_msg._db_message_id = str(db_message_id)
+        self.current_agent_msg.attach_citation_handling(self)
+        self._style_agent_message_shell(self.current_agent_msg)
+
+        # Per-bubble citation context (survives new turns and session reloads)
+        if citation_sources is not _UNSET_SOURCES:
+            self.current_agent_msg._citation_sources = _snapshot_citation_sources(citation_sources)
+        else:
+            self._attach_pending_citation_sources(self.current_agent_msg)
+        if evidence_transparency:
+            self.current_agent_msg._evidence_transparency = copy.deepcopy(
+                evidence_transparency
+            )
+        else:
+            self._attach_pending_evidence_transparency(self.current_agent_msg)
+
+        self.agent_msg_container.attach_agent(self.current_agent_msg)
+        self._add_agent_copy_button(self.agent_msg_container, self.current_agent_msg)
+        self._style_agent_message_container(self.agent_msg_container)
+
+        wrapper = MessageWrapper(self.agent_msg_container, is_user=False)
+        self._register_reader_focus_tracking(wrapper)
+        self.transcript_layout.addWidget(wrapper)
+        self._sync_agent_actions_bar_widths()
+        
+        self._agent_text_buffer = ""
+        self._is_agent_typing = True
 
     def _clear_placeholders(self):
         if hasattr(self, 'placeholder_lbl') and self.placeholder_lbl:
@@ -3825,6 +4045,7 @@ class ConversationsView(QWidget):
             self._agent_md_coalesce_timer.stop()
         self._flush_coalesced_agent_markdown()
         self.current_agent_msg = None
+        self.agent_msg_container = None
         self._pending_citation_sources = None
         self._agent_text_buffer = ""
         self._hide_agent_typing_row()
@@ -4706,6 +4927,8 @@ class ConversationsView(QWidget):
                 "query": query,
                 "knowledge_service": SERVICE_SCIENTIFIC_EVIDENCE,
                 "deep_research_force_thorough": force_thorough,
+                # S63 (D149): the synthesis follows the Think setting the user has now.
+                "think": bool(get_native_reasoning_display_user_override()),
             }
         )
 
@@ -4783,12 +5006,17 @@ class ConversationsView(QWidget):
         bundle_id_str = str(bundle_id) if bundle_id else None
         assistant_msg_id: str | None = None
 
+        reasoning = payload.get("synthesis_reasoning")
+        if not (isinstance(reasoning, dict) and str(reasoning.get("text") or "").strip()):
+            reasoning = None
+
         if session_id and report:
             from core.knowledge.ui_sources_payload import encode_sources_payload
 
             src_payload = encode_sources_payload(
                 sources,
                 transparency=transparency or None,
+                reasoning=reasoning,
             )
             assistant_msg_id = self.db.add_message(
                 session_id,
@@ -4817,6 +5045,9 @@ class ConversationsView(QWidget):
                 evidence_transparency=transparency or None,
                 db_message_id=assistant_msg_id,
             )
+            if reasoning and getattr(self, "_is_agent_typing", False):
+                # S63: the synthesis's reasoning, folded above the report as on a chat reply.
+                self._ensure_reasoning_block(saved=reasoning)
             self._flush_agent_markdown_coalesce_immediate(finalize=True)
             self._is_agent_typing = False
             self.current_agent_msg = None
@@ -5236,12 +5467,25 @@ class ConversationsView(QWidget):
             if msg["role"] == "user":
                 self.log_user_message(msg["content"])
             elif msg["role"] == "assistant":
+                content = msg["content"]
+                saved_reasoning = msg.get("reasoning")
+                if not saved_reasoning:
+                    # Think: replies saved before the reasoning channel hold their
+                    # reasoning in the text; show it folded, like a new reply.
+                    from core.reasoning_channel import split_saved_reply
+
+                    legacy_reasoning, legacy_answer = split_saved_reply(content or "")
+                    if legacy_reasoning and legacy_answer.strip():
+                        content = legacy_answer
+                        saved_reasoning = {"text": legacy_reasoning}
                 self.log_agent_token(
-                    msg["content"],
+                    content,
                     citation_sources=msg.get("sources"),
                     evidence_transparency=msg.get("evidence_transparency"),
                     db_message_id=str(msg.get("id") or "") or None,
                 )
+                if saved_reasoning and getattr(self, "_is_agent_typing", False):
+                    self._ensure_reasoning_block(saved=saved_reasoning)
                 self._is_agent_typing = False
 
         # Reconcile stream chunks received while this session was not visible.
@@ -5939,6 +6183,12 @@ class ConversationsView(QWidget):
         sid = str(getattr(self, "active_session_id", "") or "")
         if not sid:
             return
+        reasoning = str(self._pending_stream_reasoning_by_session.pop(sid, "") or "")
+        reasoning_end = self._pending_stream_reasoning_end_by_session.pop(sid, None)
+        if reasoning:
+            self.log_agent_reasoning(reasoning)
+            if reasoning_end is not None:
+                self.finish_agent_reasoning(reasoning_end)
         buffered = str(self._pending_stream_tokens_by_session.pop(sid, "") or "")
         if not buffered:
             return
@@ -5960,6 +6210,38 @@ class ConversationsView(QWidget):
                 self._pending_stream_tokens_by_session[sid] = prev + str(token or "")
             return
         self.log_agent_token(str(token or ""))
+
+    def on_llm_reasoning_streamed(self, session_id: str, piece: str) -> None:
+        """Think: reasoning pieces for the active chat go to its Thinking block."""
+        active = str(getattr(self, "active_session_id", "") or "")
+        sid = str(session_id or "")
+        if not active or sid != active:
+            if sid:
+                prev = self._pending_stream_reasoning_by_session.get(sid, "")
+                self._pending_stream_reasoning_by_session[sid] = prev + str(piece or "")
+            return
+        self.log_agent_reasoning(str(piece or ""))
+
+    def on_llm_reasoning_finished(self, session_id: str, info: dict) -> None:
+        active = str(getattr(self, "active_session_id", "") or "")
+        sid = str(session_id or "")
+        if not active or sid != active:
+            if sid:
+                self._pending_stream_reasoning_end_by_session[sid] = dict(info or {})
+            return
+        self.finish_agent_reasoning(dict(info or {}))
+
+    def _finish_open_reasoning_block(self) -> None:
+        """A turn that ended (or stopped) while reasoning closes its block."""
+        container = getattr(self, "agent_msg_container", None)
+        block = container.reasoning_block() if container is not None else None
+        if block is None:
+            return
+        try:
+            if not block.is_finished():
+                block.finish()
+        except RuntimeError:
+            pass
 
     def on_llm_stream_replaced(self, session_id: str, text: str) -> None:
         active = str(getattr(self, "active_session_id", "") or "")
@@ -6180,8 +6462,11 @@ class ConversationsView(QWidget):
             self._pending_stream_tokens_by_session.pop(sid, None)
             self._pending_stream_sources_by_session.pop(sid, None)
             self._pending_stream_transparency_by_session.pop(sid, None)
+            self._pending_stream_reasoning_by_session.pop(sid, None)
+            self._pending_stream_reasoning_end_by_session.pop(sid, None)
         active = str(getattr(self, "active_session_id", "") or "")
         if active and sid == active:
+            self._finish_open_reasoning_block()
             cleaned = self._sanitize_agent_stream_text(final_text or "")
             if cleaned:
                 cur = getattr(self, "current_agent_msg", None)
@@ -6190,6 +6475,8 @@ class ConversationsView(QWidget):
                 else:
                     # The finished worker text is the sanitized source of truth.
                     # Replace the active bubble instead of appending/reconciling around leaked prefix text.
+                    if cur.isHidden():
+                        cur.show()
                     self._agent_text_buffer = cleaned
                     self._schedule_coalesced_agent_markdown()
                 try:
@@ -6249,6 +6536,7 @@ class ConversationsView(QWidget):
 
     def on_generation_stopped(self) -> None:
         logger.info("[ChatUI] Stop acknowledged; clearing active generation/audio state.")
+        self._finish_open_reasoning_block()
         self._flush_agent_markdown_coalesce_immediate(finalize=True)
         self._hide_agent_typing_row()
         self._llm_in_progress = False

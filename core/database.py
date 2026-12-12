@@ -1106,13 +1106,19 @@ class DatabaseManager:
                 raw = row["sources_json"]
                 if raw:
                     try:
-                        from core.knowledge.ui_sources_payload import decode_sources_payload
+                        from core.knowledge.ui_sources_payload import (
+                            decode_reasoning_payload,
+                            decode_sources_payload,
+                        )
 
                         sources, transparency = decode_sources_payload(raw)
                         if sources:
                             entry["sources"] = sources
                         if transparency:
                             entry["evidence_transparency"] = transparency
+                        reasoning = decode_reasoning_payload(raw)
+                        if reasoning:
+                            entry["reasoning"] = reasoning
                     except json.JSONDecodeError:
                         logger.warning("Bad sources_json for session %s", session_id)
                 rows.append(entry)

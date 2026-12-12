@@ -63,6 +63,7 @@ from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
 from core.prompt_renderers import render_messages
 from core.prompt_layout import PromptLayoutResolution, resolve_prompt_layout
+from core.reasoning_channel import REASONING_STREAM_EXTRA_S, strip_saved_reasoning
 from core.redacted_thinking_filter import RedactedThinkingStreamFilter
 from core.native_meta_leading_strip import LeadingMetaInstructionStripper
 from core.output_degeneration import OutputDegenerationStreamObserver
@@ -402,6 +403,10 @@ class LLMWorker(QThread):
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
     turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry", ...}
+    # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
+    reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
+    # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
+    reasoning_finished = pyqtSignal(str, dict)
 
     MAX_TOTAL_RETRIEVAL_CHARS = 8000
     MEMORY_BUDGET = 1500
@@ -1353,6 +1358,19 @@ class LLMWorker(QThread):
             )
         self._discourse_by_session[sid] = promoted
 
+    def _turn_reasoning_payload(self) -> dict | None:
+        """The turn's Think block to save with the reply, or ``None``."""
+        text = str(getattr(self, "_turn_reasoning_text", "") or "").strip()
+        if not text:
+            return None
+        info = dict(getattr(self, "_turn_reasoning_info", None) or {})
+        return {
+            "text": text,
+            "seconds": float(info.get("seconds") or 0.0),
+            "tokens": int(info.get("tokens") or 0),
+            "cut_short": str(info.get("cut_short") or ""),
+        }
+
     def _persist_assistant_turn(self, final_text: str, all_ui_sources: list) -> None:
         """Persist assistant output to SQLite with poisoned-history protection."""
         if not self.session_id or not (final_text or "").strip():
@@ -1402,6 +1420,7 @@ class LLMWorker(QThread):
             logger.debug("[TurnForensics] snapshot build failed", exc_info=True)
 
         src_payload = json.dumps(all_ui_sources) if all_ui_sources else None
+        reasoning_payload = self._turn_reasoning_payload()
         bundle_id = None
         evidence_bundle = getattr(self, "_turn_evidence_bundle", None)
         transparency = None
@@ -1426,6 +1445,7 @@ class LLMWorker(QThread):
                 list(all_ui_sources or []),
                 transparency=transparency,
                 forensics=forensics,
+                reasoning=reasoning_payload,
             )
         elif all_ui_sources:
             from core.knowledge.ui_sources_payload import encode_sources_payload
@@ -1433,11 +1453,14 @@ class LLMWorker(QThread):
             src_payload = encode_sources_payload(
                 list(all_ui_sources),
                 forensics=forensics,
+                reasoning=reasoning_payload,
             )
-        elif forensics:
+        elif forensics or reasoning_payload:
             from core.knowledge.ui_sources_payload import encode_sources_payload
 
-            src_payload = encode_sources_payload([], forensics=forensics)
+            src_payload = encode_sources_payload(
+                [], forensics=forensics, reasoning=reasoning_payload
+            )
         self._turn_last_assistant_msg_id = self.db.add_message(
             self.session_id,
             "assistant",
@@ -1549,6 +1572,10 @@ class LLMWorker(QThread):
             if role not in ("user", "assistant", "system"):
                 role = "user"
             content = m.get("content") or ""
+            if role == "assistant":
+                # Think: replies saved before the reasoning channel carry their
+                # reasoning; the model gets the answer only (Qwen3.5 card).
+                content = strip_saved_reasoning(content)
             if len(content) > max_single:
                 content = content[: max_single - len(suffix)] + suffix
             capped.append({"role": role, "content": content})
@@ -1734,6 +1761,10 @@ class LLMWorker(QThread):
         self._turn_context: TurnContext | None = None
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
+        # Think: the reply's reasoning, kept apart from the answer (shown, saved
+        # with the reply, never spoken or sent back to the model).
+        self._turn_reasoning_text = ""
+        self._turn_reasoning_info: dict = {}
         self._turn_capability_trace_ctx = None
         self._turn_diagnostics_system_hint = ""
         self._composer_diagnostics_active = False
@@ -2222,6 +2253,215 @@ class LLMWorker(QThread):
             return r.json()["choices"][0]["message"]["content"]
         except Exception:
             return ""
+
+    def generate_with_progress(
+        self,
+        *,
+        task: PrimaryEngineTask,
+        system: str,
+        user: str,
+        temperature: float = 0.1,
+        max_tokens: int = 1000,
+        debug_caller: str = "helper",
+        should_stop=None,
+        on_progress=None,
+        stall_after_s: float | None = None,
+        quiet_phase_s: float | None = None,
+        think: bool = False,
+    ):
+        """Like ``generate``, but wait for as long as the job makes progress (S62, D148).
+
+        ``generate`` gives up after 120 s and the engine writes on for nobody (V223). This call
+        follows ``core.helper_progress_wait``: no fixed limit while tokens arrive; a stall or a
+        quiet phase past its allowance, or ``should_stop()``, ends the wait and cancels the job.
+        Returns a ``HelperCallResult`` (text, status, seconds, tokens). Deep research's synthesis
+        uses it; every other helper keeps ``generate``.
+
+        ``think`` (S63, D149): the user had Think on as the request started. On the internal
+        engine the job reasons when the model can and the context holds the budget; the result
+        carries the reasoning, or why there was none. An external engine never gets Qube's Think.
+        """
+        from core import helper_progress_wait as hpw
+
+        self._last_native_job_cancelled = False
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        out: list = []
+        done = threading.Event()
+        job_cancel = threading.Event()
+        progress = hpw.new_progress()
+        t0 = time.monotonic()
+        wait_kw: dict[str, Any] = {}
+        if stall_after_s is not None:
+            wait_kw["stall_after_s"] = float(stall_after_s)
+        if quiet_phase_s is not None:
+            wait_kw["quiet_phase_s"] = float(quiet_phase_s)
+
+        internal = getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine
+        try:
+            if internal:
+                self._native_engine.enqueue_simple_completion(
+                    messages,
+                    temperature,
+                    max_tokens,
+                    out,
+                    done,
+                    task=task,
+                    debug_caller=debug_caller,
+                    progress=progress,
+                    cancel_event=job_cancel,
+                    **({"think": True} if think else {}),
+                )
+            else:
+                threading.Thread(
+                    target=self._stream_helper_over_http,
+                    args=(messages, temperature, max_tokens, out, done, progress, job_cancel),
+                    kwargs={"read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
+                    name="helper-http-stream",
+                    daemon=True,
+                ).start()
+            ended = hpw.wait_for_helper_job(
+                done, progress, should_stop=should_stop, on_progress=on_progress, **wait_kw
+            )
+        except Exception as exc:
+            logger.warning("[LLM] %s helper call failed: %s", debug_caller, exc)
+            job_cancel.set()
+            return hpw.HelperCallResult("", hpw.STATUS_FAILED, time.monotonic() - t0, 0)
+
+        seconds = time.monotonic() - t0
+        tokens = int(progress.get("tokens") or 0)
+        reasoning = progress.get("reasoning") if internal else None
+        if not think:
+            skipped = ""
+        elif not internal:
+            skipped = "external"
+        else:
+            skipped = str(progress.get("reasoning_skipped") or "")
+        if ended == hpw.WAIT_DONE:
+            text = str((out[0] if out else "") or "")
+            if internal:
+                self._last_native_job_cancelled = bool(
+                    self._native_engine.consume_last_job_cancelled()
+                )
+            if text.strip():
+                status = hpw.STATUS_OK
+            elif progress.get("cancelled"):
+                status = hpw.STATUS_CANCELLED
+            elif progress.get("failed"):
+                status = hpw.STATUS_FAILED
+            else:
+                status = hpw.STATUS_EMPTY
+            return hpw.HelperCallResult(
+                text,
+                status,
+                seconds,
+                tokens,
+                reasoning=dict(reasoning) if isinstance(reasoning, dict) else None,
+                reasoning_skipped=skipped,
+            )
+
+        # Stopped, stalled or quiet too long: cancel this job alone, so the engine stops writing it.
+        job_cancel.set()
+        partial = str(progress.get("text") or "")
+        logger.warning(
+            "[LLM] %s helper wait ended: %s after %.0f s (%d tokens, phase %s)",
+            debug_caller,
+            ended,
+            seconds,
+            tokens,
+            progress.get("phase"),
+        )
+        if ended == hpw.WAIT_STOPPED:
+            return hpw.HelperCallResult(
+                partial, hpw.STATUS_STOPPED, seconds, tokens, reasoning_skipped=skipped
+            )
+        if ended == hpw.WAIT_STALLED:
+            status = hpw.STATUS_CUT_OFF if partial.strip() else hpw.STATUS_STALLED
+            return hpw.HelperCallResult(partial, status, seconds, tokens, reasoning_skipped=skipped)
+        return hpw.HelperCallResult(
+            partial, hpw.STATUS_NO_FIRST_TOKEN, seconds, tokens, reasoning_skipped=skipped
+        )
+
+    def _stream_helper_over_http(
+        self,
+        messages: list,
+        temperature: float,
+        max_tokens: int,
+        out: list,
+        done: threading.Event,
+        progress: dict,
+        job_cancel: threading.Event,
+        *,
+        read_timeout_s: float,
+    ) -> None:
+        """External engine: stream one helper reply, filling ``progress`` like the native engine."""
+        payload: dict[str, Any] = {
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": True,
+        }
+        if self._is_local_llm_service():
+            payload["cache_prompt"] = False
+        text = ""
+        n_tokens = 0
+        now = time.monotonic()
+        progress.update(started_at=now, phase_at=now, phase="reading")
+        try:
+            with requests.post(
+                self.api_url,
+                json=payload,
+                stream=True,
+                timeout=(30, read_timeout_s),
+                headers={"Connection": "close"},
+            ) as r:
+                r.raise_for_status()
+                for raw in r.iter_lines(decode_unicode=True):
+                    if job_cancel.is_set():
+                        progress["cancelled"] = True
+                        text = ""
+                        break
+                    line = (raw or "").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    try:
+                        ch0 = (json.loads(data).get("choices") or [{}])[0]
+                    except Exception:
+                        continue
+                    delta_obj = ch0.get("delta") or {}
+                    delta = str(delta_obj.get("content") or "")
+                    # S63 (V235): a server may stream the model's reasoning in a field of its own.
+                    reasoning_piece = str(
+                        delta_obj.get("reasoning_content") or delta_obj.get("reasoning") or ""
+                    )
+                    finish = ch0.get("finish_reason")
+                    if delta or not finish:
+                        t = time.monotonic()
+                        n_tokens += 1
+                        # Timestamps before the phase: the waiting side reads key by key.
+                        progress.update(tokens=n_tokens, last_token_at=t)
+                        if n_tokens == 1:
+                            progress.update(first_token_at=t)
+                        # A chunk with neither (a server's opening role chunk) keeps the phase.
+                        phase = "writing" if delta else ("thinking" if reasoning_piece else None)
+                        if phase and progress.get("phase") != phase:
+                            progress.update(phase_at=t, phase=phase)
+                    if delta:
+                        text += delta
+                        progress["text"] = text
+                    if finish in ("stop", "length"):
+                        break
+        except Exception as exc:
+            logger.warning("[LLM] external helper stream failed: %s", exc)
+            progress["failed"] = True
+            text = ""
+        out.append(text)
+        done.set()
 
     # ============================================================
     def run(self):
@@ -5504,8 +5744,9 @@ class LLMWorker(QThread):
             _emit_filtered(tail)
 
         saw_end = False
+        stream_wall_cap_s = float(self._MAX_STREAM_WALL_SECONDS)
         while True:
-            if time.time() - stream_wall_start > self._MAX_STREAM_WALL_SECONDS:
+            if time.time() - stream_wall_start > stream_wall_cap_s:
                 logger.error("[LLM] Native stream exceeded wall-time cap.")
                 self._native_engine.request_cancel_generation()
                 break
@@ -5516,6 +5757,26 @@ class LLMWorker(QThread):
             except queue.Empty:
                 if done_event.is_set() and token_queue.empty():
                     break
+                continue
+
+            if kind == "reasoning":
+                # Think: shown in its own block; never spoken, checked or saved
+                # as the answer. A reasoning turn gets the engine's extra time.
+                piece = str(data or "")
+                if piece:
+                    so_far = str(getattr(self, "_turn_reasoning_text", "") or "")
+                    if not so_far:
+                        stream_wall_cap_s = float(
+                            self._MAX_STREAM_WALL_SECONDS + REASONING_STREAM_EXTRA_S
+                        )
+                    self._turn_reasoning_text = so_far + piece
+                    self.reasoning_streamed.emit(self.session_id or "", piece)
+                continue
+            if kind == "reasoning_end":
+                self._turn_reasoning_info = dict(data or {})
+                self.reasoning_finished.emit(
+                    self.session_id or "", dict(self._turn_reasoning_info)
+                )
                 continue
 
             if kind == "delta":

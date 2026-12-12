@@ -171,9 +171,9 @@ def build_conversations_tour(host) -> OnboardingTour:
             step_id="composer_think",
             title="Think mode",
             body=(
-                "Enable extended reasoning on the Internal Engine when the loaded model "
-                "supports thinking tokens. Off keeps the model in direct mode without "
-                "chain-of-thought generation — it only appears for compatible local models."
+                "The model reasons before it answers, which takes longer. Its reasoning "
+                "appears in a folded Thinking block above the reply; click the block to "
+                "read it. Only for local models that can reason, on the Internal Engine."
             ),
             target_getter=lambda h: _cv(h).think_btn,
             on_enter=_open,

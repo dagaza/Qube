@@ -668,6 +668,13 @@ class Qube:
         # Conversations View Routing
         self.llm_worker.token_streamed.connect(w.conversations_view.on_llm_token_streamed)
         self.llm_worker.stream_replaced.connect(w.conversations_view.on_llm_stream_replaced)
+        # Think: reasoning goes to its own collapsed block above the answer.
+        self.llm_worker.reasoning_streamed.connect(
+            w.conversations_view.on_llm_reasoning_streamed
+        )
+        self.llm_worker.reasoning_finished.connect(
+            w.conversations_view.on_llm_reasoning_finished
+        )
         self.llm_worker.sources_found.connect(w.conversations_view.on_sources_found)
         self.llm_worker.evidence_transparency_found.connect(
             w.conversations_view.on_evidence_transparency_found
@@ -752,7 +759,11 @@ class Qube:
         self._pending_enrichment_context = payload or {}
 
     def _on_deep_research_progress(self, payload: dict) -> None:
-        logger.info(
+        # S62: the synthesis updates its line about once a second; log each phase once at info.
+        phase_key = (payload.get("request_id"), payload.get("phase"))
+        log = logger.info if phase_key != getattr(self, "_deep_research_logged_phase", None) else logger.debug
+        self._deep_research_logged_phase = phase_key
+        log(
             "[DeepResearch] progress request_id=%s phase=%s %s",
             payload.get("request_id"),
             payload.get("phase"),
@@ -795,12 +806,14 @@ class Qube:
 
     def _on_deep_research_finished(self, payload: dict) -> None:
         logger.info(
-            "[DeepResearch] finished request_id=%s status=%s sources=%s latency_ms=%s synthesis=%s",
+            "[DeepResearch] finished request_id=%s status=%s sources=%s latency_ms=%s synthesis=%s synthesis_status=%s reasoning=%s",
             payload.get("request_id"),
             payload.get("status"),
             payload.get("source_count"),
             payload.get("latency_ms"),
             payload.get("synthesis_applied"),
+            payload.get("synthesis_status"),
+            (payload.get("diagnostics") or {}).get("synthesis_reasoning"),
         )
         conv = getattr(getattr(self, "window", None), "conversations_view", None)
         if conv is not None and hasattr(conv, "on_deep_research_finished"):
@@ -817,6 +830,7 @@ class Qube:
                         query=str(payload.get("query") or ""),
                         source_count=int(payload.get("source_count") or 0),
                         synthesis_applied=bool(payload.get("synthesis_applied")),
+                        synthesis_status=str(payload.get("synthesis_status") or ""),
                     )
                 )
         self._set_deep_research_presence(active=False)

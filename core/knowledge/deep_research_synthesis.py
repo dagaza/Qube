@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from core import helper_progress_wait as hpw
 from core.citation_renumber import renumber_citations_by_appearance
 from core.knowledge.deep_research import build_bibliography_report
 from core.knowledge.deep_research_profiles import DeepResearchProfileSpec, get_profile_spec
@@ -21,6 +22,34 @@ class DeepResearchSynthesisResult:
     findings_markdown: str
     ui_sources: list[dict]
     synthesized: bool
+    # S62 (D148): how the model call ended (``core.helper_progress_wait``'s statuses), or
+    # "not_run" when no call was made (no sources, no context or no model).
+    status: str = "not_run"
+
+
+_ASK_AGAIN = "The sources found are listed below; ask again to retry."
+
+
+def synthesis_note(status: str) -> str:
+    """The report's one line when the findings are missing or cut off (S62, D148; V231)."""
+    quiet_min = int(round(hpw.QUIET_PHASE_S / 60))
+    stall_min = int(round(hpw.STALL_AFTER_WRITING_S / 60))
+    if status == hpw.STATUS_CUT_OFF:
+        return (
+            f"_The findings stop here: the model wrote nothing new for {stall_min} minutes. "
+            "Ask again for a complete report._"
+        )
+    reasons = {
+        hpw.STATUS_STALLED: f"the model wrote nothing for {stall_min} minutes",
+        hpw.STATUS_NO_FIRST_TOKEN: f"the model did not start writing within {quiet_min} minutes",
+        hpw.STATUS_EMPTY: "the model returned no text",
+        hpw.STATUS_CANCELLED: "the model's work was interrupted by another request",
+        hpw.STATUS_FAILED: "the model call failed",
+    }
+    reason = reasons.get(status)
+    if not reason:
+        return ""
+    return f"_No findings: {reason}. {_ASK_AGAIN}_"
 
 
 def build_numbered_retrieval_context(
@@ -145,13 +174,22 @@ def synthesize_deep_research_findings(
             bundle=bundle,
         ),
     )
-    findings = str(raw or "").strip()
-    if not findings:
-        return DeepResearchSynthesisResult("", ui_sources, synthesized=False)
+    # ``generate_fn`` returns the text, or a ``HelperCallResult`` saying how the call ended (S62).
+    if isinstance(raw, hpw.HelperCallResult):
+        findings, status = str(raw.text or "").strip(), raw.status
+    else:
+        findings = str(raw or "").strip()
+        status = hpw.STATUS_OK if findings else hpw.STATUS_EMPTY
+    if status == hpw.STATUS_OK and not findings:
+        status = hpw.STATUS_EMPTY
+    if status not in (hpw.STATUS_OK, hpw.STATUS_CUT_OFF) or not findings:
+        if status == hpw.STATUS_CUT_OFF:
+            status = hpw.STATUS_STALLED
+        return DeepResearchSynthesisResult("", ui_sources, synthesized=False, status=status)
 
     findings = _strip_redundant_findings_heading(findings)
     findings, cited_sources = renumber_citations_by_appearance(findings, ui_sources)
-    return DeepResearchSynthesisResult(findings, cited_sources, synthesized=True)
+    return DeepResearchSynthesisResult(findings, cited_sources, synthesized=True, status=status)
 
 
 def compose_deep_research_report(
@@ -174,8 +212,13 @@ def compose_deep_research_report(
             lines.append(f"{idx}. {sq}")
         lines.append("")
 
+    note = synthesis_note(synthesis.status)
     if synthesis.findings_markdown.strip():
         lines.extend(["## Findings", "", synthesis.findings_markdown.strip(), ""])
+        if note:
+            lines.extend([note, ""])
+    elif bundle is not None and bundle.sources and note:
+        lines.extend(["## Findings", "", note, ""])
     elif bundle is None or not bundle.sources:
         lines.extend(
             [
