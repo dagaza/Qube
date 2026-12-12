@@ -2254,6 +2254,182 @@ class LLMWorker(QThread):
         except Exception:
             return ""
 
+    def generate_with_progress(
+        self,
+        *,
+        task: PrimaryEngineTask,
+        system: str,
+        user: str,
+        temperature: float = 0.1,
+        max_tokens: int = 1000,
+        debug_caller: str = "helper",
+        should_stop=None,
+        on_progress=None,
+        stall_after_s: float | None = None,
+        quiet_phase_s: float | None = None,
+    ):
+        """Like ``generate``, but wait for as long as the job makes progress (S62, D148).
+
+        ``generate`` gives up after 120 s and the engine writes on for nobody (V223). This call
+        follows ``core.helper_progress_wait``: no fixed limit while tokens arrive; a stall or a
+        quiet phase past its allowance, or ``should_stop()``, ends the wait and cancels the job.
+        Returns a ``HelperCallResult`` (text, status, seconds, tokens). Deep research's synthesis
+        uses it; every other helper keeps ``generate``.
+        """
+        from core import helper_progress_wait as hpw
+
+        self._last_native_job_cancelled = False
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        out: list = []
+        done = threading.Event()
+        job_cancel = threading.Event()
+        progress = hpw.new_progress()
+        t0 = time.monotonic()
+        wait_kw: dict[str, Any] = {}
+        if stall_after_s is not None:
+            wait_kw["stall_after_s"] = float(stall_after_s)
+        if quiet_phase_s is not None:
+            wait_kw["quiet_phase_s"] = float(quiet_phase_s)
+
+        internal = getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine
+        try:
+            if internal:
+                self._native_engine.enqueue_simple_completion(
+                    messages,
+                    temperature,
+                    max_tokens,
+                    out,
+                    done,
+                    task=task,
+                    debug_caller=debug_caller,
+                    progress=progress,
+                    cancel_event=job_cancel,
+                )
+            else:
+                threading.Thread(
+                    target=self._stream_helper_over_http,
+                    args=(messages, temperature, max_tokens, out, done, progress, job_cancel),
+                    kwargs={"read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
+                    name="helper-http-stream",
+                    daemon=True,
+                ).start()
+            ended = hpw.wait_for_helper_job(
+                done, progress, should_stop=should_stop, on_progress=on_progress, **wait_kw
+            )
+        except Exception as exc:
+            logger.warning("[LLM] %s helper call failed: %s", debug_caller, exc)
+            job_cancel.set()
+            return hpw.HelperCallResult("", hpw.STATUS_FAILED, time.monotonic() - t0, 0)
+
+        seconds = time.monotonic() - t0
+        tokens = int(progress.get("tokens") or 0)
+        if ended == hpw.WAIT_DONE:
+            text = str((out[0] if out else "") or "")
+            if internal:
+                self._last_native_job_cancelled = bool(
+                    self._native_engine.consume_last_job_cancelled()
+                )
+            if text.strip():
+                status = hpw.STATUS_OK
+            elif progress.get("cancelled"):
+                status = hpw.STATUS_CANCELLED
+            elif progress.get("failed"):
+                status = hpw.STATUS_FAILED
+            else:
+                status = hpw.STATUS_EMPTY
+            return hpw.HelperCallResult(text, status, seconds, tokens)
+
+        # Stopped, stalled or quiet too long: cancel this job alone, so the engine stops writing it.
+        job_cancel.set()
+        partial = str(progress.get("text") or "")
+        logger.warning(
+            "[LLM] %s helper wait ended: %s after %.0f s (%d tokens, phase %s)",
+            debug_caller,
+            ended,
+            seconds,
+            tokens,
+            progress.get("phase"),
+        )
+        if ended == hpw.WAIT_STOPPED:
+            return hpw.HelperCallResult(partial, hpw.STATUS_STOPPED, seconds, tokens)
+        if ended == hpw.WAIT_STALLED:
+            status = hpw.STATUS_CUT_OFF if partial.strip() else hpw.STATUS_STALLED
+            return hpw.HelperCallResult(partial, status, seconds, tokens)
+        return hpw.HelperCallResult(partial, hpw.STATUS_NO_FIRST_TOKEN, seconds, tokens)
+
+    def _stream_helper_over_http(
+        self,
+        messages: list,
+        temperature: float,
+        max_tokens: int,
+        out: list,
+        done: threading.Event,
+        progress: dict,
+        job_cancel: threading.Event,
+        *,
+        read_timeout_s: float,
+    ) -> None:
+        """External engine: stream one helper reply, filling ``progress`` like the native engine."""
+        payload: dict[str, Any] = {
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": True,
+        }
+        if self._is_local_llm_service():
+            payload["cache_prompt"] = False
+        text = ""
+        n_tokens = 0
+        now = time.monotonic()
+        progress.update(started_at=now, phase_at=now, phase="reading")
+        try:
+            with requests.post(
+                self.api_url,
+                json=payload,
+                stream=True,
+                timeout=(30, read_timeout_s),
+                headers={"Connection": "close"},
+            ) as r:
+                r.raise_for_status()
+                for raw in r.iter_lines(decode_unicode=True):
+                    if job_cancel.is_set():
+                        progress["cancelled"] = True
+                        text = ""
+                        break
+                    line = (raw or "").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    try:
+                        ch0 = (json.loads(data).get("choices") or [{}])[0]
+                    except Exception:
+                        continue
+                    delta = str(((ch0.get("delta") or {}).get("content")) or "")
+                    finish = ch0.get("finish_reason")
+                    if delta or not finish:
+                        t = time.monotonic()
+                        n_tokens += 1
+                        # Timestamps before the phase: the waiting side reads key by key.
+                        progress.update(tokens=n_tokens, last_token_at=t)
+                        if n_tokens == 1:
+                            progress.update(phase_at=t, first_token_at=t, phase="writing")
+                    if delta:
+                        text += delta
+                        progress["text"] = text
+                    if finish in ("stop", "length"):
+                        break
+        except Exception as exc:
+            logger.warning("[LLM] external helper stream failed: %s", exc)
+            progress["failed"] = True
+            text = ""
+        out.append(text)
+        done.set()
+
     # ============================================================
     def run(self):
         self._cancel_requested = False

@@ -249,6 +249,8 @@ class NativeLlamaEngine(QThread):
         self._n_ctx: int = 4096
         self._n_threads: int = 1
         self._cancel_generation = False
+        # S62 (V230): a Stop cancels the helper jobs put on the queue up to this seq, not later ones.
+        self._cancel_through_seq: int = -1
         self._last_prompt_validation: Any = None
         self._last_parity_report: Any = None
         self._last_trace_preflight: Optional[dict[str, Any]] = None
@@ -302,6 +304,8 @@ class NativeLlamaEngine(QThread):
             self.wait(wait_ms)
 
     def request_cancel_generation(self) -> None:
+        # The seq first: a helper job reads the flag, then compares its own seq with this one.
+        self._cancel_through_seq = self._cmd_queue.last_seq()
         self._cancel_generation = True
 
     def consume_last_job_cancelled(self) -> bool:
@@ -357,8 +361,15 @@ class NativeLlamaEngine(QThread):
     def _should_cancel_background_job(self, cmd: dict) -> bool:
         if cmd.get("op") != "chat_once":
             return bool(self._cancel_generation)
+        job_cancel = cmd.get("cancel_event")
+        if job_cancel is not None and job_cancel.is_set():
+            return True
         epoch = int(cmd.get("epoch") or 0)
-        return bool(self._cancel_generation) or epoch < self._generation_epoch
+        if epoch < self._generation_epoch:
+            return True
+        # S62 (V230): the cancel flag stays set until the next chat turn, so it applies only to
+        # the helper jobs queued before the Stop (or running then), never to later ones.
+        return bool(self._cancel_generation) and int(cmd.get("seq", -1)) <= self._cancel_through_seq
 
     def _emit_job_timing(self, cmd: dict, *, finished_at: float | None = None) -> None:
         if not cmd:
@@ -816,8 +827,14 @@ class NativeLlamaEngine(QThread):
         task: PrimaryEngineTask | str,
         debug_caller: str = "helper",
         debug_exchange_id: int | None = None,
+        progress: dict | None = None,
+        cancel_event: threading.Event | None = None,
     ) -> None:
-        """Non-streaming completion for LLMWorker.generate() helpers (same thread as other ops)."""
+        """Non-streaming completion for LLMWorker.generate() helpers (same thread as other ops).
+
+        ``progress`` (S62): a dict this job updates as it runs (phase, tokens, text so far; see
+        ``core.helper_progress_wait``). ``cancel_event``: set it to cancel this job alone.
+        """
         self._purge_pending_profile_ops()
         self._stamp_enqueue_meta(
             {
@@ -831,6 +848,8 @@ class NativeLlamaEngine(QThread):
                 "debug_caller": debug_caller,
                 "debug_exchange_id": debug_exchange_id,
                 "epoch": self._generation_epoch,
+                "progress": progress,
+                "cancel_event": cancel_event,
             },
             priority=EnginePriority.background,
         )
@@ -2467,21 +2486,33 @@ class NativeLlamaEngine(QThread):
         temperature = float(cmd.get("temperature", 0.1))
         max_tokens = int(cmd.get("max_tokens", 1000))
         cancelled = False
+        progress: Optional[dict] = cmd.get("progress")
+
+        def _note(**kw: Any) -> None:
+            # S62: the waiting side reads this dict; single assignments only (engine thread writes).
+            if progress is not None:
+                for k, v in kw.items():
+                    progress[k] = v
 
         if self._llama is None:
+            _note(failed=True)
             out.append("")
             self._end_active_job(cmd)
             done_event.set()
             return
 
         if self._should_cancel_background_job(cmd):
+            _note(cancelled=True)
             out.append("")
             self._end_active_job(cmd, cancelled=True)
             done_event.set()
             return
 
         started_at = time.perf_counter()
+        _now = time.monotonic()
+        _note(started_at=_now, phase_at=_now, phase="reading")
         text = ""
+        n_tokens = 0
         try:
             contract, _cc_kw = self._prepare_validation_and_logs(
                 messages,
@@ -2553,17 +2584,28 @@ class NativeLlamaEngine(QThread):
                     except Exception:
                         delta = ""
                         finish_reason = None
+                    if progress is not None and (delta or not finish_reason):
+                        _t = time.monotonic()
+                        n_tokens += 1
+                        # Timestamps before the phase: the waiting side reads key by key.
+                        _note(tokens=n_tokens, last_token_at=_t)
+                        if n_tokens == 1:
+                            _note(phase_at=_t, first_token_at=_t, phase="writing")
                     if delta:
                         text += delta
+                        _note(text=text)
                     if finish_reason in ("stop", "length"):
                         break
                 cmd["inference_finished_at"] = time.monotonic()
+                if not cancelled:
+                    _note(phase_at=time.monotonic(), phase="checking")
                 log_inference_token_end(
                     caller=str(cmd.get("debug_caller") or "helper"),
                     exchange_id=cmd.get("debug_exchange_id"),
                 )
 
             if cancelled:
+                _note(cancelled=True)
                 text = ""
                 out.append("")
             else:
@@ -2691,6 +2733,7 @@ class NativeLlamaEngine(QThread):
             )
         except Exception as e:
             logger.exception("[Native] chat_once error: %s", e)
+            _note(failed=True)
             out.append("")
         finally:
             if not cmd.get("inference_finished_at"):

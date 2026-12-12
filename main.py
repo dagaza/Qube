@@ -759,7 +759,11 @@ class Qube:
         self._pending_enrichment_context = payload or {}
 
     def _on_deep_research_progress(self, payload: dict) -> None:
-        logger.info(
+        # S62: the synthesis updates its line about once a second; log each phase once at info.
+        phase_key = (payload.get("request_id"), payload.get("phase"))
+        log = logger.info if phase_key != getattr(self, "_deep_research_logged_phase", None) else logger.debug
+        self._deep_research_logged_phase = phase_key
+        log(
             "[DeepResearch] progress request_id=%s phase=%s %s",
             payload.get("request_id"),
             payload.get("phase"),
@@ -802,12 +806,13 @@ class Qube:
 
     def _on_deep_research_finished(self, payload: dict) -> None:
         logger.info(
-            "[DeepResearch] finished request_id=%s status=%s sources=%s latency_ms=%s synthesis=%s",
+            "[DeepResearch] finished request_id=%s status=%s sources=%s latency_ms=%s synthesis=%s synthesis_status=%s",
             payload.get("request_id"),
             payload.get("status"),
             payload.get("source_count"),
             payload.get("latency_ms"),
             payload.get("synthesis_applied"),
+            payload.get("synthesis_status"),
         )
         conv = getattr(getattr(self, "window", None), "conversations_view", None)
         if conv is not None and hasattr(conv, "on_deep_research_finished"):
@@ -824,6 +829,7 @@ class Qube:
                         query=str(payload.get("query") or ""),
                         source_count=int(payload.get("source_count") or 0),
                         synthesis_applied=bool(payload.get("synthesis_applied")),
+                        synthesis_status=str(payload.get("synthesis_status") or ""),
                     )
                 )
         self._set_deep_research_presence(active=False)

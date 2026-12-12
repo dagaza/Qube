@@ -59,12 +59,14 @@ class PriorityCommandQueue:
         self._lock = threading.Lock()
         self._heap: list[_HeapEntry] = []
         self._seq_counter = itertools.count()
+        self._last_seq = -1
         self._not_empty = threading.Condition(self._lock)
 
     def put(self, cmd: dict, *, priority: EnginePriority | int) -> dict:
         """Enqueue cmd; stamp priority/seq/submitted_at. Returns the stored cmd."""
         with self._not_empty:
             seq = next(self._seq_counter)
+            self._last_seq = seq
             stamped = dict(cmd)
             stamped["priority"] = int(priority)
             stamped["seq"] = seq
@@ -105,6 +107,11 @@ class PriorityCommandQueue:
     def qsize(self) -> int:
         with self._lock:
             return len(self._heap)
+
+    def last_seq(self) -> int:
+        """The seq of the newest command put so far (-1 before the first)."""
+        with self._lock:
+            return self._last_seq
 
     def count(self, predicate: Callable[[dict], bool]) -> int:
         with self._lock:

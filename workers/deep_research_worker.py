@@ -7,6 +7,7 @@ kill switch could reintroduce ``qube.knowledge.deep_research_enabled`` later.
 from __future__ import annotations
 
 import logging
+import time
 from queue import Empty, Queue
 from typing import Any
 
@@ -21,6 +22,13 @@ from core.knowledge.deep_research import (
 from core.knowledge.deep_research_synthesis import (
     compose_deep_research_report,
     synthesize_deep_research_findings,
+)
+from core.helper_progress_wait import (
+    STATUS_EMPTY,
+    STATUS_FAILED,
+    HelperCallResult,
+    HelperProgress,
+    format_elapsed,
 )
 from core.knowledge.evidence_transparency import build_evidence_transparency
 from core.knowledge.graph.bundle_codec import bundle_to_dict
@@ -177,25 +185,56 @@ class DeepResearchWorker(QThread):
         system: str,
         user: str,
         max_tokens: int,
-    ) -> str:
+        should_stop=None,
+        on_progress=None,
+    ) -> HelperCallResult:
+        """The synthesis call: waits for as long as the model makes progress (S62, D148)."""
         llm = self._synthesis_llm
         if llm is None or not hasattr(llm, "generate"):
-            return ""
+            return HelperCallResult("", STATUS_FAILED)
+        kw = dict(
+            task=PrimaryEngineTask.deep_research_synthesis,
+            system=system,
+            user=user,
+            temperature=0.2,
+            max_tokens=max_tokens,
+            debug_caller="deep_research_synthesis",
+        )
         try:
-            return str(
-                llm.generate(
-                    task=PrimaryEngineTask.deep_research_synthesis,
-                    system=system,
-                    user=user,
-                    temperature=0.2,
-                    max_tokens=max_tokens,
-                    debug_caller="deep_research_synthesis",
+            if hasattr(llm, "generate_with_progress"):
+                res = llm.generate_with_progress(
+                    **kw, should_stop=should_stop, on_progress=on_progress
                 )
-                or ""
-            ).strip()
+                return HelperCallResult(
+                    str(res.text or "").strip(), res.status, res.seconds, res.tokens
+                )
+            text = str(llm.generate(**kw) or "").strip()
+            return HelperCallResult(text, "ok" if text else STATUS_EMPTY)
         except Exception as exc:
             logger.warning("[DeepResearch] synthesis LLM failed: %s", exc)
-            return ""
+            return HelperCallResult("", STATUS_FAILED)
+
+    def _synthesis_progress_cb(self, request_id: str):
+        """The panel's line while the synthesis runs, at most about once a second."""
+        state = {"last_emit": 0.0, "last_message": ""}
+
+        def _cb(p: HelperProgress) -> None:
+            if p.phase in ("writing", "checking"):
+                message = (
+                    f"Writing the findings · {format_elapsed(p.elapsed_s)} · {p.words} words"
+                )
+            else:
+                message = "Reading the sources…"
+            now = time.monotonic()
+            if message == state["last_message"] or now - state["last_emit"] < 1.0:
+                return
+            state["last_emit"], state["last_message"] = now, message
+            self._emit_progress(
+                DeepResearchProgress(phase="synthesizing", message=message),
+                request_id=request_id,
+            )
+
+        return _cb
 
     def _finalize_report(
         self,
@@ -222,17 +261,20 @@ class DeepResearchWorker(QThread):
             self._emit_progress(
                 DeepResearchProgress(
                     phase="synthesizing",
-                    message="Synthesizing findings from evidence…",
+                    message="Reading the sources…",
                 ),
                 request_id=request_id,
             )
             max_tokens = profile_spec.synthesis_max_tokens
+            on_progress = self._synthesis_progress_cb(request_id)
 
-            def generate_fn(system: str, user: str) -> str:
+            def generate_fn(system: str, user: str) -> HelperCallResult:
                 return self._synthesis_generate(
                     system=system,
                     user=user,
                     max_tokens=max_tokens,
+                    should_stop=lambda: self._is_cancelled(request_id),
+                    on_progress=on_progress,
                 )
 
         synthesis = synthesize_deep_research_findings(
@@ -256,6 +298,7 @@ class DeepResearchWorker(QThread):
         )
         diagnostics = dict(result.diagnostics)
         diagnostics["synthesis_applied"] = synthesis.synthesized
+        diagnostics["synthesis_status"] = synthesis.status
         transparency = build_evidence_transparency(
             bundle,
             diagnostics=diagnostics,
@@ -337,6 +380,7 @@ class DeepResearchWorker(QThread):
                 finished["evidence_transparency"] = transparency
                 finished["bundle_dict"] = bundle_dict
                 finished["synthesis_applied"] = diagnostics.get("synthesis_applied", False)
+                finished["synthesis_status"] = diagnostics.get("synthesis_status", "")
                 finished["deep_research_profile"] = profile_spec.id
                 finished["deep_research_profile_downgraded"] = resolved_profile.downgraded
                 self.finished.emit(finished)
