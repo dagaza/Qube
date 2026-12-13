@@ -5,6 +5,7 @@ Delegates scoring to ``core.output_degeneration``; preserves legacy trace field 
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Literal
 
@@ -34,10 +35,22 @@ class HistoryDegenerationResult:
     flags: tuple[str, ...]
     suspect: bool
     output_degeneration: OutputDegenerationResult | None = None
+    natural_end: bool = False
 
     @property
     def should_suppress(self) -> bool:
         return self.suspect
+
+    @property
+    def kept_after_natural_end(self) -> bool:
+        """HIGH only for how a reply the model ended itself ends (S65): kept, not an anomaly."""
+        od = self.output_degeneration
+        return bool(
+            self.natural_end
+            and not self.suspect
+            and od is not None
+            and od.risk == "HIGH"
+        )
 
     def trace_fields(self) -> dict[str, object]:
         fields: dict[str, object] = {
@@ -45,6 +58,7 @@ class HistoryDegenerationResult:
             "history_degeneration_flags": list(self.flags),
             "history_degeneration_suspect": self.suspect,
             "history_degeneration_suppressed": self.should_suppress,
+            "history_degeneration_natural_end": self.natural_end,
         }
         if self.output_degeneration is not None:
             fields.update(self.output_degeneration.trace_fields())
@@ -74,14 +88,35 @@ def _legacy_flags(result: OutputDegenerationResult) -> tuple[str, ...]:
     return tuple(out)
 
 
+# A reply that stops on a bare list marker ("1." or "-") is unfinished even when
+# the model ended it: it keeps today's rule.
+_BARE_LIST_MARKER_END = re.compile(r"(?:^|\n)\s*(?:\d+\.|[-*])\s*$")
+
+
 def score_history_degeneration(
     text: str,
     *,
     stream_cancelled: bool = False,
+    natural_end: bool = False,
 ) -> HistoryDegenerationResult:
-    """Score assistant text for history-poisoning degeneration markers."""
+    """Score assistant text for history-poisoning degeneration markers.
+
+    ``natural_end``: the model ended the reply itself (its own stop; no cancel, no
+    length cut, no Stop from the user). Then only loop markers suppress it, as
+    after a cancel (S65), unless it stops on a bare list marker.
+    """
+    natural = bool(natural_end) and not stream_cancelled
     detected = detect_output_degeneration(text)
-    suspect = should_suppress_history(detected, stream_cancelled=stream_cancelled)
+    suspect = should_suppress_history(
+        detected, stream_cancelled=stream_cancelled, natural_end=natural
+    )
+    if (
+        natural
+        and not suspect
+        and detected.risk == "HIGH"
+        and _BARE_LIST_MARKER_END.search((text or "").rstrip() + "\n")
+    ):
+        suspect = True
     score = detected.composite_score
     if suspect and score < HIGH_THRESHOLD:
         score = HIGH_THRESHOLD
@@ -90,6 +125,7 @@ def score_history_degeneration(
         flags=_legacy_flags(detected),
         suspect=suspect,
         output_degeneration=detected,
+        natural_end=natural,
     )
 
 
@@ -97,9 +133,12 @@ def resolve_assistant_history_content(
     text: str,
     *,
     stream_cancelled: bool = False,
+    natural_end: bool = False,
 ) -> tuple[str, HistoryDegenerationResult]:
     """Return the assistant content to store in session history."""
-    result = score_history_degeneration(text, stream_cancelled=stream_cancelled)
+    result = score_history_degeneration(
+        text, stream_cancelled=stream_cancelled, natural_end=natural_end
+    )
     if result.should_suppress:
         return HISTORY_SUPPRESSION_PLACEHOLDER, result
     return (text or "").strip(), result
@@ -112,6 +151,8 @@ def history_suppression_reason(
 ) -> str:
     """Telemetry label for why history was or was not suppressed."""
     if not result.should_suppress:
+        if result.kept_after_natural_end:
+            return "natural_end_class_b_kept"
         if stream_cancelled and result.output_degeneration is not None:
             od = result.output_degeneration
             if od.risk == "HIGH":
@@ -120,3 +161,22 @@ def history_suppression_reason(
     if stream_cancelled:
         return "pathology"
     return "natural_incomplete"
+
+
+def degeneration_risk_for_health(result: HistoryDegenerationResult) -> str:
+    """The turn's degeneration risk as conversation health counts it.
+
+    A reply the model ended itself, kept because only its ending looked
+    unfinished, is not an anomaly (S65): it must not move the chat to the
+    warning or recovery mode.
+    """
+    if result.kept_after_natural_end:
+        return "LOW"
+    od = result.output_degeneration
+    if od is not None:
+        return str(od.risk)
+    if result.score >= HIGH_THRESHOLD:
+        return "HIGH"
+    if result.score >= 0.35:
+        return "MEDIUM"
+    return "LOW"

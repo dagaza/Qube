@@ -13,6 +13,12 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Literal, Optional
 
+from core.degeneration_markdown import (
+    PUNCT_RUN,
+    punctuation_loop_score,
+    repeated_line_loop,
+    repetition_atoms,
+)
 from core.harmony_degeneration import (
     find_degeneration_start,
     harmony_tail_degenerate,
@@ -74,7 +80,7 @@ _BROKEN_LIST_LINE = re.compile(
     r"(?i)\n\s*\d+\.\s*\*\*[^\n]*(?:\?\?|\*\*\s*‑\s*\d+\s*–\s*–|‑\s*\d+\s*–\s*–)"
 )
 _BARE_NUMBERED_RUN = re.compile(r"(?:^|\n)\s*\d+\.\s*(?:\n|$)", re.M)
-_PUNCT_RUN = re.compile(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{24,}")
+_PUNCT_RUN = PUNCT_RUN
 _MARKDOWN_HEADER_SPAM = re.compile(r"(?:^|\n)\s*#{2,6}\s+\S", re.M)
 _BOLD_SPAM = re.compile(r"\*\*")
 _ORPHAN_BOLD = re.compile(r"\*\*[^*\n]{0,120}(?:\?\?|‑‑|\?\s*$)")
@@ -141,16 +147,19 @@ def should_suppress_history(
     result: OutputDegenerationResult,
     *,
     stream_cancelled: bool = False,
+    natural_end: bool = False,
 ) -> bool:
     """
     Whether assistant text should be replaced with the history suppression placeholder.
 
     After a worker-initiated stream cancel, Class-B-only artifacts (unfinished bullets,
-    tables, headings) must not poison session history.
+    tables, headings) must not poison session history. The same holds when the model
+    ended the reply itself (``natural_end``, S65): a last bullet, a missing full stop
+    or many bold labels do not make a finished reply degenerate.
     """
     if result.risk != "HIGH":
         return False
-    if not stream_cancelled:
+    if not (stream_cancelled or natural_end):
         return True
     return (
         _critical_stream_pathology(result.components)
@@ -167,7 +176,7 @@ def _score_repetition(text: str) -> float:
     if len(t) < 24:
         return 0.0
     tail = t[-600:]
-    atoms = tail.split()
+    atoms = repetition_atoms(tail)
     if len(atoms) >= 8:
         run = 1
         best = 1
@@ -185,11 +194,8 @@ def _score_repetition(text: str) -> float:
             return 0.45
 
     lines = [ln.strip() for ln in tail.splitlines() if ln.strip()]
-    if len(lines) >= 3:
-        counts = Counter(lines)
-        most_common_n, freq = counts.most_common(1)[0]
-        if freq >= 3 and len(most_common_n) <= 48:
-            return 0.85
+    if len(lines) >= 3 and repeated_line_loop(lines):
+        return 0.85
 
     words = re.findall(r"[a-zA-Z]{3,}", tail.lower())
     if len(words) >= 12:
@@ -201,7 +207,9 @@ def _score_repetition(text: str) -> float:
     return 0.0
 
 
-def _score_malformed_list(text: str) -> float:
+def _score_malformed_list(text: str, *, live: bool = False) -> float:
+    """Broken or empty list markup. ``live``: the stream is still being written,
+    so a bold label not yet closed at its end is not broken (S65)."""
     t = (text or "").strip()
     if not t:
         return 0.0
@@ -213,7 +221,7 @@ def _score_malformed_list(text: str) -> float:
     bare = _BARE_NUMBERED_RUN.findall(t[-400:])
     if len(bare) >= 4:
         score = max(score, 0.85)
-    if _UNFINISHED_BOLD_ITEM.search(t):
+    if not live and _UNFINISHED_BOLD_ITEM.search(t):
         score = max(score, 0.7)
     return _clamp01(score)
 
@@ -265,18 +273,7 @@ def _score_punctuation_loop(text: str) -> float:
         return 0.0
     if harmony_tail_degenerate(t):
         return 1.0
-    tail = t[-500:]
-    if _PUNCT_RUN.search(tail):
-        return 0.95
-    spaced = re.search(
-        r"[\s\u00a0\u202f\u2009\u200a\u2028.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{28,}",
-        tail,
-    )
-    if spaced is not None:
-        punct_chars = len(re.findall(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]", spaced.group(0)))
-        if punct_chars >= 12:
-            return 0.9
-    return 0.0
+    return punctuation_loop_score(t[-500:])
 
 
 def _score_markdown_explosion(text: str) -> float:
@@ -312,22 +309,15 @@ def _score_entropy_collapse(text: str) -> float:
     if len(t) < 120:
         return 0.0
     tail = t[-400:]
-    if _PUNCT_RUN.search(tail):
-        return 0.95
-    spaced = re.search(
-        r"[\s\u00a0\u202f\u2009\u200a\u2028.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{28,}",
-        tail,
-    )
-    if spaced is not None:
-        punct_chars = len(re.findall(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]", spaced.group(0)))
-        if punct_chars >= 12:
-            return 0.9
+    punct = punctuation_loop_score(tail)
+    if punct:
+        return punct
 
     letters = sum(1 for c in tail if c.isalpha())
     if letters / max(len(tail), 1) < 0.25:
         return 0.85
 
-    atoms = tail.split()
+    atoms = repetition_atoms(tail)
     if len(atoms) >= 10:
         run = 1
         best = 1
@@ -502,7 +492,7 @@ def detect_stream_pathology(text: str) -> OutputDegenerationResult:
 
     components = OutputDegenerationComponents(
         repetition=_score_repetition(t),
-        malformed_list=_score_malformed_list(t),
+        malformed_list=_score_malformed_list(t, live=True),
         self_correction=_score_self_correction(t),
         meta_commentary=_score_meta_commentary(t),
         unfinished_bullet=0.0,

@@ -14,6 +14,7 @@ _ADVISORY_THRESHOLD = 0.5
 _HARD_THRESHOLD = 0.9
 _CLUSTER_WINDOW = 40
 _CLUSTER_MIN_COUNT = 4
+_LOOP_PHRASE_WORDS = 4
 
 _ENGLISH_STOPWORDS = frozenset(
     {
@@ -311,7 +312,10 @@ def analyze_degeneration(text: str) -> DegenerationAnalysis:
     word_count = len(words)
     threshold = _repeat_count_threshold(word_count, list_heavy)
     min_ratio = _min_repeat_ratio(word_count)
-    chunk_sizes = (4,) if list_heavy else (2, 3, 4)
+    # 4-word phrases only (S65, R6). A loop repeats a span of text, so a 4-word phrase in it repeats as
+    # often as any shorter one; a 2- or 3-word phrase repeated on its own is a document's subject
+    # ("the water" in a water-cycle lesson), not a loop.
+    chunk_sizes = (_LOOP_PHRASE_WORDS,)
 
     best_score = 0.0
     best_offender: str | None = None

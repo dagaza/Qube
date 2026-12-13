@@ -8,6 +8,8 @@ from __future__ import annotations
 import re
 from typing import Optional
 
+from core.degeneration_markdown import PUNCT_CHARS, PUNCT_RUN, punctuation_loop_score
+
 # Log-derived planning / loop tails (never valid user-facing answer text).
 _PLANNING_TAIL = re.compile(
     r"(?is)"
@@ -104,8 +106,8 @@ def truncate_at_degeneration(text: str) -> str:
     return text[:cut].rstrip()
 
 
-_PUNCT_RUN = re.compile(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{24,}")
-_PUNCT_CHARS = re.compile(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]")
+_PUNCT_RUN = PUNCT_RUN
+_PUNCT_CHARS = PUNCT_CHARS
 
 
 _ORPHAN_LIST_FRAGMENT = re.compile(
@@ -130,13 +132,5 @@ def harmony_tail_degenerate(text: str, *, tail_chars: int = 500) -> bool:
         return False
     if find_degeneration_start(text) is not None:
         return True
-    tail = text[-tail_chars:]
-    if _PUNCT_RUN.search(tail):
-        return True
-    spaced = re.search(
-        r"[\s\u00a0\u202f\u2009\u200a\u2028.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{28,}",
-        tail,
-    )
-    if spaced is not None and len(_PUNCT_CHARS.findall(spaced.group(0))) >= 12:
-        return True
-    return False
+    # A table's separator rows and rule lines are set aside (S65).
+    return punctuation_loop_score(text[-tail_chars:]) > 0.0

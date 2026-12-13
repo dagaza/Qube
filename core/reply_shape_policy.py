@@ -165,15 +165,24 @@ def resolve_reply_shape_policy(
 
     mode = base_mode
 
-    if require_list and mode == "brief":
-        conflicts.append("brief_vs_enumeration")
-        mode = "structured"
-        notes.append("upgraded_brief_to_structured_for_enumeration")
+    # A turn with no retrieval that matches no pattern starts "mixed" (S64, D151),
+    # where it used to start "brief"; on that route enumerations and compare
+    # follow-ups are still upgraded to "structured", so they keep their format.
+    route = str(execution_route or "").upper().strip()
+    none_default = route == "NONE" and bool((user_query or "").strip())
+    upgradable = ("brief", "mixed") if none_default else ("brief",)
 
-    if fu.active and fu.kind == FollowUpKind.COMPARE and mode == "brief":
-        conflicts.append("brief_vs_compare")
+    if require_list and mode in upgradable:
+        if mode == "brief":
+            conflicts.append("brief_vs_enumeration")
+        notes.append(f"upgraded_{mode}_to_structured_for_enumeration")
         mode = "structured"
-        notes.append("upgraded_brief_to_structured_for_compare")
+
+    if fu.active and fu.kind == FollowUpKind.COMPARE and mode in upgradable:
+        if mode == "brief":
+            conflicts.append("brief_vs_compare")
+        notes.append(f"upgraded_{mode}_to_structured_for_compare")
+        mode = "structured"
 
     if format_intent == "follow_up" and mode == "brief" and not require_list:
         mode = "mixed"

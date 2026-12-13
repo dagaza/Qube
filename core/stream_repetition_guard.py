@@ -16,14 +16,21 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Optional
 
+from core.degeneration_markdown import (
+    PUNCT_CHARS,
+    PUNCT_RUN,
+    SPACED_PUNCT_MIN_CHARS,
+    SPACED_PUNCT_RUN,
+    mask_markdown_structure,
+    repetition_atoms,
+)
+
 if TYPE_CHECKING:
     from core.generation_risk_profile import GenerationRiskProfile
 
-_PUNCT_RUN = re.compile(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{24,}")
-_PUNCT_CHARS_RE = re.compile(r"[.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]")
-_SPACED_PUNCT_TAIL_RE = re.compile(
-    r"[\s\u00a0\u202f\u2009\u200a\u2028.…?\u2026\u2010\u2011\u2012\u2013\u2014\-]{28,}"
-)
+_PUNCT_RUN = PUNCT_RUN
+_PUNCT_CHARS_RE = PUNCT_CHARS
+_SPACED_PUNCT_TAIL_RE = SPACED_PUNCT_RUN
 _BARE_NUMBERED_LINE = re.compile(r"^\s*(\d+)\.\s*(.*)$", re.M)
 
 
@@ -147,12 +154,17 @@ class StreamRepetitionGuard:
         if len(self._buffer) > self._tail_chars:
             self._buffer = self._buffer[-self._tail_chars:]
 
-        if _PUNCT_RUN.search(self._buffer):
+        # A table's separator rows and rule lines are not punctuation loops (S65).
+        punct_view = mask_markdown_structure(self._buffer)
+        if _PUNCT_RUN.search(punct_view):
             self._tripped = True
             self._trip_reason = "punctuation run degeneration in stream tail"
             return True
-        spaced_tail = _SPACED_PUNCT_TAIL_RE.search(self._buffer)
-        if spaced_tail is not None and len(_PUNCT_CHARS_RE.findall(spaced_tail.group(0))) >= 12:
+        spaced_tail = _SPACED_PUNCT_TAIL_RE.search(punct_view)
+        if (
+            spaced_tail is not None
+            and len(_PUNCT_CHARS_RE.findall(spaced_tail.group(0))) >= SPACED_PUNCT_MIN_CHARS
+        ):
             self._tripped = True
             self._trip_reason = "spaced punctuation degeneration in stream tail"
             return True
@@ -162,7 +174,8 @@ class StreamRepetitionGuard:
             self._trip_reason = "numbered list loop degeneration in stream tail"
             return True
 
-        atoms = self._buffer.split()
+        # Empty table cells are not a repeated atom (S65).
+        atoms = repetition_atoms(self._buffer)
         if len(atoms) < self._min_repeats:
             return False
 

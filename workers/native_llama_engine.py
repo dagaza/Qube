@@ -2122,6 +2122,11 @@ class NativeLlamaEngine(QThread):
             gt_early_sent = False
             chunk_count = 0
             stream_finish_reason = ""
+            # How the reply the user keeps ended ("stop": the model's own end), for
+            # the worker's history check (S65). Unknown ("") when a fallback or a
+            # retry wrote it.
+            self.last_turn_finish_reason = ""
+            finish_reason_known = True
 
             if token_trace_enabled():
                 live_trace = LiveStreamTokenTrace(
@@ -2321,6 +2326,7 @@ class NativeLlamaEngine(QThread):
                     ).strip()
                     if recovered:
                         final_text = recovered
+                        finish_reason_known = False
                         # Hold UI/TTS until validation/retry — a format
                         # fallback may replace this provisional output.
                         token_queue.put(("recovery", recovered))
@@ -2393,6 +2399,11 @@ class NativeLlamaEngine(QThread):
                 )
                 if val_trace.retry_replaced_stream:
                     token_queue.put(("replace", final_text))
+                self.last_turn_finish_reason = (
+                    str(cmd.get("stream_finish_reason") or "")
+                    if finish_reason_known and not val_trace.retry_replaced_stream
+                    else ""
+                )
                 self._last_prompt_contract = final_contract
                 latest_user_query = ""
                 for _m in reversed(messages):
