@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.4.9] - 2026-12-13
+
 ### Added
 - **Developer tools:** A set of 34 invented long questions for **Evidence** (`eval/retrieval_corpus/v1_evidence_long.json`), in 13 disciplines and with 4 about invented subjects, each also asked in a short wording, with the scholarly sources' results captured and labelled blind, so the search and the relevance filter can be measured on long questions offline. The capture tool (`tools/capture_knowledge_fixture.py`) records each source's response time and can also search a discipline's own sources, the question's topic (`--topic-arm`) and a second search on the field's own terms (`--second-arm`); the replay (`tools/evaluate_knowledge_quality.py`) gains `--route-arm policy`, which replays the sources today's routing picks.
 
