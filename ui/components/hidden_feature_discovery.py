@@ -1,4 +1,8 @@
-"""Setup-tour-style coach panel for one-shot hidden feature discoveries."""
+"""Setup-tour-style coach panel for one-shot hidden feature discoveries.
+
+Not wired from the UI today (composer @ discovery disabled in conversations_view).
+Re-enable via ``ChatComposerInput._maybe_show_at_discovery``.
+"""
 
 from __future__ import annotations
 
