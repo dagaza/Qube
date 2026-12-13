@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from core.degeneration_markdown import blank_markdown_structure
 from core.gemma_output_strip import looks_like_gemma_output_artifact, strip_gemma_output_artifacts
 from core.harmony_degeneration import polish_harmony_visible_text
 from core.redacted_thinking_filter import _longest_suffix_that_is_prefix_of
@@ -110,10 +111,14 @@ def _longest_suffix_scaffold_prefix(s: str) -> int:
 
 
 def _strip_degenerate_punctuation_tail(text: str) -> str:
-    """Drop gpt-oss punctuation filler and any incomplete clause before it."""
+    """Drop gpt-oss punctuation filler and any incomplete clause before it.
+
+    A table's separator rows and rule lines are not filler (S65): they are blanked
+    before the search, and the cut is made in ``text`` at the same offset.
+    """
     if not text:
         return text
-    for match in _DEGENERATE_PUNCT_SEGMENT.finditer(text):
+    for match in _DEGENERATE_PUNCT_SEGMENT.finditer(blank_markdown_structure(text)):
         segment = match.group(0)
         punct_count = sum(1 for ch in segment if ch in _PUNCT_CHARS)
         if punct_count < 8:

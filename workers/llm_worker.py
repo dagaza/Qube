@@ -184,6 +184,7 @@ from core.generation_debug_capture import (
     generation_debug_enabled,
 )
 from core.history_degeneration import (
+    degeneration_risk_for_health,
     history_suppression_reason,
     resolve_assistant_history_content,
 )
@@ -1379,11 +1380,13 @@ class LLMWorker(QThread):
             self._mark_skip_enrichment("empty_visible_output")
             return
 
+        stream_cancelled = bool(
+            getattr(self, "_turn_stream_degeneration_cancelled", False)
+        )
         history_content, degeneration = resolve_assistant_history_content(
             final_text,
-            stream_cancelled=bool(
-                getattr(self, "_turn_stream_degeneration_cancelled", False)
-            ),
+            stream_cancelled=stream_cancelled,
+            natural_end=self._turn_ended_naturally(),
         )
         sources = list(all_ui_sources or [])
         history_content = self._finalize_citation_integrity_text(
@@ -1761,6 +1764,8 @@ class LLMWorker(QThread):
         self._turn_context: TurnContext | None = None
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
+        # How the engine's stream ended ("stop": the model ended the reply itself).
+        self._turn_model_finish = ""
         # Think: the reply's reasoning, kept apart from the answer (shown, saved
         # with the reply, never spoken or sent back to the model).
         self._turn_reasoning_text = ""
@@ -1784,6 +1789,13 @@ class LLMWorker(QThread):
     def _mark_stream_degeneration_cancelled(self) -> None:
         self._turn_stream_degeneration_cancelled = True
 
+    def _turn_ended_naturally(self) -> bool:
+        """The model ended this turn's reply itself: its own stop, no cancel (S65)."""
+        return (
+            str(getattr(self, "_turn_model_finish", "") or "") == "stop"
+            and not bool(getattr(self, "_turn_stream_degeneration_cancelled", False))
+        )
+
     def _finalize_conversation_health_after_turn(self, final_text: str) -> None:
         sid = str(self.session_id or "")
         if not sid:
@@ -1794,13 +1806,7 @@ class LLMWorker(QThread):
         history_suppressed = False
         if degeneration is not None:
             history_suppressed = bool(degeneration.should_suppress)
-            od = degeneration.output_degeneration
-            if od is not None:
-                deg_risk = str(od.risk)
-            elif degeneration.score >= 0.55:
-                deg_risk = "HIGH"
-            elif degeneration.score >= 0.35:
-                deg_risk = "MEDIUM"
+            deg_risk = degeneration_risk_for_health(degeneration)
         elif (final_text or "").strip():
             from core.output_degeneration import detect_output_degeneration
 
@@ -5467,6 +5473,7 @@ class LLMWorker(QThread):
                         continue
 
             raw_external_text = final_text
+            self._turn_model_finish = str(external_finish_reason or "")
             if final_text:
                 final_text = strip_output_artifacts(final_text, harmony_active=False)
 
@@ -5935,6 +5942,9 @@ class LLMWorker(QThread):
                     self._queue_tts_sentence(err_txt)
             elif kind == "end":
                 native_end_text = str(data or "")
+                self._turn_model_finish = str(
+                    getattr(self._native_engine, "last_turn_finish_reason", "") or ""
+                )
                 _flush_tail()
                 saw_end = True
                 break
