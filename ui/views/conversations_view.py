@@ -169,13 +169,13 @@ from core.composer_mention_trigger import (
     resolve_mention_release,
 )
 from core.app_settings import (
-    get_composer_at_mention_discovered,
     get_engine_mode,
     get_native_reasoning_display_user_override,
     get_ui_assistant_message_background,
-    set_composer_at_mention_discovered,
     set_native_reasoning_display_enabled,
 )
+# get_composer_at_mention_discovered / set_composer_at_mention_discovered — used by
+# disabled first-time @ picker discovery (hidden_feature_discovery).
 from core.knowledge.deep_research_ui import deep_research_progress_percent
 from core.knowledge.types import SERVICE_SCIENTIFIC_EVIDENCE
 from ui.sidebar_dimensions import LEFT_NAV_LIST_SIDEBAR_WIDTH
@@ -216,7 +216,7 @@ from ui.components.stream_markdown_split import (
 from ui.components.composer_mention_popup import ComposerMentionPopup
 from ui.components.composer_context_chips import ComposerContextChipStrip
 from ui.components.composer_recent_mentions import ComposerRecentMentionsRow
-from ui.components.hidden_feature_discovery import present_composer_at_mention_discovery
+# from ui.components.hidden_feature_discovery import present_composer_at_mention_discovery
 from ui.components.ingest_progress_row import IngestProgressRow
 from ui.components.typing_indicator import TypingIndicatorWidget, TypingIndicatorMode
 from ui.components.transcript_timeline_rail import (
@@ -1592,20 +1592,23 @@ class ChatComposerEdit(QPlainTextEdit):
         self._open_mention_menu(at_pos, query)
 
     def _maybe_show_at_discovery(self, popup: ComposerMentionPopup) -> None:
-        if get_composer_at_mention_discovered():
-            return
-        set_composer_at_mention_discovered(True)
-        win = self.window()
-        if win is None or popup is None:
-            return
-        QTimer.singleShot(
-            80,
-            lambda: present_composer_at_mention_discovery(
-                win,
-                popup,
-                on_finished=lambda: self.setFocus(),
-            ),
-        )
+        # Disabled: one-shot "Hidden feature found" coach + fireworks on first @ menu.
+        # Module kept for reuse: ui/components/hidden_feature_discovery.py
+        return
+        # if get_composer_at_mention_discovered():
+        #     return
+        # set_composer_at_mention_discovered(True)
+        # win = self.window()
+        # if win is None or popup is None:
+        #     return
+        # QTimer.singleShot(
+        #     80,
+        #     lambda: present_composer_at_mention_discovery(
+        #         win,
+        #         popup,
+        #         on_finished=lambda: self.setFocus(),
+        #     ),
+        # )
 
     def _on_text_changed_mention(self) -> None:
         if not self._mention_popup:
