@@ -700,6 +700,13 @@ class AgentMessageLabel(QTextBrowser):
         self.setFrameShadow(QFrame.Shadow.Plain)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        # The bubble is sized to its last line of text, a few px shorter than the
+        # document (whose height adds the last line's extra line spacing), so Qt
+        # would give the hidden scrollbar a small range: the wheel, or End/PageDown
+        # in a clicked bubble, would then nudge the text inside the bubble. Keep
+        # the range at zero so the transcript is the only thing that scrolls.
+        self._pinning_scroll_range = False
+        self.verticalScrollBar().rangeChanged.connect(self._pin_vertical_scroll_range)
         self.setLineWrapMode(QTextEdit.LineWrapMode.WidgetWidth)
         self.setWordWrapMode(QTextOption.WrapMode.WordWrap)
         self.setTabChangesFocus(False)
@@ -735,6 +742,16 @@ class AgentMessageLabel(QTextBrowser):
         if doc_layout is not None and hasattr(doc_layout, "documentSizeChanged"):
             doc_layout.documentSizeChanged.connect(self._on_document_size_changed)
             self._doc_layout_connected = True
+
+    def _pin_vertical_scroll_range(self, minimum: int, maximum: int) -> None:
+        """Undo Qt's scroll range; changes only the range, never the text cursor or selection."""
+        if self._pinning_scroll_range or (minimum == 0 and maximum == 0):
+            return
+        self._pinning_scroll_range = True
+        try:
+            self.verticalScrollBar().setRange(0, 0)
+        finally:
+            self._pinning_scroll_range = False
 
     def _apply_document_paragraph_formats(
         self, doc, pct: int, justify_transcript: bool
