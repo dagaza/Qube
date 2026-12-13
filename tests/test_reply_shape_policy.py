@@ -28,6 +28,19 @@ class TestReplyShapePolicy(unittest.TestCase):
         self.assertEqual(policy.format_intent, "brief")
 
     def test_enumeration_upgrades_brief_conflict(self) -> None:
+        # A lookup pattern ("What is…") makes the base mode brief; the enumeration wins.
+        # Since S64 (D151) a NONE turn without a lookup pattern starts "mixed" and has
+        # no brief conflict: tests/test_s64_reply_length.py covers that case.
+        policy = resolve_reply_shape_policy(
+            execution_route="NONE",
+            user_query="What is the population of each of the major ethnic groups in Nepal?",
+        )
+        self.assertEqual(policy.chat_format_mode, "structured")
+        self.assertEqual(policy.format_intent, "enumeration")
+        self.assertTrue(policy.require_list_format)
+        self.assertIn("brief_vs_enumeration", policy.instruction_conflicts)
+
+    def test_enumeration_without_lookup_is_structured(self) -> None:
         policy = resolve_reply_shape_policy(
             execution_route="NONE",
             user_query="What are the major ethnic groups in Nepal?",
@@ -35,7 +48,8 @@ class TestReplyShapePolicy(unittest.TestCase):
         self.assertEqual(policy.chat_format_mode, "structured")
         self.assertEqual(policy.format_intent, "enumeration")
         self.assertTrue(policy.require_list_format)
-        self.assertIn("brief_vs_enumeration", policy.instruction_conflicts)
+        self.assertEqual(policy.instruction_conflicts, ())
+        self.assertIn("upgraded_mixed_to_structured_for_enumeration", policy.resolution_notes)
 
     def test_compare_follow_up_structured(self) -> None:
         fu = FollowUpClassification(FollowUpKind.COMPARE, 0.7, ("compare",))

@@ -63,7 +63,13 @@ def resolve_chat_format_mode(
     """
     Deterministic chat-only formatting mode from route + user query.
 
-    Precedence: structured signals > retrieval routes > brief lookup > NONE default > mixed.
+    Precedence: structured signals > retrieval routes > brief lookup > mixed.
+
+    A turn with no retrieval (route NONE) that matches no pattern is "mixed",
+    which adds no length hint: the model sizes the reply to the request.
+    Before S64 it was "brief", so a request to create a document or a plan
+    ("Create a job description…", "Draft a cover letter…") was told to keep
+    to one short paragraph (S64, D151).
     """
     route = str(execution_route or "").upper().strip()
     q = (user_query or "").strip()
@@ -82,8 +88,5 @@ def resolve_chat_format_mode(
     for pat in _BRIEF_LOOKUP_PATTERNS:
         if pat.search(q_lower):
             return "brief"
-
-    if route == "NONE":
-        return "brief"
 
     return "mixed"
