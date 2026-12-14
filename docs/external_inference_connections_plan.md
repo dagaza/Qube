@@ -1200,7 +1200,7 @@ Run manually, and nightly where an endpoint exists. It grows by phase:
 
 - **Servers:**
   - Phase 0: LM Studio, Ollama and llama-server on this computer.
-  - Phase 1: llama-server on another LAN machine; vLLM or SGLang; a LiteLLM gateway (Docker or a rented GPU).
+  - Phase 1: llama-server on another LAN machine; vLLM or SGLang; a LiteLLM gateway (Docker or a rented GPU). The owner's LAN test machine covers the first two, and the gateway in front of them (§12.9).
   - Phase 2: OpenAI or Azure OpenAI when keys are available; an HTTPS endpoint signed by a company-style CA; a proxy.
 - **Models on each server:**
   - an ordinary instruct model;
@@ -1583,6 +1583,41 @@ Stop, report, and wait for the owner when any of these happens:
 - **Live web search** (the deep research scenarios; `docs/knowledge_retrieval_followups.md` §7):
   - DuckDuckGo: at least 600 s between searches, and stop at the first block;
   - OpenAlex's keyless quota is about 100 searches per UTC day.
+- **LAN test machine (the remote server for Phase 1 and later).** The owner's second computer: Windows 11 (Atlas OS), an NVIDIA RTX 5070 Ti (16 GB, Blackwell), 64 GB RAM.
+  - **Who sets it up.** The owner sets it up. An agent on this computer only sends requests to it over the LAN. The owner provides its address and key at run time; neither goes into the repo.
+  - **When.** It must be running before Phase 1's kick-off review (§12.3). The review probes it to answer Q6, Q11, Q12, Q13 and Q16 for vLLM, before any Phase 1 code.
+  - **Optional earlier use.** During Phase 0, recorded vLLM streams can be added to C1's corpus.
+  - **Native Windows servers, the reliable first step:**
+    - llama.cpp's own `llama-server` (the official Windows CUDA release, port 8080) for the matrix's "llama-server on another LAN machine" row;
+    - optionally Ollama or LM Studio for Windows.
+
+    Each needs a Windows Firewall inbound rule for its port, on the Private profile only.
+  - **vLLM.** vLLM has no native Windows support, so it runs in WSL2 (Ubuntu 24.04). These points are unverified as of 2026-12-14; check each in this order:
+    1. **WSL2 on Atlas OS.** Check that WSL2 installs and runs (`wsl --install -d Ubuntu-24.04`). Atlas OS's own test checklist lists WSL and Hyper-V; whether they work by default isn't confirmed.
+    2. **The GPU inside WSL.** `nvidia-smi` inside WSL must show the GPU. WSL gets CUDA from the Windows driver: install no Linux driver.
+    3. **vLLM on Blackwell (sm_120).** Community reports in late 2025 and early 2026 say a current vLLM release works under WSL2, with gaps:
+       - AWQ models ran with `--quantization awq_marlin`, sometimes with the Triton attention backend;
+       - some FP8 and NVFP4 kernels were missing.
+    4. **Reaching it from the LAN.** WSL2's default NAT network isn't reachable from the LAN. Use one of:
+       - mirrored networking (`networkingMode=mirrored` in `.wslconfig`), with a Hyper-V firewall rule and a Windows firewall rule for the port;
+       - a `netsh interface portproxy` rule.
+
+    If WSL2 or vLLM won't run, the native servers still cover the network part, and vLLM's behaviour waits for a Linux machine or a rented GPU.
+  - **Models.** Use one model at a time: vLLM reserves most of the GPU's memory up front.
+    - **vLLM:** Qwen3-8B AWQ, a reasoning model with the `enable_thinking` switch and vLLM's `qwen3` reasoning parser. If quantised kernels misbehave on Blackwell, fall back to Qwen3-4B unquantised.
+    - **A strict-template model:** Mistral 7B Instruct v0.3 on llama-server.
+    - **For C19's large-context experiment:** a 30B-class mixture-of-experts model, for example Qwen3-30B-A3B in a 4-bit GGUF. It runs on llama-server, partly on the CPU from the 64 GB of RAM.
+  - **vLLM command, as a starting point** (flags to check against the installed version):
+
+    ```
+    vllm serve Qwen/Qwen3-8B-AWQ --max-model-len 16384 --gpu-memory-utilization 0.85 --reasoning-parser qwen3 --api-key <key> --host 0.0.0.0 --port 8000
+    ```
+
+    The context is deliberately small, so the overflow cases are easy to trigger.
+  - **Security.** Keep it on the home LAN only: set an API key, open the firewall on the Private profile only, and forward no router port.
+  - **Later layers on the same machine:**
+    - Phase 1: a LiteLLM gateway in front of vLLM, for gateway behaviour (Q16) and keys;
+    - Phase 2: a reverse proxy with HTTPS from a private CA, for C15.
 - **Paid and company endpoints** (OpenAI, Azure, a gateway):
   - only with keys the owner provides for the purpose;
   - keys are passed in environment variables, never written to a file in the repo or to scratch logs.
@@ -1592,6 +1627,7 @@ Stop, report, and wait for the owner when any of these happens:
 **2026-12-14.**
 - Revision 2 of the plan is on `feat/inference-connections-phase0`, after `0cebd6b` (revision 1). Phase 0's code goes on this branch.
 - **Next:** Phase 0's kick-off review (§12.3), then C1, on the owner's go.
+- **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
 - **Next free IDs:** CV31, CD33, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
