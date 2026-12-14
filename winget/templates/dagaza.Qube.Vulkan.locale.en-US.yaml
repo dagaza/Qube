@@ -12,7 +12,7 @@ ShortDescription: Local AI desktop assistant (Vulkan GPU offload build for AMD/I
 Description: >-
   Qube is a fully local, privacy-first AI desktop assistant. This package is
   the Vulkan GPU offload build for AMD and Intel GPUs.
-PackageUrl: https://github.com/dagaza/Qube
+PackageUrl: https://www.qubeapp.eu
 Tags:
   - ai
   - assistant
