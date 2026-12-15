@@ -4,7 +4,8 @@
 - Revision 1 followed an investigation of system prompts and Skills, and the owner's answers to four questions (UD1–UD4).
 - Revision 2 folds in an independent review of revision 1, and the five decisions the owner delegated to it (UD11–UD15). Appendix A lists what changed.
 - The roadmap planning review (§12.3) was done on 2026-12-14 (§3.3, §6 and §12), and approved by the owner the same day, with UD22–UD25.
-- Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0). No code is written yet.
+- Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
+- Phase 0 is being built on `feat/user-instructions-phase0`. U14a is done (2026-12-15).
 
 **Code reference:** `main` at `389c026` (Release 1.4.9). Line numbers below are from that commit; re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -932,6 +933,24 @@ The entries below are starting points for the briefs.
       - the full suite is run once on the new branch first, and its failures are compared with §12.11's list.
     - **Rollback:** revert the commit. Nothing depends on it at run time.
     - **Size:** M.
+  - **As built (2026-12-15),** `ef05988`. Tests, golden files and a tool; no production change.
+    - **Built:** the four items in the brief. The table has 97 cases: 93 chat turns and four direct calls of `merge_harmony_system_content`. The golden files take 616 KB.
+    - **Departures from the brief:**
+      - 97 cases instead of 74 (69 and the five additions). The draft lacked follow-ups on turns with nothing to answer from, the third salience hint, compare follow-ups, and both kinds of pattern in one message (UV47). Changing the code automatically, below, then showed eight conditions no case exercised, such as "remember this" on a web route;
+      - the follow-ups nudge is on in every case but one, because that is the setting's default. The draft had it mostly off;
+      - one test per case (`parametrize`) instead of subtests, so a case can be run by name;
+      - the failure message shows each changed line around its first change, not a full diff, because a prompt is one very long line;
+      - the tool exits with 1 when something would change and `--write` wasn't given.
+    - **Acceptance:**
+      - 98 tests pass and the UV45 `xfail` fails as expected. It turns into a failure when the spaces are added by hand, so a fix can't go unnoticed;
+      - `trace` reports no missed line in the six functions named;
+      - instead of one change by hand, 201 changes to the logic of `build_prompt_blocks` were made automatically (each condition negated or dropped, each append dropped). The golden files notice 189. The other 12 can't change the output: empty fallbacks, conditions an earlier branch already implies, and `web_hit_count`, which no renderer reads;
+      - one character was changed in each of 66 text constants. Four go unnoticed: the shared persona rules, which are copied into the personas at import and pinned there, and the three evidence notes of `core/memory_filters.py:621–637`, which belong to the retrieved text and not to prompt assembly;
+      - a checkout with CRLF line endings passes;
+      - the personal-data scan has two hits, both false: the diff's `+` before a `@pytest.mark` decorator reads as an e-mail address;
+      - the full suite gives the baseline's result on all 5,295 existing tests, and the same 4 failures (§12.11).
+    - **Changed tests and golden files:** none; all are new.
+    - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u14a_mutation.py`, and the two suite logs beside it.
 - **U14b. The other prompt texts this plan changes** (S).
   - *Pins:*
     - the skills block from `compose_skill_prompt_block` (`core/skills/prompt_compose.py:15–69`), for a forced built-in skill and an auto-detected one, including the truncation path. U16 and U18 change these;
@@ -1904,6 +1923,9 @@ Stop, report and wait for the owner when any of these happens:
   - `test_window_activation.py::test_screen_for_new_window_falls_back_to_primary`.
 
   After the last test the run aborts (`QThread: Destroyed while thread … is still running`, exit 134), so pytest prints no summary. Count the results from the progress output, and name failures with `-v`.
+- **Baseline for Phase 0** (2026-12-15, `ecb5fd7`, run with `QT_QPA_PLATFORM=offscreen`, about 7 minutes): 5,290 passed, 1 skipped, 4 failed.
+  - Two are the known `test_type_to_search.py` failures. The single-instance and window-activation tests pass offscreen.
+  - Two are new to this list: `test_linux_ggml_release_verify.py::test_broken_deb_lib_fails_avx_vnni_stub` and `::test_broken_deb_q8_uses_vex_vnni`. They expect the faulty 1.3.55 package in `/opt/qube`, and fail when a later, sound build is installed there.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
 - **Worker turns without a model.** `../qube-scratch/s64/s64_turns.py --stub` runs real `LLMWorker` turns on the NONE route, and records the messages and sampling (UV48).
 - **Baseline.** Confirm any other failure on a detached `main` worktree in a temporary folder (`git worktree add --detach <tmp>/qube-main origin/main`), run with this repo's `.venv/bin/python`. Remove the worktree afterwards.
@@ -1934,14 +1956,10 @@ Before you stop, even in the middle of a stage:
 ### 12.13 Resume point
 
 - **State (2026-12-15):**
-  - Branch `docs/user-instructions-plan`, off `main` at `389c026`. The roadmap planning review is `3d51c19`. There is no PR.
-  - Phase 0's kick-off review (§12.4) is in §6, with the briefs for U14a, U14b, U15a, U15b and U15c. The owner approved it the same day, and it is committed after `3d51c19` on the same branch.
-  - No stage is open, and there is no code.
+  - Branch `feat/user-instructions-phase0`, cut from `docs/user-instructions-plan` at `ecb5fd7`, which is `main` at `389c026` plus this plan. There is no PR.
+  - U14a is done: `ef05988`, with its As built note in §6. No stage is open.
   - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD26. Proposed: UD5, UD7–UD10 and UD16–UD21.
-- **Next,** on the owner's go (they asked to be asked first):
-  1. Cut `feat/user-instructions-phase0` from this branch (UD24).
-  2. Run the full suite once on it, for the baseline (§12.11).
-  3. Start U14a, from its brief in §6.
+- **Next:** U14b, from its brief in §6, on the owner's go.
 - **Next free IDs:** U23, UD27, UV50, UQ24, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
@@ -1955,7 +1973,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-14 | — | Plan revision 1: investigation findings (UV1–UV23), owner decisions UD1–UD4, proposals UD5–UD10 | Draft | `e96a2fb` |
 | 2026-12-14 | — | Plan revision 2: independent review folded in; findings UV24–UV38; decisions UD11–UD15 (delegated by the owner); proposals UD16–UD21; phases reordered (Phase 0 added, measurement before UI); U14–U22 added; U9 withdrawn; UQ5, UQ7, UQ9, UQ12, UQ13 settled; UQ15–UQ21 added; §12 expanded into a full working guide (roadmap planning review, interface map, assumptions A1–A13, stage brief and done criteria, ending a session) and §7.6 manual checks added | Draft | This document |
 | 2026-12-14 | — | Roadmap planning review (§12.3): `main` unchanged since `389c026`; findings UV39–UV44; UD22–UD25 agreed by the owner (UQ21 and UQ22 settled); U14, U15, U17, U2, U7, U3, U4 and U10 split into lettered stages, with touch points; interface map fixed; A1 revised, A2 read, A14 added | Approved | This document |
-| 2026-12-15 | — | Phase 0 kick-off review (§12.4): `main` unchanged since `389c026`; findings UV45–UV49; UD6 and UD26 agreed and UQ23 settled by the owner; briefs for U14a, U14b, U15a, U15b and U15c; interface map clarified; A1 and A2 checked in scratch; test-bed notes | Approved | This document; `../qube-scratch/instructions/2026-12-15_phase0_kickoff_*` |
+| 2026-12-15 | — | Phase 0 kick-off review (§12.4): `main` unchanged since `389c026`; findings UV45–UV49; UD6 and UD26 agreed and UQ23 settled by the owner; briefs for U14a, U14b, U15a, U15b and U15c; interface map clarified; A1 and A2 checked in scratch; test-bed notes | Approved | `ecb5fd7`; `../qube-scratch/instructions/2026-12-15_phase0_kickoff_*` |
+| 2026-12-15 | U14a | Chat prompts pinned: 97 cases, golden files, the regeneration tool; baseline recorded (§12.11) | Done | `ef05988` |
 
 ---
 
