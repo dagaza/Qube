@@ -651,6 +651,7 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 - **`short_system`:** the block goes right after the short persona, so it survives the persona swap on WEB (UV2). Suppression works on the same tags.
 - **`flatten_user`:**
   - The text becomes its own section in the last user message: `[USER INSTRUCTIONS]`, then the introduction and the body (UD29, UV53). Line breaks are kept; it is never collapsed into a bullet (UV3).
+  - A line of the text that equals one of this layout's section labels, such as `[USER QUESTION]`, loses its brackets here. This is UD28's rule for the frame, applied to the sections that follow (U2c).
   - Whether it goes before `[ASSISTANT INSTRUCTIONS]` (consistent with placement A) or after it is measured in U7 on Mistral 7B v0.3 (UQ20).
   - The soft-hint bullets are dropped by the same tags.
 - **Harmony (gpt-oss):**
@@ -1429,7 +1430,7 @@ The entries below are starting points for the briefs.
     - **Layers** are ready for Phase 6: fixed order, a heading each, and the sentence on conflicts when there are two or more. The introduction still says "The user wrote these", which isn't true of an organisation's text; U22 has to word that.
     - **Tests:** `tests/test_user_instructions_prompt.py`, 457 tests, most of them on every U14 turn. 30 deliberate mistakes are each caught. U14 is unchanged.
     - **Speed:** 0.2 µs to compose the system text with no profile, as before. 40 µs to render 2,000 characters, and 100 µs at worst.
-    - **For U2c:** in `flatten_user`, a body line that equals another section's label, such as `[USER QUESTION]`, isn't changed. Decide there whether to treat it like the frame.
+    - **For U2c:** in `flatten_user`, a body line that equals another section's label, such as `[USER QUESTION]`, isn't changed. Decide there whether to treat it like the frame. *Done in U2c.*
 - **U2b. Suppression** (M).
   - *Touches:*
     - `build_prompt_blocks(governed_dimensions=)` drops soft parts on governed dimensions. It drops a suffix when none of its parts remain, and records the dropped parts' names in `PromptBlocks.dropped_soft`;
@@ -1488,6 +1489,13 @@ The entries below are starting points for the briefs.
     - **Acceptance:** U14 is unchanged; the new tests pass; the full suite matches the baseline.
     - **Rollback:** revert the commit, after U2b if it is in.
     - **Size:** S.
+  - **As built (2026-12-15)**
+    - `core/prompt_renderers.py`: the block after the short persona in `_compact_system_prompt`, and a `[USER INSTRUCTIONS]` section first in `_build_flatten_last_user`.
+    - `core/prompt_blocks.py`: `compose_system_text(persona, user_instructions, suffixes)` holds the spacing, and both system layouts use it.
+    - **Beyond the brief:** in `flatten_user`, a line of the text that equals one of the layout's section labels loses its brackets (§5.6). Otherwise a pasted prompt template with `[USER QUESTION]` in it would look like the user's question. Only that layout does it. A test collects the labels from the rendered turns, so a new label can't be forgotten.
+    - **Not covered:** the fallback prompt of the adaptive retry uses `### Input:` and `### Response:`. The same line as a heading in the instructions stays as it is. Chat messages have the same exposure today.
+    - **Tests:** `tests/test_user_instructions_prompt.py` now has 741 tests; 284 are new. Both layouts on every U14 turn, the swapped personas, the retry's fallback prompt, the labels. 46 deliberate mistakes (U2a's 30 and 16 new ones) are each caught. U14 is unchanged.
+    - **Speed:** 0.5 µs for the short layout's system text with no profile, as before.
 
 **Phase 1 gate:** U14 passes. No change in behaviour without an active profile.
 
@@ -2294,8 +2302,9 @@ Before you stop, even in the middle of a stage:
   - U1 is done (`7daa398`), with its As built note in §6.
   - U17a is closed (`01d9860`) without a detector: it failed on independent texts (UV59). The labelled texts stay, and Phase 2 picks the method (UD31). The label rules are in §5.4.
   - U17b is done (`53b6c72`), with its As built note in §6. The lint has five codes. The units check was dropped (UV61).
-  - U2a is done (`05a5f39`), with its As built note in §6. The block is in the `system_ok` layout only, and nothing passes instructions yet.
-- **Next:** U2c, then U2b, each on the owner's go. Then the phase's gate, and its PR when the owner asks.
+  - U2a is done (`05a5f39`), with its As built note in §6. Nothing passes instructions yet.
+  - U2c is done (`93f0521`), with its As built note in §6. All three layouts and gpt-oss now carry the block.
+- **Next:** U2b, on the owner's go. It is the last stage of Phase 1. Then the phase's gate, and its PR when the owner asks.
 - **Next free IDs:** U23, UD32, UV63, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
@@ -2321,6 +2330,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U17a | Closed without a detector: two versions failed the gate on held-out texts (UV58, UV59). UD31 agreed by the owner: Phase 2 picks how Qube finds the governed dimensions. 687 labelled texts stay | Closed | `01d9860` |
 | 2026-12-15 | U17b | The lint: five kinds of request, no false notice on 300 held-out texts, 26 of 67 found (UV60). The units check was dropped after two failures (UV61) | Done | `53b6c72` |
 | 2026-12-15 | U2a | The instructions block in the main system message; markers defused for all 885 special tokens of six tokenizers (UV62). No prompt changes yet | Done | `05a5f39` |
+| 2026-12-15 | U2c | The block in `short_system` and `flatten_user`; section labels in the text lose their brackets in `flatten_user`. No prompt changes yet | Done | `93f0521` |
 
 ---
 
