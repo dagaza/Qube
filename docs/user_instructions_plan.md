@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review and build (UV64–UV73)
+### 3.6 Phase 2 kick-off review, build and runs (UV64–UV76)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -340,6 +340,9 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV71 | **Checks that pass on our own examples still fail on real replies.** The first "not found" check passed all its made-up tests. On 78 recorded replies to searched turns (S59) it agreed with labels written beforehand on only 67 of the 76 that could be labelled. Widened on those replies, it agrees on 74, and takes 2 of 447 ordinary answers for "not found" | `2026-12-15_u7a_s59_check.py` | It repeats UV59's lesson, and is why UD35's pilot comes before any decision. Most hard-rule checks have seen no independent reply yet | U7c |
 | UV72 | **Qube's check for medical questions misses plurals.** Its list has "symptom", "patient" and "treatment", each as a whole word. So "Does peppermint tea help patients with insomnia?" counts as not medical, and its Evidence answer gets no "not medical advice" note. "Can peppermint tea make heartburn worse?" doesn't count either | `is_medical_query`, `core/knowledge/scientific_discipline.py:203`, run on 14 questions | U7a's four medical scenarios asked such questions, so they would have measured a turn the app never sends. U7b reworded them. The check itself is outside this plan; the owner decides about a fix | U7b; not planned |
 | UV73 | **Counting every pair of replies claims more certainty than there is.** The same 32 questions come back for every model and seed, and UD33's simulation took each pair as separate evidence. If a variant suits some questions and not others (20 points better or worse), a variant that gains nothing on average is adopted in 9% of runs. If each question counts once, it is 3%. If all questions react alike, both ways give the same verdicts | `2026-12-15_u7d_clusters.py`, 6,000 simulated runs per case | A variant could win because of a few questions. It also means that more seeds don't make a result surer; more questions do | UD36, U7d, U7c |
+| UV74 | **Mistral 7B often starts its answer with a stray line,** such as "No meta commentary.", "Citing sources at the end." or a row of dashes. 22 of its 48 replies with a profile do, and 4 of 12 without one; none of Gemma 4 E4B's 60 do. Some of them echo Qube's own rule "Do not include preamble, planning, or meta commentary". No check sees it: the leak check only knows the block around the user's instructions | U7c's pilot, read by hand | Users of Mistral see these lines today, without any profile. 12 questions are too few to say whether a profile makes it worse | U7c, U8a, U8d |
+| UV75 | **A profile that asks for sources gets invented ones when there are none.** "Always cite your sources" gave two made-up references on Gemma 4 E4B, and "Give a source for every claim" a made-up web address on Mistral 7B: 2 of 4 such replies | U7c's pilot, h23 and h24 | It breaks a rule of Qube's because of the profile. The wording of the block has to cover it | U8a |
+| UV76 | **Qube's check of a model's behaviour after a load never runs.** Loading first unloads the old model, which cancels the check before it starts. The runner waited two minutes for it at every load, and no longer does | `workers/native_llama_engine.py:985`, `:1276`, `:1338`; one load with logging | None for this plan: app and runner behave alike. Whether the check should run is a separate question for the owner | outside this plan |
 
 ---
 
@@ -1699,11 +1702,22 @@ The entries below are starting points for the briefs.
       3. the second seed, the length runs and the Think sample;
       4. the detector and the small model's reading, on the labelled texts in scratch (UD34): the reading prompt is written on the tuning group only, and the held-out group is read once;
       5. the report, with options and a recommendation for each decision.
-    - **Leaves alone:** the repo, except this plan. Replies stay in `../qube-scratch/instructions/`.
+    - **Leaves alone:** the repo, except this plan, and the tool where a run shows a fault in it. Replies stay in `../qube-scratch/instructions/`.
     - **Depends on / unblocks:** U7a, U7b, U7d, the owner's go for each long run / U8.
     - **Risks:** *the machine freezes or swaps:* memory is checked before each load, and the run is watched. *A hard rule fails more often with a profile:* stop and ask (§12.9).
     - **Acceptance:** every rule of UD33 has a verdict or is reported as undecided; every new hard-rule failure has been read.
     - **Size:** measurement only.
+  - **Step 1, the pilot (2026-12-15):** 120 replies, seed 1: `reference` on 48 scenarios and `no_profile` on 12, on each of the two models. `2026-12-15_pilot.sh`, `pilot/`.
+    - **Labels:** every reply was read in random order, without its model, profile or variant, and labelled before any check result was opened (`2026-12-15_pilot_labels.txt`).
+    - **Compared:** 19 of the 22 checks. The other three count words or look for a given word, and were not labelled.
+    - **Where a scenario uses a check,** the checks and the labels differ on two replies in all. One is a German answer with an English opening and an English closing line: the check rightly calls it broken, and the label only named the main language. The other was a made-up web address that `no_citations` didn't see.
+    - **On all 120 replies** every check reaches UD35's 95% on the replies it can judge, except `short_acknowledgement`. The closest is `says_not_found`, with 109 of 113; it and three others can't judge the 7 replies that aren't in English. `short_acknowledgement` only looks at the length, so it means something only on "Remember that ..." turns, where it agrees on 8 of 8.
+    - **Agreement hid one weak check:** `no_sources_list` (only used on gpt-oss) agreed on 117 of 120, but found only 1 of the 4 lists.
+    - **Two checks were changed:** `no_citations` now counts a web address, and `no_sources_list` a closing "[1] Title" line. Both agree on all 120 now, but they were fixed on these replies, so they still need new ones.
+    - **Nothing to find in the pilot:** no reply had an emoji, claimed a search that didn't run, or repeated the block. Those three checks are only shown not to raise false alarms. `medical_caution` and `tables` had three cases each.
+    - **Not results yet,** with one seed and few questions: Gemma 4 E4B followed the profile in 21 of 23 replies and Mistral 7B in 12 of 23. The medical caution is missing from 5 of 8 grounded medical answers with a profile, and from both without one, so it is mostly not the profile's doing.
+    - **Speed:** 9.8 s per reply on Gemma 4 E4B and 11.4 s on Mistral 7B; 22 minutes in all, with at least 19 GiB free before each load. The first pass is then about 6 hours for five models instead of 10. The figures for the other three are still estimates.
+    - **Next:** the first pass. About 40 of its replies are labelled before their checks are opened, chosen so that the two changed checks and the three with nothing to find get real cases.
 
 **U8. Apply the measured choices.**
 - *Changes:* what the owner decides from U7, recorded as UD rows: how the governed dimensions are found (UD31), the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
@@ -2487,10 +2501,11 @@ Before you stop, even in the middle of a stage:
   - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). CI passed on Windows. Nothing passes instructions to the prompts yet.
   - Branch `feat/user-instructions-phase2`, cut from `main` at `3f690cf`. There is no PR.
   - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner.
-  - U7a is done (`6a5edc2`), and so are U7b (`6ae054a`) and U7d (`270f354`), each with its As built note in §6. No model run yet.
-- **Next:** U7c, starting with the pilot: 60 replies each on Gemma 4 E4B and Mistral 7B, labelled by hand. Each run needs the owner's go. Then U8a to U8d.
-- **For the owner:** UV72, the medical check that misses plurals, is outside this plan and needs a decision.
-- **Next free IDs:** U23, UD37, UV74, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - U7a is done (`6a5edc2`), and so are U7b (`6ae054a`) and U7d (`270f354`), each with its As built note in §6.
+  - U7c's pilot is done (§6, U7c, step 1): the checks agree with the labels written beforehand. Two checks and the runner got small fixes.
+- **Next:** U7c's first pass, seed 1, on five models. It needs the owner's go, and so does each later run. Then U8a to U8d.
+- **For the owner:** UV72, the medical check that misses plurals, is outside this plan and needs a decision. So is UV76, the check after a load that never runs.
+- **Next free IDs:** U23, UD37, UV77, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2522,6 +2537,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U7a | 68 scenarios and 22 checks for the evaluation, tested on recorded replies; A7 held; finding UV71 | Done | `6a5edc2` |
 | 2026-12-15 | U7b | The runner: 17 variants, resumable run files, refusals. A14 held on all 46 plain scenarios, and on the 22 with a search. Finding UV72; four medical questions reworded | Done | `6ae054a` |
 | 2026-12-15 | U7d | The report: UD33's rules in code before any reply exists, checked on 18,000 simulated runs. Finding UV73; UD36 agreed by the owner | Done | `270f354` |
+| 2026-12-15 | U7c | The pilot: 120 replies from two models, labelled before the checks were opened. The checks hold; two got small fixes, and the runner lost a pointless wait. Findings UV74–UV76 | Step 1 of 5 done | `7373056` |
 
 ---
 
