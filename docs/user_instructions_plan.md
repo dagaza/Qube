@@ -1290,6 +1290,30 @@ The entries below are starting points for the briefs.
   - **Acceptance:** all new tests pass; U14 is unchanged; the full suite gives the baseline's result on all 5,832 tests (§12.11); a search shows that no app module imports the package.
   - **Rollback:** revert the commit. No user has the file yet.
   - **Size:** M.
+- **As built (2026-12-15, `7daa398`)**
+  - **Result:** as in the brief. Nothing in the app imports the package, so nothing users see has changed.
+  - **Names later stages use:**
+    - `InstructionStore` has `path`, `load_problem`, `active_profile_id`, `list_profiles`, `active_instructions`, and the seven changes of §5.2. `active_instructions()` is None when the active profile's text is blank;
+    - `LoadProblem`: `damaged`, `partly_damaged`, `unreadable` or `newer`. It goes back to None after the next successful write;
+    - a change raises `InvalidProfileError` (its `code` is `name_empty`, `name_too_long`, `name_taken`, `body_too_long` or `too_many_profiles`), `StoreWriteError`, or `KeyError` for an unknown id;
+    - the limits are `MAX_BODY_CHARS`, `MAX_NAME_CHARS` and `MAX_PROFILES` in `types.py`.
+  - **Choices made while building:**
+    - a partly damaged file is copied aside just before the first write, not when it is read. Otherwise every start of Qube would add a copy;
+    - a damaged file that can't be moved aside counts as unreadable, so it is never overwritten;
+    - saving unchanged text writes nothing;
+    - half of a surrogate pair is removed on save, because no prompt can carry it.
+  - **For U4a:**
+    - saving trims trailing spaces, so the editor must not reload the text while the user types;
+    - the limit counts characters after tidying. Qt counts an emoji as two;
+    - the store refuses every write after `unreadable` and `newer`, so the editor should be read-only then.
+  - **Acceptance:**
+    - 44 new tests for the store, two for backups and one for the import check, all passing;
+    - 30 deliberate mistakes were tried in a copy of the store, one at a time: the tests catch all 30;
+    - no existing test changed its result. The router import check was split so that it covers both packages;
+    - the full suite gives the baseline's result on all 5,832 tests it held, with the same 4 failures (§12.11). U14's golden files are unchanged;
+    - speed, with 50 full profiles: 5 µs to read the active text, 0.3 ms for the first load, 1.5 ms for a save;
+    - not run on Windows yet. CI does that when the phase's PR is opened.
+  - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u1_mutation.py`, and the suite log beside it.
 
 **U17. The detector and the lint** (§5.4, UD16). Both are pure functions.
 
@@ -2230,9 +2254,10 @@ Before you stop, even in the middle of a stage:
 - **State (2026-12-15):**
   - Phase 0 is merged: PR #120, squashed into `main` as `bccd29a`.
   - Phase 1's kick-off review is done (§3.5 and §6, Phase 1), and approved by the owner.
-  - Branch `feat/user-instructions-phase1`, cut from `main` at `bccd29a`. There is no PR. U1 is next, on the owner's go of 2026-12-15.
+  - Branch `feat/user-instructions-phase1`, cut from `main` at `bccd29a`. There is no PR.
+  - U1 is done (`7daa398`), with its As built note in §6. No stage is open.
   - Agreed: UD1–UD7; UD11–UD16; UD22–UD30. Proposed for later phases: UD8–UD10 and UD17–UD21.
-- **Next:** U1, then U17a, U17b, U2a, U2c and U2b, each on the owner's go.
+- **Next:** U17a, then U17b, U2a, U2c and U2b, each on the owner's go. In U17a the owner reads the made-up profiles and their labels before any pattern is written (UD30).
 - **Next free IDs:** U23, UD31, UV58, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
@@ -2254,6 +2279,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U15c | gpt-oss guidance built from tagged parts; finding UV51, whose fix the owner put in U8 (UQ24); Phase 0's gate met | Done | `9bea1c9` |
 | 2026-12-15 | — | Phase 0 merged by the owner | Done | PR #120, `bccd29a` |
 | 2026-12-15 | — | Phase 1 kick-off review (§12.4): `main` at `bccd29a`; findings UV52–UV57; UD28–UD30 proposed; UQ25 added; briefs for U1, U17a, U17b, U2a, U2b and U2c; A4 probed in scratch. UD5, UD7, UD16 and UD28–UD30 agreed by the owner | Approved | `../qube-scratch/instructions/2026-12-15_phase1_kickoff_*` |
+| 2026-12-15 | U1 | The instruction profiles store, with rules that never lose the user's text; the file is in backups | Done | `7daa398` |
 
 ---
 
