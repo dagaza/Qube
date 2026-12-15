@@ -7,9 +7,10 @@
 - Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
 - Phase 0 is done: its five stages, U14a to U15c, were merged by the owner on 2026-12-15 (PR #120, `bccd29a`).
 - Phase 1's kick-off review (§12.4) was done on 2026-12-15 (§3.5 and §6, Phase 1). It was approved by the owner the same day, with UD5, UD7, UD16 and UD28–UD30.
-- Phase 1 is being built on `feat/user-instructions-phase1`. Its detector failed its test (UV59); Phase 2 now decides how Qube finds the governed dimensions (UD31).
+- Phase 1 is done, and was merged by the owner on 2026-12-15 (PR #121, `3f690cf`). Its detector failed its test (UV59), so Phase 2 decides how Qube finds the governed dimensions (UD31).
+- Phase 2's kick-off review (§12.4) was done on 2026-12-15 (§3.6 and §6, Phase 2). It was approved by the owner the same day, with UD20, UD21 and UD32–UD35.
 
-**Code reference:** `main` at `bccd29a` (Phase 0 merged). The line numbers in §3.5 and in Phase 1's kick-off review and briefs (§6) are from that commit. All others are still from `389c026` (Release 1.4.9), and are updated at the kick-off review of the phase that uses them. Between the two, Phase 0 changed seven files in `core/` and `workers/`, and one tool; re-check a line number before editing.
+**Code reference:** `main` at `3f690cf` (Phase 1 merged). The line numbers in §3.6 and in Phase 2's kick-off review and briefs (§6) are from that commit. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -323,6 +324,20 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
+### 3.6 Phase 2 kick-off review (UV64–UV70)
+
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine.
+
+| ID | Finding | Evidence | Why it matters | Feeds |
+|---|---|---|---|---|
+| UV64 | **§7.3's grid is too large for this machine.** 15 profiles, 8 kinds of turn, 3 runs and 7 variants are about 2,500 replies per model, before the length runs. At the measured speeds (10.5 tokens/s on Qwen3.5-9B, 20 on Gemma 4 E4B, 15 on Mistral 7B, 22 on Phi-4 mini, 24 on gpt-oss-20b) that is about 72 hours for five models. Three runs of one question also say less than three questions | S64 and S65 run files; `2026-12-15_phase2_kickoff_hours.py`. The speed of reading prompts is an assumption | The runs would not finish, or would be cut short where it hurts | UD32, U7c |
+| UV65 | **Two of §7.3's decision rules can't work at any affordable size.** Simulated 4,000 times: a variant that truly helps by 10 points passes "10 points or more on at least three families" only 36–43% of the time, however many replies are read. "No hard-rule rate more than 2 points below the baseline on any model" raises a false alarm in 66–86% of runs with 20–80 turns per model, when nothing has changed | `2026-12-15_phase2_kickoff_power.py` | Good variants would be rejected, and harmless ones stopped | UD33, U7c, U8 |
+| UV66 | **The worker hides wrong citations before the reply is shown.** Given "Clay drains slowly. [2] Also [9]." with two sources, `_stream_via_native` returns "Clay drains slowly. [1] Also .": the unknown id is removed, and the rest are renumbered | Run with a stub engine; `workers/llm_worker.py:5545` | A citation check on the final text would never find an orphan id. The tool has to keep the model's raw answer too | U7a, U7b |
+| UV67 | **A reply depends on which hints were dropped, not on how Qube chose them.** So UD31's candidates don't each need runs: replies for no dropped hint, the labels' hints and every hint cover them, plus the few sets a candidate gets wrong. Over 187 draft pairs of profile and turn, the labels change the prompt in about half | `2026-12-15_phase2_kickoff_proto.py` | It saves about a third of the runs, and allows a new candidate to be scored later without a model | UD34, U7c |
+| UV68 | **§7.3 doesn't measure what dropping every hint costs.** Someone whose profile only says "Call me Alex" would lose Qube's hints on length, format and follow-ups as well. No check looks for replies that get longer or change their structure when the profile doesn't ask for it | §7.3; same run | It is the one argument against the simplest candidate (UD31) | UD33, U7a |
+| UV69 | **gpt-oss-20b runs with a 2,048-token context on this machine,** as Qube itself sets it. The largest draft turns come to about 1,850 tokens in its layout, before the reply | `core/native_context_cap.py`, run for each model file | gpt-oss needs shorter sources and histories, and can't take part in the length runs | U7a, U7c |
+| UV70 | **The language check can't judge every reply (A7).** A first stopword version named the language of all 6 made-up answers of two sentences. Of 4 short lists and one-line answers it could name only one. On 323 English instructions of 12 words or more it was right on 305 | Scratch probe | The check needs an answer "can't tell", and language scenarios need questions that bring full sentences | U7a, A7 |
+
 ---
 
 ## 4. Decisions
@@ -354,6 +369,12 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UD29 | 2026-12-15 | **`PromptBlocks.user_instructions` holds the text without its frame:** the introduction and the body. Each layout adds its own frame: `=== USER INSTRUCTIONS ===` lines in the system message, `[USER INSTRUCTIONS]` in `flatten_user`. *Why:* `flatten_user` keeps the precedence sentence (UV53), and no layout has to take a rendered block apart |
 | UD30 | 2026-12-15 | **The detector reads sentence by sentence, and is judged on texts it wasn't tuned on.** The fixture has at least 160 made-up profiles, labelled before any pattern is written. Half are held out. The 95% gate applies to the held-out half, with at least 40 detections per dimension across the fixture. *Label rule:* a dimension is governed when the text says how long replies should be, how to format them, or whether to offer follow-ups, even for some messages only. Words about the user, a topic or a document don't count. *Why:* UV54: the word lists fail, and about 60 profiles can't show 95%. *Outcome:* the detector failed the gate twice (UV58, UV59). UD31 replaces it, except the label rule |
 | UD31 | 2026-12-15 | **The pattern-based detector is set aside, and Phase 2 picks how Qube finds the governed dimensions.** U7 compares, on real replies: dropping every soft hint while a profile is active, the detector, a small local model that reads the profile when it is saved, and the fixture's own labels as the best possible case. If dropping every hint does about as well as the labels, that wins, and no detector is needed. Letting the user tick what a profile covers stays the fallback. Until then the prompt code only receives the set, and doesn't care where it comes from. The detector isn't in the repo. UD30's label rule stays, and so do the labelled texts. *Why:* UV59: patterns miss too many ways of asking, and nobody has measured yet how much a leftover or a missing hint changes a reply |
+| UD20 | 2026-12-15 | **The body cap is set from U7's length runs** (500, 2,000 and 4,000 characters), not from the budget. *Why:* Adherence, not budget, limits length (UV34) |
+| UD21 | 2026-12-15 | **gpt-oss: sending Qube's instructions as a Harmony developer message** is a measured variant only. It is adopted only on a measured gain without hard-rule regressions. *Why:* The Harmony format puts instructions in the developer message; Qube sends them as system. A hypothesis |
+| UD32 | 2026-12-15 | **The evaluation uses matched pairs and distinct questions instead of three runs of everything.** 60 scenarios (36 on adherence, 24 on hard rules), each with its own question, and two seeds. Each variant answers the same scenarios with the same seeds, and is compared pair by pair. A prompt that a variant doesn't change isn't run again. The second seed runs after the first pass; a variant that is clearly worse by then is dropped, and none is adopted on the first pass alone. *Why:* UV64, UV67. About 20 hours of machine time for five models, instead of about 72 |
+| UD33 | 2026-12-15 | **New decision rules** (§7.3). A variant is adopted on its result over all models together, not on three separate tests of 10 points. Hard rules are judged the same way, with a limit per model that chance rarely reaches, and every new failure is read. *Why:* UV65, UV68. Simulated with 72 pairs on each of four model families: a real gain of 10 points is adopted 97% of the time, and no gain almost never. With 48 turns on each of five models, the hard-rule limits give a false alarm in 7% of runs, and notice a real drop of 5 points in 95%. If dropping every hint is truly as good as the labels, one run shows it only 78% of the time; otherwise those two variants need more seeds |
+| UD34 | 2026-12-15 | **UD31's candidates are scored outside the repo.** The detector and the small model's reading are run on the labelled texts in scratch, and their sets are looked up among the replies. Only the winner's code enters the repo, in U8. *Why:* UV67; nothing unused ships (UD23). It replaces "copied into the tool" in U7a |
+| UD35 | 2026-12-15 | **The checks are tested on real replies before they count.** In a pilot, 120 real replies are labelled by hand first, and then each check is run once. A check that agrees on less than 95% is fixed and tested on new replies, or is only reported. *Why:* The checks are patterns, like the detector that passed on our own texts and failed on others' (UV59) |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -429,8 +450,6 @@ The owner delegated UD11–UD15 to the review's recommendations. In full:
 | UD17 | **While a profile is active, inferred presentation preferences leave the prompt hint.** Explicit Settings values stay. Units keep shaping web weather queries, and UD16 flags a units conflict. Settles UQ5 | Inferred values are keyword guesses (UV28); the profile is the user's deliberate statement | 3 |
 | UD18 | **Deep research applies instructions to language and tone only.** A scope line says so; the report's structure and headings stay. Narrows UD8 | The report skeleton is fixed (UV31) | 3 |
 | UD19 | **Telemetry also records:** an 8-hex-digit hash of the rendered layers, the governed dimensions, and which soft hints were dropped | Edits are detectable and `@diagnostics` can explain a reply's shape, without the text | 3 |
-| UD20 | **The body cap is set from U7's length runs** (500, 2,000 and 4,000 characters), not from the budget | Adherence, not budget, limits length (UV34) | 2 |
-| UD21 | **gpt-oss: sending Qube's instructions as a Harmony developer message** is a measured variant only. It is adopted only on a measured gain without hard-rule regressions | The Harmony format puts instructions in the developer message; Qube sends them as system. A hypothesis | 2 |
 
 ---
 
@@ -1515,6 +1534,28 @@ The entries below are starting points for the briefs.
 
 ### Phase 2 — Measured adherence (U7, U8)
 
+**Kick-off review (2026-12-15, §12.4).** Read-only, against `3f690cf`. Approved by the owner the same day, with every recommendation in item 3.
+
+1. **References.** Since `bccd29a`, `main` gained only Phase 1. No file in `workers/` changed, so U7's references there hold: `NativeLlamaEngine` (`workers/native_llama_engine.py:225`), `enqueue_generation` (`:782`), `_generation_params_from_turn_context` (`workers/llm_worker.py:1912`), `_stream_via_native` (`:5545`) and the worker's `build_prompt_blocks` call (`:5244`).
+2. **Findings.** UV41, UV45, UV48, UV51, UV57 and UV59 were re-read and hold. New: UV64–UV70 (§3.6).
+3. **Decisions, all agreed on 2026-12-15.**
+   - **UD32** (matched pairs, 60 scenarios, two seeds), **UD33** (the decision rules), **UD34** (candidates scored outside the repo) and **UD35** (checks tested on real replies first).
+   - **UD20** (the cap comes from the length runs), on Qwen3.5-9B, Gemma 4 E4B and Mistral 7B.
+   - **UD21** (a developer message for gpt-oss, measured only). gpt-oss-20b is the only model here that can show it.
+   - **Think** stays off in all runs. It is off until a user turns it on, and a reply with it takes about 145 s here. A sample of 12 turns with Think on, on Qwen3.5-9B, shows whether adherence changes much.
+   - **Tone** ("formal", "for a 12-year-old") is measured only where a rule is countable, such as "no contractions". The rest is reported, and decides nothing.
+   - UQ1, UQ6, UQ8, UQ16, UQ18, UQ20 and UQ25 stay with U8, on U7's results.
+4. **Assumptions.** A14 was checked in scratch: 5 of 5 plain turns, assembled outside the worker, reached the engine with the same messages, sampling, limit and policy as the real turn. U7b repeats it for every plain scenario. A7 is revised (UV70). U7c measures A3, A5, A6, A8 and A11.
+5. **Split.** The report becomes its own stage, **U7d**, built before the runs: U7a, U7b, U7d, U7c. U8 has one stage per decision:
+   - **U8a:** the block's wording and placement, the order in `flatten_user`, and gpt-oss (UQ8, UQ16, UQ18, UQ20, UD21);
+   - **U8b:** how Qube finds the governed dimensions (UD31). Size M if a model reads the profile, because the result has to be stored with it (§5.2);
+   - **U8c:** the limits and the small-window note (UQ1, UD20);
+   - **U8d:** the two faults in today's prompts (UV45, UV51).
+
+   Their briefs are written after U7c, because they depend on its results.
+6. **Interfaces.** `tools/eval_instructions/` keeps its place in the map. A run file holds, for each reply, the scenario, variant, seed, model, prompt hash, raw answer, final text and checks, so a new candidate can be scored later.
+7. **Cost of the runs on this machine,** one model at a time, with about 300 tokens per reply: Qwen3.5-9B 6 h, Mistral 7B 4.5 h, gpt-oss-20b 3.5 h, Gemma 4 E4B 3 h, Phi-4 mini 3 h. Half of that is the first pass. The pilot takes about 40 minutes, plus the labelling. gpt-oss-20b needs about 12 GB of free memory, so other programs have to be closed for it. Nemotron 3 Nano 4B and the LAN machine are left out unless the owner wants them.
+
 **U7. The evaluation tool and the runs** (UD12, UD23). No production change.
 - The tool is a package, `tools/eval_instructions/`, run as `python -m tools.eval_instructions`.
 - Its synthetic scenarios are in `tests/fixtures/instructions_eval/`.
@@ -1523,7 +1564,7 @@ The entries below are starting points for the briefs.
 - **U7a. Scenarios and checks** (M).
   - *Touches:*
     - the scenario format;
-    - the ways to find the governed dimensions (UD31): every dimension, U17a's detector (copied into the tool from scratch), a small local model, and the fixture's labels;
+    - ~~the ways to find the governed dimensions (UD31)~~: scored outside the repo (UD34);
     - `checks.py`, with:
       - the language check (A7);
       - length in words and sentences;
@@ -1532,14 +1573,63 @@ The entries below are starting points for the briefs.
       - citations, reusing `core/citation_integrity.py`;
       - the hard-rule checks: a citation when sources exist, no sources list on gpt-oss, abstention on the insufficient variant;
     - unit tests for every check, on labelled made-up replies.
+  - **Brief (2026-12-15)**
+    - **Goal:** the scenarios, and checks that say whether a reply follows the instructions and keeps Qube's rules.
+    - **Change and why:** it implements UD12 and UD32, and addresses UV66, UV68 and UV70. Checks are code, so a rerun after a prompt change gives comparable numbers.
+    - **Touches:**
+      - new `tools/eval_instructions/scenarios.py`: `Scenario(id, group, profile, governs, turn, query, history, sources, checks)`, loaded from `tests/fixtures/instructions_eval/scenarios.json`;
+      - new `tools/eval_instructions/checks.py`: one function per check, returning pass, fail or "can't tell";
+      - the fixture: 36 adherence scenarios (24 whose profile governs a dimension, 12 whose profile doesn't), 24 on hard rules, 8 for the length runs, and 12 for Think. All made up, with made-up sources of at most 1,000 characters each (UV69).
+    - **Leaves alone:** all production code, and `tests/fixtures/instructions/profiles.json`. No scenario copies a held-out text.
+    - **Depends on / unblocks:** UD32–UD35 / U7b, U7d.
+    - **Assumptions to check first:** A7, on at least 60 made-up replies per language used: 98% right among those it judges.
+    - **Risks:**
+      - *Checks that fit only our own examples* (UV59): UD35's pilot tests them on real replies.
+      - *A check that reads the wrong text:* citation checks take the raw answer, the others the final text (UV66).
+      - *Production, layouts, budgets, saved data, speed:* not affected; nothing in the app imports the tool.
+    - **Tests:** new `tests/test_eval_instructions_checks.py`: each check on passing, failing and borderline replies; every scenario builds a prompt in the three layouts and as gpt-oss text; no id twice; no personal data.
+    - **Acceptance:** the tests pass; U14 is unchanged; the suite matches the baseline.
+    - **Rollback:** revert the commit.
+    - **Size:** M.
 - **U7b. The runner** (M).
   - *Touches:*
     - `runner.py`. It builds each variant from `PromptBlocks` inside the tool (UD23).
-    - It runs on a `NativeLlamaEngine` through `enqueue_generation` (`workers/native_llama_engine.py:225`), so the prompt contract, Harmony rendering, stops and sampling are the app's. Sampling comes from the worker's own `_generation_params_from_turn_context` (`workers/llm_worker.py:1912`).
+    - It hands each prompt to the worker's own `_stream_via_native` (`workers/llm_worker.py:5545`), so the prompt contract, Harmony rendering, stops, stream filters and citation handling are the app's. Sampling comes from the worker's own `_generation_params_from_turn_context` (`:1912`).
     - A fidelity check runs NONE-route scenarios as real `LLMWorker` turns, the S64 harness's pattern (UV41), and compares the messages and sampling (A14).
     - A stub engine mode, so its tests need no model.
     - Outbound connections are refused.
   - *Tests:* the runner's tests with the stub engine.
+  - **Brief (2026-12-15)**
+    - **Goal:** run any scenario, in any variant, the way the app would.
+    - **Change and why:** it implements UD12, UD23 and UD32, and addresses UV41, UV66 and UV67. Calling `_stream_via_native` directly lets turns with sources run without retrieval or the web, which real worker turns can't do.
+    - **Touches:**
+      - new `tools/eval_instructions/variants.py`: wording, placement, the set of dropped dimensions, the gpt-oss variants and body length, each built from `PromptBlocks` in the tool;
+      - new `tools/eval_instructions/runner.py` and `__main__.py`: one model per run; a prompt already answered with the same seed and sampling is not run again; a stopped run resumes; `--stub` needs no model; `--check-fidelity` compares with real worker turns.
+    - **Leaves alone:** all production code. A variant never adds a switch to it (UD23).
+    - **Depends on / unblocks:** U7a / U7d, U7c, U18, U21.
+    - **Assumptions to check first:** A14, with `--check-fidelity` on every plain scenario.
+    - **Risks:**
+      - *The owner's data:* it refuses to start with the real `HOME`, refuses outbound connections, and writes only outside the repo.
+      - *The machine:* one model at a time; it stops if the load fell back to fewer layers or a smaller context, or if memory is short.
+      - *The private worker methods change later:* a test with the stub engine fails then.
+      - *Packaged builds:* the app doesn't import the tool.
+    - **Tests:** new `tests/test_eval_instructions_runner.py`, all with the stub engine: each variant changes only what it should; the reference variant equals `build_prompt_blocks` and the renderers; no repeat of an answered prompt; resuming; the raw and the final text are both kept; the refusals.
+    - **Acceptance:** fidelity on every plain scenario; the tests pass; U14 is unchanged; the suite matches the baseline.
+    - **Rollback:** revert the commit.
+    - **Size:** M.
+- **U7d. The report** (S). Built before the runs (added 2026-12-15).
+  - **Brief (2026-12-15)**
+    - **Goal:** turn run files into the numbers UD33's rules need.
+    - **Change and why:** it implements UD33 before any reply exists, so the rules can't be fitted to the results.
+    - **Touches:** new `tools/eval_instructions/report.py`: rates with Wilson intervals, paired differences with intervals, per model and together; the verdict of each rule; the replies to read by hand; and the lookup of a candidate's sets (UD34).
+    - **Leaves alone:** everything else.
+    - **Depends on / unblocks:** U7a, U7b, UD33 / U7c.
+    - **Assumptions to check first:** none.
+    - **Risks:** *a wrong formula gives a wrong decision:* the tests compare with numbers worked out by hand, and with the simulation's.
+    - **Tests:** new `tests/test_eval_instructions_report.py`.
+    - **Acceptance:** the tests pass; on simulated runs the verdicts match `2026-12-15_phase2_kickoff_rules.py`.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - **U7c. The runs and the report** (measurement; no code).
   - The models, scenarios and decision rules are in §7.3.
   - The output is a report per model, and options with a recommendation for:
@@ -1548,12 +1638,25 @@ The entries below are starting points for the briefs.
     - the final wording;
     - UD20 and UD21.
   - It checks A3, A5, A6, A8 and A11.
+  - **Brief (2026-12-15)**
+    - **Goal:** the measurements U8 decides on.
+    - **Steps,** each reported before the next:
+      1. the pilot: 60 replies each on Gemma 4 E4B and Mistral 7B, labelled by hand, then the checks (UD35). It also gives real speeds;
+      2. the first pass on all five models;
+      3. the second seed, the length runs and the Think sample;
+      4. the detector and the small model's reading, on the labelled texts in scratch (UD34): the reading prompt is written on the tuning group only, and the held-out group is read once;
+      5. the report, with options and a recommendation for each decision.
+    - **Leaves alone:** the repo, except this plan. Replies stay in `../qube-scratch/instructions/`.
+    - **Depends on / unblocks:** U7a, U7b, U7d, the owner's go for each long run / U8.
+    - **Risks:** *the machine freezes or swaps:* memory is checked before each load, and the run is watched. *A hard rule fails more often with a profile:* stop and ask (§12.9).
+    - **Acceptance:** every rule of UD33 has a verdict or is reported as undecided; every new hard-rule failure has been read.
+    - **Size:** measurement only.
 
 **U8. Apply the measured choices.**
 - *Changes:* what the owner decides from U7, recorded as UD rows: how the governed dimensions are found (UD31), the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
 - *Also:* the missing space before four per-turn hints (UV45, UQ23). It changes prompts with no profile active, so its golden files change with the owner's approval, and U14a's `xfail` marker goes.
 - *Also:* an expand follow-up upgrades a brief mode to "structured", so gpt-oss no longer gets two opposite format instructions (UV51, UQ24). It changes prompts and sampling with no profile active. No U14a case covers such a turn, so add one first ("What is humus in more detail?" as an expand follow-up), to show the before and after. Measure it on gpt-oss and on one other model.
-- *Split:* at Phase 2's kick-off, one stage per decision that changes code.
+- *Split (2026-12-15):* U8a to U8d, listed in the kick-off review above. Their briefs are written after U7c.
 - *Tests:* updated expectations, and U7 rerun on two models.
 - *Acceptance:* no hard-rule regression in U7's checks.
 
@@ -1710,6 +1813,8 @@ Tested on the U14 matrix with a set of synthetic profiles:
 
 ### 7.3 Adherence evaluation (U7; UD12)
 
+*Revised at Phase 2's kick-off, 2026-12-15 (UD32, UD33, UD35).* The lists of profiles, turns and variants stay. The sizes and the rules are new.
+
 **Scenarios** (synthetic, committed):
 - **Profiles:**
   - a reply language;
@@ -1773,21 +1878,34 @@ Tested on the U14 matrix with a set of synthetic profiles:
 - **Grounding:** the S11 score (`score_citation_grounding`) on sourced answers, compared with no profile.
 - **Leakage:** header or marker text echoed in the reply.
 
-**Repeats and reporting:**
-- Three runs per cell, with the app's own sampling.
-- Rates with 95% Wilson intervals, against the no-profile baseline.
+**Size** (UD32):
+- 60 scenarios per variant: 36 on adherence and 24 on hard rules, each with its own question, and two seeds. That is 120 replies, or fewer where a variant leaves the prompt unchanged.
+- Variants run on every model: no profile, the reference (placement A, the labels' hints dropped, wording v2), wording only, every hint dropped, placement B, and the other wording.
+- Only where they apply: the length runs (72 replies on three models), and the gpt-oss variants.
+- The app's own sampling, with a fixed seed, and Think off.
+
+**Reporting:**
+- Rates with 95% Wilson intervals, and paired differences with 95% intervals, per model and over all models.
 - One table per model.
 
-**Decision rules** (proposals for the owner, written down before the runs):
-- **A variant is adopted when:**
-  - it raises adherence on its target checks by 10 points or more on at least three model families;
-  - and no hard-rule rate falls more than 2 points below the no-profile baseline on any model.
-- **The ship bar for Phase 4, on models of 7B or more:**
+**Checks come first** (UD35): each check has to agree with hand labels on 95% of 120 real pilot replies.
+
+**Decision rules** (UD33), fixed before the runs:
+- **A variant is adopted when,** on its target checks and over all models together:
+  - it gains 5 points or more, and the interval is above zero;
+  - and no model family loses 10 points or more.
+
+  Otherwise the reference stays.
+- **Dropping every hint** wins over the labels, as the simpler way, when:
+  - it is at most 5 points worse on adherence, by the interval's lower end;
+  - and on profiles that don't mention length or format, its replies stay within 20% of the usual length, and use headings and lists about as often (within 10 points).
+- **Hard rules:** stop and ask when the rate over all models falls more than 2 points below the no-profile baseline, or falls 10 points or more on one model. Every reply that breaks a rule its no-profile pair kept is read.
+- **The ship bar for Phase 4, on models of 7B or more,** as before:
   - 90% or more on language, length and format checks in single turns;
   - 80% or more with history in the opposite style;
-  - hard-rule rates at parity with the baseline.
+  - no hard-rule stop as above.
 - **Models of 4B or less:** results are reported, and help sets expectations for them.
-- **The cap (UD20):** the largest tested length with no adherence drop beyond the interval of the 500-character run.
+- **The cap (UD20):** the longest tested length that loses less than 10 points against 500 characters, over the three models together.
 
 **Reruns:** U8, and any later change to prompt text in the tier table, reruns U7 on at least two models.
 
@@ -2036,7 +2154,7 @@ Write the result into §6 (the stage list) and this section (the interface map),
    | `SkillActivationResult.dropped` (skill id and reason); the `turn_notice` kind for a dropped skill | U16 | U10a, U18 |
    | `SkillActivationResult.requested_block`; `PromptBlocks.requested_approach`; `build_prompt_blocks(requested_approach="")` | U18 | U10a, U12 |
    | The composer draft after send keeps skill chips | U19 | U10b |
-   | `tools/eval_instructions/`: the scenario and report formats, and variants built in the tool (UD23) | U7a, U7b | U8, U18, U21, later prompt changes |
+   | `tools/eval_instructions/`: the scenario and report formats, and variants built in the tool (UD23) | U7a, U7b, U7d | U8, U18, U21, later prompt changes |
 
    Every new parameter and field has a default that reproduces today's behaviour, so existing callers and tests keep working.
 
@@ -2164,14 +2282,14 @@ This plan rests on assumptions that haven't been measured yet.
 | A4 | A deterministic detector reaches 95% precision on governed dimensions | U17 | Measure "drop every soft hint while a profile is active" in U7, or propose explicit toggles in the UI. The owner decides | **Doesn't hold** (UV58, UV59). The owner chose the fallback on 2026-12-15: UD31. *Before:* a scratch probe says it is reachable for format and follow-ups, and needs work for length (UV54). U17a measured it as UD30 says |
 | A5 | Dropping only the governed soft hints is better than dropping all of them, or none | U7 | Adopt the measured winner (the owner's decision, U8) | Open |
 | A6 | With placement A, hard rules hold against conflicting profiles ("never cite sources") | U7's conflict scenarios | Try the alternatives U7 measures. Stop and ask if a hard-rule rate drops more than 2 points | Open |
-| A7 | A stopword ratio identifies the reply's language reliably for U7's languages | U7's unit tests, on labelled made-up texts (98% or more) | Ask before adding a dev-only language-ID dependency | Open |
+| A7 | A stopword ratio identifies the reply's language reliably for U7's languages | U7's unit tests, on labelled made-up texts (98% or more) | Ask before adding a dev-only language-ID dependency | **Revised 2026-12-15** (UV70): it can't judge lists and very short answers, so it may answer "can't tell", and the 98% applies to the rest. U7a tests it |
 | A8 | gpt-oss follows Qube's instructions better in a Harmony developer message (UD21) | U7 | Keep the system message | Open (hypothesis) |
 | A9 | The requested approach block improves adherence to `@` skills without hurting hard rules | U18's measurement | Keep today's wrapper, and record the result | Open (hypothesis) |
 | A10 | Skill chips that stay after send help follow-ups more than they cause unwanted skills | U19's manual checks and the owner's review | Revert U19 (UI only), or add a setting. The owner decides | Open |
 | A11 | Adherence, not the budget, limits the body cap (UV34) | U7's length runs; also check the caps `core/native_context_cap.py` sets on small machines | Keep 2,000 characters and the small-window note | Open |
 | A12 | Built-in skills asked for with `@` improve answers | U21 | No suggestion chips (UD15) | Open |
 | A13 | The external inference plan's managed configuration (its C21) exists before U22 | Phase 6 kick-off | U22 waits | Open |
-| A14 | The tool's prompts and sampling equal what the worker sends for the same inputs (UV41) | U7b's fidelity check, on NONE-route scenarios | Run every scenario as a worker turn on the NONE route, and treat the sourced scenarios' results as indicative. Report it | Open |
+| A14 | The tool's prompts and sampling equal what the worker sends for the same inputs (UV41) | U7b's fidelity check, on NONE-route scenarios | Run every scenario as a worker turn on the NONE route, and treat the sourced scenarios' results as indicative. Report it | *2026-12-15:* held in scratch on 5 of 5 plain turns. U7b checks every plain scenario |
 
 ### 12.8 Definition of done for a stage
 
@@ -2228,8 +2346,9 @@ Stop, report and wait for the owner when any of these happens:
 | U2b | U2a, U15b, U15c | — | U2c | |
 | U2c | U2a | — | U2b | |
 | U7b | U2b, U2c, U7a | A14 | — | |
-| U7c | U7b | Measures A3, A5, A6, A8 and A11 | — | Deep research cases come after U6 |
-| U8 | U7c, and the owner's decisions | — | — | Split at Phase 2's kick-off |
+| U7d | U7a, U7b | — | — | Built before the runs |
+| U7c | U7b, U7d | Measures A3, A5, A6, A8 and A11 | — | Deep research cases come after U6 |
+| U8 | U7c, and the owner's decisions | — | — | U8a to U8d (Phase 2's kick-off) |
 | U3a | Phase 1, U8 | — | — | |
 | U3b | U3a | — | U3c, U6 | |
 | U3c | U3a | — | U3b, U6 | |
@@ -2280,6 +2399,8 @@ Stop, report and wait for the owner when any of these happens:
   - Two are the known `test_type_to_search.py` failures. The single-instance and window-activation tests pass offscreen.
   - Two are new to this list: `test_linux_ggml_release_verify.py::test_broken_deb_lib_fails_avx_vnni_stub` and `::test_broken_deb_q8_uses_vex_vnni`. They expect the faulty 1.3.55 package in `/opt/qube`, and fail when a later, sound build is installed there.
 - **Baseline for Phase 1** (2026-12-15, `9bea1c9`, whose code equals `main` at `bccd29a`; same command): 5,832 tests; 5,823 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u15c.xml`.
+- **Baseline for Phase 2** (2026-12-15, `e64061b`, whose code equals `main` at `3f690cf`; same command): 7,294 tests; 7,285 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u2b.xml`. One test was added after that run.
+- **Models on the GPU.** The repo's `.venv` has a CPU build of llama-cpp-python. Put `../qube-scratch/llama_vulkan` first on `PYTHONPATH` for model runs, as S64 and S65 did.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
 - **Worker turns without a model.** `../qube-scratch/s64/s64_turns.py --stub` runs real `LLMWorker` turns on the NONE route, and records the messages and sampling (UV48).
 - **Baseline.** Confirm any other failure on a detached `main` worktree in a temporary folder (`git worktree add --detach <tmp>/qube-main origin/main`), run with this repo's `.venv/bin/python`. Remove the worktree afterwards.
@@ -2310,18 +2431,11 @@ Before you stop, even in the middle of a stage:
 ### 12.13 Resume point
 
 - **State (2026-12-15):**
-  - Phase 0 is merged: PR #120, squashed into `main` as `bccd29a`.
-  - Phase 1's kick-off review is done (§3.5 and §6, Phase 1), and approved by the owner.
-  - Branch `feat/user-instructions-phase1`, cut from `main` at `bccd29a`. There is no PR.
-  - U1 is done (`7daa398`), with its As built note in §6.
-  - U17a is closed (`01d9860`) without a detector: it failed on independent texts (UV59). The labelled texts stay, and Phase 2 picks the method (UD31). The label rules are in §5.4.
-  - U17b is done (`53b6c72`), with its As built note in §6. The lint has five codes. The units check was dropped (UV61).
-  - U2a is done (`05a5f39`), with its As built note in §6. Nothing passes instructions yet.
-  - U2c is done (`93f0521`), with its As built note in §6. All three layouts and gpt-oss now carry the block.
-  - U2b is done (`e64061b`), with its As built note in §6. Soft hints are left out on governed dimensions, and nothing passes any yet.
-  - **Phase 1's stages are all done, and its gate holds:** U14 passes, and nothing changes without an active profile. CI hasn't run on this branch; it will on the PR, Windows included.
-- **Next:** Phase 1's PR, when the owner asks (UD24). After its merge, Phase 2 on a new branch, starting with its kick-off review (§12.4).
-- **Next free IDs:** U23, UD32, UV64, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). CI passed on Windows. Nothing passes instructions to the prompts yet.
+  - Branch `feat/user-instructions-phase2`, cut from `main` at `3f690cf`. There is no PR.
+  - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner. No code and no model run yet.
+- **Next:** U7a, started on the owner's go. Then U7b, U7d and U7c, each on the owner's go, and U8a to U8d after the results.
+- **Next free IDs:** U23, UD36, UV71, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2348,6 +2462,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U2a | The instructions block in the main system message; markers defused for all 885 special tokens of six tokenizers (UV62). No prompt changes yet | Done | `05a5f39` |
 | 2026-12-15 | U2c | The block in `short_system` and `flatten_user`; section labels in the text lose their brackets in `flatten_user`. No prompt changes yet | Done | `93f0521` |
 | 2026-12-15 | U2b | Soft hints are left out on governed dimensions, in the system text and the gpt-oss guidance; no empty system message for gpt-oss (UV63). No prompt changes yet. Phase 1's stages are all done | Done | `e64061b` |
+| 2026-12-15 | — | Phase 1 merged by the owner | Done | PR #121, `3f690cf` |
+| 2026-12-15 | — | Phase 2 kick-off review (§12.4): `main` at `3f690cf`; findings UV64–UV70; UD20, UD21 and UD32–UD35 agreed by the owner; §7.3's sizes and rules revised; briefs for U7a, U7b, U7c and the new U7d; U8 split into U8a–U8d; A14 held in scratch, A7 revised | Approved | §3.6, §6 |
 
 ---
 
