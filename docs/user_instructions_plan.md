@@ -5,7 +5,7 @@
 - Revision 2 folds in an independent review of revision 1, and the five decisions the owner delegated to it (UD11–UD15). Appendix A lists what changed.
 - The roadmap planning review (§12.3) was done on 2026-12-14 (§3.3, §6 and §12), and approved by the owner the same day, with UD22–UD25.
 - Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
-- Phase 0 is being built on `feat/user-instructions-phase0`. U14a is done (2026-12-15).
+- Phase 0 is being built on `feat/user-instructions-phase0`. U14a and U14b are done (2026-12-15).
 
 **Code reference:** `main` at `389c026` (Release 1.4.9). Line numbers below are from that commit; re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -288,7 +288,7 @@ Verified on 2026-12-14 against `389c026`.
 | UV43 | **The prompt contract's Harmony check looks for the full final guidance** (`HARMONY_FINAL_REPLY_GUIDANCE in p`). Once parts can be dropped, partial guidance on a task that forbids it would go unflagged | `core/llm_execution_contract.py:121–135` | The check only observes, so nothing breaks; U2b makes it look for each part | U2b |
 | UV44 | **The "User prefs" hint's verbosity is, in practice, always inferred.** `set_profile_verbosity` has no caller, and inference writes verbosity to `user_profile.json`. The hint carries units, the display name and verbosity | `core/app_settings.py:1154`; `core/preference_inference.py:111–124`; `core/preference_policy.py:74–96` | With UD17, an active profile removes the hint's only length signal. The lint compares only units, locale and the display name | U3a, U17b |
 
-### 3.4 Phase 0 kick-off review (UV45–UV49)
+### 3.4 Phase 0 kick-off review and build (UV45–UV50)
 
 Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draft of U14a's case table (69 cases), with no model.
 
@@ -299,6 +299,7 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UV47 | **UD25 and the interface map left two cases open.** (1) A message can match both lists: "Explain the difference between clay and loam" matches "explain" first, then "difference between". Taking the first match would tag an explicit request as soft. (2) An enumeration, or a compare or expand follow-up, sets the format intent without the mode: "Say more" gives mode "mixed" and intent "structured" | `core/chat_format_mode.py:81–83`; `core/reply_shape_policy.py:145–164` | Explicit patterns are checked before topic words. `format_source` describes what decided `format_intent`. No value is added to `ChatFormatSource` | U15b |
 | UV48 | **No test in the suite runs a worker turn through the prompt build.** Nothing calls `generate_response`, or checks what the worker passes to `build_prompt_blocks`. The S64 scratch harness does: with `--stub` it runs real `LLMWorker` turns with no model and no network, at about 0.1 s each. Run on 2026-12-15 | `workers/llm_worker.py:5244–5307`; `tests/` | U14 can't see a mistake in the worker's wiring. U15b compares worker turns before and after with the harness. Phase 3's kick-off decides on a committed worker-turn test for U3a | U15b, U3a |
 | UV49 | **A requested skill can vanish while telemetry lists it as active.** When the skills budget is smaller than the wrapper, the block is empty but `activations` still holds the skill. Run with a budget of 100. The budget has no UI, and `settings.json` accepts 0–8,000. At the default 1,200, nothing built in is cut: the longest fragment is 259 characters, and the three longest skills together give a 988-character block | `core/skills/prompt_compose.py:45–65`; `core/skills/activation.py:214–250`; `core/app_settings.py:668–673` | Extends UV30. U14b pins it; U16's notice must cover it | U16 |
+| UV50 | **A requested skill can also be left out by the limits, at default settings.** With four skills asked for, the fourth is dropped: at most three run. With `creative_writing` and `software_engineering` asked for together, `creative_writing` is dropped, because they share an exclusion group and the other has the higher priority. It is the only such pair among the 19 built-in skills. The composer accepts any number of skills, and the user isn't told. Telemetry lists the skill under `skills_forced` but not under `skills_active`, with no reason. Found while building U14b | `core/skills/activation.py:204–208`; `core/composer_draft.py:151–157` | UV30 and UV49 need a lowered budget; this needs only the composer. U16 as written covers the budget alone. Its `dropped` reason and notice now cover these two limits too. The limits themselves stay (UD27) | UD27, U16; pinned by U14b |
 
 ---
 
@@ -323,6 +324,7 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UD25 | 2026-12-14 | **Explicit requests for structure versus topic words** (settles UQ22; UV40). Request tier: "list", "compare", "comparison", "difference between", "pros and cons", "steps to", "walk me through", "instructions for", and compare or expand follow-ups. Soft tier, format: "explain", "describe", "summarize", "summary of", "why is", "how to", "how do I", "troubleshoot", "write a" and "tell me a story/joke". U15b only tags them, so U14 is unchanged; U7 measures the alternative of counting every pattern as a request. |
 | UD6 | 2026-12-15 | **No active profile means byte-identical prompts.** With no profile active, every rendered message equals today's, skills wrapper included. U14's characterisation tests pin this, including the gpt-oss merge. *Why:* users who don't use the feature see no change, and regressions are easy to rule out. The planned exceptions are U18 and the UV45 fix in U8 (UQ23); each still needs the owner's approval. |
 | UD26 | 2026-12-15 | **"Always answer with natural prose." is a soft format hint.** The sentence closes the file-search and strict-isolation rules (UV46). U15a tags it as a part of its own, soft, format; the rest of both rules stays hard. U7 gains a file-search turn with a format profile. *Why:* it is about style, and it would contradict a format profile from after the block. What it might protect is already in the citation rule sent with it. Nothing changes before U2b, and U7 measures it before release. Keeping it hard was the alternative; format profiles would then lose on file searches. |
+| UD27 | 2026-12-15 | **The "left out" notice covers every limit, not only the budget.** When a skill the user asked for is left out because of the three-skill limit or because it excludes another skill, the turn records why and the user is told, as for the budget (UD13b). The limits and which skill wins stay as they are. *Why:* at default settings these two limits are the only way a built-in skill goes missing (UV50). Auto-detected skills get no notice. |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -761,6 +763,7 @@ U5 is written after U8, so it describes the measured behaviour.
 - A skill the user asked for is never cut mid-text.
 - If the requested skills don't fit their budget, the lowest-ranked is left out whole.
 - The turn records `skills_dropped` with a reason, and the user gets a notice: "Skill "<Name>" was left out: it doesn't fit with this model's context window."
+- The same goes for a requested skill left out because three others already run, or because it excludes another skill of this turn (UD27). The reason in the notice then names that limit; U16's brief fixes the wording.
 - Auto-detected skills keep today's drop order.
 
 **Continuity for follow-ups** (U19, UD13d).
@@ -948,7 +951,7 @@ The entries below are starting points for the briefs.
       - one character was changed in each of 66 text constants. Four go unnoticed: the shared persona rules, which are copied into the personas at import and pinned there, and the three evidence notes of `core/memory_filters.py:621–637`, which belong to the retrieved text and not to prompt assembly;
       - a checkout with CRLF line endings passes;
       - the personal-data scan has two hits, both false: the diff's `+` before a `@pytest.mark` decorator reads as an e-mail address;
-      - the full suite gives the baseline's result on all 5,295 existing tests, and the same 4 failures (§12.11).
+      - the full suite gives the baseline's result on all 5,302 existing tests, and the same 4 failures (§12.11).
     - **Changed tests and golden files:** none; all are new.
     - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u14a_mutation.py`, and the two suite logs beside it.
 - **U14b. The other prompt texts this plan changes** (S).
@@ -982,6 +985,20 @@ The entries below are starting points for the briefs.
     - **Acceptance:** the tests pass on unchanged code, both `xfail`s fail as expected, and the full suite matches the baseline.
     - **Rollback:** revert the commit.
     - **Size:** S.
+  - **As built (2026-12-15),** `cbae186`. Tests, golden files and the tool; no production change.
+    - **Built:** 18 golden files in `other/` (12 skills turns and six deep research prompts), and the "User prefs" hint's text in the test. The case table is `tests/prompt_characterisation_other_cases.py`, apart from the tests because the regeneration tool reads it too.
+    - **Departures from the brief:**
+      - seven skills cases were added: no skill matches; a requested skill with sources; a requested and an auto-detected skill together; two auto-detected skills whose scores and priorities disagree; four requested skills; two that exclude each other (UV50); and a budget that drops the last of three;
+      - three more tests: which skills each case activates, the exact budget at which a skill is lost, and that the hint ignores whether a value was inferred or explicit, which U3a changes;
+      - `golden_path` and `read_golden` take an optional folder. Their defaults are unchanged.
+    - **Acceptance:**
+      - 41 tests pass. The two `xfail` tests fail as expected, as three results, because UV49's runs on two budgets;
+      - `trace` reports no missed line in the deep research and preference functions. In `compose_skill_prompt_block` it reports three, for an unknown skill, an empty snippet, and nothing left after both. No built-in skill can reach them;
+      - 87 changes were made automatically to the pinned functions (conditions, numbers and texts). The tests notice 77. The other 10 can't change the prompt text with today's skills: empty fallbacks, the reported character count, and a tie-break between two skills whose names and ids sort the same way;
+      - a checkout with CRLF line endings passes, and a renamed golden file is caught;
+      - the full suite gives the baseline's result on all 5,302 existing tests, and the same 4 failures (§12.11). The only new results are U14a's 99 and U14b's 44.
+    - **Changed tests and golden files:** none of U14a's golden files changed; U14b's are all new.
+    - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u14b_budget_probe.py`, `2026-12-15_u14b_mutation.py`, and the suite log beside them.
 
 **U15. Prompt tiers** (UD11, UD22). No change in any output: U14 stays byte-identical. There is no suppression yet, so the governed set is always empty.
 
@@ -1279,13 +1296,14 @@ The entries below are starting points for the briefs.
 
 ### Phase 5 — Skills (U16, U18, U19, U10, U11, U12, U20, U21)
 
-**U16. No silent cuts** (UD13b; UV30; S–M).
+**U16. No silent cuts** (UD13b, UD27; UV30, UV49, UV50; S–M).
 - *Touches:*
   - `compose_skill_prompt_block` (`core/skills/prompt_compose.py:15–69`) never cuts a skill the user asked for. It drops it whole and returns the reason;
+  - `activate_skills` (`core/skills/activation.py:204–208`) records each requested skill that the three-skill limit or the mutual exclusion removes, with its reason (UD27). Which skill is removed doesn't change;
   - `SkillActivationResult` (`core/skills/types.py:42–48`) gains `dropped`, which goes into its telemetry;
   - the notice reaches the UI through `turn_notice` (`workers/llm_worker.py:406`), with a new kind named in the brief.
-- *Tests:* budget edge cases.
-- *Acceptance:* U14b's golden for the truncation path changes, and only that one.
+- *Tests:* budget edge cases; four requested skills, and two that exclude each other (UD27).
+- *Acceptance:* U14b's golden for the truncation path changes, and only that one. UD27 changes no prompt, only what is recorded and shown.
 
 **U18. The requested approach block** (UD13a; M).
 - *Before the change:* measure the placement and wording with U7's tool, on scenarios that use built-in `@` skills (UQ17, A9).
@@ -1923,7 +1941,8 @@ Stop, report and wait for the owner when any of these happens:
   - `test_window_activation.py::test_screen_for_new_window_falls_back_to_primary`.
 
   After the last test the run aborts (`QThread: Destroyed while thread … is still running`, exit 134), so pytest prints no summary. Count the results from the progress output, and name failures with `-v`.
-- **Baseline for Phase 0** (2026-12-15, `ecb5fd7`, run with `QT_QPA_PLATFORM=offscreen`, about 7 minutes): 5,290 passed, 1 skipped, 4 failed.
+- **Baseline for Phase 0** (2026-12-15, `ecb5fd7`, run with `QT_QPA_PLATFORM=offscreen`, about 7 minutes, with `-m "not packaging"`): 5,302 tests; 5,297 passed, 1 skipped, 4 failed.
+  - Count from the JUnit file, with `../qube-scratch/instructions/compare_suites.py <before.xml> <after.xml>`, not from the log. Some tests print to the terminal and break their own result line; counting from the log first gave 5,290, seven too few.
   - Two are the known `test_type_to_search.py` failures. The single-instance and window-activation tests pass offscreen.
   - Two are new to this list: `test_linux_ggml_release_verify.py::test_broken_deb_lib_fails_avx_vnni_stub` and `::test_broken_deb_q8_uses_vex_vnni`. They expect the faulty 1.3.55 package in `/opt/qube`, and fail when a later, sound build is installed there.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
@@ -1957,10 +1976,10 @@ Before you stop, even in the middle of a stage:
 
 - **State (2026-12-15):**
   - Branch `feat/user-instructions-phase0`, cut from `docs/user-instructions-plan` at `ecb5fd7`, which is `main` at `389c026` plus this plan. There is no PR.
-  - U14a is done: `ef05988`, with its As built note in §6. No stage is open.
-  - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD26. Proposed: UD5, UD7–UD10 and UD16–UD21.
-- **Next:** U14b, from its brief in §6, on the owner's go.
-- **Next free IDs:** U23, UD27, UV50, UQ24, A15. New stages are letter splits of existing ones (§12.3).
+  - U14a (`ef05988`) and U14b (`cbae186`) are done, with their As built notes in §6. No stage is open.
+  - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD27. Proposed: UD5, UD7–UD10 and UD16–UD21.
+- **Next:** U15a, from its brief in §6, on the owner's go. It is the first stage that changes production code.
+- **Next free IDs:** U23, UD28, UV51, UQ24, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -1975,6 +1994,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-14 | — | Roadmap planning review (§12.3): `main` unchanged since `389c026`; findings UV39–UV44; UD22–UD25 agreed by the owner (UQ21 and UQ22 settled); U14, U15, U17, U2, U7, U3, U4 and U10 split into lettered stages, with touch points; interface map fixed; A1 revised, A2 read, A14 added | Approved | This document |
 | 2026-12-15 | — | Phase 0 kick-off review (§12.4): `main` unchanged since `389c026`; findings UV45–UV49; UD6 and UD26 agreed and UQ23 settled by the owner; briefs for U14a, U14b, U15a, U15b and U15c; interface map clarified; A1 and A2 checked in scratch; test-bed notes | Approved | `ecb5fd7`; `../qube-scratch/instructions/2026-12-15_phase0_kickoff_*` |
 | 2026-12-15 | U14a | Chat prompts pinned: 97 cases, golden files, the regeneration tool; baseline recorded (§12.11) | Done | `ef05988` |
+| 2026-12-15 | U14b | Skills block, deep research prompt and "User prefs" hint pinned; finding UV50, and UD27 agreed by the owner | Done | `cbae186` |
 
 ---
 
