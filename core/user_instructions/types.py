@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
 
 MAX_BODY_CHARS = 2000
 MAX_NAME_CHARS = 60
@@ -25,3 +26,15 @@ class ActiveInstructions:
 
     profile_id: str
     body: str
+
+
+LayerKind = Literal["organisation", "user", "folder", "chat"]
+
+
+@dataclass(frozen=True)
+class InstructionLayer:
+    """One source of standing instructions for a turn. Only the user's own exists today."""
+
+    kind: LayerKind
+    body: str
+    source_id: str = ""

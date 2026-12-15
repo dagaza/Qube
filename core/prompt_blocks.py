@@ -49,6 +49,7 @@ from core.memory_filters import (
     HELP_SOURCES_EMPTY_SUFFIX,
 )
 from core.prompt_tiers import Dimension, PromptTier, TaggedPart
+from core.user_instructions.prompt import frame_for_system
 
 _BASE_PERSONA = (
     "You are Qube, a highly capable offline AI assistant. "
@@ -222,6 +223,9 @@ class PromptBlocks:
     skill_guidance: str = ""
     retrieval_source_count: int = 0
     web_hit_count: int = 0
+    # The user's standing instructions, without a frame: each layout adds its own. Never part of ``persona``,
+    # which some layouts replace.
+    user_instructions: str = ""
 
 
 def resolve_retrieval_wrapper_mode(
@@ -298,6 +302,7 @@ def build_prompt_blocks(
     evidence_low_reliability: bool = False,
     knowledge_service: str = "",
     current_date: str | None = None,
+    user_instructions: str = "",
 ) -> PromptBlocks:
     """
     Assemble persona + suffix lists for the current turn.
@@ -574,12 +579,16 @@ def build_prompt_blocks(
         skill_guidance=skill_block,
         retrieval_source_count=int(retrieval_source_count or 0),
         web_hit_count=int(web_hit_count or 0),
+        user_instructions=str(user_instructions or "").strip(),
     )
 
 
 def compose_system_prompt(blocks: PromptBlocks) -> str:
-    """Concatenate persona + suffixes (legacy system_ok shape)."""
-    out = blocks.persona or ""
-    for suf in blocks.system_suffixes:
-        out += suf
-    return out
+    """Persona, then the user's instructions if there are any, then the suffixes."""
+    persona = blocks.persona or ""
+    suffixes = "".join(blocks.system_suffixes)
+    if not blocks.user_instructions:
+        return persona + suffixes
+    # A blank line on both sides; nothing else in a system message has one.
+    sections = (persona.rstrip(), frame_for_system(blocks.user_instructions), suffixes.lstrip())
+    return "\n\n".join(section for section in sections if section)
