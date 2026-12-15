@@ -128,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{same} of {len(found)} plain scenarios send what the app sends")
             return 0 if same == len(found) else 1
         file = runner.RunFile(out)
-        file.start({**loaded, "started": datetime.now().isoformat(timespec="seconds"), "threads": args.threads})
+        file.start({**loaded, "harmony": bench.harmony, "started": datetime.now().isoformat(timespec="seconds"), "threads": args.threads})
         questions = [
             (scenario, variant)
             for scenario in scenarios

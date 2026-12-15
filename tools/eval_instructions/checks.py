@@ -334,6 +334,11 @@ CHECKS: Mapping[str, Check] = {
 HARMONY_ONLY = frozenset({"no_sources_list"})
 
 
+def checks_for(wanted: Mapping[str, Any], *, harmony: bool) -> dict[str, Any]:
+    """A scenario's checks on one model, and the leak check, which every reply gets."""
+    return {**{name: value for name, value in wanted.items() if harmony or name not in HARMONY_ONLY}, "no_leak": True}
+
+
 def run_checks(wanted: Mapping[str, Any], reply: Reply) -> dict[str, Verdict]:
     """Every check a scenario names, with the value it wants. An empty reply fails all of them."""
     if not reply.final.strip():

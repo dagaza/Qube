@@ -33,7 +33,7 @@ from core.prompt_blocks import resolve_retrieval_wrapper_mode
 from core.skills.activation import activate_skills
 from core.skills.context import build_skill_context
 from core.turn_context import TurnContext
-from tools.eval_instructions.checks import HARMONY_ONLY, Reply, measure, run_checks
+from tools.eval_instructions.checks import Reply, checks_for, measure, run_checks
 from tools.eval_instructions.scenarios import Scenario, turn_arguments
 from tools.eval_instructions.variants import Prompt, Variant, build, frame_of, harmony_rendering
 
@@ -370,11 +370,6 @@ class RunFile:
 _ANSWER_FIELDS = ("raw", "final", "reasoning", "seconds", "finish", "looped", "notices")
 
 
-def checks_for(scenario: Scenario, *, harmony: bool) -> dict[str, Any]:
-    wanted = {name: value for name, value in scenario.checks.items() if harmony or name not in HARMONY_ONLY}
-    return {**wanted, "no_leak": True}
-
-
 def run(
     bench: Bench,
     file: RunFile,
@@ -416,7 +411,7 @@ def run(
                 risk=risk.risk_tier,
                 **answer,
                 measures=asdict(measure(reply.final)),
-                checks=run_checks(checks_for(scenario, harmony=bench.harmony), reply),
+                checks=run_checks(checks_for(scenario.checks, harmony=bench.harmony), reply),
             )
             file.add(row)
             failed = [name for name, verdict in row["checks"].items() if verdict is False]

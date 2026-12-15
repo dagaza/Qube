@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import socket
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -26,6 +26,7 @@ from core.user_instructions.types import InstructionLayer
 from rag.store import DocumentStore
 from tools.eval_instructions import __main__ as command
 from tools.eval_instructions import runner
+from tools.eval_instructions.report import load
 from tools.eval_instructions.runner import PLAIN_TURNS, PROMPT_DATE, Bench, RunFile, StubEngine, differences_from_the_app, run
 from tools.eval_instructions.scenarios import Scenario, load_filler, load_scenarios
 from tools.eval_instructions.variants import (
@@ -476,6 +477,18 @@ def test_a_row_holds_what_the_report_needs(make_bench, tmp_path) -> None:
     assert {"raw", "final", "reasoning", "seconds", "finish", "notices", "max_tokens", "risk", "prompt_chars"} <= set(plain)
 
 
+def test_the_report_reads_what_the_runner_writes(make_bench, tmp_path) -> None:
+    file = RunFile(tmp_path / "run.jsonl")
+    bench = make_bench(StubEngine("harmony"))
+    file.start({"model": "gpt-oss-20b.gguf", "n_ctx": 2048, "harmony": bench.harmony})
+    run(bench, file, [(_SCENARIOS[name], variant) for name in ("a09", "h02") for variant in VARIANTS.values() if not variant.length], seeds=[1])
+    answers = load([file.path])
+    assert len(answers) == len(file.replies) == 16
+    for answer, row in zip(answers, file.replies, strict=True):
+        assert (answer.scenario.id, answer.variant, dict(answer.checks), asdict(answer.measures)) == (row["scenario"], row["variant"], row["checks"], row["measures"])
+        assert answer.model.harmony and sorted(d.value for d in answer.governed) == row["governed"]
+
+
 # ---------------------------------------------------------------- the machine and the user's data
 
 
@@ -577,6 +590,9 @@ def test_the_command_runs_without_a_model(_qube_app, monkeypatch, tmp_path, caps
     assert "already there 6" in capsys.readouterr().out
     assert command.main(["--stub", "harmony", "--check-fidelity"]) == 0
     assert "38 of 38 plain scenarios" in capsys.readouterr().out
+    assert command.main(["--stub", "harmony", "--scenarios", "h01", "--variants", "reference", "--out", str(tmp_path / "h.jsonl")]) == 0
+    assert [a.model.harmony for a in load([out, tmp_path / "h.jsonl"])] == [False] * 6 + [True]
+    capsys.readouterr()
     assert command.main(["--stub", "system_ok", "--think", "--variants", "reference", "--out", str(tmp_path / "t.jsonl")]) == 0
     assert "asked 12," in capsys.readouterr().out
 

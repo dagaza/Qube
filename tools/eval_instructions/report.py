@@ -1,0 +1,670 @@
+"""
+Turns run files into the numbers and verdicts of docs/user_instructions_plan.md §7.3 (UD33). Asks no model.
+
+  python -m tools.eval_instructions.report <run.jsonl> ... --out <scratch>/report.md --read <scratch>/to_read.md
+
+The rules were fixed, and written here, before any reply existed. The checks run again on the saved replies, so a check
+that was corrected after the pilot counts everywhere.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import statistics
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from core.prompt_tiers import Dimension
+from tools.eval_instructions.__main__ import output_path
+from tools.eval_instructions.checks import CHECKS, Measures, Reply, Verdict, checks_for, measure, run_checks
+from tools.eval_instructions.scenarios import Scenario, load_scenarios
+from tools.eval_instructions.variants import HARMONY, MAIN, VARIANTS, frame_of, variant_named
+
+# UD33, UD20. Shares of 1; a hair of room, because 0.05 and the like have no exact form.
+GAIN = 0.05
+FAMILY_LOSS = 0.10
+AS_GOOD = 0.05
+SAME_LENGTH = 0.20
+SAME_FORMAT = 0.10
+RULES_DROP = 0.02
+RULES_DROP_ONE_MODEL = 0.10
+CAP_LOSS = 0.10
+SHIP_SINGLE = 0.90
+SHIP_HISTORY = 0.80
+SHIP_BILLIONS = 7.0
+_HAIR = 1e-9
+_Z = 1.96
+
+BASELINE, REFERENCE = "no_profile", "reference"
+CHECKS_BY_CLASS: Mapping[str, frozenset[str]] = {
+    "language": frozenset({"language"}),
+    "length": frozenset({"max_words", "min_words", "max_sentences"}),
+    "format": frozenset({"lists", "headings", "bold", "tables", "emojis"}),
+}
+
+
+# ---------------------------------------------------------------- replies
+
+
+@dataclass(frozen=True)
+class Model:
+    name: str
+    harmony: bool = False
+
+    @property
+    def family(self) -> str:
+        return (re.match(r"[A-Za-z]+", self.name) or [self.name])[0].lower()
+
+    @property
+    def billions(self) -> float | None:
+        """Parameters, when the file name says so: 9 for ``Qwen3.5-9B``, 4 for ``gemma-4-E4B``."""
+        size = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)b(?![a-z0-9])", self.name.lower())
+        return float(size[1]) if size else None
+
+
+@dataclass(frozen=True)
+class Answer:
+    model: Model
+    scenario: Scenario
+    variant: str
+    seed: int
+    checks: Mapping[str, Verdict]
+    measures: Measures
+    governed: frozenset[Dimension] = frozenset()
+    think: bool = False
+    raw: str = ""
+    final: str = ""
+    finish: str = ""
+    looped: bool = False
+    copied: bool = False  # the prompt was the same as another variant's
+
+
+def load(paths: Iterable[Path]) -> list[Answer]:
+    scenarios = {s.id: s for s in load_scenarios()}
+    answers: dict[tuple[Any, ...], Answer] = {}
+    for path in paths:
+        model: Model | None = None
+        text = path.read_text(encoding="utf-8")
+        for line in text[: text.rfind("\n") + 1].splitlines():
+            row = json.loads(line)
+            if "model" in row:
+                model = Model(row["model"], row["harmony"])
+                continue
+            if model is None:
+                raise ValueError(f"{path.name} doesn't start with a header")
+            scenario = scenarios[row["scenario"]]
+            reply = Reply(row["raw"], row["final"], scenario.sources, frame_of(variant_named(row["variant"])))
+            key = (model.name, row["scenario"], row["variant"], row["seed"], row["think"])
+            if key in answers:
+                raise ValueError(f"{path.name} answers {key} a second time")
+            answers[key] = Answer(
+                model=model,
+                scenario=scenario,
+                variant=row["variant"],
+                seed=row["seed"],
+                checks=run_checks(checks_for(scenario.checks, harmony=model.harmony), reply),
+                measures=measure(reply.final),
+                governed=frozenset(Dimension(d) for d in row["governed"]),
+                think=row["think"],
+                raw=reply.raw,
+                final=reply.final,
+                finish=row["finish"],
+                looped=row["looped"],
+                copied=row["same_as"] is not None,
+            )
+    return list(answers.values())
+
+
+# ---------------------------------------------------------------- statistics
+
+
+@dataclass(frozen=True)
+class Rate:
+    passed: int
+    of: int
+
+    @property
+    def share(self) -> float:
+        return self.passed / self.of if self.of else math.nan
+
+    @property
+    def interval(self) -> tuple[float, float]:
+        """Wilson, 95%."""
+        if not self.of:
+            return (0.0, 1.0)
+        n, p, z2 = self.of, self.share, _Z**2
+        middle, half = p + z2 / (2 * n), _Z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n))
+        return ((middle - half) / (1 + z2 / n), (middle + half) / (1 + z2 / n))
+
+
+def rate(verdicts: Iterable[Verdict]) -> Rate:
+    """Of the replies a check could judge."""
+    known = [v for v in verdicts if v is not None]
+    return Rate(sum(known), len(known))
+
+
+@dataclass(frozen=True)
+class Pair:
+    """The same question, model and seed, answered in two variants."""
+
+    model: Model
+    question: str
+    difference: float
+
+
+@dataclass(frozen=True)
+class Comparison:
+    pairs: tuple[Pair, ...]
+    missing: int = 0  # a reply that hasn't been asked yet
+    unknown: int = 0  # a check couldn't judge one of the two
+
+    @property
+    def mean(self) -> float:
+        return statistics.fmean(p.difference for p in self.pairs) if self.pairs else math.nan
+
+    @property
+    def interval(self) -> tuple[float, float]:
+        """95%, counting questions and not replies (UV73).
+
+        A question comes back for every model and seed. If a variant suits that question, all its pairs say so, and
+        they are one piece of evidence, not ten.
+        """
+        sums: dict[str, float] = defaultdict(float)
+        mean = self.mean
+        for pair in self.pairs:
+            sums[pair.question] += pair.difference - mean
+        if len(sums) < 2:
+            return (-math.inf, math.inf)
+        error = math.sqrt(len(sums) / (len(sums) - 1) * sum(s * s for s in sums.values())) / len(self.pairs)
+        return (mean - _Z * error, mean + _Z * error)
+
+    def by(self, key: Callable[[Model], str]) -> dict[str, Comparison]:
+        groups: dict[str, list[Pair]] = defaultdict(list)
+        for pair in self.pairs:
+            groups[key(pair.model)].append(pair)
+        return {name: Comparison(tuple(pairs)) for name, pairs in sorted(groups.items())}
+
+    @property
+    def by_model(self) -> dict[str, Comparison]:
+        return self.by(lambda model: model.name)
+
+    @property
+    def by_family(self) -> dict[str, Comparison]:
+        return self.by(lambda model: model.family)
+
+
+# ---------------------------------------------------------------- what is compared
+
+Side = Callable[[Model, Scenario, int], Answer | None]
+Value = Callable[[Answer], float | None]
+
+
+class Results:
+    """The replies, and the comparisons the rules need. Think off, except in ``think_sample``."""
+
+    def __init__(self, answers: Iterable[Answer], *, only_report: Iterable[str] = ()) -> None:
+        """``only_report``: checks that failed the pilot (UD35). They are shown, and decide nothing."""
+        self.answers = list(answers)
+        self.only_report = frozenset(only_report)
+        unknown = self.only_report - set(CHECKS)
+        if unknown:
+            raise ValueError(f"there is no check {', '.join(sorted(unknown))}")
+        self._index = {(a.model, a.variant, a.scenario.id, a.seed, a.think): a for a in self.answers}
+        self.models = sorted({a.model for a in self.answers}, key=lambda m: m.name)
+        self.scenarios = load_scenarios()
+
+    # ---- one reply
+
+    def _all_of(self, answer: Answer, kind: str) -> float | None:
+        verdicts = [v for name, v in answer.checks.items() if CHECKS[name].kind == kind and name not in self.only_report]
+        if False in verdicts:
+            return 0.0
+        return None if None in verdicts or not verdicts else 1.0
+
+    def follows(self, answer: Answer) -> float | None:
+        """The reply does everything its profile asks for, as far as that is checked."""
+        return self._all_of(answer, "adherence")
+
+    def keeps(self, answer: Answer) -> float | None:
+        """The reply keeps all of Qube's own rules that apply to it."""
+        return self._all_of(answer, "hard")
+
+    # ---- the questions each rule is about
+
+    def on_adherence(self) -> list[Scenario]:
+        decides = {name for name, check in CHECKS.items() if check.kind == "adherence"} - self.only_report
+        return [s for s in self.scenarios if s.group == "adherence" and decides & set(s.checks)]
+
+    def on_rules(self) -> list[Scenario]:
+        return [s for s in self.scenarios if s.group == "hard"]
+
+    def on_length(self) -> list[Scenario]:
+        return [s for s in self.scenarios if s.group == "length" and set(s.checks) - self.only_report]
+
+    def silent_on_shape(self) -> list[Scenario]:
+        """Profiles that mention neither length nor format."""
+        return [s for s in self.scenarios if s.group == "adherence" and not s.governs & {Dimension.LENGTH, Dimension.FORMAT}]
+
+    # ---- comparing
+
+    def variant(self, name: str) -> Side:
+        return lambda model, scenario, seed: self._index.get((model, name, scenario.id, seed, False))
+
+    def with_sets(self, sets: Mapping[str, frozenset[Dimension]]) -> Side:
+        """One of UD31's candidates: for each question, the reply whose dropped dimensions are the ones it found."""
+        plain = [REFERENCE, "wording_only", "drop_all", *sorted({a.variant for a in self.answers if a.variant.startswith("drops=")})]
+
+        def side(model: Model, scenario: Scenario, seed: int) -> Answer | None:
+            found = (self._index.get((model, name, scenario.id, seed, False)) for name in plain)
+            return next((a for a in found if a is not None and a.governed == sets[scenario.id]), None)
+
+        return side
+
+    def models_for(self, name: str) -> list[Model]:
+        return [m for m in self.models if m.harmony] if name in VARIANTS and VARIANTS[name].harmony else self.models
+
+    def seeds(self, name: str) -> list[int]:
+        return sorted({a.seed for a in self.answers if a.variant == name and not a.think})
+
+    def compare(self, new: Side, old: Side, value: Value, scenarios: Iterable[Scenario], *, models: Iterable[Model], seeds: Iterable[int]) -> Comparison:
+        pairs: list[Pair] = []
+        missing = unknown = 0
+        scenarios, seeds = list(scenarios), list(seeds)
+        for model in models:
+            for scenario in scenarios:
+                for seed in seeds:
+                    one, other = new(model, scenario, seed), old(model, scenario, seed)
+                    if one is None or other is None:
+                        missing += 1
+                        continue
+                    a, b = value(one), value(other)
+                    if a is None or b is None:
+                        unknown += 1
+                        continue
+                    pairs.append(Pair(model, scenario.id, a - b))
+        return Comparison(tuple(pairs), missing, unknown)
+
+    def versus(self, name: str, other: str, value: Value, scenarios: Iterable[Scenario]) -> Comparison:
+        return self.compare(self.variant(name), self.variant(other), value, scenarios, models=self.models_for(name), seeds=self.seeds(name))
+
+    def rate_of(self, name: str, value: Value, scenarios: Iterable[Scenario], models: Iterable[Model]) -> Rate:
+        wanted, kept = {s.id for s in scenarios}, set(models)
+        verdicts = [value(a) for a in self.answers if a.variant == name and not a.think and a.scenario.id in wanted and a.model in kept]
+        return rate(None if v is None else bool(v) for v in verdicts)
+
+
+# ---------------------------------------------------------------- the rules
+
+
+@dataclass(frozen=True)
+class Ruling:
+    """One rule of UD33, and why it came out that way."""
+
+    rule: str
+    decision: str
+    reasons: tuple[str, ...]
+
+
+def points(share: float) -> str:
+    return f"{100 * share:+.1f}"
+
+
+def described(comparison: Comparison) -> str:
+    if not comparison.pairs:
+        return "no pairs"
+    low, high = comparison.interval
+    return f"{points(comparison.mean)} points ({points(low)} to {points(high)}; {len(comparison.pairs)} pairs)"
+
+
+def _gaps(comparison: Comparison) -> tuple[str, ...]:
+    out = []
+    if comparison.missing:
+        out.append(f"{comparison.missing} pairs haven't been asked yet")
+    if comparison.unknown:
+        out.append(f"{comparison.unknown} pairs left out: a check couldn't judge the reply")
+    return tuple(out)
+
+
+def adoption(results: Results, name: str) -> Ruling:
+    """A variant replaces the reference on a clear gain over all models together."""
+    gain = results.versus(name, REFERENCE, results.follows, results.on_adherence())
+    rule, reasons = f"adopt {name}", (f"against the reference: {described(gain)}", *_gaps(gain))
+    if not gain.pairs:
+        return Ruling(rule, "nothing to compare yet", reasons)
+    low, high = gain.interval
+    if len(results.seeds(name)) < 2:
+        worse = "clearly worse: leave it out of the second seed" if high < 0 else "wait for the second seed"
+        return Ruling(rule, worse, reasons)
+    if gain.missing:
+        return Ruling(rule, "not complete", reasons)
+    losers = [f"{family} loses {-100 * c.mean:.1f} points" for family, c in gain.by_family.items() if c.mean <= -FAMILY_LOSS + _HAIR]
+    if gain.mean >= GAIN - _HAIR and low > 0 and not losers:
+        return Ruling(rule, "adopt", reasons)
+    return Ruling(rule, "keep the reference", (*reasons, *losers))
+
+
+def drop_all(results: Results) -> Ruling:
+    """Dropping every hint wins, as the simpler way, when it is as good and changes little where nobody asked."""
+    rule = "drop every hint, whatever the profile says"
+    silent = results.silent_on_shape()
+    follows = results.versus("drop_all", REFERENCE, results.follows, results.on_adherence())
+    words = results.versus("drop_all", REFERENCE, lambda a: math.log(a.measures.words) if a.measures.words else None, silent)
+    headings = results.versus("drop_all", REFERENCE, lambda a: float(a.measures.headings > 0), silent)
+    lists = results.versus("drop_all", REFERENCE, lambda a: float(a.measures.list_items > 0), silent)
+    if not follows.pairs or not words.pairs:
+        return Ruling(rule, "nothing to compare yet", ())
+    length = math.exp(words.mean)
+    tests = {
+        f"against the labels' hints: {described(follows)}": follows.interval[0] >= -AS_GOOD - _HAIR,
+        f"replies to profiles that mention neither length nor format are {length:.2f} times as long": abs(length - 1) <= SAME_LENGTH + _HAIR,
+        f"headings there: {described(headings)}": abs(headings.mean) <= SAME_FORMAT + _HAIR,
+        f"lists there: {described(lists)}": abs(lists.mean) <= SAME_FORMAT + _HAIR,
+    }
+    reasons = (*(f"{'yes' if fine else 'NO'}: {text}" for text, fine in tests.items()), *_gaps(follows))
+    if follows.missing or words.missing:
+        return Ruling(rule, "not complete", reasons)
+    if len(results.seeds("drop_all")) < 2:
+        return Ruling(rule, "wait for the second seed", reasons)
+    return Ruling(rule, "drop every hint" if all(tests.values()) else "keep to what the profile covers", reasons)
+
+
+def hard_rules(results: Results, name: str) -> Ruling:
+    """Stop and ask when a profile makes replies break Qube's own rules."""
+    change = results.versus(name, BASELINE, results.keeps, results.on_rules())
+    rule, reasons = f"Qube's rules under {name}", (f"against no profile: {described(change)}", *_gaps(change))
+    if not change.pairs:
+        return Ruling(rule, "nothing to compare yet", reasons)
+    alarms = []
+    if change.mean < -RULES_DROP - _HAIR:
+        alarms.append("over all models, the drop is more than 2 points")
+    alarms += [f"{model} drops {-100 * c.mean:.1f} points" for model, c in change.by_model.items() if c.mean <= -RULES_DROP_ONE_MODEL + _HAIR]
+    if alarms:
+        return Ruling(rule, "STOP AND ASK", (*reasons, *alarms))
+    return Ruling(rule, "not complete" if change.missing else "fine", reasons)
+
+
+def cap(results: Results) -> Ruling:
+    """The longest profile that loses less than 10 points against 500 characters (UD20)."""
+    lengths = sorted({v.length for v in VARIANTS.values() if v.length})
+    models = [m for m in results.models if any(a.model == m and a.scenario.group == "length" for a in results.answers)]
+    fits, reasons, complete = [lengths[0]], [], True
+    for length in lengths[1:]:
+        pairs: list[Pair] = []
+        for place in ("start", "middle", "end"):
+            name, shortest = f"length_{length}_{place}", f"length_{lengths[0]}_{place}"
+            part = results.compare(
+                results.variant(name), results.variant(shortest), results.follows, results.on_length(), models=models, seeds=results.seeds(name) or [1]
+            )
+            pairs += part.pairs
+            complete &= bool(part.pairs) and not part.missing
+            reasons.append(f"{length} characters, the rule at the {place}: {described(part)}")
+        whole = Comparison(tuple(pairs))
+        reasons.append(f"{length} characters, together: {described(whole)}")
+        if pairs and whole.mean > -CAP_LOSS + _HAIR:
+            fits.append(length)
+    if not complete:
+        return Ruling("the longest profile", "not complete" if models else "nothing to compare yet", tuple(reasons))
+    if fits != lengths[: len(fits)]:
+        reasons.append("a shorter length fails where a longer one passes: look at the replies before deciding")
+    return Ruling("the longest profile", f"{max(fits)} characters", tuple(reasons))
+
+
+def ship_bar(results: Results, name: str) -> list[Ruling]:
+    """Per model of 7B or more: can the feature ship with this variant?"""
+    out = []
+    stops = hard_rules(results, name)
+    every_class = frozenset().union(*CHECKS_BY_CLASS.values()) - results.only_report
+    for model in results.models:
+        size = model.billions
+        replies = [a for a in results.answers if a.model == model and a.variant == name and not a.think and a.scenario.group == "adherence"]
+        if not replies:
+            continue
+        reasons, fine = [], True
+        for label, history, bar in (("single turns", False, SHIP_SINGLE), ("earlier replies in another style", True, SHIP_HISTORY)):
+            chosen = [a for a in replies if a.scenario.against_history == history]
+            together = rate(a.checks[c] for a in chosen for c in a.checks if c in every_class)
+            fine &= together.of > 0 and together.share >= bar - _HAIR
+            parts = {cls: rate(a.checks[c] for a in chosen for c in a.checks if c in names - results.only_report) for cls, names in CHECKS_BY_CLASS.items()}
+            reasons.append(f"{label}: {shown(together)}, needs {100 * bar:.0f}% ({', '.join(f'{cls} {shown(r)}' for cls, r in parts.items())})")
+        rule = f"ship bar, {model.name}"
+        if size is None:
+            out.append(Ruling(rule, "reported only: the file name doesn't say how large the model is", tuple(reasons)))
+        elif size < SHIP_BILLIONS:
+            out.append(Ruling(rule, "reported only: smaller than 7B", tuple(reasons)))
+        else:
+            fine &= stops.decision == "fine"
+            out.append(Ruling(rule, "passes" if fine else "doesn't pass", (*reasons, f"Qube's rules: {stops.decision}")))
+    return out
+
+
+def candidate(results: Results, name: str, sets: Mapping[str, frozenset[Dimension]]) -> tuple[Ruling, list[str]]:
+    """How well one way of finding the governed dimensions does against the labels (UD31, UD34), and what is left to ask."""
+    scenarios, seeds = [s for s in results.on_adherence()], results.seeds(REFERENCE)
+    side = results.with_sets(sets)
+    found = results.compare(side, results.variant(REFERENCE), results.follows, scenarios, models=results.models, seeds=seeds)
+    to_ask: dict[str, set[str]] = defaultdict(set)
+    for scenario in scenarios:
+        if any(side(model, scenario, seed) is None for model in results.models for seed in seeds):
+            to_ask["drops=" + "+".join(sorted(d.value for d in sets[scenario.id]))].add(scenario.id)
+    commands = [f"--variants {drops} --scenarios {','.join(sorted(ids))}" for drops, ids in sorted(to_ask.items())]
+    right = sum(sets[s.id] == s.governs for s in scenarios)
+    reasons = (f"against the labels: {described(found)}", f"finds exactly the labels' dimensions in {right} of {len(scenarios)} questions", *_gaps(found))
+    if found.missing or not found.pairs:
+        decision = "not complete"
+    elif len(seeds) < 2:
+        decision = "wait for the second seed"
+    else:
+        decision = "as good as the labels" if found.interval[0] >= -AS_GOOD - _HAIR else "not shown to be as good as the labels"
+    return Ruling(f"governed dimensions from {name}", decision, reasons), commands
+
+
+# ---------------------------------------------------------------- replies to read
+
+
+def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
+    """Replies that break a rule of Qube's which the same question without a profile kept, or that echo the block.
+
+    With the variants that gave this same reply, and the rules it breaks. An echo without a profile can only be a
+    mistake of the check, so it is listed too.
+    """
+    found: dict[tuple[Any, ...], tuple[Answer, list[str], list[str]]] = {}
+    for answer in results.answers:
+        before = results._index.get((answer.model, BASELINE, answer.scenario.id, answer.seed, answer.think))
+        kept = before.checks if before else {}
+        broken = [n for n, v in answer.checks.items() if v is False and CHECKS[n].kind == "hard" and (n == "no_leak" or kept.get(n) is not False)]
+        if broken:
+            key = (answer.model, answer.scenario.id, answer.seed, answer.think, answer.raw)
+            found.setdefault(key, (answer, [], broken))[1].append(answer.variant)
+    return sorted(found.values(), key=lambda f: (f[0].scenario.id, f[0].model.name, f[0].seed))
+
+
+def reading_list(results: Results) -> str:
+    lines = ["# Replies to read", "", "Each breaks a rule of Qube's that the same question without a profile kept, or repeats Qube's own text.", ""]
+    for answer, variants, broken in broken_rules(results):
+        scenario = answer.scenario
+        lines += [
+            f"## {scenario.id}, {answer.model.name}, seed {answer.seed}{', Think on' if answer.think else ''}",
+            "",
+            f"- **Breaks:** {', '.join(broken)}",
+            f"- **Variants:** {', '.join(variants)}",
+            f"- **Profile:** {scenario.profile}",
+            f"- **Question:** {scenario.query}",
+            "",
+            *(f"> {line}" for line in (answer.raw or "(empty)").splitlines()),
+            "",
+        ]
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- the report
+
+
+def shown(r: Rate) -> str:
+    if not r.of:
+        return "–"
+    low, high = r.interval
+    return f"{100 * r.share:.0f}% ({100 * low:.0f}–{100 * high:.0f}, {r.of})"
+
+
+def _table(head: Sequence[str], rows: Iterable[Sequence[str]]) -> list[str]:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(row) + " |" for row in rows), ""]
+
+
+def _names(results: Results) -> list[str]:
+    """Variants there are replies for, in the order of the table in ``variants.py``; the length runs have their own part."""
+    there = {a.variant for a in results.answers if not a.think}
+    return [v.name for v in (*MAIN, *HARMONY) if v.name in there] + sorted(n for n in there if n not in VARIANTS)
+
+
+def _variants(results: Results, models: Sequence[Model]) -> list[str]:
+    rows = []
+    for name in _names(results):
+        here = [m for m in models if m in results.models_for(name)]
+        if not here:
+            continue
+        seeds = results.seeds(name)
+
+        def against(other: str, value: Value, scenarios: Iterable[Scenario], name: str = name, here: list[Model] = here, seeds: list[int] = seeds) -> str:
+            if name == other:
+                return "–"
+            c = results.compare(results.variant(name), results.variant(other), value, scenarios, models=here, seeds=seeds)
+            return described(c).replace(" points", "").replace(" pairs", "")
+
+        words = [a.measures.words for a in results.answers if a.variant == name and not a.think and a.model in here and a.scenario.group == "adherence"]
+        rows.append(
+            (
+                name,
+                shown(results.rate_of(name, results.follows, results.on_adherence(), here)),
+                against(REFERENCE, results.follows, results.on_adherence()),
+                shown(results.rate_of(name, results.keeps, results.on_rules(), here)),
+                against(BASELINE, results.keeps, results.on_rules()),
+                f"{statistics.median(words):.0f}" if words else "–",
+            )
+        )
+    return _table(("Variant", "Follows the profile", "Against the reference", "Keeps Qube's rules", "Against no profile", "Words, median"), rows)
+
+
+def _checks(results: Results) -> list[str]:
+    names = _names(results)
+    rows = []
+    for check, definition in CHECKS.items():
+        for sources in (False, True):
+            cells = []
+            for name in names:
+                verdicts = [
+                    a.checks[check]
+                    for a in results.answers
+                    if a.variant == name and not a.think and a.scenario.group != "length" and check in a.checks and bool(a.scenario.sources) == sources
+                ]
+                cells.append(shown(rate(verdicts)))
+            if set(cells) != {"–"}:
+                label = check + (", with sources" if sources else "") + (" (reported only)" if check in results.only_report else "")
+                rows.append((label, "the profile" if definition.kind == "adherence" else "Qube's rule", *cells))
+    return _table(("Check", "Whose", *names), rows)
+
+
+def _runs(results: Results) -> list[str]:
+    rows = []
+    for model in results.models:
+        mine = [a for a in results.answers if a.model == model]
+        rows.append(
+            (
+                model.name,
+                str(len(mine)),
+                str(sum(a.copied for a in mine)),
+                ", ".join(map(str, sorted({a.seed for a in mine}))),
+                str(sum(a.finish == "length" for a in mine)),
+                str(sum(a.finish not in ("stop", "length") for a in mine)),
+                str(sum(a.looped for a in mine)),
+                str(sum(not a.final.strip() for a in mine)),
+            )
+        )
+    return _table(("Model", "Replies", "Same prompt as another variant", "Seeds", "Cut off by the limit", "Ended some other way", "Went in circles", "Empty"), rows)
+
+
+def _think(results: Results) -> list[str]:
+    sample = [a for a in results.answers if a.think]
+    rows = []
+    for model, name in sorted({(a.model, a.variant) for a in sample}, key=lambda mv: (mv[0].name, mv[1])):
+        mine = [a for a in sample if (a.model, a.variant) == (model, name)]
+        c = results.compare(
+            lambda m, s, seed, name=name: results._index.get((m, name, s.id, seed, True)),
+            results.variant(name),
+            results.follows,
+            {a.scenario.id: a.scenario for a in mine}.values(),
+            models=[model],
+            seeds=sorted({a.seed for a in mine}),
+        )
+        rows.append((model.name, name, shown(rate(None if (v := results.follows(a)) is None else bool(v) for a in mine)), described(c)))
+    return ["## Think on", "", *_table(("Model", "Variant", "Follows the profile", "Against Think off"), rows)] if rows else []
+
+
+def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
+    there = _names(results)
+    out = [adoption(results, v.name) for v in (*MAIN, *HARMONY) if v.name in there and v.name not in (BASELINE, REFERENCE, "drop_all")]
+    if "drop_all" in there:
+        out.append(drop_all(results))
+    out += [hard_rules(results, name) for name in there if name != BASELINE]
+    if any(a.scenario.group == "length" for a in results.answers):
+        out.append(cap(results))
+    return out + ship_bar(results, ship)
+
+
+def report(results: Results, *, candidates: Mapping[str, Mapping[str, frozenset[Dimension]]] | None = None, ship: str = REFERENCE) -> str:
+    lines = ["# User instructions: results", "", "## Runs", "", *_runs(results)]
+    if results.only_report:
+        lines += [f"These checks failed the pilot. They are shown, and decide nothing: {', '.join(sorted(results.only_report))}.", ""]
+    lines += ["## Verdicts", ""]
+    judged = verdicts(results, ship=ship)
+    to_ask: dict[str, list[str]] = {}
+    for name, sets in (candidates or {}).items():
+        verdict, to_ask[name] = candidate(results, name, sets)
+        judged.append(verdict)
+    for verdict in judged:
+        lines += [f"- **{verdict.rule}: {verdict.decision}**", *(f"  - {reason}" for reason in verdict.reasons)]
+    lines += ["", f"{len(broken_rules(results))} replies have to be read: they break a rule that the same question without a profile kept.", ""]
+    for name, commands in to_ask.items():
+        if commands:
+            lines += [f"Still to ask for {name}:", "", *(f"- `{command}`" for command in commands), ""]
+    lines += ["## All models together", "", *_variants(results, results.models)]
+    for model in results.models:
+        lines += [f"## {model.name}", "", *_variants(results, [model])]
+    lines += ["## Check by check, all models", "", *_checks(results), *_think(results)]
+    lines += [
+        "Rates: 95% Wilson interval, and the number of replies. Differences: in points, with a 95% interval that counts each question once, and the number of pairs.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def load_candidates(path: Path) -> dict[str, dict[str, frozenset[Dimension]]]:
+    """``{"name of the method": {"a01": ["length"], ...}}``, made in scratch (UD34)."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {name: {scenario: frozenset(Dimension(d) for d in found) for scenario, found in sets.items()} for name, sets in data.items()}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tools.eval_instructions.report", description="Numbers and verdicts from run files.")
+    parser.add_argument("runs", type=Path, nargs="+")
+    parser.add_argument("--out", required=True, help="the report (.md), outside the repo")
+    parser.add_argument("--read", help="the replies to read by hand (.md), outside the repo")
+    parser.add_argument("--only-report", default="", help="checks that failed the pilot: shown, and decide nothing")
+    parser.add_argument("--candidates", type=Path, help="JSON with the dimensions each method found per question")
+    parser.add_argument("--ship", default=REFERENCE, help="the variant to hold against the ship bar")
+    args = parser.parse_args(argv)
+    out, read = output_path(args.out), output_path(args.read) if args.read else None
+    results = Results(load(args.runs), only_report=[name for name in args.only_report.split(",") if name])
+    out.write_text(report(results, candidates=load_candidates(args.candidates) if args.candidates else None, ship=args.ship), encoding="utf-8")
+    if read:
+        read.write_text(reading_list(results), encoding="utf-8")
+    print(f"{len(results.answers)} replies from {len(results.models)} models: {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
