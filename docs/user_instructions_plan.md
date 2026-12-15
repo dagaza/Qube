@@ -5,7 +5,7 @@
 - Revision 2 folds in an independent review of revision 1, and the five decisions the owner delegated to it (UD11–UD15). Appendix A lists what changed.
 - The roadmap planning review (§12.3) was done on 2026-12-14 (§3.3, §6 and §12), and approved by the owner the same day, with UD22–UD25.
 - Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
-- Phase 0 is being built on `feat/user-instructions-phase0`. U14a and U14b are done (2026-12-15).
+- Phase 0 is being built on `feat/user-instructions-phase0`. U14a, U14b and U15a are done (2026-12-15).
 
 **Code reference:** `main` at `389c026` (Release 1.4.9). Line numbers below are from that commit; re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -1061,6 +1061,22 @@ The entries below are starting points for the briefs.
     - **Acceptance:** U14a and U14b pass with no golden file changed; the new tests pass; the added time per call is reported (the checklist's limit); the full suite matches the baseline.
     - **Rollback:** revert the commit. U15b and U15c depend on it, so they are reverted first.
     - **Size:** M.
+  - **As built (2026-12-15),** `b45d51f`. No prompt changes. The owner reviewed the five soft names and approved them the same day.
+    - **Built:** as in the brief: `core/prompt_tiers.py`, `PromptBlocks.suffix_parts`, `PromptBlocks.skill_guidance`, the split texts, and 48 part names.
+    - **Details the brief left open:**
+      - in a suffix of several parts, each part brings its own leading space. So U2b can drop any of them without running words together or leaving a space behind. A test pins this;
+      - the `empty.*` names: `web_off`, `library_off`, `document_missing`, `retrieval_insufficient`, `library_insufficient`, `memory_insufficient`, `library_and_memory_insufficient`, `library`, `web`, `web_composer`, `legal`, `finance`, `help` and `no_sources`;
+      - the file-search and strict-isolation rules share one constant for their last sentence, `NATURAL_PROSE_PART`. Each prompt part still has its own name;
+      - the alignment and nudge parts are built once, at import. The others are built per turn.
+    - **Departures from the brief:** two more tests: any part of a mixed suffix can be left out, and the joined constants keep their names and text. `core/prompt_blocks.py` no longer imports the three joined constants it now sends in parts; nothing imported them from there.
+    - **Acceptance:**
+      - no golden file changed, and no existing test changed. The 191 new tests pass;
+      - beyond the golden files, the builder at `01038cd` and the new one were compared on 120,000 random inputs covering every parameter: no difference in any field except `skill_guidance`, which is now set. A tenth were also rendered in the three layouts. All 48 names appeared, each with one tag;
+      - eight deliberate mistakes were tried: wrong tier, wrong dimension, duplicate name, renamed part, lost parts, `skill_guidance` unset, and two misplaced spaces. The tier tests catch all eight. The golden files can't see the six that leave the text alone;
+      - added time: 1.4 µs per call on a plain chat turn, and 5.5 µs on a file search with strict isolation. The limit is 25 µs for all of U15;
+      - the full suite gives the baseline's result on all 5,302 tests it held, and the same 4 failures (§12.11). The only new results since U14b are the 191.
+    - **For U2b:** a file search in strict isolation sends the prose sentence twice, as today. Both parts are format, so both leave together.
+    - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u15a_differential.py` and the suite log beside it.
 - **U15b. Reply-shape parts and the format source** (M).
   - *Touches:*
     - `core/chat_format_mode.py`:
@@ -1976,9 +1992,9 @@ Before you stop, even in the middle of a stage:
 
 - **State (2026-12-15):**
   - Branch `feat/user-instructions-phase0`, cut from `docs/user-instructions-plan` at `ecb5fd7`, which is `main` at `389c026` plus this plan. There is no PR.
-  - U14a (`ef05988`) and U14b (`cbae186`) are done, with their As built notes in §6. No stage is open.
+  - U14a (`ef05988`), U14b (`cbae186`) and U15a (`b45d51f`) are done, with their As built notes in §6. No stage is open.
   - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD27. Proposed: UD5, UD7–UD10 and UD16–UD21.
-- **Next:** U15a, from its brief in §6, on the owner's go. It is the first stage that changes production code.
+- **Next:** U15b, from its brief in §6, on the owner's go. Run the S64 harness with `--stub` before its first change, for the before side of its worker check.
 - **Next free IDs:** U23, UD28, UV51, UQ24, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
@@ -1995,6 +2011,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | — | Phase 0 kick-off review (§12.4): `main` unchanged since `389c026`; findings UV45–UV49; UD6 and UD26 agreed and UQ23 settled by the owner; briefs for U14a, U14b, U15a, U15b and U15c; interface map clarified; A1 and A2 checked in scratch; test-bed notes | Approved | `ecb5fd7`; `../qube-scratch/instructions/2026-12-15_phase0_kickoff_*` |
 | 2026-12-15 | U14a | Chat prompts pinned: 97 cases, golden files, the regeneration tool; baseline recorded (§12.11) | Done | `ef05988` |
 | 2026-12-15 | U14b | Skills block, deep research prompt and "User prefs" hint pinned; finding UV50, and UD27 agreed by the owner | Done | `cbae186` |
+| 2026-12-15 | U15a | Every suffix built from tagged parts; tier table pinned; `skill_guidance` set (UV9) | Done | `b45d51f` |
 
 ---
 
