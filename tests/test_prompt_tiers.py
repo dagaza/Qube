@@ -1,4 +1,5 @@
-"""Every piece of text ``build_prompt_blocks`` adds is tagged (user instructions plan, U15a and U15b).
+"""Every piece of text ``build_prompt_blocks`` adds is tagged, and so is the guidance for gpt-oss
+(user instructions plan, U15).
 
 The table below is the approved one (§5.4 of docs/user_instructions_plan.md). A soft part may later be
 dropped when the user's own instructions cover its dimension, so a wrong tag would drop the wrong text.
@@ -8,6 +9,7 @@ from __future__ import annotations
 
 import pytest
 
+from core.harmony_reply_guidance import harmony_reply_guidance_parts, merge_harmony_system_content
 from core.memory_filters import (
     CHAT_PERSONALITY_SUFFIX,
     FILE_SEARCH_SYSTEM_SUFFIX,
@@ -40,6 +42,7 @@ _HARD = (
     "empty.web_off",
     "follow_up.no_sources",
     "follow_up.web_empty",
+    "harmony.rule",
     "nudge.rule",
     "prefs.apply",
     "prefs.hint",
@@ -67,6 +70,11 @@ _HARD = (
 TIER_TABLE: dict[str, tuple[PromptTier, Dimension | None]] = {
     **{name: (PromptTier.HARD, None) for name in _HARD},
     "align.soft_length": (PromptTier.SOFT, Dimension.LENGTH),
+    "harmony.brief_format": (PromptTier.SOFT, Dimension.FORMAT),
+    "harmony.brief_length": (PromptTier.SOFT, Dimension.LENGTH),
+    "harmony.enumeration": (PromptTier.REQUEST, None),
+    "harmony.mixed": (PromptTier.SOFT, Dimension.FORMAT),
+    "harmony.structure": (PromptTier.SOFT, Dimension.FORMAT),
     "nudge.format": (PromptTier.SOFT, Dimension.FORMAT),
     "nudge.offer": (PromptTier.SOFT, Dimension.FOLLOW_UPS),
     "reply_shape.brief": (PromptTier.SOFT, Dimension.LENGTH),
@@ -78,7 +86,9 @@ TIER_TABLE: dict[str, tuple[PromptTier, Dimension | None]] = {
     "skills.auto": (PromptTier.AUTO_SKILL, None),
 }
 
-_BLOCKS = {case.name: build_case(case)[1] for case in CASES}
+_BUILT = {case.name: build_case(case) for case in CASES}
+_BLOCKS = {name: blocks for name, (_policy, blocks) in _BUILT.items()}
+_HARMONY_PARTS = {name: harmony_reply_guidance_parts(policy) for name, (policy, _blocks) in _BUILT.items()}
 # The same turns from a caller that passes the reply-shape hint as plain text.
 _PLAIN_HINT_BLOCKS = {case.name: build_case(case, tagged_reply_shape=False)[1] for case in CASES}
 
@@ -94,8 +104,15 @@ def test_parts_join_to_each_suffix(name) -> None:
 
 
 @pytest.mark.parametrize("name", _BLOCKS)
+def test_harmony_parts_join_to_the_guidance_sent(name) -> None:
+    policy, _blocks = _BUILT[name]
+    guidance = "".join(part.text for part in _HARMONY_PARTS[name])
+    assert merge_harmony_system_content(["You are Qube."], reply_shape_policy=policy) == f"You are Qube.\n\n{guidance}"
+
+
+@pytest.mark.parametrize("name", _BLOCKS)
 def test_names_unique_within_a_prompt(name) -> None:
-    names = [part.name for part in _parts(_BLOCKS[name])]
+    names = [part.name for part in (*_parts(_BLOCKS[name]), *_HARMONY_PARTS[name])]
     assert len(names) == len(set(names))
 
 
@@ -111,7 +128,7 @@ def test_tier_table_is_pinned() -> None:
         (part.name, (part.tier, part.dimension))
         for blocks in (*_BLOCKS.values(), *_PLAIN_HINT_BLOCKS.values())
         for part in _parts(blocks)
-    }
+    } | {(part.name, (part.tier, part.dimension)) for parts in _HARMONY_PARTS.values() for part in parts}
     assert dict(sorted(used)) == dict(sorted(TIER_TABLE.items()))
     assert len(used) == len(TIER_TABLE), "a name has two different tags"
 

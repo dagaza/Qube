@@ -7,43 +7,81 @@ Wording avoids phrases that gpt-oss echoes as visible planning (e.g. ``final ans
 from __future__ import annotations
 
 from core.chat_format_mode import ChatFormatMode
+from core.prompt_tiers import Dimension, PromptTier, TaggedPart
 from core.reply_shape_policy import ReplyShapePolicy
 
-HARMONY_FINAL_REPLY_GUIDANCE = (
-    "Structure the user-visible reply as a brief opening line, then 2–4 short sections. "
-    "Put each section label on its own line (examples: Cleaning, Temperature, Social). "
-    "Write complete sentences in every section and end the reply after the last section. "
-    "Do not restate the question, add a sources list, or narrate your reasoning process."
+
+def _join(parts: tuple[TaggedPart, ...]) -> str:
+    return "".join(part.text for part in parts)
+
+
+_FINAL_PARTS = (
+    TaggedPart(
+        "harmony.structure",
+        "Structure the user-visible reply as a brief opening line, then 2–4 short sections. "
+        "Put each section label on its own line (examples: Cleaning, Temperature, Social). "
+        "Write complete sentences in every section and end the reply after the last section.",
+        PromptTier.SOFT,
+        Dimension.FORMAT,
+    ),
+    TaggedPart(
+        "harmony.rule",
+        " Do not restate the question, add a sources list, or narrate your reasoning process.",
+    ),
 )
 
-HARMONY_BRIEF_REPLY_GUIDANCE = (
-    "Do not use section formatting. Respond in a single concise answer."
+_BRIEF_PARTS = (
+    TaggedPart("harmony.brief_format", "Do not use section formatting.", PromptTier.SOFT, Dimension.FORMAT),
+    TaggedPart("harmony.brief_length", " Respond in a single concise answer.", PromptTier.SOFT, Dimension.LENGTH),
 )
 
-HARMONY_MIXED_REPLY_GUIDANCE = (
-    "Use section formatting only if it improves clarity."
+_MIXED_PARTS = (
+    TaggedPart(
+        "harmony.mixed",
+        "Use section formatting only if it improves clarity.",
+        PromptTier.SOFT,
+        Dimension.FORMAT,
+    ),
 )
 
-HARMONY_ENUMERATION_REPLY_GUIDANCE = (
-    "Provide a complete enumerated answer: a brief opening line, then numbered or "
-    "bulleted items. Stop after the list is complete; do not repeat items or restart "
-    "numbering."
+_ENUMERATION_PARTS = (
+    TaggedPart(
+        "harmony.enumeration",
+        "Provide a complete enumerated answer: a brief opening line, then numbered or "
+        "bulleted items. Stop after the list is complete; do not repeat items or restart "
+        "numbering.",
+        PromptTier.REQUEST,
+    ),
 )
+
+HARMONY_FINAL_REPLY_GUIDANCE = _join(_FINAL_PARTS)
+HARMONY_BRIEF_REPLY_GUIDANCE = _join(_BRIEF_PARTS)
+HARMONY_MIXED_REPLY_GUIDANCE = _join(_MIXED_PARTS)
+HARMONY_ENUMERATION_REPLY_GUIDANCE = _join(_ENUMERATION_PARTS)
+
+
+def _parts_for_mode(mode: ChatFormatMode) -> tuple[TaggedPart, ...]:
+    if mode == "brief":
+        return _BRIEF_PARTS
+    if mode == "mixed":
+        return _MIXED_PARTS
+    return _FINAL_PARTS
 
 
 def harmony_reply_guidance_for_mode(mode: ChatFormatMode) -> str:
-    if mode == "brief":
-        return HARMONY_BRIEF_REPLY_GUIDANCE
-    if mode == "mixed":
-        return HARMONY_MIXED_REPLY_GUIDANCE
-    return HARMONY_FINAL_REPLY_GUIDANCE
+    return _join(_parts_for_mode(mode))
+
+
+def harmony_reply_guidance_parts(policy: ReplyShapePolicy) -> tuple[TaggedPart, ...]:
+    """Harmony reply guidance from unified reply-shape policy, as tagged parts."""
+    if policy.format_intent == "enumeration":
+        return _ENUMERATION_PARTS
+    return _parts_for_mode(policy.chat_format_mode)
 
 
 def harmony_reply_guidance_for_policy(policy: ReplyShapePolicy) -> str:
-    """Harmony reply guidance from unified reply-shape policy."""
-    if policy.format_intent == "enumeration":
-        return HARMONY_ENUMERATION_REPLY_GUIDANCE
-    return harmony_reply_guidance_for_mode(policy.chat_format_mode)
+    """The text of ``harmony_reply_guidance_parts``."""
+    return _join(harmony_reply_guidance_parts(policy))
 
 
 def merge_harmony_system_content(
