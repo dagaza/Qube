@@ -7,7 +7,7 @@ Wording avoids phrases that gpt-oss echoes as visible planning (e.g. ``final ans
 from __future__ import annotations
 
 from core.chat_format_mode import ChatFormatMode
-from core.prompt_tiers import Dimension, PromptTier, TaggedPart
+from core.prompt_tiers import Dimension, PromptTier, TaggedPart, split_governed
 from core.reply_shape_policy import ReplyShapePolicy
 
 
@@ -54,6 +54,7 @@ _ENUMERATION_PARTS = (
     ),
 )
 
+HARMONY_GUIDANCE_PARTS = (*_FINAL_PARTS, *_BRIEF_PARTS, *_MIXED_PARTS, *_ENUMERATION_PARTS)
 HARMONY_FINAL_REPLY_GUIDANCE = _join(_FINAL_PARTS)
 HARMONY_BRIEF_REPLY_GUIDANCE = _join(_BRIEF_PARTS)
 HARMONY_MIXED_REPLY_GUIDANCE = _join(_MIXED_PARTS)
@@ -73,15 +74,16 @@ def harmony_reply_guidance_for_mode(mode: ChatFormatMode) -> str:
 
 
 def harmony_reply_guidance_parts(policy: ReplyShapePolicy) -> tuple[TaggedPart, ...]:
-    """Harmony reply guidance from unified reply-shape policy, as tagged parts."""
+    """Harmony reply guidance from unified reply-shape policy, as tagged parts. All of them, governed or not."""
     if policy.format_intent == "enumeration":
         return _ENUMERATION_PARTS
     return _parts_for_mode(policy.chat_format_mode)
 
 
 def harmony_reply_guidance_for_policy(policy: ReplyShapePolicy) -> str:
-    """The text of ``harmony_reply_guidance_parts``."""
-    return _join(harmony_reply_guidance_parts(policy))
+    """The guidance to send, without the parts the user's instructions cover. Empty when none is left."""
+    kept, _dropped = split_governed(harmony_reply_guidance_parts(policy), policy.governed_dimensions)
+    return _join(kept).strip()
 
 
 def merge_harmony_system_content(
@@ -100,7 +102,7 @@ def merge_harmony_system_content(
         guidance = harmony_reply_guidance_for_policy(reply_shape_policy)
     else:
         guidance = harmony_reply_guidance_for_mode(chat_format_mode)
-    if guidance in merged:
+    if not guidance or guidance in merged:
         return merged
     if merged:
         return f"{merged}\n\n{guidance}"

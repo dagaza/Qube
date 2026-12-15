@@ -67,7 +67,7 @@ def render_harmony_single_turn(
         chat_format_mode=chat_format_mode,
         reply_shape_policy=reply_shape_policy,
     )
-    if system_body or include_reply_guidance:
+    if system_body:
         parts.insert(
             0,
             f"<|start|>system<|message|>{system_body}<|end|>",
@@ -110,7 +110,7 @@ def render_harmony_compact_multiturn(
         chat_format_mode=chat_format_mode,
         reply_shape_policy=reply_shape_policy,
     )
-    if system_body or include_reply_guidance:
+    if system_body:
         parts.append(
             f"<|start|>system<|message|>{system_body}<|end|>"
         )

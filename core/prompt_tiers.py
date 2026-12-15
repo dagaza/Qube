@@ -2,8 +2,8 @@
 Tags for the pieces of text Qube adds to a chat prompt.
 
 Each piece has a stable name, a tier saying how it ranks against the user's own standing
-instructions, and, when it is only a style default, the dimension it sets. The tags change nothing
-in the prompt by themselves. See docs/user_instructions_plan.md §5.4.
+instructions, and, when it is only a style default, the dimension it sets. ``split_governed`` leaves
+out the style defaults that the user's instructions replace. See docs/user_instructions_plan.md §5.4.
 
 This module imports nothing from ``core``, so any prompt module can use it.
 """
@@ -41,3 +41,13 @@ class TaggedPart:
     text: str
     tier: PromptTier = PromptTier.HARD
     dimension: Dimension | None = None
+
+
+def split_governed(
+    parts: tuple[TaggedPart, ...], governed: frozenset[Dimension]
+) -> tuple[tuple[TaggedPart, ...], tuple[TaggedPart, ...]]:
+    """The parts to keep, and the soft ones on a dimension that the user's instructions cover."""
+    if not governed:
+        return parts, ()
+    dropped = tuple(part for part in parts if part.tier is PromptTier.SOFT and part.dimension in governed)
+    return tuple(part for part in parts if part not in dropped), dropped

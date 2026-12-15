@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import unittest
 
-from core.harmony_reply_guidance import HARMONY_FINAL_REPLY_GUIDANCE
+from core.harmony_reply_guidance import HARMONY_FINAL_REPLY_GUIDANCE, HARMONY_GUIDANCE_PARTS
 from core.llm_execution_contract import (
     PrimaryEngineTask,
     check_task_prompt_policy,
@@ -73,6 +73,18 @@ class TestCheckTaskPromptPolicy(unittest.TestCase):
             rendered_prompt=f"<|start|>system<|message|>{HARMONY_FINAL_REPLY_GUIDANCE}<|end|>",
         )
         self.assertIn("forbidden_harmony_chat_guidance_present", flags)
+
+    def test_flags_any_part_of_the_guidance_on_every_task_that_forbids_it(self) -> None:
+        """The user's instructions can leave only some of it (user instructions plan, U2b)."""
+        self.assertEqual(len(HARMONY_GUIDANCE_PARTS), 6)
+        for task in PrimaryEngineTask:
+            if task is PrimaryEngineTask.chat:
+                continue
+            for part in HARMONY_GUIDANCE_PARTS:
+                with self.subTest(task=task.value, part=part.name):
+                    flags = check_task_prompt_policy(task=task, rendered_prompt=f"Return JSON.\n\n{part.text.strip()}")
+                    self.assertIn("forbidden_harmony_chat_guidance_present", flags)
+            self.assertEqual(check_task_prompt_policy(task=task, rendered_prompt="Return JSON."), [])
 
     def test_chat_does_not_flag_guidance_when_harmony_active(self) -> None:
         flags = check_task_prompt_policy(

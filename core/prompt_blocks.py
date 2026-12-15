@@ -48,7 +48,7 @@ from core.memory_filters import (
     HELP_ATTACHED_SYSTEM_SUFFIX,
     HELP_SOURCES_EMPTY_SUFFIX,
 )
-from core.prompt_tiers import Dimension, PromptTier, TaggedPart
+from core.prompt_tiers import Dimension, PromptTier, TaggedPart, split_governed
 from core.user_instructions.prompt import frame_for_system
 
 _BASE_PERSONA = (
@@ -226,6 +226,8 @@ class PromptBlocks:
     # The user's standing instructions, without a frame: each layout adds its own. Never part of ``persona``,
     # which some layouts replace.
     user_instructions: str = ""
+    # Names of the soft parts left out because the user's instructions cover their dimension.
+    dropped_soft: tuple[str, ...] = ()
 
 
 def resolve_retrieval_wrapper_mode(
@@ -303,6 +305,7 @@ def build_prompt_blocks(
     knowledge_service: str = "",
     current_date: str | None = None,
     user_instructions: str = "",
+    governed_dimensions: frozenset[Dimension] = frozenset(),
 ) -> PromptBlocks:
     """
     Assemble persona + suffix lists for the current turn.
@@ -312,10 +315,14 @@ def build_prompt_blocks(
     route = str(execution_route or "").upper()
     suffixes: list[str] = []
     suffix_parts: list[tuple[TaggedPart, ...]] = []
+    dropped_soft: list[str] = []
 
     def add_suffix(*parts: TaggedPart) -> None:
-        suffix_parts.append(parts)
-        suffixes.append("".join(part.text for part in parts))
+        kept, dropped = split_governed(parts, governed_dimensions)
+        dropped_soft.extend(part.name for part in dropped)
+        if kept:
+            suffix_parts.append(kept)
+            suffixes.append("".join(part.text for part in kept))
 
     persona = _BASE_PERSONA
     no_sources = False
@@ -580,6 +587,7 @@ def build_prompt_blocks(
         retrieval_source_count=int(retrieval_source_count or 0),
         web_hit_count=int(web_hit_count or 0),
         user_instructions=str(user_instructions or "").strip(),
+        dropped_soft=tuple(dropped_soft),
     )
 
 
