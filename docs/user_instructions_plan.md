@@ -304,9 +304,9 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UV50 | **A requested skill can also be left out by the limits, at default settings.** With four skills asked for, the fourth is dropped: at most three run. With `creative_writing` and `software_engineering` asked for together, `creative_writing` is dropped, because they share an exclusion group and the other has the higher priority. It is the only such pair among the 19 built-in skills. The composer accepts any number of skills, and the user isn't told. Telemetry lists the skill under `skills_forced` but not under `skills_active`, with no reason. Found while building U14b | `core/skills/activation.py:204–208`; `core/composer_draft.py:151–157` | UV30 and UV49 need a lowered budget; this needs only the composer. U16 as written covers the budget alone. Its `dropped` reason and notice now cover these two limits too. The limits themselves stay (UD27) | UD27, U16; pinned by U14b |
 | UV51 | **gpt-oss can get two opposite format instructions.** "What is humus in more detail?", asked as a follow-up, starts like a lookup, so the mode is "brief". It also asks for more, so the format intent is "structured". The system message then asks for Markdown structure, and the closing guidance says "Do not use section formatting. Respond in a single concise answer." An enumeration or a compare follow-up upgrades a brief mode to "structured"; an expand follow-up doesn't. Other models get only the first instruction. Found while building U15c, by running the follow-up classifier; the effect on replies isn't measured | `core/reply_shape_policy.py`, `resolve_reply_shape_policy` (the upgrades after `mode = base_mode`); `core/harmony_reply_guidance.py` | A fault in today's prompts, outside profiles. Fixing it changes prompts with no profile active (UD6), so it needs the owner's approval | UQ24 |
 
-### 3.5 Phase 1 kick-off review and build (UV52–UV61)
+### 3.5 Phase 1 kick-off review and build (UV52–UV62)
 
-Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. No model ran; two checks loaded only a model's tokenizer. UV58 and UV59 come from building U17a, and UV60 and UV61 from U17b.
+Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. No model ran; two checks loaded only a model's tokenizer. UV58 and UV59 come from building U17a, UV60 and UV61 from U17b, and UV62 from U2a.
 
 | ID | Finding | Evidence | Consequence | Addressed by |
 |---|---|---|---|---|
@@ -320,6 +320,7 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV59 | **The rewritten detector fails the gate on independent texts, so patterns aren't enough.** After UV58 the patterns were widened on all 349 English texts, then locked. One agent wrote and labelled 300 new English texts without seeing the patterns, and a second one labelled them without seeing the first one's labels (one difference in 324 texts, settled by the owner). Run once: precision is 40/45 (88.9%) for length, 57/58 (98.3%) for format and 39/42 (92.9%) for follow-ups; recall is 40/79, 57/78 and 39/82. On the texts it was tuned on, it had no wrong match and three misses. In 24 texts in 13 other languages it found nothing. Of the 239 dimensions the new English texts govern, it misses 103 | `../qube-scratch/instructions/2026-12-15_u17a_heldout2_result.txt`, `_lock.txt` (checksums), `_options.txt` | People phrase these instructions in too many ways ("tell me the lot", "toss the ball back when you've had your say"). More patterns would fit the texts already seen, and not the next ones. A4 doesn't hold | U17a, U2b, U7, U8: the owner's decision |
 | UV60 | **The lint gives one false notice on the held-out texts, about units, and finds four in ten of the other requests.** Patterns written on the 349 tuning texts and about 280 sentences of our own, locked, then run once on the 300 held-out texts. The five request codes: no false notice; found 7 of 13 (web), 7 of 13 (files), 6 of 13 (sources), 4 of 14 (uncertainty) and 2 of 14 (disclaimers), 26 of 67 in all. Units: 23 of 27 found, and one read the wrong way round. "US customary units only. If a source is in metric, convert it." gives "These instructions ask for metric units" when Settings says imperial. In the 38 texts in other languages it found nothing, and said nothing false | `../qube-scratch/instructions/2026-12-15_u17b_heldout.txt`, with checksums; code `2026-12-15_u17b_lint_locked.py` | U17b's acceptance is no false notice, so it fails by one. The same limit as UV59 shows in what it misses, which costs little here. All 300 held-out texts have now been scored for the lint, and the misses were printed | U17b, the owner's decision |
 | UV61 | **The rewritten units check fails on new texts too, so it is dropped.** It read all 39 labelled unit texts of the fixture and 126 sentences of our own correctly, and was locked. One agent then wrote and labelled 110 new unit texts without seeing the patterns. Run once: two false notices ("as far as your answers go the metric system does not exist" read as asking for metric, "whats with all the yards and ounces??" as asking for imperial), and 41 of 66 requests found. The five request checks gave two notices on the same texts, and both were right | `../qube-scratch/instructions/2026-12-15_u17b_units_result.txt`, `_lock.txt`; code in `u17b_units_check/`; texts in `u17b_units/` | No notice tells users that their instructions and their units setting disagree. The labels and the texts stay for UD31's small model | U17b, U7 |
+| UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 
 ---
 
@@ -1420,6 +1421,15 @@ The entries below are starting points for the briefs.
     - **Acceptance:** U14 is unchanged; the new tests pass; the full suite matches the baseline; building a prompt with no profile takes no measurable extra time (under 1 µs).
     - **Rollback:** revert the commit, after U2c and U2b if they are in.
     - **Size:** M.
+  - **As built (2026-12-15)**
+    - `core/user_instructions/prompt.py`: `render_instructions_text(layers)`, `frame_for_system(text)` and `frame_for_user_message(text)`. `InstructionLayer(kind, body, source_id="")` is in `types.py`.
+    - `core/prompt_blocks.py`: `PromptBlocks.user_instructions`, `build_prompt_blocks(user_instructions="")`, and the block in `compose_system_prompt`. Nothing passes text yet, so no prompt changes.
+    - **Wider than the brief:** the markers are matched by shape, and checked against every special token of six tokenizers, gpt-oss included (UV62).
+    - **The frame can't be imitated:** a line of the body that equals either `===` line, or `[USER INSTRUCTIONS]`, loses its signs, in any letter case and with any spacing.
+    - **Layers** are ready for Phase 6: fixed order, a heading each, and the sentence on conflicts when there are two or more. The introduction still says "The user wrote these", which isn't true of an organisation's text; U22 has to word that.
+    - **Tests:** `tests/test_user_instructions_prompt.py`, 457 tests, most of them on every U14 turn. 30 deliberate mistakes are each caught. U14 is unchanged.
+    - **Speed:** 0.2 µs to compose the system text with no profile, as before. 40 µs to render 2,000 characters, and 100 µs at worst.
+    - **For U2c:** in `flatten_user`, a body line that equals another section's label, such as `[USER QUESTION]`, isn't changed. Decide there whether to treat it like the frame.
 - **U2b. Suppression** (M).
   - *Touches:*
     - `build_prompt_blocks(governed_dimensions=)` drops soft parts on governed dimensions. It drops a suffix when none of its parts remain, and records the dropped parts' names in `PromptBlocks.dropped_soft`;
@@ -2284,8 +2294,9 @@ Before you stop, even in the middle of a stage:
   - U1 is done (`7daa398`), with its As built note in §6.
   - U17a is closed (`01d9860`) without a detector: it failed on independent texts (UV59). The labelled texts stay, and Phase 2 picks the method (UD31). The label rules are in §5.4.
   - U17b is done (`53b6c72`), with its As built note in §6. The lint has five codes. The units check was dropped (UV61).
-- **Next:** U2a, then U2c and U2b, each on the owner's go.
-- **Next free IDs:** U23, UD32, UV62, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - U2a is done (`05a5f39`), with its As built note in §6. The block is in the `system_ok` layout only, and nothing passes instructions yet.
+- **Next:** U2c, then U2b, each on the owner's go. Then the phase's gate, and its PR when the owner asks.
+- **Next free IDs:** U23, UD32, UV63, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2309,6 +2320,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U1 | The instruction profiles store, with rules that never lose the user's text; the file is in backups | Done | `7daa398` |
 | 2026-12-15 | U17a | Closed without a detector: two versions failed the gate on held-out texts (UV58, UV59). UD31 agreed by the owner: Phase 2 picks how Qube finds the governed dimensions. 687 labelled texts stay | Closed | `01d9860` |
 | 2026-12-15 | U17b | The lint: five kinds of request, no false notice on 300 held-out texts, 26 of 67 found (UV60). The units check was dropped after two failures (UV61) | Done | `53b6c72` |
+| 2026-12-15 | U2a | The instructions block in the main system message; markers defused for all 885 special tokens of six tokenizers (UV62). No prompt changes yet | Done | `05a5f39` |
 
 ---
 
