@@ -5,7 +5,7 @@
 - Revision 2 folds in an independent review of revision 1, and the five decisions the owner delegated to it (UD11–UD15). Appendix A lists what changed.
 - The roadmap planning review (§12.3) was done on 2026-12-14 (§3.3, §6 and §12), and approved by the owner the same day, with UD22–UD25.
 - Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
-- Phase 0 is being built on `feat/user-instructions-phase0`. U14a, U14b, U15a and U15b are done (2026-12-15).
+- Phase 0 is being built on `feat/user-instructions-phase0`. Its five stages, U14a to U15c, are done (2026-12-15). There is no PR yet.
 
 **Code reference:** `main` at `389c026` (Release 1.4.9). Line numbers below are from that commit; re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -288,7 +288,7 @@ Verified on 2026-12-14 against `389c026`.
 | UV43 | **The prompt contract's Harmony check looks for the full final guidance** (`HARMONY_FINAL_REPLY_GUIDANCE in p`). Once parts can be dropped, partial guidance on a task that forbids it would go unflagged | `core/llm_execution_contract.py:121–135` | The check only observes, so nothing breaks; U2b makes it look for each part | U2b |
 | UV44 | **The "User prefs" hint's verbosity is, in practice, always inferred.** `set_profile_verbosity` has no caller, and inference writes verbosity to `user_profile.json`. The hint carries units, the display name and verbosity | `core/app_settings.py:1154`; `core/preference_inference.py:111–124`; `core/preference_policy.py:74–96` | With UD17, an active profile removes the hint's only length signal. The lint compares only units, locale and the display name | U3a, U17b |
 
-### 3.4 Phase 0 kick-off review and build (UV45–UV50)
+### 3.4 Phase 0 kick-off review and build (UV45–UV51)
 
 Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draft of U14a's case table (69 cases), with no model.
 
@@ -300,6 +300,7 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UV48 | **No test in the suite runs a worker turn through the prompt build.** Nothing calls `generate_response`, or checks what the worker passes to `build_prompt_blocks`. The S64 scratch harness does: with `--stub` it runs real `LLMWorker` turns with no model and no network, at about 0.1 s each. Run on 2026-12-15 | `workers/llm_worker.py:5244–5307`; `tests/` | U14 can't see a mistake in the worker's wiring. U15b compares worker turns before and after with the harness. Phase 3's kick-off decides on a committed worker-turn test for U3a | U15b, U3a |
 | UV49 | **A requested skill can vanish while telemetry lists it as active.** When the skills budget is smaller than the wrapper, the block is empty but `activations` still holds the skill. Run with a budget of 100. The budget has no UI, and `settings.json` accepts 0–8,000. At the default 1,200, nothing built in is cut: the longest fragment is 259 characters, and the three longest skills together give a 988-character block | `core/skills/prompt_compose.py:45–65`; `core/skills/activation.py:214–250`; `core/app_settings.py:668–673` | Extends UV30. U14b pins it; U16's notice must cover it | U16 |
 | UV50 | **A requested skill can also be left out by the limits, at default settings.** With four skills asked for, the fourth is dropped: at most three run. With `creative_writing` and `software_engineering` asked for together, `creative_writing` is dropped, because they share an exclusion group and the other has the higher priority. It is the only such pair among the 19 built-in skills. The composer accepts any number of skills, and the user isn't told. Telemetry lists the skill under `skills_forced` but not under `skills_active`, with no reason. Found while building U14b | `core/skills/activation.py:204–208`; `core/composer_draft.py:151–157` | UV30 and UV49 need a lowered budget; this needs only the composer. U16 as written covers the budget alone. Its `dropped` reason and notice now cover these two limits too. The limits themselves stay (UD27) | UD27, U16; pinned by U14b |
+| UV51 | **gpt-oss can get two opposite format instructions.** "What is humus in more detail?", asked as a follow-up, starts like a lookup, so the mode is "brief". It also asks for more, so the format intent is "structured". The system message then asks for Markdown structure, and the closing guidance says "Do not use section formatting. Respond in a single concise answer." An enumeration or a compare follow-up upgrades a brief mode to "structured"; an expand follow-up doesn't. Other models get only the first instruction. Found while building U15c, by running the follow-up classifier; the effect on replies isn't measured | `core/reply_shape_policy.py`, `resolve_reply_shape_policy` (the upgrades after `mode = base_mode`); `core/harmony_reply_guidance.py` | A fault in today's prompts, outside profiles. Fixing it changes prompts with no profile active (UD6), so it needs the owner's approval | UQ24 |
 
 ---
 
@@ -322,7 +323,7 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UD23 | 2026-12-14 | **The evaluation's variants live in the tool.** Production code gets no switch for a placement, wording or Harmony developer message that it doesn't use. The tool builds each variant from `PromptBlocks`, `governed_dimensions` and the renderers; U8 then applies the winners as ordinary code. *Why:* production code stays simple, and nothing unused ships. |
 | UD24 | 2026-12-14 | **Branches and PRs** (settles UQ21). One branch per phase from `main`, named `feat/user-instructions-phase<N>`, with stages as commits. One PR per phase, opened only when the owner asks. This plan document goes to `main` with Phase 0's PR. |
 | UD25 | 2026-12-14 | **Explicit requests for structure versus topic words** (settles UQ22; UV40). Request tier: "list", "compare", "comparison", "difference between", "pros and cons", "steps to", "walk me through", "instructions for", and compare or expand follow-ups. Soft tier, format: "explain", "describe", "summarize", "summary of", "why is", "how to", "how do I", "troubleshoot", "write a" and "tell me a story/joke". U15b only tags them, so U14 is unchanged; U7 measures the alternative of counting every pattern as a request. |
-| UD6 | 2026-12-15 | **No active profile means byte-identical prompts.** With no profile active, every rendered message equals today's, skills wrapper included. U14's characterisation tests pin this, including the gpt-oss merge. *Why:* users who don't use the feature see no change, and regressions are easy to rule out. The planned exceptions are U18 and the UV45 fix in U8 (UQ23); each still needs the owner's approval. |
+| UD6 | 2026-12-15 | **No active profile means byte-identical prompts.** With no profile active, every rendered message equals today's, skills wrapper included. U14's characterisation tests pin this, including the gpt-oss merge. *Why:* users who don't use the feature see no change, and regressions are easy to rule out. The planned exceptions are U18, and the UV45 and UV51 fixes in U8 (UQ23, UQ24); each still needs the owner's approval. |
 | UD26 | 2026-12-15 | **"Always answer with natural prose." is a soft format hint.** The sentence closes the file-search and strict-isolation rules (UV46). U15a tags it as a part of its own, soft, format; the rest of both rules stays hard. U7 gains a file-search turn with a format profile. *Why:* it is about style, and it would contradict a format profile from after the block. What it might protect is already in the citation rule sent with it. Nothing changes before U2b, and U7 measures it before release. Keeping it hard was the alternative; format profiles would then lose on file searches. |
 | UD27 | 2026-12-15 | **The "left out" notice covers every limit, not only the budget.** When a skill the user asked for is left out because of the three-skill limit or because it excludes another skill, the turn records why and the user is told, as for the budget (UD13b). The limits and which skill wins stay as they are. *Why:* at default settings these two limits are the only way a built-in skill goes missing (UV50). Auto-detected skills get no notice. |
 
@@ -1160,8 +1161,24 @@ The entries below are starting points for the briefs.
     - **Acceptance:** no golden file changes; no existing test changes; the full suite matches the baseline. No gpt-oss run is needed, because the rendered prompt is identical.
     - **Rollback:** revert the commit.
     - **Size:** S.
+  - **As built (2026-12-15),** `9bea1c9`. No prompt changes.
+    - **Built:** as in the brief. `harmony_reply_guidance_for_mode` also returns its parts' joined text, so there is one mapping from mode to guidance.
+    - **Departures from the brief:** none.
+    - **For U2b:**
+      - the first part of each guidance has no leading space, because the guidance starts a paragraph of its own. After dropping a first part, strip the joined text;
+      - `harmony.structure` is soft even when the user asked for structure ("Compare clay and loam"), as §5.4's table says. The request itself travels in `reply_shape.structured_request`, which is never dropped.
+    - **Found:** UV51, two opposite format instructions on some expand follow-ups. It is today's behaviour, and is left as it is (UQ24).
+    - **Acceptance:**
+      - no golden file changed, and no existing test changed;
+      - the old and new module were compared on 34,816 inputs, through the merge and both Harmony renderers, with every follow-up kind and with the guidance already present: no difference. The four constants are identical;
+      - seven deliberate mistakes were tried: three wrong tags, a missing space, a duplicate name, a wrong mode and a lost part. The tier tests and golden files catch all seven. The three test files named in the brief catch two, as it warned;
+      - the merge takes about 0.3 µs longer. All of U15 together, measured against `cbae186`, adds 3.0 to 8.5 µs per turn, against a limit of 25;
+      - no gpt-oss run was made, because the rendered prompt is identical;
+      - the full suite gives the baseline's result on all 5,302 tests it held, and the same 4 failures (§12.11). The only new results since U15b are this stage's 93.
+    - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u15c_differential.py`, `2026-12-15_u15_timing.py`, and the suite log beside them.
 
 **Phase 0 gate:** U14 passes on the result. Nothing users see has changed.
+- **Met on 2026-12-15:** no golden file changed after U14a and U14b wrote them, and the full suite matches the baseline on every test it held.
 
 ### Phase 1 — Core, inert without a profile (U1, U17, U2)
 
@@ -1255,6 +1272,7 @@ The entries below are starting points for the briefs.
 **U8. Apply the measured choices.**
 - *Changes:* what the owner decides from U7, recorded as UD rows: the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
 - *Also:* the missing space before four per-turn hints (UV45, UQ23). It changes prompts with no profile active, so its golden files change with the owner's approval, and U14a's `xfail` marker goes.
+- *Also:* an expand follow-up upgrades a brief mode to "structured", so gpt-oss no longer gets two opposite format instructions (UV51, UQ24). It changes prompts and sampling with no profile active. No U14a case covers such a turn, so add one first ("What is humus in more detail?" as an expand follow-up), to show the before and after. Measure it on gpt-oss and on one other model.
 - *Split:* at Phase 2's kick-off, one stage per decision that changes code.
 - *Tests:* updated expectations, and U7 rerun on two models.
 - *Acceptance:* no hard-rule regression in U7's checks.
@@ -1612,6 +1630,7 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | UQ21 | ~~Branches and PRs~~ | **Settled by UD24** | — |
 | UQ22 | ~~Which of `_STRUCTURED_PATTERNS` are explicit requests for structure, and which are topic guesses? (UV40)~~ | **Settled by UD25**; U7 confirms it | — |
 | UQ23 | ~~Fix the missing space before four per-turn hints (UV45)?~~ | **Settled by the owner, 2026-12-15**: not in Phase 0. U14a pins today's text, and a strict `xfail` records the fault. U8 fixes it, where changes to prompt text are measured | — |
+| UQ24 | ~~Upgrade a brief mode to "structured" on an expand follow-up too, as a compare follow-up already does (UV51)?~~ | **Settled by the owner, 2026-12-15**: yes, in U8 with the UV45 fix, where changes to prompt text are measured. It also moves the turn to the structured mode's sampling on every model: temperature × 0.92, and a repeat penalty 0.03 higher | — |
 
 ---
 
@@ -1899,7 +1918,7 @@ Stop, report and wait for the owner when any of these happens:
 - an assumption in §12.7 turns out wrong;
 - a better approach than the plan's turns up;
 - a default must be set or changed;
-- the prompt would change with no profile active (UD6, U14). U18 and the UV45 fix in U8 are the planned cases, and each still needs approval;
+- the prompt would change with no profile active (UD6, U14). U18, and the UV45 and UV51 fixes in U8, are the planned cases, and each still needs approval;
 - a stage would touch routing, retrieval or gates (UD5);
 - a hard-rule check regresses in U7, U8 or U18;
 - a piece of Qube's prompt text doesn't fit the tier table;
@@ -2008,10 +2027,11 @@ Before you stop, even in the middle of a stage:
 
 - **State (2026-12-15):**
   - Branch `feat/user-instructions-phase0`, cut from `docs/user-instructions-plan` at `ecb5fd7`, which is `main` at `389c026` plus this plan. There is no PR.
-  - U14a (`ef05988`), U14b (`cbae186`), U15a (`b45d51f`) and U15b (`32aff79`) are done, with their As built notes in §6. No stage is open.
+  - U14a (`ef05988`), U14b (`cbae186`), U15a (`b45d51f`), U15b (`32aff79`) and U15c (`9bea1c9`) are done, with their As built notes in §6. No stage is open.
   - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD27. Proposed: UD5, UD7–UD10 and UD16–UD21.
-- **Next:** U15c, from its brief in §6, on the owner's go. It is the last stage of Phase 0. Then the phase's gate, and a PR only when the owner asks.
-- **Next free IDs:** U23, UD28, UV51, UQ24, A15. New stages are letter splits of existing ones (§12.3).
+- Phase 0's gate is met.
+- **Next,** each on the owner's go: the Phase 0 PR (UD24); then Phase 1's kick-off review (§12.4).
+- **Next free IDs:** U23, UD28, UV52, UQ25, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2029,6 +2049,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U14b | Skills block, deep research prompt and "User prefs" hint pinned; finding UV50, and UD27 agreed by the owner | Done | `cbae186` |
 | 2026-12-15 | U15a | Every suffix built from tagged parts; tier table pinned; `skill_guidance` set (UV9) | Done | `b45d51f` |
 | 2026-12-15 | U15b | Reply-shape hints tagged as a request or a guess; `format_source`; the worker passes the parts | Done | `32aff79` |
+| 2026-12-15 | U15c | gpt-oss guidance built from tagged parts; finding UV51, whose fix the owner put in U8 (UQ24); Phase 0's gate met | Done | `9bea1c9` |
 
 ---
 
