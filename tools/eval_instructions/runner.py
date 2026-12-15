@@ -448,15 +448,11 @@ def loaded_engine(path: Path, *, n_ctx: int, gpu_layers: int, threads: int, spar
         if not outcome or not outcome[0][0]:
             raise SystemExit(f"{path.name} didn't load: {outcome[0][1] if outcome else 'no answer after 15 minutes'}")
         load_seconds = round(time.monotonic() - started, 1)
-        # The engine looks at the model's behaviour once after a load, and may change its rules for it. In the app
-        # that happens before the first message, too.
-        _wait(lambda: engine._model_behavior_profile is not None, 120)
         info = {
             "model": path.name,
             "n_ctx": engine.loaded_n_ctx(),
             "gpu_layers": engine._n_gpu_layers,
             "load_seconds": load_seconds,
-            "profiled": engine._model_behavior_profile is not None,
             "layout": engine.get_model_reasoning_telemetry().get("prompt_layout"),
         }
         if info["n_ctx"] != expected_ctx or info["gpu_layers"] != gpu_layers:

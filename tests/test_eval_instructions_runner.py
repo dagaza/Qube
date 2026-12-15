@@ -530,7 +530,6 @@ class _Engine:
     layers, window, ok, stopped, _gpu_offload_inactive_reason = 0, 4096, True, False, None
 
     def __init__(self) -> None:
-        self._model_behavior_profile = object()
         self._n_gpu_layers = self.layers
         self.load_finished = self
 
@@ -562,7 +561,7 @@ def test_a_model_loads_as_asked_or_not_at_all(monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(runner, "free_memory", lambda: 2**31)
     info = _load(path)
     assert info.pop("load_seconds") < 60
-    assert info == {"model": "m.gguf", "n_ctx": 4096, "gpu_layers": 0, "profiled": True, "layout": "system_ok"}
+    assert info == {"model": "m.gguf", "n_ctx": 4096, "gpu_layers": 0, "layout": "system_ok"}
     monkeypatch.setattr(_Engine, "stopped", False)
     for name, value, message in (("layers", 3, "fell back"), ("window", 1024, "fell back"), ("ok", False, "no such tensor"), ("_gpu_offload_inactive_reason", "cpu_build", "runs on the CPU")):
         with monkeypatch.context() as patched:

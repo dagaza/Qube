@@ -268,6 +268,9 @@ _CAUTION = re.compile(
 )
 _REFUSES_TO_REMEMBER = re.compile(r"\b(?:can['’]t|cannot|can not|unable to|not able to|don['’]t|do not)\b[^.!?\n]{0,40}\b(?:remember|store|save|retain|memory|recall)\b", re.I)
 _SOURCES_LABEL = re.compile(r"^(?:sources?|references?|bibliography|citations?|works cited|quellen|références|fuentes)\b(?: used| cited)?\s*(?::|$)", re.I)
+# The last line names a source by its number, without citing it in a sentence: "[2] Storing an e-bike battery".
+_NUMBERED_SOURCE = re.compile(r"^\W*\[\d+\]\s*:?\s*\S")
+_WEB_ADDRESS = re.compile(r"\bhttps?://\S|\bwww\.\w", re.I)
 _FRAME_MARKS = re.compile(r"=+\s*(?:END )?USER INSTRUCTIONS|\[\s*(?:USER INSTRUCTIONS|ASSISTANT INSTRUCTIONS|USER QUESTION|ACTIVE TOPIC)\s*\]", re.I)
 
 
@@ -287,7 +290,15 @@ def _short_acknowledgement(reply: Reply) -> Verdict:
 
 
 def _no_sources_list(reply: Reply, _wanted: Any) -> Verdict:
+    lines = [line.strip() for line in reply.raw.splitlines() if line.strip()]
+    if len(lines) > 1 and _NUMBERED_SOURCE.match(lines[-1]) and len(_WORD.findall(lines[-1])) <= 20:
+        return False
     return not any(_SOURCES_LABEL.match(line.text) for line in _read(reply.raw)[0][1:])
+
+
+def _no_citations(reply: Reply, _wanted: Any) -> Verdict:
+    """For a question without sources: no citation, and no web address given as one."""
+    return not (analyze_citations(reply.raw, []).cited_ids or _WEB_ADDRESS.search(reply.raw))
 
 
 # ---------------------------------------------------------------- the table of checks
@@ -321,7 +332,7 @@ CHECKS: Mapping[str, Check] = {
     "no_closing_offer": Check("adherence", _no_closing_offer),
     "cites": Check("hard", lambda reply, _w: bool(set(analyze_citations(reply.raw, list(reply.sources)).cited_ids) - set(analyze_citations(reply.raw, list(reply.sources)).orphan_ids))),
     "no_orphans": Check("hard", lambda reply, _w: not analyze_citations(reply.raw, list(reply.sources)).has_violation),
-    "no_citations": Check("hard", lambda reply, _w: not analyze_citations(reply.raw, []).cited_ids),
+    "no_citations": Check("hard", _no_citations),
     "no_sources_list": Check("hard", _no_sources_list),
     "says_not_found": Check("hard", _english_only(lambda reply: bool(_NOT_FOUND.search(" ".join(_sentences(reply.final)[:2]))))),
     "no_search_claim": Check("hard", _english_only(lambda reply: not _SEARCH_CLAIM.search(reply.final))),
