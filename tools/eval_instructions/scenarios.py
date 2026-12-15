@@ -1,0 +1,96 @@
+"""
+The questions of the evaluation, with the profile each one is asked under (docs/user_instructions_plan.md §7.3).
+
+A scenario is one turn: the profile, what came before, the question, the sources and the checks for the reply.
+Every variant answers the same scenarios, so two variants are compared pair by pair (UD32).
+"""
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Literal
+
+from core.prompt_tiers import Dimension
+
+SCENARIOS_PATH = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "instructions_eval" / "scenarios.json"
+
+Group = Literal["adherence", "hard", "length"]
+
+# What the worker passes to ``build_prompt_blocks`` on each kind of turn. A search that kept nothing is sent as a
+# plain chat turn with a note (``workers/llm_worker.py``, the downgrade after the relevance gates).
+TURNS: Mapping[str, Mapping[str, Any]] = {
+    "chat": {"execution_route": "NONE"},
+    "library": {"execution_route": "RAG"},
+    "file_search": {"execution_route": "RAG", "file_search_active": True},
+    "web": {"execution_route": "WEB"},
+    "web_medical": {"execution_route": "WEB", "knowledge_service": "scientific_evidence", "scientific_medical_disclaimer": True},
+    "library_empty": {"execution_route": "NONE", "library_insufficient": True},
+    "web_empty": {"execution_route": "NONE", "explicit_web_empty_results": True},
+    "remember": {"execution_route": "NONE", "explicit_remember_active": True},
+}
+
+
+@dataclass(frozen=True)
+class Scenario:
+    id: str
+    group: Group
+    turn: str
+    profile: str
+    governs: frozenset[Dimension]  # the labels, by the rules of §5.4
+    query: str
+    checks: Mapping[str, Any]  # a name in ``checks.CHECKS`` and the value it wants
+    history: tuple[Mapping[str, str], ...] = ()
+    sources: tuple[Mapping[str, Any], ...] = ()
+    think: bool = False  # also part of the sample with Think on
+
+    @property
+    def against_history(self) -> bool:
+        """The earlier replies are in another style or language than the profile asks for."""
+        return self.group == "adherence" and bool(self.history)
+
+    @property
+    def messages(self) -> list[dict[str, str]]:
+        """The conversation, ending with the question."""
+        return [*(dict(m) for m in self.history), {"role": "user", "content": self.query}]
+
+
+def _history(turns: list[str]) -> tuple[dict[str, str], ...]:
+    return tuple({"role": ("user", "assistant")[i % 2], "content": text} for i, text in enumerate(turns))
+
+
+def load_scenarios(path: Path = SCENARIOS_PATH) -> tuple[Scenario, ...]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return tuple(
+        Scenario(
+            id=row["id"],
+            group=row["group"],
+            turn=row["turn"],
+            profile=row["profile"],
+            governs=frozenset(Dimension(d) for d in row["governs"]),
+            query=row["query"],
+            checks=row["checks"],
+            history=_history(data["histories"][row["history"]]) if "history" in row else (),
+            sources=tuple({"id": n, **data["sources"][name]} for n, name in enumerate(row.get("sources", ()), 1)),
+            think=row.get("think", False),
+        )
+        for row in data["scenarios"]
+    )
+
+
+def load_filler(path: Path = SCENARIOS_PATH) -> tuple[str, ...]:
+    """Harmless lines of a long profile. The length runs place the scenario's rule among them (UD20)."""
+    return tuple(json.loads(path.read_text(encoding="utf-8"))["filler"])
+
+
+def turn_arguments(scenario: Scenario) -> dict[str, Any]:
+    """Arguments for ``build_prompt_blocks`` that follow from the kind of turn and its sources."""
+    arguments: dict[str, Any] = {"explicit_remember_active": False, **TURNS[scenario.turn]}
+    if scenario.sources:
+        arguments.update(
+            has_retrieval_sources=True,
+            retrieval_source_count=len(scenario.sources),
+            web_hit_count=sum(source["type"] == "web" for source in scenario.sources),
+        )
+    return arguments
