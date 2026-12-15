@@ -13,9 +13,11 @@ from core.prompt_blocks import (
     PromptBlocks,
     RetrievalWrapperMode,
     compose_system_prompt,
+    compose_system_text,
     is_explicit_remember_persona,
 )
 from core.prompt_layout import PromptLayout, normalize_prompt_layout
+from core.user_instructions.prompt import frame_for_user_message
 
 _RETRIEVAL_WRAPPER_HEAD = (
     "=== SYSTEM RETRIEVED CONTEXT ===\n"
@@ -176,10 +178,9 @@ def _suffixes_for_compact_layout(blocks: PromptBlocks) -> list[str]:
 
 
 def _compact_system_prompt(blocks: PromptBlocks) -> str:
-    text = _short_persona(blocks)
-    for suf in _suffixes_for_compact_layout(blocks):
-        text += suf
-    return text
+    return compose_system_text(
+        _short_persona(blocks), blocks.user_instructions, _suffixes_for_compact_layout(blocks)
+    )
 
 
 def _flatten_instruction_bullets(blocks: PromptBlocks) -> str:
@@ -204,7 +205,11 @@ def _build_flatten_last_user(blocks: PromptBlocks) -> str:
     salience = (blocks.topic_salience_hint or "").strip()
     follow_up = bool(blocks.follow_up_active)
 
-    parts = [f"[ASSISTANT INSTRUCTIONS]\n{_flatten_instruction_bullets(blocks)}"]
+    parts: list[str] = []
+    if blocks.user_instructions:
+        # Its own section, not a bullet: bullets lose their line breaks.
+        parts.append(frame_for_user_message(blocks.user_instructions))
+    parts.append(f"[ASSISTANT INSTRUCTIONS]\n{_flatten_instruction_bullets(blocks)}")
 
     if salience:
         parts.append(f"[ACTIVE TOPIC]\n{salience.strip()}")

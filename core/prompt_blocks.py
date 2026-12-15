@@ -48,7 +48,8 @@ from core.memory_filters import (
     HELP_ATTACHED_SYSTEM_SUFFIX,
     HELP_SOURCES_EMPTY_SUFFIX,
 )
-from core.prompt_tiers import Dimension, PromptTier, TaggedPart
+from core.prompt_tiers import Dimension, PromptTier, TaggedPart, split_governed
+from core.user_instructions.prompt import frame_for_system
 
 _BASE_PERSONA = (
     "You are Qube, a highly capable offline AI assistant. "
@@ -222,6 +223,11 @@ class PromptBlocks:
     skill_guidance: str = ""
     retrieval_source_count: int = 0
     web_hit_count: int = 0
+    # The user's standing instructions, without a frame: each layout adds its own. Never part of ``persona``,
+    # which some layouts replace.
+    user_instructions: str = ""
+    # Names of the soft parts left out because the user's instructions cover their dimension.
+    dropped_soft: tuple[str, ...] = ()
 
 
 def resolve_retrieval_wrapper_mode(
@@ -298,6 +304,8 @@ def build_prompt_blocks(
     evidence_low_reliability: bool = False,
     knowledge_service: str = "",
     current_date: str | None = None,
+    user_instructions: str = "",
+    governed_dimensions: frozenset[Dimension] = frozenset(),
 ) -> PromptBlocks:
     """
     Assemble persona + suffix lists for the current turn.
@@ -307,10 +315,14 @@ def build_prompt_blocks(
     route = str(execution_route or "").upper()
     suffixes: list[str] = []
     suffix_parts: list[tuple[TaggedPart, ...]] = []
+    dropped_soft: list[str] = []
 
     def add_suffix(*parts: TaggedPart) -> None:
-        suffix_parts.append(parts)
-        suffixes.append("".join(part.text for part in parts))
+        kept, dropped = split_governed(parts, governed_dimensions)
+        dropped_soft.extend(part.name for part in dropped)
+        if kept:
+            suffix_parts.append(kept)
+            suffixes.append("".join(part.text for part in kept))
 
     persona = _BASE_PERSONA
     no_sources = False
@@ -574,12 +586,21 @@ def build_prompt_blocks(
         skill_guidance=skill_block,
         retrieval_source_count=int(retrieval_source_count or 0),
         web_hit_count=int(web_hit_count or 0),
+        user_instructions=str(user_instructions or "").strip(),
+        dropped_soft=tuple(dropped_soft),
     )
 
 
+def compose_system_text(persona: str, user_instructions: str, suffixes: list[str]) -> str:
+    """Persona, then the user's instructions if there are any, then the suffixes."""
+    rules = "".join(suffixes)
+    if not user_instructions:
+        return persona + rules
+    # A blank line on both sides; nothing else in a system message has one.
+    sections = (persona.rstrip(), frame_for_system(user_instructions), rules.lstrip())
+    return "\n\n".join(section for section in sections if section)
+
+
 def compose_system_prompt(blocks: PromptBlocks) -> str:
-    """Concatenate persona + suffixes (legacy system_ok shape)."""
-    out = blocks.persona or ""
-    for suf in blocks.system_suffixes:
-        out += suf
-    return out
+    """The system message of the ``system_ok`` layout."""
+    return compose_system_text(blocks.persona or "", blocks.user_instructions, blocks.system_suffixes)

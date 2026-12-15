@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
-from core.harmony_reply_guidance import HARMONY_FINAL_REPLY_GUIDANCE
+from core.harmony_reply_guidance import HARMONY_GUIDANCE_PARTS
 
 
 class PrimaryEngineTask(str, Enum):
@@ -127,7 +127,8 @@ def check_task_prompt_policy(
     flags: list[str] = []
     p = rendered_prompt or ""
 
-    if not pol.include_harmony_reply_guidance and HARMONY_FINAL_REPLY_GUIDANCE in p:
+    # Part by part: the user's instructions can leave only some of the guidance.
+    if not pol.include_harmony_reply_guidance and any(part.text.strip() in p for part in HARMONY_GUIDANCE_PARTS):
         flags.append("forbidden_harmony_chat_guidance_present")
 
     if pol.task == PrimaryEngineTask.memory_extraction and "2–4 short sections" in p:

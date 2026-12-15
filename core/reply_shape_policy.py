@@ -89,6 +89,8 @@ class ReplyShapePolicy:
     format_source: ChatFormatSource = "default"
     # ``system_reply_hint`` as tagged parts. They join to one space and the hint.
     hint_parts: tuple[TaggedPart, ...] = ()
+    # What the user's standing instructions cover. The guidance for gpt-oss leaves out its soft parts on these.
+    governed_dimensions: frozenset[Dimension] = frozenset()
 
     def trace_fields(self) -> dict[str, Any]:
         return {

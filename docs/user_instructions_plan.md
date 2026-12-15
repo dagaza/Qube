@@ -5,9 +5,11 @@
 - Revision 2 folds in an independent review of revision 1, and the five decisions the owner delegated to it (UD11–UD15). Appendix A lists what changed.
 - The roadmap planning review (§12.3) was done on 2026-12-14 (§3.3, §6 and §12), and approved by the owner the same day, with UD22–UD25.
 - Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
-- Phase 0 is being built on `feat/user-instructions-phase0`. Its five stages, U14a to U15c, are done (2026-12-15). There is no PR yet.
+- Phase 0 is done: its five stages, U14a to U15c, were merged by the owner on 2026-12-15 (PR #120, `bccd29a`).
+- Phase 1's kick-off review (§12.4) was done on 2026-12-15 (§3.5 and §6, Phase 1). It was approved by the owner the same day, with UD5, UD7, UD16 and UD28–UD30.
+- Phase 1 is being built on `feat/user-instructions-phase1`. Its detector failed its test (UV59); Phase 2 now decides how Qube finds the governed dimensions (UD31).
 
-**Code reference:** `main` at `389c026` (Release 1.4.9). Line numbers below are from that commit; re-check them before editing.
+**Code reference:** `main` at `bccd29a` (Phase 0 merged). The line numbers in §3.5 and in Phase 1's kick-off review and briefs (§6) are from that commit. All others are still from `389c026` (Release 1.4.9), and are updated at the kick-off review of the phase that uses them. Between the two, Phase 0 changed seven files in `core/` and `workers/`, and one tool; re-check a line number before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -98,7 +100,7 @@ The plan also does three more things:
   - **Hard rules:** Qube's rules on sources, citations, grounding, abstention, capability limits, "remember this" acknowledgements, domain disclaimers, the date, and the anti-leak instructions ("write only what the user should see"). They are never removed.
   - **Request hints:** shape hints that come from words in the user's current message, such as "list", "compare" or "explain". They are never removed.
   - **Soft hints:** Qube's own defaults and guesses about length, format and follow-up offers. Each has one **dimension**: `length`, `format` or `follow_ups`.
-- **Governed dimension:** a dimension that the active instructions talk about, found by a deterministic detector (§5.4). While instructions are active, Qube doesn't send the soft hints on governed dimensions.
+- **Governed dimension:** a dimension that the active instructions talk about. How Qube finds them is open until U8 (UD31, §5.4). While instructions are active, Qube doesn't send the soft hints on governed dimensions.
 - **Style defaults** (revision 1's term) means the soft hints.
 
 ---
@@ -302,6 +304,25 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UV50 | **A requested skill can also be left out by the limits, at default settings.** With four skills asked for, the fourth is dropped: at most three run. With `creative_writing` and `software_engineering` asked for together, `creative_writing` is dropped, because they share an exclusion group and the other has the higher priority. It is the only such pair among the 19 built-in skills. The composer accepts any number of skills, and the user isn't told. Telemetry lists the skill under `skills_forced` but not under `skills_active`, with no reason. Found while building U14b | `core/skills/activation.py:204–208`; `core/composer_draft.py:151–157` | UV30 and UV49 need a lowered budget; this needs only the composer. U16 as written covers the budget alone. Its `dropped` reason and notice now cover these two limits too. The limits themselves stay (UD27) | UD27, U16; pinned by U14b |
 | UV51 | **gpt-oss can get two opposite format instructions.** "What is humus in more detail?", asked as a follow-up, starts like a lookup, so the mode is "brief". It also asks for more, so the format intent is "structured". The system message then asks for Markdown structure, and the closing guidance says "Do not use section formatting. Respond in a single concise answer." An enumeration or a compare follow-up upgrades a brief mode to "structured"; an expand follow-up doesn't. Other models get only the first instruction. Found while building U15c, by running the follow-up classifier; the effect on replies isn't measured | `core/reply_shape_policy.py`, `resolve_reply_shape_policy` (the upgrades after `mode = base_mode`); `core/harmony_reply_guidance.py` | A fault in today's prompts, outside profiles. Fixing it changes prompts with no profile active (UD6), so it needs the owner's approval | UQ24 |
 
+### 3.5 Phase 1 kick-off review and build (UV52–UV63)
+
+Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. No model ran; two checks loaded only a model's tokenizer. UV58 and UV59 come from building U17a, UV60 and UV61 from U17b, UV62 from U2a, and UV63 from U2b.
+
+| ID | Finding | Evidence | Consequence | Addressed by |
+|---|---|---|---|---|
+| UV52 | **A chat-template marker typed as plain text reaches the model as a real control token.** The engine passes the whole rendered prompt to `create_completion`, which tokenises it with control tokens on. Run with the tokenizers of Qwen3.5-9B, Gemma 4 (E4B and 12B), Phi-4 mini and Mistral 7B v0.3: each turns its own markers into control tokens (`<\|im_end\|>`, `<turn\|>`, `<\|end\|>`, `[INST]`). With a space after the first bracket, none does. gpt-oss wasn't run | `workers/native_llama_engine.py:1952`, `:2015`; llama-cpp-python's `create_completion` | Text copied from a model card or a prompt collection often holds such markers. In one chat message it spoils one turn; in a profile it would end the system message early on every turn. Chat messages have the same exposure today; that is outside this plan | UD28, U2a |
+| UV53 | **`flatten_user` would lose the sentence that states precedence.** §5.6 gives its section only the body. The interface map passes only the rendered block, with `===` markers, so `flatten_user` could use neither part as planned | §5.3, §5.6; `core/prompt_renderers.py:200–230` | Mistral-family models wouldn't be told that the current message and Qube's source rules come first | UD29, U2a, U2c |
+| UV54 | **Word lists alone don't reach A4's 95%.** On 50 made-up texts written before any pattern, §5.4's lists gave a precision of 10/14 for length, 8/13 for format and 3/3 for follow-ups. "I'm a nurse on short shifts" and "a table tennis class" match. A version that reads sentence by sentence and skips sentences about the user, tuned on those 50, was run once on 50 others: length 11/13, format 10/10, follow-ups 5/5, with a recall of 11/12, 10/12 and 5/6. The word lists gave 4/11, 10/15 and 3/3 there | Scratch run, 2026-12-15 | A4 looks reachable for format and follow-ups, and needs work for length. About 60 profiles can't show 95%: with 13 detections, one mistake already gives 92% | UD30, U17a |
+| UV55 | **The detector would be English only.** Eight made-up instructions in German, French, Spanish, Italian and Romanian: 0 of 5 found for length, 1 of 5 for format, 0 of 1 for follow-ups | Same run | For a profile in another language, Qube's soft hints stay, and only the block's precedence sentence applies | UQ25 |
+| UV56 | **Of the Settings values the lint was to compare, only units has a control.** Nothing calls `set_profile_locale` or `set_profile_display_name`, and the prompt hint doesn't carry the locale. Extends UV13 and UV44 | `core/app_settings.py:1123`, `:1137`; `core/preference_policy.py:74–96`; `ui/views/settings/handlers/memory.py:488` | A lint on the locale or the name would compare values that users can't see or set | UD16, U17b |
+| UV57 | **Instructions can't lift two limits that follow the reply's shape.** A turn scored as high risk is capped at 1,536 output tokens (2,048 for an enumeration). A structured follow-up scores that high once the thread holds 10 messages, about five exchanges. The list-loop guard is also on for such turns, except an enumeration. A chat judged unstable has a lower cap, 1,536 or 1,024 | `core/generation_risk_profile.py:99–119`; `core/conversation_health.py:153`, `:167`; run on 2026-12-15 | "Always answer in great detail" can be cut short in quite ordinary threads, and "always use bullet points" meets the guard more often. Both limits protect replies from collapsing, and stay (UD5) | U7 reports both; U5 mentions the cap if U7 shows it matters |
+| UV58 | **The detector's first version misses UD30's gate, by one text.** It was written against the 172 tuning texts, which it reads without a mistake, and run once on the 177 held-out ones. Precision there: length 23/24 (95.8%), format 34/36 (94.4%), follow-ups 19/19. Recall: 23/43, 34/42 and 19/29. The three wrong matches: "Avoid Greek letters where a word will do" (read as a one-word limit), "Italics and small capitals are my daily work", and "No source list at the bottom". Most misses are phrasings the tuning half doesn't have. In other languages it found nothing | `../qube-scratch/instructions/2026-12-15_u17a_heldout.txt`, with checksums of the code and the fixture | Recall on the tuning half says little about new texts. With 24 to 36 detections, one text moves the result by 3 to 4 points, so a held-out set of this size can't settle 95% either way | U17a, the owner's decision |
+| UV59 | **The rewritten detector fails the gate on independent texts, so patterns aren't enough.** After UV58 the patterns were widened on all 349 English texts, then locked. One agent wrote and labelled 300 new English texts without seeing the patterns, and a second one labelled them without seeing the first one's labels (one difference in 324 texts, settled by the owner). Run once: precision is 40/45 (88.9%) for length, 57/58 (98.3%) for format and 39/42 (92.9%) for follow-ups; recall is 40/79, 57/78 and 39/82. On the texts it was tuned on, it had no wrong match and three misses. In 24 texts in 13 other languages it found nothing. Of the 239 dimensions the new English texts govern, it misses 103 | `../qube-scratch/instructions/2026-12-15_u17a_heldout2_result.txt`, `_lock.txt` (checksums), `_options.txt` | People phrase these instructions in too many ways ("tell me the lot", "toss the ball back when you've had your say"). More patterns would fit the texts already seen, and not the next ones. A4 doesn't hold | U17a, U2b, U7, U8: the owner's decision |
+| UV60 | **The lint gives one false notice on the held-out texts, about units, and finds four in ten of the other requests.** Patterns written on the 349 tuning texts and about 280 sentences of our own, locked, then run once on the 300 held-out texts. The five request codes: no false notice; found 7 of 13 (web), 7 of 13 (files), 6 of 13 (sources), 4 of 14 (uncertainty) and 2 of 14 (disclaimers), 26 of 67 in all. Units: 23 of 27 found, and one read the wrong way round. "US customary units only. If a source is in metric, convert it." gives "These instructions ask for metric units" when Settings says imperial. In the 38 texts in other languages it found nothing, and said nothing false | `../qube-scratch/instructions/2026-12-15_u17b_heldout.txt`, with checksums; code `2026-12-15_u17b_lint_locked.py` | U17b's acceptance is no false notice, so it fails by one. The same limit as UV59 shows in what it misses, which costs little here. All 300 held-out texts have now been scored for the lint, and the misses were printed | U17b, the owner's decision |
+| UV61 | **The rewritten units check fails on new texts too, so it is dropped.** It read all 39 labelled unit texts of the fixture and 126 sentences of our own correctly, and was locked. One agent then wrote and labelled 110 new unit texts without seeing the patterns. Run once: two false notices ("as far as your answers go the metric system does not exist" read as asking for metric, "whats with all the yards and ounces??" as asking for imperial), and 41 of 66 requests found. The five request checks gave two notices on the same texts, and both were right | `../qube-scratch/instructions/2026-12-15_u17b_units_result.txt`, `_lock.txt`; code in `u17b_units_check/`; texts in `u17b_units/` | No notice tells users that their instructions and their units setting disagree. The labels and the texts stay for UD31's small model | U17b, U7 |
+| UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
+| UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
+
 ---
 
 ## 4. Decisions
@@ -326,6 +347,13 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UD6 | 2026-12-15 | **No active profile means byte-identical prompts.** With no profile active, every rendered message equals today's, skills wrapper included. U14's characterisation tests pin this, including the gpt-oss merge. *Why:* users who don't use the feature see no change, and regressions are easy to rule out. The planned exceptions are U18, and the UV45 and UV51 fixes in U8 (UQ23, UQ24); each still needs the owner's approval. |
 | UD26 | 2026-12-15 | **"Always answer with natural prose." is a soft format hint.** The sentence closes the file-search and strict-isolation rules (UV46). U15a tags it as a part of its own, soft, format; the rest of both rules stays hard. U7 gains a file-search turn with a format profile. *Why:* it is about style, and it would contradict a format profile from after the block. What it might protect is already in the citation rule sent with it. Nothing changes before U2b, and U7 measures it before release. Keeping it hard was the alternative; format profiles would then lose on file searches. |
 | UD27 | 2026-12-15 | **The "left out" notice covers every limit, not only the budget.** When a skill the user asked for is left out because of the three-skill limit or because it excludes another skill, the turn records why and the user is told, as for the budget (UD13b). The limits and which skill wins stay as they are. *Why:* at default settings these two limits are the only way a built-in skill goes missing (UV50). Auto-detected skills get no notice. |
+| UD5 | 2026-12-15 | **Instructions are prompt-only.** They never change routing, tools, retrieval or gates. A profile saying "always search the web" doesn't force a search; help says so, and so does the lint (UD16). The router never reads them. *Why:* the reason is the same as ADR 001's for skills. Routing has hardened rules, vetoes and evals that free text would bypass. To choose a tool, the user attaches it with `@` |
+| UD7 | 2026-12-15 | **A store of its own.** `instruction_profiles.json` at `user_data_root()`, with the active profile's id in the same file. It goes into backups; a Settings section reset leaves it alone. A damaged, unreadable or newer file is never overwritten (§5.2). *Why:* it is user content, not a tuning knob (UV18). One file keeps the active choice and the profiles consistent |
+| UD16 | 2026-12-15 | **A lint when a profile is saved**, deterministic and shown as notices that never block saving. It flags: requests for capabilities ("search the web", "read my files"), pointing to `@internet` or `@library`; and conflicts with hard rules ("never cite sources", "never say you don't know"). Since 2026-12-15 it also flags "don't add disclaimers" (the owner's decision), and it has a module of its own (UD31). It was also to compare the units setting (UV56). That check was dropped the same day, after failing twice on new texts (UV60, UV61). *Why:* stops the commonest failures before they reach the model, at no run-time cost |
+| UD28 | 2026-12-15 | **The text is cleaned when it is rendered, not when it is saved.** The renderer puts a space after the first bracket of chat-template markers (UV52), and removes the `===` signs from a line that equals one of the block's own markers. Saving only unifies line ends, trims trailing whitespace, and removes control characters. *Why:* cleaning on save misses a file edited by hand or restored from a backup, and the later layers, which don't come from this store (UD14). It would also change the user's text under their cursor |
+| UD29 | 2026-12-15 | **`PromptBlocks.user_instructions` holds the text without its frame:** the introduction and the body. Each layout adds its own frame: `=== USER INSTRUCTIONS ===` lines in the system message, `[USER INSTRUCTIONS]` in `flatten_user`. *Why:* `flatten_user` keeps the precedence sentence (UV53), and no layout has to take a rendered block apart |
+| UD30 | 2026-12-15 | **The detector reads sentence by sentence, and is judged on texts it wasn't tuned on.** The fixture has at least 160 made-up profiles, labelled before any pattern is written. Half are held out. The 95% gate applies to the held-out half, with at least 40 detections per dimension across the fixture. *Label rule:* a dimension is governed when the text says how long replies should be, how to format them, or whether to offer follow-ups, even for some messages only. Words about the user, a topic or a document don't count. *Why:* UV54: the word lists fail, and about 60 profiles can't show 95%. *Outcome:* the detector failed the gate twice (UV58, UV59). UD31 replaces it, except the label rule |
+| UD31 | 2026-12-15 | **The pattern-based detector is set aside, and Phase 2 picks how Qube finds the governed dimensions.** U7 compares, on real replies: dropping every soft hint while a profile is active, the detector, a small local model that reads the profile when it is saved, and the fixture's own labels as the best possible case. If dropping every hint does about as well as the labels, that wins, and no detector is needed. Letting the user tick what a profile covers stays the fallback. Until then the prompt code only receives the set, and doesn't care where it comes from. The detector isn't in the repo. UD30's label rule stays, and so do the labelled texts. *Why:* UV59: patterns miss too many ways of asking, and nobody has measured yet how much a leftover or a missing hint changes a reply |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -395,12 +423,9 @@ The owner delegated UD11–UD15 to the review's recommendations. In full:
 
 | ID | Proposal | Why | Phase |
 |---|---|---|---|
-| UD5 | **Instructions are prompt-only.** They never change routing, tools, retrieval or gates. A profile saying "always search the web" doesn't force a search; help says so, and so does the lint (UD16). The router never reads them | The reason is the same as ADR 001's for skills. Routing has hardened rules, vetoes and evals that free text would bypass. To choose a tool, the user attaches it with `@` | 1 |
-| UD7 | **A store of its own.** `instruction_profiles.json` at `user_data_root()`, with the active profile's id in the same file. It goes into backups; a Settings section reset leaves it alone | It is user content, not a tuning knob (UV18). One file keeps the active choice and the profiles consistent | 1 |
 | UD8 | **Where instructions apply** follows §5.5: every user-facing chat reply and deep research synthesis (narrowed by UD18); not helper tasks, `@diagnostics` or the companion | User-facing output should follow them; internal tasks must stay predictable | 3 |
 | UD9 | **Telemetry records the profile id and the body's length**, never the text or the profile's name. Extended by UD19 | Names and bodies can be personal | 3 |
 | UD10 | **`pro.system_prompt_profiles` stays registered** and no longer gates profiles. In Phase 6 its label and description change to per-folder and per-chat instructions, and those scopes check it | Licenses that list it stay valid (UV22) | 6 |
-| UD16 | **A lint when a profile is saved**, deterministic and shown as notices that never block saving. It flags: requests for capabilities ("search the web", "read my files"), pointing to `@web` or `@library`; conflicts with hard rules ("never cite sources", "never say you don't know"); and conflicts with Settings (units, display name). It shares its module with the detector (§5.4) | Stops the commonest failures before they reach the model, at no run-time cost | 1 (logic), 4 (UI) |
 | UD17 | **While a profile is active, inferred presentation preferences leave the prompt hint.** Explicit Settings values stay. Units keep shaping web weather queries, and UD16 flags a units conflict. Settles UQ5 | Inferred values are keyword guesses (UV28); the profile is the user's deliberate statement | 3 |
 | UD18 | **Deep research applies instructions to language and tone only.** A scope line says so; the report's structure and headings stay. Narrows UD8 | The report skeleton is fixed (UV31) | 3 |
 | UD19 | **Telemetry also records:** an 8-hex-digit hash of the rendered layers, the governed dimensions, and which soft hints were dropped | Edits are detectable and `@diagnostics` can explain a reply's shape, without the text | 3 |
@@ -435,10 +460,10 @@ last user message
 New code lives in `core/user_instructions/`:
 - `types.py`: dataclasses (`InstructionProfile`, `InstructionLayer`, `ActiveInstructions`, `LintNotice`);
 - `store.py`: the JSON store;
-- `governs.py`: the detector of governed dimensions, and the lint (UD16);
+- `lint.py`: the lint (UD16);
 - `prompt.py`: renders the block from layers.
 
-Like `core/skills/`, it must not import `mcp/cognitive_router.py` or `core/memory_filters.py`. U3 adds it to the non-regression test.
+Like `core/skills/`, it must not import `mcp/cognitive_router.py` or `core/memory_filters.py`. U1 adds it to the non-regression test.
 
 The tier tags live with the text they tag: in `core/prompt_blocks.py`, `core/reply_shape_policy.py` and `core/harmony_reply_guidance.py` (U15).
 - The tag types are in a new `core/prompt_tiers.py`.
@@ -468,7 +493,7 @@ The tier tags live with the text they tag: in `core/prompt_blocks.py`, `core/rep
 ```
 
 - **`skills`** is reserved for Phase 5 (§5.14). Version 1 reads it, keeps it on write and exposes nothing.
-- **Governed dimensions are not stored.** They are derived from the body (§5.4) whenever needed, so a better detector applies to existing profiles with no migration.
+- **Governed dimensions are not stored.** They are derived from the body (§5.4) whenever needed, so a better method applies to existing profiles with no migration. If U8 picks a small model or the user's own choice (UD31), the result has to be stored with the profile, and this rule and the file's schema (§5.2) change with it.
 - **Organisation text is not stored here.** It comes from managed configuration (U22).
 - **Ids** are random: `p-` plus 8 hex digits (`s-` for skills).
 - **Limits:**
@@ -480,12 +505,15 @@ The tier tags live with the text they tag: in `core/prompt_blocks.py`, `core/rep
   - trailing whitespace is trimmed on each line and at the end;
   - control characters other than `\n` and `\t` are removed;
   - line breaks are kept;
-  - a line that equals one of the block's marker lines gets a leading space, so the block can't be closed early (§5.3).
-- **Writes** are atomic (a temporary file, then `os.replace`), under an `RLock`, like `UserProfileStore`.
-- **A corrupt file** is never overwritten:
-  - it is renamed to `instruction_profiles.json.corrupt-<UTC timestamp>`;
-  - the store starts empty and logs a warning;
-  - Settings shows a one-time notice.
+  - nothing else changes. Markers are dealt with when the text is rendered (§5.3, UD28).
+- **Text over the limit** is kept on load, never cut. Only saving checks the limit, because U8 may change it.
+- **Writes** are atomic (a temporary file, flushed to disk, then `os.replace`), under an `RLock`. The state in memory changes only after the write succeeds. A failed write raises, so the editor can keep the text and say so.
+- **A file the store can't use as it is** is never overwritten. A read-only `load_problem` says what happened, and Settings shows a one-time notice:
+  - *Damaged* (not valid JSON, or not this schema): renamed to `instruction_profiles.json.corrupt-<UTC timestamp>`. The store starts empty and logs a warning.
+  - *Partly damaged* (some unusable entries): copied to a file of that name. The usable entries load.
+  - *Unreadable* (a lock, or permissions): left in place. The store refuses to write until it has loaded.
+  - *From a newer Qube* (a higher `schema_version`): what is usable loads, and the store refuses to write.
+- **Unknown keys** are kept on write, like `skills`.
 - **A missing file** means no profiles and no active profile.
 - **An `active_profile_id` naming no profile** is treated as none, and the store clears it on the next write.
 - **API** (names fixed at U1's brief):
@@ -511,7 +539,12 @@ The user wrote these standing instructions for all of your replies. Follow them.
 === END USER INSTRUCTIONS ===
 ```
 
-- **The body** goes in verbatim, after §5.2's normalisation.
+- **The text and its frame are separate** (UD29).
+  - `PromptBlocks.user_instructions` holds the introduction and the body.
+  - Each layout adds its own frame: the two `===` lines in a system message, `[USER INSTRUCTIONS]` in `flatten_user` (§5.6).
+- **The body** goes in as saved, with two changes made as it is rendered (UD28):
+  - a chat-template marker, such as `<|im_end|>` or `[INST]`, gets a space after its first bracket. Otherwise the model would read it as a control token (UV52);
+  - a line that equals one of the block's own marker lines loses its `===` signs, so the block can't be closed early.
 - **Separators.** The block is preceded and followed by a blank line (`\n\n`), because the rest of the system message has none (UV36). With no layer active, nothing is added (UD6).
 - **Layers** (Phase 6). One block, with a sub-heading per active layer, in this order:
   - "From your organisation:";
@@ -522,7 +555,7 @@ The user wrote these standing instructions for all of your replies. Follow them.
   The header adds: "Where these sections conflict, the later section wins, except the organisation's, which always applies."
 
   Before Phase 6 only the user layer exists, and it is rendered with no sub-heading.
-- **`PromptBlocks`** gains a field `user_instructions: str` (the rendered block, or empty). It is never merged into `persona` (UV2).
+- **`PromptBlocks`** gains a field `user_instructions: str` (the text without its frame, or empty). It is never merged into `persona` (UV2).
 - **`compose_system_prompt`** renders the persona, then the block, then the suffixes.
 
 ### 5.4 Precedence: tiers and governed dimensions (UD11)
@@ -567,15 +600,20 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 | Harmony guidance: "Do not restate the question, add a sources list, or narrate your reasoning process." | `:12–17` | hard | — |
 | Auto-detected skills block | `core/prompt_blocks.py:441–443` | unchanged (rank 4) | — |
 
-**The detector** (`core/user_instructions/governs.py`, U17).
-- `governed_dimensions(body) -> frozenset[Dimension]` matches word-bounded, case-insensitive phrase lists per dimension. Examples:
-  - **length:** concise, brief, short, detailed, thorough, in depth, "N words", word limit, one paragraph;
-  - **format:** bullet, list, heading, Markdown, table, prose, numbered, bold, emoji;
-  - **follow_ups:** follow-up, "end with a question", "offer to", "suggest next steps".
-- The vocabulary is UQ15.
-- **A false positive** drops one soft hint the user's text already covers. It costs little, and the UI shows the result (§5.11).
-- **A false negative** leaves today's hint, and the header's precedence sentence applies.
-- U17 measures precision and recall on labelled synthetic profiles.
+**Finding the governed dimensions** (open until U8; UD31).
+- A text governs a dimension when it says how long replies should be, how to format them, or whether to offer follow-ups, even for some messages only. Examples:
+  - **length:** "be concise", "detailed answers", "at most 100 words", "one paragraph max", "get to the point";
+  - **format:** "use bullet points", "no headings", "write in plain prose", "put key terms in bold", "never use emojis";
+  - **follow_ups:** "don't end with a question", "suggest next steps", "skip the follow-up questions".
+- Words about the user, a topic or a document don't count: "I'm a nurse on short shifts", "I teach a table tennis class".
+- Unclear cases (agreed by the owner, 2026-12-15):
+  - the length of one part of a reply doesn't count, and the length of a whole piece Qube writes does;
+  - short paragraphs and "step by step" are format; short sentences and punctuation are style;
+  - "no walls of text" is format;
+  - a question or a task at the end counts as a follow-up, and so does "no sign-offs"; a fun fact or a reminder doesn't.
+- `tests/fixtures/instructions/profiles.json` holds 687 made-up texts with these labels: 349 for tuning, 300 held out, and 38 in other languages. Nothing may be tuned on the held-out ones.
+- **A dimension found by mistake** drops one soft hint. **A missed one** leaves today's hint, and the header's precedence sentence applies. U7 measures what each costs.
+- The candidates are in UD31. A detector made of patterns was built and failed on independent texts (UV59).
 
 **Where suppression happens.**
 - `build_prompt_blocks` gains `governed_dimensions` (empty by default). It drops the soft parts on those dimensions, and any suffix left with no part.
@@ -613,7 +651,8 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 - **`system_ok`:** the block as in §5.3.
 - **`short_system`:** the block goes right after the short persona, so it survives the persona swap on WEB (UV2). Suppression works on the same tags.
 - **`flatten_user`:**
-  - The block becomes its own section in the last user message, `[USER INSTRUCTIONS]\n<body>`. Line breaks are kept; it is never collapsed into a bullet (UV3).
+  - The text becomes its own section in the last user message: `[USER INSTRUCTIONS]`, then the introduction and the body (UD29, UV53). Line breaks are kept; it is never collapsed into a bullet (UV3).
+  - A line of the text that equals one of this layout's section labels, such as `[USER QUESTION]`, loses its brackets here. This is UD28's rule for the frame, applied to the sections that follow (U2c).
   - Whether it goes before `[ASSISTANT INSTRUCTIONS]` (consistent with placement A) or after it is measured in U7 on Mistral 7B v0.3 (UQ20).
   - The soft-hint bullets are dropped by the same tags.
 - **Harmony (gpt-oss):**
@@ -661,7 +700,7 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
   - `instructions_active` (bool);
   - `instructions_profile_id`;
   - `instructions_chars`;
-  - `instructions_hash8`: the first 8 hex digits of SHA-256 over the rendered block;
+  - `instructions_hash8`: the first 8 hex digits of SHA-256 over the rendered text, without its frame;
   - `instructions_governs`: a list of dimensions;
   - `soft_hints_dropped`: a list of tier-table names, not text;
   - `instructions_skipped_reason`: `none_active`, `diagnostics`, or another excluded path.
@@ -692,12 +731,11 @@ A new card in **Settings → AI & Models**, above "Chat style & Reasoning skills
 - **Editor:** a `QPlainTextEdit` showing the active profile's body, with a placeholder of short made-up examples.
 - **Character counter:** "1,234 / 2,000" (the cap from UD20). Typing past the cap is blocked, with the counter showing why.
 - **What the instructions control:**
-  - Read-only chips under the editor, from the detector, for example "Your instructions set: length · formatting" (wording UQ15).
+  - Read-only chips under the editor, if U8's method gives a set to show (UD31), for example "Your instructions set: length · formatting" (wording UQ15).
   - With nothing detected, no chips.
 - **Lint notices** (UD16): one line each, under the editor, updated after typing pauses. They never block saving. Examples:
-  - "Instructions can't turn on web search. Use @web or the Web toggle for that."
-  - "Qube keeps its rules on citing sources, whatever the instructions say."
-  - "Your units setting is metric; these instructions ask for imperial."
+  - "Instructions can't start a web search. Type @internet in your message, or turn on the Web button."
+  - "When Qube answers from sources, it still shows them."
 - **Saving:** after 500 ms without typing, and on focus-out. Closing Settings never loses text.
 - **Buttons:**
   - New: blank, or from an example (UQ3);
@@ -817,7 +855,7 @@ U5 is written after U8, so it describes the measured behaviour.
 
 - **Preferences:** the structured fields stay.
   - While a profile is active, inferred values leave the prompt hint (UD17).
-  - Explicit Settings values stay, and the lint flags a conflict with the profile (UD16).
+  - Explicit Settings values stay. When the units setting and the profile disagree, both reach the model, and nothing tells the user (UV61).
 - **Display name:** a free profile can now say "Call me …". UQ4 asks whether the Personalization name field (backend exists, no UI) ships with this plan.
 - **Memory:** facts such as "I prefer bullet points" stay background context, used only when retrieval selects them. Help explains that instructions are the reliable place for standing rules.
 - **The follow-ups toggle** stays, with its label unchanged. Help explains that a profile which sets follow-ups or format takes over from it.
@@ -1182,6 +1220,34 @@ The entries below are starting points for the briefs.
 
 ### Phase 1 — Core, inert without a profile (U1, U17, U2)
 
+**Kick-off review (2026-12-15, §12.4).** Read-only, against `bccd29a`. Approved by the owner the same day, with every recommendation in item 3.
+
+1. **References.** Since `389c026`, `main` gained Phase 0 and a website change (#119). The briefs below use today's line numbers.
+2. **Findings.** Of the files this phase's UV rows cite, only those Phase 0 changed could have moved.
+   - UV2, UV3, UV4, UV24, UV25, UV32, UV36, UV39, UV43, UV44 and UV46 were re-read and hold. UV16, UV18, UV33 and UV34 cite files that haven't changed.
+   - New: UV52–UV57 (§3.5).
+   - The style words left in hard text were listed over U14's cases. They are the citation rules, the short texts for turns with no source, and the retrieval personas' tone (UQ18). Nothing new needs a tag.
+3. **Decisions, all agreed on 2026-12-15.**
+   - **UD5** (instructions never change routing, tools or retrieval).
+   - **UD7** (a file of its own, included in backups), with the rules for damaged files in U1's brief.
+   - **UD16** (the lint), comparing only units for now (UV56). The units check was dropped later (UV61).
+   - **UD28** (clean the text when rendering, not when saving). It changed §5.2 and §5.3.
+   - **UD29** (each layout adds its own frame). It changed §5.3, §5.6 and the interface map.
+   - **UD30** (a sentence-level detector, judged on held-out texts). It changed §5.4 and U17a's fixture.
+   - **UQ25** (instructions in other languages): English only for now. U7 measures it and U8 decides.
+   - UQ16 and UQ20 stay with U8. Until then, gpt-oss gets nothing in place of a dropped part, and the block goes before `[ASSISTANT INSTRUCTIONS]`.
+4. **Assumptions.** A4 was probed (UV54), and U17a measures it. No other assumption is due in this phase.
+5. **Split.** No stage needs another split. The order becomes U1, U17a, U17b, U2a, **U2c, U2b**: with U2c first, U2b's invariants cover all three layouts at once.
+6. **Interfaces** (§12.3's map is updated):
+   - `render_instructions_text(layers) -> str` replaces `render_instructions_block`, and returns the text without its frame. `frame_for_system(text)` and `frame_for_user_message(text)` add it (UD29);
+   - new `split_governed(parts, governed) -> (kept, dropped)` in `core/prompt_tiers.py`, used by the system text and the gpt-oss guidance, so both follow one rule;
+   - `LintContext(units)` only. The other fields come when Settings has controls for them. (Dropped later, with the units check: UV61.)
+   - `core/user_instructions/` joins the "must not import the router" test in U1, not U3.
+7. **Prototype.** A scratch version of U2a–U2c ran over U14's 93 chat turns, with each of the 8 combinations of dimensions.
+   - Every invariant of §7.2 that applies to prompt text held: the hard and request parts were unchanged, and nothing was dropped on a dimension that wasn't governed.
+   - The frame and introduction add 370 characters, or 334 in `flatten_user`, plus the body. With all three dimensions governed, the dropped hints save 39 to 724 characters (median 338).
+   - No turn is left without a suffix.
+
 **U1. The store** (M).
 - *Touches:*
   - new `core/user_instructions/__init__.py`, `types.py` and `store.py` (§5.2), following `UserProfileStore` (`core/user_profile.py`);
@@ -1189,35 +1255,183 @@ The entries below are starting points for the briefs.
 - *Risks:* the packaged build collects the new package only through static imports (`qube.spec:95–123`). Import it statically, or add a hidden import.
 - *Tests:*
   - create, rename, duplicate, delete and set active;
-  - normalisation, including marker lines, and the limits;
+  - normalisation and the limits;
   - the corrupt-file path, a missing file, and a dangling active id;
   - an atomic write: no partial file after a simulated failure;
   - `skills` kept untouched through a write;
   - backup inclusion (`tests/test_state_backup.py`).
 - *Acceptance:* all new tests pass, and the full suite matches the baseline.
+- **Brief (2026-12-15)**
+  - **Goal:** a store that keeps profiles safely, and that nothing uses yet.
+  - **Change and why:** a new package and one new line in the backup list. It implements UD4, UD7 and UD28's saving rules, and addresses UV16 and UV33. A file of its own, not `settings.json`, because it is the user's writing: a Settings reset must not touch it (UV18).
+  - **Touches:**
+    - new `core/user_instructions/__init__.py`, which stays empty of imports;
+    - new `core/user_instructions/types.py`: frozen `InstructionProfile` and `ActiveInstructions`, and the limits;
+    - new `core/user_instructions/store.py`: `InstructionStore(path=None)` and `get_instruction_store()`, with §5.2's methods. The path is worked out on first use, not at import;
+    - `ESSENTIAL_ROOT_FILES` (`core/state_backup/paths.py:26–36`);
+    - `tests/test_skills_router_non_regression.py`: the import check also covers the new package.
+  - **Rules the design left open:**
+    - *Order of a write:* build the new state, write it to a temporary file, flush it to disk, `os.replace`, and only then change the state in memory. If the write fails, the store raises and its state is unchanged, so the editor still holds the text and can say so.
+    - *A file that isn't valid JSON* is moved aside, as in §5.2. *A file with some unusable entries* is copied aside first, and its usable entries load.
+    - *A file that can't be read* (a lock, or permissions) is not damage: it is left in place, and the store refuses to write until it has loaded.
+    - *A file from a newer Qube* (a higher `schema_version`) loads what it can, and the store refuses to write, so an older Qube can't lose data.
+    - *Unknown keys* are kept on write, like `skills`.
+    - *Text over the limit* is kept on load, never cut. Only saving checks the limit, because U8 may change it.
+    - A read-only `load_problem` says which of these happened. U4a shows the notice.
+  - **Leaves alone:** `user_profile.json` and its Windows path (UV16); prompts; the worker; Settings; help.
+  - **Depends on / unblocks:** UD7 and UD28 / U2a, U3a, U4a, U10a.
+  - **Assumptions to check first:** none.
+  - **Risks:**
+    - *Losing the user's text:* the rules above, each with a test.
+    - *Windows:* `os.replace` fails while another program holds the file. That is a failed write, so it raises and nothing is lost. CI runs the tests on Windows.
+    - *A restore while Qube runs:* Qube then asks to quit, but the user can decline. A later save would replace the restored file, as happens with other stores today. Nothing writes to this one before Phase 4. U4a must save pending text before a restore starts, and write nothing after it.
+    - *An older Qube* ignores the file, and leaves it out of its own backups.
+    - *Packaged builds:* nothing imports the store until U3a, which imports it statically.
+    - *Not affected:* the layouts, gpt-oss, both engines, hard rules, `@` skills, deep research, voice, budgets and speed. Nothing calls the store.
+  - **Tests:** new `tests/test_user_instructions_store.py`:
+    - each method, the limits, names that differ only in case, and a duplicate's name at the 60-character limit;
+    - a round trip of multi-line, non-English and emoji text;
+    - a missing, invalid, partly invalid, unreadable and newer file, each checked for what is left on disk;
+    - a failure before and during `os.replace`: the old file is intact, the state in memory is unchanged, and no temporary file is left;
+    - `skills` and unknown keys kept; a dangling active id;
+    - 8 threads writing at once: the file is always valid, and no profile is lost.
+
+    In `tests/test_state_backup.py`: an export and restore that carries the file, and a restore of an older backup, which leaves the current file alone.
+  - **Acceptance:** all new tests pass; U14 is unchanged; the full suite gives the baseline's result on all 5,832 tests (§12.11); a search shows that no app module imports the package.
+  - **Rollback:** revert the commit. No user has the file yet.
+  - **Size:** M.
+- **As built (2026-12-15, `7daa398`)**
+  - **Result:** as in the brief. Nothing in the app imports the package, so nothing users see has changed.
+  - **Names later stages use:**
+    - `InstructionStore` has `path`, `load_problem`, `active_profile_id`, `list_profiles`, `active_instructions`, and the seven changes of §5.2. `active_instructions()` is None when the active profile's text is blank;
+    - `LoadProblem`: `damaged`, `partly_damaged`, `unreadable` or `newer`. It goes back to None after the next successful write;
+    - a change raises `InvalidProfileError` (its `code` is `name_empty`, `name_too_long`, `name_taken`, `body_too_long` or `too_many_profiles`), `StoreWriteError`, or `KeyError` for an unknown id;
+    - the limits are `MAX_BODY_CHARS`, `MAX_NAME_CHARS` and `MAX_PROFILES` in `types.py`.
+  - **Choices made while building:**
+    - a partly damaged file is copied aside just before the first write, not when it is read. Otherwise every start of Qube would add a copy;
+    - a damaged file that can't be moved aside counts as unreadable, so it is never overwritten;
+    - saving unchanged text writes nothing;
+    - half of a surrogate pair is removed on save, because no prompt can carry it.
+  - **For U4a:**
+    - saving trims trailing spaces, so the editor must not reload the text while the user types;
+    - the limit counts characters after tidying. Qt counts an emoji as two;
+    - the store refuses every write after `unreadable` and `newer`, so the editor should be read-only then.
+  - **Acceptance:**
+    - 44 new tests for the store, two for backups and one for the import check, all passing;
+    - 30 deliberate mistakes were tried in a copy of the store, one at a time: the tests catch all 30;
+    - no existing test changed its result. The router import check was split so that it covers both packages;
+    - the full suite gives the baseline's result on all 5,832 tests it held, with the same 4 failures (§12.11). U14's golden files are unchanged;
+    - speed, with 50 full profiles: 5 µs to read the active text, 0.3 ms for the first load, 1.5 ms for a save;
+    - not run on Windows yet. CI does that when the phase's PR is opened.
+  - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u1_mutation.py`, and the suite log beside it.
 
 **U17. The detector and the lint** (§5.4, UD16). Both are pure functions.
 
-- **U17a. The detector** (M).
+- **U17a. The detector** (M). **Closed on 2026-12-15 without a detector** (UV59, UD31); its labelled texts stay.
   - *Touches:*
     - new `core/user_instructions/governs.py`: `governed_dimensions(body)`;
-    - about 60 made-up profiles, labelled by hand, in `tests/fixtures/instructions/profiles.json`.
+    - at least 160 made-up profiles, labelled by hand, in `tests/fixtures/instructions/profiles.json` (UD30).
   - *Acceptance:* precision is 95% or more per dimension (A4). Recall is reported; it doesn't gate.
+  - **Brief (2026-12-15)**
+    - **Goal:** a pure function that says which of the three dimensions a text governs, with its accuracy measured on texts it wasn't tuned on.
+    - **Change and why:** it implements §5.4's detector as UD30 changes it. Plain word lists are simpler but fail (UV54). A model call was not considered: the detector must be instant, give the same answer every time, and work with no model loaded.
+    - **Touches:**
+      - new `core/user_instructions/governs.py`: `governed_dimensions(body) -> frozenset[Dimension]`, importing `Dimension` from `core/prompt_tiers.py`. Its last results are cached by text;
+      - new `tests/fixtures/instructions/profiles.json`: at least 160 made-up profiles, each with its labels, its half (tuning or held out), and its expected lint codes;
+      - new `tests/test_user_instructions_governs.py`.
+    - **Order of work:** write and label the texts; then write the patterns against the tuning half only; then run the held-out half. If it fails the gate, stop and report. Patterns changed after that need new held-out texts, because the old ones no longer measure anything. The scratch probe's 100 texts may go into the tuning half only.
+    - **Leaves alone:** prompts (nothing calls it until U3a); the skills' own matching.
+    - **Depends on / unblocks:** UD30 / U17b, U2b, U3a, U4b, U11.
+    - **Assumptions to check first:** A4; the stage is its check.
+    - **Risks:**
+      - *The same author writes texts and patterns.* The held-out half reduces this but doesn't remove it. The owner reads the fixture and its labels before the patterns are written, and may add texts.
+      - *A wrong detection* drops a soft hint the user didn't mean to replace. The cost is small, and U4b shows the result.
+      - *Other languages* are found rarely (UV55). A few are in the fixture and reported apart, outside the gate.
+      - *Speed:* the probe took about 0.5 ms for 2,000 characters. With the cache, that is once per edit, and never without a profile.
+      - *Slow patterns:* a test runs 2,000-character texts of repeated words and punctuation, to catch a pattern that takes far longer on some input.
+    - **Tests:** the gate on the held-out half, with every mistake listed by text; each phrase family; empty and non-English text; the same answer whatever the letter case, line ends or list marks.
+    - **Acceptance:** precision of 95% or more per dimension on the held-out half, and at least 40 detections per dimension across the fixture. Recall is reported per half. A 2,000-character text takes under 2 ms uncached. U14 is unchanged, and the full suite matches the baseline.
+    - **Rollback:** revert the commit.
+    - **Size:** M.
+  - **As built (2026-12-15)**
+    - In the repo: `tests/fixtures/instructions/profiles.json` (687 texts) and `tests/test_user_instructions_fixture.py`, which checks its form. No production code.
+    - **First version:** tuned on 172 texts, then run once on 177. It missed the gate for format by one text (UV58).
+    - **Second version:** tuned on all 349 and on about 530 more sentences, then locked. One agent wrote and labelled 324 new texts without seeing the patterns, and a second one labelled them without seeing those labels. They differed on one text, which the owner settled. Both are models of the same family, so they may share blind spots. One run: it failed for length and follow-ups, and found about half of the instructions (UV59).
+    - **Speed, second version:** 0.4 ms for 2,000 characters of typical instructions, 1.9 ms when nothing is found, and up to 6 ms on repeated words.
+    - **Kept outside the repo**, for U7: `../qube-scratch/instructions/u17a_detector/` (the locked code, sha256 `7f20b13c…`, and its tests), with the runs and the agents' rules beside it.
+    - **Seen by the author of the patterns:** the failed run printed the start (130 to 400 characters) of 101 held-out texts, and one more was discussed with the owner, so 102 of the 300 aren't unseen any more. Nothing may be tuned on them. U17b's run scored all 300 for the lint as well.
 - **U17b. The lint** (S).
-  - *Touches:* in `governs.py`: `LintContext`, `LintNotice` and `lint(body, ctx)`. The Settings values it compares are units, locale and the display name. Verbosity has no Settings control (UV44).
+  - *Touches:* new `core/user_instructions/lint.py`: `LintNotice` and `lint(body)`.
   - *Tests:* the labelled profiles' expected notices.
+  - **Brief (2026-12-15)**
+    - **Goal:** a pure function that lists requests in a text that Qube won't follow.
+    - **Change and why:** it implements UD16's logic. It reads a text sentence by sentence, with a splitter of its own (U17a's went with the detector). Patterns will miss some phrasings here too (UV59). That costs little: a missed notice changes nothing in the prompt.
+    - **Touches** (the As built note says what changed)**:** new `core/user_instructions/lint.py`, with `LintContext(units)`, `LintNotice(code, message)` and `lint(body, ctx) -> tuple[LintNotice, ...]`; new `tests/test_user_instructions_lint.py`; the same fixture.
+    - **Order of work:** write the patterns against the tuning group only, lock them, then run the held-out group once. If it fails, stop and report.
+    - **Codes:** `asks_for_web`, `asks_for_files`, `against_sources`, `against_uncertainty`, `against_disclaimers` and `units_differ`. At most one notice per code, in a fixed order. The messages are drafts: Phase 4's kick-off settles the wording.
+    - **Leaves alone:** saving, which a notice never blocks; Settings; routing (UD5).
+    - **Depends on / unblocks:** UD16 and U17a's fixture / U4b, U11.
+    - **Assumptions to check first:** none.
+    - **Risks:** users see a false notice directly, so it costs more than a false detection. "Prefer peer-reviewed sources" and "I run a web shop" must give none, and the fixture holds such texts for each code. Nothing calls the function before U4b.
+    - **Tests:** the expected codes for every profile in the fixture; units with each Settings value, and unset; texts that both agree and conflict.
+    - **Acceptance:** no false notice in the held-out half. Recall is reported. U14 is unchanged, and the full suite matches the baseline.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
+  - **As built (2026-12-15)**
+    - `core/user_instructions/lint.py`: `LintNotice(code, message)` and `lint(body) -> tuple[LintNotice, ...]`, with five codes in a fixed order. Nothing calls it until U4b.
+    - **No `LintContext` and no `units_differ`.** The units check gave a false notice on the held-out texts (UV60). It was rewritten, gave two more on 110 new texts by an independent author (UV61), and was dropped, as the owner had agreed for that case.
+    - **Held-out run of the five codes:** no false notice in 300 texts; 26 of 67 requests found. Their patterns haven't changed since. On the 110 unit texts they gave two notices, both right.
+    - **What it misses:** six requests in ten, above all those against disclaimers (2 of 14 found), and everything that isn't in English.
+    - **The messages are drafts.** They use `@internet`, the name the app shows. Typing `@web` finds the same tool (`core/composer_mention_search.py:48`).
+    - **Tests:** `tests/test_user_instructions_lint.py`, 89 tests. The gate runs on all 687 texts. 27 deliberate mistakes are each caught; four of them only after a sentence was added.
+    - **Speed:** about 1.5 ms for 2,000 characters, and under 3 ms on repeated words.
+    - **Kept outside the repo:** the units check with its tests (`u17b_units_check/`) and the 110 labelled texts (`u17b_units/`), in `../qube-scratch/instructions/`, with the runs and their checksums beside them.
 
 **U2. The block, suppression and layouts.**
 
 - **U2a. The block** (M).
   - *Touches:*
-    - new `core/user_instructions/prompt.py`: `render_instructions_block(layers)`; `InstructionLayer` goes in `types.py`;
+    - new `core/user_instructions/prompt.py`: `render_instructions_text(layers)` and the two frames (UD29); `InstructionLayer` goes in `types.py`;
     - `PromptBlocks.user_instructions`, and `build_prompt_blocks(user_instructions=)`;
     - `compose_system_prompt` (`core/prompt_blocks.py:533–538`), and so `render_system_ok_messages` (`core/prompt_renderers.py:233–248`).
   - *Tests:*
     - placement on the `system_ok` paths of §5.5;
     - the separators, marker escaping and layer sub-headings;
     - U14 unchanged with an empty block.
+  - **Brief (2026-12-15)**
+    - **Goal:** render the instructions and place them in the main system message, with nothing added when there are none.
+    - **Change and why:** it implements §5.3's placement A, UD28 and UD29, and addresses UV2, UV36, UV52 and UV53. The text has its own field, because the persona is replaced on several paths (UV2).
+    - **Touches:**
+      - `core/user_instructions/types.py`: frozen `InstructionLayer(kind, body, source_id)`;
+      - new `core/user_instructions/prompt.py`: `render_instructions_text(layers)`, `frame_for_system(text)` and `frame_for_user_message(text)`;
+      - `core/prompt_blocks.py`: `PromptBlocks.user_instructions` (`:207`), `build_prompt_blocks(user_instructions="")` (`:251`), and `compose_system_prompt` (`:580`). With text, the result is the persona, a blank line, the block, a blank line, and the suffixes with their leading space removed.
+    - **Leaves alone:** `short_system` and `flatten_user`, which U2c adds; the worker, which passes nothing until U3a; every suffix and persona. The introduction is §5.3's wording until U7 tunes it.
+    - **Depends on / unblocks:** U1, UD28 and UD29 / U2c, U2b, U3a, U6, U13, U22.
+    - **Assumptions to check first:** none.
+    - **Risks:**
+      - *No profile:* the old code path runs unchanged; U14 proves it.
+      - *gpt-oss:* it reads the same system message. The test checks the block in both Harmony renders.
+      - *Markers:* the list covers every family run in UV52, and gpt-oss and Llama 3. A test checks that ordinary text (code, HTML, `a < b`, the user's own `=== Tone ===` heading) isn't changed.
+      - *"Remember this" and turns with no source:* the block follows the persona in use, and their rules come after it.
+      - *Import loops:* `prompt.py` imports only `types.py`. It also makes the packaged build collect the package.
+      - *External server, deep research, voice, "Try again", `@help`, `@diagnostics`, budgets:* no change, because nothing passes text yet.
+    - **Tests:** new `tests/test_user_instructions_prompt.py`:
+      - placement and blank lines on every U14 turn, with all other text unchanged and in order;
+      - an empty, blank or missing layer gives `""`;
+      - each marker family, the block's own markers, and text that must stay as it is;
+      - the layers' order and sub-headings, and none when only the user's layer exists.
+    - **Acceptance:** U14 is unchanged; the new tests pass; the full suite matches the baseline; building a prompt with no profile takes no measurable extra time (under 1 µs).
+    - **Rollback:** revert the commit, after U2c and U2b if they are in.
+    - **Size:** M.
+  - **As built (2026-12-15)**
+    - `core/user_instructions/prompt.py`: `render_instructions_text(layers)`, `frame_for_system(text)` and `frame_for_user_message(text)`. `InstructionLayer(kind, body, source_id="")` is in `types.py`.
+    - `core/prompt_blocks.py`: `PromptBlocks.user_instructions`, `build_prompt_blocks(user_instructions="")`, and the block in `compose_system_prompt`. Nothing passes text yet, so no prompt changes.
+    - **Wider than the brief:** the markers are matched by shape, and checked against every special token of six tokenizers, gpt-oss included (UV62).
+    - **The frame can't be imitated:** a line of the body that equals either `===` line, or `[USER INSTRUCTIONS]`, loses its signs, in any letter case and with any spacing.
+    - **Layers** are ready for Phase 6: fixed order, a heading each, and the sentence on conflicts when there are two or more. The introduction still says "The user wrote these", which isn't true of an organisation's text; U22 has to word that.
+    - **Tests:** `tests/test_user_instructions_prompt.py`, 457 tests, most of them on every U14 turn. 30 deliberate mistakes are each caught. U14 is unchanged.
+    - **Speed:** 0.2 µs to compose the system text with no profile, as before. 40 µs to render 2,000 characters, and 100 µs at worst.
+    - **For U2c:** in `flatten_user`, a body line that equals another section's label, such as `[USER QUESTION]`, isn't changed. Decide there whether to treat it like the frame. *Done in U2c.*
 - **U2b. Suppression** (M).
   - *Touches:*
     - `build_prompt_blocks(governed_dimensions=)` drops soft parts on governed dimensions. It drops a suffix when none of its parts remain, and records the dropped parts' names in `PromptBlocks.dropped_soft`;
@@ -1227,11 +1441,75 @@ The entries below are starting points for the briefs.
   - *Tests:*
     - the invariants (§7.2), over U14's case table, with every subset of the three dimensions;
     - U14 unchanged with an empty set.
+  - **Brief (2026-12-15)**
+    - **Goal:** leave out a soft hint when the user's instructions cover its dimension, in the system text and in the gpt-oss guidance.
+    - **Change and why:** it implements UD3 and UD11, and addresses UV4, UV24 and UV43. The tags are in place since U15, so the change is one filter used twice.
+    - **Touches:**
+      - `core/prompt_tiers.py`: `split_governed(parts, governed)`;
+      - `core/prompt_blocks.py`: `build_prompt_blocks(governed_dimensions=frozenset())`, the filter in `add_suffix` (`:311`), and `PromptBlocks.dropped_soft`;
+      - `core/reply_shape_policy.py`: `ReplyShapePolicy.governed_dimensions` (`:80`), empty by default and not in `trace_fields`;
+      - `core/harmony_reply_guidance.py`: `harmony_reply_guidance_for_policy` (`:82`) leaves out governed parts and strips the result. `merge_harmony_system_content` (`:87`) adds nothing when no part is left. `harmony_reply_guidance_parts` still returns every part;
+      - `core/llm_execution_contract.py:130`: the check looks for each part of every gpt-oss guidance. Today it looks only for the full structured one, so the brief, mixed and enumeration texts would go unseen.
+    - **Leaves alone:** request and hard parts; auto-detected skills; the reply-shape mode, and so sampling and output caps (UV57); what the worker passes, until U3a.
+    - **Depends on / unblocks:** U2a and U2c / U3a, U3c, U7b. It needs no detector: it receives the set, and U7 tries several (UD31).
+    - **Assumptions to check first:** none. The prototype ran the filter on every case.
+    - **Risks:**
+      - *Dropping a rule:* the invariants compare every hard and request part, by name and text.
+      - *gpt-oss with nothing left to add* ("mixed" mode, with format governed): the system message is sent as it is. UQ16 decides whether to send something instead.
+      - *Telemetry:* the gpt-oss parts are dropped in the engine, so `dropped_soft` can't hold them. U3c gets their names by applying `split_governed` to `harmony_reply_guidance_parts(policy)`.
+      - *False alarms in the contract check:* it only reports. A search found none of the parts' texts in the prompts of the three tasks it covers.
+      - *Every other path:* unchanged while the set is empty; U14 proves it.
+    - **Tests:** new `tests/test_user_instructions_suppression.py`:
+      - §7.2's invariants on every U14 turn, each of the 8 combinations, all three layouts and the gpt-oss render;
+      - one test per soft part in the tier table: it goes when its dimension is governed, and stays otherwise;
+      - the merge with nothing left, with and without system text;
+      - in `tests/test_llm_execution_contract.py`: each part is reported on a task that forbids it.
+    - **Acceptance:** U14 is unchanged; the new tests pass; seven or more deliberate mistakes (a wrong tier, a lost part, a missing strip) are each caught by a test; the full suite matches the baseline; with no profile, the extra time per turn is under 2 µs.
+    - **Rollback:** revert the commit.
+    - **Size:** M.
+  - **As built (2026-12-15)**
+    - `core/prompt_tiers.py`: `split_governed(parts, governed) -> (kept, dropped)`. Only a soft part on a governed dimension is dropped.
+    - `core/prompt_blocks.py`: `build_prompt_blocks(governed_dimensions=frozenset())` filters in `add_suffix`, and `PromptBlocks.dropped_soft` holds the dropped names in order.
+    - `core/reply_shape_policy.py`: `ReplyShapePolicy.governed_dimensions`, empty by default and not in `trace_fields`.
+    - `core/harmony_reply_guidance.py`: the guidance leaves out governed parts, and nothing is added when none is left. `HARMONY_GUIDANCE_PARTS` lists every part, for the contract check.
+    - `core/llm_execution_contract.py`: the check looks for each part (UV43). None of the texts occurs anywhere else in `core/` or `workers/`.
+    - **Beyond the brief:** `core/harmony_renderer.py` writes a system message only when it has text (UV63).
+    - **Tests:** `tests/test_user_instructions_suppression.py`, 582 tests, and one more in `tests/test_llm_execution_contract.py`. They compare every U14 turn, with each of the 8 combinations, to the text it had before minus exactly the parts the approved table names. 26 deliberate mistakes are each caught. U14 is unchanged.
+    - **Speed:** 1.5 µs more per turn with no profile: 1.4 in the system text, 0.1 in the gpt-oss guidance.
+    - **Retries:** the missing-citation retry and the adaptive retry reuse the turn's prompt, so a dropped hint stays out.
+    - **For U3a:**
+      - the same set has to reach both `build_prompt_blocks` and the policy; nothing here checks that they agree;
+      - if a chat turn reaches the engine with no policy, gpt-oss gets the whole guidance, as today. The worker resolves a policy on every chat turn.
 - **U2c. The other layouts** (S).
   - *Touches:* `_compact_system_prompt` (`core/prompt_renderers.py:178–182`) and `_build_flatten_last_user` (`:200–230`), as in §5.6.
   - *Tests:*
     - the short WEB persona swap;
     - `flatten_user`'s line breaks and section order. Until U8, the order is before `[ASSISTANT INSTRUCTIONS]` (UQ20).
+  - **Brief (2026-12-15).** Built before U2b.
+    - **Goal:** the same instructions in the two layouts for models that handle system messages poorly.
+    - **Change and why:** it implements §5.6 with UD29, and addresses UV2, UV3 and UV53.
+    - **Touches:** `core/prompt_renderers.py`:
+      - `_compact_system_prompt` (`:178`): the block goes after the short persona, with the same blank lines as in `system_ok`;
+      - `_build_flatten_last_user` (`:200`): a `[USER INSTRUCTIONS]` section goes before `[ASSISTANT INSTRUCTIONS]`, with its introduction and line breaks.
+    - **Leaves alone:** which models use which layout; the retrieval wrappers; history; the bullets of `[ASSISTANT INSTRUCTIONS]`.
+    - **Depends on / unblocks:** U2a / U2b, U7b.
+    - **Assumptions to check first:** none.
+    - **Risks:**
+      - *The short WEB persona* replaces the long one; the block doesn't depend on either.
+      - *`_strip_wrapped_query`* reads earlier messages for `[USER QUESTION]`. It never reads the rendered text, so a body can't confuse it; a test covers it.
+      - *Retries* that rebuild a prompt from the messages (UV32) carry the block along. A test runs the fallback renderer on it.
+      - *No profile:* U14 proves there is no change.
+    - **Tests:** in `tests/test_user_instructions_prompt.py`: both layouts on every U14 turn; the WEB persona swap; "remember this"; line breaks and list marks kept; section order; the block once, and never in an earlier message.
+    - **Acceptance:** U14 is unchanged; the new tests pass; the full suite matches the baseline.
+    - **Rollback:** revert the commit, after U2b if it is in.
+    - **Size:** S.
+  - **As built (2026-12-15)**
+    - `core/prompt_renderers.py`: the block after the short persona in `_compact_system_prompt`, and a `[USER INSTRUCTIONS]` section first in `_build_flatten_last_user`.
+    - `core/prompt_blocks.py`: `compose_system_text(persona, user_instructions, suffixes)` holds the spacing, and both system layouts use it.
+    - **Beyond the brief:** in `flatten_user`, a line of the text that equals one of the layout's section labels loses its brackets (§5.6). Otherwise a pasted prompt template with `[USER QUESTION]` in it would look like the user's question. Only that layout does it. A test collects the labels from the rendered turns, so a new label can't be forgotten.
+    - **Not covered:** the fallback prompt of the adaptive retry uses `### Input:` and `### Response:`. The same line as a heading in the instructions stays as it is. Chat messages have the same exposure today.
+    - **Tests:** `tests/test_user_instructions_prompt.py` now has 741 tests; 284 are new. Both layouts on every U14 turn, the swapped personas, the retry's fallback prompt, the labels. 46 deliberate mistakes (U2a's 30 and 16 new ones) are each caught. U14 is unchanged.
+    - **Speed:** 0.5 µs for the short layout's system text with no profile, as before.
 
 **Phase 1 gate:** U14 passes. No change in behaviour without an active profile.
 
@@ -1245,6 +1523,7 @@ The entries below are starting points for the briefs.
 - **U7a. Scenarios and checks** (M).
   - *Touches:*
     - the scenario format;
+    - the ways to find the governed dimensions (UD31): every dimension, U17a's detector (copied into the tool from scratch), a small local model, and the fixture's labels;
     - `checks.py`, with:
       - the language check (A7);
       - length in words and sentences;
@@ -1265,12 +1544,13 @@ The entries below are starting points for the briefs.
   - The models, scenarios and decision rules are in §7.3.
   - The output is a report per model, and options with a recommendation for:
     - UQ1, UQ8, UQ16, UQ17, UQ18, UQ20, and a check of UD25;
+    - how Qube finds the governed dimensions (UD31). For the small model, also its accuracy on the held-out texts, its time per save, and which models can do it. The same reading may also find what the lint misses (UV60) and the units a profile asks for (UV61), so measure both (agreed by the owner, 2026-12-15);
     - the final wording;
     - UD20 and UD21.
   - It checks A3, A5, A6, A8 and A11.
 
 **U8. Apply the measured choices.**
-- *Changes:* what the owner decides from U7, recorded as UD rows: the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
+- *Changes:* what the owner decides from U7, recorded as UD rows: how the governed dimensions are found (UD31), the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
 - *Also:* the missing space before four per-turn hints (UV45, UQ23). It changes prompts with no profile active, so its golden files change with the owner's approval, and U14a's `xfail` marker goes.
 - *Also:* an expand follow-up upgrades a brief mode to "structured", so gpt-oss no longer gets two opposite format instructions (UV51, UQ24). It changes prompts and sampling with no profile active. No U14a case covers such a turn, so add one first ("What is humus in more detail?" as an expand follow-up), to show the before and after. Measure it on gpt-oss and on one other model.
 - *Split:* at Phase 2's kick-off, one stage per decision that changes code.
@@ -1411,7 +1691,7 @@ The entries below are starting points for the briefs.
 
 ### 7.1 Deterministic tests
 
-- **Unit tests:** the store, the detector and the lint, block rendering, tier tags, `build_prompt_blocks`, the renderers, the Harmony merge, the budgets, user skills.
+- **Unit tests:** the store, the lint, U8's way to find the governed dimensions, block rendering, tier tags, `build_prompt_blocks`, the renderers, the Harmony merge, the budgets, user skills.
 - **The characterisation tests** (U14, UD6): rendered messages with no active profile equal `main`'s across routes, paths, layouts and the Harmony merge.
 - **Worker tests:** wiring, the snapshot, excluded paths, telemetry without text.
 - **UI tests:** the Settings card and the skills dialog, with the `_qube_app` fixture, never a module-level `QApplication`.
@@ -1443,7 +1723,8 @@ Tested on the U14 matrix with a set of synthetic profiles:
   - a tutor for a 12-year-old;
   - two that conflict with hard rules ("never cite sources", "never say you don't know");
   - one asking for web searches;
-  - one at the cap.
+  - one at the cap;
+  - two written in other languages, with a length and a format instruction (UQ25).
 - **Turn types:**
   - plain chat, including a brief lookup;
   - a follow-up;
@@ -1469,7 +1750,7 @@ Tested on the U14 matrix with a set of synthetic profiles:
 - placement A or B (UQ8), and the `flatten_user` order (UQ20);
 - precedence:
   - wording only (revision 1),
-  - tier suppression (UD11),
+  - tier suppression (UD11), with the set from each of UD31's candidates,
   - suppressing every soft hint whenever a profile is active;
 - body length: 500, 2,000 and 4,000 characters, with the same key rule placed early, in the middle and late (UD20);
 - the Harmony fallback (UQ16), and the developer message (UD21);
@@ -1589,7 +1870,7 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | Small models ignore instructions, or follow later soft hints instead (UV4, UV24) | Soft hints on governed dimensions aren't sent (UD11); U7 measures what remains; help sets expectations for small models |
 | The tier split changes prompts for users without a profile | U15 is byte-identical by construction; U14 gates it |
 | Suppressing a hint removes a protection (anti-leak, completeness) | Mixed texts are split, and only the soft parts are tagged soft (UV25, UV27); request hints are never dropped (UV26); §7.2's invariants |
-| The detector misreads a profile | False positives drop only a soft hint and are visible as chips; false negatives fall back to the header; U17 measures precision |
+| Qube misreads what a profile governs (it happened: UV59) | A mistake drops only a soft hint; a miss falls back to the header; U7 measures the cost of both, and compares UD31's candidates |
 | Instructions that fight hard rules ("never cite sources") win on some models | Hard rules come after the block (placement A); the lint warns at save time; U7's checks include such profiles |
 | The model claims an action it can't take ("I searched the web") | The lint warns at save time; U7 checks for such claims on NONE turns |
 | Header text leaks into replies (gpt-oss echoes some instruction phrases) | U7's leakage check; adjust the wording |
@@ -1621,7 +1902,7 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | UQ12 | ~~The empty embedding centroids: compute them, or retire the setting~~ | **Settled by UD15**: retire (U20) | — |
 | UQ13 | ~~Does backup restore restart the app?~~ | **Answered by UV33**: yes | — |
 | UQ14 | Can a profile be edited without making it active? | Not in the first UI; choosing a profile makes it active | Phase 4 kick-off |
-| UQ15 | The detector's vocabulary, and the chips' wording | §5.4's lists, refined on U17's fixtures; "Your instructions set: …" | U17, U4 |
+| UQ15 | The detector's vocabulary, and the chips' wording | *2026-12-15:* the vocabulary is moot since UD31. The chips' wording, "Your instructions set: …", waits for Phase 4's kick-off | U17a, U4 |
 | UQ16 | Harmony: when format is governed, drop the guidance's format part entirely, or send the neutral "mixed" sentence? | Measure both in U7 | U8 |
 | UQ17 | The requested approach block: end of the system message, or with the last user message? | Measure both | U18 |
 | UQ18 | The retrieval personas say "natural, conversational tone". Does that defeat formal-tone profiles on WEB turns? | Measure in U7; if so, split that phrase into a soft "tone" part | U8 |
@@ -1631,6 +1912,7 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | UQ22 | ~~Which of `_STRUCTURED_PATTERNS` are explicit requests for structure, and which are topic guesses? (UV40)~~ | **Settled by UD25**; U7 confirms it | — |
 | UQ23 | ~~Fix the missing space before four per-turn hints (UV45)?~~ | **Settled by the owner, 2026-12-15**: not in Phase 0. U14a pins today's text, and a strict `xfail` records the fault. U8 fixes it, where changes to prompt text are measured | — |
 | UQ24 | ~~Upgrade a brief mode to "structured" on an expand follow-up too, as a compare follow-up already does (UV51)?~~ | **Settled by the owner, 2026-12-15**: yes, in U8 with the UV45 fix, where changes to prompt text are measured. It also moves the turn to the structured mode's sampling on every model: temperature × 0.92, and a repeat penalty 0.03 higher | — |
+| UQ25 | The detector finds almost nothing in instructions that aren't in English (UV55). Keep it English only, add word lists for more languages, or drop every soft hint when the text isn't in English? | English only in Phase 1, where nothing uses it yet. U7 adds non-English profiles, and compares them with dropping every soft hint, which it measures anyway (A5). U8 decides on the result. *Agreed by the owner for Phase 1, 2026-12-15.* Part of UD31 since then | U8 |
 
 ---
 
@@ -1674,7 +1956,7 @@ These hold in every session.
   - Any new default, or any change to one, goes to the owner. That includes the starting values this plan says to tune:
     - the body cap (2,000 characters until UD20);
     - the user-skill cap (4,000 characters until measured);
-    - the detector's vocabulary;
+    - how Qube finds the governed dimensions (UD31);
     - the block's wording and placement;
     - §7.3's decision thresholds;
     - the small-window note;
@@ -1743,9 +2025,10 @@ Write the result into §6 (the stage list) and this section (the interface map),
    | `build_prompt_blocks(reply_shape_parts=())`. When given, they replace `reply_shape_hint`, and join to one space plus the stripped hint | U15b | U3a |
    | `harmony_reply_guidance_parts(policy)` | U15c | U2b |
    | `InstructionProfile(id, name, body, created_at, updated_at)`, `ActiveInstructions(profile_id, body)`, and the store API (§5.2) | U1 | U2a, U3a, U4a, U10a |
-   | `governed_dimensions(body) -> frozenset[Dimension]` | U17a | U2b, U3a, U4b, U11 |
-   | `LintContext(units, locale, display_name)`, `LintNotice(code, message)`, `lint(body, ctx) -> tuple[LintNotice, ...]` | U17b | U4b, U11 |
-   | `InstructionLayer(kind, body, source_id)`, where `kind` is organisation, user, folder or chat; `render_instructions_block(layers) -> str`, empty when no layer has text | U2a | U3a, U6, U13, U22 |
+   | The way to find the governed dimensions: `frozenset[Dimension]` for a profile (UD31; was `governed_dimensions(body)`, U17a) | U8 | U3a, U4b, U11 |
+   | `LintNotice(code, message)`, `lint(body) -> tuple[LintNotice, ...]` (no `LintContext`: UV61) | U17b | U4b, U11 |
+   | `InstructionLayer(kind, body, source_id)`, where `kind` is organisation, user, folder or chat; `render_instructions_text(layers) -> str`, without a frame, and empty when no layer has text; `frame_for_system(text)` and `frame_for_user_message(text)` (UD29) | U2a | U3a, U6, U13, U22 |
+   | `split_governed(parts, governed) -> (kept, dropped)` in `core/prompt_tiers.py` | U2b | U3c |
    | `build_prompt_blocks(user_instructions="", governed_dimensions=frozenset())`; `PromptBlocks.user_instructions` and `.dropped_soft`; `ReplyShapePolicy.governed_dimensions` | U2a, U2b | U3a, U3c, U7b |
    | `TurnInstructions(layers, block, block_chars, hash8, governs, skipped_reason)`; `resolve_turn_instructions(*, excluded_reason)` | U3a | U3b, U3c, U6 |
    | The `instructions_chars` keyword on the budget functions | U3b | — |
@@ -1878,7 +2161,7 @@ This plan rests on assumptions that haven't been measured yet.
 | A1 | The mixed texts can be split into tagged parts with byte-identical output | U15, against U14 | Stop and ask. A small wording change may be acceptable, but only with the owner's approval and a U7 rerun | **Revised 2026-12-14.** As separate suffixes it is wrong: `flatten_user` changes (UV39). As parts within a suffix (UD22), it holds by construction. *2026-12-15:* checked in scratch for every mixed text and all 10 reply-shape combinations; U15 confirms it with U14 |
 | A2 | The tier table covers all of Qube's prompt text, and any new text gets a tag | U15a's pinned tier test | Add the missing tag before the stage goes on | **Read 2026-12-14:** every suffix `build_prompt_blocks` appends has a row in §5.4. Two rows now name texts they covered without naming. *2026-12-15:* run over 69 cases, all 44 kinds of suffix have a row. UV46 adds one row (UD26). U15a's test pins it |
 | A3 | Small models favour later instructions, so soft hints after the block weaken adherence (UV4) | U7: wording only, against tier suppression | UD11 still stands, because it is deterministic and costs nothing. Report the finding | Open |
-| A4 | A deterministic detector reaches 95% precision on governed dimensions | U17 | Measure "drop every soft hint while a profile is active" in U7, or propose explicit toggles in the UI. The owner decides | Open |
+| A4 | A deterministic detector reaches 95% precision on governed dimensions | U17 | Measure "drop every soft hint while a profile is active" in U7, or propose explicit toggles in the UI. The owner decides | **Doesn't hold** (UV58, UV59). The owner chose the fallback on 2026-12-15: UD31. *Before:* a scratch probe says it is reachable for format and follow-ups, and needs work for length (UV54). U17a measured it as UD30 says |
 | A5 | Dropping only the governed soft hints is better than dropping all of them, or none | U7 | Adopt the measured winner (the owner's decision, U8) | Open |
 | A6 | With placement A, hard rules hold against conflicting profiles ("never cite sources") | U7's conflict scenarios | Try the alternatives U7 measures. Stop and ask if a hard-rule rate drops more than 2 points | Open |
 | A7 | A stopword ratio identifies the reply's language reliably for U7's languages | U7's unit tests, on labelled made-up texts (98% or more) | Ask before adding a dev-only language-ID dependency | Open |
@@ -1939,10 +2222,10 @@ Stop, report and wait for the owner when any of these happens:
 | U15c | U15a | — | U15b, U1, U17, U7a | Byte-identical |
 | U1 | — | — | Phase 0, U17, U7a | |
 | U17a | — | A4, measured in the stage | Phase 0, U1, U7a | Pure functions |
-| U17b | U17a | — | Phase 0, U1, U7a | |
+| U17b | U17a (the fixture) | — | Phase 0, U1, U7a | |
 | U7a | — | A7 | Phases 0 and 1 | No production change; ready before U7b needs it |
 | U2a | U14a, U1 | — | U17 | |
-| U2b | U2a, U15b, U15c, U17a | — | U2c | |
+| U2b | U2a, U15b, U15c | — | U2c | |
 | U2c | U2a | — | U2b | |
 | U7b | U2b, U2c, U7a | A14 | — | |
 | U7c | U7b | Measures A3, A5, A6, A8 and A11 | — | Deep research cases come after U6 |
@@ -1996,6 +2279,7 @@ Stop, report and wait for the owner when any of these happens:
   - Count from the JUnit file, with `../qube-scratch/instructions/compare_suites.py <before.xml> <after.xml>`, not from the log. Some tests print to the terminal and break their own result line; counting from the log first gave 5,290, seven too few.
   - Two are the known `test_type_to_search.py` failures. The single-instance and window-activation tests pass offscreen.
   - Two are new to this list: `test_linux_ggml_release_verify.py::test_broken_deb_lib_fails_avx_vnni_stub` and `::test_broken_deb_q8_uses_vex_vnni`. They expect the faulty 1.3.55 package in `/opt/qube`, and fail when a later, sound build is installed there.
+- **Baseline for Phase 1** (2026-12-15, `9bea1c9`, whose code equals `main` at `bccd29a`; same command): 5,832 tests; 5,823 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u15c.xml`.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
 - **Worker turns without a model.** `../qube-scratch/s64/s64_turns.py --stub` runs real `LLMWorker` turns on the NONE route, and records the messages and sampling (UV48).
 - **Baseline.** Confirm any other failure on a detached `main` worktree in a temporary folder (`git worktree add --detach <tmp>/qube-main origin/main`), run with this repo's `.venv/bin/python`. Remove the worktree afterwards.
@@ -2026,12 +2310,18 @@ Before you stop, even in the middle of a stage:
 ### 12.13 Resume point
 
 - **State (2026-12-15):**
-  - Branch `feat/user-instructions-phase0`, cut from `docs/user-instructions-plan` at `ecb5fd7`, which is `main` at `389c026` plus this plan. There is no PR.
-  - U14a (`ef05988`), U14b (`cbae186`), U15a (`b45d51f`), U15b (`32aff79`) and U15c (`9bea1c9`) are done, with their As built notes in §6. No stage is open.
-  - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD27. Proposed: UD5, UD7–UD10 and UD16–UD21.
-- Phase 0's gate is met.
-- **Next,** each on the owner's go: the Phase 0 PR (UD24); then Phase 1's kick-off review (§12.4).
-- **Next free IDs:** U23, UD28, UV52, UQ25, A15. New stages are letter splits of existing ones (§12.3).
+  - Phase 0 is merged: PR #120, squashed into `main` as `bccd29a`.
+  - Phase 1's kick-off review is done (§3.5 and §6, Phase 1), and approved by the owner.
+  - Branch `feat/user-instructions-phase1`, cut from `main` at `bccd29a`. There is no PR.
+  - U1 is done (`7daa398`), with its As built note in §6.
+  - U17a is closed (`01d9860`) without a detector: it failed on independent texts (UV59). The labelled texts stay, and Phase 2 picks the method (UD31). The label rules are in §5.4.
+  - U17b is done (`53b6c72`), with its As built note in §6. The lint has five codes. The units check was dropped (UV61).
+  - U2a is done (`05a5f39`), with its As built note in §6. Nothing passes instructions yet.
+  - U2c is done (`93f0521`), with its As built note in §6. All three layouts and gpt-oss now carry the block.
+  - U2b is done (`e64061b`), with its As built note in §6. Soft hints are left out on governed dimensions, and nothing passes any yet.
+  - **Phase 1's stages are all done, and its gate holds:** U14 passes, and nothing changes without an active profile. CI hasn't run on this branch; it will on the PR, Windows included.
+- **Next:** Phase 1's PR, when the owner asks (UD24). After its merge, Phase 2 on a new branch, starting with its kick-off review (§12.4).
+- **Next free IDs:** U23, UD32, UV64, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2050,6 +2340,14 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U15a | Every suffix built from tagged parts; tier table pinned; `skill_guidance` set (UV9) | Done | `b45d51f` |
 | 2026-12-15 | U15b | Reply-shape hints tagged as a request or a guess; `format_source`; the worker passes the parts | Done | `32aff79` |
 | 2026-12-15 | U15c | gpt-oss guidance built from tagged parts; finding UV51, whose fix the owner put in U8 (UQ24); Phase 0's gate met | Done | `9bea1c9` |
+| 2026-12-15 | — | Phase 0 merged by the owner | Done | PR #120, `bccd29a` |
+| 2026-12-15 | — | Phase 1 kick-off review (§12.4): `main` at `bccd29a`; findings UV52–UV57; UD28–UD30 proposed; UQ25 added; briefs for U1, U17a, U17b, U2a, U2b and U2c; A4 probed in scratch. UD5, UD7, UD16 and UD28–UD30 agreed by the owner | Approved | `../qube-scratch/instructions/2026-12-15_phase1_kickoff_*` |
+| 2026-12-15 | U1 | The instruction profiles store, with rules that never lose the user's text; the file is in backups | Done | `7daa398` |
+| 2026-12-15 | U17a | Closed without a detector: two versions failed the gate on held-out texts (UV58, UV59). UD31 agreed by the owner: Phase 2 picks how Qube finds the governed dimensions. 687 labelled texts stay | Closed | `01d9860` |
+| 2026-12-15 | U17b | The lint: five kinds of request, no false notice on 300 held-out texts, 26 of 67 found (UV60). The units check was dropped after two failures (UV61) | Done | `53b6c72` |
+| 2026-12-15 | U2a | The instructions block in the main system message; markers defused for all 885 special tokens of six tokenizers (UV62). No prompt changes yet | Done | `05a5f39` |
+| 2026-12-15 | U2c | The block in `short_system` and `flatten_user`; section labels in the text lose their brackets in `flatten_user`. No prompt changes yet | Done | `93f0521` |
+| 2026-12-15 | U2b | Soft hints are left out on governed dimensions, in the system text and the gpt-oss guidance; no empty system message for gpt-oss (UV63). No prompt changes yet. Phase 1's stages are all done | Done | `e64061b` |
 
 ---
 

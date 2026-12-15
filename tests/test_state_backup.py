@@ -13,6 +13,7 @@ from core.state_backup.export import export_state_backup
 from core.state_backup.import_backup import restore_state_backup
 from core.state_backup.scheduler import is_auto_backup_due, prune_auto_backups, run_auto_backup_if_due
 from core.state_backup.manifest import BACKUP_MANIFEST_NAME, verify_backup_archive
+from core.user_instructions.store import STORE_FILE_NAME, InstructionStore
 
 
 def _init_minimal_db(path: Path) -> None:
@@ -102,6 +103,33 @@ def test_export_and_restore_round_trip(user_root: Path, tmp_path: Path) -> None:
         conn.close()
     assert row is not None
     assert row[0] == "Test chat"
+
+
+def test_instruction_profiles_round_trip(user_root: Path, tmp_path: Path) -> None:
+    store = InstructionStore(user_root / STORE_FILE_NAME)
+    profile = store.create_profile("Study helper", "Reply in British English.\nExplain new terms.")
+    store.set_active(profile.id)
+    before = (user_root / STORE_FILE_NAME).read_bytes()
+    backup_path = tmp_path / "state.qube-backup.zip"
+    assert export_state_backup(backup_path, user_data_root=user_root).ok
+
+    store.delete_profile(profile.id)
+    assert restore_state_backup(backup_path, user_data_root=user_root, create_pre_restore_snapshot=False).ok
+
+    assert (user_root / STORE_FILE_NAME).read_bytes() == before
+    restored = InstructionStore(user_root / STORE_FILE_NAME)
+    assert restored.list_profiles() == (profile,)
+    assert restored.active_profile_id == profile.id
+
+
+def test_restoring_an_older_backup_keeps_instruction_profiles(user_root: Path, tmp_path: Path) -> None:
+    backup_path = tmp_path / "state.qube-backup.zip"
+    assert export_state_backup(backup_path, user_data_root=user_root).ok
+    profile = InstructionStore(user_root / STORE_FILE_NAME).create_profile("Study helper", "Be brief.")
+
+    assert restore_state_backup(backup_path, user_data_root=user_root, create_pre_restore_snapshot=False).ok
+
+    assert InstructionStore(user_root / STORE_FILE_NAME).list_profiles() == (profile,)
 
 
 def test_models_directory_is_not_included(user_root: Path, tmp_path: Path) -> None:
