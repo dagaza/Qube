@@ -290,6 +290,7 @@ def build_prompt_blocks(
     chat_personality_enabled: bool = False,
     prior_turn_unreliable_hint: str = "",
     reply_shape_hint: str = "",
+    reply_shape_parts: tuple[TaggedPart, ...] = (),
     skill_guidance: str = "",
     retrieval_source_count: int = 0,
     web_hit_count: int = 0,
@@ -499,8 +500,11 @@ def build_prompt_blocks(
     if unreliable and not explicit_remember_active:
         add_suffix(TaggedPart("prior_unreliable", unreliable))
 
+    # The parts are the hint with its tags (``ReplyShapePolicy.hint_parts``) and replace it when given.
     shape_hint = (reply_shape_hint or "").strip()
-    if shape_hint and not explicit_remember_active:
+    if reply_shape_parts and not explicit_remember_active:
+        add_suffix(*reply_shape_parts)
+    elif shape_hint and not explicit_remember_active:
         add_suffix(TaggedPart("reply_shape.untagged", f" {shape_hint}"))
 
     if str(engine_mode or "").lower() == "internal":

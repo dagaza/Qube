@@ -274,8 +274,11 @@ def _history(case: PromptCase) -> list[dict[str, str]]:
     return [{"role": role, "content": content} for role, content in turns]
 
 
-def build_case(case: PromptCase) -> tuple[ReplyShapePolicy, PromptBlocks]:
-    """Reply-shape policy and prompt blocks, with the arguments the worker derives derived the same way."""
+def build_case(case: PromptCase, *, tagged_reply_shape: bool = True) -> tuple[ReplyShapePolicy, PromptBlocks]:
+    """Reply-shape policy and prompt blocks, with the arguments the worker derives derived the same way.
+
+    ``tagged_reply_shape=False`` leaves out the hint's tagged parts, as a caller with only its text would.
+    """
     kwargs: dict[str, Any] = {
         "execution_route": "NONE",
         "explicit_remember_active": False,
@@ -296,6 +299,7 @@ def build_case(case: PromptCase) -> tuple[ReplyShapePolicy, PromptBlocks]:
         blocks = prompt_blocks.build_prompt_blocks(
             conversation_history=_history(case),
             reply_shape_hint=policy.system_reply_hint,
+            reply_shape_parts=policy.hint_parts if tagged_reply_shape else (),
             **kwargs,
         )
     return policy, blocks

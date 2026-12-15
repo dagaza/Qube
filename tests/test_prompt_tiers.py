@@ -1,4 +1,4 @@
-"""Every piece of text ``build_prompt_blocks`` adds is tagged (user instructions plan, U15a).
+"""Every piece of text ``build_prompt_blocks`` adds is tagged (user instructions plan, U15a and U15b).
 
 The table below is the approved one (§5.4 of docs/user_instructions_plan.md). A soft part may later be
 dropped when the user's own instructions cover its dimension, so a wrong tag would drop the wrong text.
@@ -44,6 +44,8 @@ _HARD = (
     "prefs.apply",
     "prefs.hint",
     "prior_unreliable",
+    "reply_shape.follow_up",
+    "reply_shape.uncertainty",
     "reply_shape.untagged",
     "route.capability",
     "route.citation_discipline",
@@ -67,12 +69,18 @@ TIER_TABLE: dict[str, tuple[PromptTier, Dimension | None]] = {
     "align.soft_length": (PromptTier.SOFT, Dimension.LENGTH),
     "nudge.format": (PromptTier.SOFT, Dimension.FORMAT),
     "nudge.offer": (PromptTier.SOFT, Dimension.FOLLOW_UPS),
+    "reply_shape.brief": (PromptTier.SOFT, Dimension.LENGTH),
+    "reply_shape.enumeration": (PromptTier.REQUEST, None),
+    "reply_shape.structured_default": (PromptTier.SOFT, Dimension.FORMAT),
+    "reply_shape.structured_request": (PromptTier.REQUEST, None),
     "route.file_search_prose": (PromptTier.SOFT, Dimension.FORMAT),
     "route.strict_isolation_prose": (PromptTier.SOFT, Dimension.FORMAT),
     "skills.auto": (PromptTier.AUTO_SKILL, None),
 }
 
 _BLOCKS = {case.name: build_case(case)[1] for case in CASES}
+# The same turns from a caller that passes the reply-shape hint as plain text.
+_PLAIN_HINT_BLOCKS = {case.name: build_case(case, tagged_reply_shape=False)[1] for case in CASES}
 
 
 def _parts(blocks):
@@ -91,8 +99,19 @@ def test_names_unique_within_a_prompt(name) -> None:
     assert len(names) == len(set(names))
 
 
+@pytest.mark.parametrize("name", _BLOCKS)
+def test_reply_shape_parts_give_the_same_prompt_as_the_hint(name) -> None:
+    tagged, plain = _BLOCKS[name], _PLAIN_HINT_BLOCKS[name]
+    assert tagged.system_suffixes == plain.system_suffixes
+    assert not any(part.name == "reply_shape.untagged" for part in _parts(tagged))
+
+
 def test_tier_table_is_pinned() -> None:
-    used = {(part.name, (part.tier, part.dimension)) for blocks in _BLOCKS.values() for part in _parts(blocks)}
+    used = {
+        (part.name, (part.tier, part.dimension))
+        for blocks in (*_BLOCKS.values(), *_PLAIN_HINT_BLOCKS.values())
+        for part in _parts(blocks)
+    }
     assert dict(sorted(used)) == dict(sorted(TIER_TABLE.items()))
     assert len(used) == len(TIER_TABLE), "a name has two different tags"
 
@@ -108,6 +127,10 @@ def test_any_part_of_a_mixed_suffix_can_be_left_out() -> None:
     assert {parts[0].name for parts in mixed} == {
         "align.anti_leak",
         "nudge.offer",
+        "reply_shape.brief",
+        "reply_shape.enumeration",
+        "reply_shape.follow_up",
+        "reply_shape.structured_default",
         "route.file_search",
         "route.strict_isolation",
     }
