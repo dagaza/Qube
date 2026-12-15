@@ -304,9 +304,9 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UV50 | **A requested skill can also be left out by the limits, at default settings.** With four skills asked for, the fourth is dropped: at most three run. With `creative_writing` and `software_engineering` asked for together, `creative_writing` is dropped, because they share an exclusion group and the other has the higher priority. It is the only such pair among the 19 built-in skills. The composer accepts any number of skills, and the user isn't told. Telemetry lists the skill under `skills_forced` but not under `skills_active`, with no reason. Found while building U14b | `core/skills/activation.py:204–208`; `core/composer_draft.py:151–157` | UV30 and UV49 need a lowered budget; this needs only the composer. U16 as written covers the budget alone. Its `dropped` reason and notice now cover these two limits too. The limits themselves stay (UD27) | UD27, U16; pinned by U14b |
 | UV51 | **gpt-oss can get two opposite format instructions.** "What is humus in more detail?", asked as a follow-up, starts like a lookup, so the mode is "brief". It also asks for more, so the format intent is "structured". The system message then asks for Markdown structure, and the closing guidance says "Do not use section formatting. Respond in a single concise answer." An enumeration or a compare follow-up upgrades a brief mode to "structured"; an expand follow-up doesn't. Other models get only the first instruction. Found while building U15c, by running the follow-up classifier; the effect on replies isn't measured | `core/reply_shape_policy.py`, `resolve_reply_shape_policy` (the upgrades after `mode = base_mode`); `core/harmony_reply_guidance.py` | A fault in today's prompts, outside profiles. Fixing it changes prompts with no profile active (UD6), so it needs the owner's approval | UQ24 |
 
-### 3.5 Phase 1 kick-off review and build (UV52–UV62)
+### 3.5 Phase 1 kick-off review and build (UV52–UV63)
 
-Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. No model ran; two checks loaded only a model's tokenizer. UV58 and UV59 come from building U17a, UV60 and UV61 from U17b, and UV62 from U2a.
+Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. No model ran; two checks loaded only a model's tokenizer. UV58 and UV59 come from building U17a, UV60 and UV61 from U17b, UV62 from U2a, and UV63 from U2b.
 
 | ID | Finding | Evidence | Consequence | Addressed by |
 |---|---|---|---|---|
@@ -321,6 +321,7 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV60 | **The lint gives one false notice on the held-out texts, about units, and finds four in ten of the other requests.** Patterns written on the 349 tuning texts and about 280 sentences of our own, locked, then run once on the 300 held-out texts. The five request codes: no false notice; found 7 of 13 (web), 7 of 13 (files), 6 of 13 (sources), 4 of 14 (uncertainty) and 2 of 14 (disclaimers), 26 of 67 in all. Units: 23 of 27 found, and one read the wrong way round. "US customary units only. If a source is in metric, convert it." gives "These instructions ask for metric units" when Settings says imperial. In the 38 texts in other languages it found nothing, and said nothing false | `../qube-scratch/instructions/2026-12-15_u17b_heldout.txt`, with checksums; code `2026-12-15_u17b_lint_locked.py` | U17b's acceptance is no false notice, so it fails by one. The same limit as UV59 shows in what it misses, which costs little here. All 300 held-out texts have now been scored for the lint, and the misses were printed | U17b, the owner's decision |
 | UV61 | **The rewritten units check fails on new texts too, so it is dropped.** It read all 39 labelled unit texts of the fixture and 126 sentences of our own correctly, and was locked. One agent then wrote and labelled 110 new unit texts without seeing the patterns. Run once: two false notices ("as far as your answers go the metric system does not exist" read as asking for metric, "whats with all the yards and ounces??" as asking for imperial), and 41 of 66 requests found. The five request checks gave two notices on the same texts, and both were right | `../qube-scratch/instructions/2026-12-15_u17b_units_result.txt`, `_lock.txt`; code in `u17b_units_check/`; texts in `u17b_units/` | No notice tells users that their instructions and their units setting disagree. The labels and the texts stay for UD31's small model | U17b, U7 |
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
+| UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
 ---
 
@@ -1466,6 +1467,19 @@ The entries below are starting points for the briefs.
     - **Acceptance:** U14 is unchanged; the new tests pass; seven or more deliberate mistakes (a wrong tier, a lost part, a missing strip) are each caught by a test; the full suite matches the baseline; with no profile, the extra time per turn is under 2 µs.
     - **Rollback:** revert the commit.
     - **Size:** M.
+  - **As built (2026-12-15)**
+    - `core/prompt_tiers.py`: `split_governed(parts, governed) -> (kept, dropped)`. Only a soft part on a governed dimension is dropped.
+    - `core/prompt_blocks.py`: `build_prompt_blocks(governed_dimensions=frozenset())` filters in `add_suffix`, and `PromptBlocks.dropped_soft` holds the dropped names in order.
+    - `core/reply_shape_policy.py`: `ReplyShapePolicy.governed_dimensions`, empty by default and not in `trace_fields`.
+    - `core/harmony_reply_guidance.py`: the guidance leaves out governed parts, and nothing is added when none is left. `HARMONY_GUIDANCE_PARTS` lists every part, for the contract check.
+    - `core/llm_execution_contract.py`: the check looks for each part (UV43). None of the texts occurs anywhere else in `core/` or `workers/`.
+    - **Beyond the brief:** `core/harmony_renderer.py` writes a system message only when it has text (UV63).
+    - **Tests:** `tests/test_user_instructions_suppression.py`, 582 tests, and one more in `tests/test_llm_execution_contract.py`. They compare every U14 turn, with each of the 8 combinations, to the text it had before minus exactly the parts the approved table names. 26 deliberate mistakes are each caught. U14 is unchanged.
+    - **Speed:** 1.5 µs more per turn with no profile: 1.4 in the system text, 0.1 in the gpt-oss guidance.
+    - **Retries:** the missing-citation retry and the adaptive retry reuse the turn's prompt, so a dropped hint stays out.
+    - **For U3a:**
+      - the same set has to reach both `build_prompt_blocks` and the policy; nothing here checks that they agree;
+      - if a chat turn reaches the engine with no policy, gpt-oss gets the whole guidance, as today. The worker resolves a policy on every chat turn.
 - **U2c. The other layouts** (S).
   - *Touches:* `_compact_system_prompt` (`core/prompt_renderers.py:178–182`) and `_build_flatten_last_user` (`:200–230`), as in §5.6.
   - *Tests:*
@@ -2304,8 +2318,10 @@ Before you stop, even in the middle of a stage:
   - U17b is done (`53b6c72`), with its As built note in §6. The lint has five codes. The units check was dropped (UV61).
   - U2a is done (`05a5f39`), with its As built note in §6. Nothing passes instructions yet.
   - U2c is done (`93f0521`), with its As built note in §6. All three layouts and gpt-oss now carry the block.
-- **Next:** U2b, on the owner's go. It is the last stage of Phase 1. Then the phase's gate, and its PR when the owner asks.
-- **Next free IDs:** U23, UD32, UV63, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - U2b is done (`e64061b`), with its As built note in §6. Soft hints are left out on governed dimensions, and nothing passes any yet.
+  - **Phase 1's stages are all done, and its gate holds:** U14 passes, and nothing changes without an active profile. CI hasn't run on this branch; it will on the PR, Windows included.
+- **Next:** Phase 1's PR, when the owner asks (UD24). After its merge, Phase 2 on a new branch, starting with its kick-off review (§12.4).
+- **Next free IDs:** U23, UD32, UV64, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2331,6 +2347,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U17b | The lint: five kinds of request, no false notice on 300 held-out texts, 26 of 67 found (UV60). The units check was dropped after two failures (UV61) | Done | `53b6c72` |
 | 2026-12-15 | U2a | The instructions block in the main system message; markers defused for all 885 special tokens of six tokenizers (UV62). No prompt changes yet | Done | `05a5f39` |
 | 2026-12-15 | U2c | The block in `short_system` and `flatten_user`; section labels in the text lose their brackets in `flatten_user`. No prompt changes yet | Done | `93f0521` |
+| 2026-12-15 | U2b | Soft hints are left out on governed dimensions, in the system text and the gpt-oss guidance; no empty system message for gpt-oss (UV63). No prompt changes yet. Phase 1's stages are all done | Done | `e64061b` |
 
 ---
 
