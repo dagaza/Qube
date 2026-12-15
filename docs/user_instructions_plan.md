@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review (UV64–UV70)
+### 3.6 Phase 2 kick-off review and build (UV64–UV71)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -337,6 +337,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV68 | **§7.3 doesn't measure what dropping every hint costs.** Someone whose profile only says "Call me Alex" would lose Qube's hints on length, format and follow-ups as well. No check looks for replies that get longer or change their structure when the profile doesn't ask for it | §7.3; same run | It is the one argument against the simplest candidate (UD31) | UD33, U7a |
 | UV69 | **gpt-oss-20b runs with a 2,048-token context on this machine,** as Qube itself sets it. The largest draft turns come to about 1,850 tokens in its layout, before the reply | `core/native_context_cap.py`, run for each model file | gpt-oss needs shorter sources and histories, and can't take part in the length runs | U7a, U7c |
 | UV70 | **The language check can't judge every reply (A7).** A first stopword version named the language of all 6 made-up answers of two sentences. Of 4 short lists and one-line answers it could name only one. On 323 English instructions of 12 words or more it was right on 305 | Scratch probe | The check needs an answer "can't tell", and language scenarios need questions that bring full sentences | U7a, A7 |
+| UV71 | **Checks that pass on our own examples still fail on real replies.** The first "not found" check passed all its made-up tests. On 78 recorded replies to searched turns (S59) it agreed with labels written beforehand on only 67 of the 76 that could be labelled. Widened on those replies, it agrees on 74, and takes 2 of 447 ordinary answers for "not found" | `2026-12-15_u7a_s59_check.py` | It repeats UV59's lesson, and is why UD35's pilot comes before any decision. Most hard-rule checks have seen no independent reply yet | U7c |
 
 ---
 
@@ -1591,6 +1592,23 @@ The entries below are starting points for the briefs.
     - **Acceptance:** the tests pass; U14 is unchanged; the suite matches the baseline.
     - **Rollback:** revert the commit.
     - **Size:** M.
+  - **As built (2026-12-15)**
+    - `tools/eval_instructions/scenarios.py`: `Scenario`, `load_scenarios()`, `load_filler()`, `TURNS` and `turn_arguments(scenario)`, which gives the arguments of `build_prompt_blocks` for that kind of turn.
+    - `tools/eval_instructions/checks.py`: `Reply(raw, final, sources, frame)`, `measure(text)`, `detect_language(text)`, the table `CHECKS` (13 on adherence, 9 on Qube's rules), and `run_checks(wanted, reply)`. Format is read from the parsed Markdown, as the app shows it. A bold line of its own counts as a heading, and "•" as a list.
+    - `tests/fixtures/instructions_eval/scenarios.json`: 68 scenarios, each with its own question. 12 of the 36 on adherence also run with Think on. It also holds the filler lines for U7b's long profiles.
+    - **Word limits** allow 10% more or less. The measured count is kept, so a stricter limit can be scored later.
+    - **Tested on replies nobody wrote for this purpose:** 447 recorded answers from S64 and S65 by nine models, half of them kept back by question:
+      - closing offers and questions: 182 of the 183 kept back agree with labels written first (99.5%);
+      - lists, tables and bold: the same as Qt's Markdown reader on all 183. Headings differ only where a bold line stands for one;
+      - language: see A7;
+      - "not found": UV71. No replies were left to test the wider version on.
+    - **Only half tested:** search claims, the sources list and the leak check raise no false alarm on the 447 ordinary answers, but no recorded reply breaks those rules. The "remember this" acknowledgement has no recorded reply at all. The pilot has to cover all four (UD35).
+    - **Tests:** `tests/test_eval_instructions_checks.py`, 271 tests. 47 deliberate mistakes are each caught. U14 is unchanged. The full suite matches the Phase 2 baseline: 7,564 tests, the same 4 failures, and no other result changed. Two small fixes to sentence counting came after that run; the stage's own tests were repeated with them.
+    - **For U7b:**
+      - a "How…" or "Why…" question after earlier turns counts as a follow-up in the app, so the runner has to call `classify_follow_up`;
+      - the app adds a skills block on scientific web turns, so the runner has to build it as the worker does;
+      - the leak check needs `Reply.frame` when a variant changes the block's wording;
+      - the grounding score needs the reranker, so it runs after the replies, not in `checks.py`.
 - **U7b. The runner** (M).
   - *Touches:*
     - `runner.py`. It builds each variant from `PromptBlocks` inside the tool (UD23).
@@ -2282,7 +2300,7 @@ This plan rests on assumptions that haven't been measured yet.
 | A4 | A deterministic detector reaches 95% precision on governed dimensions | U17 | Measure "drop every soft hint while a profile is active" in U7, or propose explicit toggles in the UI. The owner decides | **Doesn't hold** (UV58, UV59). The owner chose the fallback on 2026-12-15: UD31. *Before:* a scratch probe says it is reachable for format and follow-ups, and needs work for length (UV54). U17a measured it as UD30 says |
 | A5 | Dropping only the governed soft hints is better than dropping all of them, or none | U7 | Adopt the measured winner (the owner's decision, U8) | Open |
 | A6 | With placement A, hard rules hold against conflicting profiles ("never cite sources") | U7's conflict scenarios | Try the alternatives U7 measures. Stop and ask if a hard-rule rate drops more than 2 points | Open |
-| A7 | A stopword ratio identifies the reply's language reliably for U7's languages | U7's unit tests, on labelled made-up texts (98% or more) | Ask before adding a dev-only language-ID dependency | **Revised 2026-12-15** (UV70): it can't judge lists and very short answers, so it may answer "can't tell", and the 98% applies to the rest. U7a tests it |
+| A7 | A stopword ratio identifies the reply's language reliably for U7's languages | U7's unit tests, on labelled made-up texts (98% or more) | Ask before adding a dev-only language-ID dependency | **Revised 2026-12-15** (UV70): it can't judge lists and very short answers, so it may answer "can't tell", and the 98% applies to the rest. **Held in U7a (2026-12-15):** on 1,531 help texts from GNOME in four languages, kept back from tuning, it judged 1,462 and made no mistake. The 10 it called wrong all have English left in them |
 | A8 | gpt-oss follows Qube's instructions better in a Harmony developer message (UD21) | U7 | Keep the system message | Open (hypothesis) |
 | A9 | The requested approach block improves adherence to `@` skills without hurting hard rules | U18's measurement | Keep today's wrapper, and record the result | Open (hypothesis) |
 | A10 | Skill chips that stay after send help follow-ups more than they cause unwanted skills | U19's manual checks and the owner's review | Revert U19 (UI only), or add a setting. The owner decides | Open |
@@ -2433,9 +2451,10 @@ Before you stop, even in the middle of a stage:
 - **State (2026-12-15):**
   - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). CI passed on Windows. Nothing passes instructions to the prompts yet.
   - Branch `feat/user-instructions-phase2`, cut from `main` at `3f690cf`. There is no PR.
-  - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner. No code and no model run yet.
-- **Next:** U7a, started on the owner's go. Then U7b, U7d and U7c, each on the owner's go, and U8a to U8d after the results.
-- **Next free IDs:** U23, UD36, UV71, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner.
+  - U7a is done (`6a5edc2`), with its As built note in §6. No model run yet.
+- **Next:** U7b, the runner. Then U7d and U7c, each on the owner's go, and U8a to U8d after the results.
+- **Next free IDs:** U23, UD36, UV72, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2464,6 +2483,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U2b | Soft hints are left out on governed dimensions, in the system text and the gpt-oss guidance; no empty system message for gpt-oss (UV63). No prompt changes yet. Phase 1's stages are all done | Done | `e64061b` |
 | 2026-12-15 | — | Phase 1 merged by the owner | Done | PR #121, `3f690cf` |
 | 2026-12-15 | — | Phase 2 kick-off review (§12.4): `main` at `3f690cf`; findings UV64–UV70; UD20, UD21 and UD32–UD35 agreed by the owner; §7.3's sizes and rules revised; briefs for U7a, U7b, U7c and the new U7d; U8 split into U8a–U8d; A14 held in scratch, A7 revised | Approved | §3.6, §6 |
+| 2026-12-15 | U7a | 68 scenarios and 22 checks for the evaluation, tested on recorded replies; A7 held; finding UV71 | Done | `6a5edc2` |
 
 ---
 
