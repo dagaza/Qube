@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> ·
-  <a href="https://dagaza.github.io/Qube/">Landing page</a> ·
+  <a href="https://www.qubeapp.eu/">Website</a> ·
   <a href="https://www.qubeapp.eu">Website</a> ·
   <a href="#features">Features</a> ·
   <a href="#see-it-in-action">See it in action</a> ·
@@ -237,7 +237,7 @@ Qube uses a native **PyQt6** desktop shell — not Electron and not a browser ta
 | **Contributors** | [docs/architecture/](docs/architecture/README.md) — memory, pipeline, stack |
 | **Contributing** | [CONTRIBUTING.md](CONTRIBUTING.md) — setup, tests, PRs |
 | **Launch doc playbook** | [docs/launch_documentation_guidelines.md](docs/launch_documentation_guidelines.md) — re-run before official launch |
-| **Landing page** | [dagaza.github.io/Qube](https://dagaza.github.io/Qube/) · [setup](docs/pages.md) |
+| **Website** | [www.qubeapp.eu](https://www.qubeapp.eu/) · old GitHub Pages URL redirects there ([setup](docs/pages.md)) |
 | **Website** | [qubeapp.eu](https://www.qubeapp.eu) |
 | **Social preview** | [assets/social/qube-social-preview.png](assets/social/qube-social-preview.png) — upload in repo Settings |
 | **Release notes** | [CHANGELOG.md](CHANGELOG.md) — what changed in each version |

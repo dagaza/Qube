@@ -20,4 +20,4 @@ Links to the repo will then show the card on Twitter/X, Slack, Discord, etc.
 
 If branding or tagline changes, regenerate the image and re-upload. See [launch documentation guidelines](../docs/launch_documentation_guidelines.md) Phase 4.
 
-**Note:** The landing page at [`docs/index.html`](../docs/index.html) references this file for `og:image` when GitHub Pages is enabled (`https://dagaza.github.io/Qube/assets/social/qube-social-preview.png`).
+**Note:** GitHub Pages still publishes this file (`https://dagaza.github.io/Qube/assets/social/qube-social-preview.png`), but `docs/index.html` is now a redirect to www.qubeapp.eu, whose share images live in the website repo (`public/og/`).

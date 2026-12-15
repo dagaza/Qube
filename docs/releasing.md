@@ -33,7 +33,7 @@ CI does **not** guess the version from files on `main`. It strips the `v` prefix
    - [ ] [`docs/user/`](user/README.md) install and requirements match shipping platforms
    - [ ] In-app help corpus regenerated if settings/tools changed (checklist below)
    - [ ] GitHub **Social preview** uploaded ([`assets/social/`](../assets/social/README.md)) if image changed
-   - [ ] GitHub **Pages** landing live at `https://dagaza.github.io/Qube/` ([setup](pages.md)) if `docs/index.html` changed
+   - [ ] GitHub **Pages** redirect at `https://dagaza.github.io/Qube/` still forwards to www.qubeapp.eu ([setup](pages.md)) if `docs/index.html` changed
 3. Run focused smoke tests locally:
 
    ```powershell
