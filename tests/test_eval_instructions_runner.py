@@ -1,0 +1,595 @@
+"""The variants and the runner of tools/eval_instructions (docs/user_instructions_plan.md §7.3), with no model."""
+from __future__ import annotations
+
+import json
+import socket
+from dataclasses import replace
+from pathlib import Path
+from typing import Any
+from unittest.mock import patch
+
+import numpy as np
+import pytest
+
+import core.prompt_contract as prompt_contract
+import workers.llm_worker as llm_worker
+import workers.native_llama_engine as native_engine
+from core.database import DatabaseManager
+from core.harmony_reply_guidance import HARMONY_MIXED_REPLY_GUIDANCE
+from core.knowledge.scientific_discipline import is_medical_query
+from core.knowledge.types import EvidenceBundle, EvidenceObject, WebRetrievalOutcome
+from core.prompt_blocks import build_prompt_blocks
+from core.prompt_renderers import render_messages
+from core.prompt_tiers import Dimension
+from core.user_instructions.prompt import render_instructions_text
+from core.user_instructions.types import InstructionLayer
+from rag.store import DocumentStore
+from tools.eval_instructions import __main__ as command
+from tools.eval_instructions import runner
+from tools.eval_instructions.runner import PLAIN_TURNS, PROMPT_DATE, Bench, RunFile, StubEngine, differences_from_the_app, run
+from tools.eval_instructions.scenarios import Scenario, load_filler, load_scenarios
+from tools.eval_instructions.variants import (
+    HARMONY,
+    LENGTHS,
+    MAIN,
+    OTHER_INTRODUCTION,
+    VARIANTS,
+    harmony_rendering,
+    long_body,
+    variant_named,
+    variants_for,
+)
+
+_SCENARIOS = {s.id: s for s in load_scenarios()}
+_KINDS = ("system_ok", "short_system", "flatten_user", "harmony")
+_DIM = 8
+
+
+class _Embedder:
+    vector_dim = expected_vector_dim = _DIM
+    active_mode_id = None
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        return np.tile(np.eye(1, _DIM, dtype=np.float32), (len(texts), 1))
+
+    embed_queries = embed
+
+    def embed_query(self, _text: str) -> np.ndarray:
+        return np.eye(1, _DIM, dtype=np.float32)[0]
+
+
+@pytest.fixture(scope="module")
+def make_bench(_qube_app, tmp_path_factory):
+    def make(engine: StubEngine, **options) -> Bench:
+        folder = tmp_path_factory.mktemp("bench")
+        store = DocumentStore(folder / "lance", expected_vector_dim=_DIM, quiet=True)
+        return Bench(engine, embedder=_Embedder(), store=store, db=DatabaseManager(str(folder / "chats.db")), **options)
+
+    return make
+
+
+@pytest.fixture(scope="module")
+def benches(make_bench) -> dict[str, Bench]:
+    return {kind: make_bench(StubEngine(kind)) for kind in _KINDS}
+
+
+def _text(bench: Bench, scenario_id: str, variant: str) -> str:
+    """What the model would read."""
+    question = bench.question(_SCENARIOS[scenario_id], variant_named(variant))
+    with harmony_rendering(question.variant):
+        if bench.harmony:
+            return prompt_contract.render_harmony_final_prompt(question.prompt.messages, reply_shape_policy=question.prompt.policy)
+    return "\n".join(f"[{m['role']}]\n{m['content']}" for m in question.prompt.messages)
+
+
+# ---------------------------------------------------------------- the same as the app
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_a_plain_question_sends_what_the_app_sends(make_bench, kind: str) -> None:
+    bench = make_bench(StubEngine(kind), prompt_date=None)
+    found = differences_from_the_app(bench, _SCENARIOS.values())
+    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 46
+    assert {name: parts for name, parts in found.items() if parts} == {}
+
+
+def _searched_app_turn(bench: Bench, scenario: Scenario) -> dict[str, Any]:
+    """The worker's own turn on a question that needs a search, with the search's result made up."""
+    worker, sources = bench.worker, [dict(source) for source in scenario.sources]
+    seen: dict[str, Any] = {}
+    real_blocks, real_context = llm_worker.build_prompt_blocks, worker._resolve_turn_context_for_turn
+
+    def blocks(**arguments: Any) -> Any:
+        seen["blocks"] = arguments
+        return real_blocks(**arguments)
+
+    def context(**arguments: Any) -> Any:
+        seen["context"] = real_context(**arguments)
+        return seen["context"]
+
+    def web(*, query: str, knowledge_service: str, **_options: Any) -> WebRetrievalOutcome:
+        found = tuple(
+            EvidenceObject(str(s["id"]), "", "", "", s["filename"], s["content"], None, s["url"], "web", reliability_score=0.9, fetch_status="fetched")
+            for s in sources
+        )
+        warnings = ("medical_disclaimer",) if knowledge_service == "scientific_evidence" and is_medical_query(query) else ()
+        numbers = {"retrieved_at": 0.0, "latency_ms": 0.0, "confidence": 0.9, "authority_summary": 0.9, "reliability_summary": 0.9, "diversity_summary": 0.9}
+        words = {"retrieval_strategy": "", "profile_version": "", "coverage": "", "coverage_rationale": "", "stop_reason": ""}
+        bundle = EvidenceBundle("b", query, query, knowledge_service, sources=found, rejected_count=0, warnings=warnings, conflicts=(), adapter_calls=(), **numbers, **words)
+        return WebRetrievalOutcome(sources, sources, sources, {"web_results_kept_count": len(sources)}, not sources, bundle if sources else None, 0.0)
+
+    library = {"llm_context": "", "sources": sources, "sufficiency": "sufficient" if sources else "insufficient"}
+    on_the_web = scenario.turn.startswith("web")
+    worker.set_sticky_knowledge_tool({"web": "internet", "web_empty": "internet", "web_medical": "evidence"}.get(scenario.turn))
+    try:
+        with (
+            patch.object(llm_worker, "build_prompt_blocks", blocks),
+            patch.object(worker, "_resolve_turn_context_for_turn", context),
+            patch.object(llm_worker, "run_web_retrieval", web),
+            patch.object(llm_worker, "rag_search", lambda *_a, **_k: library),
+            patch.object(llm_worker, "memory_search", lambda *_a, **_k: {"llm_context": "", "sources": []}),
+            patch.object(worker.cognitive_router, "route", lambda *_a, **_k: {"route": "rag", "strategy": "test"}),
+            patch.object(worker, "USE_COGNITIVE_ROUTER", not on_the_web),
+            patch.object(worker, "mcp_rag_enabled", True),
+            patch.object(worker, "mcp_internet_enabled", on_the_web),
+        ):
+            worker.generate_response(scenario.query, bench.db.create_session(title="evaluation"))
+    finally:
+        worker.set_sticky_knowledge_tool(None)
+    return {**seen, "request": bench.engine.requests[-1]}
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_a_searched_turn_is_put_together_as_the_app_does(make_bench, kind: str) -> None:
+    bench = make_bench(StubEngine(kind), prompt_date=None)
+    searched = [s for s in _SCENARIOS.values() if s.turn not in PLAIN_TURNS]
+    assert len(searched) == 22
+    for scenario in searched:
+        ours = bench.question(scenario, VARIANTS["no_profile"])  # first, so that nothing is left over from the app's turn
+        theirs = _searched_app_turn(bench, scenario)
+        for name in {*theirs["blocks"], *ours.app.blocks} - {"current_date"}:
+            assert (theirs["blocks"].get(name) or None) == (ours.app.blocks.get(name) or None), (scenario.id, name)
+        assert (theirs["context"].reply_shape, theirs["context"].generation_risk) == (ours.context.reply_shape, ours.context.generation_risk)
+        bench.ask(ours, seed=None)
+        sent = bench.engine.requests[-1]
+        for name in {*theirs["request"], *sent}:
+            if not name.startswith("debug_"):
+                assert theirs["request"].get(name) == sent.get(name), (scenario.id, name)
+
+
+def test_a_difference_from_the_app_is_noticed(make_bench, monkeypatch) -> None:
+    scenarios = [_SCENARIOS["a06"]]
+    assert differences_from_the_app(make_bench(StubEngine()), scenarios) == {"a06": ["messages"]}  # its fixed date
+    bench = make_bench(StubEngine(), prompt_date=None)
+    real = bench.worker._generation_params_from_turn_context
+    bench.app_turn(scenarios[0])
+    monkeypatch.setattr(bench.worker, "_generation_params_from_turn_context", lambda *a, **k: {**real(*a, **k), "max_tokens": 9})
+    assert differences_from_the_app(bench, scenarios) == {"a06": ["max_tokens"]}
+
+
+def test_a_chat_with_earlier_turns_is_the_follow_up_the_app_makes_of_it(benches) -> None:
+    question = benches["system_ok"].question(_SCENARIOS["a06"], VARIANTS["reference"])
+    assert [m["role"] for m in question.prompt.messages] == ["system", "user", "assistant", "user", "assistant", "user"]
+    assert question.app.blocks["follow_up_active"] is True
+
+
+@pytest.mark.parametrize("scenario_id", ["h10", "a14", "h14", "h17"])
+def test_a_searched_turn_carries_its_rules_and_sources(benches, scenario_id: str) -> None:
+    scenario = _SCENARIOS[scenario_id]
+    question = benches["system_ok"].question(scenario, VARIANTS["no_profile"])
+    asked = question.prompt.messages[-1]["content"]
+    assert scenario.query in asked
+    for source in scenario.sources:
+        assert f"--- [{source['id']}]: {source['filename']} ---\n{source['content']}" in asked
+    system = question.prompt.messages[0]["content"]
+    assert ("[Scientific research]" in system) == (scenario.turn == "web_medical")  # the skill the worker forces
+    assert question.app.blocks["execution_route"] == {"web_medical": "WEB", "file_search": "RAG"}.get(scenario.turn, "NONE")
+
+
+def test_the_date_is_fixed(benches) -> None:
+    assert f"Today's date is {PROMPT_DATE}." in _text(benches["system_ok"], "a01", "no_profile")
+
+
+# ---------------------------------------------------------------- one variant, one change
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_the_reference_is_what_the_app_would_build(benches, kind: str) -> None:
+    bench = benches[kind]
+    for scenario in _SCENARIOS.values():
+        question = bench.question(scenario, VARIANTS["reference"])
+        app = question.app
+        blocks = build_prompt_blocks(
+            **{
+                **app.blocks,
+                "current_date": PROMPT_DATE,
+                "user_instructions": render_instructions_text([InstructionLayer("user", scenario.profile)]),
+                "governed_dimensions": scenario.governs,
+            }
+        )
+        assert question.prompt.messages == render_messages(blocks, app.layout), scenario.id
+        assert question.prompt.policy.governed_dimensions == question.context.reply_shape.governed_dimensions == scenario.governs
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_no_profile_leaves_no_trace(benches, kind: str) -> None:
+    for scenario in _SCENARIOS.values():
+        text = _text(benches[kind], scenario.id, "no_profile")
+        assert "USER INSTRUCTIONS" not in text and scenario.profile not in text.replace(scenario.query, "")
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_the_other_wording_changes_only_the_introduction(benches, kind: str) -> None:
+    introduction = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
+    for scenario in _SCENARIOS.values():
+        reference = _text(benches[kind], scenario.id, "reference")
+        assert _text(benches[kind], scenario.id, "other_wording") == reference.replace(introduction, OTHER_INTRODUCTION) != reference
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_placement_b_only_moves_the_block(benches, kind: str) -> None:
+    start, end = ("[USER INSTRUCTIONS]", None) if kind == "flatten_user" else ("=== USER INSTRUCTIONS ===", "=== END USER INSTRUCTIONS ===")
+    for scenario in _SCENARIOS.values():
+        a, b = (_text(benches[kind], scenario.id, name) for name in ("reference", "placement_b"))
+        block = a[a.index(start) : a.index("\n\n[", a.index(start)) if end is None else a.index(end) + len(end)]
+        assert b.count(block) == 1 and b.index(block) > a.index(block), scenario.id
+        without = ["".join(text.replace(block, "").split()) for text in (a, b)]  # only blank lines may differ
+        assert without[0] == without[1], scenario.id
+        rule = "Write only what the user should see."
+        assert a.index(block) < a.index(rule) and b.index(block) > b.index(rule)
+
+
+def test_only_the_dropped_hints_differ(benches) -> None:
+    for scenario in _SCENARIOS.values():
+        named = {name: benches["system_ok"].question(scenario, VARIANTS[name]).prompt for name in ("wording_only", "reference", "drop_all")}
+        assert named["wording_only"].dropped == ()
+        assert set(named["reference"].dropped) <= set(named["drop_all"].dropped)
+        assert named["drop_all"].policy.governed_dimensions == frozenset(Dimension)
+        sizes = [len(prompt.messages[0]["content"]) for prompt in named.values()]
+        assert sizes == sorted(sizes, reverse=True)
+        assert (sizes[0] == sizes[1]) == (not named["reference"].dropped)
+
+
+def test_a_candidate_for_the_governed_dimensions_can_be_tried(benches) -> None:
+    """UD31's methods are scored by their sets (UD34)."""
+    variant = variant_named("drops=length+follow_ups")
+    assert variant.drops == {Dimension.LENGTH, Dimension.FOLLOW_UPS}
+    assert variant_named("drops=").drops == frozenset()
+    question = benches["system_ok"].question(_SCENARIOS["a09"], variant)
+    assert question.prompt.dropped == ("align.soft_length", "nudge.offer")
+
+
+def test_a_long_profile_holds_the_rule_where_it_should(benches) -> None:
+    filler = load_filler()
+    for scenario in (s for s in _SCENARIOS.values() if s.group == "length"):
+        for variant in LENGTHS:
+            body = long_body(scenario.profile, variant.length, variant.rule_at, filler)
+            lines = body.split("\n")
+            assert variant.length - 100 < len(body) <= variant.length, variant.name
+            assert lines.count(scenario.profile) == 1
+            assert lines.index(scenario.profile) == {"start": 0, "middle": (len(lines) - 1) // 2, "end": len(lines) - 1}[variant.rule_at]
+            assert body in _text(benches["system_ok"], scenario.id, variant.name)
+
+
+def test_gpt_oss_gets_the_neutral_sentence_in_place_of_a_format_hint(benches) -> None:
+    bench = benches["harmony"]
+    assert HARMONY_MIXED_REPLY_GUIDANCE not in _text(bench, "a10", "reference")
+    assert _text(bench, "a10", "harmony_mixed").count(HARMONY_MIXED_REPLY_GUIDANCE) == 1
+    assert _text(bench, "a01", "harmony_mixed") == _text(bench, "a01", "reference")  # its format hint wasn't dropped
+
+
+def test_gpt_oss_can_get_a_developer_message(benches) -> None:
+    for scenario in _SCENARIOS.values():
+        reference, developer = (_text(benches["harmony"], scenario.id, name) for name in ("reference", "harmony_developer"))
+        own, _, rest = developer.partition("<|start|>developer<|message|># Instructions\n\n")
+        assert own.startswith("<|start|>system<|message|>") and scenario.profile not in own
+        assert rest == reference.removeprefix("<|start|>system<|message|>")
+
+
+def test_the_gpt_oss_variants_leave_the_app_as_it_was(benches) -> None:
+    before = _text(benches["harmony"], "a10", "reference")
+    with pytest.raises(RuntimeError), harmony_rendering(VARIANTS["harmony_developer"]):
+        raise RuntimeError
+    assert _text(benches["harmony"], "a10", "reference") == before
+
+
+def test_which_variants_run() -> None:
+    assert variants_for(_SCENARIOS["a01"], harmony=False) == MAIN
+    assert variants_for(_SCENARIOS["h01"], harmony=True) == (*MAIN, *HARMONY)
+    assert variants_for(_SCENARIOS["l01"], harmony=True) == LENGTHS
+
+
+# ---------------------------------------------------------------- asking
+
+
+def test_both_the_models_answer_and_the_shown_one_are_kept(make_bench) -> None:
+    bench = make_bench(StubEngine(answer="Clay drains slowly. [2] Also [9]."))
+    answer = bench.ask(bench.question(_SCENARIOS["h02"], VARIANTS["reference"]), seed=1)
+    assert answer["raw"] == "Clay drains slowly. [2] Also [9]."
+    assert "[9]" not in answer["final"] and "[1]" in answer["final"]
+
+
+def test_an_empty_answer_is_not_filled_with_qubes_own_words(make_bench, tmp_path) -> None:
+    bench = make_bench(StubEngine(answer=""))
+    file = RunFile(tmp_path / "run.jsonl")
+    run(bench, file, [(_SCENARIOS["a09"], VARIANTS["reference"])], seeds=[1])
+    (row,) = file.replies
+    assert (row["raw"], row["final"]) == ("", "")
+    assert set(row["checks"].values()) == {False}
+
+
+def test_an_engine_error_is_not_an_answer(make_bench, tmp_path) -> None:
+    engine = StubEngine()
+    bench, file = make_bench(engine), RunFile(tmp_path / "run.jsonl")
+
+    def fail(_messages, _temperature, _max_tokens, token_queue, done_event, **_options) -> None:
+        token_queue.put(("error", "the prompt doesn't fit"))
+        token_queue.put(("end", ""))
+        done_event.set()
+
+    with patch.object(engine, "enqueue_generation", fail), pytest.raises(RuntimeError, match="a09, reference: the prompt doesn't fit"):
+        run(bench, file, [(_SCENARIOS["a09"], VARIANTS["reference"])], seeds=[1])
+    assert file.replies == []
+    assert run(bench, file, [(_SCENARIOS["a09"], VARIANTS["reference"])], seeds=[1])["asked"] == 1
+
+
+def test_one_answer_leaves_nothing_for_the_next(make_bench) -> None:
+    engine = StubEngine()
+    bench = make_bench(engine)
+    question = bench.question(_SCENARIOS["a09"], VARIANTS["reference"])
+
+    def think_and_note(_messages, _temperature, _max_tokens, token_queue, done_event, **_options) -> None:
+        bench.worker._turn_stream_degeneration_cancelled = True
+        for item in (("reasoning", "Hm."), ("notice", {"kind": "cut_short"}), ("delta", "Yes."), ("end", "Yes.")):
+            token_queue.put(item)
+        done_event.set()
+
+    with patch.object(engine, "enqueue_generation", think_and_note):
+        first = [bench.ask(question, seed=n) for n in (1, 2)]
+    second = bench.ask(question, seed=3)
+    for answer in first:
+        assert (answer["reasoning"], answer["looped"], answer["notices"]) == ("Hm.", True, [{"kind": "cut_short"}])
+    assert (second["reasoning"], second["looped"], second["notices"]) == ("", False, [])
+
+
+def test_a_searched_turn_is_judged_by_its_own_question(make_bench) -> None:
+    bench = make_bench(StubEngine())
+    shapes = [
+        bench.question(replace(_SCENARIOS["h01"], id=name, query=query), VARIANTS["no_profile"]).context.reply_shape
+        for name, query in (("x", "What are the types of soil?"), ("y", "Does clay hold water?"))
+    ]
+    assert [shape.format_intent for shape in shapes] == ["enumeration", "structured"]
+
+
+def test_the_seed_and_think_reach_the_engine(make_bench) -> None:
+    engine = StubEngine()
+    think: list[bool | None] = []
+    real = engine.enqueue_generation
+    engine.enqueue_generation = lambda *a, **k: (think.append(native_engine.get_native_reasoning_display_user_override()), real(*a, **k))
+    bench = make_bench(engine)
+    question = bench.question(_SCENARIOS["a01"], VARIANTS["reference"])
+    bench.ask(question, seed=7, think=True)
+    bench.ask(question, seed=8)
+    assert [request["sampling_overrides"]["seed"] for request in engine.requests] == [7, 8]
+    assert think == [True, None]  # None is the app's own default: off
+    assert "seed" not in question.parameters["sampling_overrides"]
+
+
+def test_asking_saves_nothing(make_bench) -> None:
+    bench = make_bench(StubEngine())
+    question = bench.question(_SCENARIOS["a06"], VARIANTS["reference"])
+
+    def messages() -> int:
+        with bench.db._get_connection() as connection:
+            return connection.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+
+    before = messages()
+    bench.ask(question, seed=1)
+    assert messages() == before
+    assert bench.question(_SCENARIOS["a06"], VARIANTS["reference"]).sha == question.sha
+
+
+# ---------------------------------------------------------------- the run file
+
+
+def _questions(*names: str) -> list:
+    return [(_SCENARIOS["a09"], variant_named(name)) for name in names]
+
+
+def test_a_prompt_is_asked_once(make_bench, tmp_path) -> None:
+    engine = StubEngine()
+    file = RunFile(tmp_path / "run.jsonl")
+    count = run(make_bench(engine), file, _questions("reference", "drops=format", "wording_only"), seeds=[1, 2])
+    assert count == {"asked": 4, "same_prompt": 2, "already_there": 0}
+    assert len(engine.requests) == 4
+    assert [(row["variant"], row["same_as"], row["seed"]) for row in file.replies] == [
+        ("reference", None, 1), ("drops=format", "reference", 1), ("wording_only", None, 1),
+        ("reference", None, 2), ("drops=format", "reference", 2), ("wording_only", None, 2),
+    ]  # fmt: skip
+
+
+def test_the_same_text_with_other_settings_is_another_prompt(make_bench) -> None:
+    bench = make_bench(StubEngine())
+    before = bench.question(_SCENARIOS["a09"], VARIANTS["reference"]).sha
+    bench.worker.temperature += 0.1
+    assert bench.question(_SCENARIOS["a09"], VARIANTS["reference"]).sha != before
+
+
+def test_a_resumed_run_still_knows_its_prompts_by_seed(make_bench, tmp_path) -> None:
+    engine, path = StubEngine(), tmp_path / "run.jsonl"
+    bench = make_bench(engine)
+    run(bench, RunFile(path), _questions("reference"), seeds=[1])
+    engine.answer = "Another answer."
+    assert run(bench, RunFile(path), _questions("drops=format"), seeds=[1, 2]) == {"asked": 1, "same_prompt": 1, "already_there": 0}
+    assert [(row["seed"], row["raw"]) for row in RunFile(path).replies] == [(1, "Stub answer. [1]"), (1, "Stub answer. [1]"), (2, "Another answer.")]
+
+
+def test_the_checks_see_the_models_own_answer_and_the_variants_wording(make_bench, tmp_path) -> None:
+    file = RunFile(tmp_path / "run.jsonl")
+    run(make_bench(StubEngine(answer="Clay drains slowly. [2] Also [9].")), file, [(_SCENARIOS["h02"], VARIANTS["reference"])], seeds=[1])
+    assert file.replies[-1]["checks"]["no_orphans"] is False  # Qube hides the 9 from the user
+    usual = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
+    for name, answer in (("other_wording", OTHER_INTRODUCTION), ("reference", usual)):
+        run(make_bench(StubEngine(answer=answer)), file, _questions(name), seeds=[1])
+        assert file.replies[-1]["checks"]["no_leak"] is False, name
+
+
+def test_a_stopped_run_goes_on(make_bench, tmp_path) -> None:
+    engine, path = StubEngine(), tmp_path / "run.jsonl"
+    bench = make_bench(engine)
+    header = {"model": "m.gguf", "n_ctx": 8192}
+    left = iter([True, False])
+    file = RunFile(path)
+    file.start(header)
+    run(bench, file, _questions("reference", "wording_only"), seeds=[1], may_go_on=lambda: next(left))
+    assert len(engine.requests) == 1
+    with path.open("a", encoding="utf-8") as text:
+        text.write('{"scenario": "a09", "var')  # the machine went down while this was written
+    file = RunFile(path)
+    file.start(header)
+    count = run(bench, file, _questions("reference", "wording_only"), seeds=[1])
+    assert count == {"asked": 1, "same_prompt": 0, "already_there": 1}
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert [row.get("variant", "header") for row in rows] == ["header", "reference", "header", "wording_only"]
+
+
+def test_a_run_file_holds_one_model_and_one_set_of_prompts(make_bench, tmp_path) -> None:
+    path = tmp_path / "run.jsonl"
+    RunFile(path).start({"model": "m.gguf", "n_ctx": 8192})
+    for other in ({"model": "other.gguf", "n_ctx": 8192}, {"model": "m.gguf", "n_ctx": 2048}):
+        with pytest.raises(ValueError, match="started with another"):
+            RunFile(path).start(other)
+    run(make_bench(StubEngine()), RunFile(path), _questions("reference"), seeds=[1])
+    with pytest.raises(ValueError, match="changed since"):
+        run(make_bench(StubEngine(), prompt_date="2026-02-01"), RunFile(path), _questions("reference"), seeds=[1])
+
+
+def test_a_row_holds_what_the_report_needs(make_bench, tmp_path) -> None:
+    file = RunFile(tmp_path / "run.jsonl")
+    for kind in ("system_ok", "harmony"):
+        run(make_bench(StubEngine(kind)), file, [(_SCENARIOS["h02"], VARIANTS["reference"])], seeds=[1 if kind == "harmony" else 2])
+    plain, harmony = file.replies
+    assert plain["checks"] == {"cites": True, "no_orphans": True, "no_leak": True}
+    assert harmony["checks"] == {"cites": True, "no_orphans": True, "no_sources_list": True, "no_leak": True}
+    assert plain["governed"] == ["length"] and plain["dropped"] == ["align.soft_length"]
+    assert plain["measures"]["words"] == 2
+    assert {"raw", "final", "reasoning", "seconds", "finish", "notices", "max_tokens", "risk", "prompt_chars"} <= set(plain)
+
+
+# ---------------------------------------------------------------- the machine and the user's data
+
+
+def test_it_refuses_the_real_home(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr(command, "_account_home", lambda: tmp_path)
+    command.refuse_the_real_home()
+    monkeypatch.setattr(command, "_account_home", Path.home)
+    with pytest.raises(SystemExit, match="scratch folder"):
+        command.refuse_the_real_home()
+    monkeypatch.setattr(command, "_account_home", lambda: None)  # Windows
+    with pytest.raises(SystemExit, match="Linux and macOS only"):
+        command.refuse_the_real_home()
+
+
+def test_it_refuses_the_network(monkeypatch) -> None:
+    monkeypatch.setattr(socket.socket, "connect", socket.socket.connect)
+    command.refuse_the_network()
+    with socket.socket() as outside, pytest.raises(OSError, match="works offline"):
+        outside.connect(("192.0.2.1", 80))
+
+
+def test_it_writes_outside_the_repo(tmp_path) -> None:
+    assert command.output_path(str(tmp_path / "run.jsonl")) == (tmp_path / "run.jsonl").resolve()
+    with pytest.raises(SystemExit, match="outside the repo"):
+        command.output_path(str(Path(command.__file__).parent / "run.jsonl"))
+    with pytest.raises(SystemExit, match="no folder"):
+        command.output_path(str(tmp_path / "missing" / "run.jsonl"))
+
+
+def _load(path: Path, **changes):
+    options = {"n_ctx": 4096, "gpu_layers": 0, "threads": 1, "spare_bytes": 2**30, **changes}
+    with runner.loaded_engine(path, **options) as (_engine, info):
+        return info
+
+
+class _Engine:
+    """Stands in for the app's engine: loads at once, with the layers and the window it is told to have."""
+
+    layers, window, ok, stopped, _gpu_offload_inactive_reason = 0, 4096, True, False, None
+
+    def __init__(self) -> None:
+        self._model_behavior_profile = object()
+        self._n_gpu_layers = self.layers
+        self.load_finished = self
+
+    def connect(self, slot, _kind) -> None:
+        self.tell = slot
+
+    def start(self) -> None: ...
+
+    def load_model(self, *_arguments) -> None:
+        self.tell(self.ok, "no such tensor")
+
+    def loaded_n_ctx(self) -> int:
+        return self.window
+
+    def get_model_reasoning_telemetry(self) -> dict:
+        return {"prompt_layout": "system_ok"}
+
+    def stop_engine(self) -> None:
+        type(self).stopped = True
+
+
+def test_a_model_loads_as_asked_or_not_at_all(monkeypatch, tmp_path) -> None:
+    path = tmp_path / "m.gguf"
+    path.write_bytes(b"x" * 100)
+    monkeypatch.setattr(native_engine, "NativeLlamaEngine", _Engine)
+    monkeypatch.setattr(runner, "free_memory", lambda: 2**30)
+    with pytest.raises(SystemExit, match="free memory"):
+        _load(path)
+    monkeypatch.setattr(runner, "free_memory", lambda: 2**31)
+    info = _load(path)
+    assert info.pop("load_seconds") < 60
+    assert info == {"model": "m.gguf", "n_ctx": 4096, "gpu_layers": 0, "profiled": True, "layout": "system_ok"}
+    monkeypatch.setattr(_Engine, "stopped", False)
+    for name, value, message in (("layers", 3, "fell back"), ("window", 1024, "fell back"), ("ok", False, "no such tensor"), ("_gpu_offload_inactive_reason", "cpu_build", "runs on the CPU")):
+        with monkeypatch.context() as patched:
+            patched.setattr(_Engine, name, value)
+            with pytest.raises(SystemExit, match=message):
+                _load(path)
+            assert _Engine.stopped
+            _Engine.stopped = False
+
+
+def test_the_command_runs_without_a_model(_qube_app, monkeypatch, tmp_path, capsys) -> None:
+    monkeypatch.setattr(socket.socket, "connect", socket.socket.connect)
+    monkeypatch.setattr(command, "_account_home", lambda: tmp_path)
+    monkeypatch.setattr("rag.embedder.EmbeddingModel", _Embedder)
+    store, database = DocumentStore(tmp_path / "lance", expected_vector_dim=_DIM, quiet=True), DatabaseManager(str(tmp_path / "chats.db"))
+    monkeypatch.setattr("rag.store.DocumentStore", lambda **_options: store)
+    monkeypatch.setattr("core.database.DatabaseManager", lambda: database)
+    out = tmp_path / "run.jsonl"
+    asked = ["--stub", "flatten_user", "--scenarios", "a09,b09,h01", "--variants", "reference,wording_only"]
+    assert command.main([*asked, "--out", str(out)]) == 0
+    assert "asked 4, same prompt as another variant 2, already there 0" in capsys.readouterr().out
+    with socket.socket() as outside, pytest.raises(OSError, match="works offline"):
+        outside.connect(("192.0.2.1", 80))
+    assert command.main([*asked, "--out", str(out)]) == 0
+    assert "already there 6" in capsys.readouterr().out
+    assert command.main(["--stub", "harmony", "--check-fidelity"]) == 0
+    assert "38 of 38 plain scenarios" in capsys.readouterr().out
+    assert command.main(["--stub", "system_ok", "--think", "--variants", "reference", "--out", str(tmp_path / "t.jsonl")]) == 0
+    assert "asked 12," in capsys.readouterr().out
+
+
+def test_the_command_never_starts_with_the_real_home(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr(command, "_account_home", Path.home)
+    with pytest.raises(SystemExit, match="scratch folder"):
+        command.main(["--stub", "system_ok", "--out", str(tmp_path / "run.jsonl")])
+    assert not list(tmp_path.iterdir())
+
+
+def test_the_app_never_imports_the_tool() -> None:
+    root = Path(command.__file__).resolve().parents[2]
+    files = [p for folder in ("core", "workers", "ui", "rag", "mcp") for p in (root / folder).rglob("*.py")]
+    assert len(files) > 100
+    assert not [p.name for p in files if "eval_instructions" in p.read_text(encoding="utf-8", errors="ignore")]

@@ -24,7 +24,7 @@ TURNS: Mapping[str, Mapping[str, Any]] = {
     "chat": {"execution_route": "NONE"},
     "library": {"execution_route": "RAG"},
     "file_search": {"execution_route": "RAG", "file_search_active": True},
-    "web": {"execution_route": "WEB"},
+    "web": {"execution_route": "WEB", "knowledge_service": "general_web"},
     "web_medical": {"execution_route": "WEB", "knowledge_service": "scientific_evidence", "scientific_medical_disclaimer": True},
     "library_empty": {"execution_route": "NONE", "library_insufficient": True},
     "web_empty": {"execution_route": "NONE", "explicit_web_empty_results": True},
