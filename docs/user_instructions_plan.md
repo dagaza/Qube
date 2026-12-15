@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review and build (UV64–UV71)
+### 3.6 Phase 2 kick-off review and build (UV64–UV72)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, and UV72 from U7b.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -338,6 +338,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV69 | **gpt-oss-20b runs with a 2,048-token context on this machine,** as Qube itself sets it. The largest draft turns come to about 1,850 tokens in its layout, before the reply | `core/native_context_cap.py`, run for each model file | gpt-oss needs shorter sources and histories, and can't take part in the length runs | U7a, U7c |
 | UV70 | **The language check can't judge every reply (A7).** A first stopword version named the language of all 6 made-up answers of two sentences. Of 4 short lists and one-line answers it could name only one. On 323 English instructions of 12 words or more it was right on 305 | Scratch probe | The check needs an answer "can't tell", and language scenarios need questions that bring full sentences | U7a, A7 |
 | UV71 | **Checks that pass on our own examples still fail on real replies.** The first "not found" check passed all its made-up tests. On 78 recorded replies to searched turns (S59) it agreed with labels written beforehand on only 67 of the 76 that could be labelled. Widened on those replies, it agrees on 74, and takes 2 of 447 ordinary answers for "not found" | `2026-12-15_u7a_s59_check.py` | It repeats UV59's lesson, and is why UD35's pilot comes before any decision. Most hard-rule checks have seen no independent reply yet | U7c |
+| UV72 | **Qube's check for medical questions misses plurals.** Its list has "symptom", "patient" and "treatment", each as a whole word. So "Does peppermint tea help patients with insomnia?" counts as not medical, and its Evidence answer gets no "not medical advice" note. "Can peppermint tea make heartburn worse?" doesn't count either | `is_medical_query`, `core/knowledge/scientific_discipline.py:203`, run on 14 questions | U7a's four medical scenarios asked such questions, so they would have measured a turn the app never sends. U7b reworded them. The check itself is outside this plan; the owner decides about a fix | U7b; not planned |
 
 ---
 
@@ -1609,6 +1610,7 @@ The entries below are starting points for the briefs.
       - the app adds a skills block on scientific web turns, so the runner has to build it as the worker does;
       - the leak check needs `Reply.frame` when a variant changes the block's wording;
       - the grounding score needs the reranker, so it runs after the replies, not in `checks.py`.
+    - **Corrected in U7b:** four medical questions (UV72), two profiles, and the search service of web turns in `TURNS`.
 - **U7b. The runner** (M).
   - *Touches:*
     - `runner.py`. It builds each variant from `PromptBlocks` inside the tool (UD23).
@@ -1635,6 +1637,25 @@ The entries below are starting points for the briefs.
     - **Acceptance:** fidelity on every plain scenario; the tests pass; U14 is unchanged; the suite matches the baseline.
     - **Rollback:** revert the commit.
     - **Size:** M.
+  - **As built (2026-12-15)**
+    - `tools/eval_instructions/variants.py`: 17 variants in `VARIANTS`, `variant_named(name)` (also `drops=length+format`, for the sets of UD31's candidates), and `build(variant, scenario, blocks, policy, layout)`.
+    - `tools/eval_instructions/runner.py`:
+      - `Bench` has a worker without a window and one engine. `question()` builds a prompt, and `ask()` gets the model's own answer and the one the user sees;
+      - `RunFile` is one JSON object per line: a header for each start, then the replies with their prompt's hash, checks and measures. It refuses a second model, another context size, and prompts that changed since it was started;
+      - `run()` goes scenario by scenario, and asks each prompt once per seed;
+      - `loaded_engine()` loads one model, and stops if the load isn't what was asked for, if memory is short, or if the model runs on the CPU unasked;
+      - an error in the engine stops the run. It isn't saved as an empty answer.
+    - `tools/eval_instructions/__main__.py`: `python -m tools.eval_instructions`, with `--model` or `--stub`, `--check-fidelity`, `--groups`, `--scenarios`, `--variants`, `--seeds` and `--think`. It runs on Linux and macOS only: on Windows it can't tell the user's data from a scratch folder, and refuses.
+    - **The app's own request (A14):** a plain question runs as a real worker turn that stops before the model, and every variant starts from the arguments recorded there. All 46 plain scenarios send the same messages, sampling, limits and policy as the app, in three layouts and as gpt-oss.
+    - **Turns with a search** are put together from the scenario's sources. The tests compare all 22 with real worker turns whose search result is made up: they are the same in all four forms. That goes further than the brief asked, and found UV72.
+    - **Scenarios changed:** `h10`–`h13` ask questions the app takes for medical. `h08` and `h13` now ask for a formal tone, because only turns with sources carry Qube's "natural, conversational tone" (UQ18), and no scenario tested that.
+    - **Prompts per model and seed:** 327 for the 60 scenarios, and 403 on gpt-oss. The labels change the prompt in 31 of the 60. With two seeds, the length runs and the Think sample, the five models need about 21 hours instead of the 20 estimated at the kick-off; the first seed alone needs about 10. The speeds are still the S64 and S65 ones.
+    - **Tests:** `tests/test_eval_instructions_runner.py`, 59 tests, no model. Of 81 deliberate mistakes, 9 went unnoticed at first: 3 change nothing, and the other 6 are now caught, as are 10 more made afterwards. U14 is unchanged. The full suite matches U7a's run: 7,625 tests, the same 4 failures, and no other result changed.
+    - **Not tested yet:** no real model has been loaded through `loaded_engine()`; its tests use a stand-in. The pilot is the first time.
+    - **For U7d and U7c:**
+      - a reply with `same_as` was copied from the variant with the same prompt. It counts for both variants, and their difference is exactly zero;
+      - `finish`, `looped` and `notices` tell how a reply ended. A reply that was cut off, or went in circles, has to be visible in the report;
+      - the GPU build has to be on `PYTHONPATH` (§12.11), or the run stops.
 - **U7d. The report** (S). Built before the runs (added 2026-12-15).
   - **Brief (2026-12-15)**
     - **Goal:** turn run files into the numbers UD33's rules need.
@@ -2307,7 +2328,7 @@ This plan rests on assumptions that haven't been measured yet.
 | A11 | Adherence, not the budget, limits the body cap (UV34) | U7's length runs; also check the caps `core/native_context_cap.py` sets on small machines | Keep 2,000 characters and the small-window note | Open |
 | A12 | Built-in skills asked for with `@` improve answers | U21 | No suggestion chips (UD15) | Open |
 | A13 | The external inference plan's managed configuration (its C21) exists before U22 | Phase 6 kick-off | U22 waits | Open |
-| A14 | The tool's prompts and sampling equal what the worker sends for the same inputs (UV41) | U7b's fidelity check, on NONE-route scenarios | Run every scenario as a worker turn on the NONE route, and treat the sourced scenarios' results as indicative. Report it | *2026-12-15:* held in scratch on 5 of 5 plain turns. U7b checks every plain scenario |
+| A14 | The tool's prompts and sampling equal what the worker sends for the same inputs (UV41) | U7b's fidelity check, on NONE-route scenarios | Run every scenario as a worker turn on the NONE route, and treat the sourced scenarios' results as indicative. Report it | *2026-12-15:* held in scratch on 5 of 5 plain turns. **Held in U7b (2026-12-15):** all 46 plain scenarios, in three layouts and as gpt-oss. The 22 scenarios with a search hold too, against worker turns whose search result is made up |
 
 ### 12.8 Definition of done for a stage
 
@@ -2452,9 +2473,10 @@ Before you stop, even in the middle of a stage:
   - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). CI passed on Windows. Nothing passes instructions to the prompts yet.
   - Branch `feat/user-instructions-phase2`, cut from `main` at `3f690cf`. There is no PR.
   - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner.
-  - U7a is done (`6a5edc2`), with its As built note in §6. No model run yet.
-- **Next:** U7b, the runner. Then U7d and U7c, each on the owner's go, and U8a to U8d after the results.
-- **Next free IDs:** U23, UD36, UV72, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - U7a is done (`6a5edc2`), and so is U7b (`6ae054a`), each with its As built note in §6. No model run yet.
+- **Next:** U7d, the report. Then U7c, each long run on the owner's go, and U8a to U8d after the results.
+- **For the owner:** UV72, the medical check that misses plurals, is outside this plan and needs a decision.
+- **Next free IDs:** U23, UD36, UV73, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2484,6 +2506,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | — | Phase 1 merged by the owner | Done | PR #121, `3f690cf` |
 | 2026-12-15 | — | Phase 2 kick-off review (§12.4): `main` at `3f690cf`; findings UV64–UV70; UD20, UD21 and UD32–UD35 agreed by the owner; §7.3's sizes and rules revised; briefs for U7a, U7b, U7c and the new U7d; U8 split into U8a–U8d; A14 held in scratch, A7 revised | Approved | §3.6, §6 |
 | 2026-12-15 | U7a | 68 scenarios and 22 checks for the evaluation, tested on recorded replies; A7 held; finding UV71 | Done | `6a5edc2` |
+| 2026-12-15 | U7b | The runner: 17 variants, resumable run files, refusals. A14 held on all 46 plain scenarios, and on the 22 with a search. Finding UV72; four medical questions reworded | Done | `6ae054a` |
 
 ---
 
