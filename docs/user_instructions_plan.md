@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review and build (UV64–UV72)
+### 3.6 Phase 2 kick-off review and build (UV64–UV73)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, and UV72 from U7b.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -339,6 +339,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV70 | **The language check can't judge every reply (A7).** A first stopword version named the language of all 6 made-up answers of two sentences. Of 4 short lists and one-line answers it could name only one. On 323 English instructions of 12 words or more it was right on 305 | Scratch probe | The check needs an answer "can't tell", and language scenarios need questions that bring full sentences | U7a, A7 |
 | UV71 | **Checks that pass on our own examples still fail on real replies.** The first "not found" check passed all its made-up tests. On 78 recorded replies to searched turns (S59) it agreed with labels written beforehand on only 67 of the 76 that could be labelled. Widened on those replies, it agrees on 74, and takes 2 of 447 ordinary answers for "not found" | `2026-12-15_u7a_s59_check.py` | It repeats UV59's lesson, and is why UD35's pilot comes before any decision. Most hard-rule checks have seen no independent reply yet | U7c |
 | UV72 | **Qube's check for medical questions misses plurals.** Its list has "symptom", "patient" and "treatment", each as a whole word. So "Does peppermint tea help patients with insomnia?" counts as not medical, and its Evidence answer gets no "not medical advice" note. "Can peppermint tea make heartburn worse?" doesn't count either | `is_medical_query`, `core/knowledge/scientific_discipline.py:203`, run on 14 questions | U7a's four medical scenarios asked such questions, so they would have measured a turn the app never sends. U7b reworded them. The check itself is outside this plan; the owner decides about a fix | U7b; not planned |
+| UV73 | **Counting every pair of replies claims more certainty than there is.** The same 32 questions come back for every model and seed, and UD33's simulation took each pair as separate evidence. If a variant suits some questions and not others (20 points better or worse), a variant that gains nothing on average is adopted in 9% of runs. If each question counts once, it is 3%. If all questions react alike, both ways give the same verdicts | `2026-12-15_u7d_clusters.py`, 6,000 simulated runs per case | A variant could win because of a few questions. It also means that more seeds don't make a result surer; more questions do | UD36, U7d, U7c |
 
 ---
 
@@ -377,6 +378,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD33 | 2026-12-15 | **New decision rules** (§7.3). A variant is adopted on its result over all models together, not on three separate tests of 10 points. Hard rules are judged the same way, with a limit per model that chance rarely reaches, and every new failure is read. *Why:* UV65, UV68. Simulated with 72 pairs on each of four model families: a real gain of 10 points is adopted 97% of the time, and no gain almost never. With 48 turns on each of five models, the hard-rule limits give a false alarm in 7% of runs, and notice a real drop of 5 points in 95%. If dropping every hint is truly as good as the labels, one run shows it only 78% of the time; otherwise those two variants need more seeds |
 | UD34 | 2026-12-15 | **UD31's candidates are scored outside the repo.** The detector and the small model's reading are run on the labelled texts in scratch, and their sets are looked up among the replies. Only the winner's code enters the repo, in U8. *Why:* UV67; nothing unused ships (UD23). It replaces "copied into the tool" in U7a |
 | UD35 | 2026-12-15 | **The checks are tested on real replies before they count.** In a pilot, 120 real replies are labelled by hand first, and then each check is run once. A check that agrees on less than 95% is fixed and tested on new replies, or is only reported. *Why:* The checks are patterns, like the detector that passed on our own texts and failed on others' (UV59) |
+| UD36 | 2026-12-15 | **Intervals count each question once, not each reply.** UD33's rules stay as they are; only the interval in "above zero" and "at most 5 points worse" is computed over questions. *Why:* UV73. It was chosen before any reply existed. *Cost:* a real gain of 10 points is still adopted in 94% of runs if questions react a little differently (10 points), instead of 97%. If dropping every hint is truly as good as the labels, five models show it in 81% of runs when questions react alike, but only in 37% when they differ by 10 points. Then new questions help, and not a third seed as UD33 says |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -1669,6 +1671,18 @@ The entries below are starting points for the briefs.
     - **Acceptance:** the tests pass; on simulated runs the verdicts match `2026-12-15_phase2_kickoff_rules.py`.
     - **Rollback:** revert the commit.
     - **Size:** S.
+  - **As built (2026-12-15)**
+    - `tools/eval_instructions/report.py`: `python -m tools.eval_instructions.report <run files> --out <report.md> --read <replies to read.md>`. It writes outside the repo only, and needs no model and no app.
+    - **It has:** what each run holds, with replies that were cut off or went in circles; the verdict of each rule with its reasons; a table over all models and one per model; a table per check, plain and with sources; and the Think sample.
+    - **A reply follows its profile** when it passes all its checks on adherence, and keeps Qube's rules when it passes all the others. A pair that a check can't judge is left out and counted.
+    - **Each rule waits** for the second seed, and says "not complete" while a reply is missing. After one seed it only names variants that are clearly worse (UD32).
+    - **The checks run again on the saved replies,** so a check that is corrected after the pilot counts everywhere. `--only-report` takes the checks that fail the pilot: they are shown, and decide nothing (UD35).
+    - **UD31's candidates:** `--candidates` takes the dimensions that each method found per question. The report looks the replies up, and prints the runner's options for what still has to be asked (UD34).
+    - **The ship bar** is read as: language, length and format checks together, per model. Each of the three is shown as well.
+    - **32 of the 36 questions on adherence decide.** `b09`–`b12` have no check of their own, and serve the rule about side effects. So UD33's figures, simulated with 36, come out a little lower: on four models, a gain of 10 points is adopted in 95% of runs instead of 97%, and dropping every hint is shown to be as good in 72% instead of 78%.
+    - **Checked against the kick-off's formulas** on 18,000 simulated runs (`2026-12-15_u7d_simulated.py`). On Qube's rules every verdict is the same. On the other two rules 94% to 100% are; the rest are borderline, where UD36's interval decides otherwise.
+    - **Tests:** `tests/test_eval_instructions_report.py`, 30 tests with numbers worked out by hand, and one more in the runner's tests. 79 deliberate mistakes are each caught. U14 is unchanged. The full suite matches U7b's run: 7,656 tests, the same 4 failures, and no other result changed.
+    - **Not in the report:** the grounding score. It needs the reranker, so U7c computes it in scratch from the saved replies.
 - **U7c. The runs and the report** (measurement; no code).
   - The models, scenarios and decision rules are in §7.3.
   - The output is a report per model, and options with a recommendation for:
@@ -1924,7 +1938,7 @@ Tested on the U14 matrix with a set of synthetic profiles:
 - The app's own sampling, with a fixed seed, and Think off.
 
 **Reporting:**
-- Rates with 95% Wilson intervals, and paired differences with 95% intervals, per model and over all models.
+- Rates with 95% Wilson intervals, and paired differences with 95% intervals, per model and over all models. The intervals of differences count each question once (UD36).
 - One table per model.
 
 **Checks come first** (UD35): each check has to agree with hand labels on 95% of 120 real pilot replies.
@@ -2473,10 +2487,10 @@ Before you stop, even in the middle of a stage:
   - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). CI passed on Windows. Nothing passes instructions to the prompts yet.
   - Branch `feat/user-instructions-phase2`, cut from `main` at `3f690cf`. There is no PR.
   - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner.
-  - U7a is done (`6a5edc2`), and so is U7b (`6ae054a`), each with its As built note in §6. No model run yet.
-- **Next:** U7d, the report. Then U7c, each long run on the owner's go, and U8a to U8d after the results.
+  - U7a is done (`6a5edc2`), and so are U7b (`6ae054a`) and U7d (`270f354`), each with its As built note in §6. No model run yet.
+- **Next:** U7c, starting with the pilot: 60 replies each on Gemma 4 E4B and Mistral 7B, labelled by hand. Each run needs the owner's go. Then U8a to U8d.
 - **For the owner:** UV72, the medical check that misses plurals, is outside this plan and needs a decision.
-- **Next free IDs:** U23, UD36, UV73, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD37, UV74, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2507,6 +2521,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | — | Phase 2 kick-off review (§12.4): `main` at `3f690cf`; findings UV64–UV70; UD20, UD21 and UD32–UD35 agreed by the owner; §7.3's sizes and rules revised; briefs for U7a, U7b, U7c and the new U7d; U8 split into U8a–U8d; A14 held in scratch, A7 revised | Approved | §3.6, §6 |
 | 2026-12-15 | U7a | 68 scenarios and 22 checks for the evaluation, tested on recorded replies; A7 held; finding UV71 | Done | `6a5edc2` |
 | 2026-12-15 | U7b | The runner: 17 variants, resumable run files, refusals. A14 held on all 46 plain scenarios, and on the 22 with a search. Finding UV72; four medical questions reworded | Done | `6ae054a` |
+| 2026-12-15 | U7d | The report: UD33's rules in code before any reply exists, checked on 18,000 simulated runs. Finding UV73; UD36 agreed by the owner | Done | `270f354` |
 
 ---
 
