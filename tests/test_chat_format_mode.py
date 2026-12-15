@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import unittest
 
-from core.chat_format_mode import resolve_chat_format_mode
+from core.chat_format_mode import (
+    resolve_chat_format_mode,
+    resolve_chat_format_mode_with_source,
+)
 from core.harmony_renderer import render_harmony_final_prompt
 from core.prompt_contract import resolve_prompt_contract
 
@@ -44,6 +47,68 @@ class TestResolveChatFormatMode(unittest.TestCase):
             user_query="Thoughts on the meeting yesterday",
         )
         self.assertEqual(mode, "mixed")
+
+
+class TestChatFormatSource(unittest.TestCase):
+    """What decided the mode (user instructions plan, UD25): the user's request, or Qube's guess."""
+
+    def _check(self, queries: tuple[str, ...], mode: str, source: str, route: str = "NONE") -> None:
+        for q in queries:
+            with self.subTest(route=route, query=q):
+                self.assertEqual(
+                    resolve_chat_format_mode_with_source(execution_route=route, user_query=q), (mode, source)
+                )
+                self.assertEqual(resolve_chat_format_mode(execution_route=route, user_query=q), mode)
+
+    def test_explicit_requests_for_structure(self) -> None:
+        queries = (
+            "Compare clay and loam",
+            "Give me a comparison of clay and loam",
+            "What are the steps to repot a fern?",
+            "One step to fix a squeaky door",
+            "List common garden pests",
+            "The difference between clay and loam",
+            "Pros and cons of raised beds",
+            "Walk me through repotting a fern",
+            "Instructions for repotting a fern",
+        )
+        self._check(queries, "structured", "query_explicit")
+        self._check(queries, "structured", "query_explicit", route="WEB")
+
+    def test_topic_words(self) -> None:
+        queries = (
+            "Explain photosynthesis",
+            "How to repot a fern",
+            "How do I repot a fern?",
+            "Why are leaves green?",
+            "Troubleshoot my printer",
+            "Write a short poem about rain",
+            "Tell me a joke",
+            "Describe a sunset",
+            "Summarize this chapter",
+            "A summary of this chapter",
+        )
+        self._check(queries, "structured", "query_topic")
+        self._check(queries, "structured", "query_topic", route="RAG")
+
+    def test_a_request_wins_over_a_topic_word(self) -> None:
+        self._check(
+            (
+                "Explain the difference between clay and loam",
+                "Describe the pros and cons of raised beds",
+                "Write a comparison of clay and loam",
+            ),
+            "structured",
+            "query_explicit",
+        )
+
+    def test_route_lookup_and_default(self) -> None:
+        lookup = ("What is the capital of France?",)
+        for route in ("RAG", "HYBRID", "MEMORY", "WEB", "INTERNET"):
+            self._check(lookup, "structured", "route", route=route)
+        self._check(lookup, "brief", "lookup")
+        self._check(("Thoughts on the meeting yesterday",), "mixed", "default")
+        self._check(("", "   "), "mixed", "default", route="WEB")
 
 
 class TestHarmonyBriefMode(unittest.TestCase):

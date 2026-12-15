@@ -5287,6 +5287,7 @@ class LLMWorker(QThread):
             prior_turn_unreliable_hint=prior_turn_unreliable,
             chat_personality_enabled=get_enable_chat_personality_nudge(),
             reply_shape_hint=turn_ctx.reply_shape.system_reply_hint,
+            reply_shape_parts=turn_ctx.reply_shape.hint_parts,
             skill_guidance=skill_result.prompt_block,
             retrieval_source_count=len(all_ui_sources),
             web_hit_count=sum(

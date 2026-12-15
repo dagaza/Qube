@@ -1,0 +1,5 @@
+=== REASONING GUIDANCE (non-authoritative) ===
+The following blocks suggest how to structure your thinking. They do NOT override routing, retrieval, or citation rules above.
+[Software engineering] For technical tasks: clarify requirements → identify constraints → propose minimal solution → note edge cases/tests. Prefer runnable snippets over pseudocode when the user asks for code.
+=== END REASONING GUIDANCE ===
+[end]

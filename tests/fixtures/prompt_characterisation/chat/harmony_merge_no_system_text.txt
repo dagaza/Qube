@@ -1,0 +1,3 @@
+===== harmony system text
+Structure the user-visible reply as a brief opening line, then 2–4 short sections. Put each section label on its own line (examples: Cleaning, Temperature, Social). Write complete sentences in every section and end the reply after the last section. Do not restate the question, add a sources list, or narrate your reasoning process.
+[end]

@@ -10,8 +10,13 @@ import re
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from core.chat_format_mode import ChatFormatMode, resolve_chat_format_mode
+from core.chat_format_mode import (
+    ChatFormatMode,
+    ChatFormatSource,
+    resolve_chat_format_mode_with_source,
+)
 from core.discourse_intent import FollowUpClassification, FollowUpKind
+from core.prompt_tiers import Dimension, PromptTier, TaggedPart
 
 FormatIntent = Literal[
     "brief",
@@ -80,6 +85,10 @@ class ReplyShapePolicy:
     system_reply_hint: str
     instruction_conflicts: tuple[str, ...]
     resolution_notes: tuple[str, ...]
+    # What decided ``format_intent``. An enumeration, and a compare or expand follow-up, are requests.
+    format_source: ChatFormatSource = "default"
+    # ``system_reply_hint`` as tagged parts. They join to one space and the hint.
+    hint_parts: tuple[TaggedPart, ...] = ()
 
     def trace_fields(self) -> dict[str, Any]:
         return {
@@ -103,23 +112,29 @@ def detect_enumeration_intent(user_query: str) -> bool:
     return False
 
 
-def _base_system_hint(
+def _hint_parts(
     *,
     format_intent: FormatIntent,
+    format_source: ChatFormatSource,
     prior_turn_unreliable: bool,
-) -> str:
-    parts: list[str] = []
+) -> tuple[TaggedPart, ...]:
+    parts: list[TaggedPart] = []
     if format_intent == "enumeration":
-        parts.append(_ENUMERATION_HINT)
+        parts.append(TaggedPart("reply_shape.enumeration", _ENUMERATION_HINT, PromptTier.REQUEST))
     elif format_intent == "structured":
-        parts.append(_STRUCTURED_HINT)
+        if format_source == "query_explicit":
+            parts.append(TaggedPart("reply_shape.structured_request", _STRUCTURED_HINT, PromptTier.REQUEST))
+        else:
+            parts.append(
+                TaggedPart("reply_shape.structured_default", _STRUCTURED_HINT, PromptTier.SOFT, Dimension.FORMAT)
+            )
     elif format_intent == "follow_up":
-        parts.append(_FOLLOW_UP_HINT)
+        parts.append(TaggedPart("reply_shape.follow_up", _FOLLOW_UP_HINT))
     elif format_intent == "brief":
-        parts.append(_BRIEF_HINT)
+        parts.append(TaggedPart("reply_shape.brief", _BRIEF_HINT, PromptTier.SOFT, Dimension.LENGTH))
     if prior_turn_unreliable:
-        parts.append(_UNCERTAINTY_HINT)
-    return "".join(parts).strip()
+        parts.append(TaggedPart("reply_shape.uncertainty", _UNCERTAINTY_HINT))
+    return tuple(parts)
 
 
 def resolve_reply_shape_policy(
@@ -136,7 +151,7 @@ def resolve_reply_shape_policy(
     Applies instruction-conflict resolution when brevity constraints would fight
     list/enumeration or compare intents.
     """
-    base_mode = resolve_chat_format_mode(
+    base_mode, format_source = resolve_chat_format_mode_with_source(
         execution_route=execution_route,
         user_query=user_query,
     )
@@ -148,6 +163,7 @@ def resolve_reply_shape_policy(
     format_intent: FormatIntent
     if require_list:
         format_intent = "enumeration"
+        format_source = "query_explicit"
     elif fu.active and fu.kind in (
         FollowUpKind.ANAPHORIC,
         FollowUpKind.ELLIPSIS,
@@ -156,6 +172,7 @@ def resolve_reply_shape_policy(
         format_intent = "follow_up"
     elif fu.active and fu.kind in (FollowUpKind.COMPARE, FollowUpKind.EXPAND):
         format_intent = "structured"
+        format_source = "query_explicit"
     elif base_mode == "structured":
         format_intent = "structured"
     elif base_mode == "brief":
@@ -197,8 +214,9 @@ def resolve_reply_shape_policy(
         allow_structured = True
         notes.append("forced_structured_for_enumeration")
 
-    hint = _base_system_hint(
+    hint_parts = _hint_parts(
         format_intent=format_intent,
+        format_source=format_source,
         prior_turn_unreliable=prior_turn_unreliable,
     )
 
@@ -207,7 +225,9 @@ def resolve_reply_shape_policy(
         format_intent=format_intent,
         allow_structured_output=allow_structured,
         require_list_format=require_list,
-        system_reply_hint=hint,
+        system_reply_hint="".join(part.text for part in hint_parts).strip(),
         instruction_conflicts=tuple(conflicts),
         resolution_notes=tuple(notes),
+        format_source=format_source,
+        hint_parts=hint_parts,
     )

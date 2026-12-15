@@ -1,0 +1,30 @@
+===== system_ok
+[system]
+The user has just asked you to remember a fact for future reference. Acknowledge briefly — one short sentence — that you've made a note of it, and optionally paraphrase the fact naturally. Do NOT use bracket tokens like [1], [2], or [W]. Do NOT cite sources. Do NOT say you cannot remember things; durable facts are persisted automatically for future turns. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+Remember this.
+[end]
+===== short_system
+[system]
+The user has just asked you to remember a fact for future reference. Acknowledge briefly — one short sentence — that you've made a note of it, and optionally paraphrase the fact naturally. Do NOT use bracket tokens like [1], [2], or [W]. Do NOT cite sources. Do NOT say you cannot remember things; durable facts are persisted automatically for future turns. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+Remember this.
+[end]
+===== flatten_user
+[user]
+[ASSISTANT INSTRUCTIONS]
+- The user has just asked you to remember a fact for future reference. Acknowledge briefly — one short sentence — that you've made a note of it, and optionally paraphrase the fact naturally. Do NOT use bracket tokens like [1], [2], or [W]. Do NOT cite sources. Do NOT say you cannot remember things; durable facts are persisted automatically for future turns.
+- Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+[USER QUESTION]
+Remember this.
+[end]
+===== harmony
+<|start|>system<|message|>The user has just asked you to remember a fact for future reference. Acknowledge briefly — one short sentence — that you've made a note of it, and optionally paraphrase the fact naturally. Do NOT use bracket tokens like [1], [2], or [W]. Do NOT cite sources. Do NOT say you cannot remember things; durable facts are persisted automatically for future turns. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+Use section formatting only if it improves clarity.<|end|>
+<|start|>user<|message|>Remember this.<|end|>
+<|start|>assistant<|channel|>final<|message|>
+[end]
