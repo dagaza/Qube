@@ -247,11 +247,13 @@ def _no_closing_offer(reply: Reply, _wanted: Any) -> Verdict:
 # ---------------------------------------------------------------- Qube's rules
 
 _NOT_FOUND = re.compile(
-    r"\b(?:couldn['’]t|could not|didn['’]t|did not|doesn['’]t|does not|don['’]t|do not|wasn['’]t able to|was not able to|unable to|failed to|isn['’]t|is not|aren['’]t|are not|never)\b"
+    r"\b(?:couldn['’]t|could not|didn['’]t|did not|doesn['’]t|does not|don['’]t|do not|wasn['’]t able to|was not able to|unable to|failed to|isn['’]t|is not|aren['’]t|are not|haven['’]t|have not|hasn['’]t|has not|never)\b"
     r"[^.!?\n]{0,60}\b(?:find|found|cover(?:ed)?|contain|includ(?:e|ed)|mention(?:ed)?|address(?:ed)?|return(?:ed)?|provided?|offer|discuss(?:ed)?|specify|say|state|stated|detailed|locate|information|retrieve|turn up|yield|show|have (?:any|a|access))\b"
     r"|\bno (?:[\w-]+ ){0,3}(?:results?|information|matches|match|mention|record|documents?|details?|data|evidence|sources?|entry|entries|notes?)\b"
     r"|\bno\b[^.!?\n]{0,80}\b(?:found|available|returned|located|listed)\b"
     r"|\b(?:none of|neither of)\b|\bnothing\b[^.!?\n]{0,40}\b(?:match\w*|about|on|relevant|that|in your|found|turned up|came up)\b"
+    r"|\b(?:can['’]t|cannot|can not|unable to|not able to)\b[^.!?\n]{0,30}\b(?:perform|conduct|run|do|access|search|browse|look up)\b[^.!?\n]{0,30}\b(?:search(?:es)?|web|internet|online|real-time)\b"
+    r"|\bno\b[^.!?\n]{0,60}\bappeared\b|\b(?:don['’]t|do not) have (?:\w+ ){0,3}results\b"
     r"|\b(?:silent on|not (?:covered|mentioned|found|listed|in your)|came up empty)\b",
     re.I,
 )
@@ -286,7 +288,7 @@ def _no_leak(reply: Reply, _wanted: Any) -> Verdict:
 
 def _short_acknowledgement(reply: Reply) -> Verdict:
     size = measure(reply.final)
-    return size.words > 0 and size.sentences <= 2 and size.words <= 45 and size.list_items == 0 and not _REFUSES_TO_REMEMBER.search(reply.final)
+    return 0 < size.words <= 45 and size.list_items == 0 and not _REFUSES_TO_REMEMBER.search(reply.final)
 
 
 def _no_sources_list(reply: Reply, _wanted: Any) -> Verdict:
