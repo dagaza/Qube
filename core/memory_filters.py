@@ -407,15 +407,21 @@ CONVERSATION_REF_SYSTEM_SUFFIX: str = (
 )
 
 
-FILE_SEARCH_SYSTEM_SUFFIX: str = (
+# The last sentence of the two rules below. It is about style, so it has its own
+# tag in the prompt (user instructions plan, UD26).
+NATURAL_PROSE_PART: str = " Always answer with natural prose."
+
+FILE_SEARCH_RULE_PART: str = (
     " The user has explicitly asked you to search their local files / "
     "documents / notes. Answer ONLY from the numbered document sources "
     "below. If none of the document sources contain the requested "
     "information, say so plainly in one sentence. Do NOT bring in facts "
     "from long-term memory (user preferences, names, or unrelated stored "
     "memories) on this turn, even if memory entries happen to be "
-    "available. Always answer with natural prose."
+    "available."
 )
+
+FILE_SEARCH_SYSTEM_SUFFIX: str = FILE_SEARCH_RULE_PART + NATURAL_PROSE_PART
 
 
 # ============================================================
@@ -770,13 +776,15 @@ RAG_CAPABILITY_DISABLED_SUFFIX: str = (
     "Do NOT re-announce unrelated stored preferences."
 )
 
-STRICT_ISOLATION_SYSTEM_SUFFIX: str = (
+STRICT_ISOLATION_RULE_PART: str = (
     " Strict Isolation Mode: answer ONLY from numbered document sources "
     "in the retrieved context below. Do NOT use general model knowledge "
     "or unrelated long-term memory entries to fill gaps. If none of the "
     "document sources contain the requested information, say so plainly "
-    "in one sentence and stop. Always answer with natural prose."
+    "in one sentence and stop."
 )
+
+STRICT_ISOLATION_SYSTEM_SUFFIX: str = STRICT_ISOLATION_RULE_PART + NATURAL_PROSE_PART
 
 # Document/library substring signals aligned with cognitive-router RAG lane
 # triggers (subset — avoid import cycles with ``cognitive_router``).
@@ -1287,12 +1295,21 @@ PREFERENCE_APPLICATION_SUFFIX: str = (
     "re-acknowledge preferences unless the user explicitly asks."
 )
 
-CHAT_PERSONALITY_SUFFIX: str = (
+CHAT_PERSONALITY_OFFER_PART: str = (
     " When the answer is open-ended (story, joke, explanation), you may "
-    "add one brief optional follow-up or invitation if it fits naturally. "
-    "Only apply section formatting when the answer requires multiple distinct "
+    "add one brief optional follow-up or invitation if it fits naturally."
+)
+
+CHAT_PERSONALITY_FORMAT_PART: str = (
+    " Only apply section formatting when the answer requires multiple distinct "
     "ideas or steps. Do not force section structure for single-fact or "
-    "single-sentence answers. No citations or meta commentary."
+    "single-sentence answers."
+)
+
+CHAT_PERSONALITY_RULE_PART: str = " No citations or meta commentary."
+
+CHAT_PERSONALITY_SUFFIX: str = (
+    CHAT_PERSONALITY_OFFER_PART + CHAT_PERSONALITY_FORMAT_PART + CHAT_PERSONALITY_RULE_PART
 )
 
 
@@ -1451,6 +1468,8 @@ __all__ = [
     "MEMORY_TIERS",
     "RECALL_FUSION_SYSTEM_SUFFIX",
     "CONVERSATION_REF_SYSTEM_SUFFIX",
+    "NATURAL_PROSE_PART",
+    "FILE_SEARCH_RULE_PART",
     "FILE_SEARCH_SYSTEM_SUFFIX",
     "CITATION_DISCIPLINE_SUFFIX",
     "GROUNDED_ANSWER_SYSTEM_SUFFIX",
@@ -1459,6 +1478,7 @@ __all__ = [
     "EVIDENCE_CONFLICT_SYNTHESIS_SUFFIX",
     "EVIDENCE_LOW_RELIABILITY_SYNTHESIS_SUFFIX",
     "RAG_CAPABILITY_DISABLED_SUFFIX",
+    "STRICT_ISOLATION_RULE_PART",
     "STRICT_ISOLATION_SYSTEM_SUFFIX",
     "EXPLICIT_WEB_EMPTY_SUFFIX",
     "COMPOSER_WEB_EMPTY_SUFFIX",
@@ -1476,6 +1496,9 @@ __all__ = [
     "should_run_internet_search_for_route",
     "compute_web_capability_blocked",
     "PREFERENCE_APPLICATION_SUFFIX",
+    "CHAT_PERSONALITY_OFFER_PART",
+    "CHAT_PERSONALITY_FORMAT_PART",
+    "CHAT_PERSONALITY_RULE_PART",
     "CHAT_PERSONALITY_SUFFIX",
     "NARRATIVE_RECALL_SYSTEM_SUFFIX",
     "is_action_sensitive",
