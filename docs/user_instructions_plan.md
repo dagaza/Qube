@@ -5,7 +5,7 @@
 - Revision 2 folds in an independent review of revision 1, and the five decisions the owner delegated to it (UD11–UD15). Appendix A lists what changed.
 - The roadmap planning review (§12.3) was done on 2026-12-14 (§3.3, §6 and §12), and approved by the owner the same day, with UD22–UD25.
 - Phase 0's kick-off review (§12.4) was done on 2026-12-15, and approved by the owner the same day, with UD6, UD26 and UQ23 (§6, Phase 0).
-- Phase 0 is being built on `feat/user-instructions-phase0`. U14a, U14b and U15a are done (2026-12-15).
+- Phase 0 is being built on `feat/user-instructions-phase0`. U14a, U14b, U15a and U15b are done (2026-12-15).
 
 **Code reference:** `main` at `389c026` (Release 1.4.9). Line numbers below are from that commit; re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -1121,6 +1121,22 @@ The entries below are starting points for the briefs.
     - **Acceptance:** no golden file changes; the harness's recorded messages, temperature, token limit and sampling are identical before and after on every request; every existing test passes unchanged; the full suite matches the baseline.
     - **Rollback:** revert the commit. U15c doesn't depend on it.
     - **Size:** M.
+  - **As built (2026-12-15),** `32aff79`. No prompt changes.
+    - **Built:** as in the brief. `_base_system_hint` became `_hint_parts`, because it now returns the parts. Nothing else called it.
+    - **Departures from the brief:**
+      - U14a's `build_case` now passes the parts beside the hint, as the worker does, so the golden files cover the new path. `build_case(case, tagged_reply_shape=False)` gives the plain-hint caller;
+      - the worker check has 18 extra turns. The harness's own 30 have no topic word, no comparison, no follow-up and no removed earlier reply.
+    - **Worth knowing for U2b:** on an anaphoric, elliptic or tips follow-up, `format_source` is still the mode's source, as the brief says. Its only hint is hard, so nothing depends on it there. "How do they compare to peppers?" after a turn about tomatoes is such a follow-up: the pronoun decides, and the comparison adds no request hint. That is today's behaviour.
+    - **Acceptance:**
+      - no golden file changed, and no existing test's expectation changed;
+      - **worker turns:** 48 real `LLMWorker` turns with a stub engine, recorded before the first change and after the last. All 28 recorded fields are identical, including the messages, temperature, token limit, sampling and suffixes. Two runs before the change were identical too, so the check is repeatable. Every turn with a hint now carries its tag;
+      - the old and new policy and builder were compared on 57,672 generated turns (4,806 messages mixing every pattern, ten routes and every follow-up kind): no difference in the mode, the policy's existing fields, the trace, the Harmony guidance or the prompt;
+      - eleven deliberate mistakes were tried in the sources, tags and wiring of the three `core` modules. The tests catch all eleven;
+      - `resolve_reply_shape_policy` takes at most about 1 µs longer;
+      - nothing serialises the whole policy. `trace_fields` is unchanged;
+      - the full suite gives the baseline's result on all 5,302 tests it held, and the same 4 failures (§12.11). The only new results since U15a are this stage's 103.
+    - **Still untested in the suite:** the worker's one new line (UV48). The worker check covers it; Phase 3's kick-off decides on a committed test.
+    - **Scratch evidence:** `../qube-scratch/instructions/2026-12-15_u15b_turns.py` with its `before` and `after` files, `2026-12-15_u15b_differential.py`, and the suite log beside them.
 - **U15c. Harmony guidance parts** (S).
   - *Touches:*
     - in `core/harmony_reply_guidance.py:12–31`, each guidance text becomes tagged parts whose joined text is today's constant. The constants' names stay;
@@ -1992,9 +2008,9 @@ Before you stop, even in the middle of a stage:
 
 - **State (2026-12-15):**
   - Branch `feat/user-instructions-phase0`, cut from `docs/user-instructions-plan` at `ecb5fd7`, which is `main` at `389c026` plus this plan. There is no PR.
-  - U14a (`ef05988`), U14b (`cbae186`) and U15a (`b45d51f`) are done, with their As built notes in §6. No stage is open.
+  - U14a (`ef05988`), U14b (`cbae186`), U15a (`b45d51f`) and U15b (`32aff79`) are done, with their As built notes in §6. No stage is open.
   - Agreed: UD1–UD4; UD6; UD11–UD15 (delegated); UD22–UD27. Proposed: UD5, UD7–UD10 and UD16–UD21.
-- **Next:** U15b, from its brief in §6, on the owner's go. Run the S64 harness with `--stub` before its first change, for the before side of its worker check.
+- **Next:** U15c, from its brief in §6, on the owner's go. It is the last stage of Phase 0. Then the phase's gate, and a PR only when the owner asks.
 - **Next free IDs:** U23, UD28, UV51, UQ24, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
@@ -2012,6 +2028,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U14a | Chat prompts pinned: 97 cases, golden files, the regeneration tool; baseline recorded (§12.11) | Done | `ef05988` |
 | 2026-12-15 | U14b | Skills block, deep research prompt and "User prefs" hint pinned; finding UV50, and UD27 agreed by the owner | Done | `cbae186` |
 | 2026-12-15 | U15a | Every suffix built from tagged parts; tier table pinned; `skill_guidance` set (UV9) | Done | `b45d51f` |
+| 2026-12-15 | U15b | Reply-shape hints tagged as a request or a guess; `format_source`; the worker passes the parts | Done | `32aff79` |
 
 ---
 
