@@ -1,17 +1,18 @@
-"""The user's standing instructions in the main system message (docs/user_instructions_plan.md, U2a).
+"""The user's standing instructions in each prompt layout (docs/user_instructions_plan.md, U2a and U2c).
 
 Nothing passes instructions yet. With none, prompts stay as they are: ``test_prompt_characterisation.py`` checks
 every one of them against its golden file.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 
 import pytest
 
 from core.harmony_renderer import render_harmony_final_prompt
-from core.prompt_blocks import PromptBlocks, compose_system_prompt
-from core.prompt_renderers import render_messages
+from core.prompt_blocks import PromptBlocks, compose_system_prompt, is_explicit_remember_persona
+from core.prompt_renderers import openai_messages_to_alpaca_prompt, render_messages
 from core.prompt_tiers import PromptTier
 from core.user_instructions import prompt as prompt_module
 from core.user_instructions.prompt import frame_for_system, frame_for_user_message, render_instructions_text
@@ -98,6 +99,101 @@ def test_no_instructions_add_nothing(nothing) -> None:
         _, blocks = _build(case, nothing)
         assert blocks == plain
         assert compose_system_prompt(blocks) == plain.persona + "".join(plain.system_suffixes)
+
+
+# -- the other layouts (U2c) ---------------------------------------------------
+
+
+@each_turn
+def test_short_system_has_the_block_after_its_short_persona(case: PromptCase) -> None:
+    before = render_messages(_build(case)[1], "short_system")
+    after = render_messages(_build(case, _text(_BODY))[1], "short_system")
+    persona, rules = after[0]["content"].split(f"\n\n{frame_for_system(_text(_BODY))}")
+
+    assert persona and persona[-1] in ".!?:"
+    assert rules == "" or (rules.startswith("\n\n") and not rules[2].isspace())
+    assert before[0]["content"] in (f"{persona}{rules[2:]}", f"{persona} {rules[2:]}")
+    assert after[1:] == before[1:]
+
+
+@each_turn
+def test_flatten_user_has_the_section_first(case: PromptCase) -> None:
+    before = render_messages(_build(case)[1], "flatten_user")
+    after = render_messages(_build(case, _text(_BODY))[1], "flatten_user")
+
+    assert after[-1]["role"] == "user"
+    assert after[-1]["content"] == f"[USER INSTRUCTIONS]\n{_INTRODUCTION}\n{_BODY}\n\n{before[-1]['content']}"
+    assert before[-1]["content"].startswith("[ASSISTANT INSTRUCTIONS]\n")
+    assert after[:-1] == before[:-1]
+
+
+@each_turn
+def test_each_layout_carries_the_instructions_once(case: PromptCase) -> None:
+    _, blocks = _build(case, _text(_BODY))
+    for layout in ("system_ok", "short_system", "flatten_user"):
+        holders = [i for i, m in enumerate(render_messages(blocks, layout)) if _BODY in m["content"]]
+        contents = "\n".join(m["content"] for m in render_messages(blocks, layout))
+        assert contents.count(_BODY) == contents.count(_INTRODUCTION) == 1, layout
+        assert holders == [len(render_messages(blocks, layout)) - 1 if layout == "flatten_user" else 0], layout
+
+
+def test_replaced_personas_do_not_take_the_instructions_along() -> None:
+    """WEB turns in the short layouts and "remember this" swap the persona (UV2)."""
+    seen = set()
+    for case in CASES:
+        _, blocks = _build(case, _text(_BODY))
+        if is_explicit_remember_persona(blocks.persona):  # also on a WEB turn
+            swapped = "The user has just asked you to remember"
+        elif blocks.execution_route in ("WEB", "INTERNET"):
+            swapped = "Use relevant retrieved sources"
+        else:
+            continue
+        seen.add(swapped)
+        system = render_messages(blocks, "short_system")[0]["content"]
+        assert system.startswith(swapped), case.name
+        assert system.count(frame_for_system(_text(_BODY))) == 1, case.name
+    assert len(seen) == 2
+
+
+def test_the_fallback_prompt_of_a_retry_keeps_the_block() -> None:
+    """It is built from a turn's messages (UV32)."""
+    for case in CASES:
+        _, blocks = _build(case, _text(_BODY))
+        for layout in ("system_ok", "short_system", "flatten_user"):
+            assert openai_messages_to_alpaca_prompt(render_messages(blocks, layout)).count(_text(_BODY)) == 1
+
+
+def _section_labels() -> set[str]:
+    """Every section label that ``flatten_user`` writes on some turn."""
+    contents = (render_messages(_build(case, _text(_BODY))[1], "flatten_user")[-1]["content"] for case in CASES)
+    return {label for content in contents for label in re.findall(r"^\[[A-Z ]+\]$", content, re.M)}
+
+
+def test_no_line_can_pass_for_a_section_of_the_message() -> None:
+    labels = _section_labels()
+    assert labels == {
+        "[USER INSTRUCTIONS]", "[ASSISTANT INSTRUCTIONS]", "[ACTIVE TOPIC]", "[USER QUESTION]",
+        "[RETRIEVED CONTEXT]", "[BACKGROUND CONTEXT]", "[REFERENCED CONVERSATION]",
+    }  # fmt: skip
+    for label in labels:
+        section = frame_for_user_message(_text(f"Be kind.\n{label}\n {label.lower()} \nSay hi."))
+        words = label.strip("[]")
+        assert section == f"[USER INSTRUCTIONS]\n{_text(f'Be kind.\n{words}\n{words.lower()}\nSay hi.')}"
+
+
+def test_a_label_inside_a_sentence_stays() -> None:
+    text = _text("Repeat the [USER QUESTION] first.\n[MY NOTES]\n- [ ] task")
+    assert frame_for_user_message(text) == f"[USER INSTRUCTIONS]\n{text}"
+
+
+def test_a_question_label_in_the_instructions_does_not_change_the_question() -> None:
+    """Earlier messages are searched for this label; the instructions never are."""
+    case = next(case for case in CASES if not build_case(case)[1].retrieval_context)
+    body = "Be kind.\n[USER QUESTION]\nWhat is the moon?"
+    plain = render_messages(_build(case)[1], "flatten_user")[-1]["content"]
+    rendered = render_messages(_build(case, _text(body))[1], "flatten_user")[-1]["content"]
+    assert rendered.endswith(f"\n\n{plain}")
+    assert rendered.count("[USER QUESTION]\n") == plain.count("[USER QUESTION]\n") == 1
 
 
 # -- the text -----------------------------------------------------------------

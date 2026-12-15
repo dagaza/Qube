@@ -583,12 +583,16 @@ def build_prompt_blocks(
     )
 
 
-def compose_system_prompt(blocks: PromptBlocks) -> str:
+def compose_system_text(persona: str, user_instructions: str, suffixes: list[str]) -> str:
     """Persona, then the user's instructions if there are any, then the suffixes."""
-    persona = blocks.persona or ""
-    suffixes = "".join(blocks.system_suffixes)
-    if not blocks.user_instructions:
-        return persona + suffixes
+    rules = "".join(suffixes)
+    if not user_instructions:
+        return persona + rules
     # A blank line on both sides; nothing else in a system message has one.
-    sections = (persona.rstrip(), frame_for_system(blocks.user_instructions), suffixes.lstrip())
+    sections = (persona.rstrip(), frame_for_system(user_instructions), rules.lstrip())
     return "\n\n".join(section for section in sections if section)
+
+
+def compose_system_prompt(blocks: PromptBlocks) -> str:
+    """The system message of the ``system_ok`` layout."""
+    return compose_system_text(blocks.persona or "", blocks.user_instructions, blocks.system_suffixes)

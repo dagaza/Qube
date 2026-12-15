@@ -36,6 +36,13 @@ _MESSAGE_START = "[USER INSTRUCTIONS]"
 # A line of the body that looks like the frame would end the block early.
 _FRAME_LINE = re.compile(r"^[ \t]*(?:=+[ \t]*((?:END[ \t]+)?USER INSTRUCTIONS)[ \t]*=+|\[[ \t]*(USER INSTRUCTIONS)[ \t]*\])[ \t]*$", re.M | re.I)
 
+# The labels of the sections that follow in a layout without a system message (``core/prompt_renderers.py``).
+_SECTION_LINE = re.compile(
+    r"^[ \t]*\[[ \t]*(ASSISTANT INSTRUCTIONS|ACTIVE TOPIC|USER QUESTION|(?:RETRIEVED|BACKGROUND) CONTEXT"
+    r"|REFERENCED CONVERSATION)[ \t]*\][ \t]*$",
+    re.M | re.I,
+)
+
 # Text that a chat template's tokenizer reads as one special token: "<|im_end|>", "<turn|>", "[INST]" (UV52, UV62).
 _TEMPLATE_MARKER = re.compile(
     r"<[|\uff5c][^\s<>|\uff5c]{1,40}[|\uff5c]?>"
@@ -70,5 +77,5 @@ def frame_for_system(text: str) -> str:
 
 
 def frame_for_user_message(text: str) -> str:
-    """The section for a layout without a system message."""
-    return f"{_MESSAGE_START}\n{text}" if text else ""
+    """The section for a layout without a system message. No line of it can pass for the next section."""
+    return f"{_MESSAGE_START}\n" + _SECTION_LINE.sub(r"\1", text) if text else ""
