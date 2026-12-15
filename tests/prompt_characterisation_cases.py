@@ -328,13 +328,13 @@ def render_case(case: PromptCase | HarmonyMergeCase) -> str:
     return "\n".join(out) + "\n"
 
 
-def golden_path(name: str) -> Path:
-    return GOLDEN_DIR / f"{name}.txt"
+def golden_path(name: str, directory: Path = GOLDEN_DIR) -> Path:
+    return directory / f"{name}.txt"
 
 
-def read_golden(name: str) -> str | None:
+def read_golden(name: str, directory: Path = GOLDEN_DIR) -> str | None:
     """The stored text, or None. Text mode turns a Windows checkout's CRLF back into LF."""
-    path = golden_path(name)
+    path = golden_path(name, directory)
     return path.read_text(encoding="utf-8") if path.is_file() else None
 
 
