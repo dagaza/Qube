@@ -51,6 +51,21 @@ MIN_OUTPUT_RESERVE_TOKENS = 512
 # this much room is left; the marker matches the worker's single-message cap.
 MIN_PARTIAL_MESSAGE_TOKENS = 128
 TRUNCATION_SUFFIX = "\n\n[…message truncated for context window]"
+# The overhead above is a worst case. On a window near 2,048 tokens it left the
+# chat history no room at all, so every earlier message was dropped. History gets
+# at least these tokens when the real fixed costs leave them free.
+MIN_HISTORY_TOKENS = 768
+MIN_HISTORY_TOKENS_WITH_SOURCES = 256
+# Measured fixed costs without skills: a plain turn, and a turn with sources that
+# carries every disclaimer and the smallest retrieval block. Attached text brings
+# most of the latter's instructions (up to 970 tokens), sources or not.
+PLAIN_TURN_TOKENS = 320
+SOURCES_TURN_TOKENS = 1250
+# Least room for an answer next to sources: the engine's 256-token minimum and its
+# 64-token margin (``core/output_token_budget.py``).
+MIN_ANSWER_TOKENS_WITH_SOURCES = 320
+# Attached text may be dense (tables, code), so it counts double here.
+DENSE_CHARS_PER_TOKEN = 2.0
 
 TokenCounter = Callable[[str], int]
 
@@ -173,6 +188,19 @@ def retrieval_char_budget(
     return RetrievalBudget(chars=chars, tokens=available, n_ctx=ctx, reason="n_ctx")
 
 
+def _minimum_history_tokens(ctx: int, *, extra_context_chars: int, skills_chars: int, has_sources: bool) -> int:
+    """Tokens history keeps on a small window, as far as the real fixed costs allow."""
+    fixed = SOURCES_TURN_TOKENS if has_sources or extra_context_chars > 0 else PLAIN_TURN_TOKENS
+    answer, minimum = (
+        (MIN_ANSWER_TOKENS_WITH_SOURCES, MIN_HISTORY_TOKENS_WITH_SOURCES)
+        if has_sources
+        else (MIN_OUTPUT_RESERVE_TOKENS, MIN_HISTORY_TOKENS)
+    )
+    skills = math.ceil(max(0, int(skills_chars)) / CHARS_PER_TOKEN_ESTIMATE)
+    extra = math.ceil(max(0, int(extra_context_chars)) / DENSE_CHARS_PER_TOKEN)
+    return max(0, min(minimum, ctx - fixed - answer - skills - extra))
+
+
 def history_token_budget(
     *,
     n_ctx: int | None,
@@ -188,7 +216,9 @@ def history_token_budget(
     ``reserve_retrieval`` (the turn has sources), the retrieval block keeps
     ``min(its cap, half the room)``, so on large windows history only gives way
     once retrieval would drop below its cap, and on small ones the two split the
-    room evenly. Unknown ``n_ctx`` gives ``None``: no token limit, as before S17.
+    room evenly. On windows so small that this leaves next to nothing, history
+    keeps ``_minimum_history_tokens``. Unknown ``n_ctx`` gives ``None``: no token
+    limit, as before S17.
     """
     ctx = _context_size(n_ctx)
     if ctx <= 0:
@@ -205,7 +235,15 @@ def history_token_budget(
     if reserve_retrieval:
         cap_tokens = int(math.ceil(max(MIN_RETRIEVAL_CHARS, int(cap_chars)) / CHARS_PER_TOKEN_ESTIMATE))
         room -= min(cap_tokens, room // 2)
-    return room
+    return max(
+        room,
+        _minimum_history_tokens(
+            ctx,
+            extra_context_chars=extra_context_chars,
+            skills_chars=skills_chars,
+            has_sources=reserve_retrieval,
+        ),
+    )
 
 
 @dataclass(frozen=True)
