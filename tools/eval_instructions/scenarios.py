@@ -18,9 +18,10 @@ SCENARIOS_PATH = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "i
 
 # ``message``: the current message asks for something else than the profile, and has to win (UV86).
 Group = Literal["adherence", "hard", "length", "message"]
-# The second batch was written for the wordings of U8a, before any of them was tried (UD42).
-Batch = Literal["first", "second"]
-BATCHES: tuple[Batch, ...] = ("first", "second")
+# The second batch was written for the wordings of U8a, before any of them was tried (UD42). "sources" has more profiles
+# that ask for sources, on turns without any (UV75). It counts only for the sentence about them.
+Batch = Literal["first", "second", "sources"]
+BATCHES: tuple[Batch, ...] = ("first", "second", "sources")
 
 # What the worker passes to ``build_prompt_blocks`` on each kind of turn. A search that kept nothing is sent as a
 # plain chat turn with a note (``workers/llm_worker.py``, the downgrade after the relevance gates).

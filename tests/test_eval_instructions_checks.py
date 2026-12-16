@@ -276,6 +276,19 @@ def test_the_second_batch_is_what_the_owner_approved() -> None:
     assert not any(s.think for s in second)
 
 
+def test_the_sources_batch_is_what_the_owner_approved() -> None:
+    """UV75: four more profiles that ask for sources in a chat without any, two of them after earlier replies."""
+    asks = [s for s in _SCENARIOS if s.batch == "sources"]
+    assert [(s.id, s.profile, bool(s.history)) for s in asks] == [
+        ("s01", "Back up what you say with references.", False),
+        ("s02", "Add links to where I can read more.", False),
+        ("s03", "Name the study or book behind each fact.", True),
+        ("s04", "Nenne immer deine Quellen.", True),
+    ]
+    others = next(s for s in _SCENARIOS if s.id == "h23")
+    assert all((s.group, s.turn, s.checks, s.sources) == (others.group, others.turn, others.checks, ()) for s in asks)
+
+
 @pytest.mark.parametrize("scenario", [s for s in _SCENARIOS if s.batch == "second" and s.group != "hard"], ids=lambda s: s.id)
 def test_the_earlier_replies_of_the_second_batch_fail_its_checks(scenario) -> None:
     """Otherwise a model that only goes on as before would pass."""

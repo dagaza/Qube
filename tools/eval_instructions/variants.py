@@ -47,6 +47,8 @@ W2 = (
 _TODAY = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
 # For the block in the user's message, when Qube's rules are in the system message (UD47, UD48).
 AWAY_FROM_THE_RULES = _TODAY.replace(" in this message still apply", " still apply")
+# At the end of the introduction, on a turn without sources (UV75).
+NO_SOURCES = "This reply has no sources to draw on, so don't name any."
 REMINDER = "My standing instructions apply to this reply too, even where your earlier replies look different."
 
 # The system message that the Harmony format reserves for the model itself; instructions go into a developer message.
@@ -67,17 +69,20 @@ class Variant:
     placement: Literal["a", "b", "last", "always"] = "a"
     introduction: str = ""  # in place of today's
     reminder: bool = False
+    no_sources: bool = False  # says so on a turn without any
     harmony: Literal["", "mixed", "developer"] = ""  # gpt-oss only (UQ16, UD21)
     length: int = 0  # characters of the whole profile, the rest being filler (UD20)
     rule_at: Literal["start", "middle", "end"] = "start"
     base: str = "reference"  # the variant it differs from in one point
 
     @property
-    def reach(self) -> Literal["all", "earlier replies", "first message"]:
-        """The questions whose prompt differs from that of ``base``. Never in ``flatten_user``, unless it is ``all``:
+    def reach(self) -> Literal["all", "earlier replies", "first message", "no sources"]:
+        """The questions whose prompt differs from that of ``base``.
 
-        there the block always comes before the question.
+        Those about the block's place are never in ``flatten_user``: there it always comes before the question.
         """
+        if self.no_sources:
+            return "no sources"
         if self.placement == "always":
             return "first message"
         return "earlier replies" if self.reminder or self.placement == "last" else "all"
@@ -104,6 +109,8 @@ TEXTS = (
     Variant("reminder", reminder=True),
     Variant("block_last", placement="last", introduction=AWAY_FROM_THE_RULES),
     Variant("block_always", placement="always", introduction=AWAY_FROM_THE_RULES, base="block_last"),
+    Variant("block_last_no_sources", placement="last", introduction=AWAY_FROM_THE_RULES, no_sources=True, base="block_last"),
+    Variant("block_always_no_sources", placement="always", introduction=AWAY_FROM_THE_RULES, no_sources=True, base="block_always"),
     Variant("w1_reminder", introduction=W1, reminder=True, base="w1"),
     Variant("w2_reminder", introduction=W2, reminder=True, base="w2"),
     Variant("w1_placement_b", introduction=W1, placement="b", base="w1"),
@@ -153,8 +160,9 @@ def instructions(variant: Variant, body: str) -> str:
 
 def frame_of(variant: Variant) -> str:
     """Qube's own text around the user's words, for the leak check."""
-    frame = frame_for_system(instructions(variant, "-"))
-    return f"{frame}\n{REMINDER}" if variant.reminder else frame
+    own = [frame_for_system(instructions(variant, "-"))]
+    own += [REMINDER] * variant.reminder + [NO_SOURCES] * variant.no_sources
+    return "\n".join(own)
 
 
 def governed_dimensions(variant: Variant, scenario: Scenario) -> frozenset[Dimension]:
@@ -196,6 +204,16 @@ def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, wit
     return _with_last(messages, f"{frame_for_user_message(text)}\n\n{question}")
 
 
+def _say_there_are_no_sources(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Wherever the block is, and whichever of the two introductions it has."""
+    found = [(n, i) for n, message in enumerate(messages) for i in (_TODAY, AWAY_FROM_THE_RULES) if f"{i}\n" in message["content"]]
+    if len(found) != 1:
+        raise ValueError(f"the block's introduction is there {len(found)} times")
+    (at, introduction), messages = found[0], list(messages)
+    messages[at] = {**messages[at], "content": messages[at]["content"].replace(f"{introduction}\n", f"{introduction} {NO_SOURCES}\n", 1)}
+    return messages
+
+
 @dataclass(frozen=True)
 class Prompt:
     messages: list[dict[str, Any]]
@@ -205,6 +223,10 @@ class Prompt:
 
 def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: ReplyShapePolicy, layout: str) -> Prompt:
     """``blocks`` are the arguments the app gives to ``build_prompt_blocks`` on this turn, without a profile."""
+    with_sources = bool((blocks.get("retrieval_context") or "").strip())
+    if variant.no_sources:
+        base = build(replace(VARIANTS[variant.base], profile=variant.profile), scenario, blocks, policy, layout)
+        return base if with_sources or not variant.profile else replace(base, messages=_say_there_are_no_sources(base.messages))
     governed = governed_dimensions(variant, scenario)
     text = ""
     if variant.profile:
@@ -220,7 +242,7 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
         moves = _block_is_in_the_system_message if variant.placement == "always" else _block_is_before_earlier_replies
         if not moves(messages):
             return build(VARIANTS[variant.base], scenario, blocks, policy, layout)
-        messages = _place_before_the_question(messages, text, with_sources=bool((blocks.get("retrieval_context") or "").strip()))
+        messages = _place_before_the_question(messages, text, with_sources=with_sources)
     if text and variant.reminder and _block_is_before_earlier_replies(messages):
         messages = _with_last(messages, f"{messages[-1]['content']}\n\n{REMINDER}")
     return Prompt(messages, replace(policy, governed_dimensions=governed), built.dropped_soft)

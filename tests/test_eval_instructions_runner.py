@@ -34,6 +34,7 @@ from tools.eval_instructions.variants import (
     HARMONY,
     LENGTHS,
     MAIN,
+    NO_SOURCES,
     OTHER_INTRODUCTION,
     REMINDER,
     TEXTS,
@@ -96,7 +97,7 @@ def _text(bench: Bench, scenario_id: str, variant: str) -> str:
 def test_a_plain_question_sends_what_the_app_sends(make_bench, kind: str) -> None:
     bench = make_bench(StubEngine(kind), prompt_date=None)
     found = differences_from_the_app(bench, _SCENARIOS.values())
-    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 62
+    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 66
     assert {name: parts for name, parts in found.items() if parts} == {}
 
 
@@ -301,7 +302,7 @@ def test_the_block_moves_after_the_earlier_replies(benches, kind: str) -> None:
         assert new[-1]["content"] == f"{block}\n\n{heading}{old[-1]['content']}"
         assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
         assert _text(bench, scenario.id, "block_last").count(scenario.profile) == 1
-    assert moved == (0 if kind == "flatten_user" else 29)
+    assert moved == (0 if kind == "flatten_user" else 31)
 
 
 @pytest.mark.parametrize("kind", _KINDS)
@@ -322,12 +323,30 @@ def test_the_block_can_always_come_before_the_question(benches, kind: str) -> No
         block = frame_for_user_message(f"{AWAY_FROM_THE_RULES}\n{scenario.profile}")
         assert (len(new), new[-1]["role"], new[-1]["content"]) == (2, "user", f"{block}\n\n{heading}{old[-1]['content']}")
         assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (today.prompt.dropped, today.prompt.policy, today.parameters)
-    assert moved == (0 if kind == "flatten_user" else 63)  # 8 of them are the length runs
+    assert moved == (0 if kind == "flatten_user" else 65)  # 8 of them are the length runs
+
+
+@pytest.mark.parametrize("name", ["block_last_no_sources", "block_always_no_sources"])
+@pytest.mark.parametrize("kind", _KINDS)
+def test_a_turn_without_sources_says_so(benches, kind: str, name: str) -> None:
+    """UV75: one sentence at the end of the introduction, wherever the block is, and nothing else."""
+    bench, variant, said = benches[kind], VARIANTS[name], 0
+    for scenario in _SCENARIOS.values():
+        ours, base = bench.question(scenario, variant), bench.question(scenario, VARIANTS[variant.base])
+        assert bench.is_its_base(scenario, variant) == bool(scenario.sources), scenario.id
+        if scenario.sources:
+            continue
+        said += 1
+        new, old = (_text(bench, scenario.id, v) for v in (name, variant.base))
+        assert new.count(f" {NO_SOURCES}\n") == 1 and new.replace(f" {NO_SOURCES}\n", "\n") == old, scenario.id
+        assert f"still apply. {NO_SOURCES}\n{scenario.profile}" in new or scenario.group == "length"
+        assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
+    assert said == 74 and NO_SOURCES in frame_of(variant) and NO_SOURCES not in frame_of(VARIANTS[variant.base])
 
 
 def test_without_a_profile_there_is_no_reminder(benches) -> None:
     for scenario in _SCENARIOS.values():
-        for name in ("reminder", "block_last", "block_always"):
+        for name in ("reminder", "block_last", "block_always", "block_last_no_sources", "block_always_no_sources"):
             bare = replace(VARIANTS[name], profile=False)
             assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
 
@@ -411,7 +430,7 @@ def test_which_variants_run() -> None:
     assert variants_for(_SCENARIOS["l01"], harmony=True) == LENGTHS
     assert not set(TEXTS) & {v for s in _SCENARIOS.values() for v in variants_for(s, harmony=True)}  # by name only
     assert {v.name: v.base for v in VARIANTS.values() if v.base != "reference"} == {
-        "block_always": "block_last", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
+        "block_always": "block_last", "block_last_no_sources": "block_last", "block_always_no_sources": "block_always", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
     }
 
 

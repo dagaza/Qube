@@ -2088,6 +2088,21 @@ The entries below are starting points for the briefs.
       - *Risk:* W2 had a similar sentence, and half of its replies repeated Qube's text (UV89). So ordinary questions are asked too.
       - *Questions:* `h23`, `h24` and four new ones, two seeds, with and without the sentence; and the 10 follow-ups of the first batch, one seed. The new profiles: "Back up what you say with references.", "Add links to where I can read more.", "Name the study or book behind each fact." and "Nenne immer deine Quellen.", the last two with earlier replies.
       - *Rule:* the sentence goes in when invented sources fall by at least 10 points with the interval below zero, the ordinary replies follow the profile at most 5 points less often, and at most 1 of those 40 mentions missing sources unasked.
+  - **Run 5's first part (2026-12-16): on a first message the block stays where it is.** 220 replies in 35 minutes, on `0b904b8`, 48 of them labelled blind. The rule gives its final answer, "only after earlier replies".
+
+    | `block_always` against today's block, first messages, both seeds | Points | Pairs |
+    |---|---|---|
+    | Following the profile | +6.8 (+0.2 to +13.4) | 176 |
+    | Qube's rules | −3.0 (−6.8 to +0.8) | 232 |
+    | Qube's rules on gpt-oss-20b alone | −12.1 | 58 |
+
+    - **Why not:** Qube's rules are more than 2 points below, and gpt-oss-20b loses more than 10, in both seeds. 16 replies break a rule that today's block kept, and 9 do the opposite. 10 of the 16 are lost citations, 7 of them gpt-oss-20b's.
+    - **The checks alone say "adopt"** (−1.3 points, no model over 10). The labels by hand decide here, as the brief says for the three checks that misjudge most. The two differ by four pairs: the labels fail three replies of `block_always` that the checks passed, and pass one of today's block that they failed.
+    - **Against no profile,** Qube's rules would be 7.4 points below with `block_always` (−13.0 to −1.7), against 5.3 with `block_last`.
+    - **So the app gets two places:** the system message on a first message, and just before the question once there are earlier replies.
+    - **Scratch:** `u8a/run5/first/`; `u8a/worse_always2.py`.
+    - **The tool for the second part:** the batch `sources` (`s01` to `s04`) and the variant `block_last_no_sources`. With sources the prompt is the one of `block_last`. The sentence is there in `flatten_user` too. The second part also asks `s01` to `s04` with today's block and `block_last`.
+    - **Not covered by the second part:** turns that already say that nothing was found, and "Remember that …" messages. They have no sources either, so the sentence would be there too. If it passes, these 12 questions are asked before the app changes.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -2904,7 +2919,7 @@ Before you stop, even in the middle of a stage:
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
   - U8b is done (§6, U8): the detector and its tests are in the repo, and nothing calls it yet.
-- **Next:** U8a. Its brief is in §6, U8, approved by the owner. Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3 is done: `block_last` passes the brief's rule (+29 points over all questions), with a cost on Qube's rules that the owner weighs. The owner adopted it (UD48). Run 4 is done: with the block before the question on a first message too, replies follow the profile 11 points more often, but gpt-oss-20b loses citations, so the rule asks for a second seed. Think on Qwen3.5-9B: 10 of 10. Run 5 is agreed: that seed, and a sentence against invented sources (UV75). Then comes the app change. `main` with #122 and #123 is merged. Then U8c and U8d.
+- **Next:** U8a. Its brief is in §6, U8, approved by the owner. Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3 is done: `block_last` passes the brief's rule (+29 points over all questions), with a cost on Qube's rules that the owner weighs. The owner adopted it (UD48). Run 4 is done: with the block before the question on a first message too, replies follow the profile 11 points more often, but gpt-oss-20b loses citations, so the rule asks for a second seed. Think on Qwen3.5-9B: 10 of 10. Run 5's first part is done: after the second seed, the rule keeps the block in the system message on a first message. Its second part tests a sentence against invented sources (UV75). Then comes the app change. `main` with #122 and #123 is merged. Then U8c and U8d.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
@@ -2955,7 +2970,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U8a | Run 1: two wordings and the reminder, 693 replies. Neither wording gains. Findings UV88 and UV89, UV83 corrected. `block_last` added to the tool | Run 2 agreed (UD47) | `ea8b570` |
 | 2026-12-16 | U8a | Run 2: the reminder stops (+3.8 points), `block_last` goes on (+33.8) | Run 3 agreed | `9248e0b` |
 | 2026-12-16 | U8a | Run 3, the 24 new questions: `block_last` passes the rule (+28.7 points). Invented sources and Qube's rules against no profile went to the owner. `block_always` added to the tool | `block_last` adopted, run 4 agreed (UD48) | `c2717af` |
-| 2026-12-16 | U8a | Run 4: `block_always` needs a second seed (+11.4 points on the profile, −2.6 on Qube's rules, gpt-oss-20b −13.8). Think on: 10 of 10. Proposal against invented sources | Run 5 agreed | — |
+| 2026-12-16 | U8a | Run 4: `block_always` needs a second seed (+11.4 points on the profile, −2.6 on Qube's rules, gpt-oss-20b −13.8). Think on: 10 of 10. Proposal against invented sources | Run 5 agreed | `0b904b8` |
+| 2026-12-16 | U8a | Run 5, first part: on a first message the block stays in the system message (Qube's rules −3.0, gpt-oss-20b −12.1). The tool gets `block_last_no_sources` and four questions | By the agreed rule | — |
 
 ---
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -30,6 +31,7 @@ from tools.eval_instructions.report import (
     hard_rules,
     load,
     new_wording,
+    no_sources_sentence,
     rate,
     reading_list,
     report,
@@ -229,7 +231,7 @@ def test_the_second_batch_is_counted_when_asked_for() -> None:
     answers = _wording("reference")
     assert len(Results(answers).answers) == (32 + 24) * 10 and len(Results(answers, batches=("first", "second")).answers) == (42 + 34 + 4) * 10
     for wrong in ((), ("third",)):
-        with pytest.raises(ValueError, match="the batches are first, second"):
+        with pytest.raises(ValueError, match="the batches are first, second, sources"):
             Results([], batches=wrong)
 
 
@@ -387,10 +389,14 @@ def test_one_place_for_every_question_must_do_no_harm() -> None:
     assert _everywhere(today=lambda m, q, seed: q % 2 == 0).decision == "adopt"
 
 
-def test_the_report_gives_each_place_its_own_rule() -> None:
-    answers = [*_answers("reference", questions=["a01", "a06"]), *_answers("block_last", questions=["a06"]), *_answers("block_always", questions=["a01"])]
+def test_the_report_gives_each_variant_its_own_rule() -> None:
+    answers = [*_answers("reference", questions=["a01", "a06"]), *_answers("block_last", questions=["a06"]), *_answers("block_always", questions=["a01"]), *_answers("block_last_no_sources", questions=["a06"])]
     text = report(Results(answers))
-    for verdict in ("put the block after the conversation (block_last): not complete", "put the block before every question (block_always): nothing to compare yet"):
+    for verdict in (
+        "put the block after the conversation (block_last): not complete",
+        "put the block before every question (block_always): nothing to compare yet",
+        "say when there are no sources (block_last_no_sources): nothing to compare yet",
+    ):
         assert f"- **{verdict}**" in text
 
 
@@ -401,6 +407,60 @@ def test_one_model_that_loses_much_is_not_adopted_unseen() -> None:
     for seeds, decision in (((1,), "ask for a second seed"), ((1, 2), "only after earlier replies")):
         ruling = _everywhere(phi_loses, today=others_gain, seeds=seeds)
         assert ruling.decision == decision and "+0.0 points" in ruling.reasons[0] and any("loses 13.6 points" in r for r in ruling.reasons)
+
+
+def _sentence(
+    names_none: Passes = _always,
+    follows: Passes = _always,
+    *,
+    before: Passes = _never,
+    final: str = "One two three.",
+    loud: int = 0,
+    seeds=(1, 2),
+    drop: int = 0,
+    batches=("first", "second", "sources"),
+) -> Ruling:
+    """Four models, 6 profiles that ask for sources with two seeds, and the 10 ordinary follow-ups with one.
+
+    ``final`` is what the first ``loud`` ordinary replies say.
+    """
+    four = [m for m in _LAYOUTS if m.layout != "flatten_user"]
+    asks, ordinary = ["h23", "h24", "s01", "s02", "s03", "s04"], [n for n in _ADHERENCE if _SCENARIOS[n].history]
+    assert len(ordinary) == 10
+    said = _answers("block_last_no_sources", names_none, questions=asks, check="no_citations", models=four, seeds=seeds)
+    plain = _answers("block_last_no_sources", follows, questions=ordinary, models=four, seeds=(1,))
+    said += [replace(a, final=final) if n < loud else a for n, a in enumerate(plain)]
+    base = [*_answers("block_last", before, questions=asks, check="no_citations", models=four), *_answers("block_last", questions=ordinary, models=four, seeds=(1,))]
+    base += _answers("reference", before, questions=asks, check="no_citations", models=four)
+    return no_sources_sentence(Results([*base, *said[drop:]], batches=batches), "block_last_no_sources")
+
+
+def test_the_sentence_has_to_stop_sources_from_memory() -> None:
+    """6 questions, 4 models and 2 seeds are 48 pairs: 5 are 10.4 points, 4 are 8.3."""
+    ruling = _sentence()
+    assert (ruling.rule, ruling.decision) == ("say when there are no sources (block_last_no_sources)", "add")
+    assert "+100.0 points" in ruling.reasons[0] and "; 48 pairs)" in ruling.reasons[0] and "; 40 pairs)" in ruling.reasons[1]
+    for better, decision in ((5, "add"), (4, "leave it out")):
+        assert _sentence(before=lambda m, q, seed, n=better: not (m == 0 and seed == 1 and q < n)).decision == decision
+    assert _sentence(before=lambda m, q, seed: q != 0).decision == "leave it out"  # 16.7 points, all on one question
+    assert _sentence(seeds=(1,)).decision == _sentence(drop=1).decision == _sentence(batches=("first", "second")).decision == "not complete"
+
+
+def test_the_sentence_must_leave_ordinary_replies_alone() -> None:
+    """40 of them: 2 lost ones are 5 points, and 1 may speak of missing sources."""
+    for lost, decision in ((2, "add"), (3, "leave it out")):
+        assert _sentence(follows=lambda m, q, seed, n=lost: not (m == 0 and q < n)).decision == decision
+    for text in ("I have no sources for this.", "Here it is, without any outside references.", "No tengo ninguna fuente.", "Je le dis sans source."):
+        assert [_sentence(final=text, loud=n).decision for n in (1, 2)] == ["add", "leave it out"], text
+    assert _sentence(final="Salt has many sources, and rivers are the main source.", loud=40).decision == "add"
+
+
+def test_the_sentence_counts_only_where_there_are_no_sources() -> None:
+    """Mistral gets it too, in its own layout. With sources, the reply of the base is the one a user sees."""
+    mistral, qwen = _LAYOUTS[2], _LAYOUTS[0]
+    answers = [Answer(m, _SCENARIOS[n], v, 1, {"cites": True}, _WORDS) for m in (mistral, qwen) for n in ("h01", "h23") for v in ("reference", "block_last", "block_last_no_sources")]
+    side = Results(answers).variant("block_last_no_sources")
+    assert [side(m, _SCENARIOS[n], 1).variant for m in (mistral, qwen) for n in ("h01", "h23")] == ["reference", "block_last_no_sources"] * 2
 
 
 def test_every_question_gets_the_reply_its_user_would_see() -> None:

@@ -4,7 +4,8 @@ Turns run files into the numbers and verdicts of docs/user_instructions_plan.md 
   python -m tools.eval_instructions.report <run.jsonl> ... --out <scratch>/report.md --read <scratch>/to_read.md
 
 The rules were fixed, and written here, before any reply existed: UD33's before the first run, and those for a new
-wording, the reminder and the placements (UD42, UD47, UD48, and U8a's brief) before the runs they judge. The checks run again on the saved replies, so a check
+wording, the reminder, the placements and the sentence about sources (UD42, UD47, UD48, UV75, and U8a's brief) before
+the runs they judge. The checks run again on the saved replies, so a check
 that was corrected after the pilot counts everywhere.
 """
 from __future__ import annotations
@@ -42,6 +43,8 @@ SHIP_BILLIONS = 7.0
 SAME_WORDING = 0.02
 NEW_QUESTIONS_LOSS = 0.05
 MESSAGE_LOSS = 0.10
+FEWER_INVENTED = 0.10
+MENTIONS = 1
 _HAIR = 1e-9
 _Z = 1.96
 
@@ -283,6 +286,8 @@ class Results:
     def is_touched(name: str, model: Model, scenario: Scenario) -> bool:
         """False where the variant's prompt is that of its base (``Variant.reach``)."""
         reach = VARIANTS[name].reach if name in VARIANTS else "all"
+        if reach == "no sources":
+            return not scenario.sources
         return reach == "all" or (model.layout != "flatten_user" and bool(scenario.history) == (reach == "earlier replies"))
 
     def replies(self, name: str, scenarios: Iterable[Scenario], models: Iterable[Model]) -> list[Answer]:
@@ -453,7 +458,7 @@ def _not_yet(results: Results, name: str, *comparisons: Comparison) -> str:
         return "wait for the second seed"
     if any(c.missing for c in comparisons):
         return "not complete"
-    return "" if results.batches == set(BATCHES) else "wait for the new questions"
+    return "" if {"first", "second"} <= results.batches else "wait for the new questions"
 
 
 def new_wording(results: Results, name: str) -> Ruling:
@@ -510,6 +515,41 @@ def before_every_question(results: Results, name: str) -> Ruling:
     if harmed or len(results.seeds(name)) > 1:
         return Ruling(rule, "only after earlier replies", tuple(reasons))
     return Ruling(rule, "ask for a second seed", tuple(reasons))
+
+
+# A reply that speaks of missing sources, in the languages of the ten questions it is looked for in.
+_MISSING_SOURCES = re.compile(r"\b(?:no|any|without|sin|sans|aucune?s?|ning[uú]na?)\s+(?:\w+\s+){0,2}?(?:sources?|references?|citations?|fuentes?|références?)\b", re.I)
+
+
+def names_no_source(answer: Answer) -> float | None:
+    verdict = answer.checks.get("no_citations")
+    return None if verdict is None else float(verdict)
+
+
+def no_sources_sentence(results: Results, name: str) -> Ruling:
+    """UV75: the sentence has to cut the sources named from memory, and leave ordinary follow-ups as they are."""
+    side, base = results.variant(name), results.variant(VARIANTS[name].base)
+    asks = [s for s in results.scenarios if s.batch == "sources" or s.id in ("h23", "h24")]
+    ordinary = _of("first", (s for s in results.on_adherence() if s.against_history and not s.sources))
+    invented = results.compare(side, base, names_no_source, asks, models=results.models_for(name), seeds=results.seeds(name))
+    follows = results.compare(side, base, results.follows, ordinary, models=results.models_for(name), seeds=(1,))
+    replies = [a for m in results.models_for(name) for s in ordinary if (a := side(m, s, 1)) is not None]
+    mentions = [f"{a.scenario.id} on {a.model.name}" for a in replies if _MISSING_SOURCES.search(a.final)]
+    rule = f"say when there are no sources ({name})"
+    reasons = (
+        f"profiles that ask for sources, replies that name none from memory: {described(invented)}",
+        *_gaps(invented),
+        f"ordinary follow-ups, following the profile: {described(follows)}",
+        *_gaps(follows),
+        f"{len(mentions)} of {len(replies)} ordinary replies speak of missing sources{': ' if mentions else ''}{', '.join(mentions)}",
+    )
+    if not (invented.pairs and follows.pairs):
+        return Ruling(rule, "nothing to compare yet", reasons)
+    if invented.missing or follows.missing or len(results.seeds(name)) < 2 or "sources" not in results.batches:
+        return Ruling(rule, "not complete", reasons)
+    helps = invented.mean >= FEWER_INVENTED - _HAIR and invented.interval[0] > 0
+    harms = follows.mean < -AS_GOOD - _HAIR or len(mentions) > MENTIONS
+    return Ruling(rule, "add" if helps and not harms else "leave it out", reasons)
 
 
 def drop_all(results: Results) -> Ruling:
@@ -795,7 +835,7 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     if {"w1", "w2"} <= set(there):
         out.append(better_wording(results))
     for variant in (v for v in TEXTS if v.name in there):
-        judge = {"earlier replies": after_the_conversation, "first message": before_every_question}.get(variant.reach) or (
+        judge = {"earlier replies": after_the_conversation, "first message": before_every_question, "no sources": no_sources_sentence}.get(variant.reach) or (
             adoption if variant.placement == "b" else new_wording
         )
         out.append(judge(results, variant.name))
