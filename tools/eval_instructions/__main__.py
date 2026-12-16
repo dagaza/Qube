@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
             if not bench.is_its_base(scenario, variant)
         ]
         if not questions:
-            raise SystemExit("nothing to ask: the reminder is for questions with earlier replies, on models with a system message")
+            raise SystemExit("nothing to ask: these variants are for questions with earlier replies, on models with a system message")
         count = runner.run(
             bench,
             file,

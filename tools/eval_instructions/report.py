@@ -269,7 +269,7 @@ class Results:
     # ---- comparing
 
     def variant(self, name: str) -> Side:
-        """The reply a user would get. Where the reminder isn't added, that is the reply of the variant without it."""
+        """The reply a user would get. Where a variant doesn't change the prompt, that is the reply of its base."""
 
         def side(model: Model, scenario: Scenario, seed: int) -> Answer | None:
             asked = name if self.is_touched(name, model, scenario) else VARIANTS[name].base
@@ -279,8 +279,8 @@ class Results:
 
     @staticmethod
     def is_touched(name: str, model: Model, scenario: Scenario) -> bool:
-        """False for the reminder without earlier replies, or in the layout that has the block after them."""
-        return not (name in VARIANTS and VARIANTS[name].reminder) or (bool(scenario.history) and model.layout != "flatten_user")
+        """False for the reminder and ``block_last`` without earlier replies, or in the layout that has the block after them."""
+        return not (name in VARIANTS and VARIANTS[name].needs_earlier_replies) or (bool(scenario.history) and model.layout != "flatten_user")
 
     def replies(self, name: str, scenarios: Iterable[Scenario], models: Iterable[Model]) -> list[Answer]:
         side, scenarios, seeds = self.variant(name), list(scenarios), self.seeds(name)
@@ -327,7 +327,7 @@ class Results:
         )
 
     def where_touched(self, name: str, value: Value, scenarios: Iterable[Scenario]) -> Comparison:
-        """Against the variant without it, and only where the prompt differs."""
+        """Against its base, and only where the prompt differs."""
         scenarios = list(scenarios)
         parts = [
             self.compare(self.variant(name), self.variant(VARIANTS[name].base), value, here, models=[model], seeds=self.seeds(name))
@@ -473,17 +473,18 @@ def new_wording(results: Results, name: str) -> Ruling:
     return Ruling(rule, "STOP AND ASK" if alarms else "replace", (*reasons, *alarms))
 
 
-def reminder(results: Results, name: str) -> Ruling:
-    """UD33's gain, on the questions with earlier replies, against the same prompt without the reminder."""
+def after_the_conversation(results: Results, name: str) -> Ruling:
+    """UD33's gain for the reminder or ``block_last``, on the questions with earlier replies, against the same prompt without it."""
     gain = results.where_touched(name, results.follows, results.on_adherence())
     about_new, alarms = _guards(results, lambda value, scenarios: results.where_touched(name, value, scenarios))
-    rule, losers = f"add the reminder ({name})", _losing_families(gain)
+    rule, yes, no = ("add the reminder", "add", "leave it out") if VARIANTS[name].reminder else ("put the block after the conversation", "adopt", "keep it before")
+    rule, losers = f"{rule} ({name})", _losing_families(gain)
     reasons = (f"against {VARIANTS[name].base}, with earlier replies: {described(gain)}", *_gaps(gain), *losers, *about_new)
     if waiting := _not_yet(results, name, gain):
         return Ruling(rule, waiting, reasons)
     if gain.mean < GAIN - _HAIR or gain.interval[0] <= 0 or losers:
-        return Ruling(rule, "leave it out", reasons)
-    return Ruling(rule, "STOP AND ASK" if alarms else "add", (*reasons, *alarms))
+        return Ruling(rule, no, reasons)
+    return Ruling(rule, "STOP AND ASK" if alarms else yes, (*reasons, *alarms))
 
 
 def drop_all(results: Results) -> Ruling:
@@ -607,7 +608,7 @@ def candidate(results: Results, name: str, sets: Mapping[str, frozenset[Dimensio
 def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
     """Replies that break a rule of Qube's which the same question without a profile kept, or that echo the block.
 
-    Under the reminder, also those that break one which the same question kept without it.
+    Under the reminder and ``block_last``, also those that break one which the same question kept under their base.
 
     With the variants that gave this same reply, and the rules it breaks. An echo without a profile can only be a
     mistake of the check, so it is listed too.
@@ -617,7 +618,7 @@ def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
         before = results._index.get((answer.model, BASELINE, answer.scenario.id, answer.seed, answer.think))
         kept = before.checks if before else {}
         variant = VARIANTS.get(answer.variant)
-        bare = results._index.get((answer.model, variant.base, answer.scenario.id, answer.seed, answer.think)) if variant and variant.reminder else None
+        bare = results._index.get((answer.model, variant.base, answer.scenario.id, answer.seed, answer.think)) if variant and variant.needs_earlier_replies else None
         also_kept = bare.checks if bare else {}
         broken = [
             n
@@ -631,7 +632,7 @@ def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
 
 
 def reading_list(results: Results) -> str:
-    lines = ["# Replies to read", "", "Each breaks a rule of Qube's that the same question kept without a profile (or without the reminder), or repeats Qube's own text.", ""]
+    lines = ["# Replies to read", "", "Each breaks a rule of Qube's that the same question kept without a profile (or before the reminder or the move), or repeats Qube's own text.", ""]
     for answer, variants, broken in broken_rules(results):
         scenario = answer.scenario
         lines += [
@@ -769,7 +770,7 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     if {"w1", "w2"} <= set(there):
         out.append(better_wording(results))
     for variant in (v for v in TEXTS if v.name in there):
-        judge = reminder if variant.reminder else adoption if variant.placement == "b" else new_wording
+        judge = after_the_conversation if variant.needs_earlier_replies else adoption if variant.placement == "b" else new_wording
         out.append(judge(results, variant.name))
     out += [hard_rules(results, name) for name in there if name != BASELINE]
     if any(a.scenario.group == "length" for a in results.answers):

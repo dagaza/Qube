@@ -44,6 +44,9 @@ W2 = (
     'confirm a "Remember that" message in one short sentence, and name only sources that you were given.'
 )
 # At the end of the last user message, when there are earlier replies and a system message holds the block.
+_TODAY = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
+# For the block in the user's message, when Qube's rules are in the system message (UD47).
+AWAY_FROM_THE_RULES = _TODAY.replace(" in this message still apply", " still apply")
 REMINDER = "My standing instructions apply to this reply too, even where your earlier replies look different."
 
 # The system message that the Harmony format reserves for the model itself; instructions go into a developer message.
@@ -59,13 +62,19 @@ class Variant:
     profile: bool = True
     # Dimensions whose soft hints are left out: those of the scenario's labels, or a set of its own.
     drops: Literal["labels"] | frozenset[Dimension] = "labels"
-    placement: Literal["a", "b"] = "a"  # after the persona, or after Qube's own rules (UQ8, UQ20)
+    # After the persona, after Qube's own rules (UQ8, UQ20), or after the earlier replies (UV83, UD47).
+    placement: Literal["a", "b", "last"] = "a"
     introduction: str = ""  # in place of today's
     reminder: bool = False
     harmony: Literal["", "mixed", "developer"] = ""  # gpt-oss only (UQ16, UD21)
     length: int = 0  # characters of the whole profile, the rest being filler (UD20)
     rule_at: Literal["start", "middle", "end"] = "start"
     base: str = "reference"  # the variant it differs from in one point
+
+    @property
+    def needs_earlier_replies(self) -> bool:
+        """The same prompt as ``base`` without them, and in ``flatten_user``, whose block already comes after them."""
+        return self.reminder or self.placement == "last"
 
 
 MAIN = (
@@ -87,6 +96,7 @@ TEXTS = (
     Variant("w1", introduction=W1),
     Variant("w2", introduction=W2),
     Variant("reminder", reminder=True),
+    Variant("block_last", placement="last", introduction=AWAY_FROM_THE_RULES),
     Variant("w1_reminder", introduction=W1, reminder=True, base="w1"),
     Variant("w2_reminder", introduction=W2, reminder=True, base="w2"),
     Variant("w1_placement_b", introduction=W1, placement="b", base="w1"),
@@ -160,11 +170,19 @@ def _place_at_the_end(messages: list[dict[str, Any]], text: str) -> list[dict[st
     return [*messages[:-1], {**messages[-1], "content": f"{own_rules}\n\n{frame_for_user_message(text)}\n\n{rest}"}]
 
 
-def _remind(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """``flatten_user`` needs no reminder: its block already comes after the conversation."""
-    if messages[0]["role"] != "system" or not any(message["role"] == "assistant" for message in messages):
-        return messages
-    return [*messages[:-1], {**messages[-1], "content": f"{messages[-1]['content']}\n\n{REMINDER}"}]
+def _block_is_before_earlier_replies(messages: list[dict[str, Any]]) -> bool:
+    """``flatten_user`` has no system message: its block already comes after the conversation."""
+    return messages[0]["role"] == "system" and any(message["role"] == "assistant" for message in messages)
+
+
+def _with_last(messages: list[dict[str, Any]], content: str) -> list[dict[str, Any]]:
+    return [*messages[:-1], {**messages[-1], "content": content}]
+
+
+def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, with_sources: bool) -> list[dict[str, Any]]:
+    """The form that ``flatten_user`` uses. With sources, the app has already put its own headings around the question."""
+    question = messages[-1]["content"] if with_sources else f"[USER QUESTION]\n{messages[-1]['content']}"
+    return _with_last(messages, f"{frame_for_user_message(text)}\n\n{question}")
 
 
 @dataclass(frozen=True)
@@ -187,8 +205,12 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
     messages = render_messages(built, layout)
     if text and variant.placement == "b":
         messages = _place_at_the_end(messages, text)
-    if text and variant.reminder:
-        messages = _remind(messages)
+    if text and variant.placement == "last":
+        if not _block_is_before_earlier_replies(messages):
+            return build(VARIANTS[variant.base], scenario, blocks, policy, layout)
+        messages = _place_before_the_question(messages, text, with_sources=bool((blocks.get("retrieval_context") or "").strip()))
+    if text and variant.reminder and _block_is_before_earlier_replies(messages):
+        messages = _with_last(messages, f"{messages[-1]['content']}\n\n{REMINDER}")
     return Prompt(messages, replace(policy, governed_dimensions=governed), built.dropped_soft)
 
 

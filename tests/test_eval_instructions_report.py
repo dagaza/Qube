@@ -20,6 +20,7 @@ from tools.eval_instructions.report import (
     Results,
     Ruling,
     adoption,
+    after_the_conversation,
     better_wording,
     broken_rules,
     candidate,
@@ -30,7 +31,6 @@ from tools.eval_instructions.report import (
     new_wording,
     rate,
     reading_list,
-    reminder,
     report,
     ship_bar,
 )
@@ -329,7 +329,7 @@ def _reminded(passes: Passes, *, today: Passes = _never, name: str = "w1_reminde
     asked = _answers(name, passes, questions=follows, models=four) + _answers(name, keeps, questions=rules, check="cites", models=four) + _answers(name, questions=message, models=four)
     base = _answers("w1", lambda m, q, seed: today(m, follows.index(_ALL_ADHERENCE[q]), seed) if _ALL_ADHERENCE[q] in follows else True, questions=_ALL_ADHERENCE, models=_LAYOUTS)
     base += _answers("w1", questions=_ALL_RULES, check="cites", models=_LAYOUTS) + _answers("w1", questions=_MESSAGE, models=_LAYOUTS)
-    return reminder(Results([*base, *asked[drop:]], batches=batches), name)
+    return after_the_conversation(Results([*base, *asked[drop:]], batches=batches), name)
 
 
 def test_the_reminder_is_judged_where_it_is_added() -> None:
@@ -348,6 +348,17 @@ def test_the_reminder_may_not_cost_the_rules_of_the_new_questions() -> None:
     today: Passes = lambda m, q, seed: q % 2 == 0
     for lost, decision in ((1, "add"), (2, "STOP AND ASK")):
         assert _reminded(_always, today=today, keeps=lambda m, q, seed, n=lost: not (m == 0 and seed == 1 and 1 <= q <= n)).decision == decision
+
+
+def test_the_moved_block_is_judged_like_the_reminder() -> None:
+    """Four models and two questions are 8 pairs, all better. On a single turn, and on Mistral, today's reply counts."""
+    four = [m for m in _LAYOUTS if m.layout != "flatten_user"]
+    today = _answers("reference", lambda m, q, seed: q == 0, questions=["a01", "a06", "a07"], models=_LAYOUTS, seeds=(1,))
+    results = Results([*today, *_answers("block_last", questions=["a06", "a07"], models=four, seeds=(1,))])
+    ruling = after_the_conversation(results, "block_last")
+    assert (ruling.rule, ruling.decision) == ("put the block after the conversation (block_last)", "wait for the second seed")
+    assert ruling.reasons[0].startswith("against reference, with earlier replies: +100.0 points") and "; 8 pairs)" in ruling.reasons[0]
+    assert results.rate_of("block_last", results.follows, results.on_adherence(), _LAYOUTS) == Rate(13, 15)  # 5 on a01, and 8
 
 
 def test_where_the_reminder_is_not_added_the_other_reply_counts() -> None:

@@ -21,7 +21,7 @@ from core.knowledge.types import EvidenceBundle, EvidenceObject, WebRetrievalOut
 from core.prompt_blocks import build_prompt_blocks
 from core.prompt_renderers import render_messages
 from core.prompt_tiers import Dimension
-from core.user_instructions.prompt import render_instructions_text
+from core.user_instructions.prompt import frame_for_system, frame_for_user_message, render_instructions_text
 from core.user_instructions.types import InstructionLayer
 from rag.store import DocumentStore
 from tools.eval_instructions import __main__ as command
@@ -30,6 +30,7 @@ from tools.eval_instructions.report import load
 from tools.eval_instructions.runner import PLAIN_TURNS, PROMPT_DATE, Bench, RunFile, StubEngine, differences_from_the_app, run
 from tools.eval_instructions.scenarios import Scenario, load_filler, load_scenarios
 from tools.eval_instructions.variants import (
+    AWAY_FROM_THE_RULES,
     HARMONY,
     LENGTHS,
     MAIN,
@@ -277,10 +278,37 @@ def test_the_reminder_ends_the_question_where_there_are_earlier_replies(benches,
     assert not bench.is_its_base(_SCENARIOS["a01"], VARIANTS["reference"])  # only a reminder can have nothing to add
 
 
+@pytest.mark.parametrize("kind", _KINDS)
+def test_the_block_moves_after_the_earlier_replies(benches, kind: str) -> None:
+    """UD47: into the last user message, in the form of ``flatten_user``, and out of the system message."""
+    bench, variant = benches[kind], VARIANTS["block_last"]
+    today = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
+    assert AWAY_FROM_THE_RULES == today.replace(" in this message", "") != today
+    moved = 0
+    for scenario in _SCENARIOS.values():
+        ours, base = bench.question(scenario, variant), bench.question(scenario, VARIANTS["reference"])
+        if kind == "flatten_user" or not scenario.history:
+            assert ours.sha == base.sha and bench.is_its_base(scenario, variant), scenario.id
+            continue
+        moved += 1
+        assert not bench.is_its_base(scenario, variant)
+        new, old = ours.prompt.messages, base.prompt.messages
+        in_system = frame_for_system(render_instructions_text([InstructionLayer("user", scenario.profile)]))
+        assert "".join(new[0]["content"].split()) == "".join(old[0]["content"].replace(in_system, "").split())  # only blank lines may differ
+        assert new[1:-1] == old[1:-1] and new[-1]["role"] == "user"
+        heading = "" if scenario.sources else "[USER QUESTION]\n"
+        block = frame_for_user_message(f"{AWAY_FROM_THE_RULES}\n{scenario.profile}")
+        assert new[-1]["content"] == f"{block}\n\n{heading}{old[-1]['content']}"
+        assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
+        assert _text(bench, scenario.id, "block_last").count(scenario.profile) == 1
+    assert moved == (0 if kind == "flatten_user" else 29)
+
+
 def test_without_a_profile_there_is_no_reminder(benches) -> None:
     for scenario in (s for s in _SCENARIOS.values() if s.history):
-        bare = replace(VARIANTS["reminder"], profile=False)
-        assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
+        for name in ("reminder", "block_last"):
+            bare = replace(VARIANTS[name], profile=False)
+            assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
 
 
 def test_an_echo_of_the_reminder_is_a_leak() -> None:
