@@ -1921,6 +1921,13 @@ The entries below are starting points for the briefs.
     - **Acceptance:** the new tests pass, U14 is unchanged, and the full suite matches U7d's run, with the same 4 known failures.
     - **Changelog:** nothing, because users see no change yet.
     - **Rollback:** revert the commit. **Size:** S.
+  - **As built (2026-12-16)**
+    - `core/user_instructions/governs.py`: the locked code, byte for byte. Two references in its opening comment now name UD41. Nothing calls it until U3a.
+    - `tests/test_user_instructions_governs.py`, 109 tests. The held-out texts must give at least 40, 57 and 39 right, and at most 5, 1 and 3 wrong (UD44).
+    - **One shelved test was wrong.** It compares each text with the same text as a list, and put a second list mark on lines that had one ("- - …"). One held-out text changed its answer for that reason. It now leaves such lines alone, and all 687 texts give the same answer. Only the start of that line was looked at, so nothing was tuned on it.
+    - **29 deliberate mistakes are each caught.** The first run missed five, so four sentences and one check were added to the tests.
+    - U14 is unchanged. The full suite gives U7d's result on all 7,656 tests it held, with the same 4 known failures. 123 tests are new: this stage's 109, and 14 for checks that U7c fixed.
+    - **Scratch evidence:** `../qube-scratch/instructions/u8b/`, and `2026-12-16_u8b.xml` beside it.
 
 ### Phase 3 — Worker, budget, telemetry and deep research (U3, U6)
 
@@ -2405,7 +2412,7 @@ Write the result into §6 (the stage list) and this section (the interface map),
    | `build_prompt_blocks(reply_shape_parts=())`. When given, they replace `reply_shape_hint`, and join to one space plus the stripped hint | U15b | U3a |
    | `harmony_reply_guidance_parts(policy)` | U15c | U2b |
    | `InstructionProfile(id, name, body, created_at, updated_at)`, `ActiveInstructions(profile_id, body)`, and the store API (§5.2) | U1 | U2a, U3a, U4a, U10a |
-   | The way to find the governed dimensions: `frozenset[Dimension]` for a profile (UD31; was `governed_dimensions(body)`, U17a) | U8 | U3a, U4b, U11 |
+   | `governed_dimensions(body) -> frozenset[Dimension]` in `core/user_instructions/governs.py` (UD41) | U8b | U3a, U4b, U11 |
    | `LintNotice(code, message)`, `lint(body) -> tuple[LintNotice, ...]` (no `LintContext`: UV61) | U17b | U4b, U11 |
    | `InstructionLayer(kind, body, source_id)`, where `kind` is organisation, user, folder or chat; `render_instructions_text(layers) -> str`, without a frame, and empty when no layer has text; `frame_for_system(text)` and `frame_for_user_message(text)` (UD29) | U2a | U3a, U6, U13, U22 |
    | `split_governed(parts, governed) -> (kept, dropped)` in `core/prompt_tiers.py` | U2b | U3c |
@@ -2706,7 +2713,8 @@ Before you stop, even in the middle of a stage:
   - U7c's Think sample is done (§6, U7c, step 3c): with Think on, Qwen3.5-9B follows profiles about as well as with it off, as far as 12 questions can tell. That was the last planned model run of U7c's step 3. Measuring goes on with Think off, and U8a's rerun adds one Think run (UD39).
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
-- **Next:** U8b, the detector. Its brief is in §6, U8, approved by the owner (no model needed). Then U8a, U8c and U8d, each with its brief. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
+  - U8b is done (§6, U8): the detector and its tests are in the repo, and nothing calls it yet.
+- **Next:** the brief for U8a (UD42): the two wordings, the reminder, the 24 new questions, and the runs, about 7.5 hours. Then U8c and U8d. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
@@ -2750,7 +2758,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U7c | The Think sample: 24 replies on Qwen3.5-9B. With Think on it follows the profile in 12 of 12, against 11 and 10 of 12 with it off: no sign of harm, and a gain can't be shown. Finding UV81 | Step 3c done; UD39 agreed | `d3ad5c1` |
 | 2026-12-16 | U7c | Steps 4a and 4b: how Qube finds the governed dimensions. Keeping every hint loses 5.6 points against the labels, the detector 1.6, by hand. Finding UV82 | Step 4 done, without 4c and 4d; UD41 agreed | `5f35870` |
 | 2026-12-16 | U7c | Step 5: the report, with options and recommendations for U8a to U8d. Findings UV83–UV85. The grounding score shows no loss | U7c done; UD42–UD46 agreed | `b5c8d1e` |
-| 2026-12-16 | U8b | Brief written; its assumptions checked in scratch | Approved | — |
+| 2026-12-16 | U8b | Brief written; its assumptions checked in scratch | Approved | `03c989e` |
+| 2026-12-16 | U8b | The detector is back as it was, with 109 tests that hold what it reaches. One shelved test was corrected | Done | — |
 
 ---
 
