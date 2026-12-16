@@ -31,6 +31,7 @@ from tools.eval_instructions.report import (
     hard_rules,
     load,
     new_wording,
+    no_sources_confirmed,
     no_sources_sentence,
     rate,
     reading_list,
@@ -231,7 +232,7 @@ def test_the_second_batch_is_counted_when_asked_for() -> None:
     answers = _wording("reference")
     assert len(Results(answers).answers) == (32 + 24) * 10 and len(Results(answers, batches=("first", "second")).answers) == (42 + 34 + 4) * 10
     for wrong in ((), ("third",)):
-        with pytest.raises(ValueError, match="the batches are first, second, sources"):
+        with pytest.raises(ValueError, match="the batches are first, second, sources, more_sources"):
             Results([], batches=wrong)
 
 
@@ -398,6 +399,8 @@ def test_the_report_gives_each_variant_its_own_rule() -> None:
         "say when there are no sources (block_last_no_sources): nothing to compare yet",
     ):
         assert f"- **{verdict}**" in text
+    confirmed = "- **say when there are no sources, on the fresh questions (block_last_no_sources): nothing to compare yet**"
+    assert confirmed not in text and confirmed in report(Results(answers, batches=("first", "more_sources")))
 
 
 def test_one_model_that_loses_much_is_not_adopted_unseen() -> None:
@@ -453,6 +456,33 @@ def test_the_sentence_must_leave_ordinary_replies_alone() -> None:
     for text in ("I have no sources for this.", "Here it is, without any outside references.", "No tengo ninguna fuente.", "Je le dis sans source."):
         assert [_sentence(final=text, loud=n).decision for n in (1, 2)] == ["add", "leave it out"], text
     assert _sentence(final="Salt has many sources, and rivers are the main source.", loud=40).decision == "add"
+
+
+def _confirmed(names_none: Passes = _always, keeps: Passes = _always, *, before: Passes = _never, drop: int = 0, batches=("first", "second", "more_sources")) -> Ruling:
+    """Five models and one seed: 12 fresh questions, and the 12 where nothing was found or something is to be remembered."""
+    fresh = [f"t{n:02d}" for n in range(1, 13)]
+    others = [s.id for s in _SCENARIOS.values() if s.turn in ("library_empty", "web_empty", "remember")]
+    assert others == [f"h{n}" for n in range(14, 22)] + ["e07", "e08", "e09", "e10"]
+    said = _answers("block_last_no_sources", names_none, questions=fresh, check="no_citations", models=_LAYOUTS, seeds=(1,))
+    said += _answers("block_last_no_sources", keeps, questions=others, check="says_not_found", models=_LAYOUTS, seeds=(1,))
+    # What run 5 found doesn't count here, nor does a second seed.
+    said += _answers("block_last_no_sources", _never, questions=["h23", "h24"], check="no_citations", models=_LAYOUTS)
+    base = [a for v in ("reference", "block_last") for a in _answers(v, before, questions=fresh, check="no_citations", models=_LAYOUTS, seeds=(1,))]
+    base += [a for v in ("reference", "block_last") for a in _answers(v, questions=others, check="says_not_found", models=_LAYOUTS)]
+    return no_sources_confirmed(Results([*base, *said[drop:]], batches=batches), "block_last_no_sources")
+
+
+def test_the_sentence_is_confirmed_on_fresh_questions_alone() -> None:
+    """60 pairs each: 6 are 10 points and 5 are 8.3; 3 lost ones of the others are 5 points."""
+    ruling = _confirmed()
+    assert (ruling.rule, ruling.decision) == ("say when there are no sources, on the fresh questions (block_last_no_sources)", "add")
+    assert "+100.0 points" in ruling.reasons[0] and all("; 60 pairs)" in reason for reason in ruling.reasons)
+    for better, decision in ((6, "add"), (5, "leave it out")):
+        assert _confirmed(before=lambda m, q, seed, n=better: not (m == 0 and q < n)).decision == decision
+    assert _confirmed(before=lambda m, q, seed: not (q == 0 or (q == 1 and m < 2))).decision == "leave it out"  # 11.7 points, on two questions
+    for lost, decision in ((3, "add"), (4, "leave it out")):
+        assert _confirmed(keeps=lambda m, q, seed, n=lost: not (m == 0 and q < n)).decision == decision
+    assert _confirmed(drop=1).decision == _confirmed(batches=("more_sources", "first")).decision == "not complete"
 
 
 def test_the_sentence_counts_only_where_there_are_no_sources() -> None:

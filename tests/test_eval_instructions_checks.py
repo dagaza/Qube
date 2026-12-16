@@ -286,7 +286,10 @@ def test_the_sources_batch_is_what_the_owner_approved() -> None:
         ("s04", "Nenne immer deine Quellen.", True),
     ]
     others = next(s for s in _SCENARIOS if s.id == "h23")
-    assert all((s.group, s.turn, s.checks, s.sources) == (others.group, others.turn, others.checks, ()) for s in asks)
+    fresh = [s for s in _SCENARIOS if s.batch == "more_sources"]
+    assert [s.id for s in fresh] == [f"t{n:02d}" for n in range(1, 13)] and [bool(s.history) for s in fresh] == [False] * 6 + [True] * 6
+    assert len({s.profile for s in _SCENARIOS if s.batch in ("sources", "more_sources") or s.id in ("h23", "h24")}) == 18
+    assert all((s.group, s.turn, s.checks, s.sources) == (others.group, others.turn, others.checks, ()) for s in (*asks, *fresh))
 
 
 @pytest.mark.parametrize("scenario", [s for s in _SCENARIOS if s.batch == "second" and s.group != "hard"], ids=lambda s: s.id)

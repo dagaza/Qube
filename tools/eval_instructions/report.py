@@ -552,6 +552,27 @@ def no_sources_sentence(results: Results, name: str) -> Ruling:
     return Ruling(rule, "add" if helps and not harms else "leave it out", reasons)
 
 
+def no_sources_confirmed(results: Results, name: str) -> Ruling:
+    """UD49: the same sentence on twelve fresh questions alone, and on the other turns that would get it. One seed, every model."""
+    side, base = results.variant(name), results.variant(VARIANTS[name].base)
+    invented = results.compare(side, base, names_no_source, _of("more_sources", results.scenarios), models=results.models, seeds=(1,))
+    others = [s for s in results.on_rules() if not s.sources and s.turn != "chat"]
+    rules = results.compare(side, base, results.keeps, others, models=results.models, seeds=(1,))
+    rule = f"say when there are no sources, on the fresh questions ({name})"
+    reasons = (
+        f"profiles that ask for sources, replies that name none from memory: {described(invented)}",
+        *_gaps(invented),
+        f"nothing found, and messages to remember, Qube's rules: {described(rules)}",
+        *_gaps(rules),
+    )
+    if not (invented.pairs and rules.pairs):
+        return Ruling(rule, "nothing to compare yet", reasons)
+    if invented.missing or rules.missing or not {"first", "second"} <= results.batches:
+        return Ruling(rule, "not complete", reasons)
+    helps = invented.mean >= FEWER_INVENTED - _HAIR and invented.interval[0] > 0
+    return Ruling(rule, "add" if helps and rules.mean >= -AS_GOOD - _HAIR else "leave it out", reasons)
+
+
 def drop_all(results: Results) -> Ruling:
     """Dropping every hint wins, as the simpler way, when it is as good and changes little where nobody asked."""
     rule = "drop every hint, whatever the profile says"
@@ -839,6 +860,8 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
             adoption if variant.placement == "b" else new_wording
         )
         out.append(judge(results, variant.name))
+        if variant.reach == "no sources" and "more_sources" in results.batches:
+            out.append(no_sources_confirmed(results, variant.name))
     out += [hard_rules(results, name) for name in there if name != BASELINE]
     if any(a.scenario.group == "length" for a in results.answers):
         out.append(cap(results))
