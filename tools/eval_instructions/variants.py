@@ -29,6 +29,23 @@ OTHER_INTRODUCTION = (
     "in the current message, and Qube's rules on sources, citations and accuracy."
 )
 
+# U8a (UD42). The first names the earlier replies, the second also the rules of Qube's that replies lost.
+_STILL_FIRST = (
+    "They take precedence over Qube's default tone, length and formatting hints. "
+    "If the user's current message asks for something different, follow the message. "
+)
+_EVERY_REPLY = (
+    "The user wrote these standing instructions for every reply in this conversation. "
+    "Follow them in this reply too, even where your earlier replies look different. "
+)
+W1 = f"{_EVERY_REPLY}{_STILL_FIRST}Qube's rules on sources, citations and accuracy in this message still apply."
+W2 = (
+    f"{_EVERY_REPLY}{_STILL_FIRST}Qube's rules in this message still apply: keep the citations and cautions they ask for, "
+    'confirm a "Remember that" message in one short sentence, and name only sources that you were given.'
+)
+# At the end of the last user message, when there are earlier replies and a system message holds the block.
+REMINDER = "My standing instructions apply to this reply too, even where your earlier replies look different."
+
 # The system message that the Harmony format reserves for the model itself; instructions go into a developer message.
 _HARMONY_SYSTEM = (
     "You are Qube, an offline AI assistant.\n\n"
@@ -43,10 +60,12 @@ class Variant:
     # Dimensions whose soft hints are left out: those of the scenario's labels, or a set of its own.
     drops: Literal["labels"] | frozenset[Dimension] = "labels"
     placement: Literal["a", "b"] = "a"  # after the persona, or after Qube's own rules (UQ8, UQ20)
-    other_wording: bool = False
+    introduction: str = ""  # in place of today's
+    reminder: bool = False
     harmony: Literal["", "mixed", "developer"] = ""  # gpt-oss only (UQ16, UD21)
     length: int = 0  # characters of the whole profile, the rest being filler (UD20)
     rule_at: Literal["start", "middle", "end"] = "start"
+    base: str = "reference"  # the variant it differs from in one point
 
 
 MAIN = (
@@ -55,7 +74,7 @@ MAIN = (
     Variant("wording_only", drops=frozenset()),
     Variant("drop_all", drops=frozenset(Dimension)),
     Variant("placement_b", placement="b"),
-    Variant("other_wording", other_wording=True),
+    Variant("other_wording", introduction=OTHER_INTRODUCTION),
 )
 HARMONY = (Variant("harmony_mixed", harmony="mixed"), Variant("harmony_developer", harmony="developer"))
 LENGTHS = tuple(
@@ -63,7 +82,17 @@ LENGTHS = tuple(
     for length in (500, 2000, 4000)
     for place in ("start", "middle", "end")
 )
-VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS)}
+# Asked for by name only.
+TEXTS = (
+    Variant("w1", introduction=W1),
+    Variant("w2", introduction=W2),
+    Variant("reminder", reminder=True),
+    Variant("w1_reminder", introduction=W1, reminder=True, base="w1"),
+    Variant("w2_reminder", introduction=W2, reminder=True, base="w2"),
+    Variant("w1_placement_b", introduction=W1, placement="b", base="w1"),
+    Variant("w2_placement_b", introduction=W2, placement="b", base="w2"),
+)
+VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS, *TEXTS)}
 
 
 def variant_named(name: str) -> Variant:
@@ -99,15 +128,16 @@ def long_body(rule: str, length: int, rule_at: str, filler: Sequence[str]) -> st
 def instructions(variant: Variant, body: str) -> str:
     """The text for ``PromptBlocks.user_instructions``: an introduction and the body."""
     text = render_instructions_text([InstructionLayer("user", body)])
-    if not variant.other_wording:
+    if not variant.introduction:
         return text
     _introduction, cleaned_body = text.split("\n", 1)
-    return f"{OTHER_INTRODUCTION}\n{cleaned_body}"
+    return f"{variant.introduction}\n{cleaned_body}"
 
 
 def frame_of(variant: Variant) -> str:
-    """The block without the user's own words, for the leak check."""
-    return frame_for_system(instructions(variant, "-"))
+    """Qube's own text around the user's words, for the leak check."""
+    frame = frame_for_system(instructions(variant, "-"))
+    return f"{frame}\n{REMINDER}" if variant.reminder else frame
 
 
 def governed_dimensions(variant: Variant, scenario: Scenario) -> frozenset[Dimension]:
@@ -130,6 +160,13 @@ def _place_at_the_end(messages: list[dict[str, Any]], text: str) -> list[dict[st
     return [*messages[:-1], {**messages[-1], "content": f"{own_rules}\n\n{frame_for_user_message(text)}\n\n{rest}"}]
 
 
+def _remind(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """``flatten_user`` needs no reminder: its block already comes after the conversation."""
+    if messages[0]["role"] != "system" or not any(message["role"] == "assistant" for message in messages):
+        return messages
+    return [*messages[:-1], {**messages[-1], "content": f"{messages[-1]['content']}\n\n{REMINDER}"}]
+
+
 @dataclass(frozen=True)
 class Prompt:
     messages: list[dict[str, Any]]
@@ -150,6 +187,8 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
     messages = render_messages(built, layout)
     if text and variant.placement == "b":
         messages = _place_at_the_end(messages, text)
+    if text and variant.reminder:
+        messages = _remind(messages)
     return Prompt(messages, replace(policy, governed_dimensions=governed), built.dropped_soft)
 
 

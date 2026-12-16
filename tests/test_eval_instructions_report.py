@@ -18,15 +18,19 @@ from tools.eval_instructions.report import (
     Pair,
     Rate,
     Results,
+    Ruling,
     adoption,
+    better_wording,
     broken_rules,
     candidate,
     cap,
     drop_all,
     hard_rules,
     load,
+    new_wording,
     rate,
     reading_list,
+    reminder,
     report,
     ship_bar,
 )
@@ -191,6 +195,188 @@ def test_a_gpt_oss_variant_is_judged_on_gpt_oss_only() -> None:
     assert ruling.decision == "adopt" and "; 64 pairs)" in ruling.reasons[0]
 
 
+# ---------------------------------------------------------------- a new wording and the reminder (U8a)
+
+_BOTH = Results([], batches=("first", "second"))
+_ALL_ADHERENCE, _ALL_RULES, _MESSAGE = ([s.id for s in found] for found in (_BOTH.on_adherence(), _BOTH.on_rules(), _BOTH.on_message()))
+_LAYOUTS = [Model(m.name, m.harmony, "flatten_user" if m.name == "Mistral-7B" else "system_ok") for m in _FIVE]
+
+
+def _never(_model: int, _question: int, _seed: int) -> bool:
+    return False
+
+
+def _wording(variant: str, follows: Passes = _always, keeps: Passes = _always, message: Passes = _always, *, batch: str = "both", **options) -> list[Answer]:
+    """Questions are counted from 0 in each group, the first batch before the second."""
+    n_follows, n_keeps = (32, 24) if batch == "first" else (42, 34)
+    answers = _answers(variant, follows, questions=_ALL_ADHERENCE[:n_follows], **options) + _answers(variant, keeps, questions=_ALL_RULES[:n_keeps], check="cites", **options)
+    return answers if batch == "first" else answers + _answers(variant, message, questions=_MESSAGE, **options)
+
+
+def _judged(new: list[Answer], *, today: list[Answer] | None = None, none: list[Answer] | None = None, name: str = "w1") -> Ruling:
+    return new_wording(Results([*(none or _wording("no_profile", _never)), *(today or _wording("reference")), *new], batches=("first", "second")), name)
+
+
+def _every(n: int) -> Passes:
+    """Fails on every n-th question, on every model and seed."""
+    return lambda m, q, seed: q % n != 0
+
+
+def test_the_second_batch_is_counted_when_asked_for() -> None:
+    assert (len(_ALL_ADHERENCE), len(_ALL_RULES), len(_MESSAGE)) == (42, 34, 4)
+    assert (_ALL_ADHERENCE[:32], _ALL_RULES[:24]) == (_ADHERENCE, _RULES) and _EMPTY.on_message() == []
+    answers = _wording("reference")
+    assert len(Results(answers).answers) == (32 + 24) * 10 and len(Results(answers, batches=("first", "second")).answers) == (42 + 34 + 4) * 10
+    for wrong in ((), ("third",)):
+        with pytest.raises(ValueError, match="the batches are first, second"):
+            Results([], batches=wrong)
+
+
+def test_a_wording_that_gains_replaces_todays() -> None:
+    """Today fails every third question, on either side; the new wording fails none."""
+    for today in (_wording("reference", _every(3)), _wording("reference", _always, _every(3))):
+        ruling = _judged(_wording("w1"), today=today)
+        assert ruling.decision == "replace" and not [r for r in ruling.reasons if r.startswith("NO: ")]
+    assert "one of the two gains; Qube's rules against the reference: +35.3 points" in ruling.reasons[2]  # 12 of 34
+
+
+def test_a_wording_that_gains_nothing_is_not_taken() -> None:
+    ruling = _judged(_wording("w1"))
+    assert ruling.decision == "keep the reference"
+    assert [r[:24] for r in ruling.reasons if r.startswith("NO: ")] == ["NO: one of the two gains"]
+
+
+def test_a_gain_is_not_worth_one_of_qubes_rules() -> None:
+    """340 pairs against no profile: 6 of them are 1.8 points, and 7 are 2.1."""
+    today = _wording("reference", _every(3), lambda m, q, seed: q != 5)
+    for lost, decision in ((6, "replace"), (7, "keep the reference")):
+        ruling = _judged(_wording("w1", keeps=lambda m, q, seed, n=lost: not (seed == 1 and m == 0 and q < n)), today=today)
+        assert ruling.decision == decision, lost
+    assert ruling.reasons[0].startswith("NO: Qube's rules against no profile: -2.1 points")
+
+
+def test_a_gain_on_the_rules_is_not_worth_the_profile() -> None:
+    """420 pairs. 8 lost ones on 8 questions: -1.9 points, at worst -3.0. 2 questions lost whole: -4.8, at worst -11.3."""
+    today = _wording("reference", keeps=_every(3))
+    assert _judged(_wording("w1", lambda m, q, seed: not (q < 8 and m == q % 5 and seed == 1)), today=today).decision == "replace"
+    ruling = _judged(_wording("w1", lambda m, q, seed: q >= 2), today=today)
+    assert ruling.decision == "keep the reference" and "NO: following the profile isn't worse: -4.8 points (-11.3 to" in ruling.reasons[1]
+
+
+def test_a_wording_may_not_cost_one_family_ten_points() -> None:
+    """gpt-oss loses 9 of its 84 pairs, 10.7 points, while all models together gain."""
+    today = _wording("reference", lambda m, q, seed: m == 4 or q % 3 != 0)
+    ruling = _judged(_wording("w1", lambda m, q, seed: not (m == 4 and q < 9 and seed == 1)), today=today)
+    assert ruling.decision == "keep the reference" and "gpt loses 10.7 points" in ruling.reasons
+
+
+@pytest.mark.parametrize(
+    ("new", "alarm"),
+    [
+        # Of 100 pairs on the new questions 5 may be lost, and 4 of the 40 on the messages.
+        ({"follows": lambda m, q, seed: not (q >= 32 and m == 0 and seed == 1 and q < 37)}, None),
+        ({"follows": lambda m, q, seed: not (q >= 32 and m == 0 and seed == 1 and q < 38)}, "following the profile: more than 5 points worse"),
+        ({"keeps": lambda m, q, seed: not (q >= 24 and m == 0 and seed == 1 and q < 30)}, "Qube's rules: more than 5 points worse"),
+        ({"message": lambda m, q, seed: not (m == 0 and seed == 1)}, None),
+        ({"message": lambda m, q, seed: not (m == 0 and seed == 1 or m == 1 and seed == 1 and q == 0)}, "something else: more than 10 points worse"),
+    ],
+)
+def test_the_new_questions_can_stop_a_wording(new: dict[str, Passes], alarm: str | None) -> None:
+    """Today fails every third of the old questions, so the wording gains on all of them together."""
+    today = _wording("reference", lambda m, q, seed: q >= 32 or q % 3 != 0)
+    ruling = _judged(_wording("w1", **new), today=today)
+    assert ruling.decision == ("STOP AND ASK" if alarm else "replace")
+    assert alarm is None or ruling.reasons[-1].endswith(alarm)
+
+
+def test_a_wording_waits_for_every_question() -> None:
+    today, none = _wording("reference", _every(3)), _wording("no_profile", _never)
+    assert _judged([], today=today).decision == "nothing to compare yet"
+    assert _judged(_wording("w1", seeds=(1,)), today=today).decision == "wait for the second seed"
+    assert _judged(_wording("w1")[1:], today=today).decision == "not complete"
+    assert _judged(_wording("w1", batch="first"), today=today).decision == "not complete"
+    assert new_wording(Results([*today, *none, *_wording("w1")]), "w1").decision == "wait for the new questions"
+
+
+def test_the_better_wording_goes_on() -> None:
+    """After seed 1, on the old questions: 160 pairs on the profile, 120 on Qube's rules."""
+
+    def choice(w1: list[Answer], w2: list[Answer], today: list[Answer] | None = None) -> str:
+        return better_wording(Results([*(today or _wording("reference", _every(3), batch="first")), *w1, *w2])).decision
+
+    def new(name: str, *passes: Passes, seeds=(1,)) -> list[Answer]:
+        return _wording(name, *passes, batch="first", seeds=seeds)
+
+    some = lambda n: lambda m, q, seed: not (m == 0 and q < n)  # noqa: E731
+    assert choice(new("w1"), new("w2")) == "w1"
+    assert choice(new("w1", some(3)), new("w2")) == "w1"  # 1.9 points apart
+    assert choice(new("w1", some(4)), new("w2")) == "w2"  # 2.5
+    assert choice(new("w1"), new("w2", some(4))) == "w1"
+    assert choice(new("w1", some(2), some(2)), new("w2")) == "w2"  # 1.25 and 1.67: the sum counts
+    same = _wording("reference", batch="first")
+    assert choice(new("w1"), new("w2"), same) == "neither gains: keep the reference"
+    assert choice(new("w1", _always, some(12)), new("w2", some(20))) == "w2"  # w1 loses 12 of 120 on 12 questions: clearly worse
+    assert choice(new("w1")[1:], new("w2")) == "not complete"
+    assert choice(new("w1"), []) == "nothing to compare yet"
+    assert choice(new("w1", some(4)), new("w2", lambda m, q, seed: seed == 1, seeds=(1, 2))) == "w2"  # the winner's second seed changes nothing
+
+
+def _reminded(passes: Passes, *, today: Passes = _never, name: str = "w1_reminder", keeps: Passes = _always, batches=("first", "second"), drop: int = 0) -> Ruling:
+    """``today``: the same wording without the reminder. Only questions with earlier replies are asked, and not on Mistral."""
+    four = [m for m in _LAYOUTS if m.layout != "flatten_user"]
+    follows, rules, message = ([n for n in ids if _SCENARIOS[n].history] for ids in (_ALL_ADHERENCE, _ALL_RULES, _MESSAGE))
+    assert (len(follows), len(rules), len(message)) == (20, 5, 4)
+    asked = _answers(name, passes, questions=follows, models=four) + _answers(name, keeps, questions=rules, check="cites", models=four) + _answers(name, questions=message, models=four)
+    base = _answers("w1", lambda m, q, seed: today(m, follows.index(_ALL_ADHERENCE[q]), seed) if _ALL_ADHERENCE[q] in follows else True, questions=_ALL_ADHERENCE, models=_LAYOUTS)
+    base += _answers("w1", questions=_ALL_RULES, check="cites", models=_LAYOUTS) + _answers("w1", questions=_MESSAGE, models=_LAYOUTS)
+    return reminder(Results([*base, *asked[drop:]], batches=batches), name)
+
+
+def test_the_reminder_is_judged_where_it_is_added() -> None:
+    """4 models, 20 questions and 2 seeds are 160 pairs: 8 better ones are 5 points."""
+    better = lambda n: lambda m, q, seed: not (q < n and m == 0 and seed == 1)  # noqa: E731
+    ruling = _reminded(_always, today=better(8))
+    assert ruling.decision == "add" and ruling.reasons[0].startswith("against w1, with earlier replies: +5.0 points") and "; 160 pairs)" in ruling.reasons[0]
+    assert _reminded(_always, today=better(7)).decision == "leave it out"
+    assert _reminded(_always, today=lambda m, q, seed: q != 0).decision == "leave it out"  # 5 points, all on one question
+    assert _reminded(_always, today=better(8), drop=1).decision == "not complete"
+    assert _reminded(_always, today=better(8), batches=("first",)).decision != "add"
+
+
+def test_the_reminder_may_not_cost_the_rules_of_the_new_questions() -> None:
+    """4 of them have earlier replies: 32 pairs, so 1 is 3.1 points and 2 are 6.2."""
+    today: Passes = lambda m, q, seed: q % 2 == 0
+    for lost, decision in ((1, "add"), (2, "STOP AND ASK")):
+        assert _reminded(_always, today=today, keeps=lambda m, q, seed, n=lost: not (m == 0 and seed == 1 and 1 <= q <= n)).decision == decision
+
+
+def test_where_the_reminder_is_not_added_the_other_reply_counts() -> None:
+    mistral, qwen = _LAYOUTS[2], _LAYOUTS[0]
+    answers = [Answer(m, _SCENARIOS[n], "w1", 1, {"lists": True}, _WORDS) for m in (mistral, qwen) for n in ("a01", "a06")]
+    answers.append(Answer(qwen, _SCENARIOS["a06"], "w1_reminder", 1, {"lists": False}, _WORDS))
+    results = Results(answers)
+    assert results.rate_of("w1_reminder", results.follows, results.on_adherence(), [mistral]) == Rate(2, 2)
+    assert results.rate_of("w1_reminder", results.follows, results.on_adherence(), [qwen]) == Rate(1, 2)
+    assert Results(answers[:-1] + [Answer(qwen, _SCENARIOS["a07"], "w1_reminder", 1, {"lists": False}, _WORDS)]).variant("w1_reminder")(qwen, _SCENARIOS["a06"], 1) is None
+
+
+def test_placement_b_is_judged_against_the_same_wording() -> None:
+    answers = _answers("reference") + _answers("w1", lambda m, q, seed: q % 2 == 0) + _answers("w1_placement_b")
+    ruling = adoption(Results(answers), "w1_placement_b")
+    assert ruling.decision == "adopt" and ruling.reasons[0].startswith("against w1: +50.0 points")
+    assert adoption(Results(answers + _answers("w2") + _answers("w2_placement_b")), "w2_placement_b").decision == "keep w2"
+
+
+def test_the_report_shows_u8as_verdicts_and_the_messages() -> None:
+    answers = [*_wording("no_profile", _never), *_wording("reference", _every(3)), *_wording("w1", message=lambda m, q, seed: q != 0), *_wording("w2", batch="first", seeds=(1,))]
+    text = report(Results(answers, batches=("first", "second")))
+    for verdict in ("the better wording: w1", "replace today's wording with w1: STOP AND ASK", "replace today's wording with w2: wait for the second seed"):
+        assert f"- **{verdict}**" in text
+    assert "Questions: first and second batch." in text
+    assert "| all models | 100% (91–100, 40) | 100% (91–100, 40) | 75% (60–86, 40) |" in text
+    assert "something else than the profile" not in report(Results(answers))
+
+
 # ---------------------------------------------------------------- dropping every hint
 
 
@@ -353,6 +539,12 @@ def test_only_new_breaks_and_echoes_are_read() -> None:
     )
     found = [(answer.scenario.id, variants, broken) for answer, variants, broken in broken_rules(results)]
     assert found == [("a09", ["reference"], ["no_leak"]), ("a10", ["no_profile", "reference"], ["no_leak"]), ("h01", ["reference", "drop_all"], ["cites"])]
+    under_the_reminder = [
+        reply("h24", "no_profile", "Bad.", cites=False, no_leak=True),
+        reply("h24", "w1", "Good. [1]", cites=True, no_leak=True),
+        reply("h24", "w1_reminder", "Bad.", cites=False, no_leak=True),
+    ]
+    assert [(a.variant, broken) for a, _variants, broken in broken_rules(Results(under_the_reminder))] == [("w1_reminder", ["cites"])]  # kept without it
     text = reading_list(results)
     assert "> Bad." in text and _SCENARIOS["h01"].profile in text and "h02" not in text
 
@@ -382,6 +574,16 @@ def test_saved_replies_are_checked_again(tmp_path) -> None:
     assert hidden[1].checks["no_leak"] is False  # this variant's own introduction
     harmony = load([_write(tmp_path / "b.jsonl", _row("h01", "reference", "Yes. [1]"), header={"model": "gpt-oss-20b", "harmony": True})])
     assert "no_sources_list" in harmony[0].checks and "no_sources_list" not in load([_write(tmp_path / "c.jsonl", _row("h01", "reference", "Yes. [1]"))])[0].checks
+
+
+def test_the_layout_comes_from_the_run_file(tmp_path) -> None:
+    """Without it, a model that never gets the reminder would count as not asked yet."""
+    header = {"model": "Mistral-7B", "harmony": False, "layout": "flatten_user"}
+    (answer,) = load([_write(tmp_path / "a.jsonl", _row("a06", "w1", "Text."), header=header)])
+    assert answer.model.layout == "flatten_user"
+    assert Results([answer]).variant("w1_reminder")(answer.model, answer.scenario, 1) is answer
+    (old,) = load([_write(tmp_path / "b.jsonl", _row("a06", "w1", "Text."), header={**header, "layout": None})])
+    assert old.model == answer.model and old.model.layout == ""
 
 
 def test_a_reply_counts_once(tmp_path) -> None:

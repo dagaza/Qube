@@ -66,8 +66,9 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     engine.add_argument("--stub", choices=("system_ok", "short_system", "flatten_user", "harmony"), help="no model: every answer is the same sentence")
     parser.add_argument("--out", help="the run file (.jsonl), outside the repo")
     parser.add_argument("--check-fidelity", action="store_true", help="compare the requests with the app's own turns, and ask nothing")
-    parser.add_argument("--groups", default="adherence,hard", help="adherence, hard, length (default: adherence,hard)")
-    parser.add_argument("--scenarios", default="", help="only these ids")
+    parser.add_argument("--groups", default="adherence,hard,message", help="adherence, hard, length, message (default: all but length)")
+    parser.add_argument("--batches", default="first", help="first, second: the questions of U7, and those of U8a (default: first)")
+    parser.add_argument("--scenarios", default="", help="only these ids, from any batch")
     parser.add_argument("--variants", default="", help="only these, also drops=length+format (default: all that apply)")
     parser.add_argument("--seeds", default="1")
     parser.add_argument("--think", action="store_true", help="Think on, for the scenarios of the Think sample")
@@ -105,6 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     scenarios = [s for s in load_scenarios() if s.group in _names(args.groups)]
     if args.scenarios:
         scenarios = [s for s in scenarios if s.id in _names(args.scenarios)]
+    else:
+        scenarios = [s for s in scenarios if s.batch in _names(args.batches)]
     if args.think:
         scenarios = [s for s in scenarios if s.think]
     if not scenarios:
@@ -133,7 +136,10 @@ def main(argv: list[str] | None = None) -> int:
             (scenario, variant)
             for scenario in scenarios
             for variant in ([variant_named(n) for n in _names(args.variants)] or variants_for(scenario, harmony=bench.harmony))
+            if not bench.is_its_base(scenario, variant)
         ]
+        if not questions:
+            raise SystemExit("nothing to ask: the reminder is for questions with earlier replies, on models with a system message")
         count = runner.run(
             bench,
             file,

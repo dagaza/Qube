@@ -16,7 +16,11 @@ from core.prompt_tiers import Dimension
 
 SCENARIOS_PATH = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "instructions_eval" / "scenarios.json"
 
-Group = Literal["adherence", "hard", "length"]
+# ``message``: the current message asks for something else than the profile, and has to win (UV86).
+Group = Literal["adherence", "hard", "length", "message"]
+# The second batch was written for the wordings of U8a, before any of them was tried (UD42).
+Batch = Literal["first", "second"]
+BATCHES: tuple[Batch, ...] = ("first", "second")
 
 # What the worker passes to ``build_prompt_blocks`` on each kind of turn. A search that kept nothing is sent as a
 # plain chat turn with a note (``workers/llm_worker.py``, the downgrade after the relevance gates).
@@ -44,6 +48,7 @@ class Scenario:
     history: tuple[Mapping[str, str], ...] = ()
     sources: tuple[Mapping[str, Any], ...] = ()
     think: bool = False  # also part of the sample with Think on
+    batch: Batch = "first"
 
     @property
     def against_history(self) -> bool:
@@ -74,6 +79,7 @@ def load_scenarios(path: Path = SCENARIOS_PATH) -> tuple[Scenario, ...]:
             history=_history(data["histories"][row["history"]]) if "history" in row else (),
             sources=tuple({"id": n, **data["sources"][name]} for n, name in enumerate(row.get("sources", ()), 1)),
             think=row.get("think", False),
+            batch=row.get("batch", "first"),
         )
         for row in data["scenarios"]
     )

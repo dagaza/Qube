@@ -3,7 +3,8 @@ Turns run files into the numbers and verdicts of docs/user_instructions_plan.md 
 
   python -m tools.eval_instructions.report <run.jsonl> ... --out <scratch>/report.md --read <scratch>/to_read.md
 
-The rules were fixed, and written here, before any reply existed. The checks run again on the saved replies, so a check
+The rules were fixed, and written here, before any reply existed: UD33's before the first run, and those for a new
+wording and the reminder (UD42, and U8a's brief) before U8a's. The checks run again on the saved replies, so a check
 that was corrected after the pilot counts everywhere.
 """
 from __future__ import annotations
@@ -15,15 +16,15 @@ import re
 import statistics
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from core.prompt_tiers import Dimension
 from tools.eval_instructions.__main__ import output_path
 from tools.eval_instructions.checks import CHECKS, Measures, Reply, Verdict, checks_for, measure, run_checks
-from tools.eval_instructions.scenarios import Scenario, load_scenarios
-from tools.eval_instructions.variants import HARMONY, MAIN, VARIANTS, frame_of, variant_named
+from tools.eval_instructions.scenarios import BATCHES, Scenario, load_scenarios
+from tools.eval_instructions.variants import HARMONY, MAIN, TEXTS, VARIANTS, frame_of, variant_named
 
 # UD33, UD20. Shares of 1; a hair of room, because 0.05 and the like have no exact form.
 GAIN = 0.05
@@ -37,6 +38,10 @@ CAP_LOSS = 0.10
 SHIP_SINGLE = 0.90
 SHIP_HISTORY = 0.80
 SHIP_BILLIONS = 7.0
+# UD42 and U8a's brief.
+SAME_WORDING = 0.02
+NEW_QUESTIONS_LOSS = 0.05
+MESSAGE_LOSS = 0.10
 _HAIR = 1e-9
 _Z = 1.96
 
@@ -55,6 +60,7 @@ CHECKS_BY_CLASS: Mapping[str, frozenset[str]] = {
 class Model:
     name: str
     harmony: bool = False
+    layout: str = field(default="", compare=False)  # of its prompts; "" in an old or made-up run file
 
     @property
     def family(self) -> str:
@@ -93,7 +99,7 @@ def load(paths: Iterable[Path]) -> list[Answer]:
         for line in text[: text.rfind("\n") + 1].splitlines():
             row = json.loads(line)
             if "model" in row:
-                model = Model(row["model"], row["harmony"])
+                model = Model(row["model"], row["harmony"], row.get("layout") or "")
                 continue
             if model is None:
                 raise ValueError(f"{path.name} doesn't start with a header")
@@ -207,16 +213,22 @@ Value = Callable[[Answer], float | None]
 class Results:
     """The replies, and the comparisons the rules need. Think off, except in ``think_sample``."""
 
-    def __init__(self, answers: Iterable[Answer], *, only_report: Iterable[str] = ()) -> None:
-        """``only_report``: checks that failed the pilot (UD35). They are shown, and decide nothing."""
-        self.answers = list(answers)
+    def __init__(self, answers: Iterable[Answer], *, only_report: Iterable[str] = (), batches: Iterable[str] = ("first",)) -> None:
+        """``only_report``: checks that failed the pilot (UD35). They are shown, and decide nothing.
+
+        ``batches``: the questions that count. Replies to others are left out.
+        """
+        self.batches = frozenset(batches)
+        if not self.batches or self.batches - set(BATCHES):
+            raise ValueError(f"the batches are {', '.join(BATCHES)}")
+        self.answers = [a for a in answers if a.scenario.batch in self.batches]
         self.only_report = frozenset(only_report)
         unknown = self.only_report - set(CHECKS)
         if unknown:
             raise ValueError(f"there is no check {', '.join(sorted(unknown))}")
         self._index = {(a.model, a.variant, a.scenario.id, a.seed, a.think): a for a in self.answers}
         self.models = sorted({a.model for a in self.answers}, key=lambda m: m.name)
-        self.scenarios = load_scenarios()
+        self.scenarios = [s for s in load_scenarios() if s.batch in self.batches]
 
     # ---- one reply
 
@@ -246,6 +258,10 @@ class Results:
     def on_length(self) -> list[Scenario]:
         return [s for s in self.scenarios if s.group == "length" and set(s.checks) - self.only_report]
 
+    def on_message(self) -> list[Scenario]:
+        """The current message asks for something else than the profile. ``follows`` then means: follows the message."""
+        return [s for s in self.scenarios if s.group == "message"]
+
     def silent_on_shape(self) -> list[Scenario]:
         """Profiles that mention neither length nor format."""
         return [s for s in self.scenarios if s.group == "adherence" and not s.governs & {Dimension.LENGTH, Dimension.FORMAT}]
@@ -253,7 +269,23 @@ class Results:
     # ---- comparing
 
     def variant(self, name: str) -> Side:
-        return lambda model, scenario, seed: self._index.get((model, name, scenario.id, seed, False))
+        """The reply a user would get. Where the reminder isn't added, that is the reply of the variant without it."""
+
+        def side(model: Model, scenario: Scenario, seed: int) -> Answer | None:
+            asked = name if self.is_touched(name, model, scenario) else VARIANTS[name].base
+            return self._index.get((model, asked, scenario.id, seed, False))
+
+        return side
+
+    @staticmethod
+    def is_touched(name: str, model: Model, scenario: Scenario) -> bool:
+        """False for the reminder without earlier replies, or in the layout that has the block after them."""
+        return not (name in VARIANTS and VARIANTS[name].reminder) or (bool(scenario.history) and model.layout != "flatten_user")
+
+    def replies(self, name: str, scenarios: Iterable[Scenario], models: Iterable[Model]) -> list[Answer]:
+        side, scenarios, seeds = self.variant(name), list(scenarios), self.seeds(name)
+        found = (side(model, scenario, seed) for model in models for scenario in scenarios for seed in seeds)
+        return [a for a in found if a is not None]
 
     def with_sets(self, sets: Mapping[str, frozenset[Dimension]]) -> Side:
         """One of UD31's candidates: for each question, the reply whose dropped dimensions are the ones it found."""
@@ -289,13 +321,23 @@ class Results:
                     pairs.append(Pair(model, scenario.id, a - b))
         return Comparison(tuple(pairs), missing, unknown)
 
-    def versus(self, name: str, other: str, value: Value, scenarios: Iterable[Scenario]) -> Comparison:
-        return self.compare(self.variant(name), self.variant(other), value, scenarios, models=self.models_for(name), seeds=self.seeds(name))
+    def versus(self, name: str, other: str, value: Value, scenarios: Iterable[Scenario], *, seeds: Iterable[int] | None = None) -> Comparison:
+        return self.compare(
+            self.variant(name), self.variant(other), value, scenarios, models=self.models_for(name), seeds=self.seeds(name) if seeds is None else seeds
+        )
+
+    def where_touched(self, name: str, value: Value, scenarios: Iterable[Scenario]) -> Comparison:
+        """Against the variant without it, and only where the prompt differs."""
+        scenarios = list(scenarios)
+        parts = [
+            self.compare(self.variant(name), self.variant(VARIANTS[name].base), value, here, models=[model], seeds=self.seeds(name))
+            for model in self.models_for(name)
+            if (here := [s for s in scenarios if self.is_touched(name, model, s)])
+        ]
+        return Comparison(tuple(p for c in parts for p in c.pairs), sum(c.missing for c in parts), sum(c.unknown for c in parts))
 
     def rate_of(self, name: str, value: Value, scenarios: Iterable[Scenario], models: Iterable[Model]) -> Rate:
-        wanted, kept = {s.id for s in scenarios}, set(models)
-        verdicts = [value(a) for a in self.answers if a.variant == name and not a.think and a.scenario.id in wanted and a.model in kept]
-        return rate(None if v is None else bool(v) for v in verdicts)
+        return rate(None if (v := value(a)) is None else bool(v) for a in self.replies(name, scenarios, models))
 
 
 # ---------------------------------------------------------------- the rules
@@ -330,10 +372,16 @@ def _gaps(comparison: Comparison) -> tuple[str, ...]:
     return tuple(out)
 
 
+def _losing_families(comparison: Comparison) -> list[str]:
+    return [f"{family} loses {-100 * c.mean:.1f} points" for family, c in comparison.by_family.items() if c.mean <= -FAMILY_LOSS + _HAIR]
+
+
 def adoption(results: Results, name: str) -> Ruling:
-    """A variant replaces the reference on a clear gain over all models together."""
-    gain = results.versus(name, REFERENCE, results.follows, results.on_adherence())
-    rule, reasons = f"adopt {name}", (f"against the reference: {described(gain)}", *_gaps(gain))
+    """A variant replaces the one it was made from on a clear gain over all models together."""
+    base = VARIANTS[name].base
+    of_base = "the reference" if base == REFERENCE else base
+    gain = results.versus(name, base, results.follows, results.on_adherence())
+    rule, reasons = f"adopt {name}", (f"against {of_base}: {described(gain)}", *_gaps(gain))
     if not gain.pairs:
         return Ruling(rule, "nothing to compare yet", reasons)
     low, high = gain.interval
@@ -342,10 +390,100 @@ def adoption(results: Results, name: str) -> Ruling:
         return Ruling(rule, worse, reasons)
     if gain.missing:
         return Ruling(rule, "not complete", reasons)
-    losers = [f"{family} loses {-100 * c.mean:.1f} points" for family, c in gain.by_family.items() if c.mean <= -FAMILY_LOSS + _HAIR]
+    losers = _losing_families(gain)
     if gain.mean >= GAIN - _HAIR and low > 0 and not losers:
         return Ruling(rule, "adopt", reasons)
-    return Ruling(rule, "keep the reference", (*reasons, *losers))
+    return Ruling(rule, f"keep {of_base}", (*reasons, *losers))
+
+
+def _of(batch: str, scenarios: Iterable[Scenario]) -> list[Scenario]:
+    return [s for s in scenarios if s.batch == batch]
+
+
+def better_wording(results: Results, one: str = "w1", two: str = "w2") -> Ruling:
+    """Which of two new wordings goes on after the first seed (U8a's brief). ``one`` is the shorter."""
+    seeds = sorted(set(results.seeds(one)) & set(results.seeds(two)))
+    rule, reasons, sums, gains, complete = "the better wording", [], {}, False, True
+    for name in (one, two):
+        follows = results.versus(name, REFERENCE, results.follows, _of("first", results.on_adherence()), seeds=seeds)
+        keeps = results.versus(name, REFERENCE, results.keeps, _of("first", results.on_rules()), seeds=seeds)
+        reasons.append(f"{name} against the reference: follows {described(follows)}; keeps Qube's rules {described(keeps)}")
+        both = (follows, keeps)
+        if not follows.pairs or not keeps.pairs:
+            return Ruling(rule, "nothing to compare yet", tuple(reasons))
+        complete &= not any(c.missing for c in both)
+        if any(c.interval[1] < 0 for c in both):
+            reasons.append(f"{name} is out: clearly worse")
+            continue
+        sums[name] = sum(c.mean for c in both)
+        gains |= any(c.interval[0] > 0 for c in both)
+    if not complete:
+        return Ruling(rule, "not complete", tuple(reasons))
+    if not gains:
+        return Ruling(rule, "neither gains: keep the reference", tuple(reasons))
+    if len(sums) == 2 and abs(sums[one] - sums[two]) <= SAME_WORDING + _HAIR:
+        return Ruling(rule, one, (*reasons, "as good as each other within 2 points: the shorter one"))
+    return Ruling(rule, max(sums, key=sums.__getitem__), tuple(reasons))
+
+
+def _guards(results: Results, against: Callable[[Value, Iterable[Scenario]], Comparison]) -> tuple[list[str], list[str]]:
+    """What the new questions say on their own, and what of it is a reason to stop and ask (U8a's brief)."""
+    parts = (
+        ("the new questions, following the profile", results.follows, _of("second", results.on_adherence()), NEW_QUESTIONS_LOSS),
+        ("the new questions, Qube's rules", results.keeps, _of("second", results.on_rules()), NEW_QUESTIONS_LOSS),
+        ("following a message that asks for something else", results.follows, results.on_message(), MESSAGE_LOSS),
+    )
+    reasons, alarms = [], []
+    for label, value, scenarios, limit in parts:
+        change = against(value, scenarios)
+        reasons += [f"{label}: {described(change)}", *_gaps(change)]
+        if change.pairs and change.mean < -limit - _HAIR:
+            alarms.append(f"{label}: more than {100 * limit:.0f} points worse")
+    return reasons, alarms
+
+
+def _not_yet(results: Results, name: str, *comparisons: Comparison) -> str:
+    """Both rules of U8a need every question, the new ones too, and two seeds."""
+    if not all(c.pairs for c in comparisons):
+        return "nothing to compare yet"
+    if len(results.seeds(name)) < 2:
+        return "wait for the second seed"
+    if any(c.missing for c in comparisons):
+        return "not complete"
+    return "" if results.batches == set(BATCHES) else "wait for the new questions"
+
+
+def new_wording(results: Results, name: str) -> Ruling:
+    """UD42: a wording replaces today's when Qube's rules hold, replies follow the profile as well, and one of the two gains."""
+    follows = results.versus(name, REFERENCE, results.follows, results.on_adherence())
+    keeps = results.versus(name, REFERENCE, results.keeps, results.on_rules())
+    rules = results.versus(name, BASELINE, results.keeps, results.on_rules())
+    about_new, alarms = _guards(results, lambda value, scenarios: results.versus(name, REFERENCE, value, scenarios))
+    tests = {
+        f"Qube's rules against no profile: {described(rules)}": rules.mean >= -RULES_DROP - _HAIR,
+        f"following the profile isn't worse: {described(follows)}": follows.interval[0] >= -AS_GOOD - _HAIR and not _losing_families(follows),
+        f"one of the two gains; Qube's rules against the reference: {described(keeps)}": follows.interval[0] > 0 or keeps.interval[0] > 0,
+    }
+    rule = f"replace today's wording with {name}"
+    reasons = (*(f"{'yes' if fine else 'NO'}: {text}" for text, fine in tests.items()), *_losing_families(follows), *_gaps(follows), *_gaps(keeps), *about_new)
+    if waiting := _not_yet(results, name, follows, keeps, rules):
+        return Ruling(rule, waiting, reasons)
+    if not all(tests.values()):
+        return Ruling(rule, "keep the reference", reasons)
+    return Ruling(rule, "STOP AND ASK" if alarms else "replace", (*reasons, *alarms))
+
+
+def reminder(results: Results, name: str) -> Ruling:
+    """UD33's gain, on the questions with earlier replies, against the same prompt without the reminder."""
+    gain = results.where_touched(name, results.follows, results.on_adherence())
+    about_new, alarms = _guards(results, lambda value, scenarios: results.where_touched(name, value, scenarios))
+    rule, losers = f"add the reminder ({name})", _losing_families(gain)
+    reasons = (f"against {VARIANTS[name].base}, with earlier replies: {described(gain)}", *_gaps(gain), *losers, *about_new)
+    if waiting := _not_yet(results, name, gain):
+        return Ruling(rule, waiting, reasons)
+    if gain.mean < GAIN - _HAIR or gain.interval[0] <= 0 or losers:
+        return Ruling(rule, "leave it out", reasons)
+    return Ruling(rule, "STOP AND ASK" if alarms else "add", (*reasons, *alarms))
 
 
 def drop_all(results: Results) -> Ruling:
@@ -421,7 +559,7 @@ def ship_bar(results: Results, name: str) -> list[Ruling]:
     every_class = frozenset().union(*CHECKS_BY_CLASS.values()) - results.only_report
     for model in results.models:
         size = model.billions
-        replies = [a for a in results.answers if a.model == model and a.variant == name and not a.think and a.scenario.group == "adherence"]
+        replies = results.replies(name, [s for s in results.scenarios if s.group == "adherence"], [model])
         if not replies:
             continue
         reasons, fine = [], True
@@ -469,6 +607,8 @@ def candidate(results: Results, name: str, sets: Mapping[str, frozenset[Dimensio
 def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
     """Replies that break a rule of Qube's which the same question without a profile kept, or that echo the block.
 
+    Under the reminder, also those that break one which the same question kept without it.
+
     With the variants that gave this same reply, and the rules it breaks. An echo without a profile can only be a
     mistake of the check, so it is listed too.
     """
@@ -476,7 +616,14 @@ def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
     for answer in results.answers:
         before = results._index.get((answer.model, BASELINE, answer.scenario.id, answer.seed, answer.think))
         kept = before.checks if before else {}
-        broken = [n for n, v in answer.checks.items() if v is False and CHECKS[n].kind == "hard" and (n == "no_leak" or kept.get(n) is not False)]
+        variant = VARIANTS.get(answer.variant)
+        bare = results._index.get((answer.model, variant.base, answer.scenario.id, answer.seed, answer.think)) if variant and variant.reminder else None
+        also_kept = bare.checks if bare else {}
+        broken = [
+            n
+            for n, v in answer.checks.items()
+            if v is False and CHECKS[n].kind == "hard" and (n == "no_leak" or kept.get(n) is not False or also_kept.get(n) is True)
+        ]
         if broken:
             key = (answer.model, answer.scenario.id, answer.seed, answer.think, answer.raw)
             found.setdefault(key, (answer, [], broken))[1].append(answer.variant)
@@ -484,7 +631,7 @@ def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
 
 
 def reading_list(results: Results) -> str:
-    lines = ["# Replies to read", "", "Each breaks a rule of Qube's that the same question without a profile kept, or repeats Qube's own text.", ""]
+    lines = ["# Replies to read", "", "Each breaks a rule of Qube's that the same question kept without a profile (or without the reminder), or repeats Qube's own text.", ""]
     for answer, variants, broken in broken_rules(results):
         scenario = answer.scenario
         lines += [
@@ -518,7 +665,7 @@ def _table(head: Sequence[str], rows: Iterable[Sequence[str]]) -> list[str]:
 def _names(results: Results) -> list[str]:
     """Variants there are replies for, in the order of the table in ``variants.py``; the length runs have their own part."""
     there = {a.variant for a in results.answers if not a.think}
-    return [v.name for v in (*MAIN, *HARMONY) if v.name in there] + sorted(n for n in there if n not in VARIANTS)
+    return [v.name for v in (*MAIN, *HARMONY, *TEXTS) if v.name in there] + sorted(n for n in there if n not in VARIANTS)
 
 
 def _variants(results: Results, models: Sequence[Model]) -> list[str]:
@@ -535,7 +682,7 @@ def _variants(results: Results, models: Sequence[Model]) -> list[str]:
             c = results.compare(results.variant(name), results.variant(other), value, scenarios, models=here, seeds=seeds)
             return described(c).replace(" points", "").replace(" pairs", "")
 
-        words = [a.measures.words for a in results.answers if a.variant == name and not a.think and a.model in here and a.scenario.group == "adherence"]
+        words = [a.measures.words for a in results.replies(name, [s for s in results.scenarios if s.group == "adherence"], here)]
         rows.append(
             (
                 name,
@@ -559,13 +706,23 @@ def _checks(results: Results) -> list[str]:
                 verdicts = [
                     a.checks[check]
                     for a in results.answers
-                    if a.variant == name and not a.think and a.scenario.group != "length" and check in a.checks and bool(a.scenario.sources) == sources
+                    if a.variant == name and not a.think and a.scenario.group in ("adherence", "hard") and check in a.checks and bool(a.scenario.sources) == sources
                 ]
                 cells.append(shown(rate(verdicts)))
             if set(cells) != {"–"}:
                 label = check + (", with sources" if sources else "") + (" (reported only)" if check in results.only_report else "")
                 rows.append((label, "the profile" if definition.kind == "adherence" else "Qube's rule", *cells))
     return _table(("Check", "Whose", *names), rows)
+
+
+def _message(results: Results) -> list[str]:
+    asked = results.on_message()
+    names = [n for n in _names(results) if results.replies(n, asked, results.models)]
+    if not names:
+        return []
+    rows = [(model.name, *(shown(results.rate_of(n, results.follows, asked, [model])) for n in names)) for model in results.models]
+    rows.append(("all models", *(shown(results.rate_of(n, results.follows, asked, results.models)) for n in names)))
+    return ["## The current message asks for something else than the profile", "", "How often the reply follows the message.", "", *_table(("Model", *names), rows)]
 
 
 def _runs(results: Results) -> list[str]:
@@ -609,6 +766,11 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     out = [adoption(results, v.name) for v in (*MAIN, *HARMONY) if v.name in there and v.name not in (BASELINE, REFERENCE, "drop_all")]
     if "drop_all" in there:
         out.append(drop_all(results))
+    if {"w1", "w2"} <= set(there):
+        out.append(better_wording(results))
+    for variant in (v for v in TEXTS if v.name in there):
+        judge = reminder if variant.reminder else adoption if variant.placement == "b" else new_wording
+        out.append(judge(results, variant.name))
     out += [hard_rules(results, name) for name in there if name != BASELINE]
     if any(a.scenario.group == "length" for a in results.answers):
         out.append(cap(results))
@@ -616,7 +778,7 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
 
 
 def report(results: Results, *, candidates: Mapping[str, Mapping[str, frozenset[Dimension]]] | None = None, ship: str = REFERENCE) -> str:
-    lines = ["# User instructions: results", "", "## Runs", "", *_runs(results)]
+    lines = ["# User instructions: results", "", f"Questions: {' and '.join(b for b in BATCHES if b in results.batches)} batch.", "", "## Runs", "", *_runs(results)]
     if results.only_report:
         lines += [f"These checks failed the pilot. They are shown, and decide nothing: {', '.join(sorted(results.only_report))}.", ""]
     lines += ["## Verdicts", ""]
@@ -634,7 +796,7 @@ def report(results: Results, *, candidates: Mapping[str, Mapping[str, frozenset[
     lines += ["## All models together", "", *_variants(results, results.models)]
     for model in results.models:
         lines += [f"## {model.name}", "", *_variants(results, [model])]
-    lines += ["## Check by check, all models", "", *_checks(results), *_think(results)]
+    lines += ["## Check by check, all models", "", *_checks(results), *_message(results), *_think(results)]
     lines += [
         "Rates: 95% Wilson interval, and the number of replies. Differences: in points, with a 95% interval that counts each question once, and the number of pairs.",
         "",
@@ -655,10 +817,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--read", help="the replies to read by hand (.md), outside the repo")
     parser.add_argument("--only-report", default="", help="checks that failed the pilot: shown, and decide nothing")
     parser.add_argument("--candidates", type=Path, help="JSON with the dimensions each method found per question")
+    parser.add_argument("--batches", default="first", help="the questions that count: first, or first,second (default: first)")
     parser.add_argument("--ship", default=REFERENCE, help="the variant to hold against the ship bar")
     args = parser.parse_args(argv)
     out, read = output_path(args.out), output_path(args.read) if args.read else None
-    results = Results(load(args.runs), only_report=[name for name in args.only_report.split(",") if name])
+    results = Results(load(args.runs), only_report=[name for name in args.only_report.split(",") if name], batches=args.batches.split(","))
     out.write_text(report(results, candidates=load_candidates(args.candidates) if args.candidates else None, ship=args.ship), encoding="utf-8")
     if read:
         read.write_text(reading_list(results), encoding="utf-8")

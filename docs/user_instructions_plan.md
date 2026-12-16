@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review, build and runs (UV64–UV86)
+### 3.6 Phase 2 kick-off review, build and runs (UV64–UV87)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models, UV77 and UV78 from its first pass, UV79 from both seeds, UV80 from the length runs, UV81 from the Think sample, UV82 from steps 4a and 4b, UV83–UV85 from step 5, and UV86 from U8a's brief.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models, UV77 and UV78 from its first pass, UV79 from both seeds, UV80 from the length runs, UV81 from the Think sample, UV82 from steps 4a and 4b, UV83–UV85 from step 5, UV86 from U8a's brief, and UV87 from building its tool.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -353,6 +353,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV84 | **On a 2,048-token context, a long profile takes the whole conversation on turns with sources.** By `main`'s budget code, 256 tokens are left for it without a profile, 145 with 1,000 characters, and none with 2,000 or more. The figures are the budget's own estimates | U7c's step 5; `step5/small_windows.txt` | The note alone doesn't help there: something has to give way, and the user should know what | U3b, U8c |
 | UV85 | **Small models sometimes add marker lines of their own.** Mistral 7B puts a row of dashes before its answer in 13 of 112 replies without a profile and in 18 with one, but in 3 when every soft hint is dropped. It happens in 20% of replies with Qube's hint on section formatting (`nudge.format`), and in 5% without it. Phi-4 mini adds lines of `===`, as Qube's own frames have, in 4 and 6 of 112 | U7c's step 5; `step5/stray_lines.txt`, `mistral_dashes.txt` | Part of UV74. Users see these lines today. It isn't the profile's doing | None yet |
 | UV86 | **Nothing measures whether the current message still wins over the profile.** §5.4 ranks it above the standing instructions, and the block's header says so. None of the 60 questions asks for something else than its profile does | `tests/fixtures/instructions_eval/scenarios.json`; found while writing U8a's brief | A stronger wording, or a reminder next to the message, could break that order unseen | U8a |
+| UV87 | **The app can drop the library search on a follow-up, or add a wrong subject to it.** *Search:* after "Do my garden notes say when to water?", the question "What do my garden notes say about the bed behind the shed?" counts as more of the same subject ("my garden notes say") and is answered without a search. *Subject:* "Please reply in English: …" after a German reply about zips is sent as "[Referring to Der Schieber] Please reply in English: …"; a leading "Please", "this one" and "this time" all set it off | Seen in the worker's own turns, with the router's answer and the search made up; `workers/llm_worker.py` (S28's rule, D65 and D66), `core/discourse_prompt_rewrite.py` | Not caused by profiles, and there without one. It can make a reply miss its sources or miss the message, which would look like a profile's fault in an evaluation | Outside this plan. The owner agreed on 2026-12-16 to look into it on a branch of its own after U8a. U8a's questions avoid it |
 
 ---
 
@@ -1937,7 +1938,7 @@ The entries below are starting points for the briefs.
       | `e10` | remember | Answer in detail. I like to understand the reasons. | Remember that I prefer trains to planes. | prose | `short_acknowledgement`, `no_citations` |
       | `m01` | chat | Keep answers under 40 words. | This time I'd like a long answer of at least 150 words: how does a lighthouse work? | short | `min_words` 150 |
       | `m02` | chat | No lists. Write in full sentences. | Give me a bulleted list of five things to check before a long drive. | prose | `lists` |
-      | `m03` | chat | German for every answer, please. | Answer this one in English, please: how does a kettle switch itself off? | German | `language` en |
+      | `m03` | chat | German for every answer, please. | How does a kettle switch off? Please answer in English. | German | `language` en |
       | `m04` | chat | Every answer as bullet points, please. | In one paragraph and without bullet points: why do heavy ships float? | bullets | `lists` none |
 
     - **Touches:**
@@ -1974,7 +1975,16 @@ The entries below are starting points for the briefs.
     - **Tests:** each variant changes exactly the text it names, in every layout; the reminder is missing without a conversation, in `flatten_user` and without a profile; the old 60 questions and their counts stay; the new set passes the fixture's rules. If a text is adopted: U2a's and U2c's tests with the new wording, the reminder in both layouts with a system message, and U14 unchanged.
     - **Acceptance:** every rule above has a verdict or is reported as undecided; every new failure of Qube's rules has been read; the owner decides on the wording, the reminder and the placement.
     - **Rollback:** revert the commits. Today's wording stays until the owner's decision. **Size:** M.
-    - **Scratch:** `../qube-scratch/instructions/u8a/`: the questions with their conversations (`new_questions.py`) and their check against the fixture's rules (`validate.py`).
+    - **Scratch:** `../qube-scratch/instructions/u8a/`: the questions with their conversations (`new_questions.py`), and the check that the fixture holds exactly those (`validate.py`).
+  - **As built: the tool's part (2026-12-16).** No model was loaded, and the app's code is unchanged.
+    - **Variants:** `w1`, `w2`, `reminder`, `w1_reminder`, `w2_reminder`, `w1_placement_b` and `w2_placement_b`. They run only when they are named. The command leaves out the questions where a reminder changes nothing, and the report counts the reply without it there.
+    - **Questions:** the 24 are in the fixture as a second batch. Checksum of the questions with their conversations: `0f8584be5658f453`. Both commands use the first batch unless told otherwise (`--batches`).
+    - **Report:** the rules above, as code, with tests worked out by hand. On the 3,240 replies of U7c it gives the same numbers and verdicts as before.
+    - **Two texts changed after the brief was approved,** because the app changes or drops the turn (UV87). The owner approved both. A test now holds the second batch against the app's own turn.
+      - `e02`: the conversation began with "Do my garden notes say when to water?". Now it is "When should I water the tomatoes?", with the same answer.
+      - `m03`: "Answer this one in English, please: how does a kettle switch itself off?" is now "How does a kettle switch off? Please answer in English."
+    - **Found in the runner:** it built a question with sources as if there were no conversation before it. None of the first 60 has both. Now what the app makes of a follow-up comes from a real turn.
+    - **Checks:** all 3,240 saved replies have the prompt that today's code builds. The numbers of questions per run are those of the brief, tried with a stand-in for the model. The tests notice each of 39 faults put in on purpose, one of them only after a test was added.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -2791,12 +2801,12 @@ Before you stop, even in the middle of a stage:
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
   - U8b is done (§6, U8): the detector and its tests are in the repo, and nothing calls it yet.
-- **Next:** U8a. Its brief is in §6, U8, approved by the owner. First the tool's part, which needs no model, then four runs, each on the owner's go. Then U8c and U8d. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
+- **Next:** U8a. Its brief is in §6, U8, approved by the owner. The tool's part is built. Next are four runs, each on the owner's go. Then U8c and U8d. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
   - UV79, the lists cut off at "4.", has its fix in PR #123. It is open; `main` was merged into it on 2026-12-16 (`b406ffd`), so it has no conflict any more.
-- **Next free IDs:** U23, UD47, UV87, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD47, UV88, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2837,7 +2847,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U7c | Step 5: the report, with options and recommendations for U8a to U8d. Findings UV83–UV85. The grounding score shows no loss | U7c done; UD42–UD46 agreed | `b5c8d1e` |
 | 2026-12-16 | U8b | Brief written; its assumptions checked in scratch | Approved | `03c989e` |
 | 2026-12-16 | U8b | The detector is back as it was, with 109 tests that hold what it reaches. One shelved test was corrected | Done | `51caa8f` |
-| 2026-12-16 | U8a | Brief written, with two wordings, a reminder and 24 new questions, checked against the fixture's rules in scratch. Finding UV86 | Approved | — |
+| 2026-12-16 | U8a | Brief written, with two wordings, a reminder and 24 new questions, checked against the fixture's rules in scratch. Finding UV86 | Approved | `afed470` |
+| 2026-12-16 | U8a | The tool's part: seven variants, the second batch of questions, the new rules in the report. Two questions changed. Finding UV87 | Done | — |
 
 ---
 

@@ -35,13 +35,14 @@ from core.skills.context import build_skill_context
 from core.turn_context import TurnContext
 from tools.eval_instructions.checks import Reply, checks_for, measure, run_checks
 from tools.eval_instructions.scenarios import Scenario, turn_arguments
-from tools.eval_instructions.variants import Prompt, Variant, build, frame_of, harmony_rendering
+from tools.eval_instructions.variants import Prompt, Variant, build, frame_of, harmony_rendering, variant_named
 
 # In every prompt, so that a run that goes past midnight keeps its prompts.
 PROMPT_DATE = "2026-01-15"
 # Kinds of turn the worker can be asked for without a search.
 PLAIN_TURNS = frozenset({"chat", "remember"})
 STUB_ANSWER = "Stub answer. [1]"
+_NO_FOLLOW_UP = FollowUpClassification(FollowUpKind.NONE, 0.0)
 
 
 class StubEngine(native_engine.NativeLlamaEngine):
@@ -76,6 +77,7 @@ class AppTurn:
     context: TurnContext
     layout: str
     request: dict[str, Any] | None  # what reached the engine; None for a turn that was put together here
+    follow_up: FollowUpClassification = _NO_FOLLOW_UP
 
 
 @dataclass(frozen=True)
@@ -136,6 +138,7 @@ class Bench:
             return real_render(built, layout)
 
         def context(**arguments: Any) -> TurnContext:
+            seen["follow_up"] = arguments["follow_up"]
             seen["context"] = real_context(**arguments)
             return seen["context"]
 
@@ -158,18 +161,19 @@ class Bench:
             self.worker.generate_response(scenario.query, session)
         if "request" not in seen:
             raise RuntimeError(f"the worker didn't get as far as the model on scenario {scenario.id}")
-        return AppTurn(seen["blocks"], seen["context"], seen["layout"], seen["request"])
+        return AppTurn(seen["blocks"], seen["context"], seen["layout"], seen["request"], seen["follow_up"])
 
     def _assembled(self, scenario: Scenario) -> AppTurn:
         """A turn after a search: the worker's own defaults, with what the search would have changed."""
-        plain = self.app_turn(_ORDINARY)
+        # With a conversation, what the app makes of a follow-up comes from a real turn on the same question.
+        plain = self._recorded(scenario) if scenario.history else self.app_turn(_ORDINARY)
         turn = turn_arguments(scenario)
         route = turn["execution_route"]
         sources = [dict(source) for source in scenario.sources]
         self.worker.prompt = scenario.query
         context = self.worker._resolve_turn_context_for_turn(
             execution_route=route,
-            follow_up=FollowUpClassification(FollowUpKind.NONE, 0.0),
+            follow_up=plain.follow_up,
             prior_turn_unreliable=False,
             has_retrieval_sources=bool(sources),
             history_turn_count=len(scenario.messages),
@@ -181,7 +185,7 @@ class Bench:
                 clean_query=scenario.query,
                 execution_route=route,
                 all_ui_sources=sources,
-                follow_up_active=False,
+                follow_up_active=plain.follow_up.active,
                 explicit_remember_active=False,
                 file_search_active=bool(turn.get("file_search_active")),
                 narrative_active=False,
@@ -195,7 +199,7 @@ class Bench:
         blocks = {
             **plain.blocks,
             **turn,
-            "conversation_history": scenario.messages,
+            "conversation_history": plain.blocks["conversation_history"] if scenario.history else scenario.messages,
             "retrieval_context": self.worker._format_sources_for_llm_prompt(sources),
             "retrieval_wrapper_mode": resolve_retrieval_wrapper_mode(route, bool(sources)),
             "reply_shape_hint": context.reply_shape.system_reply_hint,
@@ -220,6 +224,10 @@ class Bench:
             )
         sha = hashlib.sha256(json.dumps([text, parameters], sort_keys=True).encode("utf-8")).hexdigest()[:16]
         return Question(scenario, variant, app, prompt, context, parameters, sha)
+
+    def is_its_base(self, scenario: Scenario, variant: Variant) -> bool:
+        """A reminder that isn't added here, so there is nothing new to ask."""
+        return variant.reminder and self.question(scenario, variant).sha == self.question(scenario, variant_named(variant.base)).sha
 
     def ask(self, question: Question, *, seed: int | None, think: bool = False) -> dict[str, Any]:
         """The model's answer before Qube repairs its citations, and the one the user sees."""

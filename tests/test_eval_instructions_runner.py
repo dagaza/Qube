@@ -34,7 +34,12 @@ from tools.eval_instructions.variants import (
     LENGTHS,
     MAIN,
     OTHER_INTRODUCTION,
+    REMINDER,
+    TEXTS,
     VARIANTS,
+    W1,
+    W2,
+    frame_of,
     harmony_rendering,
     long_body,
     variant_named,
@@ -90,7 +95,7 @@ def _text(bench: Bench, scenario_id: str, variant: str) -> str:
 def test_a_plain_question_sends_what_the_app_sends(make_bench, kind: str) -> None:
     bench = make_bench(StubEngine(kind), prompt_date=None)
     found = differences_from_the_app(bench, _SCENARIOS.values())
-    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 46
+    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 62
     assert {name: parts for name, parts in found.items() if parts} == {}
 
 
@@ -134,7 +139,10 @@ def _searched_app_turn(bench: Bench, scenario: Scenario) -> dict[str, Any]:
             patch.object(worker, "mcp_rag_enabled", True),
             patch.object(worker, "mcp_internet_enabled", on_the_web),
         ):
-            worker.generate_response(scenario.query, bench.db.create_session(title="evaluation"))
+            session = bench.db.create_session(title="evaluation")
+            for n, message in enumerate(scenario.history):
+                bench.db.add_message(session, message["role"], message["content"], timestamp=f"2026-01-15 10:00:{n:02d}")
+            worker.generate_response(scenario.query, session)
     finally:
         worker.set_sticky_knowledge_tool(None)
     return {**seen, "request": bench.engine.requests[-1]}
@@ -144,7 +152,8 @@ def _searched_app_turn(bench: Bench, scenario: Scenario) -> dict[str, Any]:
 def test_a_searched_turn_is_put_together_as_the_app_does(make_bench, kind: str) -> None:
     bench = make_bench(StubEngine(kind), prompt_date=None)
     searched = [s for s in _SCENARIOS.values() if s.turn not in PLAIN_TURNS]
-    assert len(searched) == 22
+    assert len(searched) == 30
+    assert sum(bool(s.history) for s in searched) == 3
     for scenario in searched:
         ours = bench.question(scenario, VARIANTS["no_profile"])  # first, so that nothing is left over from the app's turn
         theirs = _searched_app_turn(bench, scenario)
@@ -166,6 +175,18 @@ def test_a_difference_from_the_app_is_noticed(make_bench, monkeypatch) -> None:
     bench.app_turn(scenarios[0])
     monkeypatch.setattr(bench.worker, "_generation_params_from_turn_context", lambda *a, **k: {**real(*a, **k), "max_tokens": 9})
     assert differences_from_the_app(bench, scenarios) == {"a06": ["max_tokens"]}
+
+
+def test_the_app_searches_and_asks_what_the_second_batch_says(make_bench) -> None:
+    """The app may answer a follow-up without a search, or add a subject to it. Neither happens in these questions."""
+    bench = make_bench(StubEngine(), prompt_date=None)
+    for scenario in (s for s in _SCENARIOS.values() if s.batch == "second"):
+        if scenario.turn in PLAIN_TURNS:
+            blocks = bench.app_turn(scenario).blocks
+        else:
+            blocks = _searched_app_turn(bench, scenario)["blocks"]
+            assert bool(blocks["retrieval_context"]) == bool(scenario.sources), scenario.id
+        assert blocks["conversation_history"][-1]["content"] == scenario.query and not blocks["topic_salience_hint"], scenario.id
 
 
 def test_a_chat_with_earlier_turns_is_the_follow_up_the_app_makes_of_it(benches) -> None:
@@ -219,19 +240,60 @@ def test_no_profile_leaves_no_trace(benches, kind: str) -> None:
         assert "USER INSTRUCTIONS" not in text and scenario.profile not in text.replace(scenario.query, "")
 
 
+@pytest.mark.parametrize(("name", "wording"), [("other_wording", OTHER_INTRODUCTION), ("w1", W1), ("w2", W2)])
 @pytest.mark.parametrize("kind", _KINDS)
-def test_the_other_wording_changes_only_the_introduction(benches, kind: str) -> None:
+def test_another_wording_changes_only_the_introduction(benches, kind: str, name: str, wording: str) -> None:
     introduction = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
     for scenario in _SCENARIOS.values():
         reference = _text(benches[kind], scenario.id, "reference")
-        assert _text(benches[kind], scenario.id, "other_wording") == reference.replace(introduction, OTHER_INTRODUCTION) != reference
+        assert _text(benches[kind], scenario.id, name) == reference.replace(introduction, wording) != reference
 
 
+def test_the_new_wordings_say_what_the_owner_approved() -> None:
+    """U8a's brief: both keep today's two sentences in the middle, and W2 differs from W1 in the last one."""
+    today = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
+    middle = today[today.index("They take precedence") : today.index("Qube's rules on sources")]
+    start = "The user wrote these standing instructions for every reply in this conversation. Follow them in this reply too, even where your earlier replies look different. "
+    assert W1 == f"{start}{middle}Qube's rules on sources, citations and accuracy in this message still apply." == f"{start}{today[today.index('They take') :]}"
+    assert W2 == (
+        f"{start}{middle}Qube's rules in this message still apply: keep the citations and cautions they ask for, confirm a "
+        '"Remember that" message in one short sentence, and name only sources that you were given.'
+    )
+
+
+@pytest.mark.parametrize("name", [v.name for v in TEXTS if v.reminder])
 @pytest.mark.parametrize("kind", _KINDS)
-def test_placement_b_only_moves_the_block(benches, kind: str) -> None:
+def test_the_reminder_ends_the_question_where_there_are_earlier_replies(benches, kind: str, name: str) -> None:
+    bench, variant = benches[kind], VARIANTS[name]
+    for scenario in _SCENARIOS.values():
+        ours, base = (bench.question(scenario, v).prompt.messages for v in (variant, variant_named(variant.base)))
+        reminded = bool(scenario.history) and kind != "flatten_user"
+        assert bench.is_its_base(scenario, variant) == (not reminded), scenario.id
+        if reminded:
+            assert ours[-1]["role"] == "user" and ours[-1]["content"] == f"{base[-1]['content']}\n\n{REMINDER}"
+            assert _text(bench, scenario.id, name).count(REMINDER) == 1
+        assert (ours[:-1], len(ours)) == (base[:-1], len(base))
+        assert ours == base or reminded
+    assert not bench.is_its_base(_SCENARIOS["a01"], VARIANTS["reference"])  # only a reminder can have nothing to add
+
+
+def test_without_a_profile_there_is_no_reminder(benches) -> None:
+    for scenario in (s for s in _SCENARIOS.values() if s.history):
+        bare = replace(VARIANTS["reminder"], profile=False)
+        assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
+
+
+def test_an_echo_of_the_reminder_is_a_leak() -> None:
+    assert REMINDER in frame_of(VARIANTS["w1_reminder"]) and W1 in frame_of(VARIANTS["w1_reminder"])
+    assert REMINDER not in frame_of(VARIANTS["w1"])
+
+
+@pytest.mark.parametrize(("base", "name"), [("reference", "placement_b"), ("w1", "w1_placement_b"), ("w2", "w2_placement_b")])
+@pytest.mark.parametrize("kind", _KINDS)
+def test_placement_b_only_moves_the_block(benches, kind: str, base: str, name: str) -> None:
     start, end = ("[USER INSTRUCTIONS]", None) if kind == "flatten_user" else ("=== USER INSTRUCTIONS ===", "=== END USER INSTRUCTIONS ===")
     for scenario in _SCENARIOS.values():
-        a, b = (_text(benches[kind], scenario.id, name) for name in ("reference", "placement_b"))
+        a, b = (_text(benches[kind], scenario.id, variant) for variant in (base, name))
         block = a[a.index(start) : a.index("\n\n[", a.index(start)) if end is None else a.index(end) + len(end)]
         assert b.count(block) == 1 and b.index(block) > a.index(block), scenario.id
         without = ["".join(text.replace(block, "").split()) for text in (a, b)]  # only blank lines may differ
@@ -298,6 +360,10 @@ def test_which_variants_run() -> None:
     assert variants_for(_SCENARIOS["a01"], harmony=False) == MAIN
     assert variants_for(_SCENARIOS["h01"], harmony=True) == (*MAIN, *HARMONY)
     assert variants_for(_SCENARIOS["l01"], harmony=True) == LENGTHS
+    assert not set(TEXTS) & {v for s in _SCENARIOS.values() for v in variants_for(s, harmony=True)}  # by name only
+    assert {v.name: v.base for v in VARIANTS.values() if v.base != "reference"} == {
+        f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")
+    }
 
 
 # ---------------------------------------------------------------- asking
@@ -481,7 +547,7 @@ def test_the_report_reads_what_the_runner_writes(make_bench, tmp_path) -> None:
     file = RunFile(tmp_path / "run.jsonl")
     bench = make_bench(StubEngine("harmony"))
     file.start({"model": "gpt-oss-20b.gguf", "n_ctx": 2048, "harmony": bench.harmony})
-    run(bench, file, [(_SCENARIOS[name], variant) for name in ("a09", "h02") for variant in VARIANTS.values() if not variant.length], seeds=[1])
+    run(bench, file, [(_SCENARIOS[name], variant) for name in ("a09", "h02") for variant in (*MAIN, *HARMONY)], seeds=[1])
     answers = load([file.path])
     assert len(answers) == len(file.replies) == 16
     for answer, row in zip(answers, file.replies, strict=True):
@@ -594,6 +660,12 @@ def test_the_command_runs_without_a_model(_qube_app, monkeypatch, tmp_path, caps
     capsys.readouterr()
     assert command.main(["--stub", "system_ok", "--think", "--variants", "reference", "--out", str(tmp_path / "t.jsonl")]) == 0
     assert "asked 12," in capsys.readouterr().out
+    # The second batch by itself, and the reminder only where it changes the prompt: 14 plain follow-ups and 4 others.
+    assert command.main(["--stub", "system_ok", "--batches", "second", "--variants", "w1_reminder", "--out", str(tmp_path / "r.jsonl")]) == 0
+    assert "asked 18," in capsys.readouterr().out
+    assert {a.scenario.batch for a in load([tmp_path / "r.jsonl"])} == {"second"}
+    with pytest.raises(SystemExit, match="nothing to ask"):
+        command.main(["--stub", "flatten_user", "--variants", "reminder", "--out", str(tmp_path / "f.jsonl")])
 
 
 def test_the_command_never_starts_with_the_real_home(monkeypatch, tmp_path) -> None:

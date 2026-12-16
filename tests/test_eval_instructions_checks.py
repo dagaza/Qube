@@ -255,12 +255,32 @@ _SCENARIOS = load_scenarios()
 
 
 def test_the_scenarios_have_the_agreed_sizes() -> None:
-    adherence = [s for s in _SCENARIOS if s.group == "adherence"]
+    first = [s for s in _SCENARIOS if s.batch == "first"]
+    adherence = [s for s in first if s.group == "adherence"]
     assert (len(adherence), sum(bool(s.governs) for s in adherence)) == (36, 24)
-    assert sum(s.group == "hard" for s in _SCENARIOS) == 24
-    assert sum(s.group == "length" for s in _SCENARIOS) == 8
+    assert sum(s.group == "hard" for s in first) == 24
+    assert sum(s.group == "length" for s in first) == 8
+    assert len(first) == 68
     assert sum(s.think for s in adherence) == sum(s.think for s in _SCENARIOS) == 12
     assert sum(s.against_history for s in adherence) >= 8
+
+
+def test_the_second_batch_is_what_the_owner_approved() -> None:
+    """UD42 and U8a's brief: 10 after replies in another style, 10 everyday profiles on turns with rules, 4 messages."""
+    second = [s for s in _SCENARIOS if s.batch == "second"]
+    assert [s.id for s in second] == [f"c{n:02d}" for n in range(1, 11)] + [f"e{n:02d}" for n in range(1, 11)] + [f"m{n:02d}" for n in range(1, 5)]
+    assert {s.id[0]: s.group for s in second} == {"c": "adherence", "e": "hard", "m": "message"}
+    assert all(s.history for s in second if s.group != "hard")
+    assert [s.id for s in second if s.group == "hard" and s.history] == ["e02", "e04", "e06", "e10"]
+    assert not {s.profile for s in second} & {s.profile for s in _SCENARIOS if s.batch == "first"}
+    assert not any(s.think for s in second)
+
+
+@pytest.mark.parametrize("scenario", [s for s in _SCENARIOS if s.batch == "second" and s.group != "hard"], ids=lambda s: s.id)
+def test_the_earlier_replies_of_the_second_batch_fail_its_checks(scenario) -> None:
+    """Otherwise a model that only goes on as before would pass."""
+    for earlier in (m["content"] for m in scenario.history if m["role"] == "assistant"):
+        assert False in run_checks(scenario.checks, Reply(earlier, earlier)).values()
 
 
 def test_every_scenario_is_its_own() -> None:
@@ -283,7 +303,7 @@ def test_only_four_scenarios_have_nothing_to_check() -> None:
     assert [s.id for s in _SCENARIOS if not s.checks] == ["b09", "b10", "b11", "b12"]
     for scenario in _SCENARIOS:
         kinds = {CHECKS[name].kind for name in scenario.checks}
-        assert not scenario.checks or {"length": "adherence"}.get(scenario.group, scenario.group) in kinds, scenario.id
+        assert not scenario.checks or {"length": "adherence", "message": "adherence"}.get(scenario.group, scenario.group) in kinds, scenario.id
 
 
 def test_a_turn_with_web_sources() -> None:
