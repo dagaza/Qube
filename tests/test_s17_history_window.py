@@ -30,6 +30,8 @@ from core.retrieval_budget import (  # noqa: E402
     output_reserve_tokens,
     retrieval_char_budget,
 )
+from core.prompt_blocks import build_prompt_blocks  # noqa: E402
+from core.prompt_renderers import render_messages  # noqa: E402
 from test_s10_evidence_pack import _MATRIX, _format, _history, _prompt_tokens, _sources  # noqa: E402
 
 _SKILLS = "S" * 1200
@@ -285,6 +287,90 @@ class HistoryMatrixTests(unittest.TestCase):
         self.assertGreater(len(chat_only.messages), len(with_sources.messages))
 
 
+def _plain_prompt_tokens(history: list[dict], *, attached: str = "", route: str = "NONE") -> int:
+    """A chat turn without sources, with a full skills block.
+
+    Attached text goes where sources would, and brings their longer instructions.
+    It counts at 2 chars/token here (tables, code).
+    """
+    blocks = build_prompt_blocks(
+        execution_route=route,
+        explicit_remember_active=False,
+        has_retrieval_sources=bool(attached),
+        conversation_history=history,
+        retrieval_context=attached,
+        current_date="2026-11-24",
+        engine_mode="internal",
+        skill_guidance=_SKILLS,
+        preference_context="The user prefers concise answers with metric units. " * 4,
+        reply_shape_hint="Answer in two short paragraphs.",
+        follow_up_active=True,
+        chat_personality_enabled=True,
+        scientific_medical_disclaimer=bool(attached),
+        financial_disclaimer=bool(attached),
+        legal_disclaimer=bool(attached),
+    )
+    messages = render_messages(blocks, "system_ok")
+    total = sum(estimate_tokens(str(m.get("content") or "")) + 8 for m in messages)
+    return total + _dense(attached) - estimate_tokens(attached)
+
+
+def _chat(exchanges: int, reply_chars: int) -> list[dict]:
+    """Short questions and longer replies, as chats usually go, ending in a question."""
+    return _msgs(*([("user", 120), ("assistant", reply_chars)] * exchanges), ("user", 60))
+
+
+class SmallWindowTests(unittest.TestCase):
+    """A 2,048-token window used to forget the whole conversation on every turn."""
+
+    def test_small_window_remembers_the_conversation(self) -> None:
+        for n_ctx in (2048, 2560, 3072):
+            for reply_chars in (300, 900, 1500, 2400):
+                with self.subTest(n_ctx=n_ctx, reply_chars=reply_chars):
+                    window, _ = _turn(n_ctx, _chat(3, reply_chars), has_retrieval=False)
+                    self.assertGreaterEqual(len(window.messages), 3)
+                    self.assertEqual(window.messages[0]["role"], "user")
+
+    def test_short_exchange_survives_next_to_sources(self) -> None:
+        window, _ = _turn(2048, _chat(3, 300))
+        self.assertEqual([m["role"] for m in window.messages], ["user", "assistant", "user"])
+
+    def test_small_windows_never_overflow(self) -> None:
+        for n_ctx in (2048, 2560, 3072):
+            for exchanges, reply_chars in ((1, 300), (3, 900), (5, 1500), (5, 14000)):
+                with self.subTest(n_ctx=n_ctx, exchanges=exchanges, reply_chars=reply_chars):
+                    history = _chat(exchanges, reply_chars)
+                    window, _ = _turn(n_ctx, history, has_retrieval=False)
+                    self.assertLessEqual(_plain_prompt_tokens(window.messages) + 512, n_ctx)
+                    window, budget = _turn(n_ctx, history)
+                    body = _format(_sources(), budget.chars)
+                    prompt = _prompt_tokens(window.messages, body, skills=_SKILLS, service="scientific_evidence")
+                    self.assertLessEqual(prompt + 256, n_ctx)
+
+    def test_dense_attachment_comes_first(self) -> None:
+        """Attached text at 2 chars/token takes its room before the minimum does."""
+        for n_ctx, chars in ((2048, 400), (2560, 400), (2560, 1200), (3072, 800), (3072, 2000), (4096, 4000)):
+            for route in ("NONE", "CAPABILITY", "RAG"):
+                with self.subTest(n_ctx=n_ctx, chars=chars, route=route):
+                    budget = history_token_budget(
+                        n_ctx=n_ctx,
+                        skills_chars=1200,
+                        max_output_tokens=4096,
+                        reserve_retrieval=False,
+                        extra_context_chars=chars,
+                    )
+                    window = fit_history_to_token_budget(_chat(6, 300), budget)
+                    prompt = _plain_prompt_tokens(window.messages, attached="x" * chars, route=route)
+                    self.assertLessEqual(prompt + 256, n_ctx)
+
+    def test_larger_windows_are_unchanged(self) -> None:
+        for n_ctx, plain, with_sources in ((4096, 1444, 722), (8192, 4516, 2516), (32768, 27044, 25044)):
+            with self.subTest(n_ctx=n_ctx):
+                kw = {"n_ctx": n_ctx, "skills_chars": 1200, "max_output_tokens": 4096}
+                self.assertEqual(history_token_budget(**kw, reserve_retrieval=False), plain)
+                self.assertEqual(history_token_budget(**kw), with_sources)
+
+
 class WorkerHistoryWiringTests(unittest.TestCase):
     def _fake(self, **kw):
         from workers.llm_worker import LLMWorker
@@ -318,6 +404,13 @@ class WorkerHistoryWiringTests(unittest.TestCase):
         self.assertIn("token-fitted", "\n".join(logs.output))
         budget = worker._retrieval_budget_for_turn(fake, window.messages)
         self.assertEqual(budget.reason, "n_ctx")
+
+    def test_loaded_2k_window_keeps_the_last_exchange(self) -> None:
+        fake, LLMWorker = self._fake(_native_engine=SimpleNamespace(loaded_n_ctx=lambda: 2048))
+        with self._skills():
+            window = LLMWorker._fit_history_for_turn(fake, _chat(3, 900), has_retrieval=False)
+        self.assertGreaterEqual(len(window.messages), 3)
+        self.assertEqual(window.messages[-1]["content"], "x" * 60)
 
     def test_external_32k_setting_leaves_history_alone(self) -> None:
         fake, worker = self._fake(engine_mode="external")
