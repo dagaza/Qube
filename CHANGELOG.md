@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- **Chat:** With a context of about 2,000 tokens, Qube no longer forgets the conversation between messages. It set aside more room for its own instructions than they use, which left none for earlier messages, so each question was answered as if it were the first. On computers where the graphics chip shares the main memory, Qube picks a context this small by itself when a large model leaves little room. When a reply uses sources, there is still only room for a short exchange. Contexts of 4,096 tokens and more work as before.
+
 ## [1.4.9] - 2026-12-13
 
 ### Added
