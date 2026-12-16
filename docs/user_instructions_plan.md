@@ -1898,6 +1898,29 @@ The entries below are starting points for the briefs.
 - *Split (2026-12-15):* U8a to U8d, listed in the kick-off review above. Their briefs are written after U7c.
 - *Tests:* updated expectations, and U7 rerun on two models.
 - *Acceptance:* no hard-rule regression in U7's checks.
+- **U8b. The detector** (S).
+  - **Brief (2026-12-16), approved by the owner the same day**
+    - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
+    - **Change and why:** it brings back U17a's detector unchanged (UD41), with tests that hold what it reaches (UD44). It addresses UV59 and UV82. The alternatives were measured or weighed in U7c: keeping every hint loses 5.6 points, dropping all of them costs Qube's rules, and a small model could gain about 1 point over the detector.
+    - **Touches:**
+      - new `core/user_instructions/governs.py`: `governed_dimensions(body) -> frozenset[Dimension]`, the locked file (sha256 `7f20b13c…`). Only its comments may change, where they name a decision that UD41 replaced;
+      - new `tests/test_user_instructions_governs.py`, from the shelved file. Its check of the fixture's form goes, because `tests/test_user_instructions_fixture.py` has it;
+      - this plan.
+    - **Leaves alone:** every prompt, because nothing calls the function until U3a; the fixture and its labels; the lint; the evaluation tool, which keeps using the labels, so U8a's runs don't depend on this stage.
+    - **Depends on / unblocks:** UD41, UD44 / U3a, U4b, U11.
+    - **Assumptions, checked on 2026-12-16** (`u8b/2026-12-16_assumptions.txt`):
+      - the file runs on today's code without a change;
+      - its counts are U17a's: on the 300 held-out texts 40 of 45 right for length, 57 of 58 for format and 39 of 42 for follow-ups, out of 79, 78 and 82 to find. 5 of the 127 texts that set nothing are read wrongly. It finds nothing in the 38 texts in other languages;
+      - UD38's longer limit is no problem: 4,000 characters take 0.5 ms as typical instructions, and 17 ms on the worst repeated words.
+    - **Risks:**
+      - *It misses about half of the length and follow-up instructions* (UV59). One hint then stays, and the block still tells the model to follow the text. The estimated loss is 1.9 points (U7c, step 4a).
+      - *A wrong match* drops a hint the user didn't mean to replace. U4b shows the result under the editor.
+      - *Someone tunes it on the held-out texts later,* and the pinned figures stop meaning anything. The test file's first lines forbid it.
+      - *No profile, layouts, gpt-oss, hard rules, saved data:* not touched, because nothing calls it. U14 proves the prompts.
+    - **Tests:** per dimension, at least as many right and at most as many wrong as above on the held-out texts; each phrase family; sentences that set nothing; empty text and other languages; the same answer whatever the letter case, line ends or list marks; no slow input; no import of Qt or a model. Deliberate mistakes in the code must each be caught, as in the earlier stages.
+    - **Acceptance:** the new tests pass, U14 is unchanged, and the full suite matches U7d's run, with the same 4 known failures.
+    - **Changelog:** nothing, because users see no change yet.
+    - **Rollback:** revert the commit. **Size:** S.
 
 ### Phase 3 — Worker, budget, telemetry and deep research (U3, U6)
 
@@ -2683,7 +2706,7 @@ Before you stop, even in the middle of a stage:
   - U7c's Think sample is done (§6, U7c, step 3c): with Think on, Qwen3.5-9B follows profiles about as well as with it off, as far as 12 questions can tell. That was the last planned model run of U7c's step 3. Measuring goes on with Think off, and U8a's rerun adds one Think run (UD39).
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
-- **Next:** U8b, the detector, on the owner's approval of its brief (no model needed). Then U8a, U8c and U8d, each with its brief. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
+- **Next:** U8b, the detector. Its brief is in §6, U8, approved by the owner (no model needed). Then U8a, U8c and U8d, each with its brief. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
@@ -2726,7 +2749,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U7c | The length runs: 216 replies on three models. Profiles of 2,000 and 4,000 characters are followed about as well as 500, wherever the rule stands. Finding UV80 | Step 3b done; UD38 agreed | `4a4b279` |
 | 2026-12-16 | U7c | The Think sample: 24 replies on Qwen3.5-9B. With Think on it follows the profile in 12 of 12, against 11 and 10 of 12 with it off: no sign of harm, and a gain can't be shown. Finding UV81 | Step 3c done; UD39 agreed | `d3ad5c1` |
 | 2026-12-16 | U7c | Steps 4a and 4b: how Qube finds the governed dimensions. Keeping every hint loses 5.6 points against the labels, the detector 1.6, by hand. Finding UV82 | Step 4 done, without 4c and 4d; UD41 agreed | `5f35870` |
-| 2026-12-16 | U7c | Step 5: the report, with options and recommendations for U8a to U8d. Findings UV83–UV85. The grounding score shows no loss | U7c done; UD42–UD46 agreed | — |
+| 2026-12-16 | U7c | Step 5: the report, with options and recommendations for U8a to U8d. Findings UV83–UV85. The grounding score shows no loss | U7c done; UD42–UD46 agreed | `b5c8d1e` |
+| 2026-12-16 | U8b | Brief written; its assumptions checked in scratch | Approved | — |
 
 ---
 
