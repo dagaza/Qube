@@ -390,6 +390,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD37 | 2026-12-16 | **Today's placement A and the labels' hints stay; the wording is improved in U8a.** The new wording says that the profile holds even when earlier replies look different, and covers the three losses U7c found (acknowledgements, the medical caution, sources from memory). Then `placement_b` is tested once more with it. *Why:* `placement_b` and `drop_all` follow profiles better, but keep Qube's rules less often than today's block. *Cost:* until U8a, today's block stays 3.8 points below no profile on Qube's rules, over UD33's limit of 2 |
 | UD38 | 2026-12-16 | **The body limit becomes 4,000 characters in U8c, together with the small-window note.** Until then it stays at 2,000. *Why:* UD20's rule gives 4,000: the length runs lose 5.6 points against 500 characters by the report and 2.8 by hand, and the limit is 10. *Cost:* 4,000 characters are about 1,000 tokens, half of a 2,048-token context, so the note matters there. The runs had one seed and eight rules, so a small loss can't be ruled out |
 | UD39 | 2026-12-16 | **Profiles keep being measured with Think off, and the block gets no wording of its own for Think.** U8a's rerun adds one Think run on Qwen3.5-9B with the new wording: the 10 questions with earlier replies in another style, about 26 minutes here. *Why:* in the Think sample the profile was followed in 12 of 12 replies with Think on, against 11 and 10 of 12 with it off. Think is off until a user turns it on, and takes about 11 times as long here. Earlier replies in another style are where Qwen3.5-9B fails, and the sample hardly covered them. *Cost:* what Think does to Qube's own rules stays unmeasured, and so does Think on other models |
+| UD40 | 2026-12-16 | **Step 4 also tests keeping every soft hint, and stops early if that is good enough.** It joins UD31's options, and is judged on replies by the same rule: at most 5 points worse than the labels, by the interval's lower end. If several methods pass, the simplest wins: keep every hint, then the detector, then the small model. On the texts, a method that reads profiles needs 95% precision per dimension (UD30) and at least 80% recall (new). The small model is Qwen3-1.7B, the sidecar. *Why:* in the first pass even the labels gained only 4.4 points over keeping every hint, within chance, and that option needs no reader, no stored result and no new code. *Cost:* about 30 minutes for its second seed. With 32 questions that decide, it may stay undecided |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -1791,6 +1792,31 @@ The entries below are starting points for the briefs.
     - **Cost:** 153 s per reply with today's block against 14 s with Think off, so about 11 times as long here. A profile makes the reasoning no longer, except with word limits (UV81). The answers are about as long as with Think off.
     - **Agreed by the owner (UD39):** the rest of U7c and U8 keep measuring with Think off, and the block gets no wording of its own for Think. U8a's rerun adds one Think run on Qwen3.5-9B with the new wording: the 10 questions with earlier replies in another style, about 26 minutes.
     - **New:** UV81.
+  - **Brief for step 4 (2026-12-16), approved by the owner the same day (UD40).** How should Qube find the governed dimensions (UD31)?
+    - **Goal:** say which method U8b should build, or that it needs none.
+    - **Change and why:** measurement only. It adds one option to UD31's: **keep every soft hint** and let the block's wording settle conflicts (`wording_only`). That needs no reader, no stored result and no new code. Even perfect knowledge, the labels, gained only 4.4 points over it in the first pass (−3.0 to +11.8), and Qube's rules were kept equally often (93 and 92 of 120). `drop_all` already failed its rule (step 3a).
+    - **Parts,** each reported before the next:
+      - **4a. The detector on the replies** (minutes, no model). The shelved detector reads the profiles of the 60 scenarios, and the report looks its sets up among the saved replies. Its accuracy is known from U17a (UV59) and isn't measured again.
+      - **4b. The second seed for `wording_only`** (about 30 minutes, the five chat models of U7c, 31 questions each). It gives the new option its second seed. It also gives the replies for nearly every case where a method misses a dimension: 31 of the 32 profiles that govern something govern only one. *If keeping every hint proves as good as the labels, step 4 stops here,* and 4c and 4d are dropped.
+      - **4c. The small model reads profiles** (about 1 to 1.5 hours, an estimate to be checked on the first texts). Qwen3-1.7B, the sidecar that Qube installs, on the CPU as in the app. The prompt is written on the 349 tuning texts only and then locked with a checksum. The 300 held-out texts and the 38 in other languages are read once. Then it reads the scenarios' profiles, and the report looks its sets up as in 4a. Wrong matches may need a few more replies.
+      - **4d. The same model on the lint's requests and on units** (about 30 minutes, with a prompt of its own): whether it finds more than the lint's 26 of 67 requests (UV60), and the units (UV61), also on the 110 unit texts.
+    - **Why the sidecar first:** it is the same for every user whatever chat model they run, and it works while no chat model is loaded. It can be switched off or replaced in Settings; then every hint stays, as in 4b. The chat models read the texts only if the sidecar fails 4c.
+    - **Rules, fixed before the runs** (the thresholds are the owner's):
+      - *On replies, which decides:* a method is good enough when it is at most 5 points worse than the labels, by the interval's lower end (UD33's rule, already in the report). "Keep every hint" is judged by the same rule.
+      - *On texts, 4c:* 95% precision per dimension (UD30), and at least 80% recall (new). The detector found 51%, 73% and 48%.
+      - *On texts, 4d:* no false notice (U17b's rule).
+      - If more than one method passes, the simplest wins: keep every hint, then the detector, then the sidecar. If none passes, the owner chooses between the closest one and letting the user tick what a profile covers (UD31).
+    - **Touches:** only scratch, `../qube-scratch/instructions/step4/`, and this plan. **Leaves alone:** all code, the tool and the fixtures (UD34).
+    - **Depends on / unblocks:** steps 1 to 3 / step 5, U8b.
+    - **Assumptions to check first:** none. It measures A5, "dropping only the governed hints is better than dropping all of them, or none".
+    - **Risks:**
+      - *The result may stay undecided.* The interval of 4b will be wide, because 32 questions decide and a second seed narrows it little (UV73). Then "as good as" isn't shown, and 4c follows.
+      - *The held-out texts aren't quite unseen.* About 30 of the 300, mostly ones the detector missed, were printed in the session that prepares this step. So the prompt takes its rules from §5.4 and its examples from the tuning texts, and is chosen by tuning results alone.
+      - *The labels come from models of one family* (U17a), so they may share blind spots with each other.
+      - *Memory:* gpt-oss-20b needs about 12 GB free in 4b. The scripts of steps 2 and 3 are reused, with their guard and sleep locks.
+    - **Tests:** none in the repo. The scoring script is tried on the labels themselves, which must give 100%, and on the detector, which must give U17a's figures again.
+    - **Acceptance:** every method has a verdict on replies, or is reported as undecided; 4c and 4d have precision, recall and time per save, with intervals.
+    - **Rollback:** nothing to revert. **Size:** S.
 
 **U8. Apply the measured choices.**
 - *Changes:* what the owner decides from U7, recorded as UD rows: how the governed dimensions are found (UD31), the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
@@ -2581,12 +2607,12 @@ Before you stop, even in the middle of a stage:
   - U7c's second seed is done (§6, U7c, step 3a). `placement_b` follows profiles better but keeps Qube's rules less often, and today's block is also over UD33's limit. The owner decided: today's placement and hints stay, and U8a improves the wording (UD37).
   - U7c's length runs are done (§6, U7c, step 3b). The body limit becomes 4,000 characters in U8c, with the small-window note (UD38).
   - U7c's Think sample is done (§6, U7c, step 3c): with Think on, Qwen3.5-9B follows profiles about as well as with it off, as far as 12 questions can tell. That was the last planned model run of U7c's step 3. Measuring goes on with Think off, and U8a's rerun adds one Think run (UD39).
-- **Next:** the rest of U7c: step 4, the detector and the small model's reading, in scratch; then step 5, the report. Each needs the owner's go. Then U8a to U8d.
+- **Next:** the rest of U7c: step 4, how Qube finds the governed dimensions, in scratch (brief in §6, U7c; UD40). Parts 4a and 4b have the owner's go; 4c needs it, and an OK to load the sidecar model. Then step 5, the report. Then U8a to U8d.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
   - UV79, the lists cut off at "4.", has its fix in PR #123. It is open, and conflicts with `main` since #122 was merged.
-- **Next free IDs:** U23, UD40, UV82, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD41, UV82, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
