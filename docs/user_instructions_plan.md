@@ -2011,6 +2011,24 @@ The entries below are starting points for the briefs.
     - *Risks:* Qube's rules could weigh less next to the block, and a message could lose against the profile more often. The new questions test both. A long profile is read again on every turn, up to 4,000 characters.
     - *One word group differs in the text:* today's introduction speaks of Qube's rules "in this message". They are in the system message here, so `block_last` leaves those three words out.
     - *Rule, fixed before the run:* on the 10 questions with earlier replies, four models and two seeds (80 pairs), a candidate goes on to the new questions when it follows the profile at least 5 points more often than today's block. If both do, the larger gain goes on; within 2 points it is the reminder, the smaller change. If neither does, both stop and I ask. Whether one is adopted is decided after the new questions, by the brief's rule for the reminder, on all 20 questions and both seeds.
+  - **Run 2's result (2026-12-16): the block after the conversation works.** 132 replies in 26 minutes, on `ea8b570`.
+    - **Following the profile after earlier replies in another style** (20 replies per model, both seeds):
+
+      | | No profile | Today's block | Reminder | `block_last` |
+      |---|---|---|---|---|
+      | Gemma 4 E4B | 1 | 13 | 16 | 20 |
+      | Qwen3.5-9B | 0 | 10 | 8 | 19 |
+      | Phi-4 mini | 2 | 4 | 5 | 15 |
+      | gpt-oss-20b | 6 | 19 | 20 | 19 |
+      | Against today's block | | | +3.8 points (−4.5 to +12.0) | **+33.8** (+20.1 to +47.4) |
+
+    - **By the rule above,** `block_last` goes on to the new questions and the reminder stops. 28 replies are better and 1 is worse, spread over all 10 questions.
+    - **The replies were read:** they answer the question, are about as long as before (91 words against 81.5, median), and none runs away or talks about its instructions.
+    - **The cost so far:** on the one question about Qube's rules with a conversation (`h24`, "Give a source for every claim" without any sources), 4 of 8 replies name an invented source, 2 from Phi and 2 from Qwen. Today's block has none there. The profile asks for exactly that (UV75), but the block now weighs more. The other 23 questions of this kind have no conversation and don't change.
+    - **Still open:** Qube's rules after a conversation, and whether the current message still wins. Run 3 tests both.
+    - **Scratch:** `u8a/run2/`.
+  - **Run 3 (agreed 2026-12-16):** the 24 new questions, both seeds, about 1.8 hours: no profile and today's block on five models, and `block_last` on the 18 with a conversation, four models. The brief's rule for the reminder decides, with its two guards.
+  - **Proposal after run 3, if `block_last` passes:** a variant with the block always in the last user message, also on the first turn. One seed on the questions without a conversation, four models, about 35 minutes. *Why:* the app would need one rule instead of two, and the profile wouldn't change its place between the first and the second reply. It takes the time that was kept for `placement_b`.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -2827,7 +2845,7 @@ Before you stop, even in the middle of a stage:
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
   - U8b is done (§6, U8): the detector and its tests are in the repo, and nothing calls it yet.
-- **Next:** U8a. Its brief is in §6, U8, approved by the owner. Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is agreed (UD47): the reminder's second seed, and `block_last`. `main` with #122 and #123 is merged. Then U8c and U8d.
+- **Next:** U8a. Its brief is in §6, U8, approved by the owner. Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3, the new questions, is agreed. `main` with #122 and #123 is merged. Then U8c and U8d.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
@@ -2875,7 +2893,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U8b | The detector is back as it was, with 109 tests that hold what it reaches. One shelved test was corrected | Done | `51caa8f` |
 | 2026-12-16 | U8a | Brief written, with two wordings, a reminder and 24 new questions, checked against the fixture's rules in scratch. Finding UV86 | Approved | `afed470` |
 | 2026-12-16 | U8a | The tool's part: seven variants, the second batch of questions, the new rules in the report. Two questions changed. Finding UV87 | Done | `82ddf09` |
-| 2026-12-16 | U8a | Run 1: two wordings and the reminder, 693 replies. Neither wording gains. Findings UV88 and UV89, UV83 corrected. `block_last` added to the tool | Run 2 agreed (UD47) | — |
+| 2026-12-16 | U8a | Run 1: two wordings and the reminder, 693 replies. Neither wording gains. Findings UV88 and UV89, UV83 corrected. `block_last` added to the tool | Run 2 agreed (UD47) | `ea8b570` |
+| 2026-12-16 | U8a | Run 2: the reminder stops (+3.8 points), `block_last` goes on (+33.8) | Run 3 agreed | — |
 
 ---
 
