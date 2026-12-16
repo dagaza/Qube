@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- **Chat:** Numbered lists are no longer cut off at "4.". In longer chats, and after a reply that went wrong, Qube's check for a model stuck in a loop took any four numbers in a row for a loop and stopped the reply there, whatever the items said. It now stops a list only when its items are empty or keep repeating, and it also catches two or three items that repeat in turn.
+
 ## [1.4.9] - 2026-12-13
 
 ### Added
