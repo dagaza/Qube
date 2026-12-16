@@ -218,10 +218,13 @@ def test_the_date_is_fixed(benches) -> None:
 
 
 @pytest.mark.parametrize("kind", _KINDS)
-def test_the_reference_is_what_the_app_would_build(benches, kind: str) -> None:
+def test_the_app_builds_what_was_measured_and_adopted(benches, kind: str) -> None:
+    """UD48 and UD50: ``block_last_no_sources``, on every question and in every layout."""
     bench = benches[kind]
     for scenario in _SCENARIOS.values():
-        question = bench.question(scenario, VARIANTS["reference"])
+        if scenario.group == "length":
+            continue  # their profiles are filled up by the variant
+        question = bench.question(scenario, VARIANTS["block_last_no_sources"])
         app = question.app
         blocks = build_prompt_blocks(
             **{
@@ -233,6 +236,19 @@ def test_the_reference_is_what_the_app_would_build(benches, kind: str) -> None:
         )
         assert question.prompt.messages == render_messages(blocks, app.layout), scenario.id
         assert question.prompt.policy.governed_dimensions == question.context.reply_shape.governed_dimensions == scenario.governs
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_the_reference_stays_the_block_of_phase_1(benches, kind: str) -> None:
+    """The saved replies to it are the baseline of every run, so it must not follow the app."""
+    for scenario in _SCENARIOS.values():
+        messages = benches[kind].question(scenario, VARIANTS["reference"]).prompt.messages
+        text = render_instructions_text([InstructionLayer("user", scenario.profile)])
+        if kind == "flatten_user":
+            assert messages[-1]["content"].startswith(f"{frame_for_user_message(text)}\n\n[ASSISTANT INSTRUCTIONS]\n"), scenario.id
+        else:
+            assert messages[0]["content"].count(f"\n\n{frame_for_system(text)}") == 1, scenario.id
+        assert "\n".join(m["content"] for m in messages).count(text) == 1
 
 
 @pytest.mark.parametrize("kind", _KINDS)

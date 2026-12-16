@@ -17,6 +17,10 @@ _INTRODUCTION = (
     "If the user's current message asks for something different, follow the message. "
     "Qube's rules on sources, citations and accuracy in this message still apply."
 )
+# Left out where the block and those rules are in different messages.
+_WHERE_THE_RULES_ARE = " in this message"
+# Without it, replies to "always cite your sources" name sources from memory more often (UD50).
+_NO_SOURCES = "This reply has no sources to draw on, so don't name any."
 _CONFLICTS = (
     "Where these sections conflict, the later section wins, except the organisation's, which always applies."
 )
@@ -32,14 +36,18 @@ _HEADINGS = {
 _SYSTEM_START = "=== USER INSTRUCTIONS ==="
 _SYSTEM_END = "=== END USER INSTRUCTIONS ==="
 _MESSAGE_START = "[USER INSTRUCTIONS]"
+QUESTION_START = "[USER QUESTION]"
 
 # A line of the body that looks like the frame would end the block early.
 _FRAME_LINE = re.compile(r"^[ \t]*(?:=+[ \t]*((?:END[ \t]+)?USER INSTRUCTIONS)[ \t]*=+|\[[ \t]*(USER INSTRUCTIONS)[ \t]*\])[ \t]*$", re.M | re.I)
 
-# The labels of the sections that follow in a layout without a system message (``core/prompt_renderers.py``).
+# The labels of what follows the block in a user message (``core/prompt_renderers.py``).
 _SECTION_LINE = re.compile(
-    r"^[ \t]*\[[ \t]*(ASSISTANT INSTRUCTIONS|ACTIVE TOPIC|USER QUESTION|(?:RETRIEVED|BACKGROUND) CONTEXT"
-    r"|REFERENCED CONVERSATION)[ \t]*\][ \t]*$",
+    r"^[ \t]*(?:\[[ \t]*(ASSISTANT INSTRUCTIONS|ACTIVE TOPIC|USER QUESTION|(?:RETRIEVED|BACKGROUND) CONTEXT"
+    r"|REFERENCED CONVERSATION)[ \t]*\]"
+    r"|=+[ \t]*((?:SYSTEM RETRIEVED CONTEXT|POTENTIALLY RELEVANT USER CONTEXT|CITATION FORMAT"
+    r"|(?:END[ \t]+)?REFERENCED CONVERSATION)\b[^=\n]*?)[ \t]*=+"
+    r"|(USER (?:QUERY|QUESTION)):)[ \t]*$",
     re.M | re.I,
 )
 
@@ -71,11 +79,30 @@ def render_instructions_text(layers: Sequence[InstructionLayer]) -> str:
     return f"{introduction}\n" + "\n\n".join(sections)
 
 
+def say_there_are_no_sources(text: str) -> str:
+    """``text`` for a turn without sources. Its first line is the introduction, and the user's words stay as they are."""
+    introduction, line_end, rest = text.partition("\n")
+    return f"{introduction} {_NO_SOURCES}{line_end}{rest}"
+
+
 def frame_for_system(text: str) -> str:
     """The block for a system message."""
     return f"{_SYSTEM_START}\n{text}\n{_SYSTEM_END}" if text else ""
 
 
 def frame_for_user_message(text: str) -> str:
-    """The section for a layout without a system message. No line of it can pass for the next section."""
-    return f"{_MESSAGE_START}\n" + _SECTION_LINE.sub(r"\1", text) if text else ""
+    """The section in front of the question. No line of it can pass for the next section."""
+    return f"{_MESSAGE_START}\n" + _SECTION_LINE.sub(lambda m: m[1] or m[2] or m[3], text) if text else ""
+
+
+def frame_away_from_the_rules(text: str) -> str:
+    """The same section when Qube's rules are in the system message."""
+    introduction, line_end, rest = text.partition("\n")
+    return frame_for_user_message(f"{introduction.replace(_WHERE_THE_RULES_ARE, '')}{line_end}{rest}")
+
+
+def without_instructions(message: str) -> str:
+    """A user message without the block in front of its question, for code that reads the question back."""
+    if not message.startswith(f"{_MESSAGE_START}\n"):
+        return message
+    return message.split(f"{QUESTION_START}\n", 1)[-1]

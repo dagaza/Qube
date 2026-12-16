@@ -252,7 +252,7 @@ def test_a_profile_on_length_format_and_offers() -> None:
     _, before = _build(case, frozenset(), text)
     _, after = _build(case, _ALL, text)
     system = render_messages(after, "system_ok")[0]["content"]
-    assert frame_for_system(text) in system
+    assert after.user_instructions.endswith(text.split("\n", 1)[1]) and frame_for_system(after.user_instructions) in system
     assert after.dropped_soft == ("reply_shape.brief", "align.soft_length", "nudge.offer", "nudge.format")
     assert len(system) < len(render_messages(before, "system_ok")[0]["content"])
     for name, hint in {p.name: p.text.strip() for parts in before.suffix_parts for p in parts}.items():

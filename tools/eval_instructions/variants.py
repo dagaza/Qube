@@ -2,7 +2,8 @@
 The variants of the evaluation: one turn, with one thing about the user's instructions changed.
 
 They are built here, from the app's own prompt code, and the app has no switch for them (docs/user_instructions_plan.md,
-UD23). ``reference`` is what Phase 1 built; every other variant differs from it in one point.
+UD23). ``reference`` is what Phase 1 built; every other variant differs from it in one point. The app itself builds
+``block_last_no_sources`` since U8a (UD48, UD50).
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from unittest.mock import patch
 
 from core.harmony_renderer import render_harmony_final_prompt
 from core.harmony_reply_guidance import HARMONY_MIXED_REPLY_GUIDANCE, harmony_reply_guidance_parts
-from core.prompt_blocks import build_prompt_blocks
+from core.prompt_blocks import PromptBlocks, build_prompt_blocks
 from core.prompt_renderers import render_messages
 from core.prompt_tiers import Dimension, split_governed
 from core.reply_shape_policy import ReplyShapePolicy
@@ -174,6 +175,13 @@ def governed_dimensions(variant: Variant, scenario: Scenario) -> frozenset[Dimen
 # ---------------------------------------------------------------- the prompt
 
 
+def _as_in_phase_1(messages: list[dict[str, Any]], blocks: PromptBlocks, layout: str) -> list[dict[str, Any]]:
+    """After the persona, as the app still does on a first message, and first in ``flatten_user``."""
+    if messages[0]["role"] != "system":
+        return render_messages(blocks, layout)
+    return [render_messages(replace(blocks, conversation_history=[]), layout)[0], *messages[1:]]
+
+
 def _place_at_the_end(messages: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
     """Placement B: after Qube's own rules, in a system message or in the user message of ``flatten_user``."""
     if messages[0]["role"] == "system":
@@ -232,10 +240,10 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
     if variant.profile:
         body = long_body(scenario.profile, variant.length, variant.rule_at, load_filler()) if variant.length else scenario.profile
         text = instructions(variant, body)
-    built = build_prompt_blocks(
-        **{**blocks, "governed_dimensions": governed, "user_instructions": text if variant.placement == "a" else ""}
-    )
+    built = build_prompt_blocks(**{**blocks, "governed_dimensions": governed, "user_instructions": ""})
     messages = render_messages(built, layout)
+    if text and variant.placement == "a":
+        messages = _as_in_phase_1(messages, replace(built, user_instructions=text), layout)
     if text and variant.placement == "b":
         messages = _place_at_the_end(messages, text)
     if text and variant.placement in ("last", "always"):

@@ -49,7 +49,7 @@ from core.memory_filters import (
     HELP_SOURCES_EMPTY_SUFFIX,
 )
 from core.prompt_tiers import Dimension, PromptTier, TaggedPart, split_governed
-from core.user_instructions.prompt import frame_for_system
+from core.user_instructions.prompt import frame_for_system, say_there_are_no_sources
 
 _BASE_PERSONA = (
     "You are Qube, a highly capable offline AI assistant. "
@@ -223,8 +223,8 @@ class PromptBlocks:
     skill_guidance: str = ""
     retrieval_source_count: int = 0
     web_hit_count: int = 0
-    # The user's standing instructions, without a frame: each layout adds its own. Never part of ``persona``,
-    # which some layouts replace.
+    # The user's standing instructions with their introduction, without a frame: each layout adds its own, and
+    # chooses the place. Never part of ``persona``, which some layouts replace.
     user_instructions: str = ""
     # Names of the soft parts left out because the user's instructions cover their dimension.
     dropped_soft: tuple[str, ...] = ()
@@ -571,6 +571,10 @@ def build_prompt_blocks(
             memory_only_sources=False,
         )
 
+    instructions = str(user_instructions or "").strip()
+    if instructions and not str(retrieval_context or "").strip():
+        instructions = say_there_are_no_sources(instructions)
+
     return PromptBlocks(
         persona=persona,
         system_suffixes=suffixes,
@@ -586,7 +590,7 @@ def build_prompt_blocks(
         skill_guidance=skill_block,
         retrieval_source_count=int(retrieval_source_count or 0),
         web_hit_count=int(web_hit_count or 0),
-        user_instructions=str(user_instructions or "").strip(),
+        user_instructions=instructions,
         dropped_soft=tuple(dropped_soft),
     )
 

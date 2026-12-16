@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from core.model_performance_store import ModelPerformanceStore
+from core.user_instructions.prompt import without_instructions
 
 _EMA_ALPHA_QUALITY = 0.15
 _EMA_ALPHA_LATENCY = 0.10
@@ -64,7 +65,7 @@ def extract_last_user_query(messages: list[dict[str, Any]]) -> str:
             continue
         if str(m.get("role", "")).lower() != "user":
             continue
-        txt = str(m.get("content") or "")
+        txt = without_instructions(str(m.get("content") or ""))
         if "USER QUERY:" in txt:
             txt = txt.rsplit("USER QUERY:", 1)[-1].strip()
         return txt

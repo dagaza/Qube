@@ -356,6 +356,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV87 | **The app can drop the library search on a follow-up, or add a wrong subject to it.** *Search:* after "Do my garden notes say when to water?", the question "What do my garden notes say about the bed behind the shed?" counts as more of the same subject ("my garden notes say") and is answered without a search. *Subject:* "Please reply in English: …" after a German reply about zips is sent as "[Referring to Der Schieber] Please reply in English: …"; a leading "Please", "this one" and "this time" all set it off | Seen in the worker's own turns, with the router's answer and the search made up; `workers/llm_worker.py` (S28's rule, D65 and D66), `core/discourse_prompt_rewrite.py` | Not caused by profiles, and there without one. It can make a reply miss its sources or miss the message, which would look like a profile's fault in an evaluation | Outside this plan. The owner agreed on 2026-12-16 to look into it on a branch of its own after U8a. U8a's questions avoid it |
 | UV88 | **Nothing stops a reply that repeats a whole paragraph.** One Phi-4 mini reply repeated a paragraph of about 380 characters 55 times, up to the limit of 4,096 tokens. Another repeated a block of lines 18 times. A third showed nothing new for most of 200 seconds. The loop guard compares only the last 600 to 750 characters, so it can't see repeats that long. 11 such replies in about 4,600, all from Phi-4 mini, which Qube runs in a general chat format because its own is refused ("contains <\|end\|>"). Run 3 has 2 without a profile and 2 with today's block | U8a's run 1 and U7c's runs; `core/stream_repetition_guard.py`, `core/conversation_health.py:139`; the same with the guard before #123 | A user waits minutes for nothing useful. Not caused by profiles: it happens without one too | Outside this plan. The owner agreed on 2026-12-16 to look into it on a branch of its own after U8a |
 | UV89 | **A phrase quoted in the block comes back in the replies.** W2 quoted "Remember that", and 48% of its replies hold a line that starts with it, on four of five models often and on Qwen3.5-9B rarely | U8a's run 1; `u8a/leaks.py` | Don't quote the user's trigger words, or describe single rules, in the block. The leak check can't see it, so new wording needs a look at the replies | U8a, U8c |
+| UV90 | **Two parts of the app read the question back from the finished prompt.** The model router (log entries only) and the reply-quality score (statistics per model) take the last user message for the question. With the block in front of it, "be brief" in a profile would count as a wish of the current message, and the score would drop. **Already so without a profile:** in `flatten_user` they take Qube's own rules for part of the question | Read in the code while making U8a's app change; `core/model_router.py`, `core/response_quality.py` | U8a makes them leave out everything up to the question when there is a block. Prompts in `flatten_user` without a profile are read as before, because U8a changes nothing without one | U8a |
 
 ---
 
@@ -577,13 +578,21 @@ The tier tags live with the text they tag: in `core/prompt_blocks.py`, `core/rep
 
 ### 5.3 The instructions block
 
-**Placement A** (after the persona, before the route rules) is the default:
+**Two places** (UD48), in the layouts with a system message:
+- **On a first message,** placement A: in the system message, after the persona and before the route rules.
+- **Once there are earlier replies,** just before the user's question, or before the sources that come with it. The system message then has no block. Replies follow the instructions 29 points more often there.
+  - It takes the form of `flatten_user`: `[USER INSTRUCTIONS]`, the text, and `[USER QUESTION]` before a question without sources.
+  - The introduction's last sentence leaves out "in this message", because Qube's rules stay in the system message.
+
+**On a turn without sources,** the introduction ends with "This reply has no sources to draw on, so don't name any.", in every layout (UD50).
+
+**Why placement A on a first message:**
 - With UD11, the soft hints that would contradict the user are gone. So placement A gives both orders we want: the user's text comes before the soft hints that remain, and the hard rules come *after* the user's text.
 - That matters when a profile conflicts with a hard rule ("never cite sources").
 - Placement B (the end of the system message) is measured as a control in U7 (UQ8).
 - Cache stability is not a reason either way (UV35).
 
-**Wording, version 2** (U7 tunes it; the owner approves the final text):
+**Wording, version 2** (kept after U8a's runs, UD47), as a first message has it:
 
 ```
 === USER INSTRUCTIONS ===
@@ -598,6 +607,8 @@ The user wrote these standing instructions for all of your replies. Follow them.
 - **The body** goes in as saved, with two changes made as it is rendered (UD28):
   - a chat-template marker, such as `<|im_end|>` or `[INST]`, gets a space after its first bracket. Otherwise the model would read it as a control token (UV52);
   - a line that equals one of the block's own marker lines loses its `===` signs, so the block can't be closed early.
+
+  In a user message, a line that equals a heading of what follows, such as `USER QUERY:`, loses its marks too (§5.6).
 - **Separators.** The block is preceded and followed by a blank line (`\n\n`), because the rest of the system message has none (UV36). With no layer active, nothing is added (UD6).
 - **Layers** (Phase 6). One block, with a sub-heading per active layer, in this order:
   - "From your organisation:";
@@ -617,7 +628,7 @@ The user wrote these standing instructions for all of your replies. Follow them.
 
 | Rank | Layer | How the prompt carries it |
 |---|---|---|
-| 1 | Hard rules | Unchanged text, never removed. Placed after the block (placement A). The header says they still apply |
+| 1 | Hard rules | Unchanged text, never removed. On a first message they come after the block (placement A). Later they are in the system message, and the block is before the question (§5.3). The header says they still apply |
 | 2 | The current message, including skills asked for with `@` | Request hints are never removed. The header says "follow the message". Phase 5 adds the requested approach block (UD13) |
 | 3 | Standing instructions | The block (§5.3) |
 | 4 | Auto-detected skills | Today's wrapper, unchanged |
@@ -702,20 +713,20 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 ### 5.6 Layouts
 
 - **`system_ok`:** the block as in §5.3.
-- **`short_system`:** the block goes right after the short persona, so it survives the persona swap on WEB (UV2). Suppression works on the same tags.
+- **`short_system`:** the same two places. On a first message the block goes right after the short persona, so it survives the persona swap on WEB (UV2). Suppression works on the same tags.
 - **`flatten_user`:**
   - The text becomes its own section in the last user message: `[USER INSTRUCTIONS]`, then the introduction and the body (UD29, UV53). Line breaks are kept; it is never collapsed into a bullet (UV3).
   - A line of the text that equals one of this layout's section labels, such as `[USER QUESTION]`, loses its brackets here. This is UD28's rule for the frame, applied to the sections that follow (U2c).
   - Whether it goes before `[ASSISTANT INSTRUCTIONS]` (consistent with placement A) or after it is measured in U7 on Mistral 7B v0.3 (UQ20).
   - The soft-hint bullets are dropped by the same tags.
 - **Harmony (gpt-oss):**
-  - The block reaches the merged system message like any system text.
+  - The block reaches the merged system message like any system text, or the current message once there are earlier replies.
   - The governed format part of the guidance is dropped (§5.4).
   - Sending Qube's instructions as a developer message is a measured variant (UD21).
 - **The external inference plan's cache-friendly layout.**
   - That plan is on branch `feat/inference-connections-phase0` (its C20, CV27). It may move per-turn text out of the system message for remote servers.
   - The tiers give it the split it needs: hard rules per route, soft and request hints per turn.
-  - The instructions block is stable within a conversation, so it stays in the system message.
+  - Since U8a, the instructions block leaves the system message once there are earlier replies (UD48). So with instructions active, the second message changes the system message once. After that it stays the same, and only the last exchange is read again, as on turns with sources today.
   - U15 also sets `PromptBlocks.skill_guidance` (UV9), so that layout can move the skills block on its own.
   - Whichever change lands second rebases on the other.
 
@@ -2147,6 +2158,21 @@ The entries below are starting points for the briefs.
     - **Nothing changes for users yet:** no part of the app passes a profile to the prompt until U3a.
     - **Proof:** for every question and layout, the app builds exactly the prompt that was measured as `block_last_no_sources`. Prompts without a profile stay byte-identical (U14). The block is only in the prompt, so the saved chat, memory and routing don't see it. No model is needed.
     - **The settings page says it anyway:** Qube can only name sources it was given. The sentence leaves 17 of 60, so the note is still needed (U4).
+  - **As built: the app's part (2026-12-17).** No model was loaded.
+    - **The text:** `build_prompt_blocks` adds the sentence about missing sources when `retrieval_context` is empty. The introduction itself is unchanged.
+    - **The place:** the two layouts with a system message now share one function in `core/prompt_renderers.py`. It moves the block when the last message is a question and an earlier one is a reply. Without an earlier reply, also after a failed one, the block stays in the system message.
+    - **Added beyond the proposal:**
+      - the router and the quality score leave the block out when they read the question (UV90);
+      - lines of a profile that look like a heading of the sources, such as `USER QUERY:`, lose their marks, because those headings now come after the block.
+    - **The evaluation tool:** `reference` stays the block of Phase 1, so the saved replies stay comparable. The app builds `block_last_no_sources`.
+    - **Proof:**
+      - on all 100 questions outside the length runs and in all four prompt formats, the app builds exactly the prompt of `block_last_no_sources`;
+      - all 3,380 saved replies have the prompt that today's code builds;
+      - prompts without a profile equal their golden files (U14), which are unchanged;
+      - rendering never changes the chat it is given;
+      - the tests notice each of 29 faults put in on purpose, one of them only after a test was added.
+      - the full test suite has only the four failures it had before on the test machine (two checks of an installed package, two on keyboard focus).
+    - **Scratch:** `u8a/mutation_app.py`.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -2963,12 +2989,13 @@ Before you stop, even in the middle of a stage:
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
   - U8b is done (§6, U8): the detector and its tests are in the repo, and nothing calls it yet.
-- **Next:** U8a. Its brief is in §6, U8, approved by the owner. Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3 is done: `block_last` passes the brief's rule (+29 points over all questions), with a cost on Qube's rules that the owner weighs. The owner adopted it (UD48). Run 4 is done: with the block before the question on a first message too, replies follow the profile 11 points more often, but gpt-oss-20b loses citations, so the rule asks for a second seed. Think on Qwen3.5-9B: 10 of 10. Run 5's first part is done: after the second seed, the rule keeps the block in the system message on a first message. Its second part: a sentence against invented sources (UV75) halves them, but misses its rule by a hair. Run 6 is done (UD49): on 12 new questions the sentence passes its rule (32 to 17 of 60 replies name a source from memory). The owner confirmed it (UD50). The app change is agreed and comes next (§6, U8a). `main` with #122 and #123 is merged. Then U8c and U8d.
+  - U8a is done (§6, U8). Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3 is done: `block_last` passes the brief's rule (+29 points over all questions), with a cost on Qube's rules that the owner weighs. The owner adopted it (UD48). Run 4 is done: with the block before the question on a first message too, replies follow the profile 11 points more often, but gpt-oss-20b loses citations, so the rule asks for a second seed. Think on Qwen3.5-9B: 10 of 10. Run 5's first part is done: after the second seed, the rule keeps the block in the system message on a first message. Its second part: a sentence against invented sources (UV75) halves them, but misses its rule by a hair. Run 6 is done (UD49): on 12 new questions the sentence passes its rule (32 to 17 of 60 replies name a source from memory). The owner confirmed it (UD50). The app's part is built (§6, U8a), so U8a is done. `main` with #122 and #123 is merged.
+- **Next:** U8c, the limits and the small-window note (UD38, UD45), then U8d. UV87 and UV88 get branches of their own.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
   - UV79, the lists cut off at "4.", has its fix in PR #123. It is open; `main` was merged into it on 2026-12-16 (`b406ffd`), so it has no conflict any more.
-- **Next free IDs:** U23, UD51, UV90, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD51, UV91, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3017,7 +3044,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U8a | Run 4: `block_always` needs a second seed (+11.4 points on the profile, −2.6 on Qube's rules, gpt-oss-20b −13.8). Think on: 10 of 10. Proposal against invented sources | Run 5 agreed | `0b904b8` |
 | 2026-12-16 | U8a | Run 5, first part: on a first message the block stays in the system message (Qube's rules −3.0, gpt-oss-20b −12.1). The tool gets `block_last_no_sources` and four questions | By the agreed rule | `be704e9` |
 | 2026-12-16 | U8a | Run 5, second part: the sentence halves invented sources (24 to 12 of 48), but its interval reaches −0.3. `block_last` costs more here than run 3 showed. The tool gets 12 fresh questions | `block_last` stays, run 6 agreed (UD49) | `f1993d5` |
-| 2026-12-17 | U8a | Run 6: on 12 new questions the sentence passes its rule (sources from memory 32 to 17 of 60; −25.0 points, interval below zero). Proposal for the app change | Sentence, note and app change agreed (UD50) | — |
+| 2026-12-17 | U8a | Run 6: on 12 new questions the sentence passes its rule (sources from memory 32 to 17 of 60; −25.0 points, interval below zero). Proposal for the app change | Sentence, note and app change agreed (UD50) | `bab61b6` |
+| 2026-12-17 | U8a | The app's part: with earlier replies the block goes before the question, and a turn without sources says so. The router and the quality score read the question without the block (UV90) | Done | — |
 
 ---
 
