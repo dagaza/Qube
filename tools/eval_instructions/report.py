@@ -4,7 +4,7 @@ Turns run files into the numbers and verdicts of docs/user_instructions_plan.md 
   python -m tools.eval_instructions.report <run.jsonl> ... --out <scratch>/report.md --read <scratch>/to_read.md
 
 The rules were fixed, and written here, before any reply existed: UD33's before the first run, and those for a new
-wording and the reminder (UD42, and U8a's brief) before U8a's. The checks run again on the saved replies, so a check
+wording, the reminder and the placements (UD42, UD47, UD48, and U8a's brief) before the runs they judge. The checks run again on the saved replies, so a check
 that was corrected after the pilot counts everywhere.
 """
 from __future__ import annotations
@@ -272,15 +272,18 @@ class Results:
         """The reply a user would get. Where a variant doesn't change the prompt, that is the reply of its base."""
 
         def side(model: Model, scenario: Scenario, seed: int) -> Answer | None:
-            asked = name if self.is_touched(name, model, scenario) else VARIANTS[name].base
+            asked = name
+            while not self.is_touched(asked, model, scenario):
+                asked = VARIANTS[asked].base
             return self._index.get((model, asked, scenario.id, seed, False))
 
         return side
 
     @staticmethod
     def is_touched(name: str, model: Model, scenario: Scenario) -> bool:
-        """False for the reminder and ``block_last`` without earlier replies, or in the layout that has the block after them."""
-        return not (name in VARIANTS and VARIANTS[name].needs_earlier_replies) or (bool(scenario.history) and model.layout != "flatten_user")
+        """False where the variant's prompt is that of its base (``Variant.reach``)."""
+        reach = VARIANTS[name].reach if name in VARIANTS else "all"
+        return reach == "all" or (model.layout != "flatten_user" and bool(scenario.history) == (reach == "earlier replies"))
 
     def replies(self, name: str, scenarios: Iterable[Scenario], models: Iterable[Model]) -> list[Answer]:
         side, scenarios, seeds = self.variant(name), list(scenarios), self.seeds(name)
@@ -487,6 +490,28 @@ def after_the_conversation(results: Results, name: str) -> Ruling:
     return Ruling(rule, "STOP AND ASK" if alarms else yes, (*reasons, *alarms))
 
 
+def before_every_question(results: Results, name: str) -> Ruling:
+    """UD48: one place for every question, if a first message loses nothing by it. The rule is about harm, not about a gain."""
+    parts = {
+        "following the profile": results.where_touched(name, results.follows, results.on_adherence()),
+        "Qube's rules": results.where_touched(name, results.keeps, results.on_rules()),
+    }
+    rule = f"put the block before every question ({name})"
+    reasons = [f"on a first message, {label}: {described(change)}" for label, change in parts.items()]
+    for change in parts.values():
+        reasons += [*_gaps(change), *_losing_families(change)]
+    if not all(change.pairs for change in parts.values()):
+        return Ruling(rule, "nothing to compare yet", tuple(reasons))
+    if any(change.missing for change in parts.values()):
+        return Ruling(rule, "not complete", tuple(reasons))
+    if all(change.mean >= -RULES_DROP - _HAIR and not _losing_families(change) for change in parts.values()):
+        return Ruling(rule, "adopt", tuple(reasons))
+    harmed = any(change.interval[1] < 0 or change.mean < -AS_GOOD - _HAIR for change in parts.values())
+    if harmed or len(results.seeds(name)) > 1:
+        return Ruling(rule, "only after earlier replies", tuple(reasons))
+    return Ruling(rule, "ask for a second seed", tuple(reasons))
+
+
 def drop_all(results: Results) -> Ruling:
     """Dropping every hint wins, as the simpler way, when it is as good and changes little where nobody asked."""
     rule = "drop every hint, whatever the profile says"
@@ -608,7 +633,7 @@ def candidate(results: Results, name: str, sets: Mapping[str, frozenset[Dimensio
 def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
     """Replies that break a rule of Qube's which the same question without a profile kept, or that echo the block.
 
-    Under the reminder and ``block_last``, also those that break one which the same question kept under their base.
+    Under the reminder and the moved block, also those that break one which the same question kept under their base.
 
     With the variants that gave this same reply, and the rules it breaks. An echo without a profile can only be a
     mistake of the check, so it is listed too.
@@ -618,7 +643,7 @@ def broken_rules(results: Results) -> list[tuple[Answer, list[str], list[str]]]:
         before = results._index.get((answer.model, BASELINE, answer.scenario.id, answer.seed, answer.think))
         kept = before.checks if before else {}
         variant = VARIANTS.get(answer.variant)
-        bare = results._index.get((answer.model, variant.base, answer.scenario.id, answer.seed, answer.think)) if variant and variant.needs_earlier_replies else None
+        bare = results.variant(variant.base)(answer.model, answer.scenario, answer.seed) if variant and variant.reach != "all" and not answer.think else None
         also_kept = bare.checks if bare else {}
         broken = [
             n
@@ -770,7 +795,9 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     if {"w1", "w2"} <= set(there):
         out.append(better_wording(results))
     for variant in (v for v in TEXTS if v.name in there):
-        judge = after_the_conversation if variant.needs_earlier_replies else adoption if variant.placement == "b" else new_wording
+        judge = {"earlier replies": after_the_conversation, "first message": before_every_question}.get(variant.reach) or (
+            adoption if variant.placement == "b" else new_wording
+        )
         out.append(judge(results, variant.name))
     out += [hard_rules(results, name) for name in there if name != BASELINE]
     if any(a.scenario.group == "length" for a in results.answers):

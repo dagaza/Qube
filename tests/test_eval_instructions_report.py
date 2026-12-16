@@ -21,6 +21,7 @@ from tools.eval_instructions.report import (
     Ruling,
     adoption,
     after_the_conversation,
+    before_every_question,
     better_wording,
     broken_rules,
     candidate,
@@ -359,6 +360,57 @@ def test_the_moved_block_is_judged_like_the_reminder() -> None:
     assert (ruling.rule, ruling.decision) == ("put the block after the conversation (block_last)", "wait for the second seed")
     assert ruling.reasons[0].startswith("against reference, with earlier replies: +100.0 points") and "; 8 pairs)" in ruling.reasons[0]
     assert results.rate_of("block_last", results.follows, results.on_adherence(), _LAYOUTS) == Rate(13, 15)  # 5 on a01, and 8
+
+
+def _everywhere(follows: Passes = _always, keeps: Passes = _always, *, seeds=(1,), today: Passes = _always, drop: int = 0) -> Ruling:
+    """Four models and the questions with no earlier reply: 22 about the profile that a check decides, and 29 about Qube's rules."""
+    four = [m for m in _LAYOUTS if m.layout != "flatten_user"]
+    profile, rules = ([n for n in ids if not _SCENARIOS[n].history] for ids in (_ALL_ADHERENCE, _ALL_RULES))
+    assert (len(profile), len(rules)) == (22, 29)
+    ours = _answers("block_always", follows, questions=profile, models=four, seeds=seeds) + _answers("block_always", keeps, questions=rules, check="cites", models=four, seeds=seeds)
+    base = _answers("reference", today, questions=profile, models=_LAYOUTS) + _answers("reference", questions=rules, check="cites", models=_LAYOUTS)
+    return before_every_question(Results([*base, *ours[drop:]], batches=("first", "second")), "block_always")
+
+
+def test_one_place_for_every_question_must_do_no_harm() -> None:
+    """One seed is 88 pairs about the profile: 1 lost one is 1.1 points, 2 are 2.3. And 116 about the rules: 2 are 1.7, 3 are 2.6."""
+    lost = lambda n, each=1: lambda m, q, seed: not (seed == 1 and q < n and m == q % 4 and q // 4 < each)  # noqa: E731
+    ruling = _everywhere()
+    assert (ruling.rule, ruling.decision) == ("put the block before every question (block_always)", "adopt")
+    assert "; 88 pairs)" in ruling.reasons[0] and "; 116 pairs)" in ruling.reasons[1]
+    assert _everywhere(lost(1)).decision == "adopt" and _everywhere(lost(2)).decision == "ask for a second seed"
+    assert _everywhere(keeps=lost(2)).decision == "adopt" and _everywhere(keeps=lost(3)).decision == "ask for a second seed"
+    assert _everywhere(lost(3), seeds=(1, 2)).decision == "adopt"  # 3 of 176
+    worse: Passes = lambda m, q, seed: not (q < 2 and m < 3)  # 6 of 88 in either seed
+    assert _everywhere(worse).decision == _everywhere(worse, seeds=(1, 2)).decision == "only after earlier replies"
+    assert _everywhere(lost(0), drop=1).decision == "not complete"
+    assert _everywhere(today=lambda m, q, seed: q % 2 == 0).decision == "adopt"
+
+
+def test_the_report_gives_each_place_its_own_rule() -> None:
+    answers = [*_answers("reference", questions=["a01", "a06"]), *_answers("block_last", questions=["a06"]), *_answers("block_always", questions=["a01"])]
+    text = report(Results(answers))
+    for verdict in ("put the block after the conversation (block_last): not complete", "put the block before every question (block_always): nothing to compare yet"):
+        assert f"- **{verdict}**" in text
+
+
+def test_one_model_that_loses_much_is_not_adopted_unseen() -> None:
+    """3 of its 22 are 13.6 points, and the others gain as much: the mean hides it."""
+    phi_loses: Passes = lambda m, q, seed: m != 2 if q < 3 else True
+    others_gain: Passes = lambda m, q, seed: not (m == 0 and 3 <= q < 6)
+    for seeds, decision in (((1,), "ask for a second seed"), ((1, 2), "only after earlier replies")):
+        ruling = _everywhere(phi_loses, today=others_gain, seeds=seeds)
+        assert ruling.decision == decision and "+0.0 points" in ruling.reasons[0] and any("loses 13.6 points" in r for r in ruling.reasons)
+
+
+def test_every_question_gets_the_reply_its_user_would_see() -> None:
+    """``block_always`` falls back to ``block_last`` after earlier replies, and on Mistral to today's block."""
+    mistral, qwen = _LAYOUTS[2], _LAYOUTS[0]
+    answers = [Answer(m, _SCENARIOS[n], "reference", 1, {"lists": True}, _WORDS) for m in (mistral, qwen) for n in ("a01", "a06")]
+    moved = [Answer(qwen, _SCENARIOS["a06"], "block_last", 1, {"lists": False}, _WORDS), Answer(qwen, _SCENARIOS["a01"], "block_always", 1, {"lists": False}, _WORDS)]
+    side = Results([*answers, *moved]).variant("block_always")
+    assert [side(m, _SCENARIOS[n], 1).variant for m in (mistral, qwen) for n in ("a01", "a06")] == ["reference", "reference", "block_always", "block_last"]
+    assert Results([*answers, *moved[1:]]).variant("block_always")(qwen, _SCENARIOS["a06"], 1) is None
 
 
 def test_where_the_reminder_is_not_added_the_other_reply_counts() -> None:

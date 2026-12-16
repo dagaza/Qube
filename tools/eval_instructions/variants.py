@@ -45,7 +45,7 @@ W2 = (
 )
 # At the end of the last user message, when there are earlier replies and a system message holds the block.
 _TODAY = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
-# For the block in the user's message, when Qube's rules are in the system message (UD47).
+# For the block in the user's message, when Qube's rules are in the system message (UD47, UD48).
 AWAY_FROM_THE_RULES = _TODAY.replace(" in this message still apply", " still apply")
 REMINDER = "My standing instructions apply to this reply too, even where your earlier replies look different."
 
@@ -62,8 +62,9 @@ class Variant:
     profile: bool = True
     # Dimensions whose soft hints are left out: those of the scenario's labels, or a set of its own.
     drops: Literal["labels"] | frozenset[Dimension] = "labels"
-    # After the persona, after Qube's own rules (UQ8, UQ20), or after the earlier replies (UV83, UD47).
-    placement: Literal["a", "b", "last"] = "a"
+    # After the persona, after Qube's own rules (UQ8, UQ20), after the earlier replies (UV83, UD47), or always before the
+    # question, so on a first message too (UD48).
+    placement: Literal["a", "b", "last", "always"] = "a"
     introduction: str = ""  # in place of today's
     reminder: bool = False
     harmony: Literal["", "mixed", "developer"] = ""  # gpt-oss only (UQ16, UD21)
@@ -72,9 +73,14 @@ class Variant:
     base: str = "reference"  # the variant it differs from in one point
 
     @property
-    def needs_earlier_replies(self) -> bool:
-        """The same prompt as ``base`` without them, and in ``flatten_user``, whose block already comes after them."""
-        return self.reminder or self.placement == "last"
+    def reach(self) -> Literal["all", "earlier replies", "first message"]:
+        """The questions whose prompt differs from that of ``base``. Never in ``flatten_user``, unless it is ``all``:
+
+        there the block always comes before the question.
+        """
+        if self.placement == "always":
+            return "first message"
+        return "earlier replies" if self.reminder or self.placement == "last" else "all"
 
 
 MAIN = (
@@ -97,6 +103,7 @@ TEXTS = (
     Variant("w2", introduction=W2),
     Variant("reminder", reminder=True),
     Variant("block_last", placement="last", introduction=AWAY_FROM_THE_RULES),
+    Variant("block_always", placement="always", introduction=AWAY_FROM_THE_RULES, base="block_last"),
     Variant("w1_reminder", introduction=W1, reminder=True, base="w1"),
     Variant("w2_reminder", introduction=W2, reminder=True, base="w2"),
     Variant("w1_placement_b", introduction=W1, placement="b", base="w1"),
@@ -170,9 +177,13 @@ def _place_at_the_end(messages: list[dict[str, Any]], text: str) -> list[dict[st
     return [*messages[:-1], {**messages[-1], "content": f"{own_rules}\n\n{frame_for_user_message(text)}\n\n{rest}"}]
 
 
+def _block_is_in_the_system_message(messages: list[dict[str, Any]]) -> bool:
+    """``flatten_user`` has none: its block is already in front of the question."""
+    return messages[0]["role"] == "system"
+
+
 def _block_is_before_earlier_replies(messages: list[dict[str, Any]]) -> bool:
-    """``flatten_user`` has no system message: its block already comes after the conversation."""
-    return messages[0]["role"] == "system" and any(message["role"] == "assistant" for message in messages)
+    return _block_is_in_the_system_message(messages) and any(message["role"] == "assistant" for message in messages)
 
 
 def _with_last(messages: list[dict[str, Any]], content: str) -> list[dict[str, Any]]:
@@ -205,8 +216,9 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
     messages = render_messages(built, layout)
     if text and variant.placement == "b":
         messages = _place_at_the_end(messages, text)
-    if text and variant.placement == "last":
-        if not _block_is_before_earlier_replies(messages):
+    if text and variant.placement in ("last", "always"):
+        moves = _block_is_in_the_system_message if variant.placement == "always" else _block_is_before_earlier_replies
+        if not moves(messages):
             return build(VARIANTS[variant.base], scenario, blocks, policy, layout)
         messages = _place_before_the_question(messages, text, with_sources=bool((blocks.get("retrieval_context") or "").strip()))
     if text and variant.reminder and _block_is_before_earlier_replies(messages):

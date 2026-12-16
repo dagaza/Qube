@@ -71,7 +71,7 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--scenarios", default="", help="only these ids, from any batch")
     parser.add_argument("--variants", default="", help="only these, also drops=length+format (default: all that apply)")
     parser.add_argument("--seeds", default="1")
-    parser.add_argument("--think", action="store_true", help="Think on, for the scenarios of the Think sample")
+    parser.add_argument("--think", action="store_true", help="Think on, for the scenarios of the Think sample, or for those named by --scenarios")
     parser.add_argument("--n-ctx", type=int, default=8192)
     parser.add_argument("--gpu-layers", type=int, default=99, help="99 is every layer, 0 is the CPU")
     parser.add_argument("--threads", type=int, default=6)
@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         scenarios = [s for s in scenarios if s.id in _names(args.scenarios)]
     else:
         scenarios = [s for s in scenarios if s.batch in _names(args.batches)]
-    if args.think:
+    if args.think and not args.scenarios:
         scenarios = [s for s in scenarios if s.think]
     if not scenarios:
         raise SystemExit("no scenario fits")
@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
             if not bench.is_its_base(scenario, variant)
         ]
         if not questions:
-            raise SystemExit("nothing to ask: these variants are for questions with earlier replies, on models with a system message")
+            raise SystemExit("nothing to ask: these variants don't change these prompts. They are for models with a system message, and for questions with earlier replies or, block_always, without")
         count = runner.run(
             bench,
             file,

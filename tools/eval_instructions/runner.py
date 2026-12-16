@@ -226,8 +226,8 @@ class Bench:
         return Question(scenario, variant, app, prompt, context, parameters, sha)
 
     def is_its_base(self, scenario: Scenario, variant: Variant) -> bool:
-        """Nothing new to ask: the variant only changes a prompt with earlier replies, and not this one."""
-        return variant.needs_earlier_replies and self.question(scenario, variant).sha == self.question(scenario, variant_named(variant.base)).sha
+        """Nothing new to ask: the variant changes only some prompts, and not this one."""
+        return variant.reach != "all" and self.question(scenario, variant).sha == self.question(scenario, variant_named(variant.base)).sha
 
     def ask(self, question: Question, *, seed: int | None, think: bool = False) -> dict[str, Any]:
         """The model's answer before Qube repairs its citations, and the one the user sees."""

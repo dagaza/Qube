@@ -304,9 +304,30 @@ def test_the_block_moves_after_the_earlier_replies(benches, kind: str) -> None:
     assert moved == (0 if kind == "flatten_user" else 29)
 
 
+@pytest.mark.parametrize("kind", _KINDS)
+def test_the_block_can_always_come_before_the_question(benches, kind: str) -> None:
+    """UD48: as ``block_last`` after earlier replies, and in the same form on a first message."""
+    bench, variant, moved = benches[kind], VARIANTS["block_always"], 0
+    for scenario in _SCENARIOS.values():
+        ours, base, today = (bench.question(scenario, v) for v in (variant, VARIANTS["block_last"], VARIANTS["reference"]))
+        if kind == "flatten_user" or scenario.history:
+            assert ours.sha == base.sha and bench.is_its_base(scenario, variant), scenario.id
+            continue
+        moved += 1
+        assert not bench.is_its_base(scenario, variant) and base.sha == today.sha
+        new, old = ours.prompt.messages, today.prompt.messages
+        in_system = frame_for_system(render_instructions_text([InstructionLayer("user", scenario.profile)]))
+        assert "".join(new[0]["content"].split()) == "".join(old[0]["content"].replace(in_system, "").split())  # only blank lines may differ
+        heading = "" if scenario.sources else "[USER QUESTION]\n"
+        block = frame_for_user_message(f"{AWAY_FROM_THE_RULES}\n{scenario.profile}")
+        assert (len(new), new[-1]["role"], new[-1]["content"]) == (2, "user", f"{block}\n\n{heading}{old[-1]['content']}")
+        assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (today.prompt.dropped, today.prompt.policy, today.parameters)
+    assert moved == (0 if kind == "flatten_user" else 63)  # 8 of them are the length runs
+
+
 def test_without_a_profile_there_is_no_reminder(benches) -> None:
-    for scenario in (s for s in _SCENARIOS.values() if s.history):
-        for name in ("reminder", "block_last"):
+    for scenario in _SCENARIOS.values():
+        for name in ("reminder", "block_last", "block_always"):
             bare = replace(VARIANTS[name], profile=False)
             assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
 
@@ -390,7 +411,7 @@ def test_which_variants_run() -> None:
     assert variants_for(_SCENARIOS["l01"], harmony=True) == LENGTHS
     assert not set(TEXTS) & {v for s in _SCENARIOS.values() for v in variants_for(s, harmony=True)}  # by name only
     assert {v.name: v.base for v in VARIANTS.values() if v.base != "reference"} == {
-        f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")
+        "block_always": "block_last", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
     }
 
 
@@ -688,10 +709,16 @@ def test_the_command_runs_without_a_model(_qube_app, monkeypatch, tmp_path, caps
     capsys.readouterr()
     assert command.main(["--stub", "system_ok", "--think", "--variants", "reference", "--out", str(tmp_path / "t.jsonl")]) == 0
     assert "asked 12," in capsys.readouterr().out
+    # Questions named one by one get Think too: a06 isn't in the Think sample, a07 is.
+    assert command.main(["--stub", "system_ok", "--think", "--scenarios", "a06,a07", "--variants", "block_last", "--out", str(tmp_path / "n.jsonl")]) == 0
+    assert "asked 2," in capsys.readouterr().out and all(a.think for a in load([tmp_path / "n.jsonl"]))
     # The second batch by itself, and the reminder only where it changes the prompt: 14 plain follow-ups and 4 others.
     assert command.main(["--stub", "system_ok", "--batches", "second", "--variants", "w1_reminder", "--out", str(tmp_path / "r.jsonl")]) == 0
     assert "asked 18," in capsys.readouterr().out
     assert {a.scenario.batch for a in load([tmp_path / "r.jsonl"])} == {"second"}
+    # The block before every question, only where there is no earlier reply: 26 profiles, 23 rules and 6 new ones.
+    assert command.main(["--stub", "system_ok", "--batches", "first,second", "--variants", "block_always", "--out", str(tmp_path / "b.jsonl")]) == 0
+    assert "asked 55," in capsys.readouterr().out and not any(a.scenario.history for a in load([tmp_path / "b.jsonl"]))
     with pytest.raises(SystemExit, match="nothing to ask"):
         command.main(["--stub", "flatten_user", "--variants", "reminder", "--out", str(tmp_path / "f.jsonl")])
 
