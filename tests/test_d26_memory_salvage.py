@@ -303,8 +303,8 @@ class TestGrowingChat(_SalvageOn):
 
     def test_every_dropped_message_reaches_salvage_once(self):
         # n_ctx, messages ever dropped, messages salvaged. At 2048 the token fit
-        # drops more; the 6 left were dropped within the last rate-limit window.
-        for n_ctx, n_dropped, n_salvaged in ((8192, 110, 110), (2048, 118, 112)):
+        # drops more; the 4 left were dropped within the last rate-limit window.
+        for n_ctx, n_dropped, n_salvaged in ((8192, 110, 110), (2048, 116, 112)):
             with self.subTest(n_ctx=n_ctx):
                 seen, dropped, fit_dropped = self._chat(n_ctx)
                 self.assertEqual(len(seen), len(set(seen)))  # each message once
