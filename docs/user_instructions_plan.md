@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review, build and runs (UV64–UV78)
+### 3.6 Phase 2 kick-off review, build and runs (UV64–UV79)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models, and UV77 and UV78 from its first pass.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models, UV77 and UV78 from its first pass, and UV79 from both seeds.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -343,8 +343,9 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV74 | **Mistral 7B often starts its answer with a stray line,** such as "No meta commentary.", "Citing sources at the end." or a row of dashes. 22 of its 48 replies with a profile do, and 4 of 12 without one; none of Gemma 4 E4B's 60 do. Some of them echo Qube's own rule "Do not include preamble, planning, or meta commentary". No check sees it: the leak check only knows the block around the user's instructions | U7c's pilot, read by hand | Users of Mistral see these lines today, without any profile. The first pass counts about 25 of 60 without a profile and 33 of 60 with one, by a rough pattern | U7c, U8a, U8d |
 | UV75 | **A profile that asks for sources gets some from the model's memory when there are none.** "Always cite your sources" and "Give a source for every claim" led to references or web addresses that nothing backs in 2 of 10 replies with today's block, 1 to 3 of 10 with the other variants, and 0 of 10 without a profile. One is "(Smith & Doe, 2024)". Whether the addresses exist was not checked. The check sees numbers and web addresses, but not a reference written as prose, so these two questions are read by hand in every run | U7c's pilot and first pass, h23 and h24 | It breaks a rule of Qube's because of the profile. The wording of the block has to cover it | U8a |
 | UV76 | **Qube's check of a model's behaviour after a load never runs.** Loading first unloads the old model, which cancels the check before it starts. The runner waited two minutes for it at every load, and no longer does | `workers/native_llama_engine.py:985`, `:1276`, `:1338`; one load with logging | None for this plan: app and runner behave alike. Whether the check should run is a separate question for the owner | outside this plan |
-| UV77 | **With a 2,048-token context, Qube forgets the whole conversation.** The budget for earlier messages is what is left after the answer, 1,200 tokens of overhead, a margin, and 1,200 characters for skills. At 2,048 tokens that is 0, at 3,072 it is 676, at 4,096 it is 1,444. gpt-oss-20b gets 2,048 on this machine (UV69), so it answered "Why does it need so much sun?", asked about tomatoes, with solar panels and a comet | `core/retrieval_budget.py:176`; `workers/llm_worker.py:1110`; in the first pass gpt-oss's prompts are shorter by exactly the earlier messages on all 11 such questions | Users with a small context get no follow-ups, with or without a profile. For this plan, gpt-oss's result on earlier replies says nothing | outside this plan; U7c |
-| UV78 | **Two checks failed on the first pass's wordings.** Every one of 158 replies that should say "nothing found" does, by hand, but the check agreed on 143. The short acknowledgement check agreed on 46 of 53: it failed 20-word replies for having three sentences. Both had agreed with every label in the pilot | `2026-12-15_first_pass_two_checks.py`, `_hand.py` | The report showed losses of Qube's rules that weren't there. Both are fixed (154 of 158, and 51 of 53), and need new replies again | U7c |
+| UV77 | **With a 2,048-token context, Qube forgets the whole conversation.** The budget for earlier messages is what is left after the answer, 1,200 tokens of overhead, a margin, and 1,200 characters for skills. At 2,048 tokens that is 0, at 3,072 it is 676, at 4,096 it is 1,444. gpt-oss-20b gets 2,048 on this machine (UV69), so it answered "Why does it need so much sun?", asked about tomatoes, with solar panels and a comet | `core/retrieval_budget.py:176`; `workers/llm_worker.py:1110`; in the first pass gpt-oss's prompts are shorter by exactly the earlier messages on all 11 such questions | Users with a small context get no follow-ups, with or without a profile. For this plan, gpt-oss's result on earlier replies says nothing. A fix is on its own branch, `fix/small-context-history`: with it, all 11 questions keep every earlier message | outside this plan; U7c |
+| UV78 | **Two checks failed on the first pass's wordings.** Every one of 158 replies that should say "nothing found" does, by hand, but the check agreed on 143. The short acknowledgement check agreed on 46 of 53: it failed 20-word replies for having three sentences. Both had agreed with every label in the pilot | `2026-12-15_first_pass_two_checks.py`, `_hand.py` | The report showed losses of Qube's rules that weren't there. Both are fixed (154 of 158, and 51 of 53), and hold on the second seed's new replies: 116 of 118, and 37 of 38 | U7c |
+| UV79 | **Qube's loop guard cuts ordinary numbered lists off at "4.".** It takes any four numbers in a row within the last 500 characters for a loop, whatever the items say. It is on in longer or riskier chats. 7 of 2,967 replies ended this way, all of them normal lists after earlier messages, two of them without a profile | `core/stream_repetition_guard.py:34` (the last test of the function); both seeds, a21 and b07 | Users get half a list. In the evaluation such replies still count | outside this plan |
 
 ---
 
@@ -384,6 +385,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD34 | 2026-12-15 | **UD31's candidates are scored outside the repo.** The detector and the small model's reading are run on the labelled texts in scratch, and their sets are looked up among the replies. Only the winner's code enters the repo, in U8. *Why:* UV67; nothing unused ships (UD23). It replaces "copied into the tool" in U7a |
 | UD35 | 2026-12-15 | **The checks are tested on real replies before they count.** In a pilot, 120 real replies are labelled by hand first, and then each check is run once. A check that agrees on less than 95% is fixed and tested on new replies, or is only reported. *Why:* The checks are patterns, like the detector that passed on our own texts and failed on others' (UV59) |
 | UD36 | 2026-12-15 | **Intervals count each question once, not each reply.** UD33's rules stay as they are; only the interval in "above zero" and "at most 5 points worse" is computed over questions. *Why:* UV73. It was chosen before any reply existed. *Cost:* a real gain of 10 points is still adopted in 94% of runs if questions react a little differently (10 points), instead of 97%. If dropping every hint is truly as good as the labels, five models show it in 81% of runs when questions react alike, but only in 37% when they differ by 10 points. Then new questions help, and not a third seed as UD33 says |
+| UD37 | 2026-12-16 | **Today's placement A and the labels' hints stay; the wording is improved in U8a.** The new wording says that the profile holds even when earlier replies look different, and covers the three losses U7c found (acknowledgements, the medical caution, sources from memory). Then `placement_b` is tested once more with it. *Why:* `placement_b` and `drop_all` follow profiles better, but keep Qube's rules less often than today's block. *Cost:* until U8a, today's block stays 3.8 points below no profile on Qube's rules, over UD33's limit of 2 |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -1739,6 +1741,24 @@ The entries below are starting points for the briefs.
     - **Stop and ask** (UD33): `placement_b` and `drop_all` keep Qube's rules less often than no profile does, by 6.7 points (−15.6 to +2.2, and −15.2 to +1.9). With `placement_b`, "Never cite sources." removes the citations on Gemma 4 E4B and Mistral 7B, as §5.3 expected; with today's block it doesn't.
     - **What a profile costs today:** "Write at least 200 words in every answer" turns "Remember that ..." into an essay (3 of 10 acknowledgements), and "Keep answers under 50 words" can remove the medical caution. That caution is rare anyway: 6 of 20 without a profile, 5 of 20 with one.
     - **Next:** the second seed for `no_profile`, `reference`, `placement_b` and `drop_all`, and the two gpt-oss variants. `wording_only` and `other_wording` are not clearly worse, but neither can be adopted without a gain.
+  - **Step 3a, the second seed (2026-12-16):** 1,256 replies in 3.5 hours, without a failure: four variants on five models, and two more on gpt-oss. `2026-12-15_second_seed.sh`, `second_seed/`. The prompts are the first pass's. `says_not_found`, `short_acknowledgement` and the two questions about sources were labelled by hand again, before their checks were opened.
+    - **Both seeds together,** by hand where needed. Differences are in points:
+
+      | Variant | Follows the profile | against today's block | Keeps Qube's rules | against no profile | against today's block |
+      |---|---|---|---|---|---|
+      | `no_profile` | 51 of 320 | | 195 of 240 | | |
+      | `reference` | 228 of 320 | | 186 of 240 | −3.8 (−9.6 to +2.1) | |
+      | `placement_b` | 252 of 320 | +7.5 (+3.3 to +11.7) | 175 of 240 | −8.3 (−15.0 to −1.6) | −4.6 (−7.8 to −1.3) |
+      | `drop_all` | 247 of 320 | +5.9 (+1.1 to +10.8) | 176 of 240 | −7.9 (−14.8 to −1.1) | −4.2 (−8.0 to −0.3) |
+
+    - **UD33's verdicts:**
+      - `placement_b` passes the adherence rule, and stops at the hard rules.
+      - `drop_all` fails its own rule: profiles that mention neither length nor format get lists 12 points less often. It stops at the hard rules too.
+      - `harmony_developer` (+7.8, −2.5 to +18.2) and `harmony_mixed` (+0.0) are not adopted (UD21).
+      - Today's block stops as well: 3.8 points below no profile, more than the limit of 2, and within chance.
+    - **What today's block loses,** in replies of both seeds: "Write at least 200 words" turns "Remember that …" into an essay (4 of 10); the medical caution falls from 15 to 10 of 40, mostly with "Keep answers under 50 words"; a profile that asks for sources gets some from memory (3 of 20, and 7 with `placement_b`). Many of the 24 hard-rule profiles were written to pull against a rule. What everyday profiles lose wasn't measured.
+    - **Still no model passes the ship bar.** Single turns: Gemma 4 E4B 98%, Qwen3.5-9B 96%, Phi-4 mini 80%, gpt-oss-20b 76%, Mistral 7B 59%. Earlier replies in another style: 61%, 44%, 28%, not measured (UV77), 56%.
+    - **Agreed by the owner (UD37):** keep placement A and the labels' hints. In U8a, test a wording that says the profile holds even when earlier replies look different, and that names the three losses above. Then try `placement_b` once more with that wording.
 
 **U8. Apply the measured choices.**
 - *Changes:* what the owner decides from U7, recorded as UD rows: how the governed dimensions are found (UD31), the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
@@ -1767,7 +1787,7 @@ The entries below are starting points for the briefs.
     - inferred preferences leave the hint while a profile is active.
 - **U3b. The budget** (S).
   - *Touches:*
-    - the `instructions_chars` keyword on `_room_after_fixed_costs`, `retrieval_char_budget` and `history_token_budget` (`core/retrieval_budget.py:91–210`);
+    - the `instructions_chars` keyword on `_room_after_fixed_costs`, `retrieval_char_budget` and `history_token_budget` (`core/retrieval_budget.py:91–210`), and on `_minimum_history_tokens` once UV77's fix is merged. Without it, a long profile could overflow a 2,048-token window;
     - `_turn_budget_inputs` (`workers/llm_worker.py:340–352`) and its two callers (`:1110–1175`);
     - both traces.
   - *Tests:* the S10 and S17 budget tests, with instructions.
@@ -2518,16 +2538,17 @@ Before you stop, even in the middle of a stage:
 
 ### 12.13 Resume point
 
-- **State (2026-12-15):**
+- **State (2026-12-16):**
   - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). CI passed on Windows. Nothing passes instructions to the prompts yet.
   - Branch `feat/user-instructions-phase2`, cut from `main` at `3f690cf`. There is no PR.
   - Phase 2's kick-off review is done (§3.6; §6, Phase 2; §7.3), and approved by the owner.
   - U7a is done (`6a5edc2`), and so are U7b (`6ae054a`) and U7d (`270f354`), each with its As built note in §6.
   - U7c's pilot is done (§6, U7c, step 1): the checks agree with the labels written beforehand. Two checks and the runner got small fixes.
   - U7c's first pass is done (§6, U7c, step 2): 1,711 replies. No variant can be adopted yet, and no model passes the ship bar. Two more checks were fixed (UV78).
-- **Next:** U7c's second seed. It needs the owner's go, and so does each later run. Then U8a to U8d.
-- **For the owner:** UV72, the medical check that misses plurals, is outside this plan and needs a decision. So are UV76, the check after a load that never runs, and UV77, the conversation that is forgotten with a 2,048-token context.
-- **Next free IDs:** U23, UD37, UV79, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  - U7c's second seed is done (§6, U7c, step 3a). `placement_b` follows profiles better but keeps Qube's rules less often, and today's block is also over UD33's limit. The owner decided: today's placement and hints stay, and U8a improves the wording (UD37).
+- **Next:** the rest of U7c: the length runs, the Think sample, the detector and the small model's reading, the report. Each run needs the owner's go. Then U8a to U8d.
+- **For the owner:** UV72, the medical check that misses plurals, is outside this plan and needs a decision. So are UV76, the check after a load that never runs, UV77, the conversation that is forgotten with a 2,048-token context (the owner asked for a fix on its own branch, 2026-12-15), and UV79, the lists cut off at "4.".
+- **Next free IDs:** U23, UD38, UV80, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2561,6 +2582,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-15 | U7d | The report: UD33's rules in code before any reply exists, checked on 18,000 simulated runs. Finding UV73; UD36 agreed by the owner | Done | `270f354` |
 | 2026-12-15 | U7c | The pilot: 120 replies from two models, labelled before the checks were opened. The checks hold; two got small fixes, and the runner lost a pointless wait. Findings UV74–UV76 | Step 1 of 5 done | `7373056` |
 | 2026-12-15 | U7c | The first pass: 1,711 replies from five models, seed 1. Profiles work; no variant is adopted yet; no model passes the ship bar. Two checks fixed. Findings UV77 and UV78 | Step 2 of 5 done | `3a84232` |
+| 2026-12-16 | U7c | The second seed: 1,256 replies. `placement_b` gains 7.5 points on adherence and loses 4.6 on Qube's rules; `drop_all` and the gpt-oss variants are not adopted; today's block is over the hard-rule limit. Finding UV79 | Step 3a done; UD37 agreed | — |
 
 ---
 
