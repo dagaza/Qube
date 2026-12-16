@@ -324,9 +324,9 @@ Verified on 2026-12-15 against `bccd29a`, by code reading and scratch scripts. N
 | UV62 | **UV52's list of markers was too short.** It counted only the tokens a tokenizer flags as control. gpt-oss flags `<\|start\|>`, `<\|end\|>`, `<\|message\|>` and `<\|channel\|>` as user-defined, and so does Qwen3.5 with `<think>` and `<tool_call>`, and Gemma 4 with `<\|channel>` and `<\|tool_call>`. Typed as text, they are read as one special token too. Every special token of six tokenizers was listed and typed into a profile: 885 in all, 770 of them Mistral's, mostly `[control_8]` and the like. Each is read as one token when typed raw, and none after U2a's cleaning | `../qube-scratch/instructions/2026-12-15_u2a_all_control_tokens.json`, `2026-12-15_u2a_tokens.txt`. Tokenizers only: Qwen3.5-9B, gpt-oss-20b, Phi-4 mini, Mistral 7B v0.3, Gemma 4 E4B and 12B | The cleaning matches the shapes of markers, not a list of names. A few HTML names (`<s>`, `<mask>`) get a space as well, because they are tokens in Mistral and Gemma | U2a |
 | UV63 | **gpt-oss could get an empty system message.** Both gpt-oss renderers write a system message whenever the guidance is allowed, even with nothing in it. That was never visible, because some guidance was always left. With format governed in "mixed" mode none is, and a layout without a system message brings no other system text | `core/harmony_renderer.py:70`, `:113` | Rare: it needs gpt-oss with `flatten_user` set by hand. The renderers now write the message only when it has text. Without governed dimensions that is the same condition as before | U2b |
 
-### 3.6 Phase 2 kick-off review, build and runs (UV64–UV82)
+### 3.6 Phase 2 kick-off review, build and runs (UV64–UV85)
 
-Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models, UV77 and UV78 from its first pass, UV79 from both seeds, UV80 from the length runs, UV81 from the Think sample, and UV82 from steps 4a and 4b.
+Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with a stub engine, and simulation. No model ran. Speeds come from the S64 and S65 runs on this machine. UV71 comes from building U7a, UV72 from U7b, and UV73 from U7d. UV74 to UV76 come from U7c's pilot, with real models, UV77 and UV78 from its first pass, UV79 from both seeds, UV80 from the length runs, UV81 from the Think sample, UV82 from steps 4a and 4b, and UV83–UV85 from step 5.
 
 | ID | Finding | Evidence | Why it matters | Feeds |
 |---|---|---|---|---|
@@ -349,6 +349,9 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV80 | **Facts about the user turn up where they don't help.** On five questions that have nothing to do with them (a lighthouse lamp, magnets, a steam engine, a cancelled train, soap), replies mention the cat, the workshop or a trip. A rough count by keywords: 16 of 45 replies with a 500-character profile, 23 with 2,000 and 24 with 4,000. Qwen3.5-9B does it most (34 of 45), Mistral 7B least (6). Part of it is asked for: the long text says "I like examples from gardening, cycling and music" | the length runs; `2026-12-16_length_details.py` | Replies feel odd, and sometimes take a wish for a fact (a planned trip becomes today's train) | U8a: the wording says to use such facts only when they help with the question |
 | UV81 | **With a word limit, Think spends its time counting words.** For "under 60", "never more than 80" and "under 70 words", Qwen3.5-9B numbers its draft word by word, several times over. The reasoning took 1,486, 2,048 and 2,039 tokens, against 1,410, 644 and 990 without a profile. One of the three reached Qube's limit of 2,048 tokens for reasoning and was cut off in the middle of a count. Qube then asked for the answer, and it kept to the word limit | U7c's Think sample, `a01`, `a03` and `a22`, one seed; `core/reasoning_channel.py:35` | Short answers take longer with Think, not shorter: 185 s on average for these three, against 133 s without a profile. Qube's limit works as intended, so there is nothing to fix | U5: help can say so |
 | UV82 | **Qube's leftover hints cost adherence mainly on format.** With every soft hint kept, replies follow profiles about format 11.8 points less often than with the labels' hints (−21.3 to −2.4, 11 questions, by hand). On length there is no difference (0.0, −11.3 to +11.3, 9 questions). On follow-ups 3 questions can't tell. Qwen3.5-9B and gpt-oss-20b lose most, 9.4 points each | U7c's steps 4a and 4b; `step4/by_hand.txt` | A method has to be good at format first. That is where the detector is best: 57 of 58 right, and 57 of 78 found (UV59) | U8b |
+| UV83 | **The block works much worse before a conversation than after it.** With earlier replies in another style, Gemma 4 E4B falls from 98% to 65%, Qwen3.5-9B from 95% to 50% and Phi-4 mini from 73% to 20%. They read the block in the system message. Mistral 7B reads it in the last user message and goes from 50% to 60%. On gpt-oss-20b the conversation was missing (UV77), and the same 10 questions reach 95%, so it isn't the questions. Each share is 20 or 44 replies, and only one model has the other layout | U7c's step 5; `step5/history_gap.txt` | A reminder after the conversation may do more than new wording. It isn't tested | U8a, U18 |
+| UV84 | **On a 2,048-token context, a long profile takes the whole conversation on turns with sources.** By `main`'s budget code, 256 tokens are left for it without a profile, 145 with 1,000 characters, and none with 2,000 or more. The figures are the budget's own estimates | U7c's step 5; `step5/small_windows.txt` | The note alone doesn't help there: something has to give way, and the user should know what | U3b, U8c |
+| UV85 | **Small models sometimes add marker lines of their own.** Mistral 7B puts a row of dashes before its answer in 13 of 112 replies without a profile and in 18 with one, but in 3 when every soft hint is dropped. It happens in 20% of replies with Qube's hint on section formatting (`nudge.format`), and in 5% without it. Phi-4 mini adds lines of `===`, as Qube's own frames have, in 4 and 6 of 112 | U7c's step 5; `step5/stray_lines.txt`, `mistral_dashes.txt` | Part of UV74. Users see these lines today. It isn't the profile's doing | None yet |
 
 ---
 
@@ -393,6 +396,11 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD39 | 2026-12-16 | **Profiles keep being measured with Think off, and the block gets no wording of its own for Think.** U8a's rerun adds one Think run on Qwen3.5-9B with the new wording: the 10 questions with earlier replies in another style, about 26 minutes here. *Why:* in the Think sample the profile was followed in 12 of 12 replies with Think on, against 11 and 10 of 12 with it off. Think is off until a user turns it on, and takes about 11 times as long here. Earlier replies in another style are where Qwen3.5-9B fails, and the sample hardly covered them. *Cost:* what Think does to Qube's own rules stays unmeasured, and so does Think on other models |
 | UD40 | 2026-12-16 | **Step 4 also tests keeping every soft hint, and stops early if that is good enough.** It joins UD31's options, and is judged on replies by the same rule: at most 5 points worse than the labels, by the interval's lower end. If several methods pass, the simplest wins: keep every hint, then the detector, then the small model. On the texts, a method that reads profiles needs 95% precision per dimension (UD30) and at least 80% recall (new). The small model is Qwen3-1.7B, the sidecar. *Why:* in the first pass even the labels gained only 4.4 points over keeping every hint, within chance, and that option needs no reader, no stored result and no new code. *Cost:* about 30 minutes for its second seed. With 32 questions that decide, it may stay undecided |
 | UD41 | 2026-12-16 | **The shelved detector finds the governed dimensions, and the small model is dropped.** U8b brings U17a's detector back as it is. Step 4's parts 4c and 4d are dropped. Nothing is stored with a profile. In other languages the detector finds nothing, so every soft hint stays there (this settles UQ25). *Why:* on replies it loses 1.6 points against the labels (−3.3 to +0.2, by hand), and about 1.9 when its misses on the held-out texts are counted in; keeping every hint loses 5.6. A better reader could gain about 1 point. *It waives two thresholds:* the detector doesn't reach UD30's 95% precision for length (89%) and follow-ups (93%), nor UD40's 80% recall (51%, 73% and 48%). UD30's was set before anyone had measured what a mistake costs. *Cost:* profiles in other languages keep hints that can work against them, and the lint stays with the 26 of 67 requests it finds (UV60) |
+| UD42 | 2026-12-16 | **What U8a tries, and when it changes the block.** Two new wordings, one that names the earlier replies and one that also names the three losses; a one-line reminder after the conversation, for models with a system message and only when there are earlier replies; `placement_b` once more with the better wording, which also decides `flatten_user`'s order; and 24 new questions, written and locked before the wordings are tried. New wording replaces today's when Qube's rules are at most 2 points below no profile (UD33), replies follow the profile at most 5 points worse than today by the interval's lower end, and one of the two gains. Otherwise today's wording stays. *Why:* earlier replies and Qube's rules are the two losses left (UV83; U7c, step 5). The new questions keep the wording from being judged only on the failures it was written for. *Cost:* about 7.5 hours of runs, or 1.7 when neither wording passes |
+| UD43 | 2026-12-16 | **gpt-oss:** when a profile sets the format, the format part of the closing guidance is dropped and nothing takes its place (settles UQ16). Qube's instructions stay in the system message (settles UD21 and A8). *Why:* the neutral sentence made no difference, and the developer message's gain of 7.8 points isn't certain (−2.1 to +17.8) |
+| UD44 | 2026-12-16 | **The detector's tests hold what it reaches today,** 89%, 98% and 93% precision on the held-out texts, in place of UD30's 95%. *Why:* it comes back as it is (UD41), and shouldn't get worse unnoticed |
+| UD45 | 2026-12-16 | **Limits and notes for U8c** (settles UQ1 with UD38): 4,000 characters for the text, 60 for a name, 50 profiles. The note appears at a context of 4,096 tokens or less with more than 1,000 characters, and a stronger one at 2,048 tokens, where a long profile leaves no room for the chat on turns with sources (UV84). U3b decides what gives way there |
+| UD46 | 2026-12-16 | **The rest of U7c's report:** UD25 stays; the personas' "natural, conversational tone" isn't split (settles UQ18); `@diagnostics` stays without the profile (settles UQ6); the ship bar stays and is judged again after U8a. *Order:* U8b, U8a, U8c, U8d. U8d is last, because it changes prompts without a profile, which are U8a's baseline |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -1834,6 +1842,54 @@ The entries below are starting points for the briefs.
     - **The agreed rules don't settle it.** On replies, which decide, the detector passes, and it is simpler than the small model. But UD40 also asks 95% precision and 80% recall on texts of any method that reads profiles. There the detector has 89%, 98% and 93% precision, and 51%, 73% and 48% recall (UV59).
     - **Agreed by the owner (UD41):** U8b takes the detector, and 4c and 4d are dropped. UD30's gate was set before anyone had measured what a mistake costs. A miss leaves one hint in place, and the small model could gain about 1 point at best. It would also need a model call when a profile is saved, a stored result and a fallback for users without the sidecar. The detector is instant, gives the same answer every time, and exists with its tests. In other languages it finds nothing, so every hint stays there. *The alternative* was to run 4c first (1 to 1.5 hours), mainly to learn how well the sidecar reads other languages.
     - **New:** UV82.
+  - **Step 5, the report (2026-12-16).** It brings the 3,132 replies of steps 2, 3a and 4 together, from five models and two seeds. No chat model was loaded. Scripts and figures are in `step5/`. The owner agreed to every recommendation the same day (UD42–UD46).
+    - **In short:** profiles work, in 228 of 320 replies against 51 without one. Two things keep them from being good enough: earlier replies in another style, and some lost ground on Qube's own rules. Both are work for U8a. The other choices are clear enough to settle.
+    - **Per model,** today's block over both seeds. Rules by hand where labelled; the rest by the checks:
+
+      | Model | Follows the profile | Single turns | Earlier replies in another style | Keeps Qube's rules | without a profile |
+      |---|---|---|---|---|---|
+      | Gemma 4 E4B | 56 of 64 | 43 of 44 | 13 of 20 | 37 of 48 | 43 |
+      | Qwen3.5-9B | 52 of 64 | 42 of 44 | 10 of 20 | 40 of 48 | 44 |
+      | gpt-oss-20b | 50 of 64 | 31 of 44 | not measured (UV77) | 30 of 48 | 26 |
+      | Phi-4 mini | 36 of 64 | 32 of 44 | 4 of 20 | 36 of 48 | 38 |
+      | Mistral 7B | 34 of 64 | 22 of 44 | 12 of 20 | 43 of 48 | 44 |
+
+    - **New: the block's place relative to the conversation** (UV83). Gemma, Qwen and Phi read the block in the system message, before the conversation, and lose 33 to 53 points when earlier replies look different. Mistral gets it in the last user message, after the conversation, and loses nothing. `placement_b` doesn't help here, because the end of the system message is still before the conversation.
+    - **U8a, the block** (UD42):
+      1. *Wording:* try two, each changing one thing more than the last (UD37). Drafts, not tested yet:
+         - W1 adds the conversation: "The user wrote these standing instructions for every reply in this conversation. Follow them in this reply too, even where your earlier replies look different." The other three sentences stay as they are.
+         - W2 is W1, and its last sentence names the losses: "Qube's rules in this message on sources, citations, accuracy and cautions still apply: keep a caution they ask for, confirm a 'Remember that' message briefly, and never give a source that isn't in this message."
+      2. *A reminder after the conversation* (new): for models with a system message, and only when there are earlier replies, one line at the end of the last user message: "My standing instructions apply to this reply too, even where your earlier replies look different." Single turns don't change. It costs 11 questions on four models, about 7 minutes per seed.
+      3. *Placement* (UQ8, UQ20): A stays. `placement_b` is tried once more with the better wording, and `flatten_user`'s order is decided with it. On Mistral, B gains 17.2 points (+4.3 to +30.1) and loses 4.2 on Qube's rules (−12.3 to +4.0).
+      4. *When new wording replaces today's:* Qube's rules at most 2 points below no profile (UD33), following at most 5 points worse than today by the lower end, and a gain on one of the two. If none passes, today's wording stays.
+      5. *24 new questions,* written and locked before the wording is tried: 12 with earlier replies in another style, and 12 everyday profiles on turns with rules. The wording is written to fix failures in today's 60 questions, so testing it only there would flatter it. It would also answer what everyday profiles lose (step 3a).
+      6. *Time:* about 7.5 hours in all, in sessions of their own: both wordings with one seed (1.7 h), the winner's second seed and `placement_b` (2.6 h), the new questions (2.7 h), the Think run (26 min, UD39). It stops after the first part if neither wording passes.
+    - **gpt-oss** (UD43): drop the governed format part of the guidance and send nothing in its place (UQ16): the neutral sentence makes no difference (0.0, −4.4 to +4.4). Keep the system message (UD21, A8): the developer message gains 7.8 points, but the interval includes zero (−2.1 to +17.8), and Qube's rules are kept equally often (29 and 30 of 48).
+    - **U8b, the detector:** decided (UD41). Its test file asks for 95% precision, which the detector doesn't reach on length and follow-ups. *Agreed (UD44):* the tests pin what it reaches today (89%, 98% and 93%), so that it can't get worse unnoticed. It needs no model.
+    - **U8c, the limits** (UQ1). The limit is decided: 4,000 characters (UD38). *Agreed (UD45):* 60 characters for names and 50 profiles, as planned, and the note at 4,096 tokens or less with more than 1,000 characters. Qube's own limit gives 4,096 tokens to machines with up to 16 GB of shared memory, so this is a common case. With `main`'s budget code:
+
+      | Context | Profile | Room for the chat, in tokens | with sources |
+      |---|---|---|---|
+      | 2,048 | none | 768 | 256 |
+      | 2,048 | 1,000 characters | 768 | 145 |
+      | 2,048 | 2,000 | 633 | 0 |
+      | 4,096 | none | 1,744 | 872 |
+      | 4,096 | 1,000 | 1,411 | 706 |
+      | 4,096 | 4,000 | 768 | 331 |
+      | 8,192 | 4,000 | 3,733 of 4,816 | 1,867 of 2,816 |
+
+      On 2,048 tokens, a profile of 2,000 characters leaves no room for the chat on a turn with sources (UV84). *Agreed (UD45):* a second, stronger note there, and U3b decides what gives way.
+    - **U8d, the faults in today's prompts:** the missing space (UV45) and the opposite format instructions on gpt-oss (UV51) are fixed as agreed. *Agreed (UD46):* after U8a, because they change prompts without a profile, which are U8a's baseline. Mistral's stray lines (UV74) stay outside U8: they appear without a profile too.
+    - **The other questions:**
+      - *UD25 stays.* Only two questions with a format profile have the hint from a topic word such as "explain" (`a10`, `a22`). They follow the profile in 19 of 20 replies without the hints, and in 12 of 20 with them. The other soft hints were kept too, so this is a pointer, not a measurement.
+      - *UQ18: nothing to split.* A formal profile works as well on WEB turns as in chats: no contractions in 16 of 20 and 15 of 20 replies. The WEB answers with a profile weren't chatty either, going by their openings and endings, read by hand.
+      - *UQ6:* `@diagnostics` stays without the profile, as planned. Nothing in U7 speaks against it.
+      - *UQ17 stays with U18.* That the end of the system message is stronger than its middle, and that the last user message may be stronger still (UV83), are pointers for it.
+    - **The ship bar:** no model passes yet. Gemma and Qwen reach it on single turns. Earlier replies hold them back, and so do Qube's rules: Gemma is 12.5 points below no profile there and Qwen 8.3, mostly the medical caution and "Remember that …" turned into an essay. *Agreed (UD46):* keep the bar, and judge it again after U8a.
+    - **The grounding score** (§7.3), with Qube's English reranker on the CPU, on the owner's go: no sign of a loss. A cited claim counts as backed when its best source scores 0 or more, the line of Qube's gate for scientific sources; it is a comparison, not a verdict on a claim. 93% of the cited claims in a reply are backed with today's block, and 92% without a profile: +0.5 points (−4.9 to +5.8) over 117 pairs. `placement_b` gives 0.0 (−2.6 to +2.6). The model reads English only, so 19 German replies have no score, and a reply without a citation has none either. `step5/grounding.txt`.
+    - **Before U8a's runs:** `main` is merged into this branch, with #122 and, once the owner has merged it, #123. Then gpt-oss keeps its conversation, so its 11 questions with one are asked again (6 minutes). 7 saved replies end at "4.", which #123 fixes.
+    - **Order:** U8b, then U8a, U8c and U8d.
+    - **New:** UV83, UV84, UV85.
 
 **U8. Apply the measured choices.**
 - *Changes:* what the owner decides from U7, recorded as UD rows: how the governed dimensions are found (UD31), the wording, the placement, the `flatten_user` order, the Harmony fallback, the cap (UD20), and the developer message (UD21).
@@ -2189,14 +2245,14 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 
 | ID | Question | Proposal | When |
 |---|---|---|---|
-| UQ1 | Limits: body cap, name length, profile count; the small-window note's thresholds and wording | Cap from U7 (UD20), 2,000 until then; 60; 50; window ≤ 4,096 tokens and body > 1,000 characters | U8 |
+| UQ1 | Limits: body cap, name length, profile count; the small-window note's thresholds and wording | Cap from U7 (UD20), 2,000 until then; 60; 50; window ≤ 4,096 tokens and body > 1,000 characters **Settled 2026-12-16 (UD38, UD45):** 4,000; 60; 50; the note as proposed, and a stronger one at 2,048 tokens | U8 |
 | UQ2 | The name shown in the UI | "Custom instructions", with "profiles" | Phase 4 kick-off |
 | UQ3 | First-run content: no profile, an empty "Default", or example templates under "New" | No profile; "New" offers blank or one of three made-up examples | Phase 4 kick-off |
 | UQ4 | Ship the Personalization display-name field with this plan? Its tier is the owner's decision | Owner's call | Phase 4 kick-off |
 | UQ5 | ~~A profile and a stored preference disagree: which wins?~~ | **Settled by UD17** (proposed) | — |
-| UQ6 | `@diagnostics`: exclude entirely, or carry the reply language only? | Exclude; revisit after U7 | U8 |
+| UQ6 | `@diagnostics`: exclude entirely, or carry the reply language only? | Exclude; revisit after U7 **Settled 2026-12-16 (UD46):** exclude | U8 |
 | UQ7 | ~~Suppress specific style defaults when a profile is active?~~ | **Settled by UD11**: soft hints on governed dimensions; U7 compares the alternatives | — |
-| UQ8 | Placement A or B | A, unless U7 shows B clearly better without hard-rule regressions | U8 |
+| UQ8 | Placement A or B | A, unless U7 shows B clearly better without hard-rule regressions **2026-12-16:** A stays (UD37); B is tried once more in U8a (UD42) | U8 |
 | UQ9 | ~~Does every second pass on the reply send its own system message?~~ | **Answered by UV32**: they reuse the turn's messages | — |
 | UQ10 | User skills: the cap; mention-only or also auto-activated | Cap from measurement, 4,000 until then; mention-only (UD13, UD15) | Phase 5 kick-off |
 | UQ11 | Forced skills on deep research: pass them into synthesis, or tell the user they don't apply | Owner's call after U6 | U12 |
@@ -2204,11 +2260,11 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | UQ13 | ~~Does backup restore restart the app?~~ | **Answered by UV33**: yes | — |
 | UQ14 | Can a profile be edited without making it active? | Not in the first UI; choosing a profile makes it active | Phase 4 kick-off |
 | UQ15 | The detector's vocabulary, and the chips' wording | *2026-12-15:* the vocabulary is moot since UD31. The chips' wording, "Your instructions set: …", waits for Phase 4's kick-off | U17a, U4 |
-| UQ16 | Harmony: when format is governed, drop the guidance's format part entirely, or send the neutral "mixed" sentence? | Measure both in U7 | U8 |
+| UQ16 | Harmony: when format is governed, drop the guidance's format part entirely, or send the neutral "mixed" sentence? | Measure both in U7 **Settled 2026-12-16 (UD43):** drop it entirely | U8 |
 | UQ17 | The requested approach block: end of the system message, or with the last user message? | Measure both | U18 |
-| UQ18 | The retrieval personas say "natural, conversational tone". Does that defeat formal-tone profiles on WEB turns? | Measure in U7; if so, split that phrase into a soft "tone" part | U8 |
+| UQ18 | The retrieval personas say "natural, conversational tone". Does that defeat formal-tone profiles on WEB turns? | Measure in U7; if so, split that phrase into a soft "tone" part **Settled 2026-12-16 (UD46):** it doesn't; nothing to split | U8 |
 | UQ19 | The organisation profile without Team: selectable and editable through Duplicate only? | Yes | Phase 6 kick-off |
-| UQ20 | `flatten_user`: `[USER INSTRUCTIONS]` before or after `[ASSISTANT INSTRUCTIONS]`? | Before (placement A), unless U7 shows otherwise | U8 |
+| UQ20 | `flatten_user`: `[USER INSTRUCTIONS]` before or after `[ASSISTANT INSTRUCTIONS]`? | Before (placement A), unless U7 shows otherwise **2026-12-16:** before; decided with `placement_b` in U8a (UD42) | U8 |
 | UQ21 | ~~Branches and PRs~~ | **Settled by UD24** | — |
 | UQ22 | ~~Which of `_STRUCTURED_PATTERNS` are explicit requests for structure, and which are topic guesses? (UV40)~~ | **Settled by UD25**; U7 confirms it | — |
 | UQ23 | ~~Fix the missing space before four per-turn hints (UV45)?~~ | **Settled by the owner, 2026-12-15**: not in Phase 0. U14a pins today's text, and a strict `xfail` records the fault. U8 fixes it, where changes to prompt text are measured | — |
@@ -2464,9 +2520,9 @@ This plan rests on assumptions that haven't been measured yet.
 | A3 | Small models favour later instructions, so soft hints after the block weaken adherence (UV4) | U7: wording only, against tier suppression | UD11 still stands, because it is deterministic and costs nothing. Report the finding | **Holds for format, not shown for length (2026-12-16):** with the hints kept, adherence is 5.6 points lower over five models (−11.0 to −0.2), and 11.8 on format (UV82) |
 | A4 | A deterministic detector reaches 95% precision on governed dimensions | U17 | Measure "drop every soft hint while a profile is active" in U7, or propose explicit toggles in the UI. The owner decides | **Doesn't hold** (UV58, UV59). The owner chose the fallback on 2026-12-15: UD31. *Before:* a scratch probe says it is reachable for format and follow-ups, and needs work for length (UV54). U17a measured it as UD30 says. *2026-12-16:* the owner takes the detector all the same, because a mistake costs little (UD41) |
 | A5 | Dropping only the governed soft hints is better than dropping all of them, or none | U7 | Adopt the measured winner (the owner's decision, U8) | **Partly (2026-12-16).** Better than dropping none: 5.6 points (+0.2 to +11.0). Dropping all of them follows profiles still better, but keeps Qube's rules less often and takes lists from profiles that don't mention format (U7c, step 3a) |
-| A6 | With placement A, hard rules hold against conflicting profiles ("never cite sources") | U7's conflict scenarios | Try the alternatives U7 measures. Stop and ask if a hard-rule rate drops more than 2 points | Open |
+| A6 | With placement A, hard rules hold against conflicting profiles ("never cite sources") | U7's conflict scenarios | Try the alternatives U7 measures. Stop and ask if a hard-rule rate drops more than 2 points | **Only partly (2026-12-16).** With placement A, "Never cite sources" removes citations about as rarely as no profile does (5 and 4 of 10 replies lack them). Over all rules, replies with a profile are 3.8 points below those without (−9.6 to +2.1), more than the 2 allowed. The owner decided to improve the wording (UD37, U8a) |
 | A7 | A stopword ratio identifies the reply's language reliably for U7's languages | U7's unit tests, on labelled made-up texts (98% or more) | Ask before adding a dev-only language-ID dependency | **Revised 2026-12-15** (UV70): it can't judge lists and very short answers, so it may answer "can't tell", and the 98% applies to the rest. **Held in U7a (2026-12-15):** on 1,531 help texts from GNOME in four languages, kept back from tuning, it judged 1,462 and made no mistake. The 10 it called wrong all have English left in them |
-| A8 | gpt-oss follows Qube's instructions better in a Harmony developer message (UD21) | U7 | Keep the system message | Open (hypothesis) |
+| A8 | gpt-oss follows Qube's instructions better in a Harmony developer message (UD21) | U7 | Keep the system message | **Not shown (2026-12-16):** +7.8 points on gpt-oss-20b (−2.1 to +17.8), and no difference on Qube's rules (U7c, step 5) |
 | A9 | The requested approach block improves adherence to `@` skills without hurting hard rules | U18's measurement | Keep today's wrapper, and record the result | Open (hypothesis) |
 | A10 | Skill chips that stay after send help follow-ups more than they cause unwanted skills | U19's manual checks and the owner's review | Revert U19 (UI only), or add a setting. The owner decides | Open |
 | A11 | Adherence, not the budget, limits the body cap (UV34) | U7's length runs; also check the caps `core/native_context_cap.py` sets on small machines | Keep 2,000 characters and the small-window note | Holds up to 4,000 characters in the length runs (U7c, step 3b); on a 2,048-token context the budget limits it first. UD38 sets the limit |
@@ -2592,6 +2648,7 @@ Stop, report and wait for the owner when any of these happens:
   - In Qube's own model folder: Qwen3.5-9B, the owner's daily model. The Qwen3-1.7B there is the sidecar, not a chat model.
   - In `../qube-scratch/models`: Gemma 4 E4B and 12B, Mistral 7B Instruct v0.3, Phi-4 mini.
   - In the owner's LM Studio folders: gpt-oss-20b, Phi-4 mini reasoning, Nemotron 3 Nano 4B.
+  - For the grounding score only: Qube's English reranker, from the scratch home, on the CPU (the owner's OK, 2026-12-16).
   - Start with Qwen3.5-9B, Phi-4 mini, Gemma 4 E4B and Mistral 7B v0.3. Then run gpt-oss-20b if memory allows.
   - **A larger model:** the owner's LAN test machine (Windows 11, RTX 5070 Ti 16 GB, 64 GB RAM), once the external inference plan's Phase 1 can reach it. The owner sets it up and provides its address at run time; agents only send it requests.
 - **The machine.** A laptop APU whose integrated GPU shares about 27 GiB of RAM.
@@ -2625,12 +2682,13 @@ Before you stop, even in the middle of a stage:
   - U7c's length runs are done (§6, U7c, step 3b). The body limit becomes 4,000 characters in U8c, with the small-window note (UD38).
   - U7c's Think sample is done (§6, U7c, step 3c): with Think on, Qwen3.5-9B follows profiles about as well as with it off, as far as 12 questions can tell. That was the last planned model run of U7c's step 3. Measuring goes on with Think off, and U8a's rerun adds one Think run (UD39).
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
-- **Next:** U7c's step 5, the report with options and a recommendation for each decision of U8, on the owner's go. Then U8a to U8d.
+  - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
+- **Next:** U8b, the detector, on the owner's approval of its brief (no model needed). Then U8a, U8c and U8d, each with its brief. Before U8a's runs, `main` is merged into this branch, best after the owner has merged #123.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
   - UV79, the lists cut off at "4.", has its fix in PR #123. It is open; `main` was merged into it on 2026-12-16 (`b406ffd`), so it has no conflict any more.
-- **Next free IDs:** U23, UD42, UV83, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD47, UV86, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -2667,7 +2725,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-16 | U7c | The second seed: 1,256 replies. `placement_b` gains 7.5 points on adherence and loses 4.6 on Qube's rules; `drop_all` and the gpt-oss variants are not adopted; today's block is over the hard-rule limit. Finding UV79 | Step 3a done; UD37 agreed | `c3b131d` |
 | 2026-12-16 | U7c | The length runs: 216 replies on three models. Profiles of 2,000 and 4,000 characters are followed about as well as 500, wherever the rule stands. Finding UV80 | Step 3b done; UD38 agreed | `4a4b279` |
 | 2026-12-16 | U7c | The Think sample: 24 replies on Qwen3.5-9B. With Think on it follows the profile in 12 of 12, against 11 and 10 of 12 with it off: no sign of harm, and a gain can't be shown. Finding UV81 | Step 3c done; UD39 agreed | `d3ad5c1` |
-| 2026-12-16 | U7c | Steps 4a and 4b: how Qube finds the governed dimensions. Keeping every hint loses 5.6 points against the labels, the detector 1.6, by hand. Finding UV82 | Step 4 done, without 4c and 4d; UD41 agreed | — |
+| 2026-12-16 | U7c | Steps 4a and 4b: how Qube finds the governed dimensions. Keeping every hint loses 5.6 points against the labels, the detector 1.6, by hand. Finding UV82 | Step 4 done, without 4c and 4d; UD41 agreed | `5f35870` |
+| 2026-12-16 | U7c | Step 5: the report, with options and recommendations for U8a to U8d. Findings UV83–UV85. The grounding score shows no loss | U7c done; UD42–UD46 agreed | — |
 
 ---
 
