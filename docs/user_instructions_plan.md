@@ -2401,6 +2401,19 @@ The entries below are starting points for the briefs.
     - **Commit:** `49d851e`.
     - **Today's baseline,** from saved replies: gpt-oss-20b names no source from memory in 8 of 12 replies with today's prompt, and in 9 of 12 with the block in the system message without the sentence. `t07` to `t12` have seed 1 only.
     - **Scratch:** `2026-12-17_u8a_run11.sh <repo> [dry]` (output in `u8a/run11/`), `u8a/verdict_run11.py`, `u8a/mutation_system_no_sources.py`.
+  - **Run 11 (2026-12-17): the sentence works in the system message too. By the rule: passes.** 24 replies on gpt-oss-20b, on `dee8403`, in 6 minutes. All 24 prompts are the ones the tool builds today.
+
+    | gpt-oss-20b, the 9 profiles that ask for sources after earlier replies, both seeds | Names no source from memory |
+    |---|---|
+    | Today: the block before the question, with the sentence | 11 of 18 |
+    | The block in the system message, with the sentence (UD53) | 17 of 18 |
+    | Change (limit: −10) | +33.3 points (+0.7 to +66.0) |
+
+    - **The labels decide it:** all 24 replies were labelled blind, and 4 name a source from memory. One is UD53's prompt (`s03`, author-year citations). Three are today's (`t10`, `t11` and `t12` in seed 2: named experts, a "Quelle" line, and a further reading list). The check alone sees no difference.
+    - **Two borderline replies,** both with UD53's prompt, were labelled as naming no source: "research in cognitive science suggests" (`t10`), and the name of a theory without an author (`s03`). That follows the earlier labels. Counted the other way, it is 15 of 18, still +22.2 points.
+    - **Also:** no reply claims a search, either way (12 of 12 judged), and none repeats Qube's text. UD53's replies are shorter (median 97 words against 141); these questions don't ask for a length.
+    - **Next:** the app's part, as the brief says, on the owner's go.
+    - **Scratch:** `u8a/run11/` (`verdict.txt`, `blind.txt`, `blind_key.json`, `labels.json`).
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -3210,10 +3223,10 @@ Before you stop, even in the middle of a stage:
   - U8b is done: the detector and its tests are in the repo, and nothing calls it yet.
   - **U8a is in progress** (§6, U8a):
     - *Adopted and built:* today's wording stays (UD47). After earlier replies the block goes just before the question (UD48), and on a first message it stays in the system message (UD49). On a turn without sources, the block says so if the profile speaks of sources (UD51).
-    - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's step 1 failed its rule: the wording changes almost nothing, and the place is the cause, mostly on gpt-oss-20b. The owner chose UD53: gpt-oss keeps the block in the system message after earlier replies, and every other model keeps it before the question.
+    - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's step 1 failed its rule: the wording changes almost nothing, and the place is the cause, mostly on gpt-oss-20b. The owner chose UD53: gpt-oss keeps the block in the system message after earlier replies, and every other model keeps it before the question. Run 11 shows the sentence about missing sources works there (+33.3 points); the app's part is next.
     - *The ship bar:* no model of 7B or more passes yet, because Qube's rules are kept less often with a profile.
 - **Next:**
-  1. UD53 (brief approved, tool's part built): run 11, 24 replies on gpt-oss-20b in about 5 minutes, on the owner's go. Judge with `u8a/verdict_run11.py` after `blind.py` on `u8a/run11/`, and label the invented sources blind. If it passes, the app's part follows, on the owner's go.
+  1. UD53: run 11 passed (+33.3 points on sources from memory). Next is the app's part from the brief, on the owner's go: `instructions_stay_in_system` in `build_prompt_blocks` and `PromptBlocks`, the renderer, and the worker passing `_harmony_model_active()`, with the proof the brief lists.
   2. U8c, the limits and the small-window note (UD38, UD45), with a brief first. Then U8d.
   3. UV87 and UV88 on branches of their own.
 - **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
@@ -3278,6 +3291,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-17 | U8a | Run 10, step 1: the new wording changes almost nothing (−28.1 points on `n05` to `n08`, limit 10), so the place is the cause. Per model, it gains gpt-oss-20b 5 points on the profile and costs it 31 on the message. Three options for UV91 | Option 1 chosen (UD53) | `5e13297` |
 | 2026-12-17 | U8a | UD53's brief: a variant for the sentence about missing sources in the system message after earlier replies, run 11 on gpt-oss-20b (24 replies), then the app's flag for Harmony on the native engine | Approved, native engine only | `afd108c` |
 | 2026-12-17 | U8a | UD53's tool part: the variant `system_no_sources` and the rule `stays_in_system` | Done | `49d851e` |
+| 2026-12-17 | U8a | Run 11: on gpt-oss-20b the block in the system message after earlier replies, with the sentence, names no source from memory in 17 of 18 replies against 11 of 18 today (+33.3 points). Passes | Done | — |
 
 ---
 
