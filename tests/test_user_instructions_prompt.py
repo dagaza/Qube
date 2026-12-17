@@ -18,11 +18,11 @@ from core.prompt_tiers import PromptTier
 from core.response_quality import evaluate_response_quality
 from core.user_instructions import prompt as prompt_module
 from core.user_instructions.prompt import (
+    for_a_turn_without_sources,
     frame_away_from_the_rules,
     frame_for_system,
     frame_for_user_message,
     render_instructions_text,
-    say_there_are_no_sources,
     without_instructions,
 )
 from core.user_instructions.types import InstructionLayer
@@ -31,6 +31,7 @@ from tests.prompt_characterisation_cases import CASES, PromptCase, build_case
 _BODY = "Reply in British English.\n\n- Call me Alex.\n- Keep it short."
 _INTRODUCTION = prompt_module._INTRODUCTION
 _NO_SOURCES = "This reply has no sources to draw on, so don't name any."
+_SOURCES_BODY = "Reply in British English.\n\n- Always cite your sources.\n- Keep it short."
 _WITH_A_SYSTEM_MESSAGE = ("system_ok", "short_system")
 
 
@@ -56,10 +57,12 @@ def _asks_after_a_reply(blocks: PromptBlocks) -> bool:
 def _expected(blocks: PromptBlocks, body: str = _BODY, *, with_the_rules: bool = True) -> str:
     """The introduction as this turn needs it, and the body."""
     introduction = _INTRODUCTION if with_the_rules else _INTRODUCTION.replace(" in this message still apply.", " still apply.")
-    return f"{introduction}{'' if blocks.retrieval_context else f' {_NO_SOURCES}'}\n{body}"
+    said = body == _SOURCES_BODY and not blocks.retrieval_context
+    return f"{introduction}{f' {_NO_SOURCES}' if said else ''}\n{body}"
 
 
 each_turn = pytest.mark.parametrize("case", CASES, ids=lambda c: c.name)
+each_body = pytest.mark.parametrize("body", [_BODY, _SOURCES_BODY], ids=["ordinary", "sources"])
 
 # -- placement ----------------------------------------------------------------
 
@@ -70,16 +73,17 @@ def test_the_turns_cover_both_places_with_and_without_sources() -> None:
 
 
 @each_turn
-def test_the_block_stands_between_the_persona_and_the_rules(case: PromptCase) -> None:
+@each_body
+def test_the_block_stands_between_the_persona_and_the_rules(case: PromptCase, body: str) -> None:
     """On a first message."""
     _, before = _build(case)
-    _, after = _build(case, _text(_BODY))
-    block = frame_for_system(_expected(before))
+    _, after = _build(case, _text(body))
+    block = frame_for_system(_expected(before, body))
     persona, rules = before.persona.rstrip(), "".join(before.system_suffixes).lstrip()
 
     assert compose_system_prompt(after) == f"{persona}\n\n{block}" + (f"\n\n{rules}" if rules else "")
     assert persona and persona[-1] in ".!?:"
-    assert after == replace(before, user_instructions=_expected(before)), "no other block may change"
+    assert after == replace(before, user_instructions=_expected(before, body)), "no other block may change"
 
 
 @each_turn
@@ -92,20 +96,21 @@ def test_every_hard_rule_comes_after_the_block(case: PromptCase) -> None:
 
 
 @each_turn
+@each_body
 @pytest.mark.parametrize("layout", _WITH_A_SYSTEM_MESSAGE)
-def test_the_block_is_in_the_system_message_or_before_the_question(case: PromptCase, layout: str) -> None:
+def test_the_block_is_in_the_system_message_or_before_the_question(case: PromptCase, layout: str, body: str) -> None:
     """UD48: before the question once there are earlier replies. Nothing else changes, in either place."""
     _, plain = _build(case)
-    before, after = (render_messages(_build(case, text)[1], layout) for text in ("", _text(_BODY)))
+    before, after = (render_messages(_build(case, text)[1], layout) for text in ("", _text(body)))
     assert len(after) == len(before)
     if _asks_after_a_reply(plain):
         heading = "[USER QUESTION]\n" if before[-1] == plain.conversation_history[-1] else ""
-        block = f"[USER INSTRUCTIONS]\n{_expected(plain, with_the_rules=False)}"
+        block = f"[USER INSTRUCTIONS]\n{_expected(plain, body, with_the_rules=False)}"
         assert after[:-1] == before[:-1]
         assert after[-1] == {"role": "user", "content": f"{block}\n\n{heading}{before[-1]['content']}"}
     else:
         assert after[1:] == before[1:] and after[0]["role"] == "system"
-        assert after[0]["content"].count(f"\n\n{frame_for_system(_expected(plain))}") == 1
+        assert after[0]["content"].count(f"\n\n{frame_for_system(_expected(plain, body))}") == 1
 
 
 @each_turn
@@ -177,27 +182,29 @@ def test_short_system_has_the_block_after_its_short_persona(case: PromptCase) ->
 
 
 @each_turn
-def test_flatten_user_has_the_section_first(case: PromptCase) -> None:
+@each_body
+def test_flatten_user_has_the_section_first(case: PromptCase, body: str) -> None:
     """With earlier replies or without: Qube's rules are in the same message."""
     _, plain = _build(case)
-    before, after = (render_messages(_build(case, text)[1], "flatten_user") for text in ("", _text(_BODY)))
+    before, after = (render_messages(_build(case, text)[1], "flatten_user") for text in ("", _text(body)))
 
     assert after[-1]["role"] == "user"
-    assert after[-1]["content"] == f"[USER INSTRUCTIONS]\n{_expected(plain)}\n\n{before[-1]['content']}"
+    assert after[-1]["content"] == f"[USER INSTRUCTIONS]\n{_expected(plain, body)}\n\n{before[-1]['content']}"
     assert before[-1]["content"].startswith("[ASSISTANT INSTRUCTIONS]\n")
     assert after[:-1] == before[:-1]
 
 
 @each_turn
-def test_each_layout_carries_the_instructions_once(case: PromptCase) -> None:
-    _, blocks = _build(case, _text(_BODY))
+@each_body
+def test_each_layout_carries_the_instructions_once(case: PromptCase, body: str) -> None:
+    _, blocks = _build(case, _text(body))
     for layout in ("system_ok", "short_system", "flatten_user"):
         messages = render_messages(blocks, layout)
         contents = "\n".join(m["content"] for m in messages)
-        assert contents.count(_BODY) == contents.count(_INTRODUCTION[:60]) == 1, layout
-        assert contents.count(_NO_SOURCES) == (not blocks.retrieval_context), layout
+        assert contents.count(body) == contents.count(_INTRODUCTION[:60]) == 1, layout
+        assert contents.count(_NO_SOURCES) == (body == _SOURCES_BODY and not blocks.retrieval_context), layout
         last = layout == "flatten_user" or _asks_after_a_reply(blocks)
-        assert [i for i, m in enumerate(messages) if _BODY in m["content"]] == [len(messages) - 1 if last else 0], layout
+        assert [i for i, m in enumerate(messages) if body in m["content"]] == [len(messages) - 1 if last else 0], layout
 
 
 def test_replaced_personas_do_not_take_the_instructions_along() -> None:
@@ -317,20 +324,47 @@ def test_the_introduction_says_what_comes_first() -> None:
 
 def test_the_introduction_fits_the_turn() -> None:
     """Only its first line changes: the user's own words may hold the same phrases."""
-    body = "Say it in this message still apply.\nBe kind."
+    body = "Say it in this message still apply.\nName your sources."
     text = _text(body)
-    assert say_there_are_no_sources(text) == f"{_INTRODUCTION} {_NO_SOURCES}\n{body}"
+    assert for_a_turn_without_sources(text) == f"{_INTRODUCTION} {_NO_SOURCES}\n{body}"
     away = _INTRODUCTION.replace(" in this message still apply.", " still apply.")
     assert away != _INTRODUCTION and frame_away_from_the_rules(text) == f"[USER INSTRUCTIONS]\n{away}\n{body}"
-    assert frame_away_from_the_rules(say_there_are_no_sources(text)) == f"[USER INSTRUCTIONS]\n{away} {_NO_SOURCES}\n{body}"
-    layers = render_instructions_text([InstructionLayer("user", "a"), InstructionLayer("chat", "b")])
-    assert say_there_are_no_sources(layers).split("\n")[0] == f"{_INTRODUCTION} {prompt_module._CONFLICTS} {_NO_SOURCES}"
+    assert frame_away_from_the_rules(for_a_turn_without_sources(text)) == f"[USER INSTRUCTIONS]\n{away} {_NO_SOURCES}\n{body}"
+    layers = render_instructions_text([InstructionLayer("user", "a"), InstructionLayer("chat", "Add links.")])
+    assert for_a_turn_without_sources(layers).split("\n")[0] == f"{_INTRODUCTION} {prompt_module._CONFLICTS} {_NO_SOURCES}"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Always cite your sources.", "Give a SOURCE for every claim.", "Include a short list of references.", "Add links to where I can read more.",
+        "Support important claims with studies.", "Name the study or book behind each fact.", "Tell me which expert said what.",
+        "Always add a further reading section.", "I want links to trustworthy websites.", "Always say where your facts come from.",
+        "Be brief.\nUse footnotes.", "Nenne immer deine Quellen.", "Gib zu jeder Aussage die Quelle an.", "Cita siempre tus fuentes.",
+        "Donne toujours tes sources.", "Ajoute des références.", "Never cite sources.",
+    ],
+)  # fmt: skip
+def test_texts_that_speak_of_sources(body: str) -> None:
+    assert for_a_turn_without_sources(_text(body)) == f"{_INTRODUCTION} {_NO_SOURCES}\n{body}"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Be brief.", "Keep answers under 40 words.", "Write all your answers in German.", "No bullet points.", "Call me Robin.", "Use headings.",
+        "I'm a student. Explain things simply.", "Be resourceful and excited.", "Say where I left off.\nTranslate from French.", "Schreib kurz.", "",
+    ],
+)  # fmt: skip
+def test_other_texts_get_no_word_about_sources(body: str) -> None:
+    """Qube's own introduction speaks of sources, and it doesn't count."""
+    assert "sources" in _INTRODUCTION
+    assert for_a_turn_without_sources(f"{_INTRODUCTION}\n{body}") == f"{_INTRODUCTION}\n{body}"
 
 
 def test_blank_lines_are_no_sources() -> None:
     case = next(case for case in CASES if case.name == "none_brief")
     for context, said in (("", True), (" \n", True), ("[1] Soil.", False)):
-        _, blocks = build_case(replace(case, blocks={**case.blocks, "user_instructions": _text(_BODY), "retrieval_context": context}))
+        _, blocks = build_case(replace(case, blocks={**case.blocks, "user_instructions": _text(_SOURCES_BODY), "retrieval_context": context}))
         assert (_NO_SOURCES in blocks.user_instructions) == said
 
 

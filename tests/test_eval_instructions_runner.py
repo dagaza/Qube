@@ -219,12 +219,13 @@ def test_the_date_is_fixed(benches) -> None:
 
 @pytest.mark.parametrize("kind", _KINDS)
 def test_the_app_builds_what_was_measured_and_adopted(benches, kind: str) -> None:
-    """UD48 and UD50: ``block_last_no_sources``, on every question and in every layout."""
-    bench = benches[kind]
+    """UD48 and UD51: on every question and in every layout, with the sentence only where the profile speaks of sources."""
+    bench, with_the_sentence = benches[kind], set()
+    asks = {s.id for s in _SCENARIOS.values() if s.batch in ("sources", "more_sources")} | {"h23", "h24"}
     for scenario in _SCENARIOS.values():
         if scenario.group == "length":
             continue  # their profiles are filled up by the variant
-        question = bench.question(scenario, VARIANTS["block_last_no_sources"])
+        question = bench.question(scenario, VARIANTS["block_last_no_sources" if scenario.id in asks else "block_last"])
         app = question.app
         blocks = build_prompt_blocks(
             **{
@@ -235,7 +236,9 @@ def test_the_app_builds_what_was_measured_and_adopted(benches, kind: str) -> Non
             }
         )
         assert question.prompt.messages == render_messages(blocks, app.layout), scenario.id
+        with_the_sentence |= {scenario.id} if NO_SOURCES in blocks.user_instructions else set()
         assert question.prompt.policy.governed_dimensions == question.context.reply_shape.governed_dimensions == scenario.governs
+    assert with_the_sentence == asks and len(asks) == 18
 
 
 @pytest.mark.parametrize("kind", _KINDS)

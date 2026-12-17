@@ -49,7 +49,7 @@ from core.memory_filters import (
     HELP_SOURCES_EMPTY_SUFFIX,
 )
 from core.prompt_tiers import Dimension, PromptTier, TaggedPart, split_governed
-from core.user_instructions.prompt import frame_for_system, say_there_are_no_sources
+from core.user_instructions.prompt import for_a_turn_without_sources, frame_for_system
 
 _BASE_PERSONA = (
     "You are Qube, a highly capable offline AI assistant. "
@@ -572,8 +572,8 @@ def build_prompt_blocks(
         )
 
     instructions = str(user_instructions or "").strip()
-    if instructions and not str(retrieval_context or "").strip():
-        instructions = say_there_are_no_sources(instructions)
+    if not str(retrieval_context or "").strip():
+        instructions = for_a_turn_without_sources(instructions)
 
     return PromptBlocks(
         persona=persona,

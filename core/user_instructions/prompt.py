@@ -19,8 +19,16 @@ _INTRODUCTION = (
 )
 # Left out where the block and those rules are in different messages.
 _WHERE_THE_RULES_ARE = " in this message"
-# Without it, replies to "always cite your sources" name sources from memory more often (UD50).
+# Without it, replies to "always cite your sources" name sources from memory more often (UD50). With any other text it
+# costs replies that follow the current message (UD51), so it is only for texts with one of these words.
 _NO_SOURCES = "This reply has no sources to draw on, so don't name any."
+_SPEAKS_OF_SOURCES = re.compile(
+    r"\b(?:sources?|cit(?:e|es|ed|ing|ation|ations)|references?|bibliograph\w*|footnotes?|links?|urls?|websites?|web ?pages?"
+    r"|further reading|stud(?:y|ies)|research papers?|evidence|experts?"
+    r"|quellen?|belege?|literatur\w*|fuentes?|referencias?|enlaces?|références?|liens?|études?|fonti|bronnen)\b"
+    r"|where\b.*\bfrom\b",
+    re.I,
+)
 _CONFLICTS = (
     "Where these sections conflict, the later section wins, except the organisation's, which always applies."
 )
@@ -79,9 +87,11 @@ def render_instructions_text(layers: Sequence[InstructionLayer]) -> str:
     return f"{introduction}\n" + "\n\n".join(sections)
 
 
-def say_there_are_no_sources(text: str) -> str:
-    """``text`` for a turn without sources. Its first line is the introduction, and the user's words stay as they are."""
+def for_a_turn_without_sources(text: str) -> str:
+    """Says so at the end of the introduction, which is the first line, if the user's own words speak of sources."""
     introduction, line_end, rest = text.partition("\n")
+    if not _SPEAKS_OF_SOURCES.search(rest):
+        return text
     return f"{introduction} {_NO_SOURCES}{line_end}{rest}"
 
 

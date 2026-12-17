@@ -3,7 +3,7 @@ The variants of the evaluation: one turn, with one thing about the user's instru
 
 They are built here, from the app's own prompt code, and the app has no switch for them (docs/user_instructions_plan.md,
 UD23). ``reference`` is what Phase 1 built; every other variant differs from it in one point. The app itself builds
-``block_last_no_sources`` since U8a (UD48, UD50).
+``block_last_no_sources`` since U8a when the profile speaks of sources, and ``block_last`` otherwise (UD48, UD51).
 """
 from __future__ import annotations
 
