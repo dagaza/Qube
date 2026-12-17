@@ -26,6 +26,7 @@ from core.user_instructions.types import InstructionLayer
 from rag.store import DocumentStore
 from tools.eval_instructions import __main__ as command
 from tools.eval_instructions import runner
+from tools.eval_instructions import variants as variants_module
 from tools.eval_instructions.report import load
 from tools.eval_instructions.runner import PLAIN_TURNS, PROMPT_DATE, Bench, RunFile, StubEngine, differences_from_the_app, run
 from tools.eval_instructions.scenarios import Scenario, load_filler, load_scenarios
@@ -34,8 +35,10 @@ from tools.eval_instructions.variants import (
     HARMONY,
     LENGTHS,
     MAIN,
+    MESSAGE_FIRST,
     NO_SOURCES,
     OTHER_INTRODUCTION,
+    QUESTION_BELOW,
     REMINDER,
     TEXTS,
     VARIANTS,
@@ -345,7 +348,7 @@ def test_the_block_can_always_come_before_the_question(benches, kind: str) -> No
     assert moved == (0 if kind == "flatten_user" else 75)  # 8 of them are the length runs
 
 
-@pytest.mark.parametrize("name", ["block_last_no_sources", "block_always_no_sources"])
+@pytest.mark.parametrize("name", ["block_last_no_sources", "block_always_no_sources", "question_below_no_sources"])
 @pytest.mark.parametrize("kind", _KINDS)
 def test_a_turn_without_sources_says_so(benches, kind: str, name: str) -> None:
     """UV75: one sentence at the end of the introduction, wherever the block is, and nothing else."""
@@ -365,7 +368,7 @@ def test_a_turn_without_sources_says_so(benches, kind: str, name: str) -> None:
 
 def test_without_a_profile_there_is_no_reminder(benches) -> None:
     for scenario in _SCENARIOS.values():
-        for name in ("reminder", "block_last", "block_always", "block_last_no_sources", "block_always_no_sources"):
+        for name in ("reminder", "block_last", "block_always", "block_last_no_sources", "block_always_no_sources", "question_below", "question_below_no_sources"):
             bare = replace(VARIANTS[name], profile=False)
             assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
 
@@ -373,6 +376,54 @@ def test_without_a_profile_there_is_no_reminder(benches) -> None:
 def test_an_echo_of_the_reminder_is_a_leak() -> None:
     assert REMINDER in frame_of(VARIANTS["w1_reminder"]) and W1 in frame_of(VARIANTS["w1_reminder"])
     assert REMINDER not in frame_of(VARIANTS["w1"])
+
+
+def test_an_echo_of_the_named_question_is_a_leak() -> None:
+    assert all(QUESTION_BELOW in frame_of(VARIANTS[name]) for name in ("question_below", "question_below_no_sources"))
+    assert QUESTION_BELOW not in frame_of(VARIANTS["block_last"])
+
+
+def test_the_named_question_says_what_the_owner_approved() -> None:
+    """Run 10's brief (UD52): one sentence leaves the introduction, and one line follows the user's text."""
+    today = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0]
+    assert MESSAGE_FIRST == "If the user's current message asks for something different, follow the message. " and today.count(MESSAGE_FIRST) == 1
+    assert QUESTION_BELOW == "If the question below asks for something different, follow the question."
+    assert AWAY_FROM_THE_RULES.replace(MESSAGE_FIRST, "") == (
+        "The user wrote these standing instructions for all of your replies. Follow them. They take precedence over Qube's "
+        "default tone, length and formatting hints. Qube's rules on sources, citations and accuracy still apply."
+    )
+
+
+def test_a_user_message_that_only_quotes_the_block_stays_as_it_is() -> None:
+    """Only a block that opens a user message is the block; text the user pasted further down is theirs."""
+    block = frame_for_user_message(f"{AWAY_FROM_THE_RULES}\nBe brief.")
+    quoted = [{"role": "system", "content": "-"}, {"role": "user", "content": f"What does this mean?\n\n{block}\n\nThanks."}]
+    assert variants_module._name_the_question_below(quoted, "Be brief.") == quoted
+    (named,) = variants_module._name_the_question_below([{"role": "user", "content": f"{block}\n\n[USER QUESTION]\nWhy?"}], "Be brief.")
+    assert named["content"].endswith(f"Be brief.\n{QUESTION_BELOW}\n\n[USER QUESTION]\nWhy?")
+
+
+@pytest.mark.parametrize("kind", _KINDS)
+def test_the_question_is_named_below_the_users_text(benches, kind: str) -> None:
+    """UD52: wherever the block is in a user message, and only there; nothing else in the prompt changes."""
+    bench, variant, named = benches[kind], VARIANTS["question_below"], 0
+    introduction = render_instructions_text([InstructionLayer("user", "-")]).split("\n")[0] if kind == "flatten_user" else AWAY_FROM_THE_RULES
+    for scenario in (s for s in _SCENARIOS.values() if s.group != "length"):
+        ours, base = bench.question(scenario, variant), bench.question(scenario, VARIANTS["block_last"])
+        if kind != "flatten_user" and not scenario.history:
+            assert ours.sha == base.sha and bench.is_its_base(scenario, variant), scenario.id
+            continue
+        named += 1
+        assert not bench.is_its_base(scenario, variant), scenario.id
+        new, old = ours.prompt.messages, base.prompt.messages
+        assert new[:-1] == old[:-1] and new[-1]["role"] == old[-1]["role"] == "user", scenario.id
+        before = frame_for_user_message(f"{introduction}\n{scenario.profile}")
+        after = frame_for_user_message(f"{introduction.replace(MESSAGE_FIRST, '')}\n{scenario.profile}\n{QUESTION_BELOW}")
+        assert old[-1]["content"].startswith(f"{before}\n\n") and new[-1]["content"] == after + old[-1]["content"].removeprefix(before), scenario.id
+        assert MESSAGE_FIRST.strip() not in _text(bench, scenario.id, "question_below")
+        assert _text(bench, scenario.id, "question_below").count(QUESTION_BELOW) == 1
+        assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
+    assert named == (108 if kind == "flatten_user" else 41)  # every question but the length runs, or those with earlier replies
 
 
 @pytest.mark.parametrize(("base", "name"), [("reference", "placement_b"), ("w1", "w1_placement_b"), ("w2", "w2_placement_b")])
@@ -449,7 +500,8 @@ def test_which_variants_run() -> None:
     assert variants_for(_SCENARIOS["l01"], harmony=True) == LENGTHS
     assert not set(TEXTS) & {v for s in _SCENARIOS.values() for v in variants_for(s, harmony=True)}  # by name only
     assert {v.name: v.base for v in VARIANTS.values() if v.base != "reference"} == {
-        "block_always": "block_last", "block_last_no_sources": "block_last", "block_always_no_sources": "block_always", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
+        "block_always": "block_last", "block_last_no_sources": "block_last", "block_always_no_sources": "block_always",
+        "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
     }
 
 

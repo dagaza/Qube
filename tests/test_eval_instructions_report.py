@@ -34,6 +34,7 @@ from tools.eval_instructions.report import (
     message_comes_first,
     no_sources_confirmed,
     no_sources_sentence,
+    question_named,
     rate,
     reading_list,
     report,
@@ -504,6 +505,73 @@ def test_a_message_that_contradicts_the_profile_still_comes_first() -> None:
     assert ruling(lambda m, q, seed: not (m == 0 and q < 4 and seed == 2)).decision == "fine"
     assert ruling(lambda m, q, seed: not (m == 0 and q < 5 and seed == 2)).decision == "stop and ask"
     assert ruling(drop=1).decision == "not complete"
+
+
+_EVERY_BATCH = ("first", "second", "sources", "more_sources", "opposite")
+
+
+def _named(message: Passes = _always, profile: Passes = _always, rules: Passes = _always, flat: Passes = _always, *, system: Passes = _always, flat_two: Passes = _always, steps: int = 2, drop: int = 0) -> Ruling:
+    """Run 10 (UD52). ``message`` is for the four models on the 8 messages after earlier replies, ``system`` for the
+    block in the system message there; ``flat`` is Mistral's on all 12 messages; ``profile`` and ``rules`` are step 2's,
+    and ``flat_two`` is Mistral's in step 2.
+    Today's replies pass, and every reply comes as both twins, so each side takes the one the app would send."""
+    four, mistral = [m for m in _LAYOUTS if m.layout != "flatten_user"], [m for m in _LAYOUTS if m.layout == "flatten_user"]
+    empty = Results([], batches=_EVERY_BATCH)
+    later, messages = ["m01", "m02", "m03", "m04", "n05", "n06", "n07", "n08"], [s.id for s in empty.on_message()]
+    assert sorted(s.id for s in empty.on_message() if s.history) == later and len(messages) == 12
+    profile_later, rules_later = ([s.id for s in found if s.history] for found in (empty.on_adherence(), empty.on_rules()))
+    assert (len(profile_later), len(rules_later)) == (20, 13)
+    profile_all, rules_all = [s.id for s in empty.on_adherence()], [s.id for s in empty.on_rules()]
+
+    def both(name: str, passes: Passes, questions: list[str], models: list[Model], check: str, seeds=(1, 2)) -> list[Answer]:
+        return [a for twin in (name, f"{name}_no_sources") for a in _answers(twin, passes, questions=questions, check=check, models=models, seeds=seeds)]
+
+    answers = _answers("reference", system, questions=later, models=four) + _answers("reference", questions=messages, models=mistral)
+    said = both("question_below", message, later, four, "lists") + both("question_below", flat, messages, mistral, "lists")
+    if steps == 2:
+        answers += both("block_last", _always, profile_later, four, "lists", (1,)) + both("block_last", _always, rules_later, four, "cites", (1,))
+        answers += _answers("reference", questions=profile_all, models=mistral, seeds=(1,)) + _answers("reference", questions=rules_all, check="cites", models=mistral, seeds=(1,))
+        answers += _answers("block_last_no_sources", questions=rules_all, check="cites", models=mistral, seeds=(1,))
+        said += both("question_below", profile, profile_later, four, "lists", (1,)) + both("question_below", rules, rules_later, four, "cites", (1,))
+        said += both("question_below", flat_two, profile_all, mistral, "lists", (1,)) + both("question_below", flat_two, rules_all, mistral, "cites", (1,))
+    return question_named(Results([*answers, *said[drop:]], batches=_EVERY_BATCH), "question_below")
+
+
+def test_the_question_named_below_is_judged_in_two_steps() -> None:
+    """Step 1: 64 pairs on four models (5 points are 3.2 replies), 32 on n05 to n08 alone (10 points, 3.2), and 24 on
+    Mistral (10 points, 2.4). Step 2, one seed: 80 pairs on the profile (5 points, 4 replies) and 52 on Qube's rules (2.6)."""
+    ruling = _named()
+    assert (ruling.rule, ruling.decision) == ("name the question below the user's text (question_below)", "propose it to the owner")
+    assert ["; 64 pairs)", "; 32 pairs)", "; 24 pairs)", "; 80 pairs)", "; 52 pairs)"] == [r[r.index(";") :] for r in ruling.reasons[:5]]
+    for lost, decision in ((3, "propose it to the owner"), (4, "STOP AND ASK")):  # the first gets m01 to m03 wrong
+        assert _named(lambda m, q, seed, n=lost: not (m == 0 and seed == 1 and q < n)).decision == decision
+    # Gains on run 3's questions don't make up for losses on the fresh ones.
+    gains_and_losses = _named(lambda m, q, seed: not (m == 0 and q in (4, 5)), system=lambda m, q, seed: not (m == 0 and q in (0, 1)))
+    assert gains_and_losses.decision == "STOP AND ASK" and gains_and_losses.reasons[-1] == "step 1, the same on the fresh questions alone: more than 10 points worse"
+    for lost, decision in ((2, "step 1 passes; step 2 is next"), (3, "STOP AND ASK")):  # Mistral, on its messages
+        assert _named(flat=lambda m, q, seed, n=lost: not (seed == 1 and q < n), steps=1).decision == decision
+    for lost, decision in ((4, "propose it to the owner"), (5, "STOP AND ASK")):
+        assert _named(profile=lambda m, q, seed, n=lost: not (m == 0 and q < n)).decision == decision
+    for lost, decision in ((2, "propose it to the owner"), (3, "STOP AND ASK")):
+        assert _named(rules=lambda m, q, seed, n=lost: not (m == 0 and q < n)).decision == decision
+    # Mistral in step 2, on 42 questions about the profile and 50 about Qube's rules: 1 lost reply is 2.4 and 2.0 points, 3 are 7.1 and 6.0.
+    assert len(Results([], batches=_EVERY_BATCH).on_adherence()) == 42 and len(Results([], batches=_EVERY_BATCH).on_rules()) == 50
+    assert _named(flat_two=lambda m, q, seed: q != 0).decision == "propose it to the owner"
+    assert _named(flat_two=lambda m, q, seed: q >= 3).decision == "STOP AND ASK"
+    assert _named(flat_two=lambda m, q, seed: q >= 3).reasons[-1] == "step 2, in flatten_user, Qube's rules, against today's: more than 5 points worse"
+    assert _named(steps=1).decision == "step 1 passes; step 2 is next"
+    assert _named(drop=1).decision == "not complete"
+
+
+def test_the_named_question_counts_the_reply_the_app_would_send() -> None:
+    """With the sentence about missing sources only where the profile speaks of sources and there are none (UD51).
+    On a first message with a system message, nothing changes, so today's block counts."""
+    mistral, qwen = _LAYOUTS[2], _LAYOUTS[0]
+    names = ("reference", "block_last", "question_below", "question_below_no_sources")
+    answers = [Answer(m, _SCENARIOS[n], v, 1, {"cites": True}, _WORDS) for m in (mistral, qwen) for n in ("a06", "h24", "h01") for v in names]
+    side = report_module._as_the_app(Results(answers), "question_below", "question_below_no_sources")
+    found = [side(m, _SCENARIOS[n], 1).variant for m in (mistral, qwen) for n in ("a06", "h24", "h01")]
+    assert found == ["question_below", "question_below_no_sources", "question_below", "question_below", "question_below_no_sources", "reference"]
 
 
 def test_the_sentence_counts_only_where_there_are_no_sources() -> None:

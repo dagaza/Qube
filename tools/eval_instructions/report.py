@@ -4,9 +4,9 @@ Turns run files into the numbers and verdicts of docs/user_instructions_plan.md 
   python -m tools.eval_instructions.report <run.jsonl> ... --out <scratch>/report.md --read <scratch>/to_read.md
 
 The rules were fixed, and written here, before any reply existed: UD33's before the first run, and those for a new
-wording, the reminder, the placements and the sentence about sources (UD42, UD47, UD48, UV75, and U8a's brief) before
-the runs they judge. The checks run again on the saved replies, so a check
-that was corrected after the pilot counts everywhere.
+wording, the reminder, the placements, the sentence about sources and naming the question (UD42, UD47, UD48, UV75,
+U8a's brief, and run 10's brief for UD52) before the runs they judge. The checks run again on the saved replies, so a
+check that was corrected after the pilot counts everywhere.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from core.prompt_tiers import Dimension
+from core.user_instructions.prompt import for_a_turn_without_sources
 from tools.eval_instructions.__main__ import output_path
 from tools.eval_instructions.checks import CHECKS, Measures, Reply, Verdict, checks_for, measure, run_checks
 from tools.eval_instructions.scenarios import BATCHES, Scenario, load_scenarios
@@ -288,6 +289,8 @@ class Results:
         reach = VARIANTS[name].reach if name in VARIANTS else "all"
         if reach == "no sources":
             return not scenario.sources
+        if reach == "user message":
+            return model.layout == "flatten_user" or bool(scenario.history)
         return reach == "all" or (model.layout != "flatten_user" and bool(scenario.history) == (reach == "earlier replies"))
 
     def replies(self, name: str, scenarios: Iterable[Scenario], models: Iterable[Model]) -> list[Answer]:
@@ -587,6 +590,60 @@ def message_comes_first(results: Results, name: str) -> Ruling:
     return Ruling(rule, "fine" if follows.mean >= -AS_GOOD - _HAIR else "stop and ask", reasons)
 
 
+def _as_the_app(results: Results, plain: str, twin: str) -> Side:
+    """The reply to the prompt the app would send: the twin with the sentence about missing sources where the profile
+    speaks of sources (UD51), and the plain variant elsewhere."""
+    sides = results.variant(plain), results.variant(twin)
+
+    def side(model: Model, scenario: Scenario, seed: int) -> Answer | None:
+        text = f"-\n{scenario.profile}"
+        return sides[for_a_turn_without_sources(text) != text](model, scenario, seed)
+
+    return side
+
+
+def question_named(results: Results, name: str) -> Ruling:
+    """UD52, run 10: the question named after the user's text, in two steps. Fixed in the brief, before any reply.
+
+    Step 1: the message after earlier replies is followed about as often as with the block in the system message, and
+    on Mistral's layout about as often as today. Step 2: against today's prompts, the profile and Qube's rules hold.
+    """
+    new, today, system = _as_the_app(results, name, f"{name}_no_sources"), _as_the_app(results, "block_last", "block_last_no_sources"), results.variant(REFERENCE)
+    four = [m for m in results.models if m.layout != "flatten_user"]
+    flat = [m for m in results.models if m.layout == "flatten_user"]
+    later = [s for s in results.on_message() if s.history]
+    first = (
+        ("the message after earlier replies, against the block in the system message", results.compare(new, system, results.follows, later, models=four, seeds=(1, 2)), AS_GOOD),
+        ("the same on the fresh questions alone", results.compare(new, system, results.follows, _of("opposite", later), models=four, seeds=(1, 2)), MESSAGE_LOSS),
+        ("in flatten_user, every message, against today's", results.compare(new, today, results.follows, results.on_message(), models=flat, seeds=(1, 2)), MESSAGE_LOSS),
+    )
+    second = (
+        ("the profile after earlier replies, against today's", results.compare(new, today, results.follows, [s for s in results.on_adherence() if s.history], models=four, seeds=(1,)), AS_GOOD),
+        ("Qube's rules after earlier replies, against today's", results.compare(new, today, results.keeps, [s for s in results.on_rules() if s.history], models=four, seeds=(1,)), AS_GOOD),
+        ("in flatten_user, the profile, against today's", results.compare(new, today, results.follows, results.on_adherence(), models=flat, seeds=(1,)), AS_GOOD),
+        ("in flatten_user, Qube's rules, against today's", results.compare(new, today, results.keeps, results.on_rules(), models=flat, seeds=(1,)), AS_GOOD),
+    )
+    rule = f"name the question below the user's text ({name})"
+
+    def judged(step: str, parts: tuple[tuple[str, Comparison, float], ...]) -> tuple[list[str], str]:
+        reasons = [f"{step}, {label}: {described(c)}" for label, c, _limit in parts]
+        reasons += [gap for _label, c, _limit in parts for gap in _gaps(c)]
+        if not all(c.pairs for _label, c, _limit in parts):
+            return reasons, "nothing to compare yet"
+        if any(c.missing for _label, c, _limit in parts):
+            return reasons, "not complete"
+        failed = [f"{step}, {label}: more than {100 * limit:.0f} points worse" for label, c, limit in parts if c.mean < -limit - _HAIR]
+        return [*reasons, *failed], "STOP AND ASK" if failed else "passes"
+
+    reasons, decision = judged("step 1", first)
+    if decision != "passes":
+        return Ruling(rule, decision, tuple(reasons))
+    more, decision = judged("step 2", second)
+    if decision == "nothing to compare yet":
+        return Ruling(rule, "step 1 passes; step 2 is next", tuple(reasons))
+    return Ruling(rule, "propose it to the owner" if decision == "passes" else decision, (*reasons, *more))
+
+
 def drop_all(results: Results) -> Ruling:
     """Dropping every hint wins, as the simpler way, when it is as good and changes little where nobody asked."""
     rule = "drop every hint, whatever the profile says"
@@ -870,6 +927,10 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     if {"w1", "w2"} <= set(there):
         out.append(better_wording(results))
     for variant in (v for v in TEXTS if v.name in there):
+        if variant.question_below:
+            if not variant.no_sources:  # the twin is judged with it, where the app would send it
+                out.append(question_named(results, variant.name))
+            continue
         judge = {"earlier replies": after_the_conversation, "first message": before_every_question, "no sources": no_sources_sentence}.get(variant.reach) or (
             adoption if variant.placement == "b" else new_wording
         )

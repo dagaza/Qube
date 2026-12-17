@@ -4,6 +4,7 @@ The variants of the evaluation: one turn, with one thing about the user's instru
 They are built here, from the app's own prompt code, and the app has no switch for them (docs/user_instructions_plan.md,
 UD23). ``reference`` is what Phase 1 built; every other variant differs from it in one point. The app itself builds
 ``block_last_no_sources`` since U8a when the profile speaks of sources, and ``block_last`` otherwise (UD48, UD51).
+``question_below`` tries another wording for the block wherever it is in a user message (UD52).
 """
 from __future__ import annotations
 
@@ -51,6 +52,12 @@ AWAY_FROM_THE_RULES = _TODAY.replace(" in this message still apply", " still app
 # At the end of the introduction, on a turn without sources (UV75).
 NO_SOURCES = "This reply has no sources to draw on, so don't name any."
 REMINDER = "My standing instructions apply to this reply too, even where your earlier replies look different."
+# UD52: in a user message, "the user's current message" holds the instructions too. There the sentence leaves the
+# introduction, and a line after the user's text names the question that follows.
+MESSAGE_FIRST = "If the user's current message asks for something different, follow the message. "
+QUESTION_BELOW = "If the question below asks for something different, follow the question."
+# Every introduction the block can have: today's, the one away from Qube's rules, and both without that sentence.
+_INTRODUCTIONS = (_TODAY, AWAY_FROM_THE_RULES, *(i.replace(MESSAGE_FIRST, "") for i in (_TODAY, AWAY_FROM_THE_RULES)))
 
 # The system message that the Harmony format reserves for the model itself; instructions go into a developer message.
 _HARMONY_SYSTEM = (
@@ -71,19 +78,23 @@ class Variant:
     introduction: str = ""  # in place of today's
     reminder: bool = False
     no_sources: bool = False  # says so on a turn without any
+    question_below: bool = False  # UD52: wherever the block is in a user message
     harmony: Literal["", "mixed", "developer"] = ""  # gpt-oss only (UQ16, UD21)
     length: int = 0  # characters of the whole profile, the rest being filler (UD20)
     rule_at: Literal["start", "middle", "end"] = "start"
     base: str = "reference"  # the variant it differs from in one point
 
     @property
-    def reach(self) -> Literal["all", "earlier replies", "first message", "no sources"]:
+    def reach(self) -> Literal["all", "earlier replies", "first message", "no sources", "user message"]:
         """The questions whose prompt differs from that of ``base``.
 
-        Those about the block's place are never in ``flatten_user``: there it always comes before the question.
+        Those about the block's place are never in ``flatten_user``: there it always comes before the question. That is
+        why ``question_below`` changes every question there, and elsewhere those with earlier replies.
         """
         if self.no_sources:
             return "no sources"
+        if self.question_below:
+            return "user message"
         if self.placement == "always":
             return "first message"
         return "earlier replies" if self.reminder or self.placement == "last" else "all"
@@ -112,6 +123,8 @@ TEXTS = (
     Variant("block_always", placement="always", introduction=AWAY_FROM_THE_RULES, base="block_last"),
     Variant("block_last_no_sources", placement="last", introduction=AWAY_FROM_THE_RULES, no_sources=True, base="block_last"),
     Variant("block_always_no_sources", placement="always", introduction=AWAY_FROM_THE_RULES, no_sources=True, base="block_always"),
+    Variant("question_below", question_below=True, base="block_last"),
+    Variant("question_below_no_sources", question_below=True, no_sources=True, base="question_below"),
     Variant("w1_reminder", introduction=W1, reminder=True, base="w1"),
     Variant("w2_reminder", introduction=W2, reminder=True, base="w2"),
     Variant("w1_placement_b", introduction=W1, placement="b", base="w1"),
@@ -162,7 +175,7 @@ def instructions(variant: Variant, body: str) -> str:
 def frame_of(variant: Variant) -> str:
     """Qube's own text around the user's words, for the leak check."""
     own = [frame_for_system(instructions(variant, "-"))]
-    own += [REMINDER] * variant.reminder + [NO_SOURCES] * variant.no_sources
+    own += [REMINDER] * variant.reminder + [NO_SOURCES] * variant.no_sources + [QUESTION_BELOW] * variant.question_below
     return "\n".join(own)
 
 
@@ -213,13 +226,34 @@ def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, wit
 
 
 def _say_there_are_no_sources(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Wherever the block is, and whichever of the two introductions it has."""
-    found = [(n, i) for n, message in enumerate(messages) for i in (_TODAY, AWAY_FROM_THE_RULES) if f"{i}\n" in message["content"]]
+    """Wherever the block is, and whichever of its introductions it has."""
+    found = [(n, i) for n, message in enumerate(messages) for i in _INTRODUCTIONS if f"{i}\n" in message["content"]]
     if len(found) != 1:
         raise ValueError(f"the block's introduction is there {len(found)} times")
     (at, introduction), messages = found[0], list(messages)
     messages[at] = {**messages[at], "content": messages[at]["content"].replace(f"{introduction}\n", f"{introduction} {NO_SOURCES}\n", 1)}
     return messages
+
+
+def _name_the_question_below(messages: list[dict[str, Any]], body: str) -> list[dict[str, Any]]:
+    """UD52: in a user message, the sentence about the current message leaves the introduction, and a line after the
+    user's text names the question. A block in the system message, on a first message, stays as it is."""
+    cleaned = render_instructions_text([InstructionLayer("user", body)]).split("\n", 1)[1]
+    blocks = {introduction: frame_for_user_message(f"{introduction}\n{cleaned}") for introduction in (_TODAY, AWAY_FROM_THE_RULES)}
+    found = [
+        (n, block, introduction)
+        for n, message in enumerate(messages)
+        if message["role"] == "user"
+        for introduction, block in blocks.items()
+        if message["content"].startswith(f"{block}\n\n")
+    ]
+    if not found:
+        return messages
+    if len(found) != 1:
+        raise ValueError(f"the block is in {len(found)} user messages")
+    ((at, block, introduction),) = found
+    named = frame_for_user_message(f"{introduction.replace(MESSAGE_FIRST, '')}\n{cleaned}\n{QUESTION_BELOW}")
+    return [*messages[:at], {**messages[at], "content": named + messages[at]["content"].removeprefix(block)}, *messages[at + 1 :]]
 
 
 @dataclass(frozen=True)
@@ -235,6 +269,9 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
     if variant.no_sources:
         base = build(replace(VARIANTS[variant.base], profile=variant.profile), scenario, blocks, policy, layout)
         return base if with_sources or not variant.profile else replace(base, messages=_say_there_are_no_sources(base.messages))
+    if variant.question_below:
+        base = build(replace(VARIANTS[variant.base], profile=variant.profile), scenario, blocks, policy, layout)
+        return replace(base, messages=_name_the_question_below(base.messages, scenario.profile)) if variant.profile else base
     governed = governed_dimensions(variant, scenario)
     text = ""
     if variant.profile:
