@@ -31,6 +31,7 @@ from tools.eval_instructions.report import (
     hard_rules,
     load,
     new_wording,
+    message_comes_first,
     no_sources_confirmed,
     no_sources_sentence,
     rate,
@@ -232,7 +233,7 @@ def test_the_second_batch_is_counted_when_asked_for() -> None:
     answers = _wording("reference")
     assert len(Results(answers).answers) == (32 + 24) * 10 and len(Results(answers, batches=("first", "second")).answers) == (42 + 34 + 4) * 10
     for wrong in ((), ("third",)):
-        with pytest.raises(ValueError, match="the batches are first, second, sources, more_sources"):
+        with pytest.raises(ValueError, match="the batches are first, second, sources, more_sources, opposite"):
             Results([], batches=wrong)
 
 
@@ -401,6 +402,8 @@ def test_the_report_gives_each_variant_its_own_rule() -> None:
         assert f"- **{verdict}**" in text
     confirmed = "- **say when there are no sources, on the fresh questions (block_last_no_sources): nothing to compare yet**"
     assert confirmed not in text and confirmed in report(Results(answers, batches=("first", "more_sources")))
+    first = "- **the current message comes first, on the fresh questions (block_last_no_sources): nothing to compare yet**"
+    assert first not in text and first in report(Results(answers, batches=("first", "opposite")))
 
 
 def test_one_model_that_loses_much_is_not_adopted_unseen() -> None:
@@ -483,6 +486,24 @@ def test_the_sentence_is_confirmed_on_fresh_questions_alone() -> None:
     for lost, decision in ((3, "add"), (4, "leave it out")):
         assert _confirmed(keeps=lambda m, q, seed, n=lost: not (m == 0 and q < n)).decision == decision
     assert _confirmed(drop=1).decision == _confirmed(batches=("more_sources", "first")).decision == "not complete"
+
+
+def test_a_message_that_contradicts_the_profile_still_comes_first() -> None:
+    """8 questions, 5 models and 2 seeds: 4 lost replies of 80 are 5 points. The four questions of before don't count."""
+
+    def ruling(follows: Passes = _always, *, drop: int = 0) -> Ruling:
+        fresh = [f"n{n:02d}" for n in range(1, 9)]
+        said = _answers("block_last_no_sources", follows, questions=fresh, models=_LAYOUTS)[drop:]
+        said += _answers("block_last_no_sources", _never, questions=["m01", "m02", "m03", "m04"], models=_LAYOUTS)
+        base = [a for v in ("reference", "block_last") for a in _answers(v, questions=[*fresh, "m01", "m02", "m03", "m04"], models=_LAYOUTS)]
+        return message_comes_first(Results([*base, *said], batches=("second", "opposite")), "block_last_no_sources")
+
+    assert ruling().decision == "fine" and "; 80 pairs)" in ruling().reasons[0]
+    for lost, decision in ((2, "fine"), (3, "stop and ask")):  # in both seeds
+        assert ruling(lambda m, q, seed, n=lost: not (m == 0 and q < n)).decision == decision
+    assert ruling(lambda m, q, seed: not (m == 0 and q < 4 and seed == 2)).decision == "fine"
+    assert ruling(lambda m, q, seed: not (m == 0 and q < 5 and seed == 2)).decision == "stop and ask"
+    assert ruling(drop=1).decision == "not complete"
 
 
 def test_the_sentence_counts_only_where_there_are_no_sources() -> None:

@@ -573,6 +573,20 @@ def no_sources_confirmed(results: Results, name: str) -> Ruling:
     return Ruling(rule, "add" if helps and rules.mean >= -AS_GOOD - _HAIR else "leave it out", reasons)
 
 
+def message_comes_first(results: Results, name: str) -> Ruling:
+    """U8a's run 8: is a message that contradicts the profile followed as often as without the sentence? Fresh questions alone."""
+    side, base = results.variant(name), results.variant(VARIANTS[name].base)
+    asked = _of("opposite", results.scenarios)
+    follows = results.compare(side, base, results.follows, asked, models=results.models, seeds=(1, 2))
+    rule = f"the current message comes first, on the fresh questions ({name})"
+    reasons = (f"messages that contradict the profile, followed: {described(follows)}", *_gaps(follows))
+    if not follows.pairs:
+        return Ruling(rule, "nothing to compare yet", reasons)
+    if follows.missing:
+        return Ruling(rule, "not complete", reasons)
+    return Ruling(rule, "fine" if follows.mean >= -AS_GOOD - _HAIR else "stop and ask", reasons)
+
+
 def drop_all(results: Results) -> Ruling:
     """Dropping every hint wins, as the simpler way, when it is as good and changes little where nobody asked."""
     rule = "drop every hint, whatever the profile says"
@@ -862,6 +876,8 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
         out.append(judge(results, variant.name))
         if variant.reach == "no sources" and "more_sources" in results.batches:
             out.append(no_sources_confirmed(results, variant.name))
+        if variant.reach == "no sources" and "opposite" in results.batches:
+            out.append(message_comes_first(results, variant.name))
     out += [hard_rules(results, name) for name in there if name != BASELINE]
     if any(a.scenario.group == "length" for a in results.answers):
         out.append(cap(results))

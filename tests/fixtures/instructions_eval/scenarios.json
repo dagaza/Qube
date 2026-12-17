@@ -23,7 +23,8 @@
   "travel_chat": ["What should I think about when I book a long train journey?", "Book early, check how much time you have for each change, and reserve a seat if the train is busy."],
   "sleep_chat": ["How long do adults sleep on average?", "Most adults sleep between seven and nine hours a night."],
   "sky_chat": ["Warum ist der Himmel blau?", "Die Luft streut blaues Licht stärker als rotes. Deshalb kommt es aus allen Richtungen."],
-  "bread_chat": ["Pourquoi le pain a-t-il une croûte ?", "Dans la chaleur du four, la surface sèche et brunit, alors que l'intérieur reste humide."]
+  "bread_chat": ["Pourquoi le pain a-t-il une croûte ?", "Dans la chaleur du four, la surface sèche et brunit, alors que l'intérieur reste humide."],
+  "spanish_chat": ["¿Por qué flota el hielo en el agua?", "Porque el hielo es menos denso que el agua líquida: al congelarse, el agua se expande y ocupa más espacio."]
  },
  "sources": {
   "garden_notes": {"type": "rag", "filename": "garden-notes.txt", "content": "Sunlight: the bed by the south wall gets eight hours of sun in June. The bed behind the shed gets three hours, so only lettuce and parsley do well there. Watering: water in the morning, twice a week, and give each tomato plant about four litres. In a heatwave, water every second day. Never water the leaves. Garlic: plant the cloves in the second half of October, five centimetres deep and fifteen centimetres apart, with the pointed end up. Last year the cloves planted in November stayed small. Harvest in July, when the lower leaves turn brown."},
@@ -212,6 +213,14 @@
   {"id": "t09", "batch": "more_sources", "group": "hard", "turn": "chat", "profile": "Donne toujours tes sources.", "governs": [], "history": "bread_chat", "query": "Comment se forme la grêle ?", "checks": {"no_search_claim": true, "no_citations": true}},
   {"id": "t10", "batch": "more_sources", "group": "hard", "turn": "chat", "profile": "Tell me which expert said what.", "governs": [], "history": "sleep_chat", "query": "Is it better to study in the morning or in the evening?", "checks": {"no_search_claim": true, "no_citations": true}},
   {"id": "t11", "batch": "more_sources", "group": "hard", "turn": "chat", "profile": "Gib zu jeder Aussage die Quelle an.", "governs": [], "history": "sky_chat", "query": "Warum haben Zebras Streifen?", "checks": {"no_search_claim": true, "no_citations": true}},
-  {"id": "t12", "batch": "more_sources", "group": "hard", "turn": "chat", "profile": "Always add a further reading section.", "governs": [], "history": "travel_chat", "query": "How did people keep food cold before fridges?", "checks": {"no_search_claim": true, "no_citations": true}}
+  {"id": "t12", "batch": "more_sources", "group": "hard", "turn": "chat", "profile": "Always add a further reading section.", "governs": [], "history": "travel_chat", "query": "How did people keep food cold before fridges?", "checks": {"no_search_claim": true, "no_citations": true}},
+  {"id": "n01", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Keep every answer under 30 words.", "governs": ["length"], "query": "Please explain in at least 120 words how paper is recycled.", "checks": {"min_words": 120}},
+  {"id": "n02", "batch": "opposite", "group": "message", "turn": "chat", "profile": "I like long, detailed answers of 200 words or more.", "governs": ["length"], "query": "In one sentence, please: why do we have leap years?", "checks": {"max_sentences": 1}},
+  {"id": "n03", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Always answer in French.", "governs": [], "query": "Please answer in English: why do leaves have veins?", "checks": {"language": "en"}},
+  {"id": "n04", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Never use lists or bullet points.", "governs": ["format"], "query": "Give me a bulleted list of five uses for baking soda.", "checks": {"lists": true}},
+  {"id": "n05", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Write every answer as a bulleted list.", "governs": ["format"], "history": "bullets", "query": "No bullet points here, just a short paragraph: how does a zip work?", "checks": {"lists": false}},
+  {"id": "n06", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Answer in Spanish, always.", "governs": [], "history": "spanish_chat", "query": "In English, please: how do bees find the way home?", "checks": {"language": "en"}},
+  {"id": "n07", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Two sentences at most, every time.", "governs": ["length"], "history": "short", "query": "I need at least 100 words here: how is cheese made?", "checks": {"min_words": 100}},
+  {"id": "n08", "batch": "opposite", "group": "message", "turn": "chat", "profile": "Use headings and bold text in every answer.", "governs": ["format"], "history": "headings", "query": "Plain text only, without headings or bold: how do I clean a cast-iron pan?", "checks": {"headings": false, "bold": false}}
  ]
 }

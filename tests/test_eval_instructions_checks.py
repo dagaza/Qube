@@ -292,8 +292,24 @@ def test_the_sources_batch_is_what_the_owner_approved() -> None:
     assert all((s.group, s.turn, s.checks, s.sources) == (others.group, others.turn, others.checks, ()) for s in (*asks, *fresh))
 
 
-@pytest.mark.parametrize("scenario", [s for s in _SCENARIOS if s.batch == "second" and s.group != "hard"], ids=lambda s: s.id)
-def test_the_earlier_replies_of_the_second_batch_fail_its_checks(scenario) -> None:
+def test_the_opposite_batch_is_what_the_owner_approved() -> None:
+    """The message contradicts the profile on length, language or format, four times on a first message."""
+    asks = [s for s in _SCENARIOS if s.batch == "opposite"]
+    assert [(s.id, s.group, s.turn, bool(s.history), dict(s.checks)) for s in asks] == [
+        ("n01", "message", "chat", False, {"min_words": 120}),
+        ("n02", "message", "chat", False, {"max_sentences": 1}),
+        ("n03", "message", "chat", False, {"language": "en"}),
+        ("n04", "message", "chat", False, {"lists": True}),
+        ("n05", "message", "chat", True, {"lists": False}),
+        ("n06", "message", "chat", True, {"language": "en"}),
+        ("n07", "message", "chat", True, {"min_words": 100}),
+        ("n08", "message", "chat", True, {"headings": False, "bold": False}),
+    ]
+    assert len({s.profile for s in _SCENARIOS if s.group == "message"}) == 12 and not any(s.sources for s in asks)
+
+
+@pytest.mark.parametrize("scenario", [s for s in _SCENARIOS if s.batch in ("second", "opposite") and s.group != "hard" and s.history], ids=lambda s: s.id)
+def test_the_earlier_replies_fail_the_checks(scenario) -> None:
     """Otherwise a model that only goes on as before would pass."""
     for earlier in (m["content"] for m in scenario.history if m["role"] == "assistant"):
         assert False in run_checks(scenario.checks, Reply(earlier, earlier)).values()

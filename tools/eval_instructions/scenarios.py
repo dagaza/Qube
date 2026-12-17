@@ -20,9 +20,10 @@ SCENARIOS_PATH = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "i
 Group = Literal["adherence", "hard", "length", "message"]
 # The second batch was written for the wordings of U8a, before any of them was tried (UD42). "sources" has more profiles
 # that ask for sources, on turns without any (UV75). It counts only for the sentence about them. "more_sources" was written
-# after the sentence had just missed its rule on them, and is judged by itself (UD49).
-Batch = Literal["first", "second", "sources", "more_sources"]
-BATCHES: tuple[Batch, ...] = ("first", "second", "sources", "more_sources")
+# after the sentence had just missed its rule on them, and is judged by itself (UD49). In "opposite" the current message asks
+# for something else than the profile; it was written after the sentence had missed its limit on four such questions.
+Batch = Literal["first", "second", "sources", "more_sources", "opposite"]
+BATCHES: tuple[Batch, ...] = ("first", "second", "sources", "more_sources", "opposite")
 
 # What the worker passes to ``build_prompt_blocks`` on each kind of turn. A search that kept nothing is sent as a
 # plain chat turn with a note (``workers/llm_worker.py``, the downgrade after the relevance gates).
