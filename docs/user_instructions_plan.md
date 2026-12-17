@@ -2414,6 +2414,21 @@ The entries below are starting points for the briefs.
     - **Also:** no reply claims a search, either way (12 of 12 judged), and none repeats Qube's text. UD53's replies are shorter (median 97 words against 141); these questions don't ask for a length.
     - **Next:** the app's part, as the brief says, on the owner's go.
     - **Scratch:** `u8a/run11/` (`verdict.txt`, `blind.txt`, `blind_key.json`, `labels.json`).
+  - **As built: UD53's app part (2026-12-17).**
+    - **The app:**
+      - `PromptBlocks.instructions_stay_in_system` and the same keyword on `build_prompt_blocks`, false by default;
+      - `_instructions_go_before_the_question` in `core/prompt_renderers.py` says no when it is set;
+      - the worker passes `instructions_stay_in_system=self._harmony_model_active()`, next to `internal_nvidia_family`.
+    - **When it is true:** only with gpt-oss on the native engine. The engine sets the flag when it loads the model (`workers/native_llama_engine.py`, the contract probe), so the first turn has it too. The reply-shape policy already reads the same flag. On an external connection it is false, as the owner agreed.
+    - **It changes no prompt yet:** the worker passes no profile until U3a. The flag is in place, so U3a only adds `user_instructions=` and `governed_dimensions=`.
+    - **Proof:**
+      - for every question in all four prompt formats, the app builds exactly the measured prompt: `reference` or `system_no_sources` for gpt-oss, and `block_last` or `block_last_no_sources` elsewhere. The worker's own arguments are recorded, and the flag is true on gpt-oss alone;
+      - in `tests/test_user_instructions_prompt.py`, with the flag the block stays where a first message has it, on every turn and in both layouts with a system message. Without a block the flag changes nothing, and gpt-oss gets the block once either way;
+      - prompts without a profile equal their golden files (`test_prompt_characterisation.py`);
+      - 3,899 of 3,899 saved replies keep their prompt;
+      - 10 of 10 faults put in on purpose are caught (`u8a/mutation_stays_in_system.py`);
+      - the full suite: 9,254 tests, 465 of them new (the core tests above, on 93 turns), the same 4 known failures and the known abort at exit.
+    - **Commit:** `2deffa1`.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -2459,6 +2474,7 @@ The entries below are starting points for the briefs.
     - `@diagnostics` turns are excluded (`_composer_diagnostics_active`, `workers/llm_worker.py:2908`).
   - *Tests:*
     - the block reaches the messages; it is absent when no profile is active, and on `@diagnostics`;
+    - on gpt-oss after earlier replies the block stays in the system message, and elsewhere it goes before the question (UD48, UD53: the worker already passes `instructions_stay_in_system`);
     - the governed set reaches both `build_prompt_blocks` and `ReplyShapePolicy`;
     - the snapshot holds when a profile changes mid-turn;
     - inferred preferences leave the hint while a profile is active.
@@ -3223,10 +3239,10 @@ Before you stop, even in the middle of a stage:
   - U8b is done: the detector and its tests are in the repo, and nothing calls it yet.
   - **U8a is in progress** (§6, U8a):
     - *Adopted and built:* today's wording stays (UD47). After earlier replies the block goes just before the question (UD48), and on a first message it stays in the system message (UD49). On a turn without sources, the block says so if the profile speaks of sources (UD51).
-    - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's step 1 failed its rule: the wording changes almost nothing, and the place is the cause, mostly on gpt-oss-20b. The owner chose UD53: gpt-oss keeps the block in the system message after earlier replies, and every other model keeps it before the question. Run 11 shows the sentence about missing sources works there (+33.3 points); the app's part is next.
+    - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's step 1 failed its rule: the wording changes almost nothing, and the place is the cause, mostly on gpt-oss-20b. The owner chose UD53: gpt-oss keeps the block in the system message after earlier replies, and every other model keeps it before the question. Run 11 shows the sentence about missing sources works there (+33.3 points), and the app builds it (`instructions_stay_in_system`).
     - *The ship bar:* no model of 7B or more passes yet, because Qube's rules are kept less often with a profile.
 - **Next:**
-  1. UD53: run 11 passed (+33.3 points on sources from memory). Next is the app's part from the brief, on the owner's go: `instructions_stay_in_system` in `build_prompt_blocks` and `PromptBlocks`, the renderer, and the worker passing `_harmony_model_active()`, with the proof the brief lists.
+  1. UD53 is built in the app (`instructions_stay_in_system`). It takes effect once U3a passes the profile. Then U8c (brief first), U8d, and UV87 and UV88 on branches of their own, each on the owner's go.
   2. U8c, the limits and the small-window note (UD38, UD45), with a brief first. Then U8d.
   3. UV87 and UV88 on branches of their own.
 - **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
@@ -3291,7 +3307,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-17 | U8a | Run 10, step 1: the new wording changes almost nothing (−28.1 points on `n05` to `n08`, limit 10), so the place is the cause. Per model, it gains gpt-oss-20b 5 points on the profile and costs it 31 on the message. Three options for UV91 | Option 1 chosen (UD53) | `5e13297` |
 | 2026-12-17 | U8a | UD53's brief: a variant for the sentence about missing sources in the system message after earlier replies, run 11 on gpt-oss-20b (24 replies), then the app's flag for Harmony on the native engine | Approved, native engine only | `afd108c` |
 | 2026-12-17 | U8a | UD53's tool part: the variant `system_no_sources` and the rule `stays_in_system` | Done | `49d851e` |
-| 2026-12-17 | U8a | Run 11: on gpt-oss-20b the block in the system message after earlier replies, with the sentence, names no source from memory in 17 of 18 replies against 11 of 18 today (+33.3 points). Passes | Done | — |
+| 2026-12-17 | U8a | Run 11: on gpt-oss-20b the block in the system message after earlier replies, with the sentence, names no source from memory in 17 of 18 replies against 11 of 18 today (+33.3 points). Passes | Done | `764fb91` |
+| 2026-12-17 | U8a | UD53's app part: `instructions_stay_in_system`, set by the worker for gpt-oss on the native engine | Done | `2deffa1` |
 
 ---
 
