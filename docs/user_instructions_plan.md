@@ -357,6 +357,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV88 | **Nothing stops a reply that repeats a whole paragraph.** One Phi-4 mini reply repeated a paragraph of about 380 characters 55 times, up to the limit of 4,096 tokens. Another repeated a block of lines 18 times. A third showed nothing new for most of 200 seconds. The loop guard compares only the last 600 to 750 characters, so it can't see repeats that long. 11 such replies in about 4,600, all from Phi-4 mini, which Qube runs in a general chat format because its own is refused ("contains <\|end\|>"). Run 3 has 2 without a profile and 2 with today's block | U8a's run 1 and U7c's runs; `core/stream_repetition_guard.py`, `core/conversation_health.py:139`; the same with the guard before #123 | A user waits minutes for nothing useful. Not caused by profiles: it happens without one too | Outside this plan. The owner agreed on 2026-12-16 to look into it on a branch of its own after U8a |
 | UV89 | **A phrase quoted in the block comes back in the replies.** W2 quoted "Remember that", and 48% of its replies hold a line that starts with it, on four of five models often and on Qwen3.5-9B rarely | U8a's run 1; `u8a/leaks.py` | Don't quote the user's trigger words, or describe single rules, in the block. The leak check can't see it, so new wording needs a look at the replies | U8a, U8c |
 | UV90 | **Two parts of the app read the question back from the finished prompt.** The model router (log entries only) and the reply-quality score (statistics per model) take the last user message for the question. With the block in front of it, "be brief" in a profile would count as a wish of the current message, and the score would drop. **Already so without a profile:** in `flatten_user` they take Qube's own rules for part of the question | Read in the code while making U8a's app change; `core/model_router.py`, `core/response_quality.py` | U8a makes them leave out everything up to the question when there is a block. Prompts in `flatten_user` without a profile are read as before, because U8a changes nothing without one | U8a |
+| UV91 | **When the current message contradicts the profile, the profile often wins.** On eight such questions, 26 of 80 replies follow the profile instead: 7 of 40 on a first message, 19 of 40 after earlier replies. The block says "If the user's current message asks for something different, follow the message." Gemma 4 E4B, Qwen3.5-9B and Phi-4 mini follow the message in 12 or 13 of 16, gpt-oss-20b in 10, Mistral 7B in 6 | U8a's run 8 | It breaks the order of §5.4, where the message is above the profile. Run 9 shows whether the block's new place adds to it. If it does, or if the share stays this high, the block needs a change | U8a |
 
 ---
 
@@ -2214,6 +2215,24 @@ The entries below are starting points for the briefs.
     - *Until then* the app stays as it is: no part of it passes a profile yet.
     - *Changed after the owner's approval, before the run:* "their way home" is now "the way home", because the app took "their" for a follow-up and put "[Referring to …]" in front of the question (UV87). The conversation before it is in Spanish, like the profile: after an English one, just going on would pass.
     - *The tool:* the batch `opposite` (`n01` to `n08`), and the rule as `message_comes_first` in the report.
+  - **Run 8 (2026-12-17): the sentence costs replies that follow the current message.** 160 replies on `ff42fc8` in 26 minutes. By the rule: stop and ask.
+
+    | Replies that follow a message that contradicts the profile | Without the sentence | With it |
+    |---|---|---|
+    | First message (`n01` to `n04`), of 40 | 33 | 29 |
+    | After earlier replies (`n05` to `n08`), of 40 | 21 | 17 |
+    | All, of 80 | 54 | 46 |
+
+    - **−10.0 points (−16.4 to −3.6; 80 pairs).** The limit was 5. Nine replies were lost and one was gained, on every model but Qwen3.5-9B. All ten were read, and the checks are right.
+    - **So run 7's loss was no chance,** although it looked like it there.
+    - **The bigger finding (UV91): the message loses to the profile in 26 of 80 replies even without the sentence.** After earlier replies it is 19 of 40. Example: for "Answer in Spanish, always." and "In English, please: …", gpt-oss-20b and Mistral 7B answer in Spanish both times. Whether the block's new place (UD48) adds to that isn't known: these questions were not asked with the block in the system message after earlier replies, except on Mistral. Run 3 had only four such questions.
+    - **Scratch:** `u8a/run8/`, `u8a/verdict_run8.py`.
+  - **Proposals after run 8 (2026-12-17), wait for the owner:**
+    - **The sentence only for profiles that speak of sources.** The gain of run 6 was measured on exactly those profiles, and the loss of run 8 on others. With a profile that doesn't speak of sources the prompt is then the one of `block_last`, and with one that does it is `block_last_no_sources`. Both are measured, so no new run is needed.
+      - *How:* a list of words such as "source", "cite", "reference", "link", "study" and "where … from", also in German, French and Spanish. A first list finds all 18 such profiles of the evaluation, and 3 of the 98 others. Of the 687 made-up texts it finds 44, and about two thirds of them do speak of sources, many to say that they want none.
+      - *Not known:* how many such profiles it misses. A missed one gets the block without the sentence, as before UD50.
+      - *The held-out texts* were only counted with a list written beforehand. The list isn't changed after looking at them.
+    - **Run 9: does the block's new place cost the current message?** `n05` to `n08` with the block in the system message (four models), and `n01` to `n08` without a profile (five models), both seeds: 112 replies, about 20 minutes. *Rule:* `block_last` follows the message at most 10 points less often than the block in the system message (the guard of U8a's brief). If not, the owner decides on the place again.
     - **Scratch:** `u8a/ship_bar.py`.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
@@ -3031,13 +3050,13 @@ Before you stop, even in the middle of a stage:
   - U7c's step 4 is done (§6, U7c, steps 4a and 4b): the shelved detector is good enough on real replies, and keeping every hint isn't. U8b takes the detector; 4c and 4d are dropped (UD41).
   - U7c is done. Its step 5, the report, is in §6; the owner agreed to its recommendations (UD42–UD46). The grounding score shows no loss.
   - U8b is done (§6, U8): the detector and its tests are in the repo, and nothing calls it yet.
-  - U8a is done (§6, U8). Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3 is done: `block_last` passes the brief's rule (+29 points over all questions), with a cost on Qube's rules that the owner weighs. The owner adopted it (UD48). Run 4 is done: with the block before the question on a first message too, replies follow the profile 11 points more often, but gpt-oss-20b loses citations, so the rule asks for a second seed. Think on Qwen3.5-9B: 10 of 10. Run 5's first part is done: after the second seed, the rule keeps the block in the system message on a first message. Its second part: a sentence against invented sources (UV75) halves them, but misses its rule by a hair. Run 6 is done (UD49): on 12 new questions the sentence passes its rule (32 to 17 of 60 replies name a source from memory). The owner confirmed it (UD50). The app's part is built (§6, U8a), and run 7 finds no cost of the sentence on ordinary first messages. On four questions where the message contradicts the profile, it is over the limit by two replies; run 8 settles that on eight new ones. `main` with #122 and #123 is merged.
+  - U8a is done (§6, U8). Run 1 is done: neither wording helps, and the reminder is undecided. Run 2 is done: with the block after the conversation (`block_last`), replies follow the profile 34 points more often there. Run 3 is done: `block_last` passes the brief's rule (+29 points over all questions), with a cost on Qube's rules that the owner weighs. The owner adopted it (UD48). Run 4 is done: with the block before the question on a first message too, replies follow the profile 11 points more often, but gpt-oss-20b loses citations, so the rule asks for a second seed. Think on Qwen3.5-9B: 10 of 10. Run 5's first part is done: after the second seed, the rule keeps the block in the system message on a first message. Its second part: a sentence against invented sources (UV75) halves them, but misses its rule by a hair. Run 6 is done (UD49): on 12 new questions the sentence passes its rule (32 to 17 of 60 replies name a source from memory). The owner confirmed it (UD50). The app's part is built (§6, U8a), and run 7 finds no cost of the sentence on ordinary first messages. On four questions where the message contradicts the profile, it is over the limit by two replies; and run 8 confirms it on eight new ones: −10 points. The owner decides on the sentence, and on run 9 (UV91). `main` with #122 and #123 is merged.
 - **Next:** U8c, the limits and the small-window note (UD38, UD45), then U8d. UV87 and UV88 get branches of their own.
 - **For the owner:**
   - UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
   - UV77, the conversation forgotten with a 2,048-token context, is fixed and merged (PR #122).
   - UV79, the lists cut off at "4.", has its fix in PR #123. It is open; `main` was merged into it on 2026-12-16 (`b406ffd`), so it has no conflict any more.
-- **Next free IDs:** U23, UD51, UV91, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD51, UV92, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3089,7 +3108,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-17 | U8a | Run 6: on 12 new questions the sentence passes its rule (sources from memory 32 to 17 of 60; −25.0 points, interval below zero). Proposal for the app change | Sentence, note and app change agreed (UD50) | `bab61b6` |
 | 2026-12-17 | U8a | The app's part: with earlier replies the block goes before the question, and a turn without sources says so. The router and the quality score read the question without the block (UV90) | Done | `2f3984d` |
 | 2026-12-17 | U8a | The ship bar judged again: no model of 7B or more passes yet. Run 7 closes a gap: the sentence on ordinary first messages | Run 7 agreed | `05be47f` |
-| 2026-12-17 | U8a | Run 7: the sentence costs nothing on ordinary first messages (+2.1 points), but the current message is over the limit (−10.5 points, 2 of 19 replies). The tool gets eight fresh questions | Run 8 agreed | — |
+| 2026-12-17 | U8a | Run 7: the sentence costs nothing on ordinary first messages (+2.1 points), but the current message is over the limit (−10.5 points, 2 of 19 replies). The tool gets eight fresh questions | Run 8 agreed | `ff42fc8` |
+| 2026-12-17 | U8a | Run 8: with the sentence, a message that contradicts the profile is followed 10 points less often (46 against 54 of 80). Even without it, the profile often wins (UV91). Proposals: the sentence only for profiles that speak of sources, and run 9 on the block's place | Waits for the owner | — |
 
 ---
 
