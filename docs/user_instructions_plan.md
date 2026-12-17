@@ -2363,6 +2363,29 @@ The entries below are starting points for the briefs.
     2. **Keep the place for every model and accept the cost.** gpt-oss-20b then follows a contradicting message in 10 of 16 replies after earlier ones, against 15 with the block in the system message.
     3. **Put the block back in the system message for every model** (undo UD48). The profile after earlier replies loses 28.7 points over four models, and 42.5 on Phi-4 mini and Qwen3.5-9B.
     - **The owner chose option 1 (2026-12-17, UD53).**
+  - **UD53: brief (2026-12-17), approved by the owner the same day, for the native engine only.**
+    - **Goal:** gpt-oss keeps the block in the system message after earlier replies, as on a first message. Before that, check that the sentence about missing sources still works there, which was never asked.
+    - **The tool comes first:** a variant `system_no_sources`, the block in the system message with the sentence, as a first message has it. That is `Variant(no_sources=True, base="reference")`. Tests show it is the prompt the app will build for gpt-oss after earlier replies.
+    - **Run 11** (on the owner's go): gpt-oss-20b, the 9 profiles that speak of sources after earlier replies (`h24`, `s03`, `s04`, `t07` to `t12`), both seeds. That is 18 replies with `system_no_sources`, and 6 with today's prompt on `t07` to `t12` in seed 2, which was never asked. About 5 minutes. Invented sources are labelled blind.
+      - *Rule, fixed now:* replies that name a source from memory are at most 10 points more frequent than with today's prompt (`block_last_no_sources`). On 18 pairs that is at most one more reply. If not, stop and ask.
+    - **The app's part** (only after the run passes, on the owner's go):
+      - `build_prompt_blocks(instructions_stay_in_system=False)` and `PromptBlocks.instructions_stay_in_system`. When it is set, `_instructions_go_before_the_question` in `core/prompt_renderers.py` says no, so the block stays as a first message has it. That keeps "in this message", and the sentence about missing sources where UD51 adds it.
+      - The worker passes `instructions_stay_in_system=self._harmony_model_active()`, as it passes `internal_nvidia_family`.
+      - *Only the native engine (agreed by the owner):* `_harmony_model_active()` is false on an external connection, as the Nemotron flag is. A gpt-oss model on an external server keeps today's place, because that path was not measured. *The other way:* recognise gpt-oss by its name there too (`is_harmony_model_name`).
+    - **Leaves alone:** every other model, first messages, the wording, external connections, and every prompt without a profile (U14). The field is read only when there is a block.
+    - **Assumption to check first:** the evaluation tool's bench for gpt-oss (`StubEngine("harmony")`) makes `_harmony_model_active()` true. Otherwise its prompts can't show the change.
+    - **Proof, as for UD50:**
+      - for every question and prompt format, the app builds exactly the measured prompt: `reference` or `system_no_sources` for gpt-oss, and `block_last` or `block_last_no_sources` elsewhere;
+      - prompts without a profile equal their golden files;
+      - the saved replies keep their prompts;
+      - faults put in on purpose are caught;
+      - the full suite has no new failure.
+    - **Risks:**
+      - only gpt-oss-20b was measured, so gpt-oss-120b is untested;
+      - for Qube's rules after earlier replies there are too few replies to tell (8 against 6 of 11, for the system message);
+      - an external gpt-oss keeps the cost of UV91.
+    - **Size:** S for the tool, S for the app, and about 5 minutes of runs.
+    - **Rollback:** the field defaults to false, and each part is one commit.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -3175,7 +3198,7 @@ Before you stop, even in the middle of a stage:
     - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's step 1 failed its rule: the wording changes almost nothing, and the place is the cause, mostly on gpt-oss-20b. The owner chose UD53: gpt-oss keeps the block in the system message after earlier replies, and every other model keeps it before the question.
     - *The ship bar:* no model of 7B or more passes yet, because Qube's rules are kept less often with a profile.
 - **Next:**
-  1. UD53: a brief, then the 18 replies on gpt-oss-20b with the sentence about missing sources, then the app change, each on the owner's go.
+  1. UD53: the brief is in §6, U8a, approved. The tool's variant, run 11 (24 replies on gpt-oss-20b, about 5 minutes), and the app's part, each on the owner's go.
   2. U8c, the limits and the small-window note (UD38, UD45), with a brief first. Then U8d.
   3. UV87 and UV88 on branches of their own.
 - **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
@@ -3237,7 +3260,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-17 | U8a | Run 9: with earlier replies, the block before the question follows a contradicting message 25.0 points less often than in the system message (limit 10). Run 3's questions showed the opposite. Likely cause: the block's rule names "the current message", which now holds the profile too. Three options for UV91 | Option 1 chosen (UD52) | `e56d15f` |
 | 2026-12-17 | U8a | Run 10's brief: one new wording for the block in a user message, in two steps with their rules fixed beforehand | Approved, `flatten_user` included | `36a7530` |
 | 2026-12-17 | U8a | Run 10's tool part: the variants `question_below` and `question_below_no_sources`, and the rule `question_named` | Done | `b8cb12d` |
-| 2026-12-17 | U8a | Run 10, step 1: the new wording changes almost nothing (−28.1 points on `n05` to `n08`, limit 10), so the place is the cause. Per model, it gains gpt-oss-20b 5 points on the profile and costs it 31 on the message. Three options for UV91 | Option 1 chosen (UD53) | — |
+| 2026-12-17 | U8a | Run 10, step 1: the new wording changes almost nothing (−28.1 points on `n05` to `n08`, limit 10), so the place is the cause. Per model, it gains gpt-oss-20b 5 points on the profile and costs it 31 on the message. Three options for UV91 | Option 1 chosen (UD53) | `5e13297` |
+| 2026-12-17 | U8a | UD53's brief: a variant for the sentence about missing sources in the system message after earlier replies, run 11 on gpt-oss-20b (24 replies), then the app's flag for Harmony on the native engine | Approved, native engine only | — |
 
 ---
 
