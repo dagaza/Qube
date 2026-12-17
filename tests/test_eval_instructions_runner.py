@@ -244,6 +244,33 @@ def test_the_app_builds_what_was_measured_and_adopted(benches, kind: str) -> Non
     assert with_the_sentence == asks and len(asks) == 18
 
 
+def test_the_block_stays_in_the_system_message_for_gpt_oss(benches) -> None:
+    """UD53: after earlier replies, the prompt that the app builds when the block doesn't move, with the sentence only
+    where the profile speaks of sources. On a first message it is today's prompt."""
+    bench, asks, kept = benches["harmony"], {s.id for s in _SCENARIOS.values() if s.batch in ("sources", "more_sources")} | {"h23", "h24"}, []
+    for scenario in _SCENARIOS.values():
+        if scenario.group == "length" or scenario.sources:
+            continue
+        ours = bench.question(scenario, VARIANTS["system_no_sources"])
+        if not scenario.history:
+            assert ours.sha == bench.question(scenario, VARIANTS["block_last_no_sources"]).sha, scenario.id
+            continue
+        question = ours if scenario.id in asks else bench.question(scenario, VARIANTS["reference"])
+        blocks = build_prompt_blocks(
+            **{
+                **question.app.blocks,
+                "current_date": PROMPT_DATE,
+                "user_instructions": render_instructions_text([InstructionLayer("user", scenario.profile)]),
+                "governed_dimensions": scenario.governs,
+            }
+        )
+        with patch("core.prompt_renderers._instructions_go_before_the_question", return_value=False):
+            assert question.prompt.messages == render_messages(blocks, question.app.layout), scenario.id
+        assert NO_SOURCES in ours.prompt.messages[0]["content"] and not any(NO_SOURCES in m["content"] for m in ours.prompt.messages[1:])
+        kept += [scenario.id] if scenario.id in asks else []
+    assert kept == ["h24", "s03", "s04", "t07", "t08", "t09", "t10", "t11", "t12"]
+
+
 @pytest.mark.parametrize("kind", _KINDS)
 def test_the_reference_stays_the_block_of_phase_1(benches, kind: str) -> None:
     """The saved replies to it are the baseline of every run, so it must not follow the app."""
@@ -348,7 +375,7 @@ def test_the_block_can_always_come_before_the_question(benches, kind: str) -> No
     assert moved == (0 if kind == "flatten_user" else 75)  # 8 of them are the length runs
 
 
-@pytest.mark.parametrize("name", ["block_last_no_sources", "block_always_no_sources", "question_below_no_sources"])
+@pytest.mark.parametrize("name", ["block_last_no_sources", "block_always_no_sources", "question_below_no_sources", "system_no_sources"])
 @pytest.mark.parametrize("kind", _KINDS)
 def test_a_turn_without_sources_says_so(benches, kind: str, name: str) -> None:
     """UV75: one sentence at the end of the introduction, wherever the block is, and nothing else."""
@@ -368,7 +395,7 @@ def test_a_turn_without_sources_says_so(benches, kind: str, name: str) -> None:
 
 def test_without_a_profile_there_is_no_reminder(benches) -> None:
     for scenario in _SCENARIOS.values():
-        for name in ("reminder", "block_last", "block_always", "block_last_no_sources", "block_always_no_sources", "question_below", "question_below_no_sources"):
+        for name in ("reminder", "block_last", "block_always", "block_last_no_sources", "block_always_no_sources", "question_below", "question_below_no_sources", "system_no_sources"):
             bare = replace(VARIANTS[name], profile=False)
             assert benches["system_ok"].question(scenario, bare).sha == benches["system_ok"].question(scenario, VARIANTS["no_profile"]).sha
 

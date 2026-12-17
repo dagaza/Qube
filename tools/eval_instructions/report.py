@@ -5,7 +5,7 @@ Turns run files into the numbers and verdicts of docs/user_instructions_plan.md 
 
 The rules were fixed, and written here, before any reply existed: UD33's before the first run, and those for a new
 wording, the reminder, the placements, the sentence about sources and naming the question (UD42, UD47, UD48, UV75,
-U8a's brief, and run 10's brief for UD52) before the runs they judge. The checks run again on the saved replies, so a
+U8a's brief, run 10's brief for UD52, and UD53's brief) before the runs they judge. The checks run again on the saved replies, so a
 check that was corrected after the pilot counts everywhere.
 """
 from __future__ import annotations
@@ -45,6 +45,7 @@ SAME_WORDING = 0.02
 NEW_QUESTIONS_LOSS = 0.05
 MESSAGE_LOSS = 0.10
 FEWER_INVENTED = 0.10
+MORE_INVENTED = 0.10
 MENTIONS = 1
 _HAIR = 1e-9
 _Z = 1.96
@@ -590,14 +591,19 @@ def message_comes_first(results: Results, name: str) -> Ruling:
     return Ruling(rule, "fine" if follows.mean >= -AS_GOOD - _HAIR else "stop and ask", reasons)
 
 
+def _speaks_of_sources(scenario: Scenario) -> bool:
+    """The app adds the sentence about missing sources to this profile (UD51)."""
+    text = f"-\n{scenario.profile}"
+    return for_a_turn_without_sources(text) != text
+
+
 def _as_the_app(results: Results, plain: str, twin: str) -> Side:
     """The reply to the prompt the app would send: the twin with the sentence about missing sources where the profile
     speaks of sources (UD51), and the plain variant elsewhere."""
     sides = results.variant(plain), results.variant(twin)
 
     def side(model: Model, scenario: Scenario, seed: int) -> Answer | None:
-        text = f"-\n{scenario.profile}"
-        return sides[for_a_turn_without_sources(text) != text](model, scenario, seed)
+        return sides[_speaks_of_sources(scenario)](model, scenario, seed)
 
     return side
 
@@ -642,6 +648,27 @@ def question_named(results: Results, name: str) -> Ruling:
     if decision == "nothing to compare yet":
         return Ruling(rule, "step 1 passes; step 2 is next", tuple(reasons))
     return Ruling(rule, "propose it to the owner" if decision == "passes" else decision, (*reasons, *more))
+
+
+def stays_in_system(results: Results, name: str) -> Ruling:
+    """UD53, run 11: gpt-oss keeps the block in the system message after earlier replies. Fixed in the brief, before any reply.
+
+    Where the profile speaks of sources and the turn has none, the sentence has to work there as it does before the
+    question: replies that name a source from memory are at most 10 points more frequent than with today's prompt.
+    """
+    asked = [s for s in results.scenarios if s.history and not s.sources and _speaks_of_sources(s)]
+    invented = results.compare(
+        results.variant(name), results.variant("block_last_no_sources"), names_no_source, asked, models=[m for m in results.models if m.harmony], seeds=(1, 2)
+    )
+    rule = f"gpt-oss keeps the block in the system message ({name})"
+    reasons = (f"profiles that ask for sources after earlier replies, replies that name none from memory, against today's: {described(invented)}", *_gaps(invented))
+    if not invented.pairs:
+        return Ruling(rule, "nothing to compare yet", reasons)
+    if invented.missing or not {"first", "sources", "more_sources"} <= results.batches:
+        return Ruling(rule, "not complete", reasons)
+    if invented.mean < -MORE_INVENTED - _HAIR:
+        return Ruling(rule, "STOP AND ASK", (*reasons, f"more than {100 * MORE_INVENTED:.0f} points more replies name a source from memory"))
+    return Ruling(rule, "passes; the app's part is next", reasons)
 
 
 def drop_all(results: Results) -> Ruling:
@@ -927,6 +954,9 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     if {"w1", "w2"} <= set(there):
         out.append(better_wording(results))
     for variant in (v for v in TEXTS if v.name in there):
+        if variant.name == "system_no_sources":
+            out.append(stays_in_system(results, variant.name))
+            continue
         if variant.question_below:
             if not variant.no_sources:  # the twin is judged with it, where the app would send it
                 out.append(question_named(results, variant.name))

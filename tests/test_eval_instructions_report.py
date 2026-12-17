@@ -39,6 +39,7 @@ from tools.eval_instructions.report import (
     reading_list,
     report,
     ship_bar,
+    stays_in_system,
 )
 from tools.eval_instructions.scenarios import load_scenarios
 from tools.eval_instructions.variants import OTHER_INTRODUCTION
@@ -561,6 +562,39 @@ def test_the_question_named_below_is_judged_in_two_steps() -> None:
     assert _named(flat_two=lambda m, q, seed: q >= 3).reasons[-1] == "step 2, in flatten_user, Qube's rules, against today's: more than 5 points worse"
     assert _named(steps=1).decision == "step 1 passes; step 2 is next"
     assert _named(drop=1).decision == "not complete"
+
+
+def _stays(names_none: Passes = _always, *, today: Passes = _always, drop: int = 0, batches=_EVERY_BATCH) -> Results:
+    """Run 11 (UD53): gpt-oss on the 9 profiles that ask for sources after earlier replies, two seeds. The other models'
+    replies don't count."""
+    gpt, others = [m for m in _LAYOUTS if m.harmony], [m for m in _LAYOUTS if not m.harmony]
+    asked = ["h24", "s03", "s04", "t07", "t08", "t09", "t10", "t11", "t12"]
+    found = [s.id for s in Results([], batches=_EVERY_BATCH).scenarios if s.history and not s.sources and report_module._speaks_of_sources(s)]
+    assert found == asked
+    answers = _answers("block_last_no_sources", today, questions=asked, check="no_citations", models=gpt)
+    answers += _answers("system_no_sources", _never, questions=asked, check="no_citations", models=others)
+    said = _answers("system_no_sources", names_none, questions=asked, check="no_citations", models=gpt)
+    return Results([*answers, *said[drop:]], batches=batches)
+
+
+def _stayed(names_none: Passes = _always, **options) -> Ruling:
+    return stays_in_system(_stays(names_none, **options), "system_no_sources")
+
+
+def test_gpt_oss_keeps_the_block_in_the_system_message_if_sources_stay_away() -> None:
+    """18 pairs: one more reply that names a source from memory is 5.6 points, two are 11.1."""
+    ruling = _stayed()
+    assert (ruling.rule, ruling.decision) == ("gpt-oss keeps the block in the system message (system_no_sources)", "passes; the app's part is next")
+    assert "; 18 pairs)" in ruling.reasons[0]
+    for more, decision in ((1, "passes; the app's part is next"), (2, "STOP AND ASK")):
+        assert _stayed(lambda m, q, seed, n=more: not (seed == 1 and q < n)).decision == decision
+    assert _stayed(lambda m, q, seed: q >= 2).reasons[-1] == "more than 10 points more replies name a source from memory"
+    assert _stayed(lambda m, q, seed: q != 0, today=lambda m, q, seed: q != 3).decision == "passes; the app's part is next"  # 2 against 2
+    assert _stayed(drop=1).decision == _stayed(batches=("first", "sources", "opposite")).decision == "not complete"
+    assert stays_in_system(Results([], batches=_EVERY_BATCH), "system_no_sources").decision == "nothing to compare yet"
+    judged = [r for r in report_module.verdicts(_stays()) if r.rule.endswith("(system_no_sources)")]
+    assert [(r.rule, r.decision) for r in judged][:1] == [(ruling.rule, ruling.decision)]
+    assert not any(r.rule.startswith("say when there are no sources") for r in judged)
 
 
 def test_the_named_question_counts_the_reply_the_app_would_send() -> None:

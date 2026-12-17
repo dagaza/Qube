@@ -4,7 +4,9 @@ The variants of the evaluation: one turn, with one thing about the user's instru
 They are built here, from the app's own prompt code, and the app has no switch for them (docs/user_instructions_plan.md,
 UD23). ``reference`` is what Phase 1 built; every other variant differs from it in one point. The app itself builds
 ``block_last_no_sources`` since U8a when the profile speaks of sources, and ``block_last`` otherwise (UD48, UD51).
-``question_below`` tries another wording for the block wherever it is in a user message (UD52).
+``question_below`` tries another wording for the block wherever it is in a user message (UD52). ``system_no_sources``
+keeps the block in the system message after earlier replies too, with the sentence: what the app is to build for gpt-oss
+(UD53).
 """
 from __future__ import annotations
 
@@ -123,6 +125,7 @@ TEXTS = (
     Variant("block_always", placement="always", introduction=AWAY_FROM_THE_RULES, base="block_last"),
     Variant("block_last_no_sources", placement="last", introduction=AWAY_FROM_THE_RULES, no_sources=True, base="block_last"),
     Variant("block_always_no_sources", placement="always", introduction=AWAY_FROM_THE_RULES, no_sources=True, base="block_always"),
+    Variant("system_no_sources", no_sources=True),  # UD53: gpt-oss, where its block stays after earlier replies
     Variant("question_below", question_below=True, base="block_last"),
     Variant("question_below_no_sources", question_below=True, no_sources=True, base="question_below"),
     Variant("w1_reminder", introduction=W1, reminder=True, base="w1"),
