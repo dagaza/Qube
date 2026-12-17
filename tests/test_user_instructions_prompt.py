@@ -1,4 +1,4 @@
-"""The user's standing instructions in each prompt layout (docs/user_instructions_plan.md, U2a, U2c and U8a).
+"""The user's standing instructions in each prompt layout (docs/user_instructions_plan.md, U2a, U2c, U8a and UD53).
 
 Nothing passes instructions yet. With none, prompts stay as they are: ``test_prompt_characterisation.py`` checks
 every one of them against its golden file.
@@ -45,8 +45,10 @@ def _rendered_body(body: str) -> str:
     return text[len(_INTRODUCTION) + 1 :]
 
 
-def _build(case: PromptCase, text: str = "") -> tuple:
-    return build_case(replace(case, blocks={**case.blocks, "user_instructions": text}))
+def _build(case: PromptCase, text: str = "", *, stays: bool = False) -> tuple:
+    """``stays``: the block stays in the system message, as the worker asks for gpt-oss (UD53)."""
+    more = {"instructions_stay_in_system": True} if stays else {}
+    return build_case(replace(case, blocks={**case.blocks, "user_instructions": text, **more}))
 
 
 def _asks_after_a_reply(blocks: PromptBlocks) -> bool:
@@ -114,10 +116,25 @@ def test_the_block_is_in_the_system_message_or_before_the_question(case: PromptC
 
 
 @each_turn
-def test_gpt_oss_gets_the_block_once(case: PromptCase) -> None:
-    policy, blocks = _build(case, _text(_BODY))
+@each_body
+@pytest.mark.parametrize("layout", _WITH_A_SYSTEM_MESSAGE)
+def test_gpt_oss_keeps_the_block_in_the_system_message(case: PromptCase, layout: str, body: str) -> None:
+    """UD53: where it is asked for, the block stays where a first message has it, after earlier replies too. Without a
+    block, the request changes nothing."""
+    _, plain = _build(case)
+    before, after = (render_messages(_build(case, text, stays=True)[1], layout) for text in ("", _text(body)))
+    assert before == render_messages(plain, layout)
+    assert after[1:] == before[1:] and after[0]["role"] == "system"
+    assert after[0]["content"].count(f"\n\n{frame_for_system(_expected(plain, body))}") == 1
+
+
+@each_turn
+@pytest.mark.parametrize("stays", [False, True], ids=["as_built", "stays"])
+def test_gpt_oss_gets_the_block_once(case: PromptCase, stays: bool) -> None:
+    policy, blocks = _build(case, _text(_BODY), stays=stays)
     prompt = render_harmony_final_prompt(render_messages(blocks, "system_ok"), reply_shape_policy=policy)
-    assert prompt.count(_expected(blocks, with_the_rules=not _asks_after_a_reply(blocks))) == prompt.count(_BODY) == 1
+    in_system = stays or not _asks_after_a_reply(blocks)
+    assert prompt.count(_expected(blocks, with_the_rules=in_system)) == prompt.count(_BODY) == 1
 
 
 def test_both_gpt_oss_renders_are_covered() -> None:
@@ -135,6 +152,9 @@ def test_the_block_stays_in_the_system_message_without_an_earlier_reply(layout: 
         assert frame_for_system(_text(_BODY)) in messages[0]["content"] and messages[1:] == history
     messages = render_messages(PromptBlocks(persona="Hello.", conversation_history=[question, reply, question], user_instructions=_text(_BODY)), layout)
     assert _BODY not in messages[0]["content"] and _BODY in messages[-1]["content"]
+    blocks = PromptBlocks(persona="Hello.", conversation_history=[question, reply, question], user_instructions=_text(_BODY), instructions_stay_in_system=True)
+    messages = render_messages(blocks, layout)
+    assert frame_for_system(_text(_BODY)) in messages[0]["content"] and messages[1:] == [question, reply, question]
 
 
 @each_turn

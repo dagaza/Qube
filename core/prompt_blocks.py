@@ -228,6 +228,8 @@ class PromptBlocks:
     user_instructions: str = ""
     # Names of the soft parts left out because the user's instructions cover their dimension.
     dropped_soft: tuple[str, ...] = ()
+    # The instructions stay in the system message after earlier replies too (UD53, for gpt-oss).
+    instructions_stay_in_system: bool = False
 
 
 def resolve_retrieval_wrapper_mode(
@@ -306,6 +308,7 @@ def build_prompt_blocks(
     current_date: str | None = None,
     user_instructions: str = "",
     governed_dimensions: frozenset[Dimension] = frozenset(),
+    instructions_stay_in_system: bool = False,
 ) -> PromptBlocks:
     """
     Assemble persona + suffix lists for the current turn.
@@ -592,6 +595,7 @@ def build_prompt_blocks(
         web_hit_count=int(web_hit_count or 0),
         user_instructions=instructions,
         dropped_soft=tuple(dropped_soft),
+        instructions_stay_in_system=bool(instructions_stay_in_system),
     )
 
 

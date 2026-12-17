@@ -222,13 +222,16 @@ def test_the_date_is_fixed(benches) -> None:
 
 @pytest.mark.parametrize("kind", _KINDS)
 def test_the_app_builds_what_was_measured_and_adopted(benches, kind: str) -> None:
-    """UD48 and UD51: on every question and in every layout, with the sentence only where the profile speaks of sources."""
+    """UD48 and UD51: on every question and in every layout, with the sentence only where the profile speaks of sources.
+    UD53: gpt-oss keeps the block in the system message."""
     bench, with_the_sentence = benches[kind], set()
     asks = {s.id for s in _SCENARIOS.values() if s.batch in ("sources", "more_sources")} | {"h23", "h24"}
+    plain, twin = ("reference", "system_no_sources") if kind == "harmony" else ("block_last", "block_last_no_sources")
     for scenario in _SCENARIOS.values():
         if scenario.group == "length":
             continue  # their profiles are filled up by the variant
-        question = bench.question(scenario, VARIANTS["block_last_no_sources" if scenario.id in asks else "block_last"])
+        question = bench.question(scenario, VARIANTS[twin if scenario.id in asks else plain])
+        assert question.app.blocks["instructions_stay_in_system"] is (kind == "harmony")
         app = question.app
         blocks = build_prompt_blocks(
             **{
@@ -245,9 +248,9 @@ def test_the_app_builds_what_was_measured_and_adopted(benches, kind: str) -> Non
 
 
 def test_the_block_stays_in_the_system_message_for_gpt_oss(benches) -> None:
-    """UD53: after earlier replies, the prompt that the app builds when the block doesn't move, with the sentence only
-    where the profile speaks of sources. On a first message it is today's prompt."""
-    bench, asks, kept = benches["harmony"], {s.id for s in _SCENARIOS.values() if s.batch in ("sources", "more_sources")} | {"h23", "h24"}, []
+    """UD53: after earlier replies the sentence is in the system message, and nowhere else. On a first message the
+    variant is today's prompt."""
+    bench, kept = benches["harmony"], []
     for scenario in _SCENARIOS.values():
         if scenario.group == "length" or scenario.sources:
             continue
@@ -255,20 +258,9 @@ def test_the_block_stays_in_the_system_message_for_gpt_oss(benches) -> None:
         if not scenario.history:
             assert ours.sha == bench.question(scenario, VARIANTS["block_last_no_sources"]).sha, scenario.id
             continue
-        question = ours if scenario.id in asks else bench.question(scenario, VARIANTS["reference"])
-        blocks = build_prompt_blocks(
-            **{
-                **question.app.blocks,
-                "current_date": PROMPT_DATE,
-                "user_instructions": render_instructions_text([InstructionLayer("user", scenario.profile)]),
-                "governed_dimensions": scenario.governs,
-            }
-        )
-        with patch("core.prompt_renderers._instructions_go_before_the_question", return_value=False):
-            assert question.prompt.messages == render_messages(blocks, question.app.layout), scenario.id
         assert NO_SOURCES in ours.prompt.messages[0]["content"] and not any(NO_SOURCES in m["content"] for m in ours.prompt.messages[1:])
-        kept += [scenario.id] if scenario.id in asks else []
-    assert kept == ["h24", "s03", "s04", "t07", "t08", "t09", "t10", "t11", "t12"]
+        kept.append(scenario.id)
+    assert len(kept) == 38 and {"h24", "s03", "s04", "t07", "t12"} <= set(kept)
 
 
 @pytest.mark.parametrize("kind", _KINDS)

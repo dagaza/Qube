@@ -240,10 +240,13 @@ def _build_flatten_last_user(blocks: PromptBlocks) -> str:
 def _instructions_go_before_the_question(blocks: PromptBlocks, history: list[dict[str, Any]]) -> bool:
     """After earlier replies, models follow the user's instructions far more often there (UD48).
 
-    On a first message they keep Qube's rules better with the instructions in the system message.
+    On a first message they keep Qube's rules better with the instructions in the system message. gpt-oss keeps them
+    there throughout: it already follows them there, and before the question it follows a contradicting message less
+    often (UD53).
     """
     return (
         bool(blocks.user_instructions)
+        and not blocks.instructions_stay_in_system
         and bool(history)
         and history[-1]["role"] == "user"
         and any(message["role"] == "assistant" for message in history)

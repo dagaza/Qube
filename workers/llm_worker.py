@@ -5250,6 +5250,7 @@ class LLMWorker(QThread):
             has_retrieval_sources=effective_has_retrieval,
             engine_mode=getattr(self, "engine_mode", DEFAULT_ENGINE_MODE),
             internal_nvidia_family=self._is_internal_nvidia_family(),
+            instructions_stay_in_system=self._harmony_model_active(),
             retrieval_context=retrieval_prompt_body,
             conversation_history=prompt_history,
             composer_conversation_ref=attachment_conversation_active,
