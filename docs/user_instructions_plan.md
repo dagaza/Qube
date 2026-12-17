@@ -2316,6 +2316,17 @@ The entries below are starting points for the briefs.
       - *Few questions:* 8 in step 1. The rule decides, and a miss isn't put down to chance (run 7).
     - **Size:** S for the tool's part, and about an hour of runs.
     - **Rollback:** the tool's part is one commit, and nothing in the app changes.
+  - **As built: run 10's tool part (2026-12-17).** No model was loaded.
+    - **The variants:** `question_below` and `question_below_no_sources` in `tools/eval_instructions/variants.py`. They start from the prompt the app builds today. Wherever the block opens a user message, the sentence about the current message leaves the introduction, and the line follows the user's text. A block in the system message stays as it is.
+    - **The report:** the reach "the block in a user message", and the rule `question_named` with the brief's limits. It compares the replies to the prompts the app would send, with the sentence about missing sources where the profile speaks of sources.
+    - **One departure from the brief:** Mistral lacks today's prompt on 6 questions, not 4. On `h23`, `h24` and `s01` to `s04` today's prompt has the sentence about missing sources, and Mistral was never asked it. Step 2 asks those 6 first, so it has 234 replies.
+    - **Proof:**
+      - in all four prompt formats, on every question outside the length runs, the prompt differs from today's only by the moved sentence: on 108 questions in `flatten_user`, and on the 41 with earlier replies elsewhere. The other prompts don't change;
+      - all 3,787 saved replies still have the prompt that today's code builds;
+      - the tests notice each of 28 faults put in on purpose, one of them only after a test was added (a user message that only quotes the block);
+      - the full test suite (8,781 tests) has only the four failures it had before on the test machine.
+    - **Scratch:** `2026-12-17_u8a_run10.sh`, `u8a/verdict_run10.py`, `u8a/mutation_question_below.py`.
+    - **Commit:** `b8cb12d`.
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -3128,7 +3139,7 @@ Before you stop, even in the middle of a stage:
     - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's brief is in §6, U8a, approved by the owner.
     - *The ship bar:* no model of 7B or more passes yet, because Qube's rules are kept less often with a profile.
 - **Next:**
-  1. Run 10 (brief approved): the tool's part (commit on the owner's go), then step 1 (about 15 minutes) and, if it passes, step 2 (about 45 minutes), each on the owner's go.
+  1. Run 10 (brief approved, tool's part built): step 1 (88 replies, about 15 minutes) and, if it passes, step 2 (234 replies, about 45 minutes), each on the owner's go. Judge with `u8a/verdict_run10.py` after `blind.py` on `u8a/run10/`.
   2. U8c, the limits and the small-window note (UD38, UD45), with a brief first. Then U8d.
   3. UV87 and UV88 on branches of their own.
 - **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
@@ -3188,7 +3199,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-17 | U8a | Run 8: with the sentence, a message that contradicts the profile is followed 10 points less often (46 against 54 of 80). Even without it, the profile often wins (UV91). Proposals: the sentence only for profiles that speak of sources, and run 9 on the block's place | The first is agreed (UD51), run 9 waits for the owner | `2c9571e` |
 | 2026-12-17 | U8a | The sentence about missing sources only when the profile speaks of sources (UD51) | Done | `ec52e9c` |
 | 2026-12-17 | U8a | Run 9: with earlier replies, the block before the question follows a contradicting message 25.0 points less often than in the system message (limit 10). Run 3's questions showed the opposite. Likely cause: the block's rule names "the current message", which now holds the profile too. Three options for UV91 | Option 1 chosen (UD52) | `e56d15f` |
-| 2026-12-17 | U8a | Run 10's brief: one new wording for the block in a user message, in two steps with their rules fixed beforehand | Approved, `flatten_user` included | — |
+| 2026-12-17 | U8a | Run 10's brief: one new wording for the block in a user message, in two steps with their rules fixed beforehand | Approved, `flatten_user` included | `36a7530` |
+| 2026-12-17 | U8a | Run 10's tool part: the variants `question_below` and `question_below_no_sources`, and the rule `question_named` | Done | `b8cb12d` |
 
 ---
 
