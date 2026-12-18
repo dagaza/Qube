@@ -339,7 +339,7 @@ def build_prompt_blocks(
         )
         hint = (diagnostics_system_hint or "").strip()
         if hint:
-            add_suffix(TaggedPart("diagnostics.hint", hint))
+            add_suffix(TaggedPart("diagnostics.hint", f" {hint}"))
     elif explicit_remember_active:
         quoted = (explicit_remember_body or "").strip()
         persona = (
@@ -456,7 +456,7 @@ def build_prompt_blocks(
                 add_suffix(TaggedPart("route.help", HELP_ATTACHED_SYSTEM_SUFFIX))
                 hint = (help_canonical_hint or "").strip()
                 if hint:
-                    add_suffix(TaggedPart("route.help_canonical", hint))
+                    add_suffix(TaggedPart("route.help_canonical", f" {hint}"))
                 add_suffix(TaggedPart("route.cite_must", _RETRIEVAL_CITE_MUST))
                 add_suffix(TaggedPart("route.citation_discipline", CITATION_DISCIPLINE_SUFFIX))
                 add_suffix(TaggedPart("route.grounding", GROUNDED_ANSWER_SYSTEM_SUFFIX))
@@ -509,11 +509,11 @@ def build_prompt_blocks(
 
     salience = (topic_salience_hint or "").strip()
     if salience and not explicit_remember_active:
-        add_suffix(TaggedPart("salience", salience))
+        add_suffix(TaggedPart("salience", f" {salience}"))
 
     unreliable = (prior_turn_unreliable_hint or "").strip()
     if unreliable and not explicit_remember_active:
-        add_suffix(TaggedPart("prior_unreliable", unreliable))
+        add_suffix(TaggedPart("prior_unreliable", f" {unreliable}"))
 
     # The parts are the hint with its tags (``ReplyShapePolicy.hint_parts``) and replace it when given.
     shape_hint = (reply_shape_hint or "").strip()

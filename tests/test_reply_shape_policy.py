@@ -61,6 +61,36 @@ class TestReplyShapePolicy(unittest.TestCase):
         )
         self.assertEqual(policy.format_intent, "structured")
 
+    def test_expand_follow_up_after_a_lookup_is_structured(self) -> None:
+        """UV51 (U8d): a "brief" start would tell gpt-oss to answer in one concise reply."""
+        fu = FollowUpClassification(FollowUpKind.EXPAND, 0.7, ("expand",))
+        for route in ("NONE", "LLM", ""):
+            policy = resolve_reply_shape_policy(execution_route=route, user_query="What is humus in more detail?", follow_up=fu)
+            self.assertEqual((policy.chat_format_mode, policy.format_intent), ("structured", "structured"), route)
+            self.assertEqual(policy.instruction_conflicts, ("brief_vs_expand",))
+            self.assertEqual(policy.resolution_notes, ("upgraded_brief_to_structured_for_expand",))
+        without = resolve_reply_shape_policy(execution_route="NONE", user_query="What is humus in more detail?")
+        self.assertEqual(without.chat_format_mode, "brief")
+
+    def test_expand_follow_up_keeps_the_other_modes(self) -> None:
+        """UD56: only "brief" upgrades; unlike a compare follow-up, "mixed" stays."""
+        fu = FollowUpClassification(FollowUpKind.EXPAND, 0.7, ("expand",))
+        for route, query, mode in (("NONE", "Say more.", "mixed"), ("RAG", "What is humus in more detail?", "structured"), ("WEB", "Say more.", "structured")):
+            policy = resolve_reply_shape_policy(execution_route=route, user_query=query, follow_up=fu)
+            self.assertEqual((policy.chat_format_mode, policy.format_intent), (mode, "structured"), route)
+            self.assertEqual((policy.instruction_conflicts, policy.resolution_notes), ((), ()), route)
+        inactive = FollowUpClassification(FollowUpKind.EXPAND, 0.1, ("expand",))
+        self.assertFalse(inactive.active)
+        policy = resolve_reply_shape_policy(execution_route="NONE", user_query="What is humus in more detail?", follow_up=inactive)
+        self.assertEqual(policy.chat_format_mode, "brief")
+        for kind in set(FollowUpKind) - {FollowUpKind.EXPAND}:
+            other = FollowUpClassification(kind, 0.7, (kind.value,))
+            policy = resolve_reply_shape_policy(execution_route="NONE", user_query="What is humus?", follow_up=other)
+            self.assertNotIn("brief_vs_expand", policy.instruction_conflicts, kind)
+            self.assertNotIn("upgraded_brief_to_structured_for_expand", policy.resolution_notes, kind)
+            if kind in (FollowUpKind.ANAPHORIC, FollowUpKind.ELLIPSIS, FollowUpKind.TIPS_FOR_THIS):
+                self.assertEqual((policy.chat_format_mode, policy.resolution_notes), ("mixed", ("relaxed_brief_to_mixed_for_follow_up",)), kind)
+
     def test_structured_intent_includes_markdown_heading_guidance(self) -> None:
         policy = resolve_reply_shape_policy(
             execution_route="NONE",
