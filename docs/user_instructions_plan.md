@@ -24,7 +24,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-17.
+**Last reviewed:** 2026-12-18.
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -414,6 +414,8 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD51 | 2026-12-17 | **The sentence about missing sources appears only when the instructions speak of sources.** It narrows UD50. *Why:* with other profiles, replies follow a message that contradicts the profile 10 points less often (run 8), and the gain of run 6 was measured on profiles that ask for sources. A list of words decides, in English, German, French and Spanish. *Not known:* how many such profiles it misses; they get the block without the sentence |
 | UD52 | 2026-12-17 | **UV91: the block keeps its place before the question, and a new wording for the block in a user message is measured (run 10).** The sentence about the current message leaves the introduction, and a line after the user's text names the question below. *Why:* the place gains 29 points after earlier replies in another style (run 3), and the loss on the message (run 9) likely comes from a sentence that no longer fits the place. Moving the block back would give up the larger gain. *How:* a brief first, then run 10 in two steps, each on the owner's go (§6, U8a). *If it fails:* run 9's other options come back. No second wording is tried on the same questions |
 | UD53 | 2026-12-17 | **After run 10: gpt-oss keeps the block in the system message after earlier replies; every other model keeps it before the question.** UD52's wording is not adopted. *Why:* for gpt-oss-20b the place before the question gains 5 points on the profile, with an interval through zero, and costs 31 on a contradicting message. For the other three models it gains 25 to 42 points on the profile. *How:* a brief, then 18 replies on gpt-oss-20b for the sentence about missing sources in the system message after earlier replies, which was never asked, then the app change, each on the owner's go. *Cost:* shown on gpt-oss-20b only, so gpt-oss-120b is untested. On the other models UV91 stays a known limit: a contradicting message after earlier replies loses 6 to 13 points there |
+| UD54 | 2026-12-18 | **U8c's open points.** The stronger note shows at a context window of 2,048 tokens or less with more than 1,000 characters, the first note's length. Its wording stays a draft, which Phase 4's kick-off settles with the lint's notices after U3b. A short timed run on Qwen3.5-9B measures how long a long profile takes to read, before U8c's commit. *Why:* on turns with sources, earlier messages get 145 tokens or fewer from 1,000 characters on, about one short exchange; one threshold is simpler to explain; and the speed of a long profile had never been measured |
+| UD55 | 2026-12-18 | **The help says that long instructions delay every reply; the note and the limit stay as they are.** *Why:* on Qwen3.5-9B on the owner's laptop, a profile of 4,000 characters adds about 3.7 seconds before each reply (U8c's timed run). The delay comes at every window size, so it doesn't belong in the note about small windows, and profiles of 4,000 characters were followed about as well as 500 (UD38). U5 writes it |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -555,7 +557,7 @@ The tier tags live with the text they tag: in `core/prompt_blocks.py`, `core/rep
 - **Organisation text is not stored here.** It comes from managed configuration (U22).
 - **Ids** are random: `p-` plus 8 hex digits (`s-` for skills).
 - **Limits:**
-  - body at most 2,000 characters until U8 sets the cap from measurement (UD20, UQ1);
+  - body at most 4,000 characters, set from U7's length runs (UD20, UD38; since U8c);
   - name 1–60 characters, unique without regard to case;
   - at most 50 profiles.
 - **Normalisation on save:**
@@ -743,10 +745,13 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 - **Traces.** Both budget traces gain an `instructions_chars` field.
 - **Cost.**
   - At 2,000 characters the block is about 2,330 characters with its header, or 440–590 tokens (UV12).
+  - At 4,000 characters, the limit since U8c, it is about 1,040 tokens on Qwen3.5-9B, and takes about 3.7 seconds to read on the owner's laptop, before every reply (U8c's timed run).
   - That is about 1.5% of the default 32,000-token window (UV34).
   - On a 4,096-token window it is room taken from retrieval and history, never from the answer reserve.
-- **The Settings note.**
-  - The editor shows one when the loaded model's context window is at most 4,096 tokens and the body is longer than 1,000 characters: "Long instructions leave less room for your documents and chat history with this model."
+- **The Settings notes** (UD45, UD54). `window_note` in `core/user_instructions/window_note.py` decides, since U8c:
+  - at a context window of 4,096 tokens or less, with a body longer than 1,000 characters: "Long instructions leave less room for your documents and chat history with this model."
+  - at 2,048 tokens or less, with the same length, a stronger note in its place. Its wording is a draft until Phase 4's kick-off, after U3b has decided what gives way;
+  - the window is the one the budget uses; with an unknown window there is no note.
   - The thresholds and wording are the owner's decision (UQ1).
 - **User skills** (Phase 5) get their own budget term, sized from the skills actually asked for on the turn (UD13).
 
@@ -797,7 +802,7 @@ A new card in **Settings → AI & Models**, above "Chat style & Reasoning skills
 
 - **Active profile:** a `SelectorButton` with "None (Qube's defaults)" and the profile names. Choosing a profile makes it active and loads it into the editor (UQ14).
 - **Editor:** a `QPlainTextEdit` showing the active profile's body, with a placeholder of short made-up examples.
-- **Character counter:** "1,234 / 2,000" (the cap from UD20). Typing past the cap is blocked, with the counter showing why.
+- **Character counter:** "1,234 / 4,000" (the limit from UD38). Typing past the cap is blocked, with the counter showing why.
 - **What the instructions control:**
   - Read-only chips under the editor, from the detector's set (UD41), for example "Your instructions set: length · formatting" (wording UQ15).
   - With nothing detected, no chips.
@@ -811,7 +816,7 @@ A new card in **Settings → AI & Models**, above "Chat style & Reasoning skills
   - Duplicate;
   - Delete, with a `PrestigeDialog` confirmation.
 - **"None"** disables the editor and keeps every profile.
-- **The small-window note** from §5.7.
+- **The small-window notes** from §5.7.
 
 **Tooltip**, in plain words, covers:
 - what instructions do;
@@ -835,6 +840,7 @@ U5 is written after U8, so it describes the measured behaviour.
   - precedence in plain words: Qube's source rules, then your current message, then your instructions, then Qube's defaults;
   - what the "set" chips mean;
   - the size note;
+  - that long instructions make every reply start a little later, more so on a computer without a fast graphics card (UD55);
   - privacy (§5.10);
   - what to expect from small models (from U7's results).
 - **An FAQ:** "Instructions, skills, memory and preferences: which to use when".
@@ -2429,6 +2435,19 @@ The entries below are starting points for the briefs.
       - 10 of 10 faults put in on purpose are caught (`u8a/mutation_stays_in_system.py`);
       - the full suite: 9,254 tests, 465 of them new (the core tests above, on 93 turns), the same 4 known failures and the known abort at exit.
     - **Commit:** `2deffa1`.
+  - **U8a is done (2026-12-18).**
+    - **Adopted, and built in the app:**
+      - today's wording (UD47);
+      - after earlier replies, the block goes just before the question (UD48). gpt-oss on the native engine is the exception: there it stays in the system message (UD53);
+      - on a first message, the block stays in the system message (UD49);
+      - on a turn without sources, profiles that speak of sources get the sentence about missing sources (UD50, UD51).
+
+      Nothing reaches a prompt until U3a passes the profile.
+    - **Dropped:** W1, W2 and `placement_b` (UD47), the reminder (run 2), `block_always` (UD49) and `question_below` (UD53). They stay in the tool. Run 10's step 2 wasn't run, because its wording wasn't adopted.
+    - **Left open:**
+      - *UV91:* after earlier replies, a message that contradicts the profile loses 6 to 13 points on models other than gpt-oss. It is a known limit, and part of the gap the owner weighs at the ship bar before Phase 4 (§12.10).
+      - *The ship bar:* no model of 7B or more passes yet. With the adopted block, Qube's rules are kept 5.3 points less often than without a profile, against 4.1 with Phase 1's block. The owner accepted that cost (UD48).
+      - *Untested:* gpt-oss-120b, and gpt-oss on an external connection (UD53).
 - **U8b. The detector** (S).
   - **Brief (2026-12-16), approved by the owner the same day**
     - **Goal:** a pure function in the app that says which of the three dimensions a text governs.
@@ -2459,6 +2478,94 @@ The entries below are starting points for the briefs.
     - **29 deliberate mistakes are each caught.** The first run missed five, so four sentences and one check were added to the tests.
     - U14 is unchanged. The full suite gives U7d's result on all 7,656 tests it held, with the same 4 known failures. 123 tests are new: this stage's 109, and 14 for checks that U7c fixed.
     - **Scratch evidence:** `../qube-scratch/instructions/u8b/`, and `2026-12-16_u8b.xml` beside it.
+- **U8c. The limits and the small-window note** (S).
+  - **Brief (2026-12-18), approved by the owner the same day, with the three recommendations of its last item (UD54)**
+    - **Goal:** profiles can hold 4,000 characters, and Qube has one tested rule for when the settings page warns that a long profile crowds a small context window.
+    - **Change and why:** it implements UD38 and UD45, and so finishes UQ1. It covers the user's side of UV84; U3b decides what gives way in the budget.
+      - `MAX_BODY_CHARS` goes from 2,000 to 4,000. The name limit (60) and the number of profiles (50) are already UD45's.
+      - A new pure function says which note, if any, the settings page shows: `window_note(context_tokens, body_chars) -> LintNotice | None`.
+        - *The note* (UD45; its wording was agreed with UQ1): a context window of 4,096 tokens or less, and more than 1,000 characters. "Long instructions leave less room for your documents and chat history with this model."
+        - *The stronger note* (UD45, UD54): a context window of 2,048 tokens or less, with the same length. It replaces the first, so the page shows one note at most. Its wording is a draft until Phase 4's kick-off.
+        - No note when the window isn't known (`None` or 0).
+      - *Why a function in core now, and not in U4b:* the thresholds are a behaviour default, so they belong in one tested place, as the lint's notices do. U4b only shows what the function returns. It reuses `LintNotice`, so U4b shows every notice under the editor the same way.
+      - *Why these thresholds:* measured with this branch's budget code (`core/retrieval_budget.py`, the same as `main` at `f9de0a0`), counting the block's frame as 330 characters:
+
+        | Context | Profile, in characters | Tokens for earlier messages | on a turn with sources |
+        |---|---|---|---|
+        | 2,048 | none to 500 | 768 | 256 |
+        | 2,048 | 1,000 | 768 | 145 |
+        | 2,048 | 1,250 | 768 | 83 |
+        | 2,048 | 1,500 | 758 | 20 |
+        | 2,048 | 1,750 to 4,000 | 696 down to 133 | 0 |
+        | 3,072 | 1,000 to 4,000 | 768 | 322 down to 256 |
+        | 4,096 | none | 1,744 | 872 |
+        | 4,096 | 1,000 | 1,411 | 706 |
+        | 4,096 | 4,000 | 768 | 331 |
+
+        At 2,048 tokens the sources keep their floor of 1,000 characters, so the earlier messages give way first.
+    - **Touches:**
+      - `core/user_instructions/types.py:7`: `MAX_BODY_CHARS = 4000`. The store reads it in `_checked_body` (`store.py:228`), which doesn't change;
+      - new `core/user_instructions/window_note.py`: the function, with its three thresholds as named constants. Pure: no Qt, no settings, no model;
+      - `tests/test_eval_instructions_checks.py:415`: the filler test compares with the longest length run (4,000, from `LENGTHS`) instead of `2 * MAX_BODY_CHARS`. Both are 4,000 today. The test checks the filler for the length runs (UD20), not the limit; unchanged, it would ask for 8,000 characters of filler;
+      - new `tests/test_user_instructions_window_note.py`;
+      - one new test in `tests/test_user_instructions_store.py` that pins the three limits (4,000, 60 and 50), so that a change is never silent;
+      - this plan: the interface map (§12.3) gets `window_note`, and §5.2, §5.7, §5.11 and §12.2 get the new limit and the second note.
+    - **Leaves alone:**
+      - every prompt: nothing passes a profile until U3a, so U14's golden files don't change;
+      - the budget code: U3b adds `instructions_chars`, and decides what gives way at 2,048 tokens (UD45);
+      - the UI: U4a shows the counter at 4,000, and U4b shows the note;
+      - the detector, the lint and the evaluation tool's code;
+      - the store's rules: text over the limit is kept on load and never cut; only saving checks it.
+    - **Depends on / unblocks:** UD38, UD45 / U3b (the budget for 4,000 characters), U4a (the counter), U4b (the note). U4b passes the window the budget uses: the loaded window on the native engine, else the setting (`LLMWorker._active_context_window`, `workers/llm_worker.py:1092`).
+    - **Assumptions, checked on 2026-12-18** (`../qube-scratch/instructions/u8c/`):
+      - in the app, only the store reads the limit. Five test files read it, and only the filler test breaks at 4,000;
+      - the detector and the lint stay fast on 4,000 characters of repeated text, the tests' worst inputs: 16.7 ms and 4.7 ms at worst (6.3 and 2.3 at 2,000), against the tests' limit of 250 ms. Rendering the block takes 0.05 ms;
+      - the filler of the length runs has 4,087 characters, enough for the 4,000 run. The fixture's longest text has 1,322 characters, so its check against the limit changes nothing.
+    - **Risks:**
+      - *Speed.* A profile of 4,000 characters is about 1,000 tokens. After earlier replies, the model reads it again on every turn (UD48 accepted that). The saved runs can't separate reading the prompt from writing the answer, because the answers grew too, so the cost per turn isn't known. It is the third open point below.
+      - *Small windows.* On 2,048 tokens, a long profile leaves almost no room for earlier messages on turns with sources (UV84). The note tells the user, and U3b decides the budget.
+      - *Going back to an older build* with the 2,000 limit: a longer profile loads whole, and only saving it asks for a shorter text. No released Qube shows profiles before Phase 4, so no user meets this.
+      - *No profile, the layouts, gpt-oss, hard rules, `@` skills, deep research and voice:* not touched, because nothing passes a profile yet. U14 proves it.
+    - **Tests:**
+      - the note at each edge: windows of 2,048, 2,049, 4,096 and 4,097 tokens, with 1,000 and 1,001 characters. No note without a known window, or with a short profile. The stronger note replaces the first. Each code and message;
+      - the three limits pinned. The store's tests read the constant, so they now run at 4,000;
+      - the detector's and the lint's speed tests, which now run on 4,000 characters;
+      - deliberate mistakes are each caught: each threshold off by one, `<` for `<=`, and the two notes swapped.
+    - **Acceptance:**
+      - the new tests pass, and U14 is unchanged;
+      - the full suite gives the last run's result (9,254 tests, the same 4 known failures and the known abort at exit), plus the new tests;
+      - every deliberate mistake is caught;
+      - the §12.2 scan of the staged diff is clean.
+    - **Changelog:** nothing, because users see no change yet.
+    - **Rollback:** revert the commit. Profiles saved in the meantime with more than 2,000 characters stay whole on load.
+    - **Size:** S.
+    - **Settled by the owner (UD54), with the recommendation each time:**
+      1. *The stronger note's length threshold.* (a, recommended) The first note's, more than 1,000 characters: on turns with sources, earlier messages then get 145 tokens or fewer, about one short exchange. (b) More than 1,500 characters, where they get almost nothing (20 tokens).
+      2. *The stronger note's wording.* A draft, which Phase 4's kick-off settles with the lint's notices, after U3b has decided what gives way: "This model's context window is very small. Instructions this long leave little or no room for earlier messages, especially when Qube answers from your documents or the web."
+      3. *Speed.* (a, recommended) One short timed run before the commit, on the owner's go: Qwen3.5-9B, profiles of 0, 2,000 and 4,000 characters, on a first message and on a follow-up. The time to read the prompt comes from llama.cpp's own timings. About 10 minutes with loading. The As built note reports it, and the owner decides whether the note or the limit should mention speed. (b) No run. U3c's telemetry shows the cost once the worker passes profiles.
+  - **As built (2026-12-18).**
+    - **The limit:** `MAX_BODY_CHARS = 4000` in `core/user_instructions/types.py` (UD38). The name limit (60) and the number of profiles (50) were already UD45's.
+    - **The note:** new `core/user_instructions/window_note.py`. `window_note(context_tokens, body_chars)` returns one `LintNotice` or `None`, with the codes `small_window` and `very_small_window`. Its thresholds are the constants `SMALL_WINDOW_TOKENS`, `VERY_SMALL_WINDOW_TOKENS` and `LONG_BODY_CHARS`. Nothing calls it until U4b.
+    - **Changed test:** `test_the_filler_fills_a_long_profile_and_asks_for_nothing_the_checks_count` (`tests/test_eval_instructions_checks.py`) compares the filler with the longest length run instead of twice the limit. It also checks that this run equals the limit (UD38). Both numbers are 4,000.
+    - **New tests:** `tests/test_user_instructions_window_note.py` (23), and `test_the_limits_are_the_agreed_ones` in `tests/test_user_instructions_store.py`. The store's, the detector's and the lint's tests that read the limit now run at 4,000 characters.
+    - **Proof:**
+      - 19 of 19 deliberate mistakes are caught (`u8c/2026-12-18_mutation.py`);
+      - U14 is unchanged, and no prompt changes, because nothing passes a profile yet;
+      - the full suite: 9,277 tests, 24 of them new, the same 4 known failures (2 in `test_linux_ggml_release_verify`, 2 in `test_type_to_search`) and the known abort at exit (`2026-12-18_u8c.xml`). The packaging smoke test is left out by `-m "not packaging"`; it only skips on this machine.
+    - **The timed run (UD54), 2026-12-18:** Qwen3.5-9B (Q6_K, every layer on the GPU, a context of 8,192), through the app's engine and the tool's prompts. llama.cpp's own counters give the time to read the prompt. Median of 3 questions each:
+
+      | | No profile | 2,000 characters | 4,000 characters |
+      |---|---|---|---|
+      | First message: tokens, time to read | 176, 0.84 s | 719, 2.67 s (+1.83 s) | 1,215, 4.50 s (+3.66 s) |
+      | Follow-up: tokens, time to read | 562, 2.13 s | 1,103, 4.12 s (+1.99 s) | 1,599, 5.85 s (+3.72 s) |
+
+      - *So:* a profile of 4,000 characters is about 1,040 tokens on this model, and adds about 3.7 seconds before every reply on this machine, at about 270 tokens a second. A faster GPU reads it in less, and a machine without one in much more.
+      - *On follow-ups the cache kept nothing of the turn before,* with a profile or without: every prompt was read in full. That may be this model's mix of layers, which wasn't checked. In this run the turn before ended after one token, so it doesn't show whether a real chat keeps it. Where a chat keeps it, a reply without a profile reads only the new message, but one with a profile reads the block again, because the block sits before the question (UD48).
+      - *Checked first:* the rebuilt prompt of a real turn equals the one the engine sent. A real turn has one more line before the reply ("Write only the user-facing response."), which the run adds too.
+      - *Three attempts measured nothing,* and none of them is counted: the first reused one prompt for every question, the second found no record of the prompt sent, and the third stopped at the check above. In all, the four loads took under 10 minutes.
+      - *Scratch:* `u8c/2026-12-18_speed_run.py`, `.jsonl`, `.txt` and `.log`; the attempts' files are marked as such.
+      - *Agreed by the owner (UD55):* the help says that long instructions delay every reply (U5); the note and the limit stay as they are.
+    - **Commit:** `e973dd2`.
 
 ### Phase 3 — Worker, budget, telemetry and deep research (U3, U6)
 
@@ -2516,7 +2623,7 @@ The entries below are starting points for the briefs.
     - the corrupt-file notice.
   - *Tests:* UI tests with the `_qube_app` fixture: select, edit, save, the cap, the delete confirmation, "None", the corrupt-file notice, and nothing lost on close.
 - **U4b. Feedback** (S).
-  - *Contents:* the chips from `governed_dimensions`, the lint notices, and the small-window note (§5.7).
+  - *Contents:* the chips from `governed_dimensions`, the lint notices, and the small-window note from `window_note` (§5.7).
   - *Tests:* the chips and notices update after typing pauses, and never block saving.
 - **U4c. Tour, controls help and accessibility** (S).
   - *Touches:* `ui/onboarding/tours/settings/ai_models.py`, `scripts/generate_help_reference.py`, labels and tab order.
@@ -2807,7 +2914,7 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 
 | ID | Question | Proposal | When |
 |---|---|---|---|
-| UQ1 | Limits: body cap, name length, profile count; the small-window note's thresholds and wording | Cap from U7 (UD20), 2,000 until then; 60; 50; window ≤ 4,096 tokens and body > 1,000 characters **Settled 2026-12-16 (UD38, UD45):** 4,000; 60; 50; the note as proposed, and a stronger one at 2,048 tokens | U8 |
+| UQ1 | Limits: body cap, name length, profile count; the small-window note's thresholds and wording | Cap from U7 (UD20), 2,000 until then; 60; 50; window ≤ 4,096 tokens and body > 1,000 characters **Settled 2026-12-16 (UD38, UD45):** 4,000; 60; 50; the note as proposed, and a stronger one at 2,048 tokens. The stronger note's length threshold: UD54 | U8 |
 | UQ2 | The name shown in the UI | "Custom instructions", with "profiles" | Phase 4 kick-off |
 | UQ3 | First-run content: no profile, an empty "Default", or example templates under "New" | No profile; "New" offers blank or one of three made-up examples | Phase 4 kick-off |
 | UQ4 | Ship the Personalization display-name field with this plan? Its tier is the owner's decision | Owner's call | Phase 4 kick-off |
@@ -2873,12 +2980,12 @@ These hold in every session.
 - **Every behaviour default is the owner's decision.**
   - The decisions in §4.1 are settled. The proposals in §4.2 are confirmed at the kick-off review of the phase that needs them.
   - Any new default, or any change to one, goes to the owner. That includes the starting values this plan says to tune:
-    - the body cap (2,000 characters until UD20);
+    - the body cap (4,000 characters, UD38);
     - the user-skill cap (4,000 characters until measured);
     - how Qube finds the governed dimensions (UD31);
     - the block's wording and placement;
     - §7.3's decision thresholds;
-    - the small-window note;
+    - the small-window notes (UD45, UD54);
     - skill chips staying after send.
   - Present measured options with a recommendation, and record the answer as a UD row.
 - **Optimise for every user, not the test bed.**
@@ -2946,6 +3053,7 @@ Write the result into §6 (the stage list) and this section (the interface map),
    | `InstructionProfile(id, name, body, created_at, updated_at)`, `ActiveInstructions(profile_id, body)`, and the store API (§5.2) | U1 | U2a, U3a, U4a, U10a |
    | `governed_dimensions(body) -> frozenset[Dimension]` in `core/user_instructions/governs.py` (UD41) | U8b | U3a, U4b, U11 |
    | `LintNotice(code, message)`, `lint(body) -> tuple[LintNotice, ...]` (no `LintContext`: UV61) | U17b | U4b, U11 |
+   | `window_note(context_tokens, body_chars)` in `core/user_instructions/window_note.py`, returning one `LintNotice` or `None` (UD45, UD54) | U8c | U4b |
    | `InstructionLayer(kind, body, source_id)`, where `kind` is organisation, user, folder or chat; `render_instructions_text(layers) -> str`, without a frame, and empty when no layer has text; `frame_for_system(text)` and `frame_for_user_message(text)` (UD29) | U2a | U3a, U6, U13, U22 |
    | `split_governed(parts, governed) -> (kept, dropped)` in `core/prompt_tiers.py` | U2b | U3c |
    | `build_prompt_blocks(user_instructions="", governed_dimensions=frozenset())`; `PromptBlocks.user_instructions` and `.dropped_soft`; `ReplyShapePolicy.governed_dimensions` | U2a, U2b | U3a, U3c, U7b |
@@ -3232,21 +3340,18 @@ Before you stop, even in the middle of a stage:
 
 ### 12.13 Resume point
 
-- **State (2026-12-17):**
+- **State (2026-12-18):**
   - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). Nothing in the app passes instructions to the prompts yet.
   - Branch `feat/user-instructions-phase2`, with `main` at `f9de0a0` merged in (#122 and #123). Its PR is #124, a draft until the phase is done.
   - U7 is done: the evaluation tool, its questions, and all runs of U7c with the report (§6, U7c; UD36–UD46).
   - U8b is done: the detector and its tests are in the repo, and nothing calls it yet.
-  - **U8a is in progress** (§6, U8a):
-    - *Adopted and built:* today's wording stays (UD47). After earlier replies the block goes just before the question (UD48), and on a first message it stays in the system message (UD49). On a turn without sources, the block says so if the profile speaks of sources (UD51).
-    - *Open:* UV91, the profile often wins over a current message that contradicts it. Run 9 (2026-12-17) shows that the block's new place adds to that after earlier replies (−25.0 points against the system message; limit 10), so it stopped for the owner. The owner chose a new wording for the block in a user message (UD52). Run 10's step 1 failed its rule: the wording changes almost nothing, and the place is the cause, mostly on gpt-oss-20b. The owner chose UD53: gpt-oss keeps the block in the system message after earlier replies, and every other model keeps it before the question. Run 11 shows the sentence about missing sources works there (+33.3 points), and the app builds it (`instructions_stay_in_system`).
-    - *The ship bar:* no model of 7B or more passes yet, because Qube's rules are kept less often with a profile.
+  - U8a is done (§6, U8a, "U8a is done"). The block's place and the sentence about missing sources are built in the app (UD47–UD51, UD53), and take effect once U3a passes the profile. UV91 and the ship bar stay open for the owner before Phase 4.
+  - U8c is done (§6, U8c): profiles of up to 4,000 characters, and `window_note` for the settings page. Nothing calls the note until U4b.
 - **Next:**
-  1. UD53 is built in the app (`instructions_stay_in_system`). It takes effect once U3a passes the profile. Then U8c (brief first), U8d, and UV87 and UV88 on branches of their own, each on the owner's go.
-  2. U8c, the limits and the small-window note (UD38, UD45), with a brief first. Then U8d.
-  3. UV87 and UV88 on branches of their own.
+  1. U8d, the two faults in today's prompts (UV45, UV51), with a brief first.
+  2. UV87 and UV88 on branches of their own.
 - **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
-- **Next free IDs:** U23, UD54, UV92, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD56, UV92, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3309,6 +3414,9 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-17 | U8a | UD53's tool part: the variant `system_no_sources` and the rule `stays_in_system` | Done | `49d851e` |
 | 2026-12-17 | U8a | Run 11: on gpt-oss-20b the block in the system message after earlier replies, with the sentence, names no source from memory in 17 of 18 replies against 11 of 18 today (+33.3 points). Passes | Done | `764fb91` |
 | 2026-12-17 | U8a | UD53's app part: `instructions_stay_in_system`, set by the worker for gpt-oss on the native engine | Done | `2deffa1` |
+| 2026-12-18 | U8a | Closed: what is adopted, what was dropped, and what stays open (UV91, the ship bar) | Done | — |
+| 2026-12-18 | U8c | Brief written: the limit of 4,000 characters, and one tested rule for the two small-window notes | Approved; UD54 agreed | — |
+| 2026-12-18 | U8c | The limit of 4,000 characters, and `window_note`. The timed run: a profile of 4,000 characters adds about 3.7 seconds before each reply on Qwen3.5-9B on the owner's laptop | Done | `e973dd2` |
 
 ---
 
