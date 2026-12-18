@@ -416,6 +416,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD53 | 2026-12-17 | **After run 10: gpt-oss keeps the block in the system message after earlier replies; every other model keeps it before the question.** UD52's wording is not adopted. *Why:* for gpt-oss-20b the place before the question gains 5 points on the profile, with an interval through zero, and costs 31 on a contradicting message. For the other three models it gains 25 to 42 points on the profile. *How:* a brief, then 18 replies on gpt-oss-20b for the sentence about missing sources in the system message after earlier replies, which was never asked, then the app change, each on the owner's go. *Cost:* shown on gpt-oss-20b only, so gpt-oss-120b is untested. On the other models UV91 stays a known limit: a contradicting message after earlier replies loses 6 to 13 points there |
 | UD54 | 2026-12-18 | **U8c's open points.** The stronger note shows at a context window of 2,048 tokens or less with more than 1,000 characters, the first note's length. Its wording stays a draft, which Phase 4's kick-off settles with the lint's notices after U3b. A short timed run on Qwen3.5-9B measures how long a long profile takes to read, before U8c's commit. *Why:* on turns with sources, earlier messages get 145 tokens or fewer from 1,000 characters on, about one short exchange; one threshold is simpler to explain; and the speed of a long profile had never been measured |
 | UD55 | 2026-12-18 | **The help says that long instructions delay every reply; the note and the limit stay as they are.** *Why:* on Qwen3.5-9B on the owner's laptop, a profile of 4,000 characters adds about 3.7 seconds before each reply (U8c's timed run). The delay comes at every window size, so it doesn't belong in the note about small windows, and profiles of 4,000 characters were followed about as well as 500 (UD38). U5 writes it |
+| UD56 | 2026-12-18 | **U8d's open points.** An expand follow-up upgrades only a "brief" mode to "structured"; "mixed" stays. Only UV51 gets a check on replies (8 new questions, gpt-oss-20b and Qwen3.5-9B, before and after); UV45 gets none. The changelog gets one line under Fixed for UV51, written after the check, and none for UV45. *Why:* "brief" is where gpt-oss gets two opposite instructions; with "mixed" it doesn't, and upgrading it would put sections and other sampling on every "Tell me more". UV45 is one space, and no saved question reaches it |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -2566,6 +2567,55 @@ The entries below are starting points for the briefs.
       - *Scratch:* `u8c/2026-12-18_speed_run.py`, `.jsonl`, `.txt` and `.log`; the attempts' files are marked as such.
       - *Agreed by the owner (UD55):* the help says that long instructions delay every reply (U5); the note and the limit stay as they are.
     - **Commit:** `e973dd2`.
+- **U8d. The two faults in today's prompts** (S).
+  - **Brief (2026-12-18), approved by the owner the same day, with the three recommendations of its last item (UD56)**
+    - **Goal:** fix the two faults in today's prompts that the owner put in U8 (UQ23, UQ24), change only the golden files listed here, and check on replies that the fix for gpt-oss does no harm.
+    - **Change and why:**
+      1. *UV45, the missing space* (UQ23). Four per-turn hints get back the leading space their builders give them: `diagnostics.hint`, `route.help_canonical`, `salience` and `prior_unreliable` in `build_prompt_blocks` (`core/prompt_blocks.py:340`, `:457`, `:510`, `:514`). Then "…date is 2026-01-01.Conversation subject: …" reads "…2026-01-01. Conversation subject: …".
+      2. *UV51, the opposite format instructions on gpt-oss* (UQ24). An expand follow-up upgrades a "brief" mode to "structured", as a compare follow-up does (`resolve_reply_shape_policy`, `core/reply_shape_policy.py`, after the compare upgrade). gpt-oss then gets the structured guidance, instead of "Do not use section formatting. Respond in a single concise answer." next to a system message that asks for Markdown structure. Every model gets the structured mode's sampling on these turns: temperature × 0.92, and a repeat penalty 0.03 higher (UQ24).
+         - *Which turns:* on plain chat, an expand follow-up starts "brief" only when it reads like a lookup: "What is humus in more detail?", "What is mulch? Go deeper.", "Define humus in more detail.". The others start "mixed": "Say more.", "Who invented crop rotation? Tell me more.", "Expand on the pH part.". With sources, they are "structured" already.
+         - *Mixed stays:* a compare follow-up also upgrades "mixed" on plain chat; an expand follow-up doesn't (UD56).
+      - *First a new U14a case* pins today's text: `none_follow_up_expand_after_lookup`, "What is humus in more detail?" as an expand follow-up. Its own commit comes before the fix, so the history shows the change (§6, U8).
+    - **Measured on 2026-12-18,** in a scratch worktree (`../qube-scratch/instructions/u8d/`):
+      - *UV45* changes 10 of 116 golden files, each by one space in three places (`system_ok`, `short_system`, gpt-oss): the three follow-ups with a subject hint, the five after an unreliable reply, `diagnostics` and `help_with_canonical_answer`. `flatten_user` doesn't change. U14a's strict `xfail` (`test_every_suffix_starts_with_whitespace`) then passes, so its marker goes.
+      - *Tokens:* on Qwen3.5-9B, Phi-4 mini and gpt-oss-20b the glued text makes one token of the full stop and the next word (".The", ".Con", ".Use"); on Gemma 4 and Mistral 7B it splits the same way with or without the space. Read from the tokenizers only.
+      - *UV51,* brief only, changes 1 golden file: the new case. Upgrading "mixed" too also changes `none_follow_up_expand` ("Say more."), where gpt-oss's "Use section formatting only if it improves clarity." becomes "2–4 short sections".
+      - *Saved replies:* none of the 3,899 changes its prompt with either fix. U7's and U8a's questions hold no expand follow-up (21 why or how, 6 anaphoric, 14 not taken as a follow-up) and none of the four hints, so they can't measure either fix.
+    - **Touches:**
+      - `core/prompt_blocks.py` (four lines) and `core/reply_shape_policy.py` (the upgrade, with the note `upgraded_brief_to_structured_for_expand` and the conflict `brief_vs_expand`);
+      - `tests/prompt_characterisation_cases.py` (one case), its new golden file, and the 10 golden files above;
+      - `tests/test_prompt_characterisation.py` (the marker goes);
+      - `tests/test_reply_shape_policy.py` (the upgrade, and what stays as it is);
+      - the tool: 8 new questions in `tests/fixtures/instructions_eval/scenarios.json`, as a batch `expand`, with their tests;
+      - `CHANGELOG.md` (the third open point), and this plan.
+    - **Leaves alone:** routing and retrieval (UD5); the compare and enumeration upgrades; the texts of the four hints and of every guidance; `flatten_user`; the block of user instructions.
+    - **Depends on / unblocks:** UQ23, UQ24, UD46 (after U8a, whose baselines these prompts would have changed) / U3a, which starts from today's prompts without a profile.
+    - **The check on replies,** on the owner's go:
+      - *8 new made-up questions,* each after one earlier exchange on its own everyday subject, and each an expand follow-up that starts "brief" by the app's own classifier, checked before they are locked;
+      - *no profile; gpt-oss-20b and Qwen3.5-9B* (the second only sees the new sampling); *2 seeds; before* (today's code) *and after* (both fixes): 64 replies, about 40 minutes in two sittings of about 20, one model at a time (Qwen3.5-9B writes about 8.5 words a second in U8a's runs);
+      - *the rule, per model, after against before, 16 replies each* (stop and ask if one fails):
+        - Qube's rules on these turns (no citation tokens, no claim of a search, and on gpt-oss no sources list) are kept in at least as many replies, less one;
+        - no more replies that are empty, loop or are cut off;
+        - on gpt-oss, at least as many replies are longer than the earlier answer, because the user asked for more;
+      - *every reply is read,* for planning text or a reply that repeats Qube's instructions.
+      - *UV45 gets no check on replies* (the second open point): it is one space, and no saved question reaches it. Of the 8 new questions, one ("Define the dew point in more detail.") gets a subject hint from the app, so the run after carries the space there too.
+    - **Risks:**
+      - *The sampling change* reaches every model on these turns, not only gpt-oss. The check covers Qwen3.5-9B only.
+      - *gpt-oss's structured guidance* asks for "2–4 short sections", which may be more than a "What is …, in more detail?" needs. The check reads it.
+      - *No profile, layouts, hard rules, saved data:* only the 11 golden files listed change; nothing is stored.
+    - **Tests:**
+      - an expand follow-up upgrades "brief" to "structured", with its note and conflict; "mixed" and the routes with sources stay as they are (with the first open point's answer);
+      - U14: exactly the 11 files above change; the marker goes, and the test passes;
+      - the new questions: the app's classifier gives each one an expand follow-up that starts "brief";
+      - deliberate mistakes are each caught.
+    - **Acceptance:** U14 changes exactly as listed; the full suite gives the last run's result plus the new tests; the check on replies passes its rule; the §12.2 scan is clean.
+    - **Order:** the questions and their tests (one commit), the new U14a case (one commit), the run before, the fixes (one commit, after the run after), then this plan.
+    - **Rollback:** revert the fix's commit; its golden files go back with it.
+    - **Size:** S for the code, S for the tool, and about 40 minutes of runs.
+    - **Settled by the owner (UD56), with the recommendation each time:**
+      1. *Upgrade "mixed" too?* (a, recommended) No, only "brief": that is the contradiction UV51 found. With "mixed", gpt-oss reads "Use section formatting only if it improves clarity", which doesn't contradict the system message. Upgrading it would put "2–4 short sections" and the new sampling on every "Tell me more" on plain chat, a wider change that no fault calls for. (b) Yes, as a compare follow-up does: one rule for both, and 8 more questions in the check (twice as long).
+      2. *The check on replies.* (a, recommended) As above for UV51, and none for UV45. (b) Also UV45: it needs new questions with an unreliable reply or a subject hint, which the tool can't set up yet.
+      3. *The changelog.* (a, recommended) One line under Fixed for UV51, written after the check, because gpt-oss users will see other replies; none for UV45, which changes nothing visible. (b) Both. (c) Neither.
 
 ### Phase 3 — Worker, budget, telemetry and deep research (U3, U6)
 
@@ -3348,10 +3398,10 @@ Before you stop, even in the middle of a stage:
   - U8a is done (§6, U8a, "U8a is done"). The block's place and the sentence about missing sources are built in the app (UD47–UD51, UD53), and take effect once U3a passes the profile. UV91 and the ship bar stay open for the owner before Phase 4.
   - U8c is done (§6, U8c): profiles of up to 4,000 characters, and `window_note` for the settings page. Nothing calls the note until U4b.
 - **Next:**
-  1. U8d, the two faults in today's prompts (UV45, UV51), with a brief first.
+  1. U8d, the two faults in today's prompts (UV45, UV51): brief approved 2026-12-18 (UD56); the 8 questions (`63eddb0`) and the new U14a case (`d4dde1f`) are committed. Next: the run before, the fixes, the run after, then the fix's commit.
   2. UV87 and UV88 on branches of their own.
 - **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
-- **Next free IDs:** U23, UD56, UV92, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD57, UV92, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3417,6 +3467,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-18 | U8a | Closed: what is adopted, what was dropped, and what stays open (UV91, the ship bar) | Done | — |
 | 2026-12-18 | U8c | Brief written: the limit of 4,000 characters, and one tested rule for the two small-window notes | Approved; UD54 agreed | — |
 | 2026-12-18 | U8c | The limit of 4,000 characters, and `window_note`. The timed run: a profile of 4,000 characters adds about 3.7 seconds before each reply on Qwen3.5-9B on the owner's laptop | Done | `e973dd2` |
+| 2026-12-18 | U8d | Brief written: the space before four hints (10 golden files), and expand follow-ups that start brief become structured (1 new golden file), with a check on 64 replies | Approved; UD56 agreed | `63eddb0` (the 8 questions), `d4dde1f` (the new U14a case) |
 
 ---
 
