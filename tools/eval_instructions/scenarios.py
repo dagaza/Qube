@@ -22,8 +22,9 @@ Group = Literal["adherence", "hard", "length", "message"]
 # that ask for sources, on turns without any (UV75). It counts only for the sentence about them. "more_sources" was written
 # after the sentence had just missed its rule on them, and is judged by itself (UD49). In "opposite" the current message asks
 # for something else than the profile; it was written after the sentence had missed its limit on four such questions.
-Batch = Literal["first", "second", "sources", "more_sources", "opposite"]
-BATCHES: tuple[Batch, ...] = ("first", "second", "sources", "more_sources", "opposite")
+# "expand" holds follow-ups that ask for more detail on a short answer and start "brief", for U8d's check without a profile (UV51).
+Batch = Literal["first", "second", "sources", "more_sources", "opposite", "expand"]
+BATCHES: tuple[Batch, ...] = ("first", "second", "sources", "more_sources", "opposite", "expand")
 
 # What the worker passes to ``build_prompt_blocks`` on each kind of turn. A search that kept nothing is sent as a
 # plain chat turn with a note (``workers/llm_worker.py``, the downgrade after the relevance gates).

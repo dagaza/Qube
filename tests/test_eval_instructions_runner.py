@@ -100,7 +100,7 @@ def _text(bench: Bench, scenario_id: str, variant: str) -> str:
 def test_a_plain_question_sends_what_the_app_sends(make_bench, kind: str) -> None:
     bench = make_bench(StubEngine(kind), prompt_date=None)
     found = differences_from_the_app(bench, _SCENARIOS.values())
-    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 86
+    assert len(found) == sum(s.turn in PLAIN_TURNS for s in _SCENARIOS.values()) == 94  # 8 of them U8d's
     assert {name: parts for name, parts in found.items() if parts} == {}
 
 
@@ -260,7 +260,7 @@ def test_the_block_stays_in_the_system_message_for_gpt_oss(benches) -> None:
             continue
         assert NO_SOURCES in ours.prompt.messages[0]["content"] and not any(NO_SOURCES in m["content"] for m in ours.prompt.messages[1:])
         kept.append(scenario.id)
-    assert len(kept) == 38 and {"h24", "s03", "s04", "t07", "t12"} <= set(kept)
+    assert len(kept) == 46 and {"h24", "s03", "s04", "t07", "t12"} <= set(kept)  # 8 of them U8d's
 
 
 @pytest.mark.parametrize("kind", _KINDS)
@@ -343,7 +343,7 @@ def test_the_block_moves_after_the_earlier_replies(benches, kind: str) -> None:
         assert new[-1]["content"] == f"{block}\n\n{heading}{old[-1]['content']}"
         assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
         assert _text(bench, scenario.id, "block_last").count(scenario.profile) == 1
-    assert moved == (0 if kind == "flatten_user" else 41)
+    assert moved == (0 if kind == "flatten_user" else 49)  # 8 of them U8d's
 
 
 @pytest.mark.parametrize("kind", _KINDS)
@@ -382,7 +382,7 @@ def test_a_turn_without_sources_says_so(benches, kind: str, name: str) -> None:
         assert new.count(f" {NO_SOURCES}\n") == 1 and new.replace(f" {NO_SOURCES}\n", "\n") == old, scenario.id
         assert f"still apply. {NO_SOURCES}\n{scenario.profile}" in new or scenario.group == "length"
         assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
-    assert said == 94 and NO_SOURCES in frame_of(variant) and NO_SOURCES not in frame_of(VARIANTS[variant.base])
+    assert said == 102 and NO_SOURCES in frame_of(variant) and NO_SOURCES not in frame_of(VARIANTS[variant.base])  # 8 of them U8d's
 
 
 def test_without_a_profile_there_is_no_reminder(benches) -> None:
@@ -442,7 +442,7 @@ def test_the_question_is_named_below_the_users_text(benches, kind: str) -> None:
         assert MESSAGE_FIRST.strip() not in _text(bench, scenario.id, "question_below")
         assert _text(bench, scenario.id, "question_below").count(QUESTION_BELOW) == 1
         assert (ours.prompt.dropped, ours.prompt.policy, ours.parameters) == (base.prompt.dropped, base.prompt.policy, base.parameters)
-    assert named == (108 if kind == "flatten_user" else 41)  # every question but the length runs, or those with earlier replies
+    assert named == (116 if kind == "flatten_user" else 49)  # every question but the length runs, or those with earlier replies; 8 of them U8d's
 
 
 @pytest.mark.parametrize(("base", "name"), [("reference", "placement_b"), ("w1", "w1_placement_b"), ("w2", "w2_placement_b")])

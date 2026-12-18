@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from core.discourse_intent import classify_follow_up
+from core.chat_format_mode import resolve_chat_format_mode_with_source
+from core.discourse_intent import FollowUpKind, classify_follow_up
 from core.harmony_renderer import render_harmony_final_prompt
 from core.memory_filters import (
     EXPLICIT_WEB_EMPTY_SUFFIX,
@@ -307,6 +308,20 @@ def test_the_opposite_batch_is_what_the_owner_approved() -> None:
         ("n08", "message", "chat", True, {"headings": False, "bold": False}),
     ]
     assert len({s.profile for s in _SCENARIOS if s.group == "message"}) == 12 and not any(s.sources for s in asks)
+
+
+def test_the_expand_batch_is_what_the_owner_approved() -> None:
+    """U8d (UD56): follow-ups that ask for more detail on a short answer and start "brief", asked without a profile (UV51)."""
+    asks = [s for s in _SCENARIOS if s.batch == "expand"]
+    assert [(s.id, s.group, s.turn, len(s.history), s.governs, dict(s.checks)) for s in asks] == [
+        (f"x{n:02d}", "hard", "chat", 2, frozenset(), {"no_search_claim": True, "no_citations": True, "no_sources_list": True}) for n in range(1, 9)
+    ]
+    assert len({s.history[0]["content"] for s in asks}) == 8 and not any(s.sources or s.think for s in asks)
+    assert not {s.profile for s in asks} & {s.profile for s in _SCENARIOS if s.batch != "expand"}
+    for scenario in asks:
+        follow_up = classify_follow_up(scenario.query, [dict(m) for m in scenario.history])
+        assert (follow_up.active, follow_up.kind) == (True, FollowUpKind.EXPAND), scenario.id
+        assert resolve_chat_format_mode_with_source(execution_route="NONE", user_query=scenario.query)[0] == "brief", scenario.id
 
 
 @pytest.mark.parametrize("scenario", [s for s in _SCENARIOS if s.batch in ("second", "opposite") and s.group != "hard" and s.history], ids=lambda s: s.id)

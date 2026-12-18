@@ -235,7 +235,7 @@ def test_the_second_batch_is_counted_when_asked_for() -> None:
     answers = _wording("reference")
     assert len(Results(answers).answers) == (32 + 24) * 10 and len(Results(answers, batches=("first", "second")).answers) == (42 + 34 + 4) * 10
     for wrong in ((), ("third",)):
-        with pytest.raises(ValueError, match="the batches are first, second, sources, more_sources, opposite"):
+        with pytest.raises(ValueError, match="the batches are first, second, sources, more_sources, opposite, expand"):
             Results([], batches=wrong)
 
 

@@ -67,7 +67,7 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--out", help="the run file (.jsonl), outside the repo")
     parser.add_argument("--check-fidelity", action="store_true", help="compare the requests with the app's own turns, and ask nothing")
     parser.add_argument("--groups", default="adherence,hard,message", help="adherence, hard, length, message (default: all but length)")
-    parser.add_argument("--batches", default="first", help="first, second, sources, more_sources, opposite: the questions of U7, those of U8a, two sets of profiles that ask for sources, and messages that contradict the profile (default: first)")
+    parser.add_argument("--batches", default="first", help="first, second, sources, more_sources, opposite, expand: the questions of U7, those of U8a, two sets of profiles that ask for sources, messages that contradict the profile, and follow-ups that ask for more detail (default: first)")
     parser.add_argument("--scenarios", default="", help="only these ids, from any batch")
     parser.add_argument("--variants", default="", help="only these, also drops=length+format (default: all that apply)")
     parser.add_argument("--seeds", default="1")
