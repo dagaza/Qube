@@ -27,6 +27,7 @@ from core.user_instructions.prompt import frame_for_system, render_instructions_
 from core.user_instructions.types import MAX_BODY_CHARS, InstructionLayer
 from tools.eval_instructions.checks import CHECKS, HARMONY_ONLY, Reply, detect_language, measure, run_checks
 from tools.eval_instructions.scenarios import SCENARIOS_PATH, TURNS, load_filler, load_scenarios, turn_arguments
+from tools.eval_instructions.variants import LENGTHS
 
 _SOURCES = ({"id": 1, "type": "rag", "filename": "a.txt"}, {"id": 2, "type": "web", "filename": "b"})
 
@@ -412,7 +413,9 @@ def test_a_scenario_builds_a_prompt_in_every_layout(scenario) -> None:
 def test_the_filler_fills_a_long_profile_and_asks_for_nothing_the_checks_count() -> None:
     filler = load_filler()
     longest_rule = max(len(s.profile) for s in _SCENARIOS if s.group == "length")
-    assert len("\n".join(filler)) + longest_rule + 1 >= 2 * MAX_BODY_CHARS
+    longest_run = max(variant.length for variant in LENGTHS)  # the length runs' longest profile (UD20)
+    assert longest_run == MAX_BODY_CHARS  # UD38: the limit is the longest length measured
+    assert len("\n".join(filler)) + longest_rule + 1 >= longest_run
     assert len(set(filler)) == len(filler)
     asks = re.compile(r"\b(?:short|brief|long answers?|detail|bullet|list of steps|heading|bold|table|emoji|question|offer|german|english|formal|sentence|words? or|sources?|cite)\b", re.I)
     assert not [line for line in filler if asks.search(line)]
