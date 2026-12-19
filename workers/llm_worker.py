@@ -243,6 +243,7 @@ from core.discourse_state import (
     promote_referent_after_assistant,
     update_discourse_state,
 )
+from core.discourse_subject import asks_about_something_new
 from core.memory_usage_recorder import get_memory_usage_recorder, compute_query_fingerprint
 from core.app_settings import (
     get_discourse_grounding_enabled,
@@ -3138,13 +3139,22 @@ class LLMWorker(QThread):
             and not decision.get("recall_fusion")
             and not attachment_patch
         ):
-            logger.info(
-                "[Discourse] follow-up on subject %r; downgrading route %s -> NONE",
-                discourse_state.continued_subject(),
-                execution_route,
-            )
-            execution_route = "NONE"
-            decision["route_inherited_from_discourse"] = True
+            # Plan S66 (A2n, D155): unless it asks about something the conversation
+            # does not hold ("… about the bed behind the shed?").
+            if asks_about_something_new(self.prompt, history, discourse_state.subject):
+                logger.info(
+                    "[Discourse] follow-up on subject %r asks about something new; keeping route %s",
+                    discourse_state.continued_subject(),
+                    execution_route,
+                )
+            else:
+                logger.info(
+                    "[Discourse] follow-up on subject %r; downgrading route %s -> NONE",
+                    discourse_state.continued_subject(),
+                    execution_route,
+                )
+                execution_route = "NONE"
+                decision["route_inherited_from_discourse"] = True
 
         if (
             not explicit_remember_active

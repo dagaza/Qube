@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Optional
 
-from core.discourse_patterns import DEICTIC_PRONOUN_RE, has_possessive_anaphor
+from core.discourse_patterns import DEICTIC_PRONOUN_RE, has_possessive_anaphor, question_after_frame
 
 FOLLOW_UP_SUPPRESS_THRESHOLD = 0.55
 FOLLOW_UP_SHORT_TOKEN_MAX = 14
@@ -223,9 +223,10 @@ def classify_follow_up(
     Classify whether the current turn is a discourse continuation.
 
     ``discourse_state`` may be a ``DiscourseState`` or any object with
-    ``active_topic`` and optional ``confidence``.
+    ``active_topic`` and optional ``confidence``. A turn "<frame>: <question>" whose
+    frame only points forward is classified by its question (plan S66, D155).
     """
-    text = (prompt or "").strip()
+    text = question_after_frame(prompt)
     if not text:
         return FollowUpClassification(FollowUpKind.NONE, 0.0)
 
