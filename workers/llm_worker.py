@@ -83,7 +83,7 @@ from core.conversation_health import (
 )
 from core.conversation_health_telemetry import log_conversation_health_update
 from core.turn_context import TurnContext, resolve_turn_context
-from core.user_instructions.prompt import prompt_chars, resolve_turn_instructions
+from core.user_instructions.prompt import prompt_chars, prompt_tokens, resolve_turn_instructions
 from core.user_instructions.types import TurnInstructions
 from core.llm_execution_contract import PrimaryEngineTask
 from core.harmony_stream_parser import HarmonyStreamParser
@@ -349,20 +349,68 @@ def _turn_instructions_chars(worker: Any) -> int:
     return prompt_chars(snapshot.block) if snapshot is not None and snapshot.active else 0
 
 
-def _turn_budget_inputs(worker: Any) -> tuple[int, int | None, int]:
-    """Skills prompt budget, completion budget and the user's instructions (``_turn_instructions_chars``), shared by
-    the S10 and S17 budgets."""
+def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = None) -> int:
+    """The user's instructions as the prompt carries them, in tokens (``prompt_tokens``), while the turn's snapshot
+    holds a block; else 0 (U3e, UV101). ``count_tokens`` is the turn's counter (``_turn_token_counter``).
+
+    Counted once a turn: the memo holds the block and how it was counted, never the counter, which holds the engine."""
+    snapshot = getattr(worker, "_turn_instructions", None)
+    if snapshot is None or not snapshot.active:
+        return 0
+    key = (snapshot.block, count_tokens is not None)
+    memo = getattr(worker, "_turn_instructions_tokens_memo", None)
+    if memo is not None and memo[0] == key:
+        return memo[1]
+    tokens = prompt_tokens(snapshot.block, count_tokens)
+    worker._turn_instructions_tokens_memo = (key, tokens)
+    return tokens
+
+
+def _turn_forced_skill_ids(worker: Any) -> tuple[str, ...]:
+    """Skills the turn brings whatever the settings say: those the user attached with ``@``, and
+    ``scientific_research`` on a turn with scientific-evidence sources. ``activate_skills`` gets these; the budget
+    reserves room for skills when there are any (U3e, UV96)."""
+    bundle = getattr(worker, "_turn_evidence_bundle", None)
+    return tuple(
+        dict.fromkeys(
+            (
+                *(getattr(worker, "_turn_enforced_skills", ()) or ()),
+                *(
+                    ("scientific_research",)
+                    if bundle is not None
+                    and bundle.knowledge_service == "scientific_evidence"
+                    and bundle.sources
+                    else ()
+                ),
+            )
+        )
+    )
+
+
+def _turn_skills_reserve_chars(worker: Any) -> int:
+    """Room the budget keeps for the skills block: the whole skills budget when a skill can come on this turn
+    (auto-detection on, or a skill the turn forces), else none (U3e, UV96). Skills are chosen after the budget, but
+    everything that decides whether one can come is known before it. Unreadable settings keep the default reserve."""
     try:
-        skills_chars = int(get_skill_settings().total_prompt_char_budget)
+        settings = get_skill_settings()
+        budget = int(settings.total_prompt_char_budget)
+        enabled = bool(settings.enabled)
     except Exception:
-        skills_chars = 1200
+        return 1200
+    return budget if enabled or _turn_forced_skill_ids(worker) else 0
+
+
+def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -> tuple[int, int | None, int]:
+    """Skills reserve (``_turn_skills_reserve_chars``), completion budget and the user's instructions in tokens
+    (``_turn_instructions_tokens``), shared by the S10 and S17 budgets and U3b's check."""
+    skills_chars = _turn_skills_reserve_chars(worker)
     try:
         max_output = worker._max_tokens_completion(
             native=getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) == "internal"
         )
     except Exception:
         max_output = None
-    return skills_chars, max_output, _turn_instructions_chars(worker)
+    return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
 
 
 def _turn_token_counter(worker: Any) -> TokenCounter | None:
@@ -1135,7 +1183,7 @@ class LLMWorker(QThread):
         ``count_tokens`` is the turn's counter (``_turn_token_counter``).
         """
         messages = [m for m in (history or []) if isinstance(m, dict)]
-        skills_chars, max_output, instructions_chars = _turn_budget_inputs(self)
+        skills_chars, max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
         n_ctx = self._active_context_window()
         window = fit_history_to_token_budget(
             messages,
@@ -1146,7 +1194,7 @@ class LLMWorker(QThread):
                 max_output_tokens=max_output,
                 reserve_retrieval=has_retrieval,
                 cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
-                instructions_chars=instructions_chars,
+                instructions_tokens=instructions_tokens,
             ),
             count_tokens=count_tokens,
         )
@@ -1178,7 +1226,7 @@ class LLMWorker(QThread):
         query = ""
         if not messages or str(messages[-1].get("role") or "") != "user":
             query = str(getattr(self, "prompt", "") or "")
-        skills_chars, max_output, instructions_chars = _turn_budget_inputs(self)
+        skills_chars, max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
         return retrieval_char_budget(
             n_ctx=self._active_context_window(),
             history=messages,
@@ -1188,7 +1236,7 @@ class LLMWorker(QThread):
             max_output_tokens=max_output,
             cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
             count_tokens=count_tokens,
-            instructions_chars=instructions_chars,
+            instructions_tokens=instructions_tokens,
         )
 
     def _fit_turn_instructions_to_window(
@@ -1208,7 +1256,7 @@ class LLMWorker(QThread):
         snapshot = getattr(self, "_turn_instructions", None)
         if snapshot is None or not snapshot.active:
             return
-        skills_chars, _max_output, instructions_chars = _turn_budget_inputs(self)
+        skills_chars, _max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
         n_ctx = self._active_context_window()
         messages = [m for m in (history or []) if isinstance(m, dict)]
         question = (
@@ -1218,7 +1266,7 @@ class LLMWorker(QThread):
         )
         if instructions_fit(
             n_ctx=n_ctx,
-            instructions_chars=instructions_chars,
+            instructions_tokens=instructions_tokens,
             extra_context_chars=extra_context_chars,
             skills_chars=skills_chars,
             has_sources=has_sources,
@@ -1228,8 +1276,10 @@ class LLMWorker(QThread):
         self._turn_instructions = snapshot.left_out("window")
         logger.info(
             "[LLM] User instructions left out of this turn: the window can't hold them "
-            "(%d characters, n_ctx=%s, sources=%s, attached=%d, skills reserve=%d)",
-            instructions_chars,
+            "(%d characters, %d tokens by the %s, n_ctx=%s, sources=%s, attached=%d, skills reserve=%d)",
+            prompt_chars(snapshot.block),
+            instructions_tokens,
+            "model" if count_tokens else "estimate",
             n_ctx,
             has_sources,
             extra_context_chars,
@@ -1823,6 +1873,7 @@ class LLMWorker(QThread):
         self._turn_context: TurnContext | None = None
         # U3a: the user's instructions for this turn, read once (docs/user_instructions_plan.md §5.5).
         self._turn_instructions = TurnInstructions()
+        self._turn_instructions_tokens_memo = None
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
         # How the engine's stream ended ("stop": the model ended the reply itself).
@@ -5092,15 +5143,18 @@ class LLMWorker(QThread):
             )
         if isinstance(decision, dict):
             turn_instructions_chars = _turn_instructions_chars(self)
+            turn_instructions_tokens = _turn_instructions_tokens(self, turn_count_tokens)
             decision["retrieval_budget"] = {
                 **retrieval_budget.as_trace(),
                 "used_chars": len(retrieval_prompt_body or ""),
                 "instructions_chars": turn_instructions_chars,
+                "instructions_tokens": turn_instructions_tokens,
             }
             decision["history_window"] = {
                 **history_window.as_trace(),
                 "counter": "model" if turn_count_tokens else "estimate",
                 "instructions_chars": turn_instructions_chars,
+                "instructions_tokens": turn_instructions_tokens,
             }
         if retrieval_prompt_body:
             from core.memory_filters import prefix_evidence_notes, retrieval_coverage_note
@@ -5285,20 +5339,7 @@ class LLMWorker(QThread):
         skill_result = activate_skills(
             skill_ctx,
             settings=get_skill_settings(),
-            forced_skill_ids=tuple(
-                dict.fromkeys(
-                    (
-                        *(getattr(self, "_turn_enforced_skills", ()) or ()),
-                        *(
-                            ("scientific_research",)
-                            if _evidence_bundle is not None
-                            and _evidence_bundle.knowledge_service == "scientific_evidence"
-                            and _evidence_bundle.sources
-                            else ()
-                        ),
-                    )
-                )
-            ),
+            forced_skill_ids=_turn_forced_skill_ids(self),
         )
         if get_skills_debug_log_enabled():
             from core.skills.debug_sink import attach_skills_debug_file_sink, log_skill_activation

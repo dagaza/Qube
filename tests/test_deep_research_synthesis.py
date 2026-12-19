@@ -235,6 +235,34 @@ class TestUserInstructionsInSynthesis(unittest.TestCase):
         greek = "\u03b1" * 4000
         self.assertFalse(instructions_fit_synthesis(n_ctx=prompt + 64 + 512, system=greek, user=user, max_tokens=1400))
 
+    def test_the_fit_counts_with_the_models_tokenizer(self) -> None:
+        """U3e (UV101): the synthesis model's count, when there is one, decides; the estimate otherwise."""
+        system, user = "s" * 4000, "u" * 8000
+        by_estimate = 1000 + 2000 + 16
+        fits = {"system": system, "user": user, "max_tokens": 1400}
+        self.assertTrue(instructions_fit_synthesis(n_ctx=by_estimate + 64 + 512, **fits))
+        # A tokenizer at one token a character can't fit what the estimate can, and fits exactly its own count.
+        self.assertFalse(instructions_fit_synthesis(n_ctx=by_estimate + 64 + 512, count_tokens=len, **fits))
+        self.assertTrue(instructions_fit_synthesis(n_ctx=12_016 + 64 + 512, count_tokens=len, **fits))
+        self.assertFalse(instructions_fit_synthesis(n_ctx=12_016 + 64 + 511, count_tokens=len, **fits))
+        # One with pieces for the script fits Greek the estimate wouldn't.
+        greek = {"system": "\u03b1" * 4000, "user": user, "max_tokens": 1400}
+        self.assertFalse(instructions_fit_synthesis(n_ctx=by_estimate + 64 + 512, **greek))
+        self.assertTrue(instructions_fit_synthesis(n_ctx=by_estimate + 64 + 512, count_tokens=lambda t: len(t) // 4, **greek))
+
+    def test_the_synthesis_counts_with_the_counter_it_is_given(self) -> None:
+        full_calls, full = _capture()
+        synthesize_deep_research_findings("Q", _two_sources(), generate_fn=full, user_instructions=_block())
+        holds = _prompt_tokens(full_calls[0]) + 64 + INSTRUCTIONS_MIN_FINDINGS_TOKENS  # by the estimate
+        for counter, kept in ((None, True), (lambda t: estimate_tokens(t) * 2, False), (lambda t: estimate_tokens(t) // 2, True)):
+            calls, gen = _capture()
+            result = synthesize_deep_research_findings(
+                "Q", _two_sources(), generate_fn=gen, user_instructions=_block(), n_ctx=holds, count_tokens=counter
+            )
+            with self.subTest(counter=counter):
+                self.assertEqual("USER INSTRUCTIONS" in calls[0]["system"], kept)
+                self.assertEqual(result.instructions_skipped_reason, "" if kept else "window")
+
     def test_no_findings_still_say_why_it_was_left_out(self) -> None:
         def failed(*, system: str, user: str):
             _ = system, user
@@ -319,6 +347,42 @@ class TestUserInstructionsInTheJob(unittest.TestCase):
         _r, _s, diagnostics, *_ = self._finalize(drw, _snapshot("x" * 3000))
         self.assertIn("USER INSTRUCTIONS", calls[0]["system"])
         self.assertEqual(diagnostics["instructions_skipped_reason"], "")
+
+    def test_the_job_counts_with_the_synthesis_models_tokenizer(self) -> None:
+        """U3e (UV101): on the built-in engine the synthesis model's tokenizer decides; on an external one, the
+        estimate. 2,048 tokens hold the job's prompt (about 431 tokens) by the estimate, not by a count ten times
+        denser."""
+        counted: list[str] = []
+
+        def dense(text: str) -> int:
+            counted.append(text)
+            return estimate_tokens(text) * 10
+
+        for engine_mode, kept in (("internal", False), ("external", True)):
+            with self.subTest(engine_mode=engine_mode):
+                counted.clear()
+                drw, calls = self._worker(n_ctx=2048)
+                drw._synthesis_llm.engine_mode = engine_mode
+                drw._synthesis_llm._native_engine = SimpleNamespace(count_tokens=dense)
+                _r, _s, diagnostics, *_ = self._finalize(drw, _snapshot())
+                self.assertEqual("USER INSTRUCTIONS" in calls[0]["system"], kept)
+                self.assertEqual(diagnostics["instructions_skipped_reason"], "" if kept else "window")
+                self.assertEqual(bool(counted), engine_mode == "internal")
+        # No synthesis model, or one without a tokenizer: the estimate.
+        from workers.deep_research_worker import DeepResearchWorker
+
+        self.assertIsNone(DeepResearchWorker(synthesis_llm=None)._synthesis_token_counter())
+        drw, _calls = self._worker()
+        drw._synthesis_llm.engine_mode = "internal"
+        drw._synthesis_llm._native_engine = SimpleNamespace(count_tokens=lambda _t: None)
+        self.assertIsNone(drw._synthesis_token_counter())
+        # A job with no profile doesn't count at all.
+        counted.clear()
+        drw, _calls = self._worker(n_ctx=2048)
+        drw._synthesis_llm.engine_mode = "internal"
+        drw._synthesis_llm._native_engine = SimpleNamespace(count_tokens=dense)
+        self._finalize(drw, TurnInstructions(skipped_reason="none_active"))
+        self.assertEqual(counted, [])
 
     def test_one_snapshot_per_job_taken_as_it_starts(self) -> None:
         drw, calls = self._worker(n_ctx=32000)

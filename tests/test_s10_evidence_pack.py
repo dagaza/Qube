@@ -172,7 +172,9 @@ def _format(sources: list[dict], budget: int) -> str:
     return LLMWorker._format_sources_for_llm_prompt(fake, sources, char_budget=budget)
 
 
-def _prompt_tokens(history: list[dict], retrieval: str, *, skills: str, service: str, user_instructions: str = "") -> int:
+def _prompt_tokens(
+    history: list[dict], retrieval: str, *, skills: str, service: str, user_instructions: str = "", count=estimate_tokens
+) -> int:
     blocks = build_prompt_blocks(
         execution_route="WEB",
         explicit_remember_active=False,
@@ -194,7 +196,7 @@ def _prompt_tokens(history: list[dict], retrieval: str, *, skills: str, service:
         user_instructions=user_instructions,
     )
     messages = render_messages(blocks, "system_ok")
-    return sum(estimate_tokens(str(m.get("content") or "")) + 8 for m in messages)
+    return sum(count(str(m.get("content") or "")) + 8 for m in messages)
 
 
 class RetrievalBudgetTests(unittest.TestCase):
@@ -270,20 +272,20 @@ class RetrievalBudgetTests(unittest.TestCase):
                         self.assertLessEqual(prompt + reserve, n_ctx)
 
     def test_the_users_instructions_are_a_fixed_cost(self) -> None:
-        """U3b (UD57): the block comes out of the room for sources, at 4 characters a token."""
+        """U3b (UD57): the block comes out of the room for sources, in the tokens the caller counted (U3e)."""
         kw = {"history": _history(2, 200), "max_output_tokens": 4096}
         base = retrieval_char_budget(n_ctx=4096, **kw)
-        with_block = retrieval_char_budget(n_ctx=4096, instructions_chars=2000, **kw)
+        with_block = retrieval_char_budget(n_ctx=4096, instructions_tokens=500, **kw)
         self.assertEqual((base.reason, with_block.reason), ("n_ctx", "n_ctx"))
         self.assertEqual(base.tokens - with_block.tokens, 500)
         self.assertEqual(base.chars - with_block.chars, 2000)
-        self.assertEqual(retrieval_char_budget(n_ctx=4096, instructions_chars=0, **kw), base)
-        self.assertEqual(retrieval_char_budget(n_ctx=32768, instructions_chars=4400, **kw).reason, "cap")
-        self.assertEqual(retrieval_char_budget(n_ctx=None, instructions_chars=4400).chars, DEFAULT_RETRIEVAL_CHARS)
+        self.assertEqual(retrieval_char_budget(n_ctx=4096, instructions_tokens=0, **kw), base)
+        self.assertEqual(retrieval_char_budget(n_ctx=32768, instructions_tokens=1100, **kw).reason, "cap")
+        self.assertEqual(retrieval_char_budget(n_ctx=None, instructions_tokens=1100).chars, DEFAULT_RETRIEVAL_CHARS)
 
     def test_matrix_with_the_users_instructions_never_exceeds_n_ctx(self) -> None:
         """The matrix above, with a 2,000-character profile in the prompt and in the budget."""
-        from core.user_instructions.prompt import prompt_chars, render_instructions_text
+        from core.user_instructions.prompt import prompt_tokens, render_instructions_text
         from core.user_instructions.types import InstructionLayer
 
         skills = "S" * 1200
@@ -295,7 +297,7 @@ class RetrievalBudgetTests(unittest.TestCase):
                         history = _history(turns, chars)
                         budget = retrieval_char_budget(
                             n_ctx=n_ctx, history=history, skills_chars=len(skills), max_output_tokens=4096,
-                            instructions_chars=prompt_chars(block),
+                            instructions_tokens=prompt_tokens(block),
                         )
                         if budget.reason == "floor":
                             continue

@@ -42,7 +42,12 @@ from core.turn_context import resolve_turn_context  # noqa: E402
 from core.turn_diagnostics_bundle import build_turn_diagnostics_bundle  # noqa: E402
 from core.user_instructions import store as store_module  # noqa: E402
 from core.user_instructions.governs import governed_dimensions  # noqa: E402
-from core.user_instructions.prompt import prompt_chars, render_instructions_text, resolve_turn_instructions  # noqa: E402
+from core.user_instructions.prompt import (  # noqa: E402
+    prompt_chars,
+    prompt_tokens,
+    render_instructions_text,
+    resolve_turn_instructions,
+)
 from core.user_instructions.store import InstructionStore  # noqa: E402
 from core.user_instructions.types import InstructionLayer, TurnInstructions  # noqa: E402
 from core.user_profile import UserProfileStore  # noqa: E402
@@ -427,7 +432,7 @@ def _window(bench: Bench, n_ctx: int, *, sources: bool):
 
 
 def test_a_window_too_small_leaves_the_profile_out(bench_for, tmp_path: Path) -> None:
-    # 2,048 tokens with sources and the default skills reserve (UV96): a 2,000-character profile doesn't fit.
+    # 2,048 tokens with sources: a 2,000-character profile doesn't fit, with or without the skills reserve (UV96).
     bench = bench_for("system_ok")
     with _preferences(tmp_path), _window(bench, 2048, sources=True) as seen:
         turn = _turn(bench, _store(tmp_path / "long", body=LONG_BODY), SOURCED_QUESTION)
@@ -444,8 +449,8 @@ def test_a_window_too_small_leaves_the_profile_out(bench_for, tmp_path: Path) ->
     for name in ("user_instructions", "governed_dimensions", "preference_context", "apply_preference_suffix"):
         assert turn["blocks"][name] == without["blocks"][name], name
     for decision in (seen["decision"], seen_without["decision"]):
-        assert decision["history_window"]["instructions_chars"] == 0
-        assert decision["retrieval_budget"]["instructions_chars"] == 0
+        for trace in ("history_window", "retrieval_budget"):
+            assert (decision[trace]["instructions_chars"], decision[trace]["instructions_tokens"]) == (0, 0)
 
 
 @pytest.mark.parametrize(
@@ -463,9 +468,40 @@ def test_a_window_that_holds_the_profile_keeps_it(bench_for, tmp_path: Path, n_c
     assert turn["blocks"]["user_instructions"] == snapshot.block
     (system,) = _contents(turn["messages"], "system")
     assert SYSTEM_FRAME in system
-    # The budget counted the block, frame included.
-    assert seen["decision"]["history_window"]["instructions_chars"] == prompt_chars(snapshot.block)
-    assert seen["decision"]["retrieval_budget"]["instructions_chars"] == prompt_chars(snapshot.block)
+    # The budget counted the block, frame included: in tokens, by the estimate here (the stub engine has no model).
+    for trace in ("history_window", "retrieval_budget"):
+        assert seen["decision"][trace]["instructions_chars"] == prompt_chars(snapshot.block)
+        assert seen["decision"][trace]["instructions_tokens"] == prompt_tokens(snapshot.block)
+
+
+# A made-up profile in another script (U3e, UV101).
+GREEK_BODY = ("Απάντα στα ελληνικά, με σύντομες και καθαρές προτάσεις. Εξήγησε κάθε όρο με απλά λόγια. " * 30)[:2000]
+
+
+def _byte_fallback(text: str) -> int:
+    """A tokenizer with no pieces for the script: ASCII at 4 characters a token, every other character two."""
+    non_ascii = sum(1 for ch in text if ord(ch) > 127)
+    return -(-(len(text) - non_ascii) // 4) + 2 * non_ascii
+
+
+def test_the_models_count_decides_whether_the_profile_fits(bench_for, tmp_path: Path) -> None:
+    # 4,096 tokens, no sources. The estimate counts the Greek block 1,804 tokens and keeps it; a model whose tokenizer
+    # counts it 3,419 can't hold it, so that turn goes without it, exactly as a turn with no profile.
+    bench = bench_for("system_ok")
+    dense = patch.object(llm_worker, "_turn_token_counter", lambda _worker: _byte_fallback)
+    with _window(bench, 4096, sources=False) as seen_kept:
+        kept = _turn(bench, _store(tmp_path / "estimate", body=GREEK_BODY))
+    with _window(bench, 4096, sources=False) as seen_left, dense:
+        left = _turn(bench, _store(tmp_path / "model", body=GREEK_BODY))
+    with _window(bench, 4096, sources=False), dense:
+        without = _turn(bench, _store(tmp_path / "none", body=None))
+    block = render_instructions_text([InstructionLayer("user", GREEK_BODY)])
+    assert (prompt_tokens(block), prompt_tokens(block, _byte_fallback)) == (1804, 3419)
+    assert kept["snapshot"].active and kept["blocks"]["user_instructions"] == block
+    assert seen_kept["decision"]["history_window"]["instructions_tokens"] == 1804
+    assert (left["snapshot"].active, left["snapshot"].skipped_reason) == (False, "window")
+    assert left["messages"] == without["messages"]
+    assert seen_left["decision"]["history_window"]["instructions_tokens"] == 0
 
 
 # ------------------------------------------------------------------ U3c: telemetry (UD9, UD19, §5.9)
