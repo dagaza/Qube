@@ -6,10 +6,15 @@ user's own words never change under their cursor.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from core.user_instructions.types import InstructionLayer
+from core.user_instructions.types import InstructionLayer, TurnInstructions
+
+if TYPE_CHECKING:
+    from core.user_instructions.store import InstructionStore
 
 _INTRODUCTION = (
     "The user wrote these standing instructions for all of your replies. Follow them. "
@@ -85,6 +90,37 @@ def render_instructions_text(layers: Sequence[InstructionLayer]) -> str:
     introduction = f"{_INTRODUCTION} {_CONFLICTS}" if len(active) > 1 else _INTRODUCTION
     sections = [f"{_HEADINGS[layer.kind]}\n{_clean(layer.body)}" for layer in active]
     return f"{introduction}\n" + "\n\n".join(sections)
+
+
+def resolve_turn_instructions(
+    *, excluded_reason: str | None = None, store: InstructionStore | None = None
+) -> TurnInstructions:
+    """The turn's snapshot (§5.5, U3a): the active profile, read once, with its block and what it governs.
+
+    ``excluded_reason`` names a path that goes without instructions, such as ``"diagnostics"``; it is the reason only
+    when a profile is active. ``store`` defaults to the app's one store.
+    """
+    if store is None:
+        from core.user_instructions.store import get_instruction_store
+
+        store = get_instruction_store()
+    active = store.active_instructions()
+    if active is None:
+        return TurnInstructions(skipped_reason="none_active")
+    if excluded_reason:
+        return TurnInstructions(skipped_reason=excluded_reason)
+    from core.user_instructions.governs import governed_dimensions
+
+    layers = (InstructionLayer("user", active.body, active.profile_id),)
+    block = render_instructions_text(layers)
+    governs: frozenset = frozenset().union(*(governed_dimensions(layer.body) for layer in layers))
+    return TurnInstructions(
+        layers=layers,
+        block=block,
+        block_chars=len(block),
+        hash8=hashlib.sha256(block.encode("utf-8")).hexdigest()[:8],
+        governs=governs,
+    )
 
 
 def for_a_turn_without_sources(text: str) -> str:

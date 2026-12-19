@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
+from core.prompt_tiers import Dimension
+
 MAX_BODY_CHARS = 4000  # UD38: set from U7c's length runs
 MAX_NAME_CHARS = 60
 MAX_PROFILES = 50
@@ -38,3 +40,24 @@ class InstructionLayer:
     kind: LayerKind
     body: str
     source_id: str = ""
+
+
+@dataclass(frozen=True)
+class TurnInstructions:
+    """A turn's snapshot of the standing instructions (§5.5): read once, at the turn's start, and used for all of it.
+
+    ``block`` is the text for ``PromptBlocks.user_instructions``: the introduction and the instructions, without a
+    frame. It is empty when the turn goes without them, and ``skipped_reason`` says why: ``"none_active"``, an
+    excluded path such as ``"diagnostics"``, or ``"window"`` once the budget leaves it out (U3b, UD57).
+    """
+
+    layers: tuple[InstructionLayer, ...] = ()
+    block: str = ""
+    block_chars: int = 0
+    hash8: str = ""  # the first 8 hex digits of SHA-256 over ``block`` (§5.9)
+    governs: frozenset[Dimension] = frozenset()
+    skipped_reason: str = ""
+
+    @property
+    def active(self) -> bool:
+        return bool(self.block)

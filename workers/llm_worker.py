@@ -83,6 +83,8 @@ from core.conversation_health import (
 )
 from core.conversation_health_telemetry import log_conversation_health_update
 from core.turn_context import TurnContext, resolve_turn_context
+from core.user_instructions.prompt import resolve_turn_instructions
+from core.user_instructions.types import TurnInstructions
 from core.llm_execution_contract import PrimaryEngineTask
 from core.harmony_stream_parser import HarmonyStreamParser
 from core.gemma_output_strip import (
@@ -1763,6 +1765,8 @@ class LLMWorker(QThread):
         self._turn_prior_turn_suppressed = False
         self._turn_stored_history_content = ""
         self._turn_context: TurnContext | None = None
+        # U3a: the user's instructions for this turn, read once (docs/user_instructions_plan.md §5.5).
+        self._turn_instructions = TurnInstructions()
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
         # How the engine's stream ended ("stop": the model ended the reply itself).
@@ -1873,6 +1877,7 @@ class LLMWorker(QThread):
         has_retrieval_sources: bool,
         history_turn_count: int,
         conversation_health: ConversationHealthState | None = None,
+        governed_dimensions: frozenset = frozenset(),
     ) -> TurnContext:
         turn_ctx = resolve_turn_context(
             execution_route=execution_route,
@@ -1883,6 +1888,7 @@ class LLMWorker(QThread):
             history_turn_count=history_turn_count,
             use_harmony_protocol=self._harmony_model_active(),
             conversation_health=conversation_health,
+            governed_dimensions=governed_dimensions,
         )
         self._turn_context = turn_ctx
         try:
@@ -3335,6 +3341,13 @@ class LLMWorker(QThread):
 
         preference_policy = resolve_preference_policy(
             session_overrides=getattr(self, "_session_preference_overrides", None),
+        )
+        # U3a: one snapshot of the user's instructions for the whole turn, second passes included (§5.5).
+        # A profile edited from now on waits for the next turn. @diagnostics explains Qube's own turn (UQ6).
+        self._turn_instructions = resolve_turn_instructions(
+            excluded_reason=(
+                "diagnostics" if getattr(self, "_composer_diagnostics_active", False) else None
+            ),
         )
         web_vetoed = bool(
             isinstance(decision, dict) and decision.get("web_vetoed_tool_disabled")
@@ -5171,6 +5184,7 @@ class LLMWorker(QThread):
             has_retrieval_sources=effective_has_retrieval,
             history_turn_count=len(prompt_history),
             conversation_health=conversation_health,
+            governed_dimensions=self._turn_instructions.governs,
         )
 
         skill_ctx = build_skill_context(
@@ -5316,6 +5330,8 @@ class LLMWorker(QThread):
                     or ""
                 )
             ),
+            user_instructions=self._turn_instructions.block,
+            governed_dimensions=self._turn_instructions.governs,
         )
         if prompt_blocks.no_sources_mode:
             logger.info(

@@ -16,6 +16,7 @@ from core.conversation_health import (
 )
 from core.discourse_intent import FollowUpClassification
 from core.generation_risk_profile import GenerationRiskProfile, resolve_generation_risk_profile
+from core.prompt_tiers import Dimension
 from core.reply_shape_policy import ReplyShapePolicy, resolve_reply_shape_policy
 
 HistoryStrategy = Literal["native_roles", "harmony_compact"]
@@ -58,6 +59,7 @@ def resolve_turn_context(
     history_turn_count: int = 0,
     use_harmony_protocol: bool = False,
     conversation_health: ConversationHealthState | None = None,
+    governed_dimensions: frozenset[Dimension] = frozenset(),
 ) -> TurnContext:
     reply_shape = resolve_reply_shape_policy(
         execution_route=execution_route,
@@ -65,6 +67,7 @@ def resolve_turn_context(
         follow_up=follow_up,
         prior_turn_unreliable=prior_turn_unreliable,
         has_retrieval_sources=has_retrieval_sources,
+        governed_dimensions=governed_dimensions,
     )
     generation_risk = resolve_generation_risk_profile(
         user_query=user_query,
