@@ -43,6 +43,16 @@ _REPEATS_FOR_LOOP = 4
 _REPEATS_FOR_LOOP_SHORT = 8
 # Three long items, four times over, don't fit in the other checks' tail.
 _LIST_TAIL_CHARS = 2000
+# A paragraph or a block of lines that comes back again and again is longer than any tail the other checks read
+# (UV88). Finished lines are compared, and a line's first and second appearance still count as news, so a block
+# printed twice is left alone. Lines seen more often add up, news starts the count again, and the stream stops once
+# _STALE_LINE_CHARS have gone by with nothing new.
+_STALE_LINE_MIN_CHARS = 20
+_STALE_LINE_NEWS = 2
+_STALE_LINE_CHARS = 1200
+# A line without an end is kept only this far, so a stream without line breaks can't grow it without bound.
+_STALE_LINE_MAX_CHARS = 4000
+_SPACES = re.compile(r"\s+")
 
 
 def _numbered_list_loop_degenerate(tail: str) -> bool:
@@ -105,6 +115,9 @@ class StreamRepetitionGuard:
     ``[1] [1] [1] ...``). Legitimate prose does not produce that many
     consecutive identical whitespace-separated tokens.
 
+    It also stops a stream whose finished lines have brought nothing new for a
+    while: a paragraph or a block of lines that the model repeats (UV88).
+
     The guard is fed every streamed delta via :meth:`observe`; once it trips
     it stays tripped (idempotent) and the caller should break out of the
     stream loop and cancel the underlying generation.
@@ -118,6 +131,9 @@ class StreamRepetitionGuard:
         "_min_atom_chars",
         "_enable_list_loop_guard",
         "_list_tail",
+        "_line_partial",
+        "_line_counts",
+        "_stale_chars",
         "_tripped",
         "_trip_reason",
     )
@@ -138,6 +154,9 @@ class StreamRepetitionGuard:
         self._min_atom_chars: int = int(min_atom_chars)
         self._enable_list_loop_guard: bool = bool(enable_list_loop_guard)
         self._list_tail: str = ""
+        self._line_partial: str = ""
+        self._line_counts: dict[str, int] = {}
+        self._stale_chars: int = 0
         self._tripped: bool = False
         self._trip_reason: Optional[str] = None
 
@@ -178,6 +197,11 @@ class StreamRepetitionGuard:
                 self._trip_reason = "numbered list loop degeneration in stream tail"
                 return True
 
+        if self._nothing_new_in_lines(delta):
+            self._tripped = True
+            self._trip_reason = "repeated lines with nothing new in stream"
+            return True
+
         # Empty table cells are not a repeated atom (S65).
         atoms = repetition_atoms(self._buffer)
         if len(atoms) < self._min_repeats:
@@ -198,6 +222,28 @@ class StreamRepetitionGuard:
             f"repeated atom {first!r} x{self._min_repeats} in stream tail"
         )
         return True
+
+    def _nothing_new_in_lines(self, delta: str) -> bool:
+        """True once _STALE_LINE_CHARS of finished lines have gone by without a new one (UV88)."""
+        text = self._line_partial + delta
+        if "\n" not in delta:
+            self._line_partial = text[:_STALE_LINE_MAX_CHARS]
+            return False
+        *finished, rest = text.split("\n")
+        self._line_partial = rest[:_STALE_LINE_MAX_CHARS]
+        for line in finished:
+            key = _SPACES.sub(" ", line[:_STALE_LINE_MAX_CHARS]).strip().casefold()
+            if len(key) < _STALE_LINE_MIN_CHARS:
+                continue
+            seen = self._line_counts.get(key, 0) + 1
+            self._line_counts[key] = seen
+            if seen <= _STALE_LINE_NEWS:
+                self._stale_chars = 0
+                continue
+            self._stale_chars += len(key)
+            if self._stale_chars >= _STALE_LINE_CHARS:
+                return True
+        return False
 
     @property
     def tripped(self) -> bool:
