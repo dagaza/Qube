@@ -3780,7 +3780,7 @@ Stop, report and wait for the owner when any of these happens:
   - Two are new to this list: `test_linux_ggml_release_verify.py::test_broken_deb_lib_fails_avx_vnni_stub` and `::test_broken_deb_q8_uses_vex_vnni`. They expect the faulty 1.3.55 package in `/opt/qube`, and fail when a later, sound build is installed there.
 - **Baseline for Phase 1** (2026-12-15, `9bea1c9`, whose code equals `main` at `bccd29a`; same command): 5,832 tests; 5,823 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u15c.xml`.
 - **Baseline for Phase 2** (2026-12-15, `e64061b`, whose code equals `main` at `3f690cf`; same command): 7,294 tests; 7,285 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u2b.xml`. One test was added after that run.
-- **Phase 3** (2026-12-19, U3a on `31eb72f`; same command, offscreen): 22,516 tests, 24 of them U3a's; the same 4 failed. The file is `../qube-scratch/instructions/u3a/2026-12-19_u3a_suite.xml`. `main` with S67 (`7f8be69`) has 37 more. After U3d: 22,525 tests (`u3d/2026-12-19_u3d_suite.xml`); after U3b: 22,817 (`u3b/2026-12-19_u3b_suite.xml`); after U3c: 22,832 (`u3c/2026-12-19_u3c_suite.xml`); after U6: 22,850 (`u6/2026-12-19_u6_suite.xml`); the same 4 failed each time.
+- **Phase 3** (2026-12-19, U3a on `31eb72f`; same command, offscreen): 22,516 tests, 24 of them U3a's; the same 4 failed. The file is `../qube-scratch/instructions/u3a/2026-12-19_u3a_suite.xml`. `main` with S67 (`7f8be69`) has 37 more. After U3d: 22,525 tests (`u3d/2026-12-19_u3d_suite.xml`); after U3b: 22,817 (`u3b/2026-12-19_u3b_suite.xml`); after U3c: 22,832 (`u3c/2026-12-19_u3c_suite.xml`); after U6: 22,850 (`u6/2026-12-19_u6_suite.xml`); the same 4 failed each time. On `main` at `9320bd3`, after U3e: 22,966 (`u3e/2026-12-20_u3e_suite.xml`); after U3f: 22,989 (`u3f/2026-12-20_u3f_suite.xml`); the same 4 failed. U14 has 118 cases since U3f (116 before).
 - **Models on the GPU.** The repo's `.venv` has a CPU build of llama-cpp-python. Put `../qube-scratch/llama_vulkan` first on `PYTHONPATH` for model runs, as S64 and S65 did.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
 - **Worker turns without a model.** `../qube-scratch/s64/s64_turns.py --stub` runs real `LLMWorker` turns on the NONE route, and records the messages and sampling (UV48).
@@ -3815,7 +3815,8 @@ Before you stop, even in the middle of a stage:
 - **State (2026-12-20):**
   - **Phase 3 is merged:** PR #128, `9320bd3`, on 2026-12-19. No release since 1.4.9.
   - **U3e is done** (§6, U3e, As built): code `fd4e868`, with this document in the commit after it (`65214e4`), on `feat/user-instructions-phase3-followups`, from `main` at `9320bd3`, pushed. The skills reserve counts only when a skill can come (UD60), and the budget counts the profile with the model's tokenizer (UD61).
-  - **U3f is done** (§6, U3f, As built): code `14b1bbc`, with this document in the commit after it, on the same branch. The budget traces reach the record, the log and `@diagnostics` (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102). No PR yet.
+  - **U3f is done** (§6, U3f, As built): code `14b1bbc`, with this document in the commit after it (`5004771`), on the same branch, pushed. The budget traces reach the record, the log and `@diagnostics` (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102).
+  - **PR #129** holds U3e and U3f: opened on the owner's ask on 2026-12-20, from `feat/user-instructions-phase3-followups` into `main`, which hadn't moved since `9320bd3`. The owner reports CI and merges.
   - Earlier, for the record:
   - Phases 0 to 2 are merged: PR #120 (`bccd29a`), #121 (`3f690cf`) and #124 (`a922099`).
   - UV88 is merged (#125, `b7d8a05`). UV87 became S66 of the knowledge-retrieval plan, also merged (#126, `31eb72f`); it made five of the eval's library questions file searches (UV93).
@@ -3827,8 +3828,8 @@ Before you stop, even in the middle of a stage:
   - **U3c is done** (§6, U3c, As built): code `c34a2ec`, with this document in the commit after it. Each turn's routing-debug record says whether the profile applied, and why not, without its text or name; `@diagnostics` shows the fields; ADR 006. routing_debug.log is written at the end of the turn (UV97), without the whole-prompt trace, on the owner's decision.
   - **U6 is done** (§6, U6, As built): code `e4d2a05`, with this document in the commit after it. Deep research findings follow the profile's language and tone, under the report's own headings; a job whose window can't hold the profile goes without it (UD59). Phase 3's stages are all done.
 - **Next:**
-  1. One PR for U3e and U3f, when the owner asks; the owner reports CI.
-  2. Phase 4's kick-off review (§12.4), on the owner's go.
+  1. CI on #129, which the owner reports; fix what fails on this branch, with the owner's go for each commit and push.
+  2. Phase 4's kick-off review (§12.4), on the owner's go, from `main` once #129 is merged.
   3. UV100 is S68 of the knowledge-retrieval plan, any time; it doesn't block Phase 4.
   4. Outside this plan: the owner makes a release.
   5. UV91 and the ship bar stay open before Phase 4.
