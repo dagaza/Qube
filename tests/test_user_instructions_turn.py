@@ -1,9 +1,10 @@
-"""U3a and U3d: the turn's snapshot of the user's instructions, and the prompt it reaches (docs/user_instructions_plan.md §5.5, §5.8).
+"""U3a, U3d and U3b: the turn's snapshot of the user's instructions, and the prompt it reaches (docs/user_instructions_plan.md §5.5, §5.8).
 
 The worker reads the active profile once, next to the preference policy, and every part of the turn uses that snapshot:
 the block in the prompt, the governed dimensions in ``build_prompt_blocks`` and in the turn's ``ReplyShapePolicy``.
 ``@diagnostics`` turns go without it. While a profile is active, the "User prefs" hint carries only what the user set
-(U3d, UD17); web queries keep the inferred units (UD5). With no profile, nothing changes. The worker turns run on Phase 2's bench (UD58),
+(U3d, UD17); web queries keep the inferred units (UD5). The budget counts the block, and a turn whose window can't hold
+it goes without it, exactly as a turn with no profile (U3b, UD57). With no profile, nothing changes. The worker turns run on Phase 2's bench (UD58),
 with a stub engine. The texts are made up.
 """
 from __future__ import annotations
@@ -11,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
@@ -35,7 +36,7 @@ from core.reply_shape_policy import resolve_reply_shape_policy  # noqa: E402
 from core.turn_context import resolve_turn_context  # noqa: E402
 from core.user_instructions import store as store_module  # noqa: E402
 from core.user_instructions.governs import governed_dimensions  # noqa: E402
-from core.user_instructions.prompt import render_instructions_text, resolve_turn_instructions  # noqa: E402
+from core.user_instructions.prompt import prompt_chars, render_instructions_text, resolve_turn_instructions  # noqa: E402
 from core.user_instructions.store import InstructionStore  # noqa: E402
 from core.user_instructions.types import InstructionLayer, TurnInstructions  # noqa: E402
 from core.user_profile import UserProfileStore  # noqa: E402
@@ -381,3 +382,79 @@ def test_web_weather_queries_keep_the_inferred_units(bench_for, tmp_path: Path, 
         bench.worker.set_sticky_knowledge_tool(None)
     assert len(sent) == 1
     assert sent[0].endswith("celsius km/h metric")
+
+
+# ------------------------------------------------------------------ U3b: the budget (UD57)
+
+LONG_BODY = ("Answer in plain English and keep it short. " * 60)[:2000]
+SOURCED_QUESTION = "What's the latest advice on repotting ferns?"
+
+
+@contextmanager
+def _window(bench: Bench, n_ctx: int, *, sources: bool):
+    """The turn on an ``n_ctx``-token window; with ``sources``, a web search that finds one made-up page.
+
+    Yields the turn's decision, with its budget traces, once the turn has run."""
+    outcome = WebRetrievalOutcome(
+        web_results=[{"title": "Repotting ferns", "url": "https://example.org/ferns",
+                      "snippet": "Repot ferns in spring, one pot size up, with peat-free compost."}],
+        web_results_raw_for_audit=[], web_results_kept_for_audit=None, relevance_diag={}, skip_enrichment=True,
+        bundle=None, latency_ms=0.0)
+    seen: dict = {}
+    real_snapshot = llm_worker.build_retrieval_outcome_snapshot
+
+    def snapshot(**arguments):
+        seen["decision"] = arguments["decision"]
+        return real_snapshot(**arguments)
+
+    with ExitStack() as stack:
+        stack.enter_context(patch.object(bench.worker, "_active_context_window", lambda: n_ctx))
+        stack.enter_context(patch.object(llm_worker, "build_retrieval_outcome_snapshot", snapshot))
+        if sources:
+            bench.worker.set_sticky_knowledge_tool("internet")
+            stack.callback(bench.worker.set_sticky_knowledge_tool, None)
+            stack.enter_context(patch.object(llm_worker, "run_web_retrieval", lambda **_arguments: outcome))
+            stack.enter_context(patch.object(bench.worker, "mcp_internet_enabled", True))
+        yield seen
+
+
+def test_a_window_too_small_leaves_the_profile_out(bench_for, tmp_path: Path) -> None:
+    # 2,048 tokens with sources and the default skills reserve (UV96): a 2,000-character profile doesn't fit.
+    bench = bench_for("system_ok")
+    with _preferences(tmp_path), _window(bench, 2048, sources=True) as seen:
+        turn = _turn(bench, _store(tmp_path / "long", body=LONG_BODY), SOURCED_QUESTION)
+    with _preferences(tmp_path), _window(bench, 2048, sources=True) as seen_without:
+        without = _turn(bench, _store(tmp_path / "none", body=None), SOURCED_QUESTION)
+    block = render_instructions_text([InstructionLayer("user", LONG_BODY)])
+    snapshot = turn["snapshot"]
+    assert turn["blocks"]["has_retrieval_sources"] is True
+    assert (snapshot.active, snapshot.block, snapshot.governs, snapshot.skipped_reason) == (False, "", frozenset(), "window")
+    assert (snapshot.block_chars, snapshot.hash8) == (len(block), hashlib.sha256(block.encode("utf-8")).hexdigest()[:8])
+    # Exactly a turn with no profile: no block, Qube's soft hints and the inferred "User prefs" back.
+    assert turn["messages"] == without["messages"]
+    assert turn["policy"] == without["policy"]
+    for name in ("user_instructions", "governed_dimensions", "preference_context", "apply_preference_suffix"):
+        assert turn["blocks"][name] == without["blocks"][name], name
+    for decision in (seen["decision"], seen_without["decision"]):
+        assert decision["history_window"]["instructions_chars"] == 0
+        assert decision["retrieval_budget"]["instructions_chars"] == 0
+
+
+@pytest.mark.parametrize(
+    ("n_ctx", "body", "sources"),
+    [(2048, LONG_BODY, False), (2048, BODY, True), (4096, LONG_BODY, True)],
+    ids=["2048_plain_long", "2048_sources_short", "4096_sources_long"],
+)
+def test_a_window_that_holds_the_profile_keeps_it(bench_for, tmp_path: Path, n_ctx: int, body: str, sources: bool) -> None:
+    bench, store = bench_for("system_ok"), _store(tmp_path, body=body)
+    with _window(bench, n_ctx, sources=sources) as seen:
+        turn = _turn(bench, store, SOURCED_QUESTION if sources else QUESTION)
+    snapshot = turn["snapshot"]
+    assert snapshot == resolve_turn_instructions(store=store)
+    assert turn["blocks"]["has_retrieval_sources"] is sources
+    assert turn["blocks"]["user_instructions"] == snapshot.block
+    (system,) = _contents(turn["messages"], "system")
+    assert SYSTEM_FRAME in system
+    # The budget counted the block, frame included.
+    assert seen["decision"]["history_window"]["instructions_chars"] == prompt_chars(snapshot.block)
+    assert seen["decision"]["retrieval_budget"]["instructions_chars"] == prompt_chars(snapshot.block)

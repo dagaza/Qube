@@ -172,7 +172,7 @@ def _format(sources: list[dict], budget: int) -> str:
     return LLMWorker._format_sources_for_llm_prompt(fake, sources, char_budget=budget)
 
 
-def _prompt_tokens(history: list[dict], retrieval: str, *, skills: str, service: str) -> int:
+def _prompt_tokens(history: list[dict], retrieval: str, *, skills: str, service: str, user_instructions: str = "") -> int:
     blocks = build_prompt_blocks(
         execution_route="WEB",
         explicit_remember_active=False,
@@ -191,6 +191,7 @@ def _prompt_tokens(history: list[dict], retrieval: str, *, skills: str, service:
         skill_guidance=skills,
         preference_context="The user prefers concise answers with metric units. " * 4,
         reply_shape_hint="Answer in two short paragraphs.",
+        user_instructions=user_instructions,
     )
     messages = render_messages(blocks, "system_ok")
     return sum(estimate_tokens(str(m.get("content") or "")) + 8 for m in messages)
@@ -267,6 +268,40 @@ class RetrievalBudgetTests(unittest.TestCase):
                         prompt = _prompt_tokens(history, body, skills=skills, service=service)
                         reserve = output_reserve_tokens(n_ctx, 4096)
                         self.assertLessEqual(prompt + reserve, n_ctx)
+
+    def test_the_users_instructions_are_a_fixed_cost(self) -> None:
+        """U3b (UD57): the block comes out of the room for sources, at 4 characters a token."""
+        kw = {"history": _history(2, 200), "max_output_tokens": 4096}
+        base = retrieval_char_budget(n_ctx=4096, **kw)
+        with_block = retrieval_char_budget(n_ctx=4096, instructions_chars=2000, **kw)
+        self.assertEqual((base.reason, with_block.reason), ("n_ctx", "n_ctx"))
+        self.assertEqual(base.tokens - with_block.tokens, 500)
+        self.assertEqual(base.chars - with_block.chars, 2000)
+        self.assertEqual(retrieval_char_budget(n_ctx=4096, instructions_chars=0, **kw), base)
+        self.assertEqual(retrieval_char_budget(n_ctx=32768, instructions_chars=4400, **kw).reason, "cap")
+        self.assertEqual(retrieval_char_budget(n_ctx=None, instructions_chars=4400).chars, DEFAULT_RETRIEVAL_CHARS)
+
+    def test_matrix_with_the_users_instructions_never_exceeds_n_ctx(self) -> None:
+        """The matrix above, with a 2,000-character profile in the prompt and in the budget."""
+        from core.user_instructions.prompt import prompt_chars, render_instructions_text
+        from core.user_instructions.types import InstructionLayer
+
+        skills = "S" * 1200
+        block = render_instructions_text([InstructionLayer("user", ("Answer in plain English. " * 100)[:2000])])
+        for n_ctx in _MATRIX:
+            for turns, chars in ((0, 0), (4, 300), (6, 600), (8, 900)):
+                for service in ("general_web", "scientific_evidence", "finance_knowledge"):
+                    with self.subTest(n_ctx=n_ctx, turns=turns, chars=chars, service=service):
+                        history = _history(turns, chars)
+                        budget = retrieval_char_budget(
+                            n_ctx=n_ctx, history=history, skills_chars=len(skills), max_output_tokens=4096,
+                            instructions_chars=prompt_chars(block),
+                        )
+                        if budget.reason == "floor":
+                            continue
+                        body = _format(_sources(), budget.chars)
+                        prompt = _prompt_tokens(history, body, skills=skills, service=service, user_instructions=block)
+                        self.assertLessEqual(prompt + output_reserve_tokens(n_ctx, 4096), n_ctx)
 
     def test_old_fixed_budget_overflowed_4k(self) -> None:
         """Before S10 the 8000-char block overflowed a 4k window with modest history."""

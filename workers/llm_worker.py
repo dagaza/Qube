@@ -83,7 +83,7 @@ from core.conversation_health import (
 )
 from core.conversation_health_telemetry import log_conversation_health_update
 from core.turn_context import TurnContext, resolve_turn_context
-from core.user_instructions.prompt import resolve_turn_instructions
+from core.user_instructions.prompt import prompt_chars, resolve_turn_instructions
 from core.user_instructions.types import TurnInstructions
 from core.llm_execution_contract import PrimaryEngineTask
 from core.harmony_stream_parser import HarmonyStreamParser
@@ -258,6 +258,8 @@ from core.retrieval_budget import (
     estimate_tokens,
     fit_history_to_token_budget,
     history_token_budget,
+    instructions_fit,
+    message_tokens,
     retrieval_char_budget,
 )
 from core.app_settings import (
@@ -340,8 +342,16 @@ def is_native_empty_visible_output_notice(text: str) -> bool:
     return t == msg or t == msg + msg
 
 
-def _turn_budget_inputs(worker: Any) -> tuple[int, int | None]:
-    """Skills prompt budget and completion budget shared by the S10 and S17 budgets."""
+def _turn_instructions_chars(worker: Any) -> int:
+    """The user's instructions as the prompt carries them, frame included, while the turn's snapshot holds a block
+    (U3b, UD57); else 0."""
+    snapshot = getattr(worker, "_turn_instructions", None)
+    return prompt_chars(snapshot.block) if snapshot is not None and snapshot.active else 0
+
+
+def _turn_budget_inputs(worker: Any) -> tuple[int, int | None, int]:
+    """Skills prompt budget, completion budget and the user's instructions (``_turn_instructions_chars``), shared by
+    the S10 and S17 budgets."""
     try:
         skills_chars = int(get_skill_settings().total_prompt_char_budget)
     except Exception:
@@ -352,7 +362,7 @@ def _turn_budget_inputs(worker: Any) -> tuple[int, int | None]:
         )
     except Exception:
         max_output = None
-    return skills_chars, max_output
+    return skills_chars, max_output, _turn_instructions_chars(worker)
 
 
 def _turn_token_counter(worker: Any) -> TokenCounter | None:
@@ -1125,7 +1135,7 @@ class LLMWorker(QThread):
         ``count_tokens`` is the turn's counter (``_turn_token_counter``).
         """
         messages = [m for m in (history or []) if isinstance(m, dict)]
-        skills_chars, max_output = _turn_budget_inputs(self)
+        skills_chars, max_output, instructions_chars = _turn_budget_inputs(self)
         n_ctx = self._active_context_window()
         window = fit_history_to_token_budget(
             messages,
@@ -1136,6 +1146,7 @@ class LLMWorker(QThread):
                 max_output_tokens=max_output,
                 reserve_retrieval=has_retrieval,
                 cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
+                instructions_chars=instructions_chars,
             ),
             count_tokens=count_tokens,
         )
@@ -1167,7 +1178,7 @@ class LLMWorker(QThread):
         query = ""
         if not messages or str(messages[-1].get("role") or "") != "user":
             query = str(getattr(self, "prompt", "") or "")
-        skills_chars, max_output = _turn_budget_inputs(self)
+        skills_chars, max_output, instructions_chars = _turn_budget_inputs(self)
         return retrieval_char_budget(
             n_ctx=self._active_context_window(),
             history=messages,
@@ -1177,6 +1188,52 @@ class LLMWorker(QThread):
             max_output_tokens=max_output,
             cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
             count_tokens=count_tokens,
+            instructions_chars=instructions_chars,
+        )
+
+    def _fit_turn_instructions_to_window(
+        self,
+        history: list,
+        *,
+        has_sources: bool,
+        extra_context_chars: int = 0,
+        count_tokens: TokenCounter | None = None,
+    ) -> None:
+        """U3b (UD57): leave the user's instructions out of a turn whose window can't hold them.
+
+        Earlier messages give way first; when even none would leave the answer its minimum, the turn goes without the
+        block, never with it cut, and is built exactly as a turn with no profile. The current question can't give way,
+        so it counts: the last message when it is the user's, else ``self.prompt``. Runs before the S17 and S10 budgets.
+        """
+        snapshot = getattr(self, "_turn_instructions", None)
+        if snapshot is None or not snapshot.active:
+            return
+        skills_chars, _max_output, instructions_chars = _turn_budget_inputs(self)
+        n_ctx = self._active_context_window()
+        messages = [m for m in (history or []) if isinstance(m, dict)]
+        question = (
+            messages[-1]
+            if messages and str(messages[-1].get("role") or "") == "user"
+            else {"content": str(getattr(self, "prompt", "") or "")}
+        )
+        if instructions_fit(
+            n_ctx=n_ctx,
+            instructions_chars=instructions_chars,
+            extra_context_chars=extra_context_chars,
+            skills_chars=skills_chars,
+            has_sources=has_sources,
+            question_tokens=message_tokens(question, count_tokens),
+        ):
+            return
+        self._turn_instructions = snapshot.left_out("window")
+        logger.info(
+            "[LLM] User instructions left out of this turn: the window can't hold them "
+            "(%d characters, n_ctx=%s, sources=%s, attached=%d, skills reserve=%d)",
+            instructions_chars,
+            n_ctx,
+            has_sources,
+            extra_context_chars,
+            skills_chars,
         )
 
     def _stamp_discourse_on_decision(
@@ -3349,16 +3406,6 @@ class LLMWorker(QThread):
                 "diagnostics" if getattr(self, "_composer_diagnostics_active", False) else None
             ),
         )
-        # U3d (UD17): while a profile is active, the prompt's "User prefs" hint carries only what the
-        # user set. Web queries and snippets keep the full policy, inferred units included (UD5).
-        prompt_preferences = (
-            resolve_preference_policy(
-                session_overrides=getattr(self, "_session_preference_overrides", None),
-                drop_inferred=True,
-            )
-            if self._turn_instructions.active
-            else preference_policy
-        )
         web_vetoed = bool(
             isinstance(decision, dict) and decision.get("web_vetoed_tool_disabled")
         )
@@ -4991,6 +5038,13 @@ class LLMWorker(QThread):
         # retrieval when this turn has sources; then (S10, R5) size the block
         # from what is left.
         turn_count_tokens = _turn_token_counter(self)
+        # U3b (UD57): the user's instructions are a fixed cost; a turn that can't hold them goes without them.
+        self._fit_turn_instructions_to_window(
+            history,
+            has_sources=bool(all_ui_sources),
+            extra_context_chars=extra_context_chars,
+            count_tokens=turn_count_tokens,
+        )
         history_window = self._fit_history_for_turn(
             history,
             has_retrieval=bool(all_ui_sources),
@@ -5036,13 +5090,16 @@ class LLMWorker(QThread):
                 char_budget=max(1, scaled),
             )
         if isinstance(decision, dict):
+            turn_instructions_chars = _turn_instructions_chars(self)
             decision["retrieval_budget"] = {
                 **retrieval_budget.as_trace(),
                 "used_chars": len(retrieval_prompt_body or ""),
+                "instructions_chars": turn_instructions_chars,
             }
             decision["history_window"] = {
                 **history_window.as_trace(),
                 "counter": "model" if turn_count_tokens else "estimate",
+                "instructions_chars": turn_instructions_chars,
             }
         if retrieval_prompt_body:
             from core.memory_filters import prefix_evidence_notes, retrieval_coverage_note
@@ -5275,6 +5332,17 @@ class LLMWorker(QThread):
                 ):
                     evidence_low_reliability = True
 
+        # U3d (UD17): while a profile is active, the prompt's "User prefs" hint carries only what the
+        # user set. Web queries and snippets keep the full policy, inferred units included (UD5). Read
+        # here, after U3b's window check: a turn that goes without the profile keeps the whole hint.
+        prompt_preferences = (
+            resolve_preference_policy(
+                session_overrides=getattr(self, "_session_preference_overrides", None),
+                drop_inferred=True,
+            )
+            if self._turn_instructions.active
+            else preference_policy
+        )
         prompt_blocks = build_prompt_blocks(
             execution_route=execution_route,
             explicit_remember_active=explicit_remember_active,

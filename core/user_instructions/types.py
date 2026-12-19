@@ -1,7 +1,7 @@
 """Data types and limits for the user's standing instructions."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from core.prompt_tiers import Dimension
@@ -61,3 +61,8 @@ class TurnInstructions:
     @property
     def active(self) -> bool:
         return bool(self.block)
+
+    def left_out(self, reason: str) -> TurnInstructions:
+        """The same snapshot for a turn that goes without it (U3b, UD57): no block and nothing governed, so the turn is
+        built as one with no profile. ``block_chars`` and ``hash8`` stay, so telemetry can say what was left out."""
+        return replace(self, block="", governs=frozenset(), skipped_reason=reason)

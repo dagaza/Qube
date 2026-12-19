@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import re
 from collections.abc import Sequence
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from core.user_instructions.types import InstructionLayer, TurnInstructions
@@ -129,6 +130,16 @@ def for_a_turn_without_sources(text: str) -> str:
     if not _SPEAKS_OF_SOURCES.search(rest):
         return text
     return f"{introduction} {_NO_SOURCES}{line_end}{rest}"
+
+
+@lru_cache(maxsize=16)
+def prompt_chars(text: str) -> int:
+    """The most characters the block adds to a prompt, in any layout: its frame and the line for a turn without sources
+    included. The budget counts this (U3b, UD57); a turn asks several times, so it is cached."""
+    if not text:
+        return 0
+    text = for_a_turn_without_sources(text)
+    return max(len(frame_for_system(text)), len(frame_for_user_message(text)))
 
 
 def frame_for_system(text: str) -> str:
