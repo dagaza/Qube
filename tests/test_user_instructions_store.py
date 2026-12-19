@@ -157,6 +157,10 @@ def test_text_is_tidied_but_not_reworded(path: Path, typed: str, saved: str) -> 
     assert InstructionStore(path).create_profile("n", typed).body == saved
 
 
+def test_the_limits_are_the_agreed_ones() -> None:
+    assert (MAX_BODY_CHARS, MAX_NAME_CHARS, MAX_PROFILES) == (4000, 60, 50)  # UD38, UD45
+
+
 def test_limits(path: Path) -> None:
     store = InstructionStore(path)
     at_limit = store.create_profile("n" * MAX_NAME_CHARS, "é" * MAX_BODY_CHARS + "  \r\n")

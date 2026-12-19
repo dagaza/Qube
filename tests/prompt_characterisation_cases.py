@@ -148,6 +148,7 @@ CASES: tuple[PromptCase, ...] = (
     _case("none_follow_up_anaphoric", _FOLLOW_UP, follow_up=FollowUpKind.ANAPHORIC),
     _case("none_follow_up_compare", "And versus peppers?", follow_up=FollowUpKind.COMPARE),
     _case("none_follow_up_expand", "Say more.", follow_up=FollowUpKind.EXPAND),
+    _case("none_follow_up_expand_after_lookup", "What is humus in more detail?", follow_up=FollowUpKind.EXPAND),
     _case("none_follow_up_subject", _FOLLOW_UP, follow_up=FollowUpKind.ANAPHORIC, topic_salience_hint=_SUBJECT_HINT),
     _case("none_follow_up_topic", _FOLLOW_UP, follow_up=FollowUpKind.ANAPHORIC, topic_salience_hint=_TOPIC_HINT),
     _case("none_follow_up_referent", _FOLLOW_UP, follow_up=FollowUpKind.ANAPHORIC, topic_salience_hint=_REFERENT_HINT),
