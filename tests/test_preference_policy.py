@@ -72,5 +72,46 @@ class PreferencePolicyMergeTests(unittest.TestCase):
         self.assertIn("celsius", out.lower())
 
 
+class DropInferredTests(unittest.TestCase):
+    """U3d (UD17): while a profile is active, the prompt's hint carries only what the user set."""
+
+    def _policy(self, *, units=None, display_name=None, session=None, drop_inferred: bool):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = UserProfileStore(path=os.path.join(tmp, "user_profile.json"))
+            store.set_inferred("units", "imperial", confidence=0.9)
+            store.set_inferred("verbosity", "concise", confidence=0.9)
+            with patch("core.preference_policy.get_user_profile_store", return_value=store), \
+                    patch("core.preference_policy.get_profile_units", return_value=units), \
+                    patch("core.preference_policy.get_profile_locale", return_value=None), \
+                    patch("core.preference_policy.get_profile_display_name", return_value=display_name), \
+                    patch("core.preference_policy.get_profile_verbosity", return_value=None):
+                return resolve_preference_policy(session_overrides=session, drop_inferred=drop_inferred)
+
+    def test_by_default_the_inferred_values_stay(self):
+        policy = self._policy(drop_inferred=False)
+        self.assertEqual(policy.get("units"), "imperial")
+        self.assertEqual(policy.provenance_of("verbosity"), "inferred")
+        self.assertEqual(policy.compact_prompt_context(route="NONE"), "User prefs: imperial units, concise tone. Apply silently.")
+
+    def test_without_inferred_values_nothing_is_left(self):
+        policy = self._policy(drop_inferred=True)
+        self.assertEqual(policy.fields, {})
+        self.assertFalse(policy.has_presentation_prefs())
+        self.assertEqual(policy.compact_prompt_context(route="NONE"), "")
+
+    def test_explicit_values_and_session_overrides_stay(self):
+        policy = self._policy(units="metric", display_name="Sam", session={"locale": "en-GB"}, drop_inferred=True)
+        self.assertEqual({key: field.provenance for key, field in policy.fields.items()}, {
+            "units": "explicit", "temperature": "explicit", "wind_speed": "explicit", "display_name": "explicit",
+            "locale": "session",
+        })
+        self.assertEqual(policy.compact_prompt_context(route="NONE"), 'User prefs: metric units, call user "Sam". Apply silently.')
+
+    def test_web_weather_queries_keep_the_inferred_units(self):
+        # UD5: the worker keeps the full policy for web queries; only the hint drops inferred values.
+        out = apply_tool_policy("What's the weather like in Leeds?", self._policy(drop_inferred=False), tool="internet")
+        self.assertIn("fahrenheit mph imperial", out)
+
+
 if __name__ == "__main__":
     unittest.main()

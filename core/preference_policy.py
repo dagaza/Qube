@@ -137,12 +137,19 @@ def _inferred_fields() -> dict[str, PreferenceField]:
 
 def resolve_preference_policy(
     session_overrides: Optional[dict[str, str]] = None,
+    *,
+    drop_inferred: bool = False,
 ) -> PreferencePolicy:
     """
     Merge precedence: session > explicit settings > inferred > default (omit).
+
+    ``drop_inferred`` leaves the inferred values out. While the user's standing
+    instructions are active, the prompt's hint carries only what the user set
+    (UD17, docs/user_instructions_plan.md U3d); web queries keep the full merge (UD5).
     """
     merged: dict[str, PreferenceField] = {}
-    merged.update(_inferred_fields())
+    if not drop_inferred:
+        merged.update(_inferred_fields())
     merged.update(_explicit_fields())
     overrides = dict(session_overrides or {})
     for key, val in overrides.items():

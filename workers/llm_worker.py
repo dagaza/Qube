@@ -3349,6 +3349,16 @@ class LLMWorker(QThread):
                 "diagnostics" if getattr(self, "_composer_diagnostics_active", False) else None
             ),
         )
+        # U3d (UD17): while a profile is active, the prompt's "User prefs" hint carries only what the
+        # user set. Web queries and snippets keep the full policy, inferred units included (UD5).
+        prompt_preferences = (
+            resolve_preference_policy(
+                session_overrides=getattr(self, "_session_preference_overrides", None),
+                drop_inferred=True,
+            )
+            if self._turn_instructions.active
+            else preference_policy
+        )
         web_vetoed = bool(
             isinstance(decision, dict) and decision.get("web_vetoed_tool_disabled")
         )
@@ -5301,11 +5311,11 @@ class LLMWorker(QThread):
             diagnostics_system_hint=getattr(self, "_turn_diagnostics_system_hint", ""),
             rag_capability_blocked=rag_capability_blocked,
             strict_isolation_enabled=self.mcp_strict_enabled,
-            preference_context=preference_policy.compact_prompt_context(
+            preference_context=prompt_preferences.compact_prompt_context(
                 query=self.prompt,
                 route=execution_route,
             ),
-            apply_preference_suffix=preference_policy.has_presentation_prefs(),
+            apply_preference_suffix=prompt_preferences.has_presentation_prefs(),
             retrieval_wrapper_mode=retrieval_wrapper_mode,
             topic_salience_hint=topic_salience,
             follow_up_active=follow_up.active,

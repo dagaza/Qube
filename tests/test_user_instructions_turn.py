@@ -1,8 +1,9 @@
-"""U3a: the turn's snapshot of the user's instructions, and the prompt it reaches (docs/user_instructions_plan.md §5.5, §5.8).
+"""U3a and U3d: the turn's snapshot of the user's instructions, and the prompt it reaches (docs/user_instructions_plan.md §5.5, §5.8).
 
 The worker reads the active profile once, next to the preference policy, and every part of the turn uses that snapshot:
 the block in the prompt, the governed dimensions in ``build_prompt_blocks`` and in the turn's ``ReplyShapePolicy``.
-``@diagnostics`` turns go without it. With no profile, nothing changes. The worker turns run on Phase 2's bench (UD58),
+``@diagnostics`` turns go without it. While a profile is active, the "User prefs" hint carries only what the user set
+(U3d, UD17); web queries keep the inferred units (UD5). With no profile, nothing changes. The worker turns run on Phase 2's bench (UD58),
 with a stub engine. The texts are made up.
 """
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
@@ -25,7 +27,9 @@ import workers.llm_worker as llm_worker  # noqa: E402
 from core.composer_attachments import ComposerAttachment  # noqa: E402
 from core.database import DatabaseManager  # noqa: E402
 from core.harmony_reply_guidance import harmony_reply_guidance_for_policy, harmony_reply_guidance_parts  # noqa: E402
+from core.knowledge.types import WebRetrievalOutcome  # noqa: E402
 from core.llm_execution_contract import PrimaryEngineTask, check_task_prompt_policy  # noqa: E402
+from core.memory_filters import PREFERENCE_APPLICATION_SUFFIX  # noqa: E402
 from core.prompt_tiers import Dimension, split_governed  # noqa: E402
 from core.reply_shape_policy import resolve_reply_shape_policy  # noqa: E402
 from core.turn_context import resolve_turn_context  # noqa: E402
@@ -34,6 +38,7 @@ from core.user_instructions.governs import governed_dimensions  # noqa: E402
 from core.user_instructions.prompt import render_instructions_text, resolve_turn_instructions  # noqa: E402
 from core.user_instructions.store import InstructionStore  # noqa: E402
 from core.user_instructions.types import InstructionLayer, TurnInstructions  # noqa: E402
+from core.user_profile import UserProfileStore  # noqa: E402
 from rag.store import DocumentStore  # noqa: E402
 from tools.eval_instructions.runner import Bench, StubEngine  # noqa: E402
 
@@ -306,3 +311,73 @@ def test_the_external_engine_gets_the_same_block(bench_for, tmp_path: Path) -> N
         bench.worker.set_engine_mode("internal")
     assert len(sent) == 1
     _assert_block_in_system(sent[0]["messages"])
+
+
+# ------------------------------------------------------------------ U3d: the "User prefs" hint (UD17)
+
+
+@contextmanager
+def _preferences(folder: Path, *, units: str | None = None):
+    """Inferred units and verbosity, as inference writes them, and ``units`` set in Settings (or not)."""
+    profile = UserProfileStore(path=str(folder / "user_profile.json"))
+    profile.set_inferred("units", "metric", confidence=0.9)
+    profile.set_inferred("verbosity", "concise", confidence=0.9)
+    with (
+        patch("core.preference_policy.get_user_profile_store", return_value=profile),
+        patch("core.preference_policy.get_profile_units", return_value=units),
+        patch("core.preference_policy.get_profile_locale", return_value=None),
+        patch("core.preference_policy.get_profile_display_name", return_value=None),
+        patch("core.preference_policy.get_profile_verbosity", return_value=None),
+    ):
+        yield
+
+
+def test_without_a_profile_the_hint_keeps_inferred_values(bench_for, tmp_path: Path) -> None:
+    with _preferences(tmp_path):
+        turn = _turn(bench_for("system_ok"), _store(tmp_path, body=None))
+    assert turn["blocks"]["preference_context"] == "User prefs: metric units, concise tone. Apply silently."
+    assert turn["blocks"]["apply_preference_suffix"] is True
+    (system,) = _contents(turn["messages"], "system")
+    assert "User prefs: metric units, concise tone." in system and PREFERENCE_APPLICATION_SUFFIX.strip() in system
+
+
+def test_with_a_profile_inferred_values_leave_the_hint(bench_for, tmp_path: Path) -> None:
+    with _preferences(tmp_path):
+        turn = _turn(bench_for("system_ok"), _store(tmp_path))
+    assert turn["blocks"]["preference_context"] == ""
+    assert turn["blocks"]["apply_preference_suffix"] is False
+    (system,) = _contents(turn["messages"], "system")
+    assert "User prefs" not in system and PREFERENCE_APPLICATION_SUFFIX.strip() not in system
+    assert SYSTEM_FRAME in system
+
+
+def test_with_a_profile_values_set_in_settings_stay(bench_for, tmp_path: Path) -> None:
+    with _preferences(tmp_path, units="imperial"):
+        turn = _turn(bench_for("system_ok"), _store(tmp_path))
+    assert turn["blocks"]["preference_context"] == "User prefs: imperial units. Apply silently."
+    assert turn["blocks"]["apply_preference_suffix"] is True
+
+
+@pytest.mark.parametrize("body", [BODY, None], ids=["profile", "no_profile"])
+def test_web_weather_queries_keep_the_inferred_units(bench_for, tmp_path: Path, body: str | None) -> None:
+    # UD5: a profile never changes the web query; units inferred from earlier chats still shape it.
+    bench, sent = bench_for("system_ok"), []
+    outcome = WebRetrievalOutcome(web_results=None, web_results_raw_for_audit=[], web_results_kept_for_audit=None,
+                                  relevance_diag={}, skip_enrichment=True, bundle=None, latency_ms=0.0)
+
+    def web(**arguments):
+        sent.append(arguments["query"])
+        return outcome
+
+    bench.worker.set_sticky_knowledge_tool("internet")
+    try:
+        with (
+            _preferences(tmp_path),
+            patch.object(llm_worker, "run_web_retrieval", web),
+            patch.object(bench.worker, "mcp_internet_enabled", True),
+        ):
+            _turn(bench, _store(tmp_path, body=body), "What's the weather in Leeds tomorrow?")
+    finally:
+        bench.worker.set_sticky_knowledge_tool(None)
+    assert len(sent) == 1
+    assert sent[0].endswith("celsius km/h metric")
