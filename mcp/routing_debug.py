@@ -398,6 +398,56 @@ class RoutingDebugBuffer:
             self._deque[-1] = updated
             return updated
 
+    def merge_budget_into_latest(
+        self,
+        *,
+        retrieval_budget: Optional[dict[str, Any]],
+        history_window: Optional[dict[str, Any]],
+    ) -> Optional[RoutingDebugRecord]:
+        """Fill the S10 and S17 budget traces into the newest record's retrieval outcome (U3f, UV98).
+
+        The outcome is snapshotted before the budget runs, so its ``retrieval_budget`` and ``history_window`` were
+        always empty. They go in place, in the trace's outcome and the decision; every other field is kept. Nothing
+        changes when the record has no outcome. Numbers only: no text.
+        """
+        fields = {
+            key: copy.deepcopy(value)
+            for key, value in (("retrieval_budget", retrieval_budget), ("history_window", history_window))
+            if isinstance(value, dict)
+        }
+        if not fields:
+            return None
+        with self._lock:
+            if not self._deque:
+                return None
+            last = self._deque[-1]
+            outcome = last.trace.get("retrieval_outcome") if isinstance(last.trace, dict) else None
+            if not isinstance(outcome, dict):
+                return None
+            new_outcome = dict(outcome)
+            new_outcome.update(fields)
+            new_trace = dict(last.trace)
+            new_trace["retrieval_outcome"] = new_outcome
+            new_decision = dict(last.decision)
+            new_decision.update(copy.deepcopy(fields))
+            updated = RoutingDebugRecord(
+                timestamp=last.timestamp,
+                session_id=last.session_id,
+                turn_id=last.turn_id,
+                query=last.query,
+                route=last.route,
+                route_pre_policy=last.route_pre_policy,
+                strategy=last.strategy,
+                trace_level=last.trace_level,
+                top_intent=last.top_intent,
+                top_score=last.top_score,
+                summary=last.summary,
+                trace=new_trace,
+                decision=new_decision,
+            )
+            self._deque[-1] = updated
+            return updated
+
     def merge_skills_into_latest(
         self, skills_payload: Optional[dict[str, Any]]
     ) -> Optional[RoutingDebugRecord]:

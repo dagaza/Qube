@@ -3044,7 +3044,8 @@ class LLMWorker(QThread):
                     self._turn_attachment_context = format_turn_diagnostics_context(
                         bundle
                     )
-                    self._turn_diagnostics_system_hint = diagnostics_system_addendum()
+                    # U3f (UV99): with how to read the instructions fields when the explained turn involved a profile.
+                    self._turn_diagnostics_system_hint = diagnostics_system_addendum(bundle)
                 except Exception:
                     logger.exception(
                         "[LLM Worker] Turn diagnostics bundle build failed"
@@ -5156,6 +5157,16 @@ class LLMWorker(QThread):
                 "instructions_chars": turn_instructions_chars,
                 "instructions_tokens": turn_instructions_tokens,
             }
+            # U3f (UV98): the record's outcome was taken before the budget ran; fill both traces in place.
+            try:
+                updated_budget = self.routing_debug_buffer.merge_budget_into_latest(
+                    retrieval_budget=decision["retrieval_budget"],
+                    history_window=decision["history_window"],
+                )
+                if updated_budget is not None:
+                    self.routing_debug_record_added.emit(dataclasses.asdict(updated_budget))
+            except Exception:
+                logger.debug("[RoutingDebug] failed to merge the budget traces", exc_info=True)
         if retrieval_prompt_body:
             from core.memory_filters import prefix_evidence_notes, retrieval_coverage_note
 

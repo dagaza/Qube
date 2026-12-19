@@ -40,6 +40,7 @@ from core.prompt_tiers import Dimension, split_governed  # noqa: E402
 from core.reply_shape_policy import resolve_reply_shape_policy  # noqa: E402
 from core.turn_context import resolve_turn_context  # noqa: E402
 from core.turn_diagnostics_bundle import build_turn_diagnostics_bundle  # noqa: E402
+from core.turn_diagnostics_prompts import _INSTRUCTIONS_FIELDS_SECTION, diagnostics_system_addendum  # noqa: E402
 from core.user_instructions import store as store_module  # noqa: E402
 from core.user_instructions.governs import governed_dimensions  # noqa: E402
 from core.user_instructions.prompt import (  # noqa: E402
@@ -598,6 +599,59 @@ def test_the_log_gets_one_line_per_turn_with_the_final_record(bench_for, tmp_pat
     assert line["instructions"] == turn["record"].trace["instructions"]
     assert line["instructions"]["soft_hints_dropped"]
     assert {"skills", "history_degeneration", "instructions"} <= set(line["trace"])
+
+
+@pytest.mark.parametrize(("sources", "body"), [(False, BODY), (True, None)], ids=["plain_profile", "sources_no_profile"])
+def test_every_copy_of_the_record_carries_the_budget(bench_for, tmp_path: Path, sources: bool, body: str | None) -> None:
+    # U3f (UV98): the outcome was taken before the budget ran, so its two traces were always empty in the record, the
+    # log line and the copy saved with the reply, which @diagnostics reads.
+    bench = bench_for("system_ok")
+    with _routing_log() as lines, _window(bench, 4096, sources=sources) as seen:
+        turn = _turn(bench, _store(tmp_path, body=body), SOURCED_QUESTION if sources else QUESTION)
+    decision = seen["decision"]
+    traces = {key: decision[key] for key in ("retrieval_budget", "history_window")}
+    assert traces["retrieval_budget"]["n_ctx"] == 4096 and traces["history_window"]["budget_tokens"] > 0
+    assert (traces["retrieval_budget"]["used_chars"] > 0) is sources
+    record = turn["record"]
+    (line,) = lines
+    bundle = build_turn_diagnostics_bundle(bench.db, session_id=turn["session"],
+                                           routing_debug_buffer=bench.worker.routing_debug_buffer)
+    routing = bundle["orchestration"]["routing"]
+    assert routing["source"] == "message_forensics"
+    for copy_of_it in (record.trace["retrieval_outcome"], record.decision, line["retrieval_outcome"],
+                       routing["record"]["retrieval_outcome"]):
+        assert {key: copy_of_it[key] for key in traces} == traces
+    # The rest of the outcome is the snapshot's, as before.
+    assert record.trace["retrieval_outcome"]["execution_route_final"] == record.route
+
+
+def _diagnostics_system(bench: Bench, session: str, store: InstructionStore) -> str:
+    """The system message of an @diagnostics turn about the last reply of ``session``."""
+    diagnostics = ComposerAttachment(kind="tool", id="diagnostics", label="Under the hood")
+    with patch.object(store_module, "_store", store):
+        bench.worker.generate_response("Why was the last reply short?", session, attachments=[diagnostics])
+    (system,) = _contents(bench.engine.requests[-1]["messages"], "system")
+    return system
+
+
+def test_diagnostics_explains_the_fields_after_a_turn_with_a_profile(bench_for, tmp_path: Path) -> None:
+    # U3f (UV99): models read soft_hints_dropped as hints that applied; the section says what each field means. With
+    # no profile behind the explained turn, the text is the one every @diagnostics turn sent before (UD6).
+    bench = bench_for("system_ok")
+    with_profile, without = _store(tmp_path / "profile"), _store(tmp_path / "none", body=None)
+    turn = _turn(bench, with_profile)
+    system = _diagnostics_system(bench, turn["session"], with_profile)
+    assert diagnostics_system_addendum() in system and _INSTRUCTIONS_FIELDS_SECTION in system
+    turn = _turn(bench, without)
+    system = _diagnostics_system(bench, turn["session"], without)
+    assert diagnostics_system_addendum() in system and _INSTRUCTIONS_FIELDS_SECTION not in system
+    assert "soft_hints_dropped" not in system
+    # A profile left out for the window is explained too.
+    long = _store(tmp_path / "long", body=LONG_BODY)
+    with _window(bench, 2048, sources=True):
+        turn = _turn(bench, long, SOURCED_QUESTION)
+    assert turn["snapshot"].skipped_reason == "window"
+    assert _INSTRUCTIONS_FIELDS_SECTION in _diagnostics_system(bench, turn["session"], long)
 
 
 def _broken(**_arguments):

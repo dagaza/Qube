@@ -834,6 +834,70 @@ class RetrievalOutcomeTests(unittest.TestCase):
         merged = buf.merge_instructions_into_latest(_instructions_fields())
         self.assertEqual(serialize_record_for_log(merged)["instructions"], _instructions_fields())
 
+    def _with_outcome(self) -> RoutingDebugBuffer:
+        """A record with its retrieval outcome, taken as the worker takes it: before the budget, so both traces empty."""
+        buf = RoutingDebugBuffer()
+        decision = {"route": "web", "strategy": "adaptive_v4"}
+        buf.append(build_record(query="q", decision=decision, session_id="s", turn_id=1))
+        outcome = build_retrieval_outcome_snapshot(
+            decision=decision, execution_route_pre_downgrade="WEB", execution_route_final="WEB",
+            memory_hits=0, rag_hits=0, web_hits=2,
+        )
+        self.assertEqual((outcome["retrieval_budget"], outcome["history_window"]), ({}, {}))
+        buf.merge_retrieval_outcome_into_latest(outcome)
+        return buf
+
+    def test_merge_budget_into_latest(self) -> None:
+        # U3f (UV98): the S10 and S17 traces fill the outcome in place; every other field stays.
+        budget, window = _budget_traces()
+        self.assertIsNone(RoutingDebugBuffer().merge_budget_into_latest(retrieval_budget=budget, history_window=window))
+        bare = RoutingDebugBuffer()
+        bare.append(build_record(query="q", decision={"route": "none", "strategy": "adaptive_v4"}, session_id="s", turn_id=1))
+        before = bare.latest()
+        self.assertIsNone(bare.merge_budget_into_latest(retrieval_budget=budget, history_window=window))  # no outcome
+        self.assertIs(bare.latest(), before)
+        buf = self._with_outcome()
+        self.assertIsNone(buf.merge_budget_into_latest(retrieval_budget=None, history_window=None))
+        outcome_before = dict(buf.latest().trace["retrieval_outcome"])
+        updated = buf.merge_budget_into_latest(retrieval_budget=budget, history_window=window)
+        assert updated is not None
+        self.assertIs(buf.latest(), updated)
+        outcome = updated.trace["retrieval_outcome"]
+        self.assertEqual((outcome["retrieval_budget"], outcome["history_window"]), (budget, window))
+        self.assertEqual({k: v for k, v in outcome.items() if k not in ("retrieval_budget", "history_window")},
+                         {k: v for k, v in outcome_before.items() if k not in ("retrieval_budget", "history_window")})
+        self.assertEqual((updated.decision["retrieval_budget"], updated.decision["history_window"]), (budget, window))
+        self.assertEqual(updated.decision["route"], "web")
+        window["kept"] = 99  # a copy is kept
+        self.assertEqual(updated.trace["retrieval_outcome"]["history_window"]["kept"], 3)
+        self.assertEqual(updated.decision["history_window"]["kept"], 3)
+
+    def test_merge_budget_fills_what_it_is_given(self) -> None:
+        budget, _window = _budget_traces()
+        buf = self._with_outcome()
+        updated = buf.merge_budget_into_latest(retrieval_budget=budget, history_window=None)
+        assert updated is not None
+        self.assertEqual(updated.trace["retrieval_outcome"]["retrieval_budget"], budget)
+        self.assertEqual(updated.trace["retrieval_outcome"]["history_window"], {})
+
+    def test_the_log_carries_the_budget_traces(self) -> None:
+        budget, window = _budget_traces()
+        buf = self._with_outcome()
+        self.assertEqual(serialize_record_for_log(buf.latest())["retrieval_outcome"]["history_window"], {})
+        merged = buf.merge_budget_into_latest(retrieval_budget=budget, history_window=window)
+        line = serialize_record_for_log(merged)["retrieval_outcome"]
+        self.assertEqual((line["retrieval_budget"], line["history_window"]), (budget, window))
+
+
+def _budget_traces() -> tuple[dict[str, Any], dict[str, Any]]:
+    """S10's and S17's traces as the worker writes them: numbers and reasons, no text."""
+    return (
+        {"chars": 6352, "tokens": 1588, "n_ctx": 4096, "reason": "n_ctx", "used_chars": 92,
+         "instructions_chars": 445, "instructions_tokens": 112},
+        {"kept": 3, "dropped": 0, "tokens": 44, "budget_tokens": 816, "reason": "fits", "truncated": False,
+         "counter": "estimate", "instructions_chars": 445, "instructions_tokens": 112},
+    )
+
 
 def _instructions_fields() -> dict[str, Any]:
     """U3c's fields as a turn with a profile records them: no text, no name (§5.9)."""

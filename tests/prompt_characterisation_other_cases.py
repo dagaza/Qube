@@ -1,7 +1,8 @@
 """Case table for the prompt texts outside chat assembly that the user instructions plan changes (U14b).
 
-The skills block and the deep research system prompt have golden files in ``other/``, next to the chat
-prompts' (``tests/prompt_characterisation_cases.py``). The "User prefs" hint is one short line, so its
+The skills block, the deep research system prompt and the @diagnostics system text (U3f, UV102) have golden
+files in ``other/``, next to the chat prompts' (``tests/prompt_characterisation_cases.py``). The chat cases'
+@diagnostics turn passes a stand-in for that text, so it is pinned here. The "User prefs" hint is one short line, so its
 expected text sits in ``tests/test_prompt_characterisation_other.py``.
 """
 from __future__ import annotations
@@ -9,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from core.knowledge.deep_research_synthesis import build_deep_research_system_prompt
+from core.turn_diagnostics_prompts import diagnostics_system_addendum
 from core.skills.activation import activate_skills
 from core.skills.types import SkillActivationResult, SkillContext, SkillSettings
 from tests.prompt_characterisation_cases import GOLDEN_DIR
@@ -33,6 +35,14 @@ class DeepResearchCase:
     name: str
     coverage: str
     has_conflicts: bool
+
+
+@dataclass(frozen=True)
+class DiagnosticsCase:
+    """The @diagnostics system text for a bundle whose explained turn has these instruction fields (None: none)."""
+
+    name: str
+    instructions: dict | None
 
 
 _STUDY_QUERY = "Review the evidence from this clinical trial study."
@@ -64,7 +74,20 @@ DEEP_RESEARCH_CASES: tuple[DeepResearchCase, ...] = tuple(
     for conflicts in (False, True)
 )
 
-OTHER_CASES: tuple[SkillCase | DeepResearchCase, ...] = SKILL_CASES + DEEP_RESEARCH_CASES
+DIAGNOSTICS_CASES: tuple[DiagnosticsCase, ...] = (
+    # No profile: the text every @diagnostics turn sent before U3f (UD6).
+    DiagnosticsCase("diagnostics_no_profile", {"instructions_active": False, "instructions_skipped_reason": "none_active"}),
+    DiagnosticsCase("diagnostics_with_profile", {"instructions_active": True, "instructions_skipped_reason": ""}),
+)
+
+OTHER_CASES: tuple[SkillCase | DeepResearchCase | DiagnosticsCase, ...] = (
+    SKILL_CASES + DEEP_RESEARCH_CASES + DIAGNOSTICS_CASES
+)
+
+
+def diagnostics_bundle(case: DiagnosticsCase) -> dict:
+    record = {} if case.instructions is None else {"instructions": dict(case.instructions)}
+    return {"orchestration": {"routing": {"status": "recorded", "source": "message_forensics", "record": record}}}
 
 
 def skill_context(case: SkillCase) -> SkillContext:
@@ -90,9 +113,11 @@ def activate_case(case: SkillCase) -> SkillActivationResult:
     )
 
 
-def render_other_case(case: SkillCase | DeepResearchCase) -> str:
+def render_other_case(case: SkillCase | DeepResearchCase | DiagnosticsCase) -> str:
     if isinstance(case, SkillCase):
         text = activate_case(case).prompt_block
+    elif isinstance(case, DiagnosticsCase):
+        text = diagnostics_system_addendum(diagnostics_bundle(case))
     else:
         text = build_deep_research_system_prompt(coverage=case.coverage, has_conflicts=case.has_conflicts)
     return f"{text}\n[end]\n"
