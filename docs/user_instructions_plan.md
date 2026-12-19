@@ -11,7 +11,7 @@
 - Phase 2's kick-off review (§12.4) was done on 2026-12-15 (§3.6 and §6, Phase 2). It was approved by the owner the same day, with UD20, UD21 and UD32–UD35.
 - Phase 2's stages are all done (2026-12-18): U7, and U8a to U8d. It was merged by the owner (PR #124, `a922099`). UV91 and the ship bar stay open for the owner before Phase 4.
 - Phase 3's kick-off review (§12.4) was done on 2026-12-19 (§3, §4 and §6, Phase 3). It was approved by the owner the same day, with UD8, UD9, UD17–UD19, UD57 and UD58.
-- Phase 3's first stage, U3a, is done (2026-12-19, `c2ed14d`): the active profile reaches the prompt of every chat reply, with its governed dimensions. No user can set one before Phase 4. U3d is done (`3e5f52c`): while a profile is active, the "User prefs" hint carries only what the user set (UD17). U3b is done (`b01b636`): the budget counts the block, and a turn whose window can't hold it goes without it (UD57). U3c is done (`c34a2ec`): each turn's routing-debug record says whether the profile applied, and why not, without its text or name, and routing_debug.log is written at the end of the turn (UV97).
+- Phase 3's first stage, U3a, is done (2026-12-19, `c2ed14d`): the active profile reaches the prompt of every chat reply, with its governed dimensions. No user can set one before Phase 4. U3d is done (`3e5f52c`): while a profile is active, the "User prefs" hint carries only what the user set (UD17). U3b is done (`b01b636`): the budget counts the block, and a turn whose window can't hold it goes without it (UD57). U3c is done (`c34a2ec`): each turn's routing-debug record says whether the profile applied, and why not, without its text or name, and routing_debug.log is written at the end of the turn (UV97). U6 is done (`e4d2a05`): deep research findings follow the profile's language and tone, and a job whose window can't hold it goes without it (UD59). Phase 3's stages are all done.
 
 **Code reference:** `main` at `31eb72f` (Phase 2, #125 and #126 merged). The line numbers in Phase 3's kick-off review and briefs (§6) are from that commit. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -27,7 +27,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
+**Last reviewed:** 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -369,6 +369,8 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV97 | **routing_debug.log kept each turn's first write, made before the prompt and the reply.** `_persist_routing_debug_record` writes once per turn, and the first call came at the retrieval-outcome merge, before skills, the budget, the prompt and the reply. The later writes (skills, history degeneration, the end of the turn) were skipped. A probe on the bench: 4 calls, 1 line, without `skills`, `history_degeneration`, `model_router` or `chat_contract` | `workers/llm_worker.py` (the merges; `_persist_routing_debug_record`); `../qube-scratch/instructions/u3c/persist_probe.py`, `persist_probe.txt` | The log's lines lacked every field merged after retrieval, U3c's included, and so did `@diagnostics` when it read the log. The owner chose on 2026-12-19 to write the line at the end of the turn, in U3c. Since then each line carries the final record. With the developer flag `QUBE_ENGINE_INPUT_TRACE=1` that record holds `engine_input_trace`, the whole prompt; the owner chose to keep it out of the log file, compact and verbose, so it stays in the in-app record | U3c (`c34a2ec`) |
 | UV98 | **The routing record's `history_window` is always empty.** The retrieval-outcome snapshot copies `history_window` before the budget fills it, so S17's trace, and the `instructions_chars` U3b put in it, never reach the record or routing_debug.log; the LLM debug log has them. The probe found `history_window: {}` in the log and in the buffer | `workers/llm_worker.py` (the retrieval-outcome snapshot; the history budget); `../qube-scratch/instructions/u3c/persist_probe.txt` | `@diagnostics` can't tell how much history a turn kept, or what the budget counted for the profile. The owner chose on 2026-12-19 to fix it later, on its own | A later fix, on the owner's decision |
 | UV99 | **`@diagnostics` misread `soft_hints_dropped` in U3c's manual turn.** Asked why a reply was short and used bullet points, Qwen3.5-9B said the dropped hints "were actively applied", and called it a FACT that the fallback route "executes user-defined instructions". The fields were right; the diagnostics system text says nothing about them | `core/turn_diagnostics_prompts.py`; `../qube-scratch/instructions/u3c/manual/report.json` | §5.9's example ("your instructions set the length, so Qube's brevity hint wasn't sent") depends on the model reading the names right. A line in that text would explain them, but it changes the `@diagnostics` prompt with no profile (U14's `chat/diagnostics` case), so it needs the owner's decision (UD6) | A later fix, on the owner's decision |
+| UV100 | **Deep research doesn't fit its sources to the window.** The synthesis sends 12,000 characters of sources (20,000 for thorough research) whatever the window, and nothing trims the prompt; llama-cpp refuses a prompt at or over the window (`llama_cpp/llama.py:1343`). With no profile, standard research fails below about 3,300 tokens by the estimate, about 2,800 on Qwen3.5-9B; thorough research already fails on 4,096 | `core/knowledge/deep_research_synthesis.py` (`build_numbered_retrieval_context`); `core/knowledge/deep_research_profiles.py`; `../qube-scratch/instructions/u6/room_table.txt` | Reports on small windows end "No findings: the model call failed". Found while measuring U6, from the code; not run on such a window | A later fix, on the owner's decision |
+| UV101 | **The 4-characters-a-token estimate is cautious on Qwen3.5-9B.** On U6's deep research prompt, Qwen's tokens hold 4.64 characters: the estimate counts 4,107 tokens where the model counts 3,529. On 4,096 tokens, UD59's check keeps profiles up to 685 characters, where the window holds 2,851 with 512 tokens of findings. The chat budget (U3b; UV94, UV96) counts the same way | `core/retrieval_budget.py` (`estimate_tokens`); `core/knowledge/deep_research_synthesis.py` (`instructions_fit_synthesis`); `../qube-scratch/instructions/u6/edges.txt`, `manual/` | Profiles near the edge are left out of small-window turns and jobs that could hold them; nothing overflows. The estimate is UV12's floor (3.98–5.32 characters a token), so it is safe for every tokenizer. Counting with the loaded model's tokenizer would be exact, for chat and deep research | A later fix, on the owner's decision |
 
 ---
 
@@ -435,6 +437,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD19 | 2026-12-19 | **Telemetry also records:** an 8-hex-digit hash of the rendered layers, the governed dimensions, and which soft hints were dropped. *Why:* Edits are detectable and `@diagnostics` can explain a reply's shape, without the text. Confirmed at Phase 3's kick-off review. |
 | UD57 | 2026-12-19 | **On a small window, earlier messages give way first; a profile the turn can't hold is left out of that turn, never cut.** The block counts as a fixed cost (`instructions_chars`). When even no history leaves the answer its minimum, the turn goes without the profile, and telemetry and `@diagnostics` say so (`skipped_reason = "window"`). By UV94 that happens only on 2,048-token windows, with sources, from about 1,500 characters; the settings note (UD54) already warns there. *2026-12-19:* by UV96 it happens more often: with the default skills reserve, on 2,048 tokens from about 340 characters with sources and 3,300 without, and on 2,560 with sources from about 2,390. The owner chose to count the reserve, and that a left-out turn is built exactly as a turn with no profile (U3b) *Why:* Cutting the text could cut a rule in half; shrinking the answer below the engine's minimum, or overflowing the window, loses the reply |
 | UD58 | 2026-12-19 | **U3a's tests include real worker turns** on the stub-engine bench Phase 2 built (UV48): the block reaches the messages, is absent without a profile and on `@diagnostics`, and the governed set reaches the policy *Why:* U14 pins `build_prompt_blocks`, not what the worker passes to it |
+| UD59 | 2026-12-19 | **A deep research job goes without the profile when its window can't hold it with 512 tokens of findings**, or their whole limit when that is smaller (UD57 for deep research). The report is then written exactly as with no profile, and the job's diagnostics say `window`; with an unknown window the profile stays. *Why:* before U6, the measurement found that on 4,096 tokens a long profile cuts the findings to a few sentences or makes the prompt too long for the window. 512 tokens is about 380 words of findings; a 256-token minimum would keep longer profiles, with findings of about 190 words cut mid-sentence. Decided by the owner before U6 was built. |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -683,6 +686,7 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 | Harmony guidance: the enumeration guidance | `:27–31` | request | — |
 | Harmony guidance: "Do not restate the question, add a sources list, or narrate your reasoning process." | `:12–17` | hard | — |
 | Auto-detected skills block | `core/prompt_blocks.py:441–443` | unchanged (rank 4) | — |
+| Deep research synthesis: the persona, guidance, structure and citation rules, and U6's scope line "Apply these instructions to the language and tone of the findings only; keep the structure below." | `core/knowledge/deep_research_synthesis.py` (`build_deep_research_system_prompt`) | hard | — (deep research drops no soft hint, UD18) |
 
 **Finding the governed dimensions** (by U17a's detector, from U8b on; UD41).
 - A text governs a dimension when it says how long replies should be, how to format them, or whether to offer follow-ups, even for some messages only. Examples:
@@ -718,7 +722,7 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 | Explicit "remember this" acknowledgement | Yes | For language and tone. The hard rule keeps it to one short sentence |
 | Voice turns, "Try again", resubmitted web turns | Yes | Same pipeline (`generate_response`) |
 | Second passes on the reply (missing-citation retry, adaptive format retry) | Yes, automatically | They reuse the turn's messages (UV32) |
-| Deep research synthesis | Language and tone only (UD18, U6) | The block goes after the synthesizer persona, with a scope line |
+| Deep research synthesis | Language and tone only (UD18, U6) | The block goes after the synthesizer persona, with a scope line. A job whose window can't hold it with 512 tokens of findings goes without it (UD59) |
 | Deep research decomposition | No | Internal query planning |
 | `@diagnostics` | No (UQ6) | It explains Qube's own turn |
 | Titles, sidecar tasks, judges, digests, ingest blurbs | No | Internal tasks |
@@ -767,6 +771,7 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
   - at 2,048 tokens or less, with the same length, a stronger note in its place. Its wording is a draft until Phase 4's kick-off, after U3b has decided what gives way;
   - the window is the one the budget uses; with an unknown window there is no note.
   - The thresholds and wording are the owner's decision (UQ1).
+- **Deep research** (U6, UD59): the synthesis keeps the block only while its window holds it with 512 tokens of findings. Its sources are never trimmed to make room (UV100).
 - **User skills** (Phase 5) get their own budget term, sized from the skills actually asked for on the turn (UD13).
 
 ### 5.8 Worker wiring
@@ -2899,6 +2904,32 @@ The entries below are starting points for the briefs.
   - **Acceptance:** the tests pass; U14b unchanged; one manual report with a language profile (§7.6).
   - **Rollback:** revert the commit.
   - **Size:** M.
+  - **As built (2026-12-19).** The measurement before any code found that a long profile can cut a report's findings on a 4,096-token window, or leave the prompt too long for it (`u6/room_table.txt`). The owner chose on 2026-12-19: UD59 (a job the window can't hold goes without the profile), the 512-token minimum, and UV100 recorded for later.
+    - **The prompt** (`core/knowledge/deep_research_synthesis.py`): `build_deep_research_system_prompt(…, user_instructions="")` puts the block, in its system frame, right after the persona, and the scope line after the frame, as Qube's own text: "Apply these instructions to the language and tone of the findings only; keep the structure below.". Guidance, structure and citation rules follow unchanged. Without a block, the text is unchanged: U14b's six deep research goldens are.
+    - **The window (UD59):** `instructions_fit_synthesis` counts the system and user messages as the chat budget does (`estimate_tokens`: ASCII at 4 characters a token, other characters one each), with the template's tokens and the engine's 64-token margin. It is true when the findings keep at least 512 tokens, or their whole limit when that is smaller, and when the window is unknown. `synthesize_deep_research_findings(…, user_instructions, n_ctx)` checks after the sources are numbered. When the block doesn't fit, it sends exactly the prompt with no profile, and the result says `window`.
+    - **The worker** (`workers/deep_research_worker.py`): `_job_instructions` takes the snapshot once, as the worker takes the job off its queue; a store that can't be read means no profile. `_finalize_report` passes the block and the synthesis model's window (`_active_context_window`: the loaded window, else the configured limit). The job's diagnostics gain `instructions_active` and `instructions_skipped_reason` (`none_active` or `window`), never the text or the name.
+    - **Decomposition** is unchanged: it never gets the block.
+    - **§5.4** gets a tier-table row for the deep research prompt and the scope line: hard. Deep research drops no soft hint (UD18), so nothing is tagged in code.
+    - **Departures from the brief, on the owner's decision of 2026-12-19:**
+      - the window check (UD59) and the two diagnostics fields;
+      - the check counts with `estimate_tokens`, which counts characters beyond ASCII one each, so a profile in another script costs more. The proposal said 4 characters a token;
+      - the worker's tests are in `tests/test_deep_research_synthesis.py`, as the brief says, beside the synthesis tests.
+    - **New tests** (13, in `tests/test_deep_research_synthesis.py`):
+      - the synthesis (7): no profile leaves all six prompts unchanged; the block follows the persona, framed, with the scope line, and the rest is unchanged; the synthesis sends it; a window that can't hold it leaves it out and sends exactly the prompt with no profile, and windows that hold it, or an unknown one, keep it (5 subtests); the check at its edges, a smaller limit and characters beyond ASCII; failed findings still say why it was left out; no call, no reason.
+      - the worker (6): the job sends its snapshot and says so in its diagnostics, and the report keeps its headings; a small window leaves it out and says `window`; no profile and no snapshot are the same job; an unknown window keeps it; one snapshot per job, two jobs with two profiles; a store that can't be read means no profile.
+      - Before the change, the file failed to import (`DEEP_RESEARCH_INSTRUCTIONS_SCOPE`, `instructions_fit_synthesis`). **Changed tests:** none.
+    - **Manual check** (§7.6; Qwen3.5-9B Q6_K, `system_ok` layout; `u6/manual_check.py`, `u6/manual/`): the real worker's `_finalize_report` over 8 frozen made-up sources (12,096 characters), with a made-up profile in a scratch `HOME`'s store; nothing searched.
+      - 8,192 tokens, "Write every answer in German…" (100 characters), Think off: German findings (304 words), 13 citations, the report's English headings unchanged.
+      - The same with Think on: German findings with German `###` subsections, which the prompt allows (Findings, strengths and limits, open questions), 13 citations; the reasoning took its 2,048-token budget (UV95).
+      - 4,096 tokens: the same profile stays, with the same findings. A 3,031-character profile is left out (`window`): English findings, 19 citations, status ok.
+      - The same 3,031-character profile with the check turned off (the brief as written) also wrote German findings (237 words, 7 citations): on Qwen the window had about 470 tokens left, under the 512 minimum, so UD59 leaves it out either way. Qwen's tokens hold 4.64 characters on this prompt, so the estimate is cautious there (UV101).
+    - **Proof:**
+      - 18 of 18 deliberate mistakes are caught (`u6/mutation.py`);
+      - U14 is unchanged: 116 cases, 0 changed;
+      - the 31 test files that touch the changed modules pass (3,777 tests, 512 subtests);
+      - the full suite: 22,850 by its count (U3c's run: 22,832): the 13 new tests and their 5 subtests, the same 4 known failures and the known abort at exit (`u6/2026-12-19_u6_suite.xml`).
+    - **Cost:** one estimate over the prompt per job with a profile, about a millisecond; nothing with no profile.
+    - **Commit:** `e4d2a05`.
 
 ### Phase 4 — Settings UI and help: the release (U4, U5)
 
@@ -3602,7 +3633,7 @@ Stop, report and wait for the owner when any of these happens:
   - Two are new to this list: `test_linux_ggml_release_verify.py::test_broken_deb_lib_fails_avx_vnni_stub` and `::test_broken_deb_q8_uses_vex_vnni`. They expect the faulty 1.3.55 package in `/opt/qube`, and fail when a later, sound build is installed there.
 - **Baseline for Phase 1** (2026-12-15, `9bea1c9`, whose code equals `main` at `bccd29a`; same command): 5,832 tests; 5,823 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u15c.xml`.
 - **Baseline for Phase 2** (2026-12-15, `e64061b`, whose code equals `main` at `3f690cf`; same command): 7,294 tests; 7,285 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u2b.xml`. One test was added after that run.
-- **Phase 3** (2026-12-19, U3a on `31eb72f`; same command, offscreen): 22,516 tests, 24 of them U3a's; the same 4 failed. The file is `../qube-scratch/instructions/u3a/2026-12-19_u3a_suite.xml`. `main` with S67 (`7f8be69`) has 37 more. After U3d: 22,525 tests (`u3d/2026-12-19_u3d_suite.xml`); after U3b: 22,817 (`u3b/2026-12-19_u3b_suite.xml`); after U3c: 22,832 (`u3c/2026-12-19_u3c_suite.xml`); the same 4 failed each time.
+- **Phase 3** (2026-12-19, U3a on `31eb72f`; same command, offscreen): 22,516 tests, 24 of them U3a's; the same 4 failed. The file is `../qube-scratch/instructions/u3a/2026-12-19_u3a_suite.xml`. `main` with S67 (`7f8be69`) has 37 more. After U3d: 22,525 tests (`u3d/2026-12-19_u3d_suite.xml`); after U3b: 22,817 (`u3b/2026-12-19_u3b_suite.xml`); after U3c: 22,832 (`u3c/2026-12-19_u3c_suite.xml`); after U6: 22,850 (`u6/2026-12-19_u6_suite.xml`); the same 4 failed each time.
 - **Models on the GPU.** The repo's `.venv` has a CPU build of llama-cpp-python. Put `../qube-scratch/llama_vulkan` first on `PYTHONPATH` for model runs, as S64 and S65 did.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
 - **Worker turns without a model.** `../qube-scratch/s64/s64_turns.py --stub` runs real `LLMWorker` turns on the NONE route, and records the messages and sampling (UV48).
@@ -3643,13 +3674,14 @@ Before you stop, even in the middle of a stage:
   - **U3d is done** (§6, U3d, As built): code `3e5f52c`, with this document in the commit after it. While a profile is active, the "User prefs" hint carries only Settings values; web queries keep the inferred units.
   - **U3b is done** (§6, U3b, As built): code `b01b636`, with this document in the commit after it. The budget counts the block; a turn whose window can't hold it goes without it, built exactly as a turn with no profile. The profile check counts the skills reserve (UV96), on the owner's decision.
   - **U3c is done** (§6, U3c, As built): code `c34a2ec`, with this document in the commit after it. Each turn's routing-debug record says whether the profile applied, and why not, without its text or name; `@diagnostics` shows the fields; ADR 006. routing_debug.log is written at the end of the turn (UV97), without the whole-prompt trace, on the owner's decision.
+  - **U6 is done** (§6, U6, As built): code `e4d2a05`, with this document in the commit after it. Deep research findings follow the profile's language and tone, under the report's own headings; a job whose window can't hold the profile goes without it (UD59). Phase 3's stages are all done.
 - **Next:**
   1. Outside this plan: the owner makes a release.
-  2. U6 on the owner's go (its brief is under U3c's). A PR for Phase 3 is the owner's call.
-  3. Fixes waiting for the owner's decision: UV96 (a skills reserve only for skills that can come; it changes budgets with no profile), UV98 (the routing record's history window) and UV99 (a line on the instructions fields in the `@diagnostics` text; it changes that prompt with no profile).
+  2. Phase 3 is complete: a PR for it when the owner asks; then Phase 4's kick-off review (§12.4), on the owner's go.
+  3. Fixes waiting for the owner's decision: UV96 (a skills reserve only for skills that can come; it changes budgets with no profile), UV98 (the routing record's history window), UV99 (a line on the instructions fields in the `@diagnostics` text; it changes that prompt with no profile), UV100 (deep research doesn't fit its sources to the window) and UV101 (counting with the model's tokenizer instead of the cautious estimate).
   4. UV91 and the ship bar stay open before Phase 4.
 - **For the owner:** UV76, the check after a load that never runs, is outside this plan and needs a decision.
-- **Next free IDs:** U23, UD59, UV100, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD60, UV102, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3724,6 +3756,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-19 | U3d | The "User prefs" hint while a profile is active: inferred values leave it, Settings values stay, web queries keep inferred units (UD17, UD5); 9 tests, 8 of 8 mistakes caught, U14 unchanged | Done | `3e5f52c` |
 | 2026-12-19 | U3b | The budget counts the block; a turn whose window can't hold it goes without it, built exactly as a turn with no profile (UD57). UV96 found the skills reserve UV94 left out; the owner chose to count it. 17 tests, 18 of 18 mistakes caught, U14 unchanged | Done | `b01b636` |
 | 2026-12-19 | U3c | Each turn's routing-debug record says whether the profile applied, and why not, without its text or name; `@diagnostics` shows the fields; ADR 006. UV97: routing_debug.log is now written at the end of the turn, on the owner's decision; the whole-prompt trace stays out of the log; UV98 and UV99 recorded for later. 15 tests, 19 of 19 mistakes caught, U14 unchanged, manual check on Qwen3.5-9B | Done | `c34a2ec` |
+| 2026-12-19 | U6 | Deep research findings follow the profile's language and tone under the report's own headings; a job whose window can't hold it with 512 tokens of findings goes without it (UD59). UV100 and UV101 recorded for later. 13 tests, 18 of 18 mistakes caught, U14 unchanged, manual check on Qwen3.5-9B. Phase 3's stages are all done | Done | `e4d2a05` |
 
 ---
 
