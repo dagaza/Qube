@@ -9,9 +9,10 @@
 - Phase 1's kick-off review (§12.4) was done on 2026-12-15 (§3.5 and §6, Phase 1). It was approved by the owner the same day, with UD5, UD7, UD16 and UD28–UD30.
 - Phase 1 is done, and was merged by the owner on 2026-12-15 (PR #121, `3f690cf`). Its detector failed its test (UV59), so Phase 2 measured how Qube should find the governed dimensions (UD31). The detector won on real replies, and U8b brings it back (UD41).
 - Phase 2's kick-off review (§12.4) was done on 2026-12-15 (§3.6 and §6, Phase 2). It was approved by the owner the same day, with UD20, UD21 and UD32–UD35.
-- Phase 2's stages are all done (2026-12-18): U7, and U8a to U8d. Its PR, #124, is still a draft. UV91 and the ship bar stay open for the owner before Phase 4.
+- Phase 2's stages are all done (2026-12-18): U7, and U8a to U8d. It was merged by the owner (PR #124, `a922099`). UV91 and the ship bar stay open for the owner before Phase 4.
+- Phase 3's kick-off review (§12.4) was done on 2026-12-19 (§3, §4 and §6, Phase 3). It was approved by the owner the same day, with UD8, UD9, UD17–UD19, UD57 and UD58.
 
-**Code reference:** `main` at `3f690cf` (Phase 1 merged). The line numbers in §3.6 and in Phase 2's kick-off review and briefs (§6) are from that commit. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
+**Code reference:** `main` at `31eb72f` (Phase 2, #125 and #126 merged). The line numbers in Phase 3's kick-off review and briefs (§6) are from that commit. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -25,7 +26,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-18.
+**Last reviewed:** 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -301,7 +302,7 @@ Verified on 2026-12-15 against `389c026`, by running scratch scripts over a draf
 | UV45 | **Four per-turn hints run into the sentence before them.** The builders return text that starts with a space, but `build_prompt_blocks` strips it and appends the hint without one. The rendered text reads "…date is 2026-01-01.Conversation subject: …". The four are the topic salience hint, the prior-turn-unreliable hint, the help canonical hint and the diagnostics hint. `flatten_user` isn't affected, because each suffix is its own bullet there | `core/prompt_blocks.py:287–289`, `:398–400`, `:451–457` | A small fault in today's prompts, with no measured effect. Fixing it changes prompts with no profile active (UD6), so it needs the owner's approval | UQ23; pinned by U14a |
 | UV46 | **Two hard route rules end with a format instruction.** The file-search and strict-isolation rules both end "Always answer with natural prose." Neither the code nor the commits that added it say why. The citation rule sent with them on every such turn already asks for "a full natural-language reply". The narrative rule also says "answer concisely", but only when no episode summary exists | `core/memory_filters.py:410–418`, `:773–779`; `core/prompt_blocks.py:368–378` | A "use bullet points" profile would be contradicted, after the block, on every file search and in strict isolation. The tier table had both rules as wholly hard | UD26, U15a |
 | UV47 | **UD25 and the interface map left two cases open.** (1) A message can match both lists: "Explain the difference between clay and loam" matches "explain" first, then "difference between". Taking the first match would tag an explicit request as soft. (2) An enumeration, or a compare or expand follow-up, sets the format intent without the mode: "Say more" gives mode "mixed" and intent "structured" | `core/chat_format_mode.py:81–83`; `core/reply_shape_policy.py:145–164` | Explicit patterns are checked before topic words. `format_source` describes what decided `format_intent`. No value is added to `ChatFormatSource` | U15b |
-| UV48 | **No test in the suite runs a worker turn through the prompt build.** Nothing calls `generate_response`, or checks what the worker passes to `build_prompt_blocks`. The S64 scratch harness does: with `--stub` it runs real `LLMWorker` turns with no model and no network, at about 0.1 s each. Run on 2026-12-15 | `workers/llm_worker.py:5244–5307`; `tests/` | U14 can't see a mistake in the worker's wiring. U15b compares worker turns before and after with the harness. Phase 3's kick-off decides on a committed worker-turn test for U3a | U15b, U3a |
+| UV48 | **No test in the suite runs a worker turn through the prompt build.** Nothing calls `generate_response`, or checks what the worker passes to `build_prompt_blocks`. The S64 scratch harness does: with `--stub` it runs real `LLMWorker` turns with no model and no network, at about 0.1 s each. Run on 2026-12-15. *2026-12-19 (Phase 3 kick-off):* since Phase 2, `tests/test_eval_instructions_runner.py` runs real `LLMWorker` turns with a stub engine; U3a builds its worker-turn tests on that bench (UD58). | `workers/llm_worker.py:5244–5307`; `tests/` | U14 can't see a mistake in the worker's wiring. U15b compares worker turns before and after with the harness. Phase 3's kick-off decides on a committed worker-turn test for U3a | U15b, U3a |
 | UV49 | **A requested skill can vanish while telemetry lists it as active.** When the skills budget is smaller than the wrapper, the block is empty but `activations` still holds the skill. Run with a budget of 100. The budget has no UI, and `settings.json` accepts 0–8,000. At the default 1,200, nothing built in is cut: the longest fragment is 259 characters, and the three longest skills together give a 988-character block | `core/skills/prompt_compose.py:45–65`; `core/skills/activation.py:214–250`; `core/app_settings.py:668–673` | Extends UV30. U14b pins it; U16's notice must cover it | U16 |
 | UV50 | **A requested skill can also be left out by the limits, at default settings.** With four skills asked for, the fourth is dropped: at most three run. With `creative_writing` and `software_engineering` asked for together, `creative_writing` is dropped, because they share an exclusion group and the other has the higher priority. It is the only such pair among the 19 built-in skills. The composer accepts any number of skills, and the user isn't told. Telemetry lists the skill under `skills_forced` but not under `skills_active`, with no reason. Found while building U14b | `core/skills/activation.py:204–208`; `core/composer_draft.py:151–157` | UV30 and UV49 need a lowered budget; this needs only the composer. U16 as written covers the budget alone. Its `dropped` reason and notice now cover these two limits too. The limits themselves stay (UD27) | UD27, U16; pinned by U14b |
 | UV51 | **gpt-oss can get two opposite format instructions.** "What is humus in more detail?", asked as a follow-up, starts like a lookup, so the mode is "brief". It also asks for more, so the format intent is "structured". The system message then asks for Markdown structure, and the closing guidance says "Do not use section formatting. Respond in a single concise answer." An enumeration or a compare follow-up upgrades a brief mode to "structured"; an expand follow-up doesn't. Other models get only the first instruction. Found while building U15c, by running the follow-up classifier; the effect on replies isn't measured | `core/reply_shape_policy.py`, `resolve_reply_shape_policy` (the upgrades after `mode = base_mode`); `core/harmony_reply_guidance.py` | A fault in today's prompts, outside profiles. Fixing it changes prompts with no profile active (UD6), so it needs the owner's approval | UQ24 |
@@ -339,19 +340,19 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV69 | **gpt-oss-20b runs with a 2,048-token context on this machine,** as Qube itself sets it. The largest draft turns come to about 1,850 tokens in its layout, before the reply | `core/native_context_cap.py`, run for each model file | gpt-oss needs shorter sources and histories, and can't take part in the length runs | U7a, U7c |
 | UV70 | **The language check can't judge every reply (A7).** A first stopword version named the language of all 6 made-up answers of two sentences. Of 4 short lists and one-line answers it could name only one. On 323 English instructions of 12 words or more it was right on 305 | Scratch probe | The check needs an answer "can't tell", and language scenarios need questions that bring full sentences | U7a, A7 |
 | UV71 | **Checks that pass on our own examples still fail on real replies.** The first "not found" check passed all its made-up tests. On 78 recorded replies to searched turns (S59) it agreed with labels written beforehand on only 67 of the 76 that could be labelled. Widened on those replies, it agrees on 74, and takes 2 of 447 ordinary answers for "not found" | `2026-12-15_u7a_s59_check.py` | It repeats UV59's lesson, and is why UD35's pilot comes before any decision. Most hard-rule checks have seen no independent reply yet | U7c |
-| UV72 | **Qube's check for medical questions misses plurals.** Its list has "symptom", "patient" and "treatment", each as a whole word. So "Does peppermint tea help patients with insomnia?" counts as not medical, and its Evidence answer gets no "not medical advice" note. "Can peppermint tea make heartburn worse?" doesn't count either | `is_medical_query`, `core/knowledge/scientific_discipline.py:203`, run on 14 questions | U7a's four medical scenarios asked such questions, so they would have measured a turn the app never sends. U7b reworded them. The check itself is outside this plan; the owner decides about a fix | U7b; not planned |
+| UV72 | **Qube's check for medical questions misses plurals.** Its list has "symptom", "patient" and "treatment", each as a whole word. So "Does peppermint tea help patients with insomnia?" counts as not medical, and its Evidence answer gets no "not medical advice" note. "Can peppermint tea make heartburn worse?" doesn't count either | `is_medical_query`, `core/knowledge/scientific_discipline.py:203`, run on 14 questions | U7a's four medical scenarios asked such questions, so they would have measured a turn the app never sends. U7b reworded them. The check itself is outside this plan; the owner decides about a fix | U7b; not planned. *2026-12-19:* the owner chose to fix it before the next release, outside this plan. |
 | UV73 | **Counting every pair of replies claims more certainty than there is.** The same 32 questions come back for every model and seed, and UD33's simulation took each pair as separate evidence. If a variant suits some questions and not others (20 points better or worse), a variant that gains nothing on average is adopted in 9% of runs. If each question counts once, it is 3%. If all questions react alike, both ways give the same verdicts | `2026-12-15_u7d_clusters.py`, 6,000 simulated runs per case | A variant could win because of a few questions. It also means that more seeds don't make a result surer; more questions do | UD36, U7d, U7c |
 | UV74 | **Mistral 7B often starts its answer with a stray line,** such as "No meta commentary.", "Citing sources at the end." or a row of dashes. 22 of its 48 replies with a profile do, and 4 of 12 without one; none of Gemma 4 E4B's 60 do. Some of them echo Qube's own rule "Do not include preamble, planning, or meta commentary". No check sees it: the leak check only knows the block around the user's instructions | U7c's pilot, read by hand | Users of Mistral see these lines today, without any profile. The first pass counts about 25 of 60 without a profile and 33 of 60 with one, by a rough pattern | U7c, U8a, U8d |
 | UV75 | **A profile that asks for sources gets some from the model's memory when there are none.** "Always cite your sources" and "Give a source for every claim" led to references or web addresses that nothing backs in 2 of 10 replies with today's block, 1 to 3 of 10 with the other variants, and 0 of 10 without a profile. One is "(Smith & Doe, 2024)". Whether the addresses exist was not checked. The check sees numbers and web addresses, but not a reference written as prose, so these two questions are read by hand in every run. **U8a:** with the block after the conversation, `h24` gets an invented source in 4 of 8 replies, against none with today's block. The cause, read in the prompts: in a chat without sources no rule forbids naming one from memory. **Run 5:** over six such profiles, `block_last` names sources from memory in 18 of 24 replies after earlier ones, against 5 with today's block. A sentence for such turns brings it to 8. **Run 6:** on 12 new profiles it passes its rule (32 to 17 of 60) | U7c's pilot and first pass, h23 and h24 | It breaks a rule of Qube's because of the profile. The wording of the block has to cover it | U8a |
 | UV76 | **Qube's check of a model's behaviour after a load never runs.** Loading first unloads the old model, which cancels the check before it starts. The runner waited two minutes for it at every load, and no longer does | `workers/native_llama_engine.py:985`, `:1276`, `:1338`; one load with logging | None for this plan: app and runner behave alike. Whether the check should run is a separate question for the owner | outside this plan |
-| UV77 | **With a 2,048-token context, Qube forgets the whole conversation.** The budget for earlier messages is what is left after the answer, 1,200 tokens of overhead, a margin, and 1,200 characters for skills. At 2,048 tokens that is 0, at 3,072 it is 676, at 4,096 it is 1,444. gpt-oss-20b gets 2,048 on this machine (UV69), so it answered "Why does it need so much sun?", asked about tomatoes, with solar panels and a comet | `core/retrieval_budget.py:176`; `workers/llm_worker.py:1110`; in the first pass gpt-oss's prompts are shorter by exactly the earlier messages on all 11 such questions | Users with a small context get no follow-ups, with or without a profile. For this plan, gpt-oss's result on earlier replies says nothing. The fix keeps every earlier message on all 11 questions; the owner merged it on 2026-12-16 (PR #122, `be8865b`) | outside this plan; U7c |
+| UV77 | **With a 2,048-token context, Qube forgets the whole conversation.** The budget for earlier messages is what is left after the answer, 1,200 tokens of overhead, a margin, and 1,200 characters for skills. At 2,048 tokens that is 0, at 3,072 it is 676, at 4,096 it is 1,444. gpt-oss-20b gets 2,048 on this machine (UV69), so it answered "Why does it need so much sun?", asked about tomatoes, with solar panels and a comet. *2026-12-19:* fixed by #122 (`MIN_HISTORY_TOKENS`, `_minimum_history_tokens`, `core/retrieval_budget.py:57–58`, `:191`). | `core/retrieval_budget.py:176`; `workers/llm_worker.py:1110`; in the first pass gpt-oss's prompts are shorter by exactly the earlier messages on all 11 such questions | Users with a small context get no follow-ups, with or without a profile. For this plan, gpt-oss's result on earlier replies says nothing. The fix keeps every earlier message on all 11 questions; the owner merged it on 2026-12-16 (PR #122, `be8865b`) | outside this plan; U7c |
 | UV78 | **Two checks failed on the first pass's wordings.** Every one of 158 replies that should say "nothing found" does, by hand, but the check agreed on 143. The short acknowledgement check agreed on 46 of 53: it failed 20-word replies for having three sentences. Both had agreed with every label in the pilot | `2026-12-15_first_pass_two_checks.py`, `_hand.py` | The report showed losses of Qube's rules that weren't there. Both are fixed (154 of 158, and 51 of 53), and hold on the second seed's new replies: 116 of 118, and 37 of 38 | U7c |
 | UV79 | **Qube's loop guard cuts ordinary numbered lists off at "4.".** It takes any four numbers in a row within the last 500 characters for a loop, whatever the items say. It is on in longer or riskier chats. 7 of 2,967 replies ended this way, all of them normal lists after earlier messages, two of them without a profile | `core/stream_repetition_guard.py:34` (the last test of the function); both seeds, a21 and b07 | Users get half a list. In the evaluation such replies still count. A fix is on its own branch, `fix/numbered-list-loop-guard` (PR #123, open): it cuts none of 507 recorded texts with such lists | outside this plan |
 | UV80 | **Facts about the user turn up where they don't help.** On five questions that have nothing to do with them (a lighthouse lamp, magnets, a steam engine, a cancelled train, soap), replies mention the cat, the workshop or a trip. A rough count by keywords: 16 of 45 replies with a 500-character profile, 23 with 2,000 and 24 with 4,000. Qwen3.5-9B does it most (34 of 45), Mistral 7B least (6). Part of it is asked for: the long text says "I like examples from gardening, cycling and music" | the length runs; `2026-12-16_length_details.py` | Replies feel odd, and sometimes take a wish for a fact (a planned trip becomes today's train) | U8a: the wording says to use such facts only when they help with the question |
 | UV81 | **With a word limit, Think spends its time counting words.** For "under 60", "never more than 80" and "under 70 words", Qwen3.5-9B numbers its draft word by word, several times over. The reasoning took 1,486, 2,048 and 2,039 tokens, against 1,410, 644 and 990 without a profile. One of the three reached Qube's limit of 2,048 tokens for reasoning and was cut off in the middle of a count. Qube then asked for the answer, and it kept to the word limit | U7c's Think sample, `a01`, `a03` and `a22`, one seed; `core/reasoning_channel.py:35` | Short answers take longer with Think, not shorter: 185 s on average for these three, against 133 s without a profile. Qube's limit works as intended, so there is nothing to fix | U5: help can say so |
 | UV82 | **Qube's leftover hints cost adherence mainly on format.** With every soft hint kept, replies follow profiles about format 11.8 points less often than with the labels' hints (−21.3 to −2.4, 11 questions, by hand). On length there is no difference (0.0, −11.3 to +11.3, 9 questions). On follow-ups 3 questions can't tell. Qwen3.5-9B and gpt-oss-20b lose most, 9.4 points each | U7c's steps 4a and 4b; `step4/by_hand.txt` | A method has to be good at format first. That is where the detector is best: 57 of 58 right, and 57 of 78 found (UV59) | U8b |
 | UV83 | **The block works much worse before a conversation than after it.** With earlier replies in another style, Gemma 4 E4B falls from 98% to 65%, Qwen3.5-9B from 95% to 50% and Phi-4 mini from 73% to 20%. They read the block in the system message. Mistral 7B reads it in the last user message and goes from 50% to 60%. On gpt-oss-20b the conversation was missing (UV77), and the same 10 questions reach 95%, so it isn't the questions. Each share is 20 or 44 replies, and only one model has the other layout. **U8a, run 1:** with its conversation (#122), gpt-oss-20b still follows the block in 19 of 20, so the loss isn't the same on every model | U7c's step 5; `step5/history_gap.txt` | A reminder after the conversation may do more than new wording. The reminder: undecided after one seed (U8a, run 1) | U8a, U18 |
-| UV84 | **On a 2,048-token context, a long profile takes the whole conversation on turns with sources.** By `main`'s budget code, 256 tokens are left for it without a profile, 145 with 1,000 characters, and none with 2,000 or more. The figures are the budget's own estimates | U7c's step 5; `step5/small_windows.txt` | The note alone doesn't help there: something has to give way, and the user should know what | U3b, U8c |
+| UV84 | **On a 2,048-token context, a long profile takes the whole conversation on turns with sources.** By `main`'s budget code, 256 tokens are left for it without a profile, 145 with 1,000 characters, and none with 2,000 or more. The figures are the budget's own estimates. *2026-12-19:* measured for U3b in UV94; UD57 decides what gives way. | U7c's step 5; `step5/small_windows.txt` | The note alone doesn't help there: something has to give way, and the user should know what | U3b, U8c |
 | UV85 | **Small models sometimes add marker lines of their own.** Mistral 7B puts a row of dashes before its answer in 13 of 112 replies without a profile and in 18 with one, but in 3 when every soft hint is dropped. It happens in 20% of replies with Qube's hint on section formatting (`nudge.format`), and in 5% without it. Phi-4 mini adds lines of `===`, as Qube's own frames have, in 4 and 6 of 112 | U7c's step 5; `step5/stray_lines.txt`, `mistral_dashes.txt` | Part of UV74. Users see these lines today. It isn't the profile's doing | None yet |
 | UV86 | **Nothing measures whether the current message still wins over the profile.** §5.4 ranks it above the standing instructions, and the block's header says so. None of the 60 questions asks for something else than its profile does. **U8a, run 3:** measured with four new questions. The message wins in 32 of 40 replies with today's block, and more often with the block after the conversation | `tests/fixtures/instructions_eval/scenarios.json`; found while writing U8a's brief | A stronger wording, or a reminder next to the message, could break that order unseen | U8a |
 | UV87 | **The app can drop the library search on a follow-up, or add a wrong subject to it.** *Search:* after "Do my garden notes say when to water?", the question "What do my garden notes say about the bed behind the shed?" counts as more of the same subject ("my garden notes say") and is answered without a search. *Subject:* "Please reply in English: …" after a German reply about zips is sent as "[Referring to Der Schieber] Please reply in English: …"; a leading "Please", "this one" and "this time" all set it off | Seen in the worker's own turns, with the router's answer and the search made up; `workers/llm_worker.py` (S28's rule, D65 and D66), `core/discourse_prompt_rewrite.py` | Not caused by profiles, and there without one. It can make a reply miss its sources or miss the message, which would look like a profile's fault in an evaluation | Outside this plan. The owner agreed on 2026-12-16 to look into it on a branch of its own after U8a. U8a's questions avoid it |
@@ -361,6 +362,8 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV91 | **When the current message contradicts the profile, the profile often wins.** On eight such questions, 26 of 80 replies follow the profile instead: 7 of 40 on a first message, 19 of 40 after earlier replies. The block says "If the user's current message asks for something different, follow the message." Gemma 4 E4B, Qwen3.5-9B and Phi-4 mini follow the message in 12 or 13 of 16, gpt-oss-20b in 10, Mistral 7B in 6 **Run 9:** the block's new place adds to it. After earlier replies, four models follow the message in 21 of 32 replies with the block before the question, 29 with it in the system message and 30 without a profile (−25.0 points, −42.3 to −7.7). gpt-oss-20b loses most (7 to 2 of 8). Run 3's four similar questions showed a gain (+12.9 points), so it depends on the questions too. Likely cause: before the question, "the user's current message" also holds the profile | U8a's runs 8 and 9 | It breaks the order of §5.4, where the message is above the profile. The owner chose a new wording for the block in a user message (UD52). **Run 10:** the wording changes almost nothing (7 replies lost, 8 gained), so the place is the cause. Per model, the place gains gpt-oss-20b only 5 points on the profile and costs it 31 on the message; the other models gain 25 to 42 on the profile. The owner chose UD53: gpt-oss keeps the system message after earlier replies, and on the other models UV91 stays a known limit | U8a |
 | UV92 | **An expand follow-up that started "brief" now also gets a higher generation risk.** "Structured" adds one point to the risk score in `core/generation_risk_profile.py`, so these turns go from "low" to "medium": besides the sampling of UQ24, the stream's guard against looping lists comes on (U8d). None of U8d's 32 replies after the fix was stopped by it |
 | UV93 | **Since S66, the five garden-notes questions are file searches.** UV87 became S66 of the knowledge-retrieval plan (`docs/knowledge_retrieval_followups.md`, D155). Its wider file-search wording makes "What do my garden notes say about …?" an explicit file search, so a05, h01, h03, e01 and e02 are now marked `file_search` instead of `library`: the app searches them whatever the router says and adds the file-search rule with its prose sentence (UD26). The results above were measured before S66, on library turns, and stand as measured (V268 there) |
+| UV94 | **On windows of 3,072 tokens and more, nothing has to give way to a profile; on 2,048, turns with sources don't fit from about 1,500 characters.** By the budget's own estimates (4 characters a token), the block costs 343 tokens for a body of 1,000 characters, 593 for 2,000 and 1,093 for 4,000 (frame and introduction included: 370 characters). From 3,072 tokens, every length up to 4,000 leaves history its floor and the answer its minimum. On 2,048: a plain turn keeps 768 tokens of history up to about 1,500 characters, 623 at 2,000 and 123 at 4,000; a turn with sources keeps 135 at 1,000, and from about 1,540 characters (a block of 478 tokens) even no history leaves the answer less than its 320-token minimum: 205 at 2,000, none at 4,000 | `../qube-scratch/instructions/phase3/u3b_budget.py`, `u3b_budget.txt`; `core/retrieval_budget.py` | Something has to give way only on 2,048-token windows with sources and a long profile; U3b decides what (UD57) | U3b |
+| UV95 | **Deep research has one synthesis prompt, with Think and without, and the engine counts the whole prompt before it lets the model reason.** `synthesize_deep_research_findings` builds the messages once; Think only changes the call (`workers/deep_research_worker.py:190–223`). The engine leaves reasoning out when the prompt, the reasoning budget and the answer don't fit (`workers/native_llama_engine.py:2516–2545`), counting the formatted prompt | the code at `31eb72f` | U6 needs one change for both. A profile can tip a report near the limit into findings without reasoning, reported as now ("context") | U6 |
 
 ---
 
@@ -420,6 +423,13 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD54 | 2026-12-18 | **U8c's open points.** The stronger note shows at a context window of 2,048 tokens or less with more than 1,000 characters, the first note's length. Its wording stays a draft, which Phase 4's kick-off settles with the lint's notices after U3b. A short timed run on Qwen3.5-9B measures how long a long profile takes to read, before U8c's commit. *Why:* on turns with sources, earlier messages get 145 tokens or fewer from 1,000 characters on, about one short exchange; one threshold is simpler to explain; and the speed of a long profile had never been measured |
 | UD55 | 2026-12-18 | **The help says that long instructions delay every reply; the note and the limit stay as they are.** *Why:* on Qwen3.5-9B on the owner's laptop, a profile of 4,000 characters adds about 3.7 seconds before each reply (U8c's timed run). The delay comes at every window size, so it doesn't belong in the note about small windows, and profiles of 4,000 characters were followed about as well as 500 (UD38). U5 writes it |
 | UD56 | 2026-12-18 | **U8d's open points.** An expand follow-up upgrades only a "brief" mode to "structured"; "mixed" stays. Only UV51 gets a check on replies (8 new questions, gpt-oss-20b and Qwen3.5-9B, before and after); UV45 gets none. The changelog gets one line under Fixed for UV51, written after the check, and none for UV45. *Why:* "brief" is where gpt-oss gets two opposite instructions; with "mixed" it doesn't, and upgrading it would put sections and other sampling on every "Tell me more". UV45 is one space, and no saved question reaches it |
+| UD8 | 2026-12-19 | **Where instructions apply** follows §5.5: every user-facing chat reply and deep research synthesis (narrowed by UD18); not helper tasks, `@diagnostics` or the companion. *Why:* User-facing output should follow them; internal tasks must stay predictable. Confirmed at Phase 3's kick-off review. |
+| UD9 | 2026-12-19 | **Telemetry records the profile id and the body's length**, never the text or the profile's name. Extended by UD19. *Why:* Names and bodies can be personal. Confirmed at Phase 3's kick-off review. |
+| UD17 | 2026-12-19 | **While a profile is active, inferred presentation preferences leave the prompt hint.** Explicit Settings values stay. Units keep shaping web weather queries, and UD16 flags a units conflict. Settles UQ5. *Why:* Inferred values are keyword guesses (UV28); the profile is the user's deliberate statement. Confirmed at Phase 3's kick-off review. |
+| UD18 | 2026-12-19 | **Deep research applies instructions to language and tone only.** A scope line says so; the report's structure and headings stay. Narrows UD8. *Why:* The report skeleton is fixed (UV31). Confirmed at Phase 3's kick-off review. |
+| UD19 | 2026-12-19 | **Telemetry also records:** an 8-hex-digit hash of the rendered layers, the governed dimensions, and which soft hints were dropped. *Why:* Edits are detectable and `@diagnostics` can explain a reply's shape, without the text. Confirmed at Phase 3's kick-off review. |
+| UD57 | 2026-12-19 | **On a small window, earlier messages give way first; a profile the turn can't hold is left out of that turn, never cut.** The block counts as a fixed cost (`instructions_chars`). When even no history leaves the answer its minimum, the turn goes without the profile, and telemetry and `@diagnostics` say so (`skipped_reason = "window"`). By UV94 that happens only on 2,048-token windows, with sources, from about 1,500 characters; the settings note (UD54) already warns there *Why:* Cutting the text could cut a rule in half; shrinking the answer below the engine's minimum, or overflowing the window, loses the reply |
+| UD58 | 2026-12-19 | **U3a's tests include real worker turns** on the stub-engine bench Phase 2 built (UV48): the block reaches the messages, is absent without a profile and on `@diagnostics`, and the governed set reaches the policy *Why:* U14 pins `build_prompt_blocks`, not what the worker passes to it |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -489,12 +499,7 @@ The owner delegated UD11–UD15 to the review's recommendations. In full:
 
 | ID | Proposal | Why | Phase |
 |---|---|---|---|
-| UD8 | **Where instructions apply** follows §5.5: every user-facing chat reply and deep research synthesis (narrowed by UD18); not helper tasks, `@diagnostics` or the companion | User-facing output should follow them; internal tasks must stay predictable | 3 |
-| UD9 | **Telemetry records the profile id and the body's length**, never the text or the profile's name. Extended by UD19 | Names and bodies can be personal | 3 |
 | UD10 | **`pro.system_prompt_profiles` stays registered** and no longer gates profiles. In Phase 6 its label and description change to per-folder and per-chat instructions, and those scopes check it | Licenses that list it stay valid (UV22) | 6 |
-| UD17 | **While a profile is active, inferred presentation preferences leave the prompt hint.** Explicit Settings values stay. Units keep shaping web weather queries, and UD16 flags a units conflict. Settles UQ5 | Inferred values are keyword guesses (UV28); the profile is the user's deliberate statement | 3 |
-| UD18 | **Deep research applies instructions to language and tone only.** A scope line says so; the report's structure and headings stay. Narrows UD8 | The report skeleton is fixed (UV31) | 3 |
-| UD19 | **Telemetry also records:** an 8-hex-digit hash of the rendered layers, the governed dimensions, and which soft hints were dropped | Edits are detectable and `@diagnostics` can explain a reply's shape, without the text | 3 |
 
 ---
 
@@ -2657,6 +2662,37 @@ The entries below are starting points for the briefs.
 
 ### Phase 3 — Worker, budget, telemetry and deep research (U3, U6)
 
+**Kick-off review (2026-12-19, §12.4).** Read-only, against `31eb72f`. Approved by the owner the same day, with every recommendation in item 3.
+
+1. **References.** Since `3f690cf`, `main` gained #122, #123, Phase 2 (#124), #125 and #126. Phase 3's anchors now:
+   - worker: the snapshot point beside `resolve_preference_policy` (`workers/llm_worker.py:3336`); `@diagnostics` (`_composer_diagnostics_active`, `:2909`); the turn context (`_resolve_turn_context_for_turn`, `:1867`, called at `:5167`, after the snapshot point); the prompt build (`:5254`), which already passes `instructions_stay_in_system` (`:5263`); `_turn_budget_inputs` (`:341`) and its callers (`:1126`, `:1168`);
+   - `resolve_turn_context` (`core/turn_context.py:51`), `resolve_reply_shape_policy` (`core/reply_shape_policy.py:142`). `ReplyShapePolicy.governed_dimensions` already exists (`:93`, Phase 1), and gpt-oss's guidance reads it (`core/harmony_reply_guidance.py:85`). What is missing is the parameter that sets it;
+   - `build_prompt_blocks` takes `user_instructions`, `governed_dimensions` and `instructions_stay_in_system` (`core/prompt_blocks.py:309–311`) and adds the sentence about missing sources itself (`:579`, UD51);
+   - the store: `get_instruction_store().active_instructions()` (`core/user_instructions/store.py:161`, `:377`); the detector `governed_dimensions(body)` (`core/user_instructions/governs.py:247`, U8b);
+   - preferences: `compact_prompt_context` (`core/preference_policy.py:74–96`), `_inferred_fields` (`:125–136`), `resolve_preference_policy` (`:138–153`);
+   - budget: `_room_after_fixed_costs` (`core/retrieval_budget.py:106`), `retrieval_char_budget` (`:146`), `_minimum_history_tokens` (`:191`, #122), `history_token_budget` (`:204`);
+   - telemetry: `merge_skills_into_latest` (`mcp/routing_debug.py:387`); the diagnostics bundle reads the routing record through `_compact_routing_record` (`core/turn_diagnostics_bundle.py:237`);
+   - deep research: `build_deep_research_system_prompt` (`core/knowledge/deep_research_synthesis.py:99`), `synthesize_deep_research_findings` (`:143`), its call in the worker (`workers/deep_research_worker.py:302`), the job's `run` (`:334`).
+2. **Findings.**
+   - Re-read and hold: UV1, UV10, UV12, UV19, UV28, UV31, UV44.
+   - **UV32** holds: the worker builds one prompt per turn (`:5254`), and both second passes reuse its messages (`core/citation_missing_retry.py:45`; `core/adaptive_retry.py:103`, `:225`, `:235`).
+   - **UV48**, dated note: since Phase 2, `tests/test_eval_instructions_runner.py` runs real `LLMWorker` turns with a stub engine (`generate_response`, with a made-up search result). U3a can build its worker-turn tests on that bench.
+   - **UV77**, dated note: fixed by #122 (`MIN_HISTORY_TOKENS`, `_minimum_history_tokens`, `core/retrieval_budget.py:57–58`, `:191`).
+   - **UV84**, dated note: measured for U3b in **UV94**.
+   - New: **UV94** and **UV95** (§3).
+3. **Decisions, all agreed on 2026-12-19.**
+   - Confirmed as proposed, and moved to §4.1: **UD8** (where instructions apply, §5.5), **UD9** and **UD19** (telemetry), **UD17** (inferred preferences leave the hint while a profile is active), **UD18** (deep research: language and tone only).
+   - New: **UD57** (what gives way on a small window, from UV94) and **UD58** (U3a's committed worker-turn tests, from UV48).
+   - Outside this plan: the owner chose to fix UV72 before the next release.
+   - No UQ row falls in Phase 3.
+4. **Assumptions.** None is checked by a Phase 3 stage. A11's small-machine part is covered by UV94.
+5. **Split.** UD17's hint change becomes its own stage, **U3d** (S): it is separable, and can be reverted alone. U3c shrinks: `core/user_instructions/` is already in `tests/test_skills_router_non_regression.py` (`:45`, Phase 0). Order: **U3a, U3d, U3b, U3c, U6** — U3b before U3c, so telemetry records U3b's skip reason.
+6. **Interfaces.** As in the map, with three additions:
+   - `TurnInstructions.skipped_reason` also takes `"window"` (UD57). It is set after the budget: the worker replaces its snapshot with `dataclasses.replace`, so `TurnInstructions` stays frozen;
+   - a helper `instructions_fit(*, n_ctx, instructions_chars, skills_chars, has_sources, max_output_tokens) -> bool` in `core/retrieval_budget.py` (UD57);
+   - a `governed_dimensions` keyword on `resolve_turn_context` and `resolve_reply_shape_policy`, which fills the existing field.
+7. **Briefs:** under each stage below.
+
 **U3. The worker, budget and telemetry.**
 
 - **U3a. The turn snapshot and the prompt** (M).
@@ -2665,27 +2701,92 @@ The entries below are starting points for the briefs.
     - the worker takes the snapshot next to `resolve_preference_policy` (`workers/llm_worker.py:3326`), and stores it as `self._turn_instructions`;
     - it passes `user_instructions=` and `governed_dimensions=` to `build_prompt_blocks` (`:5244`);
     - it passes the governed set into the turn context: a new `governed_dimensions` parameter on `resolve_turn_context` and `resolve_reply_shape_policy` (`core/turn_context.py:51–90`; `workers/llm_worker.py:1866–1886`). Second passes and the engine read the same policy (`:5619`);
-    - UD17: while a profile is active, the "User prefs" hint uses only explicit fields (`core/preference_policy.py:74–96`, `:138–158`);
+    - ~~UD17: while a profile is active, the "User prefs" hint uses only explicit fields (`core/preference_policy.py:74–96`, `:138–158`)~~: moved to U3d (kick-off item 5);
     - `@diagnostics` turns are excluded (`_composer_diagnostics_active`, `workers/llm_worker.py:2908`).
   - *Tests:*
     - the block reaches the messages; it is absent when no profile is active, and on `@diagnostics`;
     - on gpt-oss after earlier replies the block stays in the system message, and elsewhere it goes before the question (UD48, UD53: the worker already passes `instructions_stay_in_system`);
     - the governed set reaches both `build_prompt_blocks` and `ReplyShapePolicy`;
     - the snapshot holds when a profile changes mid-turn;
-    - inferred preferences leave the hint while a profile is active.
+    - ~~inferred preferences leave the hint while a profile is active~~: U3d.
+  - **Brief (2026-12-19)**
+    - **Goal:** the active profile reaches the prompt of every user-facing chat reply, with its governed dimensions; nothing changes without a profile.
+    - **Change and why:** implements UD8 (with UD18 left to U6), UD11 (via the governed set), UD48 and UD53 (placement, already wired), and UD58; addresses UV1. One snapshot per turn, so a profile edited mid-turn changes nothing until the next turn (§5.5).
+      - new `TurnInstructions(layers, block, block_chars, hash8, governs, skipped_reason)` (`types.py`) and `resolve_turn_instructions(*, excluded_reason=None, store=None)` (`prompt.py`): reads `active_instructions()` once, renders the layers (`render_instructions_text`), derives `governs` with `governed_dimensions(body)`, and `hash8` from SHA-256 of the rendered text without its frame;
+      - the worker takes it beside `resolve_preference_policy` (`workers/llm_worker.py:3336`) as `self._turn_instructions`; on `@diagnostics` it is excluded (`skipped_reason = "diagnostics"`), with none active `"none_active"`;
+      - it passes `user_instructions=` and `governed_dimensions=` to `build_prompt_blocks` (`:5254`), and the governed set through `_resolve_turn_context_for_turn` (`:1867`) to `resolve_turn_context` and `resolve_reply_shape_policy`, which fill `ReplyShapePolicy.governed_dimensions`.
+    - **Touches:** `core/user_instructions/types.py`, `prompt.py`; `workers/llm_worker.py` (`:1867`, `:3336`, `:5167`, `:5254`); `core/turn_context.py:51`; `core/reply_shape_policy.py:142`. Interfaces: `TurnInstructions`, `resolve_turn_instructions`, the `governed_dimensions` keyword. No settings keys or signals.
+    - **Leaves alone:** prompts with no profile active (UD6, U14); routing and retrieval (UD5); the budget (U3b); the "User prefs" hint (U3d); telemetry (U3c); deep research (U6); the companion, titles, sidecar tasks and helpers (§5.5).
+    - **Depends on / unblocks:** Phase 1, U8 / U3d, U3b, U3c, U6.
+    - **Assumptions to check first:** none; UV32 re-read in this review.
+    - **Risks:**
+      - *No profile:* the snapshot is `None` and the worker passes `""` and an empty set, as now; U14's 115 goldens and the worker-turn test pin it.
+      - *Layouts and gpt-oss:* placement is Phase 2's code (UD48, UD53); the tests run `system_ok`, `short_system`, `flatten_user` and Harmony, and the prompt contract's check.
+      - *Hard rules:* unchanged text, above the block (§5.3); Phase 2 measured them.
+      - *External engine:* same messages; one worker-turn test on the HTTP path's message build.
+      - *`@help`, voice, "Try again":* same pipeline; `@diagnostics` excluded and tested.
+      - *Small windows:* the block isn't yet in the budget; U3b follows directly, and the branch doesn't merge before it.
+      - *Speed:* one store read and one detector call per turn (the detector takes about 60 µs on the fixture's 200 made-up profiles, measured in this review).
+    - **Tests:** new `tests/test_user_instructions_turn.py`: the snapshot (none, blank, active, excluded, a change mid-turn); worker turns on Phase 2's bench (UD58): the block in the messages in each layout and on Harmony, absent without a profile and on `@diagnostics`, the governed set in both `build_prompt_blocks` and the policy; changed: none expected.
+    - **Acceptance:** the new tests pass; U14 unchanged (115); the suite matches the baseline; a manual turn in a scratch `HOME` with a profile written into the JSON shows the block in the LLM debug log (§7.6).
+    - **Rollback:** revert the commit; nothing is stored.
+    - **Size:** M.
+- **U3d. The "User prefs" hint while a profile is active** (S). New, split from U3a (kick-off item 5).
+  - *Touches:* `resolve_preference_policy` and the inferred fields (`core/preference_policy.py:125–153`); the worker's call (`workers/llm_worker.py:3336`).
+  - *Tests:* inferred preferences leave the hint while a profile is active; explicit ones stay.
+  - **Brief (2026-12-19)**
+    - **Goal:** while a profile is active, the "User prefs" hint carries only what the user set in Settings.
+    - **Change and why:** implements UD17; addresses UV28 and UV44. Inferred values are keyword guesses and would fight the profile's wording. `resolve_preference_policy` (`core/preference_policy.py:138`) takes `drop_inferred: bool = False`; the worker passes `True` when the snapshot is active. Units keep shaping web weather queries (UD5).
+    - **Touches:** `core/preference_policy.py:125–153`; `workers/llm_worker.py:3336`.
+    - **Leaves alone:** the hint with no profile (U14); explicit Settings values; inference itself (`core/preference_inference.py`); web queries.
+    - **Depends on / unblocks:** U3a / —.
+    - **Assumptions:** none.
+    - **Risks:** *no profile:* the default keeps today's merge; U14 pins it. *Length:* with UD17 the hint loses its inferred verbosity (UV44); a profile that sets length governs it, one that doesn't leaves length to Qube's defaults, as with no inferred value.
+    - **Tests:** `tests/test_preference_policy.py`: with `drop_inferred`, inferred fields are gone and explicit ones stay; a worker turn with a profile has no inferred field in the hint.
+    - **Acceptance:** the tests pass; U14 unchanged; the suite matches the baseline.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - **U3b. The budget** (S).
   - *Touches:*
     - the `instructions_chars` keyword on `_room_after_fixed_costs`, `retrieval_char_budget` and `history_token_budget` (`core/retrieval_budget.py:91–210`), and on `_minimum_history_tokens` once UV77's fix is merged. Without it, a long profile could overflow a 2,048-token window;
     - `_turn_budget_inputs` (`workers/llm_worker.py:340–352`) and its two callers (`:1110–1175`);
     - both traces.
   - *Tests:* the S10 and S17 budget tests, with instructions.
+  - **Brief (2026-12-19)**
+    - **Goal:** the budget counts the block, so a profile never overflows the window, and a turn it can't hold goes without it (UD57).
+    - **Change and why:** implements UD57; addresses UV84 and UV94.
+      - the `instructions_chars` keyword on `_room_after_fixed_costs`, `retrieval_char_budget`, `history_token_budget` and `_minimum_history_tokens` (`core/retrieval_budget.py:106–215`), counted at 4 characters a token, as the fixed costs are;
+      - `instructions_fit(...)`: false when, with no history, the answer would get less than its minimum;
+      - `_turn_budget_inputs` (`workers/llm_worker.py:341`) returns the block's length; when `instructions_fit` is false the worker leaves the block out (`skipped_reason = "window"`) and budgets without it;
+      - both traces record `instructions_chars`.
+    - **Touches:** `core/retrieval_budget.py`; `workers/llm_worker.py:341`, `:1126`, `:1168`.
+    - **Leaves alone:** budgets with no profile (every keyword defaults to 0); the floors; retrieval's cap.
+    - **Depends on / unblocks:** U3a / U3c (the skip reason), U4b (the note's wording, after this decision).
+    - **Assumptions:** UV94's estimates; the real cost differs by tokenizer (UV12: 3.98–5.32 characters a token), so the test pins the estimate, not a model.
+    - **Risks:** *no profile:* defaults keep every number; the S10, S17 and #122 tests pin them. *Small windows:* the purpose; tests at 2,048, 3,072 and 4,096.
+    - **Tests:** `tests/test_s17_history_window.py` and `tests/test_s10_evidence_pack.py` with instructions; new cases: UV94's table, `instructions_fit` at its edges, a worker turn at 2,048 with sources and 2,000 characters goes without the block and says why.
+    - **Acceptance:** UV94's numbers reproduced by the tests; no budget changes with no profile; the suite matches the baseline.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - **U3c. Telemetry and guards** (S).
   - *Touches:*
     - `RoutingDebugBuffer.merge_instructions_into_latest`, beside `merge_skills_into_latest` (`mcp/routing_debug.py:387`), with the fields of §5.9;
     - the turn-diagnostics bundle;
-    - `core/user_instructions/` added to `tests/test_skills_router_non_regression.py`;
+    - ~~`core/user_instructions/` added to `tests/test_skills_router_non_regression.py`~~: already there (Phase 0; kick-off item 5);
     - ADR 005, "User instructions are prompt-only, rank below Qube's hard rules, and replace Qube's soft hints on the dimensions they set", in `docs/adr/`.
   - *Tests:* the routing-debug record holds no text.
+  - **Brief (2026-12-19)**
+    - **Goal:** each turn records whether instructions applied, and why not, without their text or name.
+    - **Change and why:** implements UD9 and UD19 (§5.9). `RoutingDebugBuffer.merge_instructions_into_latest` beside `merge_skills_into_latest` (`mcp/routing_debug.py:387`), with `instructions_active`, `instructions_profile_id`, `instructions_chars`, `instructions_hash8`, `instructions_governs`, `soft_hints_dropped` (tier names from `PromptBlocks`) and `instructions_skipped_reason`; the diagnostics bundle shows them through `_compact_routing_record` (`core/turn_diagnostics_bundle.py:237`); ADR 005 in `docs/adr/`.
+    - **Touches:** `mcp/routing_debug.py`; `core/turn_diagnostics_bundle.py`; `workers/llm_worker.py` (one merge call); `docs/adr/005-user-instructions-prompt-only.md`.
+    - **Leaves alone:** prompts; the guard test (already covers the package).
+    - **Depends on / unblocks:** U3a, U3b / U4b (the chips read `governs`).
+    - **Assumptions:** none.
+    - **Risks:** *privacy:* a test asserts no record or bundle holds the body or the name, with a body made of a unique marker.
+    - **Tests:** the routing-debug record and the bundle with and without a profile; the marker test.
+    - **Acceptance:** the tests pass; a manual turn shows the fields in `routing_debug.log` and in `@diagnostics` (§7.6).
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - *Acceptance for U3:*
   - the suite matches the baseline;
   - a manual turn in a scratch `HOME`, with a profile written by hand into the JSON, shows the block in the LLM debug log and the routing-debug fields (§7.6).
@@ -2696,6 +2797,18 @@ The entries below are starting points for the briefs.
   - `workers/deep_research_worker.py` takes its snapshot at job start;
   - decomposition stays excluded: it has its own task policy (`core/llm_execution_contract.py:55–61`).
 - *Tests:* `tests/test_deep_research_synthesis.py`, with and without instructions; U14b unchanged without them.
+- **Brief (2026-12-19)**
+  - **Goal:** a report's findings follow the profile's language and tone; the report's structure stays.
+  - **Change and why:** implements UD18; addresses UV10 (instructions only), UV31, UV95. `build_deep_research_system_prompt` (`core/knowledge/deep_research_synthesis.py:99`) takes `user_instructions: str = ""` and adds the block after the synthesizer persona with the scope line ("Apply these instructions to the language and tone of the findings only; keep the structure below"); `synthesize_deep_research_findings` (`:143`) passes it; the worker takes its snapshot when the job starts (`workers/deep_research_worker.py:334`), and passes it at `:302`.
+  - **Touches:** those three places; the scope line is new prompt text, so it gets a tier-table row (A2).
+  - **Leaves alone:** decomposition (`core/llm_execution_contract.py:55–61`); the report's skeleton and headings; forced skills (UV10's other half, U12); the prompt with no profile (U14b).
+  - **Depends on / unblocks:** U3a / U12.
+  - **Assumptions:** none.
+  - **Risks:** *no profile:* U14b's deep research golden unchanged. *Think:* one prompt for both (UV95); a long profile can move a report near the limit to findings without reasoning, reported as today. *Language:* "Reply in German" gives German findings under English headings (UV31); help says so (U5).
+  - **Tests:** `tests/test_deep_research_synthesis.py` with and without instructions; the scope line present only with them; the snapshot taken once per job.
+  - **Acceptance:** the tests pass; U14b unchanged; one manual report with a language profile (§7.6).
+  - **Rollback:** revert the commit.
+  - **Size:** M.
 
 ### Phase 4 — Settings UI and help: the release (U4, U5)
 
@@ -3145,8 +3258,9 @@ Write the result into §6 (the stage list) and this section (the interface map),
    | `InstructionLayer(kind, body, source_id)`, where `kind` is organisation, user, folder or chat; `render_instructions_text(layers) -> str`, without a frame, and empty when no layer has text; `frame_for_system(text)` and `frame_for_user_message(text)` (UD29) | U2a | U3a, U6, U13, U22 |
    | `split_governed(parts, governed) -> (kept, dropped)` in `core/prompt_tiers.py` | U2b | U3c |
    | `build_prompt_blocks(user_instructions="", governed_dimensions=frozenset())`; `PromptBlocks.user_instructions` and `.dropped_soft`; `ReplyShapePolicy.governed_dimensions` | U2a, U2b | U3a, U3c, U7b |
-   | `TurnInstructions(layers, block, block_chars, hash8, governs, skipped_reason)`; `resolve_turn_instructions(*, excluded_reason)` | U3a | U3b, U3c, U6 |
-   | The `instructions_chars` keyword on the budget functions | U3b | — |
+   | `TurnInstructions(layers, block, block_chars, hash8, governs, skipped_reason)`, where `skipped_reason` is `none_active`, `diagnostics` or `window` (U3b, UD57); `resolve_turn_instructions(*, excluded_reason)` | U3a | U3b, U3c, U6 |
+   | A `governed_dimensions` keyword on `resolve_turn_context` and `resolve_reply_shape_policy`, which fills `ReplyShapePolicy.governed_dimensions` (Phase 3's kick-off) | U3a | gpt-oss's guidance |
+   | The `instructions_chars` keyword on the budget functions, and `instructions_fit(*, n_ctx, instructions_chars, skills_chars, has_sources, max_output_tokens) -> bool` (UD57) | U3b | U3c |
    | `RoutingDebugBuffer.merge_instructions_into_latest(payload)`, with the fields of §5.9 | U3c | `@diagnostics`, U21 |
    | `SkillActivationResult.dropped` (skill id and reason); the `turn_notice` kind for a dropped skill | U16 | U10a, U18 |
    | `SkillActivationResult.requested_block`; `PromptBlocks.requested_approach`; `build_prompt_blocks(requested_approach="")` | U18 | U10a, U12 |
@@ -3347,9 +3461,10 @@ Stop, report and wait for the owner when any of these happens:
 | U7c | U7b, U7d | Measures A3, A5, A6, A8 and A11 | — | Deep research cases come after U6 |
 | U8 | U7c, and the owner's decisions | — | — | U8a to U8d (Phase 2's kick-off) |
 | U3a | Phase 1, U8 | — | — | |
-| U3b | U3a | — | U3c, U6 | |
-| U3c | U3a | — | U3b, U6 | |
-| U6 | U3a | — | U3b, U3c | |
+| U3d | U3a | — | U3b, U3c, U6 | UD17; split from U3a at Phase 3's kick-off |
+| U3b | U3a | — | U3d, U6 | |
+| U3c | U3a, U3b | — | U3d, U6 | Records U3b's skip reason |
+| U6 | U3a | — | U3b, U3c, U3d | |
 | U4a | U3, U8 | — | U6 | |
 | U4b | U4a, U17 | — | U4c | |
 | U4c | U4a | — | U4b | |
@@ -3428,20 +3543,16 @@ Before you stop, even in the middle of a stage:
 
 ### 12.13 Resume point
 
-- **State (2026-12-18):**
-  - Phase 0 is merged (PR #120, `bccd29a`), and so is Phase 1 (PR #121, `3f690cf`). Nothing in the app passes instructions to the prompts yet.
-  - Branch `feat/user-instructions-phase2`, with `main` at `f9de0a0` merged in (#122 and #123). Its PR is #124, a draft until the phase is done.
-  - U7 is done: the evaluation tool, its questions, and all runs of U7c with the report (§6, U7c; UD36–UD46).
-  - U8b is done: the detector and its tests are in the repo, and nothing calls it yet.
-  - U8a is done (§6, U8a, "U8a is done"). The block's place and the sentence about missing sources are built in the app (UD47–UD51, UD53), and take effect once U3a passes the profile. UV91 and the ship bar stay open for the owner before Phase 4.
-  - U8c is done (§6, U8c): profiles of up to 4,000 characters, and `window_note` for the settings page. Nothing calls the note until U4b.
-  - U8d is done (§6, U8d): the space before four hints (UV45), and expand follow-ups that start "brief" become "structured" (UV51). Its check on replies passed (UD56). So Phase 2's stages are all done.
+- **State (2026-12-19):**
+  - Phases 0 to 2 are merged: PR #120 (`bccd29a`), #121 (`3f690cf`) and #124 (`a922099`). Nothing in the app passes instructions to the prompts yet.
+  - UV88 is merged (#125, `b7d8a05`). UV87 became S66 of the knowledge-retrieval plan, also merged (#126, `31eb72f`); it made five of the eval's library questions file searches (UV93).
+  - Phase 3's kick-off review is done and approved (§6, Phase 3): UV94, UV95, UD57 and UD58, with UD8, UD9 and UD17–UD19 confirmed. It is a docs-only commit on `feat/user-instructions-phase3`, from `main` at `31eb72f`; not pushed, no PR.
 - **Next:**
-  1. The owner decides when PR #124 leaves draft. UV91 and the ship bar stay open before Phase 4.
-  2. UV87 and UV88 on branches of their own.
-  3. Phase 3's kick-off review (§12.4), on the owner's go.
-- **For the owner:** UV72, the medical check that misses plurals, and UV76, the check after a load that never runs, are outside this plan and need a decision.
-- **Next free IDs:** U23, UD57, UV94, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+  1. UV72's fix, then a release, outside this plan, on the owner's go (the owner chose to fix UV72 first).
+  2. U3a on the owner's go; then U3d, U3b, U3c and U6.
+  3. UV91 and the ship bar stay open before Phase 4.
+- **For the owner:** UV76, the check after a load that never runs, is outside this plan and needs a decision.
+- **Next free IDs:** U23, UD59, UV96, UQ26, A15. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3510,6 +3621,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-18 | U8d | Brief written: the space before four hints (10 golden files), and expand follow-ups that start brief become structured (1 new golden file), with a check on 64 replies | Approved; UD56 agreed | `63eddb0` (the 8 questions), `d4dde1f` (the new U14a case) |
 | 2026-12-18 | U8d | The check on replies, before and after: the rule passes on gpt-oss-20b and Qwen3.5-9B; gpt-oss writes sections and more words; UV92 | Done | `u8d/verdict.txt` |
 | 2026-12-18 | U8d | The space before four hints (UV45) and the upgrade of expand follow-ups that start brief (UV51): 11 golden files; a changelog line | Done | `af8c0dc` |
+| 2026-12-19 | — | Phase 3 kick-off review (§12.4): `main` at `31eb72f`; findings UV94 and UV95, and dated notes on UV48, UV72, UV77 and UV84; UD8, UD9 and UD17–UD19 confirmed, UD57 and UD58 agreed by the owner; U3d split from U3a; briefs for U3a, U3d, U3b, U3c and U6; the interface map and dependencies updated | Approved | This document; `../qube-scratch/instructions/phase3/` |
 
 ---
 
