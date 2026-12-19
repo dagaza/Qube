@@ -16,7 +16,7 @@ import workers.llm_worker as llm_worker
 import workers.native_llama_engine as native_engine
 from core.database import DatabaseManager
 from core.harmony_reply_guidance import HARMONY_MIXED_REPLY_GUIDANCE
-from core.knowledge.scientific_discipline import is_medical_query
+from core.knowledge.scientific_discipline import needs_medical_note
 from core.knowledge.types import EvidenceBundle, EvidenceObject, WebRetrievalOutcome
 from core.prompt_blocks import build_prompt_blocks
 from core.prompt_renderers import render_messages
@@ -123,7 +123,7 @@ def _searched_app_turn(bench: Bench, scenario: Scenario) -> dict[str, Any]:
             EvidenceObject(str(s["id"]), "", "", "", s["filename"], s["content"], None, s["url"], "web", reliability_score=0.9, fetch_status="fetched")
             for s in sources
         )
-        warnings = ("medical_disclaimer",) if knowledge_service == "scientific_evidence" and is_medical_query(query) else ()
+        warnings = ("medical_disclaimer",) if knowledge_service == "scientific_evidence" and needs_medical_note(query) else ()
         numbers = {"retrieved_at": 0.0, "latency_ms": 0.0, "confidence": 0.9, "authority_summary": 0.9, "reliability_summary": 0.9, "diversity_summary": 0.9}
         words = {"retrieval_strategy": "", "profile_version": "", "coverage": "", "coverage_rationale": "", "stop_reason": ""}
         bundle = EvidenceBundle("b", query, query, knowledge_service, sources=found, rejected_count=0, warnings=warnings, conflicts=(), adapter_calls=(), **numbers, **words)
