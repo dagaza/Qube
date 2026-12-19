@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-MAX_BODY_CHARS = 2000
+MAX_BODY_CHARS = 4000  # UD38: set from U7c's length runs
 MAX_NAME_CHARS = 60
 MAX_PROFILES = 50
 
