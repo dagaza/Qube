@@ -253,6 +253,9 @@ def _compact_routing_record(record: Any) -> dict[str, Any]:
         if isinstance(trace, dict):
             if trace.get("retrieval_outcome"):
                 base["retrieval_outcome"] = trace.get("retrieval_outcome")
+            # U3c (§5.9): the user's instructions fields, so @diagnostics can explain a reply's shape.
+            if isinstance(trace.get("instructions"), dict):
+                base["instructions"] = trace.get("instructions")
         return base
     if isinstance(record, Mapping):
         return dict(record)
@@ -307,7 +310,7 @@ def _find_routing_in_jsonl(
             continue
         if payload.get("turn_id") != turn_id:
             continue
-        return {
+        found = {
             "timestamp": payload.get("ts"),
             "session_id": payload.get("session_id"),
             "turn_id": payload.get("turn_id"),
@@ -319,6 +322,9 @@ def _find_routing_in_jsonl(
             "summary": payload.get("summary"),
             "retrieval_outcome": payload.get("retrieval_outcome"),
         }
+        if isinstance(payload.get("instructions"), dict):
+            found["instructions"] = payload["instructions"]  # U3c (§5.9)
+        return found
     return None
 
 

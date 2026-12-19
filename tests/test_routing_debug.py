@@ -337,7 +337,7 @@ class RoutingDebugSerializeForLogTests(unittest.TestCase):
         self.assertIn("tier3_lane_bias", payload)
         self.assertIn("model_router", payload)
         self.assertIn("chat_contract", payload)
-        self.assertIn("engine_input_trace", payload)
+        self.assertNotIn("engine_input_trace", payload)
         self.assertNotIn("trace", payload)
         self.assertNotIn("decision", payload)
 
@@ -345,6 +345,18 @@ class RoutingDebugSerializeForLogTests(unittest.TestCase):
         payload = serialize_record_for_log(self._record(), verbose=True, redact_query=False)
         self.assertIn("trace", payload)
         self.assertIn("decision", payload)
+
+    def test_the_log_never_carries_the_prompt(self) -> None:
+        # U3c, UV97: the engine-input trace holds the whole prompt; it stays in the in-app record only.
+        record = self._record()
+        for verbose in (False, True):
+            line = json.dumps(serialize_record_for_log(record, verbose=verbose, redact_query=False))
+            self.assertNotIn("engine_input_trace", line)
+        verbose_payload = serialize_record_for_log(record, verbose=True, redact_query=False)
+        self.assertIn("model_router", verbose_payload["trace"])
+        self.assertEqual(verbose_payload["decision"]["route"], "hybrid")
+        self.assertEqual(record.trace["engine_input_trace"], {"trace_id": 42})
+        self.assertEqual(record.decision["trace"]["engine_input_trace"], {"trace_id": 42})
 
     def test_redacted_query(self) -> None:
         payload = serialize_record_for_log(self._record(), verbose=False, redact_query=True)
@@ -797,6 +809,43 @@ class RetrievalOutcomeTests(unittest.TestCase):
         assert updated is not None
         self.assertEqual(updated.trace["skills"]["skills_prompt_chars"], 120)
         self.assertEqual(updated.decision["skills_active"][0]["id"], "task_decomposition")
+
+    def test_merge_instructions_into_latest(self) -> None:
+        # U3c (UD9, UD19): the instructions fields join the decision and the trace, as the skills do.
+        buf = RoutingDebugBuffer()
+        self.assertIsNone(buf.merge_instructions_into_latest(_instructions_fields()))  # no record yet
+        buf.append(build_record(query="q", decision={"route": "none", "strategy": "adaptive_v4"}, session_id="s", turn_id=1))
+        self.assertIsNone(buf.merge_instructions_into_latest({}))
+        fields = _instructions_fields()
+        updated = buf.merge_instructions_into_latest(fields)
+        assert updated is not None
+        self.assertIs(buf.latest(), updated)
+        self.assertEqual(updated.trace["instructions"], fields)
+        self.assertEqual(updated.decision["instructions_governs"], ["format", "length"])
+        fields["instructions_governs"].append("follow_ups")  # a copy is kept
+        self.assertEqual(updated.trace["instructions"]["instructions_governs"], ["format", "length"])
+
+    def test_the_log_carries_the_instructions_fields(self) -> None:
+        trace = _base_trace()
+        rec = build_record(query="q", decision={"route": "none", "trace": trace}, session_id="s", turn_id=1)
+        self.assertNotIn("instructions", serialize_record_for_log(rec))
+        buf = RoutingDebugBuffer()
+        buf.append(rec)
+        merged = buf.merge_instructions_into_latest(_instructions_fields())
+        self.assertEqual(serialize_record_for_log(merged)["instructions"], _instructions_fields())
+
+
+def _instructions_fields() -> dict[str, Any]:
+    """U3c's fields as a turn with a profile records them: no text, no name (§5.9)."""
+    return {
+        "instructions_active": True,
+        "instructions_profile_id": "p-1",
+        "instructions_chars": 91,
+        "instructions_hash8": "0badf00d",
+        "instructions_governs": ["format", "length"],
+        "soft_hints_dropped": ["reply_shape.structured_default", "align.soft_length"],
+        "instructions_skipped_reason": "",
+    }
 
 
 if __name__ == "__main__":

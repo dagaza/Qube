@@ -83,6 +83,9 @@ def build_turn_forensics_snapshot(
             trace = getattr(routing_record, "trace", None)
             if isinstance(trace, dict) and trace.get("retrieval_outcome"):
                 routing_summary["retrieval_outcome"] = trace.get("retrieval_outcome")
+            # U3c (§5.9): whether the user's instructions applied, and why not; never their text or name.
+            if isinstance(trace, dict) and isinstance(trace.get("instructions"), dict):
+                routing_summary["instructions"] = dict(trace["instructions"])
         except Exception:
             routing_summary = None
 

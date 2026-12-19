@@ -1556,7 +1556,6 @@ class LLMWorker(QThread):
             )
             if updated is not None:
                 self.routing_debug_record_added.emit(dataclasses.asdict(updated))
-                self._persist_routing_debug_record(updated)
         except Exception:
             logger.debug(
                 "[HistoryDegeneration] failed to merge routing debug record",
@@ -2560,6 +2559,7 @@ class LLMWorker(QThread):
             execution_policy=self._execution_policy_debug_payload(),
         )
         final_text_out = ""
+        routing_turn_before = int(getattr(self, "_routing_debug_turn_seq", 0) or 0)
         try:
             final_text_out = self._execute_llm_turn()
         except Exception:
@@ -2573,6 +2573,7 @@ class LLMWorker(QThread):
                 self.token_streamed.emit(self.session_id or "", "\n\n*(Pipeline Error)*")
         finally:
             self._close_active_stream()
+            self._persist_turn_routing_debug_record(after_turn_id=routing_turn_before)
             self._last_completed_llm_session_id = self.session_id
             self._server_kv_cleared_for_session_id = None
             # T3.3: cheap belt-and-suspenders — if the final assistant text
@@ -4968,8 +4969,8 @@ class LLMWorker(QThread):
                     retrieval_outcome_snapshot
                 )
                 if updated:
+                    # UV97: routing_debug.log gets the record at the end of the turn, not now.
                     self.routing_debug_record_added.emit(dataclasses.asdict(updated))
-                    self._persist_routing_debug_record(updated)
         except Exception as e:
             logger.warning("[RoutingDebug] failed to merge retrieval outcome: %s", e)
 
@@ -5316,7 +5317,6 @@ class LLMWorker(QThread):
             )
             if updated_skills is not None:
                 self.routing_debug_record_added.emit(dataclasses.asdict(updated_skills))
-                self._persist_routing_debug_record(updated_skills)
 
         evidence_has_conflicts = False
         evidence_low_reliability = False
@@ -5411,6 +5411,15 @@ class LLMWorker(QThread):
             user_instructions=self._turn_instructions.block,
             governed_dimensions=self._turn_instructions.governs,
         )
+        # U3c (UD9, UD19): whether the user's instructions applied to this turn, and why not; never their text or name.
+        try:
+            updated_instructions = self.routing_debug_buffer.merge_instructions_into_latest(
+                self._turn_instructions.trace_fields(soft_hints_dropped=prompt_blocks.dropped_soft)
+            )
+            if updated_instructions is not None:
+                self.routing_debug_record_added.emit(dataclasses.asdict(updated_instructions))
+        except Exception:
+            logger.debug("[RoutingDebug] failed to merge the instructions fields", exc_info=True)
         if prompt_blocks.no_sources_mode:
             logger.info(
                 "[LLM Worker] No sources survived retrieval filtering; "
@@ -6440,7 +6449,8 @@ class LLMWorker(QThread):
     def _persist_routing_debug_record(self, record) -> None:
         """
         Persist one compact JSONL routing-debug event (single final write per turn).
-        Never raises.
+        Never raises. Called at the end of the turn only, so the line carries the final
+        record (UV97); ``_persist_turn_routing_debug_record`` covers turns that end early.
         """
         if record is None:
             return
@@ -6468,6 +6478,19 @@ class LLMWorker(QThread):
             latest = self.routing_debug_buffer.latest()
         except Exception:
             latest = None
+        self._persist_routing_debug_record(latest)
+
+    def _persist_turn_routing_debug_record(self, *, after_turn_id: int) -> None:
+        """UV97: write this turn's record if the turn ended before its final write (an error, an early return).
+
+        Only a record made during this turn (``turn_id`` above ``after_turn_id``) is written, and once.
+        """
+        try:
+            latest = self.routing_debug_buffer.latest()
+        except Exception:
+            return
+        if latest is None or int(getattr(latest, "turn_id", 0) or 0) <= int(after_turn_id or 0):
+            return
         self._persist_routing_debug_record(latest)
 
     def cancel_generation(self):

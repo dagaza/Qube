@@ -1,16 +1,21 @@
-"""U3a, U3d and U3b: the turn's snapshot of the user's instructions, and the prompt it reaches (docs/user_instructions_plan.md §5.5, §5.8).
+"""U3a, U3d, U3b and U3c: the turn's snapshot of the user's instructions, and the prompt it reaches (docs/user_instructions_plan.md §5.5, §5.8).
 
 The worker reads the active profile once, next to the preference policy, and every part of the turn uses that snapshot:
 the block in the prompt, the governed dimensions in ``build_prompt_blocks`` and in the turn's ``ReplyShapePolicy``.
 ``@diagnostics`` turns go without it. While a profile is active, the "User prefs" hint carries only what the user set
 (U3d, UD17); web queries keep the inferred units (UD5). The budget counts the block, and a turn whose window can't hold
-it goes without it, exactly as a turn with no profile (U3b, UD57). With no profile, nothing changes. The worker turns run on Phase 2's bench (UD58),
+it goes without it, exactly as a turn with no profile (U3b, UD57). Each turn's routing-debug record says whether the
+profile applied, and why not, without its text or name; routing_debug.log gets the final record (U3c, UD9, UD19, UV97).
+With no profile, nothing changes. The worker turns run on Phase 2's bench (UD58),
 with a stub engine. The texts are made up.
 """
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
+import logging
+import os
 import sys
 from contextlib import ExitStack, contextmanager
 from dataclasses import replace
@@ -34,6 +39,7 @@ from core.memory_filters import PREFERENCE_APPLICATION_SUFFIX  # noqa: E402
 from core.prompt_tiers import Dimension, split_governed  # noqa: E402
 from core.reply_shape_policy import resolve_reply_shape_policy  # noqa: E402
 from core.turn_context import resolve_turn_context  # noqa: E402
+from core.turn_diagnostics_bundle import build_turn_diagnostics_bundle  # noqa: E402
 from core.user_instructions import store as store_module  # noqa: E402
 from core.user_instructions.governs import governed_dimensions  # noqa: E402
 from core.user_instructions.prompt import prompt_chars, render_instructions_text, resolve_turn_instructions  # noqa: E402
@@ -178,7 +184,8 @@ def _turn(bench: Bench, store: InstructionStore, question: str = QUESTION, *, hi
 
     def blocks(**arguments):
         seen["blocks"] = arguments
-        return real_blocks(**arguments)
+        seen["built"] = real_blocks(**arguments)
+        return seen["built"]
 
     def skills(**arguments):
         # Between the snapshot and the prompt: a profile edited now must wait for the next turn.
@@ -195,8 +202,9 @@ def _turn(bench: Bench, store: InstructionStore, question: str = QUESTION, *, hi
         bench.worker.generate_response(question, session, attachments=attachments)
     assert len(bench.engine.requests) == before + 1, "the turn didn't reach the engine"
     request = bench.engine.requests[-1]
-    return {"blocks": seen["blocks"], "messages": request["messages"], "policy": request["reply_shape_policy"],
-            "snapshot": bench.worker._turn_instructions}
+    return {"blocks": seen["blocks"], "built": seen["built"], "messages": request["messages"],
+            "policy": request["reply_shape_policy"], "snapshot": bench.worker._turn_instructions, "session": session,
+            "record": bench.worker.routing_debug_buffer.latest()}
 
 
 def _contents(messages: list[dict], role: str) -> list[str]:
@@ -458,3 +466,148 @@ def test_a_window_that_holds_the_profile_keeps_it(bench_for, tmp_path: Path, n_c
     # The budget counted the block, frame included.
     assert seen["decision"]["history_window"]["instructions_chars"] == prompt_chars(snapshot.block)
     assert seen["decision"]["retrieval_budget"]["instructions_chars"] == prompt_chars(snapshot.block)
+
+
+# ------------------------------------------------------------------ U3c: telemetry (UD9, UD19, §5.9)
+
+
+def test_the_snapshot_says_what_applied_without_text_or_name(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    snapshot = resolve_turn_instructions(store=store)
+    fields = snapshot.trace_fields(soft_hints_dropped=("align.soft_length",))
+    assert fields == {
+        "instructions_active": True,
+        "instructions_profile_id": store.active_profile_id,
+        "instructions_chars": len(BODY),  # the body, as the editor counts it (UD9)
+        "instructions_hash8": snapshot.hash8,
+        "instructions_governs": ["format", "length"],
+        "soft_hints_dropped": ["align.soft_length"],
+        "instructions_skipped_reason": "",
+    }
+    json.dumps(fields)
+    assert resolve_turn_instructions(store=_store(tmp_path / "none", body=None)).trace_fields() == {
+        "instructions_active": False, "instructions_profile_id": None, "instructions_chars": 0, "instructions_hash8": "",
+        "instructions_governs": [], "soft_hints_dropped": [], "instructions_skipped_reason": "none_active",
+    }
+    excluded = resolve_turn_instructions(excluded_reason="diagnostics", store=store).trace_fields()
+    assert (excluded["instructions_active"], excluded["instructions_profile_id"], excluded["instructions_skipped_reason"]) == (
+        False, None, "diagnostics")
+    # Left out for the window: what it was stays known, nothing was governed or dropped.
+    assert snapshot.left_out("window").trace_fields() == {
+        **fields, "instructions_active": False, "instructions_governs": [], "soft_hints_dropped": [],
+        "instructions_skipped_reason": "window",
+    }
+
+
+@pytest.mark.parametrize("body", [BODY, None], ids=["profile", "no_profile"])
+def test_each_turn_records_whether_the_profile_applied(bench_for, tmp_path: Path, body: str | None) -> None:
+    turn = _turn(bench_for("system_ok"), _store(tmp_path, body=body))
+    fields = turn["record"].trace["instructions"]
+    assert fields == turn["snapshot"].trace_fields(soft_hints_dropped=turn["built"].dropped_soft)
+    assert turn["record"].decision["instructions_active"] is (body is not None)
+    if body is None:
+        assert (fields["soft_hints_dropped"], fields["instructions_skipped_reason"]) == ([], "none_active")
+    else:
+        assert fields["soft_hints_dropped"] and fields["instructions_governs"] == ["format", "length"]
+
+
+def test_a_left_out_turn_records_why(bench_for, tmp_path: Path) -> None:
+    bench = bench_for("system_ok")
+    with _window(bench, 2048, sources=True):
+        turn = _turn(bench, _store(tmp_path, body=LONG_BODY), SOURCED_QUESTION)
+    fields = turn["record"].trace["instructions"]
+    assert (fields["instructions_active"], fields["instructions_skipped_reason"]) == (False, "window")
+    assert (fields["instructions_chars"], fields["instructions_governs"], fields["soft_hints_dropped"]) == (len(LONG_BODY), [], [])
+
+
+def test_diagnostics_show_the_fields(bench_for, tmp_path: Path) -> None:
+    bench = bench_for("system_ok")
+    turn = _turn(bench, _store(tmp_path))
+    bundle = build_turn_diagnostics_bundle(bench.db, session_id=turn["session"],
+                                           routing_debug_buffer=bench.worker.routing_debug_buffer)
+    routing = bundle["orchestration"]["routing"]
+    assert routing["source"] == "message_forensics"  # the copy stored with the reply
+    assert routing["record"]["instructions"] == turn["record"].trace["instructions"]
+
+
+@contextmanager
+def _routing_log(*, verbose: bool = False):
+    """routing_debug.log switched on; yields the lines the turn writes, as JSON."""
+    lines: list[dict] = []
+
+    class Catch(logging.Handler):
+        def emit(self, record: logging.LogRecord) -> None:
+            lines.append(json.loads(record.getMessage()))
+
+    sink, handler = logging.getLogger("Qube.RoutingDebug"), Catch()
+    level = sink.level
+    sink.addHandler(handler)
+    sink.setLevel(logging.INFO)
+    try:
+        with patch.dict(os.environ, {"QUBE_ROUTING_DEBUG_LOG": "1", "QUBE_ROUTING_DEBUG_LOG_VERBOSE": "1" if verbose else "0"}):
+            yield lines
+    finally:
+        sink.removeHandler(handler)
+        sink.setLevel(level)
+
+
+def test_the_log_gets_one_line_per_turn_with_the_final_record(bench_for, tmp_path: Path) -> None:
+    # UV97: the line used to be the record as it was at the retrieval-outcome merge, before the skills, the budget and
+    # the prompt; the end-of-turn write was then skipped.
+    bench = bench_for("system_ok")
+    with _routing_log(verbose=True) as lines:
+        turn = _turn(bench, _store(tmp_path))
+    assert [line["turn_id"] for line in lines] == [turn["record"].turn_id]
+    (line,) = lines
+    assert line["instructions"] == turn["record"].trace["instructions"]
+    assert line["instructions"]["soft_hints_dropped"]
+    assert {"skills", "history_degeneration", "instructions"} <= set(line["trace"])
+
+
+def _broken(**_arguments):
+    raise RuntimeError("a made-up failure")
+
+
+def test_a_turn_that_fails_still_writes_its_line(bench_for, tmp_path: Path) -> None:
+    bench = bench_for("system_ok")
+    session = bench.db.create_session(title="u3c")
+    before = len(bench.engine.requests)
+    with (
+        _routing_log() as lines,
+        patch.object(store_module, "_store", _store(tmp_path)),
+        patch.object(llm_worker, "build_prompt_blocks", _broken),
+    ):
+        bench.worker.generate_response(QUESTION, session)
+    assert len(bench.engine.requests) == before  # the turn never reached the engine
+    assert [line["turn_id"] for line in lines] == [bench.worker.routing_debug_buffer.latest().turn_id]
+
+
+def test_a_turn_that_fails_before_its_record_writes_no_earlier_one(bench_for, tmp_path: Path) -> None:
+    bench = bench_for("system_ok")
+    with patch.dict(os.environ, {"QUBE_ROUTING_DEBUG_LOG": "0"}):
+        _turn(bench, _store(tmp_path))  # an earlier turn, while the log was off: its record was never written
+    session = bench.db.create_session(title="u3c")
+    with _routing_log() as lines, patch.object(llm_worker, "resolve_turn_instructions", _broken):
+        bench.worker.generate_response(QUESTION, session)
+    assert lines == []
+
+
+def test_no_record_holds_the_text_or_the_name(bench_for, tmp_path: Path) -> None:
+    # The privacy guard (§5.9, UD9): a body and a name made of markers found nowhere else.
+    body, name = "Sign every reply as Qzx7BodyMarker.\nKeep every answer short.", "Qzx7NameMarker"
+    store = InstructionStore(tmp_path / "instruction_profiles.json")
+    store.set_active(store.create_profile(name, body).id)
+    bench = bench_for("system_ok")
+    with _routing_log(verbose=True) as lines:
+        turns = [_turn(bench, store), _turn(bench, store, history=HISTORY)]  # the system message, then the question
+    assert all("Qzx7BodyMarker" in json.dumps(turn["messages"]) for turn in turns)  # the prompts did carry it
+    assert len(lines) == 2 and all(line["instructions"]["instructions_active"] for line in lines)
+    seen = [json.dumps(lines, default=str)]
+    for turn in turns:
+        seen.append(json.dumps(dataclasses.asdict(turn["record"]), default=str))
+        seen.append(json.dumps(build_turn_diagnostics_bundle(
+            bench.db, session_id=turn["session"], routing_debug_buffer=bench.worker.routing_debug_buffer), default=str))
+        seen.extend(json.dumps(row, default=str) for row in bench.db.list_session_messages_raw(turn["session"]))
+    everything = "\n".join(seen)
+    assert "Qzx7BodyMarker" not in everything
+    assert "Qzx7NameMarker" not in everything

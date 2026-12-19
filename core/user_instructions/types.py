@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import Literal
+from typing import Any, Literal
 
 from core.prompt_tiers import Dimension
 
@@ -66,3 +66,20 @@ class TurnInstructions:
         """The same snapshot for a turn that goes without it (U3b, UD57): no block and nothing governed, so the turn is
         built as one with no profile. ``block_chars`` and ``hash8`` stay, so telemetry can say what was left out."""
         return replace(self, block="", governs=frozenset(), skipped_reason=reason)
+
+    def trace_fields(self, soft_hints_dropped: tuple[str, ...] | list[str] = ()) -> dict[str, Any]:
+        """The routing-debug fields (§5.9, UD9, UD19, U3c): whether the instructions applied to the turn, and why not.
+
+        Never the text or the profile's name. ``instructions_chars`` is the body's length, as the editor counts it;
+        ``soft_hints_dropped`` are tier-table names from ``PromptBlocks.dropped_soft``.
+        """
+        profile_id = next((layer.source_id for layer in self.layers if layer.kind == "user"), "")
+        return {
+            "instructions_active": self.active,
+            "instructions_profile_id": profile_id or None,
+            "instructions_chars": sum(len(layer.body) for layer in self.layers),
+            "instructions_hash8": self.hash8,
+            "instructions_governs": sorted(dimension.value for dimension in self.governs),
+            "soft_hints_dropped": list(soft_hints_dropped),
+            "instructions_skipped_reason": self.skipped_reason,
+        }
