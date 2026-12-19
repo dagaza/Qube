@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import re
 from typing import Literal, Optional
 
+from core.user_instructions.prompt import without_instructions
+
 QualityConfidence = Literal["low", "medium", "high"]
 
 _WORD_RE = re.compile(r"[a-zA-Z0-9]{2,}")
@@ -28,7 +30,7 @@ def _token_set(text: str) -> set[str]:
 
 
 def _last_user_query(user_query: str) -> str:
-    t = (user_query or "").strip()
+    t = without_instructions((user_query or "").strip())
     if "USER QUERY:" in t:
         # Handle retrieval wrapper style payloads.
         t = t.rsplit("USER QUERY:", 1)[-1].strip()

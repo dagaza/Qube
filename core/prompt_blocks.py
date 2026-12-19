@@ -49,7 +49,7 @@ from core.memory_filters import (
     HELP_SOURCES_EMPTY_SUFFIX,
 )
 from core.prompt_tiers import Dimension, PromptTier, TaggedPart, split_governed
-from core.user_instructions.prompt import frame_for_system
+from core.user_instructions.prompt import for_a_turn_without_sources, frame_for_system
 
 _BASE_PERSONA = (
     "You are Qube, a highly capable offline AI assistant. "
@@ -223,11 +223,13 @@ class PromptBlocks:
     skill_guidance: str = ""
     retrieval_source_count: int = 0
     web_hit_count: int = 0
-    # The user's standing instructions, without a frame: each layout adds its own. Never part of ``persona``,
-    # which some layouts replace.
+    # The user's standing instructions with their introduction, without a frame: each layout adds its own, and
+    # chooses the place. Never part of ``persona``, which some layouts replace.
     user_instructions: str = ""
     # Names of the soft parts left out because the user's instructions cover their dimension.
     dropped_soft: tuple[str, ...] = ()
+    # The instructions stay in the system message after earlier replies too (UD53, for gpt-oss).
+    instructions_stay_in_system: bool = False
 
 
 def resolve_retrieval_wrapper_mode(
@@ -306,6 +308,7 @@ def build_prompt_blocks(
     current_date: str | None = None,
     user_instructions: str = "",
     governed_dimensions: frozenset[Dimension] = frozenset(),
+    instructions_stay_in_system: bool = False,
 ) -> PromptBlocks:
     """
     Assemble persona + suffix lists for the current turn.
@@ -336,7 +339,7 @@ def build_prompt_blocks(
         )
         hint = (diagnostics_system_hint or "").strip()
         if hint:
-            add_suffix(TaggedPart("diagnostics.hint", hint))
+            add_suffix(TaggedPart("diagnostics.hint", f" {hint}"))
     elif explicit_remember_active:
         quoted = (explicit_remember_body or "").strip()
         persona = (
@@ -453,7 +456,7 @@ def build_prompt_blocks(
                 add_suffix(TaggedPart("route.help", HELP_ATTACHED_SYSTEM_SUFFIX))
                 hint = (help_canonical_hint or "").strip()
                 if hint:
-                    add_suffix(TaggedPart("route.help_canonical", hint))
+                    add_suffix(TaggedPart("route.help_canonical", f" {hint}"))
                 add_suffix(TaggedPart("route.cite_must", _RETRIEVAL_CITE_MUST))
                 add_suffix(TaggedPart("route.citation_discipline", CITATION_DISCIPLINE_SUFFIX))
                 add_suffix(TaggedPart("route.grounding", GROUNDED_ANSWER_SYSTEM_SUFFIX))
@@ -506,11 +509,11 @@ def build_prompt_blocks(
 
     salience = (topic_salience_hint or "").strip()
     if salience and not explicit_remember_active:
-        add_suffix(TaggedPart("salience", salience))
+        add_suffix(TaggedPart("salience", f" {salience}"))
 
     unreliable = (prior_turn_unreliable_hint or "").strip()
     if unreliable and not explicit_remember_active:
-        add_suffix(TaggedPart("prior_unreliable", unreliable))
+        add_suffix(TaggedPart("prior_unreliable", f" {unreliable}"))
 
     # The parts are the hint with its tags (``ReplyShapePolicy.hint_parts``) and replace it when given.
     shape_hint = (reply_shape_hint or "").strip()
@@ -571,6 +574,10 @@ def build_prompt_blocks(
             memory_only_sources=False,
         )
 
+    instructions = str(user_instructions or "").strip()
+    if not str(retrieval_context or "").strip():
+        instructions = for_a_turn_without_sources(instructions)
+
     return PromptBlocks(
         persona=persona,
         system_suffixes=suffixes,
@@ -586,8 +593,9 @@ def build_prompt_blocks(
         skill_guidance=skill_block,
         retrieval_source_count=int(retrieval_source_count or 0),
         web_hit_count=int(web_hit_count or 0),
-        user_instructions=str(user_instructions or "").strip(),
+        user_instructions=instructions,
         dropped_soft=tuple(dropped_soft),
+        instructions_stay_in_system=bool(instructions_stay_in_system),
     )
 
 

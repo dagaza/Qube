@@ -203,6 +203,13 @@ def resolve_reply_shape_policy(
         notes.append(f"upgraded_{mode}_to_structured_for_compare")
         mode = "structured"
 
+    # An expand follow-up asks for more than the answer before it. Left "brief", gpt-oss would be told to answer
+    # in one concise reply (UV51); "mixed" stays as it is (UD56).
+    if fu.active and fu.kind == FollowUpKind.EXPAND and mode == "brief":
+        conflicts.append("brief_vs_expand")
+        notes.append("upgraded_brief_to_structured_for_expand")
+        mode = "structured"
+
     if format_intent == "follow_up" and mode == "brief" and not require_list:
         mode = "mixed"
         notes.append("relaxed_brief_to_mixed_for_follow_up")

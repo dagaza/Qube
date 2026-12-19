@@ -34,12 +34,8 @@ def test_goldens_and_cases_match_one_to_one() -> None:
     assert sorted(names) == sorted(path.stem for path in GOLDEN_DIR.glob("*"))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="UV45: four per-turn hints are appended without a leading space; U8 fixes it (UQ23)",
-)
 def test_every_suffix_starts_with_whitespace() -> None:
+    """UV45: four per-turn hints were once glued to the sentence before them (U8d)."""
     glued = {
         suffix[:40]
         for case in CASES
