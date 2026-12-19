@@ -14,6 +14,7 @@ from core.discourse_patterns import (
     is_deictic_prompt,
     is_deictic_topic_phrase,
     is_source_name,
+    question_after_frame,
     strip_source_venue_phrases,
 )
 from core.discourse_prompt_rewrite import validate_stored_discourse_topic
@@ -746,7 +747,8 @@ def _update_topic_and_referent(
     prior = prior or DiscourseState()
     turns = list(history or [])
     current_idx = len(turns) - 1 if turns else -1
-    current = (current_prompt or "").strip()
+    # Plan S66 (B1, D155): a forward frame ("Answer this one in English: …") is an aside.
+    current = question_after_frame(current_prompt)
 
     parsed = extract_entity_and_aspect(current)
     explicit, etype = _extract_topic_from_text(current)

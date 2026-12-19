@@ -351,6 +351,10 @@ _FILE_SEARCH_INTENT_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\b(?:pull\s+up|open|show\s+me)\s+(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|folder)\b",
         # "what do my (files|documents|notes) say about X"
         r"\bwhat\s+do\s+my\s+(?:files?|documents?|docs?|notes?|library)\s+(?:say|contain|mention)\b",
+        # Plan S66 (C, D155): up to two words before the noun, "Do my lab files cover …?",
+        # and so "What do my garden notes say about …?".
+        r"\bdo(?:es)?\s+my\s+(?:[a-z][\w'-]*\s+){0,2}(?:files?|documents?|docs?|notes?|library)\s+"
+        r"(?:say|mention|contain|talk\s+about|reference|cover|include)\b",
     )
 )
 
