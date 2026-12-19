@@ -8,7 +8,7 @@ import os
 import threading
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Mapping, Optional
 
 from core.engine_input_trace import (
@@ -108,6 +108,17 @@ def _redact_query(query: str) -> str:
     return f"[redacted sha256:{digest}]"
 
 
+# The engine-input trace holds the whole prompt (QUBE_ENGINE_INPUT_TRACE=1). It stays in the in-app record and never
+# goes into routing_debug.log, which holds routing metadata (U3c, UV97).
+_PROMPT_TRACE_KEY = "engine_input_trace"
+
+
+def _without_prompt_trace(trace: Any) -> Any:
+    if isinstance(trace, dict) and _PROMPT_TRACE_KEY in trace:
+        return {key: value for key, value in trace.items() if key != _PROMPT_TRACE_KEY}
+    return trace
+
+
 def serialize_record_for_log(
     record: RoutingDebugRecord,
     *,
@@ -115,7 +126,7 @@ def serialize_record_for_log(
     redact_query: bool = False,
 ) -> dict[str, Any]:
     """
-    Stable JSONL payload for persisted routing-debug telemetry.
+    Stable JSONL payload for persisted routing-debug telemetry. Never the engine-input trace (the whole prompt).
     """
     trace = _safe_dict(record.trace)
     confidence = _safe_dict(trace.get("confidence"))
@@ -156,17 +167,20 @@ def serialize_record_for_log(
     chat_contract = trace.get("chat_contract")
     if isinstance(chat_contract, dict):
         payload["chat_contract"] = copy.deepcopy(chat_contract)
-    engine_input = trace.get("engine_input_trace")
-    if isinstance(engine_input, dict):
-        payload["engine_input_trace"] = copy.deepcopy(engine_input)
 
     retrieval_outcome = trace.get("retrieval_outcome")
     if isinstance(retrieval_outcome, dict):
         payload["retrieval_outcome"] = copy.deepcopy(retrieval_outcome)
+    instructions = trace.get("instructions")
+    if isinstance(instructions, dict):
+        payload["instructions"] = copy.deepcopy(instructions)
 
     if verbose:
-        payload["trace"] = copy.deepcopy(record.trace)
-        payload["decision"] = copy.deepcopy(record.decision)
+        payload["trace"] = copy.deepcopy(_without_prompt_trace(record.trace))
+        decision = record.decision
+        if isinstance(decision, dict) and isinstance(decision.get("trace"), dict):
+            decision = {**decision, "trace": _without_prompt_trace(decision["trace"])}
+        payload["decision"] = copy.deepcopy(decision)
 
     return payload
 
@@ -413,6 +427,24 @@ class RoutingDebugBuffer:
                 trace=new_trace,
                 decision=new_decision,
             )
+            self._deque[-1] = updated
+            return updated
+
+    def merge_instructions_into_latest(
+        self, instructions_payload: Optional[dict[str, Any]]
+    ) -> Optional[RoutingDebugRecord]:
+        """Attach the turn's user-instructions fields to the newest record (U3c; §5.9: never their text or name)."""
+        if not instructions_payload:
+            return None
+        with self._lock:
+            if not self._deque:
+                return None
+            last = self._deque[-1]
+            new_decision = dict(last.decision)
+            new_decision.update(copy.deepcopy(instructions_payload))
+            new_trace = dict(last.trace)
+            new_trace["instructions"] = copy.deepcopy(instructions_payload)
+            updated = replace(last, trace=new_trace, decision=new_decision)
             self._deque[-1] = updated
             return updated
 

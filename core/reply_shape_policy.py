@@ -146,12 +146,14 @@ def resolve_reply_shape_policy(
     follow_up: FollowUpClassification | None = None,
     prior_turn_unreliable: bool = False,
     has_retrieval_sources: bool = False,
+    governed_dimensions: frozenset[Dimension] = frozenset(),
 ) -> ReplyShapePolicy:
     """
     Resolve chat formatting mode and non-Harmony system hints for one turn.
 
     Applies instruction-conflict resolution when brevity constraints would fight
-    list/enumeration or compare intents.
+    list/enumeration or compare intents. ``governed_dimensions`` (what the user's
+    standing instructions cover, U3a) is only carried: gpt-oss's guidance reads it.
     """
     base_mode, format_source = resolve_chat_format_mode_with_source(
         execution_route=execution_route,
@@ -239,4 +241,5 @@ def resolve_reply_shape_policy(
         resolution_notes=tuple(notes),
         format_source=format_source,
         hint_parts=hint_parts,
+        governed_dimensions=frozenset(governed_dimensions),
     )

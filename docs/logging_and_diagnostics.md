@@ -184,7 +184,7 @@ Logger scope: all `Qube.*` except `Qube.NativeLLM.Debug`, `Qube.RoutingDebug`, a
 | `QUBE_LLM_TOKEN_TRACE_EARLY` | `5` | same | Early-phase token trace threshold |
 | `QUBE_LLM_CAUSALITY` | off | `~/.qube/logs/llm_debug.log` | JSON `llm_execution_causality_report` (post-inference, observer-only) |
 | `QUBE_LLM_COUNTERFACTUAL` | off | `~/.qube/logs/llm_debug.log` | JSON `llm_counterfactual_simulation` (analytical, no extra inference) |
-| `QUBE_ENGINE_INPUT_TRACE` | off | Routing Debug record + `[LLM-DEBUG][engine_input]` preview | Captures llama.cpp `create_completion(prompt=…)` boundary; preview in llm_debug when `QUBE_LLM_DEBUG=1` |
+| `QUBE_ENGINE_INPUT_TRACE` | off | Routing Debug record (in the app; never written to `routing_debug.log`) + `[LLM-DEBUG][engine_input]` preview | Captures llama.cpp `create_completion(prompt=…)` boundary; preview in llm_debug when `QUBE_LLM_DEBUG=1` |
 | `QUBE_LOG_NATIVE_CHAT` | off | **Terminal** (`Qube.NativeLlamaInference`) | Lightweight message summary per native chat call (not full prompt) |
 
 **Native post-inference pipeline order** (each gated by its env flag; all observer-only):

@@ -11,10 +11,20 @@ from core.knowledge.deep_research import build_bibliography_report
 from core.knowledge.deep_research_profiles import DeepResearchProfileSpec, get_profile_spec
 from core.knowledge.types import EvidenceBundle
 from core.knowledge.ui_adapter import bundle_to_ui_sources
+from core.output_token_budget import PROMPT_MARGIN_WHEN_KNOWN
+from core.retrieval_budget import PER_MESSAGE_TEMPLATE_TOKENS, estimate_tokens
 from core.skills.builtin.scientific_research import SCIENTIFIC_RESEARCH
+from core.user_instructions.prompt import frame_for_system
 
 DEEP_RESEARCH_CONTEXT_CHAR_BUDGET = 12000
 DEEP_RESEARCH_SYNTHESIS_MAX_TOKENS = 1400
+# U6 (UD18): the user's instructions shape the findings' language and tone; the report keeps its structure (UV31).
+DEEP_RESEARCH_INSTRUCTIONS_SCOPE = (
+    "Apply these instructions to the language and tone of the findings only; keep the structure below."
+)
+# U6 (UD57 for deep research): a job keeps the user's instructions only while the findings still get this many tokens,
+# or their whole limit when that is smaller. With less, the job goes without them, never with them cut.
+INSTRUCTIONS_MIN_FINDINGS_TOKENS = 512
 
 
 @dataclass(frozen=True)
@@ -25,6 +35,8 @@ class DeepResearchSynthesisResult:
     # S62 (D148): how the model call ended (``core.helper_progress_wait``'s statuses), or
     # "not_run" when no call was made (no sources, no context or no model).
     status: str = "not_run"
+    # U6: "window" when the user's instructions were left out because the window can't hold them.
+    instructions_skipped_reason: str = ""
 
 
 _ASK_AGAIN = "The sources found are listed below; ask again to retry."
@@ -96,7 +108,9 @@ def _strip_redundant_findings_heading(text: str) -> str:
     return cleaned.strip()
 
 
-def build_deep_research_system_prompt(*, coverage: str, has_conflicts: bool) -> str:
+def build_deep_research_system_prompt(*, coverage: str, has_conflicts: bool, user_instructions: str = "") -> str:
+    """The synthesizer's system message. ``user_instructions`` is the rendered block without its frame (U6): it goes
+    right after the persona, framed, with the scope line after it. Without it, the text is unchanged."""
     skill = (SCIENTIFIC_RESEARCH.prompt_fragment or "").strip()
     hint = SCIENTIFIC_RESEARCH.retrieval_hint or ""
     if has_conflicts:
@@ -108,9 +122,13 @@ def build_deep_research_system_prompt(*, coverage: str, has_conflicts: bool) -> 
             f"{hint} Coverage is limited — state uncertainty and avoid overconfident claims."
         )
     structure = skill if skill.lower().startswith("structure:") else f"Structure: {skill}"
+    instructions = (
+        f"{frame_for_system(user_instructions)}\n{DEEP_RESEARCH_INSTRUCTIONS_SCOPE}\n\n" if user_instructions else ""
+    )
     return (
         "You are Qube's deep-research synthesizer. Write a concise, evidence-grounded "
         "answer using ONLY the numbered source blocks provided.\n\n"
+        f"{instructions}"
         f"Guidance: {hint}\n"
         f"{structure}\n\n"
         "Citation rules:\n"
@@ -140,14 +158,34 @@ def build_deep_research_user_prompt(*, query: str, retrieval_context: str, bundl
     )
 
 
+def instructions_fit_synthesis(*, n_ctx: int | None, system: str, user: str, max_tokens: int) -> bool:
+    """Whether a synthesis prompt, the user's instructions included, leaves the findings at least
+    ``INSTRUCTIONS_MIN_FINDINGS_TOKENS`` tokens, or their whole limit when that is smaller (U6, UD57).
+
+    Counted as the chat budget counts (``estimate_tokens``), with the template's tokens and the engine's margin.
+    True when the window is unknown.
+    """
+    ctx = int(n_ctx or 0)
+    if ctx <= 0:
+        return True
+    prompt_tokens = estimate_tokens(system) + estimate_tokens(user) + 2 * PER_MESSAGE_TEMPLATE_TOKENS
+    needed = min(max(0, int(max_tokens)), INSTRUCTIONS_MIN_FINDINGS_TOKENS)
+    return ctx - prompt_tokens - PROMPT_MARGIN_WHEN_KNOWN >= needed
+
+
 def synthesize_deep_research_findings(
     query: str,
     bundle: EvidenceBundle | None,
     *,
     generate_fn: Callable[..., str] | None = None,
     profile: DeepResearchProfileSpec | None = None,
+    user_instructions: str = "",
+    n_ctx: int | None = None,
 ) -> DeepResearchSynthesisResult:
-    """Return cited findings markdown and cited-only UI sources."""
+    """Return cited findings markdown and cited-only UI sources.
+
+    ``user_instructions``: the job's block (U6), left out when ``n_ctx`` can't hold it with the findings' minimum.
+    """
     if bundle is None or not bundle.sources:
         return DeepResearchSynthesisResult("", [], synthesized=False)
 
@@ -163,17 +201,27 @@ def synthesize_deep_research_findings(
     if not retrieval_context.strip() or generate_fn is None:
         return DeepResearchSynthesisResult("", ui_sources, synthesized=False)
 
-    raw = generate_fn(
-        system=build_deep_research_system_prompt(
+    user = build_deep_research_user_prompt(
+        query=query,
+        retrieval_context=retrieval_context,
+        bundle=bundle,
+    )
+    system = build_deep_research_system_prompt(
+        coverage=bundle.coverage,
+        has_conflicts=bool(bundle.conflicts),
+        user_instructions=user_instructions,
+    )
+    skipped = ""
+    if user_instructions and not instructions_fit_synthesis(
+        n_ctx=n_ctx, system=system, user=user, max_tokens=profile_spec.synthesis_max_tokens
+    ):
+        # The prompt is then exactly the one with no profile.
+        system = build_deep_research_system_prompt(
             coverage=bundle.coverage,
             has_conflicts=bool(bundle.conflicts),
-        ),
-        user=build_deep_research_user_prompt(
-            query=query,
-            retrieval_context=retrieval_context,
-            bundle=bundle,
-        ),
-    )
+        )
+        skipped = "window"
+    raw = generate_fn(system=system, user=user)
     # ``generate_fn`` returns the text, or a ``HelperCallResult`` saying how the call ended (S62).
     if isinstance(raw, hpw.HelperCallResult):
         findings, status = str(raw.text or "").strip(), raw.status
@@ -185,11 +233,15 @@ def synthesize_deep_research_findings(
     if status not in (hpw.STATUS_OK, hpw.STATUS_CUT_OFF) or not findings:
         if status == hpw.STATUS_CUT_OFF:
             status = hpw.STATUS_STALLED
-        return DeepResearchSynthesisResult("", ui_sources, synthesized=False, status=status)
+        return DeepResearchSynthesisResult(
+            "", ui_sources, synthesized=False, status=status, instructions_skipped_reason=skipped
+        )
 
     findings = _strip_redundant_findings_heading(findings)
     findings, cited_sources = renumber_citations_by_appearance(findings, ui_sources)
-    return DeepResearchSynthesisResult(findings, cited_sources, synthesized=True, status=status)
+    return DeepResearchSynthesisResult(
+        findings, cited_sources, synthesized=True, status=status, instructions_skipped_reason=skipped
+    )
 
 
 def compose_deep_research_report(

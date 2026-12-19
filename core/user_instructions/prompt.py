@@ -6,10 +6,16 @@ user's own words never change under their cursor.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Sequence
+from functools import lru_cache
+from typing import TYPE_CHECKING
 
-from core.user_instructions.types import InstructionLayer
+from core.user_instructions.types import InstructionLayer, TurnInstructions
+
+if TYPE_CHECKING:
+    from core.user_instructions.store import InstructionStore
 
 _INTRODUCTION = (
     "The user wrote these standing instructions for all of your replies. Follow them. "
@@ -87,12 +93,53 @@ def render_instructions_text(layers: Sequence[InstructionLayer]) -> str:
     return f"{introduction}\n" + "\n\n".join(sections)
 
 
+def resolve_turn_instructions(
+    *, excluded_reason: str | None = None, store: InstructionStore | None = None
+) -> TurnInstructions:
+    """The turn's snapshot (§5.5, U3a): the active profile, read once, with its block and what it governs.
+
+    ``excluded_reason`` names a path that goes without instructions, such as ``"diagnostics"``; it is the reason only
+    when a profile is active. ``store`` defaults to the app's one store.
+    """
+    if store is None:
+        from core.user_instructions.store import get_instruction_store
+
+        store = get_instruction_store()
+    active = store.active_instructions()
+    if active is None:
+        return TurnInstructions(skipped_reason="none_active")
+    if excluded_reason:
+        return TurnInstructions(skipped_reason=excluded_reason)
+    from core.user_instructions.governs import governed_dimensions
+
+    layers = (InstructionLayer("user", active.body, active.profile_id),)
+    block = render_instructions_text(layers)
+    governs: frozenset = frozenset().union(*(governed_dimensions(layer.body) for layer in layers))
+    return TurnInstructions(
+        layers=layers,
+        block=block,
+        block_chars=len(block),
+        hash8=hashlib.sha256(block.encode("utf-8")).hexdigest()[:8],
+        governs=governs,
+    )
+
+
 def for_a_turn_without_sources(text: str) -> str:
     """Says so at the end of the introduction, which is the first line, if the user's own words speak of sources."""
     introduction, line_end, rest = text.partition("\n")
     if not _SPEAKS_OF_SOURCES.search(rest):
         return text
     return f"{introduction} {_NO_SOURCES}{line_end}{rest}"
+
+
+@lru_cache(maxsize=16)
+def prompt_chars(text: str) -> int:
+    """The most characters the block adds to a prompt, in any layout: its frame and the line for a turn without sources
+    included. The budget counts this (U3b, UD57); a turn asks several times, so it is cached."""
+    if not text:
+        return 0
+    text = for_a_turn_without_sources(text)
+    return max(len(frame_for_system(text)), len(frame_for_user_message(text)))
 
 
 def frame_for_system(text: str) -> str:

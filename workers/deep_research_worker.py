@@ -36,6 +36,8 @@ from core.knowledge.observability import build_retrieval_trace, record_retrieval
 from core.knowledge.types import SERVICE_SCIENTIFIC_EVIDENCE
 from core.knowledge.ui_adapter import bundle_to_ui_sources
 from core.llm_execution_contract import PrimaryEngineTask
+from core.user_instructions.prompt import resolve_turn_instructions
+from core.user_instructions.types import TurnInstructions
 
 logger = logging.getLogger("Qube.DeepResearchWorker")
 
@@ -228,6 +230,27 @@ class DeepResearchWorker(QThread):
             logger.warning("[DeepResearch] synthesis LLM failed: %s", exc)
             return HelperCallResult("", STATUS_FAILED)
 
+    @staticmethod
+    def _job_instructions() -> TurnInstructions:
+        """U6 (§5.5): the user's instructions for this job, read once as it starts. A store that can't be read means
+        no instructions: the report is written as without a profile."""
+        try:
+            return resolve_turn_instructions()
+        except Exception as exc:
+            logger.warning("[DeepResearch] could not read the user's instructions: %s", exc)
+            return TurnInstructions(skipped_reason="none_active")
+
+    def _synthesis_n_ctx(self) -> int | None:
+        """The synthesis model's window: the loaded one, else the configured limit; None when unknown."""
+        window = getattr(self._synthesis_llm, "_active_context_window", None)
+        if not callable(window):
+            return None
+        try:
+            value = window()
+        except Exception:
+            return None
+        return int(value) if value else None
+
     def _synthesis_progress_cb(self, request_id: str):
         """The panel's line while the synthesis runs, at most about once a second."""
         state = {"last_emit": 0.0, "last_message": ""}
@@ -260,6 +283,7 @@ class DeepResearchWorker(QThread):
         request_id: str,
         session_id: str,
         profile_spec,
+        instructions: TurnInstructions | None = None,
     ) -> tuple[str, list[dict], dict[str, Any], dict[str, Any], Any, dict | None]:
         if self._is_cancelled(request_id):
             raise DeepResearchCancelled()
@@ -299,12 +323,23 @@ class DeepResearchWorker(QThread):
                 last_call["result"] = res
                 return res
 
+        if instructions is None:
+            instructions = TurnInstructions(skipped_reason="none_active")
         synthesis = synthesize_deep_research_findings(
             result.query,
             bundle,
             generate_fn=generate_fn,
             profile=profile_spec,
+            # U6 (UD18): language and tone of the findings only; left out when the window can't hold it (UD57).
+            user_instructions=instructions.block,
+            n_ctx=self._synthesis_n_ctx() if instructions.block else None,
         )
+        if synthesis.instructions_skipped_reason:
+            instructions = instructions.left_out(synthesis.instructions_skipped_reason)
+            logger.info(
+                "[DeepResearch] user instructions left out: the window can't hold them (%d characters)",
+                instructions.block_chars,
+            )
 
         if self._is_cancelled(request_id):
             raise DeepResearchCancelled()
@@ -323,6 +358,9 @@ class DeepResearchWorker(QThread):
         diagnostics["synthesis_status"] = synthesis.status
         reasoning = _synthesis_reasoning(last_call.get("result"), think=think)
         diagnostics["synthesis_reasoning"] = reasoning["summary"]
+        # U6: whether the user's instructions shaped the findings, and why not; never their text or name.
+        diagnostics["instructions_active"] = instructions.active
+        diagnostics["instructions_skipped_reason"] = instructions.skipped_reason
         transparency = build_evidence_transparency(
             bundle,
             diagnostics=diagnostics,
@@ -361,6 +399,8 @@ class DeepResearchWorker(QThread):
                 continue
 
             self._active_request_id = request_id
+            # U6 (§5.5): one snapshot of the user's instructions for the whole job.
+            instructions = self._job_instructions()
             logger.info(
                 "[DeepResearch] start request_id=%s session_id=%s profile=%s query=%r",
                 request_id,
@@ -396,6 +436,7 @@ class DeepResearchWorker(QThread):
                     request_id=request_id,
                     session_id=session_id,
                     profile_spec=profile_spec,
+                    instructions=instructions,
                 )
                 finished = self._result_payload(result, payload)
                 finished["report_markdown"] = report

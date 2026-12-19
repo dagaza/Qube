@@ -110,6 +110,57 @@ class TestTurnDiagnostics(unittest.TestCase):
         self.assertTrue((bundle.get("logging_state") or {}).get("routing_debug_log_enabled") is not None)
 
 
+_INSTRUCTIONS = {
+    "instructions_active": True,
+    "instructions_profile_id": "p-1",
+    "instructions_chars": 91,
+    "instructions_hash8": "0badf00d",
+    "instructions_governs": ["format", "length"],
+    "soft_hints_dropped": ["reply_shape.structured_default"],
+    "instructions_skipped_reason": "",
+}
+
+
+class TestInstructionsInDiagnostics(unittest.TestCase):
+    """U3c (§5.9): wherever @diagnostics finds the turn's routing record, the instructions fields come with it."""
+
+    def _record(self, *, with_instructions: bool):
+        from mcp.routing_debug import RoutingDebugBuffer, build_record
+
+        buf = RoutingDebugBuffer()
+        buf.append(build_record(query="q", decision={"route": "none", "strategy": "adaptive_v4"}, session_id="s1", turn_id=3))
+        if with_instructions:
+            buf.merge_instructions_into_latest(dict(_INSTRUCTIONS))
+        return buf.latest()
+
+    def test_the_stored_copy_keeps_them(self) -> None:
+        forensics = build_turn_forensics_snapshot(routing_turn_id=3, routing_record=self._record(with_instructions=True))
+        self.assertEqual(forensics["routing_summary"]["instructions"], _INSTRUCTIONS)
+        bare = build_turn_forensics_snapshot(routing_turn_id=3, routing_record=self._record(with_instructions=False))
+        self.assertNotIn("instructions", bare["routing_summary"])
+
+    def test_the_live_buffer_shows_them(self) -> None:
+        from core.turn_diagnostics_bundle import _compact_routing_record
+
+        self.assertEqual(_compact_routing_record(self._record(with_instructions=True))["instructions"], _INSTRUCTIONS)
+        self.assertNotIn("instructions", _compact_routing_record(self._record(with_instructions=False)))
+
+    def test_the_log_shows_them(self) -> None:
+        from unittest.mock import patch
+
+        from core.turn_diagnostics_bundle import _find_routing_in_jsonl
+        from mcp.routing_debug import serialize_record_for_log
+
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "routing_debug.log"
+            lines = [serialize_record_for_log(self._record(with_instructions=flag)) for flag in (False, True)]
+            lines[0]["turn_id"] = 2
+            log.write_text("\n".join(json.dumps(line) for line in lines) + "\n", encoding="utf-8")
+            with patch("core.turn_diagnostics_bundle.default_routing_debug_log_path", return_value=log):
+                self.assertEqual(_find_routing_in_jsonl(session_id="s1", turn_id=3)["instructions"], _INSTRUCTIONS)
+                self.assertNotIn("instructions", _find_routing_in_jsonl(session_id="s1", turn_id=2))
+
+
 class TestTurnDiagnosticsPromptFormat(unittest.TestCase):
     def test_format_context_wraps_json(self) -> None:
         from core.turn_diagnostics_prompts import format_turn_diagnostics_context
