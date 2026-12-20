@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Added
+- **Chat:** **Custom instructions** tell Qube how you'd like it to answer, such as the language, length, format or tone. They apply to every chat reply, and to the language and tone of deep research findings. Keep them in named profiles in **Settings → AI & Models → Custom instructions**, up to 50 of 4,000 characters each, and choose one, or **None** for Qube's defaults. They're saved as you type and used from your next message. Under the box, Qube shows what your instructions set (length, formatting or follow-up questions), on which it leaves out its own suggestions, and notes where an instruction can't work, such as asking it to search the web. Instructions never choose searches or tools, and Qube's rules on sources and accuracy still apply. They stay on your computer, or go to the External Server you configured as part of each message. The help (`@[tool:help]`) explains what to expect, such as how well different models follow them, and what happens on a small context window.
+
 ### Fixed
 - **Chat:** With a context of about 2,000 tokens, Qube no longer forgets the conversation between messages. It set aside more room for its own instructions than they use, which left none for earlier messages, so each question was answered as if it were the first. On computers where the graphics chip shares the main memory, Qube picks a context this small by itself when a large model leaves little room. When a reply uses sources, there is still only room for a short exchange. Contexts of 4,096 tokens and more work as before.
 - **Chat:** Numbered lists are no longer cut off at "4.". In longer chats, and after a reply that went wrong, Qube's check for a model stuck in a loop took any four numbers in a row for a loop and stopped the reply there, whatever the items said. It now stops a list only when its items are empty or keep repeating, and it also catches two or three items that repeat in turn.
@@ -11,6 +14,7 @@
 - **Chat:** On a small context window, such as 4,096 tokens, each message now keeps more of the conversation and of the search results. Qube set aside about 300 tokens for reasoning skills on every message, even with **Enable compositional reasoning skills** off; it now keeps that room only when a skill can be used. On 4,096 tokens, a first message with search results gets about a fifth more of them.
 - **Diagnostics:** **Under the hood** (`@diagnostics`) and the routing debug log now say how much of the conversation and of the search results fit in each reply's context window. Qube recorded these numbers before it worked them out, so they were always empty.
 - **Help:** The lists of controls for **Settings → General** and **Settings → Knowledge** now include **Keep attached library document for this chat**, the composer hint for a scoped document, and the relevance reranker's switch and download buttons, and the `@diagnostics` reference names its shorthand, `@[tool:underhood]`. The help pages were built from older copies, so these were missing.
+- **Chat:** Switching to another model, or changing the context size, right after sending a message can no longer crash Qube. Qube could read the old model while it was being unloaded.
 
 ## [1.4.9] - 2026-12-13
 

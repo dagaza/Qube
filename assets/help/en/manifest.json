@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.36",
+  "corpus_version": "1.0.37",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -322,6 +322,37 @@
         "faq.audit_session_privacy",
         "faq.log_redaction_sharing",
         "troubleshooting.search_models"
+      ]
+    },
+    {
+      "id": "features.custom_instructions",
+      "path": "features/custom-instructions.md",
+      "title": "Custom instructions",
+      "type": "feature",
+      "tags": [
+        "custom-instructions",
+        "instructions",
+        "profiles",
+        "system-prompt",
+        "reply-style"
+      ],
+      "synonyms": [
+        "custom instructions",
+        "system prompt",
+        "custom prompt",
+        "standing instructions",
+        "instruction profiles",
+        "reply style",
+        "answer style",
+        "how qube answers"
+      ],
+      "related": [
+        "features.settings.ai_models",
+        "faq.instructions_skills_memory",
+        "faq.at_mentions",
+        "faq.generation_parameters",
+        "faq.cognitive_router",
+        "faq.diagnostic_logs_advanced"
       ]
     },
     {
@@ -2023,6 +2054,30 @@
       ]
     },
     {
+      "id": "faq.instructions_skills_memory",
+      "path": "faq/instructions-skills-memory-preferences.md",
+      "title": "Instructions, skills, memory and preferences: which to use when",
+      "type": "faq",
+      "tags": [
+        "custom-instructions",
+        "skills",
+        "memory",
+        "preferences"
+      ],
+      "synonyms": [
+        "instructions vs memory",
+        "instructions vs skills",
+        "custom instructions or memory",
+        "where to put my preferences"
+      ],
+      "related": [
+        "features.custom_instructions",
+        "faq.memory_vs_library",
+        "faq.at_mentions",
+        "features.memory_manager"
+      ]
+    },
+    {
       "id": "release.whats_new",
       "path": "release/whats-new.md",
       "title": "What's new in Qube Help (v1)",
@@ -3035,6 +3090,35 @@
       "doc_id": "troubleshooting.library_search_empty",
       "heading": "Empty Library search",
       "answer": "Confirm files finished ingesting (**Chunks Indexed**), search models are ready under **Settings \u2192 Knowledge** (**Prepare search models**), and attach `@[tool:library]` or enable **Local Knowledge Base**."
+    },
+    {
+      "id": "features.custom_instructions.where",
+      "question_patterns": [
+        "set custom instructions",
+        "where are custom instructions",
+        "how to set custom instructions",
+        "turn off custom instructions",
+        "system prompt",
+        "standing instructions",
+        "instruction profile",
+        "make qube always reply"
+      ],
+      "doc_id": "features.custom_instructions",
+      "heading": "Custom instructions (AI & Models)",
+      "answer": "Open **Settings → AI & Models → Custom instructions**. Click **New**, name the profile, and type how you'd like Qube to answer, such as the language, length or format. Qube saves as you type and follows the active profile from your next message. Choose **None** to go back to Qube's defaults.",
+      "action_id": "open_settings_ai_models"
+    },
+    {
+      "id": "faq.instructions_skills_memory.which",
+      "question_patterns": [
+        "custom instructions and memory",
+        "memory or custom instructions",
+        "custom instructions or memory",
+        "custom instructions vs memory"
+      ],
+      "doc_id": "faq.instructions_skills_memory",
+      "heading": "Instructions, skills, memory and preferences",
+      "answer": "Use **custom instructions** for how every reply should be written, **memory** for facts about you that Qube uses when they're relevant, a **skill** from the **@** list for a way of thinking on one message, and **@ tools** or the **Web** button to choose where an answer comes from."
     }
   ],
   "actions": []

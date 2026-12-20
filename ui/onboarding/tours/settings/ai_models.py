@@ -121,6 +121,16 @@ def build_settings_ai_models_tour(host) -> OnboardingTour:
             on_enter=lambda h: _open_anchor(h, "generation"),
         ),
         OnboardingStep(
+            step_id="custom_instructions",
+            title="Custom instructions",
+            body=(
+                "Tell Qube how you'd like it to answer, such as the language, length or format. "
+                "Keep a few profiles and choose one, or None for Qube's defaults."
+            ),
+            target_getter=lambda h: _sv(h).instructions_card,
+            on_enter=lambda h: _open_anchor(h, "instructions"),
+        ),
+        OnboardingStep(
             step_id="advanced_hardware_toggle",
             title="Advanced hardware settings",
             body=(

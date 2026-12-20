@@ -376,6 +376,11 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     generation_card_layout.addWidget(generation_form_host)
     section_layout.addWidget(generation_card)
 
+    # --- Custom instructions card (user-instructions plan U4a) ---
+    from ui.views.settings.sections.ai_models_instructions import build_instructions_card
+
+    section_layout.addWidget(build_instructions_card(host, is_dark=is_dark))
+
     # --- Chat style & Reasoning skills card ---
     chat_card, chat_card_layout = begin_settings_section_card(host, is_dark=is_dark)
     chat_form_host, chat_form = prepare_settings_card_form(chat_card_layout)

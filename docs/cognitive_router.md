@@ -253,6 +253,8 @@ These tools help the main model produce better output **after** or **alongside**
 
 **Not in scope for knowledge routing:** `core/model_router.py` selects which **LLM model** to load, not which knowledge source to query.
 
+**Custom instructions are prompt-only** ([ADR 006](adr/006-user-instructions-prompt-only.md)). The router never reads them, and they change no route, tool, retrieval, relevance gate or veto: a turn is routed exactly as it would be with no profile active. After routing, the active profile's text joins the prompt (`core/user_instructions/`), ranked below Qube's hard rules and the user's current message, and Qube's soft style hints give way on the dimensions it sets. A profile that says "always search the web" doesn't force a search: the user attaches `@[tool:internet]` or turns on the Web button.
+
 **Legacy:** `mcp/router.py` (`SemanticRetrievalRouter`) is an older centroid router (memory / rag / hybrid / none). It is retained for reference; production chat uses `CognitiveRouterV4` exclusively.
 
 ---

@@ -44,7 +44,7 @@ def _expected_knowledge_tour_steps() -> int:
 
 SETTINGS_SECTION_TOURS: tuple[tuple[str, str, int], ...] = (
     ("settings.voice_audio", "voice.audio", 29),
-    ("settings.ai_models", "ai.models", 14),
+    ("settings.ai_models", "ai.models", 15),
     ("settings.memory", "memory", 7),
     ("settings.knowledge", "knowledge", _expected_knowledge_tour_steps()),
     ("settings.integrations", "integrations", 5),
@@ -100,6 +100,7 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
         "local_gguf_list",
         "auto_load_last_model_cb",
         "llm_temp_spin",
+        "instructions_card",
         "advanced_hardware_toggle",
         "gpu_layers_slider",
         "cpu_threads_slider",
@@ -506,6 +507,19 @@ class TestSettingsSectionTours(unittest.TestCase):
                 host.ensure_settings_view.assert_called()
                 host._route_view.assert_called_with(5, host.nav_settings)
                 host.settings_view.select_settings_section.assert_called()
+
+    def test_ai_models_tour_shows_the_custom_instructions_card_after_generation(self) -> None:
+        """U4c: the step opens the card's anchor first, since its target exists only once the section is built."""
+        host = self._make_host("settings.ai_models")
+        tour = build_tour("settings.ai_models", host)
+        assert tour is not None
+        ids = [step.step_id for step in tour._steps]
+        self.assertEqual(ids.index("custom_instructions"), ids.index("generation") + 1)
+        step = tour._steps[ids.index("custom_instructions")]
+        self.assertEqual(step.title, "Custom instructions")
+        step.on_enter(host)
+        host.settings_view.select_settings_section.assert_called_with("ai.models", anchor="instructions")
+        self.assertIs(step.target_getter(host), host.settings_view.instructions_card)
 
 
 if __name__ == "__main__":

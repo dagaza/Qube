@@ -15,7 +15,7 @@ _HANDLERS_DIR = Path(__file__).resolve().parent.parent / "ui" / "views" / "setti
 
 SECTION_SOURCE_FILES: dict[str, tuple[str, ...]] = {
     "voice.audio": ("voice_audio.py",),
-    "ai.models": ("ai_models.py",),
+    "ai.models": ("ai_models.py", "ai_models_instructions.py"),
     "memory": ("memory.py",),
     "knowledge": (
         "knowledge.py",
@@ -180,12 +180,29 @@ def settings_section_slug(section_id: str) -> str:
     return slug
 
 
+# A card built in a module of its own is read where an earlier file builds it, so the page keeps its order
+# (user-instructions plan U4c). Without that call, the module is read after the files before it.
+_CARD_BUILT_AT: dict[str, str] = {
+    "ai_models_instructions.py": "build_instructions_card(host",
+}
+
+
 def _read_section_sources(section_id: str) -> str:
     parts: list[str] = []
     for name in SECTION_SOURCE_FILES.get(section_id, ()):
         path = _SECTIONS_DIR / name
-        if path.is_file():
-            parts.append(path.read_text(encoding="utf-8"))
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        call = _CARD_BUILT_AT.get(name)
+        at = next((index for index, part in enumerate(parts) if call and call in part), None)
+        if at is None:
+            parts.append(text)
+            continue
+        part = parts[at]
+        line_end = part.find("\n", part.index(call))
+        line_end = len(part) if line_end < 0 else line_end + 1
+        parts[at] = f"{part[:line_end]}{text}\n{part[line_end:]}"
     if not parts:
         raise FileNotFoundError(f"no source files for settings section {section_id}")
     return "\n".join(parts)

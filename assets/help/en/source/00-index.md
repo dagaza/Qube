@@ -18,6 +18,7 @@ Welcome to the Qube in-app help corpus. Browse these documents in **Library → 
 | Upload or search documents | [Library](features/library.md) |
 | Review saved memories | [Memory Manager](features/memory-manager.md) |
 | Download a local model | [Model Manager](features/model-manager.md) |
+| Tell Qube how to answer every time (language, length, format) | [Custom instructions](features/custom-instructions.md) |
 | Monitor performance | [Advanced Telemetry](features/telemetry.md) · [Interpreting telemetry](faq/advanced-telemetry-interpreting.md) |
 | Inspect one reply's retrieval | [INSPECT RETRIEVAL](faq/inspect-retrieval.md) |
 | Explain why a reply was routed or answered a certain way | [Under the hood — @diagnostics](faq/turn-diagnostics-composer.md) |
@@ -105,6 +106,7 @@ The sidebar groups related pages. Expand a group label to see its sections.
 | Question | Document |
 |----------|----------|
 | Memory vs Library | [Memory vs Library](faq/memory-vs-library.md) |
+| Instructions, skills, memory and preferences | [Which to use when](faq/instructions-skills-memory-preferences.md) |
 | Conversations vs memory context | [Conversations vs memory context](faq/conversations-vs-memory-context.md) |
 | Chat history vs export | [Chat history vs export](faq/chat-history-vs-export.md) |
 | Internal engine vs external server | [Internal engine vs external server](faq/internal-engine-vs-external-server.md) |

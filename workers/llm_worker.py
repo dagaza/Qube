@@ -1150,6 +1150,23 @@ class LLMWorker(QThread):
             return fit_source_blocks_to_budget(parts, budget)
         return joined
 
+    def active_context_window(self) -> int | None:
+        """The window the budget uses, for other threads, such as the Settings page's note (U4b; UD73).
+
+        The same rule as ``_active_context_window``: the loaded native window, else the configured limit. It reads
+        the window the engine recorded when its load finished, never llama.cpp, so it is safe while a model unloads.
+        """
+        if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":
+            recorded = getattr(getattr(self, "_native_engine", None), "loaded_window", None)
+            value = recorded() if callable(recorded) else None
+            if value:
+                return int(value)
+        try:
+            value = int(getattr(self, "context_window", 0) or 0)
+        except (TypeError, ValueError):
+            return None
+        return value if value > 0 else None
+
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":

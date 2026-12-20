@@ -125,10 +125,15 @@ def resolve_turn_instructions(
     )
 
 
+def speaks_of_sources(text: str) -> bool:
+    """True when the text has one of UD51's words for sources; the Settings page's sources note uses it too (UD66)."""
+    return _SPEAKS_OF_SOURCES.search(text) is not None
+
+
 def for_a_turn_without_sources(text: str) -> str:
     """Says so at the end of the introduction, which is the first line, if the user's own words speak of sources."""
     introduction, line_end, rest = text.partition("\n")
-    if not _SPEAKS_OF_SOURCES.search(rest):
+    if not speaks_of_sources(rest):
         return text
     return f"{introduction} {_NO_SOURCES}{line_end}{rest}"
 

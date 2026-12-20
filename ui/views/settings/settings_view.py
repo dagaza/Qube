@@ -159,6 +159,7 @@ from ui.views.settings.handlers import (
     CompanionHandlersMixin,
     DiagnosticsHandlersMixin,
     GenerationMixin,
+    InstructionsHandlersMixin,
     KnowledgeHandlersMixin,
     LicenseHandlersMixin,
     UninstallHandlersMixin,
@@ -277,6 +278,7 @@ class SettingsView(
     StylingMixin,
     VoiceHandlersMixin,
     AiModelsHandlersMixin,
+    InstructionsHandlersMixin,
     BootstrapDownloadsHandlersMixin,
     MemoryHandlersMixin,
     KnowledgeHandlersMixin,
@@ -487,6 +489,7 @@ class SettingsView(
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
+        self._refresh_instructions_feedback()  # U4b: the window may have changed while Settings was hidden
         self._sync_active_native_model_label()
         self._sync_native_chat_template_label()
         if hasattr(self, "_refresh_inference_transparency_panel"):
@@ -512,6 +515,7 @@ class SettingsView(
 
     def hideEvent(self, event: QHideEvent) -> None:
         super().hideEvent(event)
+        self._flush_instructions_save()  # U4a: closing Settings never loses instructions
         from ui.views.settings.sections.knowledge_provider_status import (
             stop_provider_status_refresh_timer,
         )
@@ -964,6 +968,7 @@ class SettingsView(
         for lbl in self.findChildren(QLabel):
             if lbl.objectName() == "SettingsHint" or lbl.property("class") == "SettingsHint":
                 lbl.setStyleSheet(hint_style)
+        self._restyle_instructions_card(is_dark)
 
         if hasattr(self, "custom_sources_table"):
             from ui.views.settings.sections.knowledge_custom_sources import (

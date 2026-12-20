@@ -8,6 +8,7 @@ labels (R7).
 from __future__ import annotations
 
 import sys
+import threading
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -350,6 +351,7 @@ class WorkerBudgetWiringTests(unittest.TestCase):
         from workers.native_llama_engine import NativeLlamaEngine
 
         engine = NativeLlamaEngine.__new__(NativeLlamaEngine)
+        engine._llama_lock = threading.Lock()  # set by __init__, which __new__ skips (U4f)
         engine._llama = None
         engine._n_ctx = 4096
         self.assertIsNone(engine.loaded_n_ctx())
