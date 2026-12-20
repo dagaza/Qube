@@ -104,6 +104,9 @@ Controls listed top-to-bottom for **Settings → Knowledge**.
 - **Prepare search models**
 - **Download Fast, Balanced, and Power presets for offline mode switching**
 - **Download all search presets**
+- **Relevance reranker for knowledge sources**
+- **Download relevance reranker**
+- **Download multilingual reranker**
 
 ### Library Pro depth
 

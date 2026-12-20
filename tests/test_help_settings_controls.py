@@ -50,6 +50,22 @@ class HelpSettingsControlsTests(unittest.TestCase):
         self.assertIn("Default precision ingest on import", labels)
         self.assertIn("Precision retrieval", labels)
 
+    def test_knowledge_includes_reranker_controls(self) -> None:
+        labels = [entry.label for entry in extract_settings_controls("knowledge")]
+        self.assertIn("Relevance reranker for knowledge sources", labels)
+        self.assertIn("Download relevance reranker", labels)
+        self.assertIn("Download multilingual reranker", labels)
+
+    def test_download_status_texts_are_not_listed_as_controls(self) -> None:
+        # S69 (V275): the reranker rows' "is not downloaded yet …" texts were listed, cut mid-sentence.
+        for section in SETTINGS_SECTIONS:
+            for entry in extract_settings_controls(section.id):
+                lowered = entry.label.lower()
+                with self.subTest(section=section.id, label=entry.label):
+                    self.assertNotIn("is not downloaded yet", lowered)
+                    self.assertNotIn("is not installed", lowered)
+                    self.assertNotIn("are not ready", lowered)
+
     def test_generated_markdown_banner(self) -> None:
         text = generate_settings_controls_markdown("memory")
         self.assertIn("GENERATED CONTROLS", text)
