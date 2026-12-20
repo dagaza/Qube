@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import hashlib
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
+from core.retrieval_budget import estimate_tokens
 from core.user_instructions.types import InstructionLayer, TurnInstructions
 
 if TYPE_CHECKING:
@@ -140,6 +141,19 @@ def prompt_chars(text: str) -> int:
         return 0
     text = for_a_turn_without_sources(text)
     return max(len(frame_for_system(text)), len(frame_for_user_message(text)))
+
+
+def prompt_tokens(text: str, count: Callable[[str], int] | None = None) -> int:
+    """The most tokens the block adds to a prompt, in ``prompt_chars``'s layouts. The budget counts this (U3e, UV101).
+
+    ``count`` is the loaded model's tokenizer when there is one; else ``estimate_tokens``, which counts every character
+    outside ASCII as a token. Never characters / 4: that undercounts other scripts, so a block the window can't hold
+    would be kept and the engine would refuse the prompt."""
+    if not text:
+        return 0
+    text = for_a_turn_without_sources(text)
+    measure = count or estimate_tokens
+    return max(int(measure(frame_for_system(text))), int(measure(frame_for_user_message(text))))
 
 
 def frame_for_system(text: str) -> str:

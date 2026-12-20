@@ -168,3 +168,47 @@ class TestTurnDiagnosticsPromptFormat(unittest.TestCase):
         text = format_turn_diagnostics_context({"schema_version": 1, "x": 1})
         self.assertIn("TURN DIAGNOSTICS BUNDLE", text)
         self.assertIn('"schema_version"', text)
+
+class TestInstructionsSectionInTheDiagnosticsText(unittest.TestCase):
+    """U3f (UV99): the section on the instructions fields comes only when the explained turn involved a profile."""
+
+    @staticmethod
+    def _bundle(fields) -> dict:
+        return {"orchestration": {"routing": {"status": "recorded", "record": {"instructions": fields}}}}
+
+    def test_which_turns_bring_the_section(self) -> None:
+        from core.turn_diagnostics_prompts import explained_turn_involved_instructions as involved
+
+        cases = (
+            ({"instructions_active": True, "instructions_skipped_reason": ""}, True),
+            ({"instructions_active": False, "instructions_skipped_reason": "window"}, True),
+            ({"instructions_active": False, "instructions_skipped_reason": "none_active"}, False),
+            ({"instructions_active": False, "instructions_skipped_reason": "diagnostics"}, False),
+            ({"instructions_active": "true"}, False),  # only the record's own boolean counts
+            ({}, False),
+            (None, False),
+        )
+        for fields, expected in cases:
+            with self.subTest(fields=fields):
+                self.assertIs(involved(self._bundle(fields)), expected)
+        for bundle in (None, {}, {"error": "bundle_build_failed"}, {"orchestration": {"routing": {"status": "not_recorded"}}},
+                       {"orchestration": {"routing": {"record": None}}}, {"orchestration": "x"}):
+            with self.subTest(bundle=bundle):
+                self.assertFalse(involved(bundle))
+
+    def test_the_text_with_and_without_the_section(self) -> None:
+        from core.turn_diagnostics_prompts import (
+            _DIAGNOSTICS_SYSTEM_ADDENDUM,
+            _INSTRUCTIONS_FIELDS_SECTION,
+            diagnostics_system_addendum,
+        )
+
+        self.assertEqual(diagnostics_system_addendum(), _DIAGNOSTICS_SYSTEM_ADDENDUM)
+        self.assertEqual(diagnostics_system_addendum(self._bundle({"instructions_active": False,
+                                                                   "instructions_skipped_reason": "none_active"})),
+                         _DIAGNOSTICS_SYSTEM_ADDENDUM)
+        with_section = diagnostics_system_addendum(self._bundle({"instructions_active": True}))
+        self.assertEqual(with_section, _DIAGNOSTICS_SYSTEM_ADDENDUM + "\n\n" + _INSTRUCTIONS_FIELDS_SECTION)
+        for field in ("instructions_active", "instructions_governs", "soft_hints_dropped", "instructions_skipped_reason"):
+            self.assertIn(field, _INSTRUCTIONS_FIELDS_SECTION)
+        self.assertIn("NOT sent", _INSTRUCTIONS_FIELDS_SECTION)

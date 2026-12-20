@@ -251,6 +251,18 @@ class DeepResearchWorker(QThread):
             return None
         return int(value) if value else None
 
+    def _synthesis_token_counter(self):
+        """The synthesis model's tokenizer, as chat counts with it (``_turn_token_counter``); None on an external
+        engine, where the fit check falls back to the estimate (U3e, UV101). Tokenizing only reads the vocabulary."""
+        if self._synthesis_llm is None:
+            return None
+        from workers.llm_worker import _turn_token_counter
+
+        try:
+            return _turn_token_counter(self._synthesis_llm)
+        except Exception:
+            return None
+
     def _synthesis_progress_cb(self, request_id: str):
         """The panel's line while the synthesis runs, at most about once a second."""
         state = {"last_emit": 0.0, "last_message": ""}
@@ -333,6 +345,7 @@ class DeepResearchWorker(QThread):
             # U6 (UD18): language and tone of the findings only; left out when the window can't hold it (UD57).
             user_instructions=instructions.block,
             n_ctx=self._synthesis_n_ctx() if instructions.block else None,
+            count_tokens=self._synthesis_token_counter() if instructions.block else None,
         )
         if synthesis.instructions_skipped_reason:
             instructions = instructions.left_out(synthesis.instructions_skipped_reason)

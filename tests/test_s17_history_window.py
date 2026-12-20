@@ -35,7 +35,7 @@ from core.retrieval_budget import (  # noqa: E402
     output_reserve_tokens,
     retrieval_char_budget,
 )
-from core.user_instructions.prompt import prompt_chars, render_instructions_text  # noqa: E402
+from core.user_instructions.prompt import prompt_chars, prompt_tokens, render_instructions_text  # noqa: E402
 from core.user_instructions.types import InstructionLayer, TurnInstructions  # noqa: E402
 from core.prompt_blocks import build_prompt_blocks  # noqa: E402
 from core.prompt_renderers import render_messages  # noqa: E402
@@ -47,7 +47,7 @@ _SKILLS = "S" * 1200
 _HISTORY_SIZES = ((0, 0), (4, 300), (6, 600), (8, 900), (10, 1500), (30, 1500), (10, 14000))
 
 
-def _turn(n_ctx: int, history: list[dict], *, has_retrieval: bool = True, count_tokens=None, instructions_chars: int = 0):
+def _turn(n_ctx: int, history: list[dict], *, has_retrieval: bool = True, count_tokens=None, instructions_tokens: int = 0):
     """What the worker does per turn: fit history, then size the block from the kept history."""
     window = fit_history_to_token_budget(
         history,
@@ -56,7 +56,7 @@ def _turn(n_ctx: int, history: list[dict], *, has_retrieval: bool = True, count_
             skills_chars=len(_SKILLS),
             max_output_tokens=4096,
             reserve_retrieval=has_retrieval,
-            instructions_chars=instructions_chars,
+            instructions_tokens=instructions_tokens,
         ),
         count_tokens=count_tokens,
     )
@@ -66,7 +66,7 @@ def _turn(n_ctx: int, history: list[dict], *, has_retrieval: bool = True, count_
         skills_chars=len(_SKILLS),
         max_output_tokens=4096,
         count_tokens=count_tokens,
-        instructions_chars=instructions_chars,
+        instructions_tokens=instructions_tokens,
     )
     return window, budget
 
@@ -296,7 +296,9 @@ class HistoryMatrixTests(unittest.TestCase):
         self.assertGreater(len(chat_only.messages), len(with_sources.messages))
 
 
-def _plain_prompt_tokens(history: list[dict], *, attached: str = "", route: str = "NONE", user_instructions: str = "") -> int:
+def _plain_prompt_tokens(
+    history: list[dict], *, attached: str = "", route: str = "NONE", user_instructions: str = "", count=estimate_tokens
+) -> int:
     """A chat turn without sources, with a full skills block.
 
     Attached text goes where sources would, and brings their longer instructions.
@@ -321,8 +323,8 @@ def _plain_prompt_tokens(history: list[dict], *, attached: str = "", route: str 
         user_instructions=user_instructions,
     )
     messages = render_messages(blocks, "system_ok")
-    total = sum(estimate_tokens(str(m.get("content") or "")) + 8 for m in messages)
-    return total + _dense(attached) - estimate_tokens(attached)
+    total = sum(count(str(m.get("content") or "")) + 8 for m in messages)
+    return total + _dense(attached) - count(attached)
 
 
 def _chat(exchanges: int, reply_chars: int) -> list[dict]:
@@ -390,6 +392,19 @@ def _block(body_chars: int) -> str:
 
 
 _BODIES = (0, 1000, 2000, 4000)
+# A made-up profile in another script, which characters / 4 undercounts (U3e, UV101).
+_GREEK = "Απάντα στα ελληνικά, με σύντομες και καθαρές προτάσεις. Εξήγησε κάθε όρο με απλά λόγια. "
+
+
+def _greek_block(body_chars: int) -> str:
+    return render_instructions_text([InstructionLayer("user", (_GREEK * 100)[:body_chars])])
+
+
+def _byte_fallback(text: str) -> int:
+    """A tokenizer with no pieces for the script: ASCII at 4 characters a token, every other character two tokens
+    (its UTF-8 bytes). Mistral 7B v0.3 counts Greek about this densely; the estimate counts it one a character."""
+    non_ascii = sum(1 for ch in text if ord(ch) > 127)
+    return math.ceil((len(text) - non_ascii) / 4) + 2 * non_ascii
 
 
 class UserInstructionsBudgetTests(unittest.TestCase):
@@ -397,11 +412,11 @@ class UserInstructionsBudgetTests(unittest.TestCase):
 
     def _history_tokens(self, n_ctx: int, body: int, *, sources: bool, skills: int) -> int | None:
         """History's budget with the block, or None when the turn can't hold it."""
-        chars = prompt_chars(_block(body))
-        if not instructions_fit(n_ctx=n_ctx, instructions_chars=chars, skills_chars=skills, has_sources=sources):
+        tokens = prompt_tokens(_block(body))
+        if not instructions_fit(n_ctx=n_ctx, instructions_tokens=tokens, skills_chars=skills, has_sources=sources):
             return None
         return history_token_budget(
-            n_ctx=n_ctx, skills_chars=skills, max_output_tokens=4096, reserve_retrieval=sources, instructions_chars=chars
+            n_ctx=n_ctx, skills_chars=skills, max_output_tokens=4096, reserve_retrieval=sources, instructions_tokens=tokens
         )
 
     def test_without_instructions_nothing_changes(self) -> None:
@@ -411,16 +426,16 @@ class UserInstructionsBudgetTests(unittest.TestCase):
                     with self.subTest(n_ctx=n_ctx, sources=sources, extra=extra):
                         kw = {"n_ctx": n_ctx, "skills_chars": 1200, "max_output_tokens": 4096, "extra_context_chars": extra}
                         self.assertEqual(
-                            history_token_budget(**kw, reserve_retrieval=sources, instructions_chars=0),
+                            history_token_budget(**kw, reserve_retrieval=sources, instructions_tokens=0),
                             history_token_budget(**kw, reserve_retrieval=sources),
                         )
                         history = _history(4, 600)
                         self.assertEqual(
-                            retrieval_char_budget(**kw, history=history, instructions_chars=0),
+                            retrieval_char_budget(**kw, history=history, instructions_tokens=0),
                             retrieval_char_budget(**kw, history=history),
                         )
                         self.assertTrue(
-                            instructions_fit(n_ctx=n_ctx, instructions_chars=0, extra_context_chars=extra, has_sources=sources)
+                            instructions_fit(n_ctx=n_ctx, instructions_tokens=0, extra_context_chars=extra, has_sources=sources)
                         )
 
     def test_uv94_estimates(self) -> None:
@@ -428,6 +443,8 @@ class UserInstructionsBudgetTests(unittest.TestCase):
         self.assertEqual(
             [math.ceil(prompt_chars(_block(n)) / 4) for n in (1000, 2000, 4000)], [343, 593, 1093]
         )
+        # For English the estimate counts as characters / 4 did (U3e).
+        self.assertEqual([prompt_tokens(_block(n)) for n in (1000, 2000, 4000)], [343, 593, 1093])
         expected = {(2048, False): (768, 768, 623, 123), (2048, True): (256, 135, None, None)}
         for (n_ctx, sources), row in expected.items():
             for body, tokens in zip(_BODIES, row):
@@ -459,29 +476,29 @@ class UserInstructionsBudgetTests(unittest.TestCase):
 
     def test_instructions_fit_at_its_edges(self) -> None:
         cases = (
-            # n_ctx, sources, attached chars, skills chars, the longest block that fits
-            (2048, True, 0, 0, 1912),
-            (2048, True, 0, 1200, 712),
-            (2048, False, 0, 1200, 3664),
-            (2048, False, 400, 0, 344),  # attached text brings the sources' costs and counts double
-            (3072, True, 0, 1200, 4808),
+            # n_ctx, sources, attached chars, skills chars, the most block tokens that fit
+            (2048, True, 0, 0, 478),
+            (2048, True, 0, 1200, 178),
+            (2048, False, 0, 1200, 916),
+            (2048, False, 400, 0, 86),  # attached text brings the sources' costs and counts double
+            (3072, True, 0, 1200, 1202),
         )
         for n_ctx, sources, attached, skills, longest in cases:
             with self.subTest(n_ctx=n_ctx, sources=sources, attached=attached, skills=skills):
                 kw = {"n_ctx": n_ctx, "extra_context_chars": attached, "skills_chars": skills, "has_sources": sources}
-                self.assertTrue(instructions_fit(instructions_chars=longest, **kw))
-                self.assertFalse(instructions_fit(instructions_chars=longest + 1, **kw))
-        # The current question can't give way: a 60-character one (23 tokens with its template) costs the block 92.
+                self.assertTrue(instructions_fit(instructions_tokens=longest, **kw))
+                self.assertFalse(instructions_fit(instructions_tokens=longest + 1, **kw))
+        # The current question can't give way: a 60-character one (23 tokens with its template) costs the block 23.
         question = message_tokens({"content": "x" * 60})
         self.assertEqual(question, 23)
         kw = {"n_ctx": 2048, "skills_chars": 1200, "has_sources": True, "question_tokens": question}
-        self.assertTrue(instructions_fit(instructions_chars=620, **kw))
-        self.assertFalse(instructions_fit(instructions_chars=621, **kw))
-        self.assertTrue(instructions_fit(n_ctx=None, instructions_chars=100_000, has_sources=True))
-        self.assertTrue(instructions_fit(n_ctx="x", instructions_chars=100_000))  # type: ignore[arg-type]
+        self.assertTrue(instructions_fit(instructions_tokens=155, **kw))
+        self.assertFalse(instructions_fit(instructions_tokens=156, **kw))
+        self.assertTrue(instructions_fit(n_ctx=None, instructions_tokens=100_000, has_sources=True))
+        self.assertTrue(instructions_fit(n_ctx="x", instructions_tokens=100_000))  # type: ignore[arg-type]
         # A turn already over its minimums has nothing to leave out without a block.
-        self.assertTrue(instructions_fit(n_ctx=1024, instructions_chars=0, skills_chars=1200, has_sources=True))
-        self.assertFalse(instructions_fit(n_ctx=1024, instructions_chars=1, skills_chars=1200, has_sources=True))
+        self.assertTrue(instructions_fit(n_ctx=1024, instructions_tokens=0, skills_chars=1200, has_sources=True))
+        self.assertFalse(instructions_fit(n_ctx=1024, instructions_tokens=1, skills_chars=1200, has_sources=True))
 
     def test_the_line_for_a_turn_without_sources_is_counted(self) -> None:
         plain = render_instructions_text([InstructionLayer("user", "Keep it short.")])
@@ -489,6 +506,9 @@ class UserInstructionsBudgetTests(unittest.TestCase):
         self.assertEqual(prompt_chars(""), 0)
         self.assertGreater(prompt_chars(plain), len(plain))
         self.assertGreater(prompt_chars(about_sources) - len(about_sources), prompt_chars(plain) - len(plain))
+        # Counted in tokens too (U3e): at one token a character, exactly the characters above.
+        for block in (plain, about_sources):
+            self.assertEqual(prompt_tokens(block, len), prompt_chars(block))
 
     def test_a_profile_the_turn_holds_never_overflows(self) -> None:
         """The real prompt, block included, fits whenever ``instructions_fit`` says so (the skills block full)."""
@@ -497,10 +517,10 @@ class UserInstructionsBudgetTests(unittest.TestCase):
         for n_ctx in (2048, 2560, 3072, 4096, 8192):
             for body in (300, 1000, 2000, 4000):
                 block = _block(body)
-                chars = prompt_chars(block)
+                tokens = prompt_tokens(block)
                 for sources in (True, False):
                     if not instructions_fit(
-                        n_ctx=n_ctx, instructions_chars=chars, skills_chars=len(_SKILLS), has_sources=sources,
+                        n_ctx=n_ctx, instructions_tokens=tokens, skills_chars=len(_SKILLS), has_sources=sources,
                         question_tokens=question,
                     ):
                         left_out += 1
@@ -509,7 +529,7 @@ class UserInstructionsBudgetTests(unittest.TestCase):
                     for exchanges, reply_chars in ((1, 300), (3, 900), (5, 1500), (5, 14000)):
                         with self.subTest(n_ctx=n_ctx, body=body, sources=sources, exchanges=exchanges, reply=reply_chars):
                             history = _chat(exchanges, reply_chars)
-                            window, budget = _turn(n_ctx, history, has_retrieval=sources, instructions_chars=chars)
+                            window, budget = _turn(n_ctx, history, has_retrieval=sources, instructions_tokens=tokens)
                             self.assertNotEqual(window.reason, "over_budget")
                             if sources:
                                 body_text = _format(_sources(), budget.chars)
@@ -523,6 +543,59 @@ class UserInstructionsBudgetTests(unittest.TestCase):
                                 self.assertLessEqual(prompt + 512, n_ctx)
         self.assertGreater(held, 20)
         self.assertGreater(left_out, 3)
+
+    def test_the_block_is_counted_in_tokens_never_characters_over_four(self) -> None:
+        """U3e (UV101): characters / 4 undercounts other scripts; the estimate counts them one a character, and the
+        model's tokenizer counts them as it will."""
+        for body in (300, 1000, 2000, 4000):
+            block = _greek_block(body)
+            framed_chars = prompt_chars(block)
+            with self.subTest(body=body):
+                self.assertGreater(prompt_tokens(block), math.ceil(framed_chars / 4) * 2)
+                self.assertGreater(prompt_tokens(block, _byte_fallback), prompt_tokens(block))
+                # One token a character counts exactly the framed characters: the longest layout, its lines included.
+                self.assertEqual(prompt_tokens(block, len), framed_chars)
+        self.assertEqual((prompt_tokens(""), prompt_tokens("", len)), (0, 0))
+
+    def test_a_profile_the_turn_holds_never_overflows_by_the_models_count(self) -> None:
+        """The real prompt, counted by a tokenizer denser than the estimate, fits whenever ``instructions_fit`` holds
+        the block by that tokenizer's count (UV101; Mistral 7B overflowed on 4,096 with characters / 4)."""
+        held = left_out = 0
+        question = message_tokens(_chat(1, 300)[-1], _byte_fallback)
+        for n_ctx in (2048, 2560, 3072, 4096, 8192):
+            for body in (300, 1000, 2000, 4000):
+                block = _greek_block(body)
+                tokens = prompt_tokens(block, _byte_fallback)
+                for sources in (True, False):
+                    if not instructions_fit(
+                        n_ctx=n_ctx, instructions_tokens=tokens, skills_chars=len(_SKILLS), has_sources=sources,
+                        question_tokens=question,
+                    ):
+                        left_out += 1
+                        continue
+                    held += 1
+                    for exchanges, reply_chars in ((1, 300), (3, 900), (5, 1500)):
+                        with self.subTest(n_ctx=n_ctx, body=body, sources=sources, exchanges=exchanges):
+                            history = _chat(exchanges, reply_chars)
+                            window, budget = _turn(
+                                n_ctx, history, has_retrieval=sources, count_tokens=_byte_fallback,
+                                instructions_tokens=tokens,
+                            )
+                            self.assertNotEqual(window.reason, "over_budget")
+                            if sources:
+                                body_text = _format(_sources(), budget.chars)
+                                prompt = _prompt_tokens(
+                                    window.messages, body_text, skills=_SKILLS, service="scientific_evidence",
+                                    user_instructions=block, count=_byte_fallback,
+                                )
+                                self.assertLessEqual(prompt + 256, n_ctx)
+                            else:
+                                prompt = _plain_prompt_tokens(
+                                    window.messages, user_instructions=block, count=_byte_fallback
+                                )
+                                self.assertLessEqual(prompt + 512, n_ctx)
+        self.assertGreater(held, 10)
+        self.assertGreater(left_out, 10)
 
 
 class WorkerHistoryWiringTests(unittest.TestCase):
@@ -542,10 +615,11 @@ class WorkerHistoryWiringTests(unittest.TestCase):
         fake._active_context_window = lambda: LLMWorker._active_context_window(fake)
         return fake, LLMWorker
 
-    def _skills(self):
+    def _skills(self, enabled: bool = True):
+        """Skills auto-detection on (the full reserve, U3e) unless ``enabled`` is False."""
         return patch(
             "workers.llm_worker.get_skill_settings",
-            return_value=SimpleNamespace(total_prompt_char_budget=len(_SKILLS)),
+            return_value=SimpleNamespace(total_prompt_char_budget=len(_SKILLS), enabled=enabled),
         )
 
     def test_loaded_4k_window_trims_and_logs(self) -> None:
@@ -655,13 +729,13 @@ class WorkerHistoryWiringTests(unittest.TestCase):
         from workers.llm_worker import _turn_budget_inputs
 
         snapshot = self._instructions(1000)
-        chars = prompt_chars(snapshot.block)
+        tokens = prompt_tokens(snapshot.block)
         fake, worker = self._fake(_turn_instructions=snapshot)
         with self._skills():
-            self.assertEqual(_turn_budget_inputs(fake), (1200, 4096, chars))
+            self.assertEqual(_turn_budget_inputs(fake), (1200, 4096, tokens))
             window = worker._fit_history_for_turn(fake, _history(10, 1500), has_retrieval=True)
             budget = worker._retrieval_budget_for_turn(fake, window.messages)
-        kw = {"n_ctx": 4096, "skills_chars": 1200, "max_output_tokens": 4096, "instructions_chars": chars}
+        kw = {"n_ctx": 4096, "skills_chars": 1200, "max_output_tokens": 4096, "instructions_tokens": tokens}
         self.assertEqual(window.budget_tokens, history_token_budget(**kw))
         self.assertLess(window.budget_tokens, 722)
         self.assertEqual(budget, retrieval_char_budget(**kw, history=window.messages))
@@ -722,6 +796,108 @@ class WorkerHistoryWiringTests(unittest.TestCase):
         with self._skills():
             worker._fit_turn_instructions_to_window(fake, _msgs(("user", 60)), has_sources=True, count_tokens=_dense)
         self.assertFalse(fake._turn_instructions.active)  # 30 + 8 tokens by that counter, 23 by the estimate; 28 are left
+
+    def test_the_skills_reserve_only_when_a_skill_can_come(self) -> None:
+        """U3e (UV96): the budget keeps room for skills only on a turn where one can come."""
+        from workers.llm_worker import _turn_budget_inputs, _turn_skills_reserve_chars
+
+        science = SimpleNamespace(knowledge_service="scientific_evidence", sources=("s1",))
+        cases = (
+            # auto-detection on, the turn's attributes, the reserve, history's budget on 4,096 with sources
+            (True, {}, 1200, 722),
+            (False, {}, 0, 872),
+            (False, {"_turn_enforced_skills": ("step_by_step",)}, 1200, 722),  # attached with @
+            (False, {"_turn_evidence_bundle": science}, 1200, 722),  # scientific_research comes
+            (False, {"_turn_evidence_bundle": SimpleNamespace(knowledge_service="scientific_evidence", sources=())}, 0, 872),
+            (False, {"_turn_evidence_bundle": SimpleNamespace(knowledge_service="general_web", sources=("s1",))}, 0, 872),
+            (False, {"_turn_enforced_skills": (), "_turn_evidence_bundle": None}, 0, 872),
+        )
+        for enabled, attributes, reserve, history_budget in cases:
+            with self.subTest(enabled=enabled, attributes=attributes):
+                fake, worker = self._fake(**attributes)
+                with self._skills(enabled):
+                    self.assertEqual(_turn_skills_reserve_chars(fake), reserve)
+                    self.assertEqual(_turn_budget_inputs(fake), (reserve, 4096, 0))
+                    window = worker._fit_history_for_turn(fake, _history(10, 1500), has_retrieval=True)
+                    retrieval = worker._retrieval_budget_for_turn(fake, [])
+                self.assertEqual(window.budget_tokens, history_budget)
+                self.assertEqual(
+                    retrieval,
+                    retrieval_char_budget(n_ctx=4096, query=fake.prompt, skills_chars=reserve, max_output_tokens=4096),
+                )
+        # The reserve is the user's skills budget, whatever its size.
+        fake, _worker = self._fake()
+        with patch(
+            "workers.llm_worker.get_skill_settings",
+            return_value=SimpleNamespace(total_prompt_char_budget=3000, enabled=True),
+        ):
+            self.assertEqual(_turn_skills_reserve_chars(fake), 3000)
+        # Settings that can't be read keep the default reserve.
+        with patch("workers.llm_worker.get_skill_settings", side_effect=RuntimeError("store")):
+            self.assertEqual(_turn_skills_reserve_chars(fake), 1200)
+
+    def test_activation_gets_the_skills_the_reserve_counts(self) -> None:
+        from workers.llm_worker import _turn_forced_skill_ids
+
+        science = SimpleNamespace(knowledge_service="scientific_evidence", sources=("s1",))
+        fake, _worker = self._fake(_turn_enforced_skills=("step_by_step",), _turn_evidence_bundle=science)
+        self.assertEqual(_turn_forced_skill_ids(fake), ("step_by_step", "scientific_research"))
+        fake, _worker = self._fake(_turn_enforced_skills=("scientific_research", "step_by_step"), _turn_evidence_bundle=science)
+        self.assertEqual(_turn_forced_skill_ids(fake), ("scientific_research", "step_by_step"))
+        self.assertEqual(_turn_forced_skill_ids(self._fake()[0]), ())
+
+    def test_the_budget_counts_the_block_with_the_turns_counter(self) -> None:
+        """U3e (UV101): the model's tokenizer when the turn has one, else the estimate; once a turn."""
+        from workers.llm_worker import LLMWorker, _turn_budget_inputs
+
+        block = _greek_block(2000)
+        snapshot = TurnInstructions(block=block, block_chars=len(block), hash8="0badf00d")
+        seen: list[str] = []
+
+        def counter(text: str) -> int:
+            seen.append(text)
+            return _byte_fallback(text)
+
+        def counted_blocks() -> int:
+            return sum(1 for text in seen if _GREEK[:24] in text)
+
+        # 8,192 tokens hold the block by either count, so it stays in for the whole turn.
+        fake, worker = self._fake(_native_engine=SimpleNamespace(loaded_n_ctx=lambda: 8192), _turn_instructions=snapshot)
+        with self._skills():
+            self.assertEqual(_turn_budget_inputs(fake)[2], prompt_tokens(block))
+            self.assertEqual(_turn_budget_inputs(fake, counter)[2], prompt_tokens(block, _byte_fallback))
+            self.assertEqual(counted_blocks(), 2)  # both layouts
+            window = worker._fit_history_for_turn(fake, _history(2, 200), has_retrieval=True, count_tokens=counter)
+            worker._retrieval_budget_for_turn(fake, window.messages, count_tokens=counter)
+            worker._fit_turn_instructions_to_window(fake, window.messages, has_sources=True, count_tokens=counter)
+            self.assertIs(fake._turn_instructions, snapshot)
+            self.assertEqual(counted_blocks(), 2)  # counted once a turn
+            # The estimate after the model's count, and back: each counted as asked.
+            self.assertEqual(_turn_budget_inputs(fake)[2], prompt_tokens(block))
+            self.assertEqual(_turn_budget_inputs(fake, counter)[2], prompt_tokens(block, _byte_fallback))
+        kw = {"n_ctx": 8192, "skills_chars": 1200, "max_output_tokens": 4096}
+        self.assertEqual(
+            window.budget_tokens,
+            history_token_budget(**kw, instructions_tokens=prompt_tokens(block, _byte_fallback)),
+        )
+        # A new turn counts again: the model may have changed.
+        LLMWorker._reset_turn_trace_capture_state(fake)
+        self.assertIsNone(fake._turn_instructions_tokens_memo)
+
+    def test_a_profile_characters_over_four_undercount_is_left_out(self) -> None:
+        """UV101: a made-up Greek profile of 2,000 characters on 4,096 tokens, no earlier messages. Characters / 4
+        say 593 tokens; the estimate 1,804, which fits; a tokenizer with no pieces for the script 3,419, which
+        doesn't. The engine would have refused that prompt (Mistral 7B: "Requested tokens exceed context window")."""
+        block = _greek_block(2000)
+        self.assertEqual((math.ceil(prompt_chars(block) / 4), prompt_tokens(block), prompt_tokens(block, _byte_fallback)),
+                         (593, 1804, 3419))
+        for counter, kept in ((None, True), (_byte_fallback, False)):
+            with self.subTest(counter=counter):
+                snapshot = TurnInstructions(block=block, block_chars=len(block), hash8="0badf00d")
+                fake, worker = self._fake(_turn_instructions=snapshot, prompt="")
+                with self._skills(enabled=False):
+                    worker._fit_turn_instructions_to_window(fake, _msgs(("user", 60)), has_sources=False, count_tokens=counter)
+                self.assertEqual(fake._turn_instructions.active, kept)
 
 
 if __name__ == "__main__":

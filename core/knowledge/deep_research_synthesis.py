@@ -158,17 +158,25 @@ def build_deep_research_user_prompt(*, query: str, retrieval_context: str, bundl
     )
 
 
-def instructions_fit_synthesis(*, n_ctx: int | None, system: str, user: str, max_tokens: int) -> bool:
+def instructions_fit_synthesis(
+    *,
+    n_ctx: int | None,
+    system: str,
+    user: str,
+    max_tokens: int,
+    count_tokens: Callable[[str], int] | None = None,
+) -> bool:
     """Whether a synthesis prompt, the user's instructions included, leaves the findings at least
     ``INSTRUCTIONS_MIN_FINDINGS_TOKENS`` tokens, or their whole limit when that is smaller (U6, UD57).
 
-    Counted as the chat budget counts (``estimate_tokens``), with the template's tokens and the engine's margin.
-    True when the window is unknown.
+    Counted with ``count_tokens``, the synthesis model's tokenizer, when there is one, else ``estimate_tokens``
+    (U3e, UV101); with the template's tokens and the engine's margin. True when the window is unknown.
     """
     ctx = int(n_ctx or 0)
     if ctx <= 0:
         return True
-    prompt_tokens = estimate_tokens(system) + estimate_tokens(user) + 2 * PER_MESSAGE_TEMPLATE_TOKENS
+    count = count_tokens or estimate_tokens
+    prompt_tokens = int(count(system)) + int(count(user)) + 2 * PER_MESSAGE_TEMPLATE_TOKENS
     needed = min(max(0, int(max_tokens)), INSTRUCTIONS_MIN_FINDINGS_TOKENS)
     return ctx - prompt_tokens - PROMPT_MARGIN_WHEN_KNOWN >= needed
 
@@ -181,10 +189,12 @@ def synthesize_deep_research_findings(
     profile: DeepResearchProfileSpec | None = None,
     user_instructions: str = "",
     n_ctx: int | None = None,
+    count_tokens: Callable[[str], int] | None = None,
 ) -> DeepResearchSynthesisResult:
     """Return cited findings markdown and cited-only UI sources.
 
-    ``user_instructions``: the job's block (U6), left out when ``n_ctx`` can't hold it with the findings' minimum.
+    ``user_instructions``: the job's block (U6), left out when ``n_ctx`` can't hold it with the findings' minimum,
+    counted with ``count_tokens`` (``instructions_fit_synthesis``).
     """
     if bundle is None or not bundle.sources:
         return DeepResearchSynthesisResult("", [], synthesized=False)
@@ -213,7 +223,11 @@ def synthesize_deep_research_findings(
     )
     skipped = ""
     if user_instructions and not instructions_fit_synthesis(
-        n_ctx=n_ctx, system=system, user=user, max_tokens=profile_spec.synthesis_max_tokens
+        n_ctx=n_ctx,
+        system=system,
+        user=user,
+        max_tokens=profile_spec.synthesis_max_tokens,
+        count_tokens=count_tokens,
     ):
         # The prompt is then exactly the one with no profile.
         system = build_deep_research_system_prompt(
