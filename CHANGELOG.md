@@ -14,6 +14,7 @@
 - **Chat:** On a small context window, such as 4,096 tokens, each message now keeps more of the conversation and of the search results. Qube set aside about 300 tokens for reasoning skills on every message, even with **Enable compositional reasoning skills** off; it now keeps that room only when a skill can be used. On 4,096 tokens, a first message with search results gets about a fifth more of them.
 - **Diagnostics:** **Under the hood** (`@diagnostics`) and the routing debug log now say how much of the conversation and of the search results fit in each reply's context window. Qube recorded these numbers before it worked them out, so they were always empty.
 - **Help:** The lists of controls for **Settings → General** and **Settings → Knowledge** now include **Keep attached library document for this chat**, the composer hint for a scoped document, and the relevance reranker's switch and download buttons, and the `@diagnostics` reference names its shorthand, `@[tool:underhood]`. The help pages were built from older copies, so these were missing.
+- **Chat:** Switching to another model, or changing the context size, right after sending a message can no longer crash Qube. Qube could read the old model while it was being unloaded.
 
 ## [1.4.9] - 2026-12-13
 

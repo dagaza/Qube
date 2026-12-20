@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 import sys
+import threading
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -653,6 +654,7 @@ class WorkerHistoryWiringTests(unittest.TestCase):
         from workers.native_llama_engine import NativeLlamaEngine
 
         engine = NativeLlamaEngine.__new__(NativeLlamaEngine)
+        engine._llama_lock = threading.Lock()  # set by __init__, which __new__ skips (U4f)
         engine._llama = None
         self.assertIsNone(engine.count_tokens("hello"))
         engine._llama = SimpleNamespace(tokenize=lambda b, add_bos=False, special=True: list(b))  # 1 token/byte

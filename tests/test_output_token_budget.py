@@ -1,6 +1,7 @@
 """Tests for output token budget and truncation notice heuristics."""
 from __future__ import annotations
 
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -151,6 +152,7 @@ def _engine(llama: object | None, *, loaded_n_ctx: int = 4096, prompt: str = "<p
     from workers.native_llama_engine import NativeLlamaEngine
 
     engine = NativeLlamaEngine.__new__(NativeLlamaEngine)
+    engine._llama_lock = threading.Lock()  # set by __init__, which __new__ skips (U4f)
     engine._llama = llama
     engine._n_ctx = loaded_n_ctx
     engine._last_formatted_prompt = prompt

@@ -244,6 +244,9 @@ class NativeLlamaEngine(QThread):
         self._last_job_timing: Optional[EngineJobTiming] = None
         self._active_cmd: Optional[dict] = None
         self._llama: Any = None
+        # Held by another thread while it asks _llama (loaded_n_ctx, count_tokens), and by this thread while it takes
+        # the model out of _llama to free it: a reader sees the whole model or None, never one being freed (U4f).
+        self._llama_lock = threading.Lock()
         self._model_path: Optional[str] = None
         self._n_gpu_layers: int = 0
         self._n_ctx: int = 4096
@@ -658,20 +661,25 @@ class NativeLlamaEngine(QThread):
         return out
 
     def loaded_n_ctx(self) -> Optional[int]:
-        """Context size the model was actually loaded with (after any cap), or None."""
-        if self._llama is None:
-            return None
-        try:
-            value = int(getattr(self._llama, "n_ctx", lambda: 0)() or self._n_ctx)
-        except Exception:
-            value = int(self._n_ctx or 0)
+        """Context size the model was actually loaded with (after any cap), or None.
+
+        It asks llama.cpp while holding ``_llama_lock``, so the worker can call it from its own thread: while a
+        model is being freed it returns None (UV106, U4f).
+        """
+        with self._llama_lock:
+            llama = self._llama
+            if llama is None:
+                return None
+            try:
+                value = int(getattr(llama, "n_ctx", lambda: 0)() or self._n_ctx)
+            except Exception:
+                value = int(self._n_ctx or 0)
         return value if value > 0 else None
 
     def loaded_window(self) -> Optional[int]:
         """The loaded model's context size, as recorded when its load finished, or None. Safe from any thread.
 
-        ``loaded_n_ctx()`` asks llama.cpp, which only this thread may do: while a model is being freed, its
-        context is gone before ``_llama`` is cleared, and reading it from another thread crashes Qube (UV106, UD73).
+        It never asks llama.cpp, so it never waits for ``_llama_lock``: the Settings page reads it (UD73).
         """
         return self._loaded_window
 
@@ -680,14 +688,16 @@ class NativeLlamaEngine(QThread):
 
         Plan S17: the worker fits chat history with it on the native path.
         Tokenizing only reads the model's vocabulary; it does not touch the context.
+        It holds ``_llama_lock``, so a model is never freed during a count from another thread (UV108, U4f).
         """
-        llama = self._llama
-        if llama is None or not callable(getattr(llama, "tokenize", None)):
-            return None
-        try:
-            return len(llama.tokenize((text or "").encode("utf-8"), add_bos=False, special=True) or [])
-        except Exception:
-            return None
+        with self._llama_lock:
+            llama = self._llama
+            if llama is None or not callable(getattr(llama, "tokenize", None)):
+                return None
+            try:
+                return len(llama.tokenize((text or "").encode("utf-8"), add_bos=False, special=True) or [])
+            except Exception:
+                return None
 
     def _clamp_max_tokens_for_prompt(
         self,
@@ -1263,7 +1273,7 @@ class NativeLlamaEngine(QThread):
         except Exception as e:
             logger.exception("[Native] Load failed: %s", e)
             self._loaded_window = None
-            self._llama = None
+            self._close_llama(self._take_llama())
             self._model_path = None
             self._inference_transparency_native = None
             self._gpu_offload_inactive_reason = None
@@ -1345,23 +1355,45 @@ class NativeLlamaEngine(QThread):
         finally:
             self._cancel_behavior_profile.clear()
 
-    def _do_unload(self) -> None:
-        self._loaded_window = None  # first: the context is freed before _llama is cleared (UD73)
-        self.request_cancel_generation()
-        self._cancel_behavior_profile.set()
-        self._chat_contract = None
-        if self._llama is None:
+    def _take_llama(self) -> Any:
+        """Take the model out of ``_llama``, under ``_llama_lock``: no other thread can ask it from then on (U4f).
+
+        Waits for a read already holding the lock (one ``n_ctx()`` or ``tokenize()``).
+        """
+        with self._llama_lock:
+            llama, self._llama = self._llama, None
+        return llama
+
+    @staticmethod
+    def _close_llama(llama: Any) -> None:
+        """Free a model already taken out of ``_llama`` (``_take_llama``), on this thread."""
+        if llama is None:
             return
         try:
-            self.status_update.emit("Unloading native model…")
             # llama-cpp-python exposes .close() on Llama in recent versions
-            close = getattr(self._llama, "close", None)
+            close = getattr(llama, "close", None)
             if callable(close):
                 close()
         except Exception as e:
             logger.debug("[Native] close(): %s", e)
+
+    def _do_unload(self) -> None:
+        self._loaded_window = None  # first: the Settings page stops showing the window at once (UD73)
+        self.request_cancel_generation()
+        self._cancel_behavior_profile.set()
+        self._chat_contract = None
+        # The model leaves _llama before it is freed: llama-cpp-python frees its context, then the model, and a read
+        # from another thread in that time crashed Qube (UV106, UV108).
+        llama = self._take_llama()
+        if llama is None:
+            return
+        try:
+            self.status_update.emit("Unloading native model…")
+            self._close_llama(llama)
+        except Exception as e:
+            logger.debug("[Native] close(): %s", e)
         finally:
-            self._llama = None
+            del llama  # as before, the model's last reference goes before gc.collect() below
             self._model_path = None
             self._inference_transparency_native = None
             self._gpu_offload_inactive_reason = None
