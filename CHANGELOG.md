@@ -15,6 +15,7 @@
 - **Diagnostics:** **Under the hood** (`@diagnostics`) and the routing debug log now say how much of the conversation and of the search results fit in each reply's context window. Qube recorded these numbers before it worked them out, so they were always empty.
 - **Help:** The lists of controls for **Settings → General** and **Settings → Knowledge** now include **Keep attached library document for this chat**, the composer hint for a scoped document, and the relevance reranker's switch and download buttons, and the `@diagnostics` reference names its shorthand, `@[tool:underhood]`. The help pages were built from older copies, so these were missing.
 - **Chat:** Switching to another model, or changing the context size, right after sending a message can no longer crash Qube. Qube could read the old model while it was being unloaded.
+- **Dialogs:** Pressing Enter in a dialog that asks for a name, such as New Folder, Rename Conversation or a new custom instructions profile, now confirms it instead of closing it.
 
 ## [1.4.9] - 2026-12-13
 
