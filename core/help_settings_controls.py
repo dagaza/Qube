@@ -122,7 +122,8 @@ _SKIP_CONTROL_LABELS = frozenset(
 
 def _should_skip_control_label(text: str) -> bool:
     lowered = text.lower()
-    if "is not installed" in lowered or "are not ready" in lowered:
+    # Download status texts describe a state, not a control (S69, V275).
+    if "is not installed" in lowered or "are not ready" in lowered or "is not downloaded yet" in lowered:
         return True
     return False
 

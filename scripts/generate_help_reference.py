@@ -51,33 +51,46 @@ def _write_generated_files(
     return changed
 
 
+_EXPECTED_PREFIXES = ("reference", "controls")
+
+
+def _generated_files() -> dict[str, str]:
+    return {**generate_all_reference_markdown(), **generate_all_settings_controls()}
+
+
 def generate_help_reference(*, locale: str = "en") -> list[Path]:
-    reference_files = generate_all_reference_markdown()
-    control_files = generate_all_settings_controls()
     return _write_generated_files(
         locale,
-        {**reference_files, **control_files},
-        expected_prefixes=("reference", "controls"),
+        _generated_files(),
+        expected_prefixes=_EXPECTED_PREFIXES,
     )
 
 
-def _tracked_generated_files(locale: str) -> dict[str, str]:
+def stale_generated_files(locale: str = "en") -> list[str]:
+    """Generated pages that regeneration would write or delete, compared in memory: nothing is written (S69)."""
+    files = _generated_files()
     root = generated_root(locale)
-    if not root.is_dir():
-        return {}
-    return {
-        path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
-        for path in root.rglob("*.md")
-        if path.is_file()
-    }
+    stale = []
+    for rel_path, content in sorted(files.items()):
+        dest = root / rel_path
+        if not dest.is_file() or dest.read_text(encoding="utf-8") != content:
+            stale.append(rel_path)
+    for prefix in _EXPECTED_PREFIXES:
+        scan_dir = root / prefix
+        if scan_dir.is_dir():
+            for existing in sorted(scan_dir.rglob("*.md")):
+                rel = existing.relative_to(root).as_posix()
+                if rel not in files:
+                    stale.append(rel)
+    return stale
 
 
 def _check_fresh(locale: str) -> int:
-    before = _tracked_generated_files(locale)
-    generate_help_reference(locale=locale)
-    after = _tracked_generated_files(locale)
-    if before != after:
-        print("ERROR: generated help reference output is stale.", file=sys.stderr)
+    stale = stale_generated_files(locale)
+    if stale:
+        print("ERROR: generated help reference output is stale:", file=sys.stderr)
+        for rel in stale:
+            print(f"  - {rel}", file=sys.stderr)
         print("Run: python scripts/generate_help_reference.py", file=sys.stderr)
         return 1
     print(f"OK: generated help reference is fresh ({locale})")

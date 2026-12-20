@@ -4,8 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import filecmp
-import shutil
 import sys
 from pathlib import Path
 
@@ -69,10 +67,12 @@ def _sync_generated_reference(*, locale: str = "en", dry_run: bool = False) -> l
 
 
 def compose_help_corpus(*, locale: str = "en", dry_run: bool = False) -> list[Path]:
+    """Compose every manifest document from its source. Every source is read before anything is written, so a
+    missing one stops the run with the corpus as it was (S69, V276)."""
     root = _help_root(locale)
     source_dir = _source_root(locale)
     manifest = load_manifest(root / "manifest.json")
-    changed: list[Path] = []
+    composed_docs: list[tuple[Path, str]] = []
 
     for doc in manifest.get("documents") or []:
         rel = str(doc["path"]).replace("\\", "/")
@@ -81,12 +81,13 @@ def compose_help_corpus(*, locale: str = "en", dry_run: bool = False) -> list[Pa
         src = source_dir / rel
         if not src.is_file():
             raise FileNotFoundError(f"source document missing: source/{rel}")
-
         composed = _compose_markdown(src.read_text(encoding="utf-8"), source_dir=source_dir)
-        dest = root / rel
+        composed_docs.append((root / rel, composed))
+
+    changed: list[Path] = []
+    for dest, composed in composed_docs:
         if dest.is_file() and dest.read_text(encoding="utf-8") == composed:
             continue
-
         changed.append(dest)
         if dry_run:
             continue
@@ -98,39 +99,18 @@ def compose_help_corpus(*, locale: str = "en", dry_run: bool = False) -> list[Pa
 
 
 def _check_fresh(locale: str) -> int:
+    """Compare in memory: nothing is written (S69, V276)."""
     root = _help_root(locale)
-    staging = root.parent / f".help_compose_check_{locale}"
-    if staging.exists():
-        shutil.rmtree(staging)
-    staging.mkdir(parents=True)
+    try:
+        stale = compose_help_corpus(locale=locale, dry_run=True)
+    except FileNotFoundError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
 
-    snapshot: dict[str, Path] = {}
-    for path in sorted(root.rglob("*.md")):
-        rel = path.relative_to(root).as_posix()
-        if rel.startswith("source/"):
-            continue
-        target = staging / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, target)
-        snapshot[rel] = target
-
-    compose_help_corpus(locale=locale, dry_run=False)
-
-    mismatches: list[str] = []
-    for rel, expected in snapshot.items():
-        actual = root / rel
-        if not actual.is_file():
-            mismatches.append(f"missing composed output: {rel}")
-            continue
-        if not filecmp.cmp(expected, actual, shallow=False):
-            mismatches.append(rel)
-
-    shutil.rmtree(staging, ignore_errors=True)
-
-    if mismatches:
+    if stale:
         print("ERROR: composed help corpus is stale:", file=sys.stderr)
-        for rel in mismatches:
-            print(f"  - {rel}", file=sys.stderr)
+        for path in stale:
+            print(f"  - {path.relative_to(root).as_posix()}", file=sys.stderr)
         print("Run: python scripts/compose_help_corpus.py", file=sys.stderr)
         return 1
 
