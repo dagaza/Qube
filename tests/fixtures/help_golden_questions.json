@@ -621,5 +621,63 @@
     "expected_doc_ids": ["features.settings.integrations", "reference.composer_attachments"],
     "must_mention": ["cap:mcp", "Integrations"],
     "expected_canonical_id": "reference.composer_attachments.cap"
+  },
+  {
+    "category": "navigation",
+    "question": "Where do I set custom instructions?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["Settings", "AI & Models", "Custom instructions"],
+    "expected_canonical_id": "features.custom_instructions.where",
+    "expect_settings_path": true
+  },
+  {
+    "category": "configure",
+    "question": "How do I make Qube always reply in British English?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["Custom instructions", "profile"],
+    "expected_canonical_id": "features.custom_instructions.where"
+  },
+  {
+    "category": "faq",
+    "question": "Can custom instructions make Qube search the web?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["Web", "Internet"]
+  },
+  {
+    "category": "troubleshooting",
+    "question": "Why doesn't Qube follow my custom instructions?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["None", "new chat"]
+  },
+  {
+    "category": "faq",
+    "question": "What does 'Your instructions set: length' mean?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["length", "formatting", "follow-up questions"]
+  },
+  {
+    "category": "faq",
+    "question": "Do my custom instructions leave my computer?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["Internal Engine", "External Server"]
+  },
+  {
+    "category": "faq",
+    "question": "Do long custom instructions make replies slower?",
+    "expected_doc_ids": ["features.custom_instructions"],
+    "must_mention": ["every reply", "Think"]
+  },
+  {
+    "category": "faq",
+    "question": "What is the difference between custom instructions and memory?",
+    "expected_doc_ids": ["faq.instructions_skills_memory", "features.custom_instructions"],
+    "must_mention": ["Memory", "Custom instructions"],
+    "expected_canonical_id": "faq.instructions_skills_memory.which"
+  },
+  {
+    "category": "faq",
+    "question": "Should I put my preferences in memory or in custom instructions?",
+    "expected_doc_ids": ["faq.instructions_skills_memory", "features.custom_instructions"],
+    "must_mention": ["Memory", "Custom instructions"]
   }
 ]

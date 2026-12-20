@@ -30,6 +30,10 @@ These settings apply to **main chat completions** in Conversations (not sidecar/
 
 **Conversations → tools panel → GENERATION PARAMETERS** exposes Temperature, Context Limit, and Chat History only (two-way sync with this page). **Max reply tokens** is Settings-only.
 
+## Custom instructions
+
+The **Custom instructions** card, below **Generation**, holds standing instructions Qube follows in every chat reply, such as the language, length or format you prefer, kept in named profiles. Choose a profile, or **None** for Qube's defaults. Instructions don't choose tools or searches, and Qube's rules on sources still apply. See [Custom instructions](../custom-instructions.md).
+
 ## Hardware tuning (Internal Engine only)
 
 **GPU offload layers** and **CPU thread pool** live under **Show advanced hardware settings**. They apply only when **Internal Engine (native)** is selected — External Server hosts manage their own GPU/CPU. Changing layers or threads **reloads the active `.gguf`**. The slider’s **maximum** is a **memory safe cap** for your hardware (not the layer count of the loaded model); the **Inference stack** table summarizes cap, requested layers, and loaded configuration. See [Hardware tuning FAQ](../../faq/hardware-tuning-internal-engine.md).
@@ -66,3 +70,4 @@ AI models settings, native engine, local LLM, external server, GPU offload, LM S
 - [Set up local models workflow](../../workflows/set-up-local-models.md) — end-to-end local model setup
 - [Internal engine vs external server FAQ](../../faq/internal-engine-vs-external-server.md) — when to use each
 - [Model won't load troubleshooting](../../troubleshooting/model-wont-load.md) — load failures and VRAM issues
+- [Custom instructions](../custom-instructions.md) — profiles of standing instructions for every reply
