@@ -1,0 +1,177 @@
+"""AI & Models → Custom instructions: the card (user-instructions plan §5.11, U4a; UD64, UD68).
+
+The card holds no state of its own: the instruction store is the only state, and
+``InstructionsHandlersMixin`` (``ui/views/settings/handlers/instructions.py``) reads and saves it.
+"""
+
+from __future__ import annotations
+
+import unicodedata
+
+from PyQt6.QtCore import QMimeData, pyqtSignal
+from PyQt6.QtGui import QFocusEvent, QInputMethodEvent, QKeyEvent
+from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QWidget
+
+from core.user_instructions.store import normalize_body
+from core.user_instructions.types import MAX_BODY_CHARS
+from ui.components.selector_button import SelectorButton
+from ui.views.settings.settings_card_style import begin_settings_section_card
+from ui.views.settings.widgets import (
+    add_settings_field_row,
+    add_settings_full_width_row,
+    add_subsection_to_form,
+    prepare_settings_card_form,
+    prepare_settings_wrapped_label,
+)
+
+NONE_PROFILE_LABEL = "None (Qube's defaults)"
+
+INSTRUCTIONS_TOOLTIP = (
+    "Instructions Qube follows in its replies and deep research reports, such as the language, "
+    "length or format you prefer. They don't choose tools or searches: use @ in the composer or "
+    "the Web button for those. Qube's rules on sources still apply. The desktop companion keeps "
+    "its own notes."
+)
+
+# UD64: three short made-up examples (language, length, format).
+EDITOR_PLACEHOLDER = (
+    "Tell Qube how you'd like it to answer. For example:\n"
+    "• Reply in British English.\n"
+    "• Keep answers short unless I ask for more detail.\n"
+    "• Use bullet points for steps and lists."
+)
+EDITOR_PLACEHOLDER_NONE = (
+    "No profile is active, so Qube uses its defaults. Choose a profile to edit its instructions."
+)
+
+
+def instructions_length(text: str) -> int:
+    """The length the counter shows and the cap applies to: the text as the store will save it."""
+    return len(normalize_body(text))
+
+
+def _is_typed_text(text: str) -> bool:
+    """True when a key press inserts this text, rather than editing or moving (Backspace, Ctrl+A …)."""
+    return bool(text) and all(
+        ch in "\r\n\t" or unicodedata.category(ch) not in ("Cc", "Cf", "Cs", "Co", "Cn") for ch in text
+    )
+
+
+class InstructionsEditor(QPlainTextEdit):
+    """A text editor that never grows its text past the cap (UD68).
+
+    Typing past the cap is blocked; a paste inserts what fits. A text already over the cap, as a stored one can be,
+    may still be edited, as long as an edit doesn't make it longer.
+    """
+
+    insert_blocked = pyqtSignal()
+    paste_truncated = pyqtSignal(int)  # how many characters of the paste were inserted
+    focus_left = pyqtSignal()
+
+    def __init__(self, cap: int = MAX_BODY_CHARS, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._cap = cap
+
+    @property
+    def cap(self) -> int:
+        return self._cap
+
+    def _lengths_with(self, inserted: str) -> tuple[int, int]:
+        """The length now, and after ``inserted`` replaces the selection."""
+        text = self.toPlainText()
+        cursor = self.textCursor()
+        start, end = cursor.selectionStart(), cursor.selectionEnd()
+        return instructions_length(text), instructions_length(text[:start] + inserted + text[end:])
+
+    def _allows(self, inserted: str) -> bool:
+        before, after = self._lengths_with(inserted)
+        return after <= self._cap or after <= before
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:  # noqa: N802 (Qt)
+        text = event.text()
+        if _is_typed_text(text) and not self._allows(text.replace("\r", "\n")):
+            event.accept()
+            self.insert_blocked.emit()
+            return
+        super().keyPressEvent(event)
+
+    def inputMethodEvent(self, event: QInputMethodEvent) -> None:  # noqa: N802 (Qt)
+        commit = event.commitString()
+        if commit and not self._allows(commit):
+            event.setCommitString("")
+            self.insert_blocked.emit()
+        super().inputMethodEvent(event)
+
+    def insertFromMimeData(self, source: QMimeData) -> None:  # noqa: N802 (Qt)
+        """Paste and drop: insert what fits, as one step that Undo takes back."""
+        if source is None or not source.hasText():
+            super().insertFromMimeData(source)
+            return
+        pasted = source.text()
+        if self._allows(pasted):
+            super().insertFromMimeData(source)
+            return
+        low, high = 0, len(pasted)
+        while low < high:  # the longest start of the paste that fits
+            mid = (low + high + 1) // 2
+            if self._lengths_with(pasted[:mid])[1] <= self._cap:
+                low = mid
+            else:
+                high = mid - 1
+        if low == 0:
+            self.insert_blocked.emit()
+            return
+        self.textCursor().insertText(pasted[:low])
+        self.ensureCursorVisible()
+        self.paste_truncated.emit(instructions_length(pasted[:low]))
+
+    def focusOutEvent(self, event: QFocusEvent) -> None:  # noqa: N802 (Qt)
+        super().focusOutEvent(event)
+        self.focus_left.emit()
+
+
+def build_instructions_card(host, *, is_dark: bool) -> QWidget:
+    """The "Custom instructions" card, between Generation and Chat style & Reasoning skills (§5.11)."""
+    card, card_layout = begin_settings_section_card(host, is_dark=is_dark)
+    form_host, form = prepare_settings_card_form(card_layout)
+    title = add_subsection_to_form(form, "Custom instructions", anchor="instructions")
+    title.setToolTip(INSTRUCTIONS_TOOLTIP)
+
+    # A load problem (§5.2): one line, above the controls.
+    host.instructions_problem_row = QWidget()
+    problem_layout = QHBoxLayout(host.instructions_problem_row)
+    problem_layout.setContentsMargins(0, 0, 0, 0)
+    host.instructions_problem_label = QLabel()
+    prepare_settings_wrapped_label(host.instructions_problem_label)
+    host.instructions_problem_dismiss_btn = QPushButton("Dismiss")
+    host.instructions_problem_dismiss_btn.clicked.connect(host._dismiss_instructions_problem)
+    problem_layout.addWidget(host.instructions_problem_label, stretch=1)
+    problem_layout.addWidget(host.instructions_problem_dismiss_btn)
+    host.instructions_problem_row.setVisible(False)
+    add_settings_full_width_row(form, host.instructions_problem_row)
+
+    host.instructions_profile_selector = SelectorButton(NONE_PROFILE_LABEL, is_dark=is_dark)
+    host.instructions_profile_selector.setToolTip(INSTRUCTIONS_TOOLTIP)
+    add_settings_field_row(form, "Profile", host.instructions_profile_selector)
+
+    host.instructions_editor = InstructionsEditor()
+    host.instructions_editor.setMinimumHeight(150)
+    host.instructions_editor.setTabChangesFocus(True)
+    host.instructions_editor.setToolTip(INSTRUCTIONS_TOOLTIP)
+    add_settings_full_width_row(form, host.instructions_editor)
+
+    status_row = QWidget()
+    status_layout = QHBoxLayout(status_row)
+    status_layout.setContentsMargins(0, 0, 0, 0)
+    host.instructions_status_label = QLabel()
+    host.instructions_status_label.setObjectName("SettingsHint")
+    prepare_settings_wrapped_label(host.instructions_status_label)
+    host.instructions_counter_label = QLabel()
+    host.instructions_counter_label.setObjectName("SettingsHint")
+    status_layout.addWidget(host.instructions_status_label, stretch=1)
+    status_layout.addWidget(host.instructions_counter_label)
+    add_settings_full_width_row(form, status_row)
+
+    card_layout.addWidget(form_host)
+    host._init_instructions_card(is_dark=is_dark)
+    return card
