@@ -294,6 +294,13 @@ class PrestigeDialog(QDialog):
 
         layout.addWidget(self.container)
 
+        if self.field is not None:
+            # Enter in the field confirms, as a click on the confirm button does. With no default, Qt made the first
+            # button, Cancel, the default when the dialog showed, so Enter closed it and dropped what was typed
+            # (UV110). A dialog without a field keeps Enter on Cancel, the safe answer to a delete (UD79). Set once
+            # the button is in the dialog, so that the dialog takes it as its default.
+            con_b.setDefault(True)
+
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
         apply_frameless_dialog_chrome(self)

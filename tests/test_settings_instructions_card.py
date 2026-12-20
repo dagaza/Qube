@@ -738,6 +738,58 @@ def test_a_change_that_cant_be_saved_says_so(make_card, dialogs, monkeypatch):
     assert _names() == []
 
 
+# -- the real name dialog, answered by Enter (U4g; UV110, UD79) ------------------------------------------------------
+# The tests above answer with a stand-in, which hid that Enter in the real dialog cancelled it.
+
+from PyQt6.QtCore import QTimer  # noqa: E402
+
+from ui.components.prestige_dialog import PrestigeDialog  # noqa: E402
+
+
+def _answer_by_enter(name: str) -> list[str]:
+    """Once the real dialog shows, type ``name`` in its field and press Enter, as a user does. Returns the dialogs
+    seen; one left open by Enter is closed, so a failing run ends."""
+    seen: list[str] = []
+
+    def answer(tries: int = 200) -> None:
+        dialog = QApplication.activeModalWidget()
+        if not isinstance(dialog, PrestigeDialog):
+            if tries:
+                QTimer.singleShot(5, lambda: answer(tries - 1))
+            return
+        seen.append(dialog.field.text())
+        dialog.field.setText(name)
+        QTest.keyClick(dialog.field, Qt.Key.Key_Return)
+        if dialog.isVisible():
+            seen.append("left open")
+            dialog.reject()
+
+    QTimer.singleShot(0, answer)
+    return seen
+
+
+def test_new_by_enter_in_the_real_dialog_makes_and_shows_the_profile(make_card):
+    host = make_card()
+    seen = _answer_by_enter("Work")
+    host.instructions_new_btn.click()
+    assert seen == ["New profile"]  # the dialog's offer, then Enter closed it
+    assert _names() == ["Work"] and _active_name() == "Work"
+    assert host.instructions_profile_selector.text() == "Work"
+    assert _menu_labels(host) == [NONE_PROFILE_LABEL, "Work"]
+    assert host.instructions_editor.isEnabled()
+
+
+def test_rename_by_enter_in_the_real_dialog_renames_the_profile(make_card):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    seen = _answer_by_enter("Office")
+    host.instructions_rename_btn.click()
+    assert seen == ["Work"]
+    assert _names() == ["Office"] and host.instructions_profile_selector.text() == "Office"
+    assert host.instructions_editor.toPlainText() == "One."
+
+
 # -- what the instructions set, and the notices (U4b; UD66, UD73) ---------------------------------------------------
 
 from types import SimpleNamespace  # noqa: E402
