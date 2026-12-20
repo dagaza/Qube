@@ -6,6 +6,7 @@ tune the patterns on a held-out text: new evidence needs new texts.
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -126,12 +127,40 @@ def test_every_notice_says_something_of_its_own() -> None:
     assert len(set(messages)) == len(messages) and all(m.endswith(".") for m in messages)
 
 
-def test_the_commands_in_the_messages_exist() -> None:
-    from core.composer_attachments import COMPOSER_TOOLS
+def test_no_notice_tells_users_to_type_a_tool_shorthand() -> None:
+    """UV107: a typed @internet or @library routes only when picked from the @ list, or with a setting that is off by
+    default, so a note never asks for one (U4e)."""
+    assert not [m for m in lint_module._MESSAGES.values() if re.search(r"@\w", m)]
 
-    ids = {tool["id"] for tool in COMPOSER_TOOLS}
-    named = {word[1:] for message in lint_module._MESSAGES.values() for word in message.replace(",", " ").split() if word.startswith("@")}
-    assert named == {"internet", "library"} and named <= ids
+
+@pytest.mark.parametrize(("code", "tool_id"), [("asks_for_web", "internet"), ("asks_for_files", "library")])
+def test_the_web_and_files_notes_name_a_path_the_at_list_has(code: str, tool_id: str) -> None:
+    """The notes name the @ list's path, a category then a tool, which works by mouse and by keyboard (UV109: Enter
+    after @library opens Files). The names are the list's own, so renaming one there fails here (U4e)."""
+    from core.composer_attachments import COMPOSER_TOOLS
+    from core.composer_mention_trigger import _MENTION_ROOT_CATEGORIES
+
+    match = re.search(r"type @ and choose (\w+), then (\w+)", lint_module._MESSAGES[code])
+    assert match is not None
+    category, label = match.groups()
+    assert ("tool", category) in {(kind, title) for kind, title, _subtitle in _MENTION_ROOT_CATEGORIES}
+    assert [tool["label"] for tool in COMPOSER_TOOLS if tool["id"] == tool_id] == [label]
+
+
+@pytest.mark.parametrize("code", ["asks_for_web", "asks_for_files"])
+def test_the_help_article_gives_the_same_path(code: str) -> None:
+    """The help (U5) says what to do in its table of notes, which quotes each note's start, and in "What custom
+    instructions can't do": the same path as the note (U4e)."""
+    message = lint_module._MESSAGES[code]
+    category, label = re.search(r"type @ and choose (\w+), then (\w+)", message).groups()
+    article = Path(__file__).resolve().parents[1] / "assets/help/en/source/features/custom-instructions.md"
+    lines = article.read_text(encoding="utf-8").splitlines()
+    start = message.split(". ")[0]
+    rows = [line for line in lines if line.startswith(f"| **{start}…** |")]
+    cant_do = [line for line in lines if line.startswith("- **They don't start web searches or open files.**")]
+    assert len(rows) == 1 and len(cant_do) == 1
+    assert f"type **@** in your message and choose **{category}**, then **{label}**" in rows[0]
+    assert f"choose **{category}**, then **{label}**" in cant_do[0]
 
 
 # -- odd input ----------------------------------------------------------------

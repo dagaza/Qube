@@ -21,10 +21,18 @@ class LintNotice:
     message: str
 
 
-# Drafts: Phase 4's kick-off settles the wording.
+# The wording is UD66's. The web and files notes name the @ list's path, Tools then the tool, which works by mouse and
+# by keyboard; a typed @internet or @library routes only when picked from the list, or with a setting that is off by
+# default (U4e; UV107, UV109).
 _MESSAGES = {
-    "asks_for_web": "Instructions can't start a web search. Type @internet in your message, or turn on the Web button.",
-    "asks_for_files": "Instructions can't open files. Add documents to your library, then type @library in your message.",
+    "asks_for_web": (
+        "Instructions can't start a web search. In your message, type @ and choose Tools, then Internet, "
+        "or turn on the Web button."
+    ),
+    "asks_for_files": (
+        "Instructions can't open files. Add documents to your library, then in your message type @ and choose "
+        "Tools, then Library."
+    ),
     "against_sources": "When Qube answers from sources, it still shows them.",
     "against_uncertainty": "Qube still says so when it doesn't know or can't find an answer.",
     "against_disclaimers": "On some topics, such as health, money and law, Qube can still add a short disclaimer.",

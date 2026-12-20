@@ -48,7 +48,7 @@ A change in Settings applies from your next message; a reply that is already bei
 
 Instructions shape how Qube answers. They don't choose what Qube does:
 
-- **They don't start web searches or open files.** "Always search the web" doesn't make Qube search. To search the web, type **@** in your message and pick **Internet** from the list (`@[tool:internet]`), or turn on the **Web** button. To use your files, add them to **Library**, then pick **Library** the same way (`@[tool:library]`).
+- **They don't start web searches or open files.** "Always search the web" doesn't make Qube search. To search the web, type **@** in your message and choose **Tools**, then **Internet** (`@[tool:internet]`), or turn on the **Web** button. To use your files, add them to **Library**, then choose **Tools**, then **Library** the same way (`@[tool:library]`).
 - **Qube's rules on sources and accuracy still apply.** When Qube answers from sources, it still shows them. It still says so when it doesn't know or can't find an answer. On some topics, such as health, money and law, it can still add a short disclaimer.
 - **Qube can only name sources it was given**, such as your documents or a web search. Without any, it doesn't name sources, even if your instructions ask for them.
 
@@ -67,8 +67,8 @@ Notes appear under the box while you type. They never stop your instructions fro
 
 | Note | What it means |
 |------|----------------|
-| **Instructions can't start a web search…** | Your instructions ask Qube to search the web. Pick **Internet** from the **@** list in your message, or turn on the **Web** button, when you want a search. |
-| **Instructions can't open files…** | Your instructions ask Qube to read files. Add them to **Library** and pick **Library** from the **@** list. |
+| **Instructions can't start a web search…** | Your instructions ask Qube to search the web. When you want a search, type **@** in your message and choose **Tools**, then **Internet**, or turn on the **Web** button. |
+| **Instructions can't open files…** | Your instructions ask Qube to read files. Add them to **Library**, then type **@** in your message and choose **Tools**, then **Library**. |
 | **When Qube answers from sources, it still shows them.** | Your instructions ask Qube not to cite sources. |
 | **Qube still says so when it doesn't know or can't find an answer.** | Your instructions ask Qube never to admit uncertainty. |
 | **On some topics, such as health, money and law, Qube can still add a short disclaimer.** | Your instructions ask Qube to skip disclaimers. |
