@@ -12,8 +12,10 @@
 - Phase 2's stages are all done (2026-12-18): U7, and U8a to U8d. It was merged by the owner (PR #124, `a922099`). UV91 and the ship bar stay open for the owner before Phase 4.
 - Phase 3's kick-off review (§12.4) was done on 2026-12-19 (§3, §4 and §6, Phase 3). It was approved by the owner the same day, with UD8, UD9, UD17–UD19, UD57 and UD58.
 - Phase 3's first stage, U3a, is done (2026-12-19, `c2ed14d`): the active profile reaches the prompt of every chat reply, with its governed dimensions. No user can set one before Phase 4. U3d is done (`3e5f52c`): while a profile is active, the "User prefs" hint carries only what the user set (UD17). U3b is done (`b01b636`): the budget counts the block, and a turn whose window can't hold it goes without it (UD57). U3c is done (`c34a2ec`): each turn's routing-debug record says whether the profile applied, and why not, without its text or name, and routing_debug.log is written at the end of the turn (UV97). U6 is done (`e4d2a05`): deep research findings follow the profile's language and tone, and a job whose window can't hold it goes without it (UD59). Phase 3's stages are all done.
+- Phase 3 is merged (PR #128, `9320bd3`), and so are U3e and U3f, which fixed what the budget counts and what `@diagnostics` sees before Phase 4 (PR #129, `e862e1e`).
+- Phase 4's kick-off review (§12.4) was done on 2026-12-20 (§3, §4 and §6, Phase 4). It was approved by the owner the same day, with UD63–UD70.
 
-**Code reference:** `main` at `31eb72f` (Phase 2, #125 and #126 merged). The line numbers in Phase 3's kick-off review and briefs (§6) are from that commit. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
+**Code reference:** `main` at `e862e1e` (Phase 3, U3e and U3f merged). The line numbers in Phase 4's kick-off review and briefs (§6) are from that commit. Those in Phase 3's kick-off review and briefs are from `31eb72f`. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -27,7 +29,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
+**Last reviewed:** 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -254,7 +256,7 @@ Qube's skills are lighter than Anthropic-style Agent Skills (instructions plus s
 | UV15 | `pro.system_prompt_profiles` ("Named assistant personas in Settings → AI") and the feature key `settings.system_prompt_profiles` are registered, but nothing uses them | `core/capabilities.py:91–96`, `:254` | UD2 makes profiles free, so this id must not gate them | UD10 |
 | UV16 | `user_profile.json` is written to `~/.qube` (hard-coded), but backups read files from `user_data_root()`, which on Windows is `%LOCALAPPDATA%\Qube`. Not run on Windows | `core/user_profile.py:22–23`; `core/paths.py:28–37`; `core/state_backup/paths.py:30` | The new store must use `user_data_root()`. The existing mismatch is outside this plan | U1 (store path); report separately |
 | UV17 | The turn-diagnostics bundle doesn't store the full prompt; the LLM debug log does when that log is on | `core/turn_diagnostics_bundle.py:213` | Instruction text appears only where all prompt text already appears | §5.9 |
-| UV18 | The "AI & Models" section reset clears a fixed list of `settings.json` keys | `core/settings_section_reset.py:19–47` | A store in its own file is left alone by a reset | UD7 |
+| UV18 | The "AI & Models" section reset clears a fixed list of `settings.json` keys | `core/settings_section_reset.py:19–47` | A store in its own file is left alone by a reset. *2026-12-20 (Phase 4's kick-off):* the card will sit on that page, whose reset dialog says it restores "every setting on the AI & Models page". The owner chose that the reset keeps the profiles and the active choice, and that the dialog says so (UD65, U4d) | UD7, UD65 |
 | UV19 | Helper calls and sidecar tasks build their own system messages | §2.4 | Instructions reach them only if passed on purpose; §5.5 says which do | U3, U6 |
 | UV20 | Conversation folders exist; sessions have no column for per-chat settings beyond the sticky file | `core/database.py:54–59`, `:128–135`, `:223–233` | Phase 6 needs a migration | U13 |
 | UV21 | The composer palette and mention search look skills up through the registry | `core/composer_mention_search.py:315–320`; `ui/components/composer_mention_popup.py:1092–1096`; `core/composer_skills.py:92–120` | User skills merged into the registry appear in the palette with no palette changes | U10 |
@@ -360,7 +362,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV88 | **Nothing stops a reply that repeats a whole paragraph.** One Phi-4 mini reply repeated a paragraph of about 380 characters 55 times, up to the limit of 4,096 tokens. Another repeated a block of lines 18 times. A third showed nothing new for most of 200 seconds. The loop guard compares only the last 600 to 750 characters, so it can't see repeats that long. 11 such replies in about 4,600, all from Phi-4 mini, which Qube runs in a general chat format because its own is refused ("contains <\|end\|>"). Run 3 has 2 without a profile and 2 with today's block | U8a's run 1 and U7c's runs; `core/stream_repetition_guard.py`, `core/conversation_health.py:139`; the same with the guard before #123 | A user waits minutes for nothing useful. Not caused by profiles: it happens without one too | Outside this plan. The owner agreed on 2026-12-16 to look into it on a branch of its own after U8a |
 | UV89 | **A phrase quoted in the block comes back in the replies.** W2 quoted "Remember that", and 48% of its replies hold a line that starts with it, on four of five models often and on Qwen3.5-9B rarely | U8a's run 1; `u8a/leaks.py` | Don't quote the user's trigger words, or describe single rules, in the block. The leak check can't see it, so new wording needs a look at the replies | U8a, U8c |
 | UV90 | **Two parts of the app read the question back from the finished prompt.** The model router (log entries only) and the reply-quality score (statistics per model) take the last user message for the question. With the block in front of it, "be brief" in a profile would count as a wish of the current message, and the score would drop. **Already so without a profile:** in `flatten_user` they take Qube's own rules for part of the question | Read in the code while making U8a's app change; `core/model_router.py`, `core/response_quality.py` | U8a makes them leave out everything up to the question when there is a block. Prompts in `flatten_user` without a profile are read as before, because U8a changes nothing without one | U8a |
-| UV91 | **When the current message contradicts the profile, the profile often wins.** On eight such questions, 26 of 80 replies follow the profile instead: 7 of 40 on a first message, 19 of 40 after earlier replies. The block says "If the user's current message asks for something different, follow the message." Gemma 4 E4B, Qwen3.5-9B and Phi-4 mini follow the message in 12 or 13 of 16, gpt-oss-20b in 10, Mistral 7B in 6 **Run 9:** the block's new place adds to it. After earlier replies, four models follow the message in 21 of 32 replies with the block before the question, 29 with it in the system message and 30 without a profile (−25.0 points, −42.3 to −7.7). gpt-oss-20b loses most (7 to 2 of 8). Run 3's four similar questions showed a gain (+12.9 points), so it depends on the questions too. Likely cause: before the question, "the user's current message" also holds the profile | U8a's runs 8 and 9 | It breaks the order of §5.4, where the message is above the profile. The owner chose a new wording for the block in a user message (UD52). **Run 10:** the wording changes almost nothing (7 replies lost, 8 gained), so the place is the cause. Per model, the place gains gpt-oss-20b only 5 points on the profile and costs it 31 on the message; the other models gain 25 to 42 on the profile. The owner chose UD53: gpt-oss keeps the system message after earlier replies, and on the other models UV91 stays a known limit | U8a |
+| UV91 | **When the current message contradicts the profile, the profile often wins.** On eight such questions, 26 of 80 replies follow the profile instead: 7 of 40 on a first message, 19 of 40 after earlier replies. The block says "If the user's current message asks for something different, follow the message." Gemma 4 E4B, Qwen3.5-9B and Phi-4 mini follow the message in 12 or 13 of 16, gpt-oss-20b in 10, Mistral 7B in 6 **Run 9:** the block's new place adds to it. After earlier replies, four models follow the message in 21 of 32 replies with the block before the question, 29 with it in the system message and 30 without a profile (−25.0 points, −42.3 to −7.7). gpt-oss-20b loses most (7 to 2 of 8). Run 3's four similar questions showed a gain (+12.9 points), so it depends on the questions too. Likely cause: before the question, "the user's current message" also holds the profile | U8a's runs 8 and 9 | It breaks the order of §5.4, where the message is above the profile. The owner chose a new wording for the block in a user message (UD52). **Run 10:** the wording changes almost nothing (7 replies lost, 8 gained), so the place is the cause. Per model, the place gains gpt-oss-20b only 5 points on the profile and costs it 31 on the message; the other models gain 25 to 42 on the profile. The owner chose UD53: gpt-oss keeps the system message after earlier replies, and on the other models UV91 stays a known limit. *2026-12-20 (Phase 4's kick-off):* the owner accepts it for the release, with the ship bar's gap; help says so and gives the remedies (UD63, U5) | U8a; UD63 |
 | UV92 | **An expand follow-up that started "brief" now also gets a higher generation risk.** "Structured" adds one point to the risk score in `core/generation_risk_profile.py`, so these turns go from "low" to "medium": besides the sampling of UQ24, the stream's guard against looping lists comes on (U8d). None of U8d's 32 replies after the fix was stopped by it |
 | UV93 | **Since S66, the five garden-notes questions are file searches.** UV87 became S66 of the knowledge-retrieval plan (`docs/knowledge_retrieval_followups.md`, D155). Its wider file-search wording makes "What do my garden notes say about …?" an explicit file search, so a05, h01, h03, e01 and e02 are now marked `file_search` instead of `library`: the app searches them whatever the router says and adds the file-search rule with its prose sentence (UD26). The results above were measured before S66, on library turns, and stand as measured (V268 there) |
 | UV94 | **On windows of 3,072 tokens and more, nothing has to give way to a profile; on 2,048, turns with sources don't fit from about 1,500 characters.** By the budget's own estimates (4 characters a token), the block costs 343 tokens for a body of 1,000 characters, 593 for 2,000 and 1,093 for 4,000 (frame and introduction included: 370 characters). From 3,072 tokens, every length up to 4,000 leaves history its floor and the answer its minimum. On 2,048: a plain turn keeps 768 tokens of history up to about 1,500 characters, 623 at 2,000 and 123 at 4,000; a turn with sources keeps 135 at 1,000, and from about 1,540 characters (a block of 478 tokens) even no history leaves the answer less than its 320-token minimum: 205 at 2,000, none at 4,000. *2026-12-19:* this left out the skills reserve the budget keeps on every turn (UV96); with it, on 2,048 a profile fits up to about 3,300 characters without sources and about 340 with them. U3b counts it, on the owner's decision (`b01b636`) | `../qube-scratch/instructions/phase3/u3b_budget.py`, `u3b_budget.txt`; `core/retrieval_budget.py` | Something has to give way only on 2,048-token windows with sources and a long profile; U3b decides what (UD57) | U3b |
@@ -372,6 +374,9 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV100 | **Deep research doesn't fit its sources to the window.** The synthesis sends 12,000 characters of sources (20,000 for thorough research) whatever the window, and nothing trims the prompt; llama-cpp refuses a prompt at or over the window (`llama_cpp/llama.py:1343`). With no profile, standard research fails below about 3,300 tokens by the estimate, about 2,800 on Qwen3.5-9B; thorough research already fails on 4,096 | `core/knowledge/deep_research_synthesis.py` (`build_numbered_retrieval_context`); `core/knowledge/deep_research_profiles.py`; `../qube-scratch/instructions/u6/room_table.txt` | Reports on small windows end "No findings: the model call failed". Found while measuring U6, from the code; not run on such a window | S68 of the knowledge-retrieval plan, any time; it doesn't block Phase 4 (the owner, 2026-12-19) |
 | UV101 | **The 4-characters-a-token estimate is cautious on Qwen3.5-9B.** On U6's deep research prompt, Qwen's tokens hold 4.64 characters: the estimate counts 4,107 tokens where the model counts 3,529. On 4,096 tokens, UD59's check keeps profiles up to 685 characters, where the window holds 2,851 with 512 tokens of findings. The chat budget (U3b; UV94, UV96) counts the same way | `core/retrieval_budget.py` (`estimate_tokens`); `core/knowledge/deep_research_synthesis.py` (`instructions_fit_synthesis`); `../qube-scratch/instructions/u6/edges.txt`, `manual/` | Profiles near the edge are left out of small-window turns and jobs that could hold them; nothing overflows. The estimate is UV12's floor (3.98–5.32 characters a token), so it is safe for every tokenizer. Counting with the loaded model's tokenizer would be exact, for chat and deep research. *Dated note (2026-12-20, U3e's measurement):* "safe for every tokenizer" is wrong. UV12 measured English. U3b counts the block at 4 characters a token, and other scripts take more tokens than that: a made-up 4,000-character Greek profile is 4,070 tokens on Mistral 7B v0.3, where U3b counted 1,093. On 4,096 tokens U3b kept it, the prompt came to 4,375 tokens, and llama-cpp refused it ("Requested tokens (4375) exceed context window of 4096"); the reply was the empty-output notice (`u3e/overflow/`). Deep research's `estimate_tokens` was closer, but still 15% short on Mistral's Greek. Fixed in U3e (UD61): the model's tokenizer counts the block, else `estimate_tokens` | U3e (`fd4e868`) |
 | UV102 | **U14 doesn't pin the text `@diagnostics` really sends.** The `chat/diagnostics` case passes a two-line stand-in hint (`_DIAGNOSTICS_HINT`, `tests/prompt_characterisation_cases.py:115`), not `_DIAGNOSTICS_SYSTEM_ADDENDUM` (`core/turn_diagnostics_prompts.py`), so a change to the real text, with or without a profile, passes U14 | `tests/prompt_characterisation_cases.py`; `core/turn_diagnostics_prompts.py` | UV99's row assumed U14 would show its line. The owner chose on 2026-12-20 to pin the real text in U3f | U3f (`14b1bbc`) |
+| UV103 | **The help tooling doesn't run clean on `main`, and CI doesn't notice.** On a clean worktree of `e862e1e`, `scripts/generate_help_reference.py --check` finds three generated pages stale (`controls/general.md`, `controls/knowledge.md`, `reference/composer-tools.md`). `scripts/compose_help_corpus.py --check` stops at `source/faq/sticky-library-document-chat.md`, which #71 committed only as its composed page, and five composed pages differ from their sources. `validate_help_manifest.py` passes. This is V142 of the knowledge-retrieval plan: CI's "Validate help corpus" step runs in PowerShell, which reports only the step's last command | The three scripts on a detached worktree of `e862e1e`; both `--check` runs rewrite tracked files, so never run them in the shared clone | U4c regenerates the controls help, and U5 rebuilds the corpus: either would carry unrelated changes, or can't run. Users' help is stale today: the controls pages for General and Knowledge lack 7 labels between them | UD69: fixed before U4c, outside this plan |
+| UV104 | **The stronger window note's draft doesn't say what the budget does.** By `main`'s budget code, with skills off and the block counted by `estimate_tokens`: on a 2,048-token window a turn with sources leaves the profile out from about 1,500 characters (about 2,000 by Qwen3.5-9B's count, which is 0.79 times the estimate for English). Below that it keeps it, and earlier messages get 135 tokens at 1,000 characters. A plain turn keeps a 4,000-character profile, with 123 tokens of earlier messages. The draft (UD54) says only that earlier messages lose room. On 3,072 and 4,096 tokens every profile is kept, and the room for sources falls by up to 74% and 63% (3,900 to 1,000 characters, 6,972 to 2,600), which the agreed small-window note says | `../qube-scratch/instructions/phase4/window_note_facts.txt` (no model, made-up text); U3e's measurement for Qwen's count | The note would tell users the wrong thing on the smallest windows | UD66, U4b |
+| UV105 | **§5.11 blocks typing past the cap, but leaves pastes and stored long texts open.** A stored text can be over the cap: §5.2 keeps it on load, and `duplicate_profile` copies it as it is. `update_body` refuses any text over 4,000 characters, so an edit that shortens 4,500 characters to 4,200 can't be saved | `core/user_instructions/store.py:178`, `:191`; §5.2, §5.11 | Without a rule, the editor could lose an edit, or cut a paste unseen | UD68, U4a |
 
 ---
 
@@ -442,6 +447,14 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD60 | 2026-12-19 | **The budget keeps room for skills only on a turn where a skill can come:** auto-detection is on, the user attached a skill with `@`, or the turn has scientific-evidence sources (the forced `scientific_research`). Otherwise it keeps none. When it keeps room, it keeps the user's whole skills budget (1,200 characters by default). *Why:* skills are off by default, so every small-window turn gave 300 tokens of history and sources to skills that never came, with or without a profile (UV96). Sizing the reserve to the forced skill alone (492 characters) would save 177 more tokens on scientific-evidence turns only, and needs the skill text built before the budget | U3e |
 | UD61 | 2026-12-19 | **The budget counts the profile with the loaded model's tokenizer** on the built-in engine, and with `estimate_tokens` (ASCII at 4 characters a token, other characters one each) where there is none, such as an external engine, in chat and in deep research. Never at 4 characters a token. *Why:* the 4-characters-a-token count undercounts other scripts, so a profile the window can't hold was kept and the engine refused the prompt (UV101). `estimate_tokens` alone would still undercount Mistral's Greek by about 15%, and stays about 20% cautious for English | U3e |
 | UD62 | 2026-12-20 | **`@diagnostics` explains the user-instructions fields only when the turn it explains involved a profile:** the instructions were in its prompt, or were left out because the window couldn't hold them. The section says what `instructions_active`, `instructions_governs`, `soft_hints_dropped` and `instructions_skipped_reason` mean; its wording is the one measured. With no profile behind the explained turn, the `@diagnostics` text is unchanged (UD6). *Why:* without the section Qwen3.5-9B read the dropped hints as hints that applied, in 2 of 3 runs, and in U3c's run; with it, 3 of 3 read them right (UV99). Sending it always would change every `@diagnostics` prompt with no profile | U3f |
+| UD63 | 2026-12-20 | **The release ships with the ship bar's gap and UV91 as known limits.** No model of 7B or more passes §7.3's bar. Qwen3.5-9B follows profiles (96% on first messages, 97% after earlier replies in another style) but keeps Qube's rules 10.3 points less often than with no profile; gpt-oss-20b reaches 76% and 94%, Mistral 7B 59% and 58%. Over all models, Qube's rules are 5.3 points below no profile, a cost accepted with UD48, and UV91 is a known limit by UD53. Help (U5) says how well models follow instructions, that a request in the current message can lose to the profile after a long conversation, and what to do then. No new runs before the release. *Why:* no candidate fix is known (U8a dropped every one it measured); profiles do nothing until a user writes one; and the cost falls on users who chose a profile, who can switch to "None" |
+| UD64 | 2026-12-20 | **Names and the first run** (settles UQ2, UQ3, UQ4 and UQ14). The card and help say "Custom instructions" (help slug `custom-instructions`), and each named set is a "profile". At first there is no profile. "New" makes a blank one, and the empty editor's placeholder shows three short made-up examples (language, length, format); there is no menu of example profiles. The Personalization display-name field isn't part of this plan. Choosing a profile makes it active, and "None" disables the editor. *Why:* plain words people already use; the placeholder shows what example profiles would, without three more texts to keep in step; users can write "Call me …" in their instructions, and a second place for it would add to UV13's overlap; one selector hides nothing |
+| UD65 | 2026-12-20 | **The AI & Models reset keeps the profiles and the active choice,** and its dialog says "Your custom instructions are kept." *Why:* they are text the user wrote, like the library, not settings (UV18). *Stage:* U4d |
+| UD66 | 2026-12-20 | **The wording under the editor** (settles UQ15, and UD54's draft). The chips read "Your instructions set: length · formatting · follow-up questions", with only the dimensions found, and the tooltip "Qube leaves out its own suggestions on these, so your instructions decide them"; none when nothing is found. The lint's five notices stay as drafted. The small-window note stays as agreed (UQ1). The stronger note reads "This model's context window is very small. With instructions this long, Qube keeps little of the earlier conversation, and may leave your instructions out of replies that use your documents or the web." (UV104). The sources note (UD50), shown when the instructions speak of sources (UD51's word list), reads "Qube can only name sources it was given, such as your documents or a web search. Without any, it doesn't name sources." *Why:* each notice names something that exists (`@internet`, `@library`, the Web button), and the stronger note now says what the budget does. *Stage:* U4b |
+| UD67 | 2026-12-20 | **The window note counts characters,** as UD45 agreed, not tokens. *Why:* the note is advice, and since U3e the budget counts the profile with the model's tokenizer, so a profile that doesn't fit is left out in any language (UD61). Counting characters under-warns for dense scripts on some models (Greek on Mistral 7B is 3.2 times the estimate); counting as the budget does would need the worker's counter on the GUI thread, and thresholds per model. *Stage:* U4b |
+| UD68 | 2026-12-20 | **Text over the cap** (UV105). Typing past 4,000 characters is blocked. A paste inserts what fits and says "Only the first 4,000 characters were pasted"; Undo brings back the text before the paste. A stored text over the cap shows in full with a red counter, and saving waits until it is 4,000 characters or fewer, with the line "Not saved: shorten to 4,000 characters"; the stored text is kept until then. *Why:* nothing is lost or cut unseen. *Stage:* U4a |
+| UD69 | 2026-12-20 | **The help tooling is fixed before U4c, outside this plan** (UV103), on its own branch and PR, as UV72 and UV88 were: commit the missing FAQ source, regenerate and recompose, and check every page that changes. Whether CI's help step fails when one of its commands fails (V142) is the owner's call. *Why:* U4c and U5 then change only their own pages, and users' help is right again |
+| UD70 | 2026-12-20 | **Managing profiles is its own stage, U4d,** split from U4a. The order is U4a, U4d, U4b, U4c, U5. *Why:* U4a as written was L; New, Rename, Duplicate and Delete are separable, can be tested on a store a test writes, and can be reverted alone |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -774,9 +787,9 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
   - On a 4,096-token window it is room taken from retrieval and history, never from the answer reserve.
 - **The Settings notes** (UD45, UD54). `window_note` in `core/user_instructions/window_note.py` decides, since U8c:
   - at a context window of 4,096 tokens or less, with a body longer than 1,000 characters: "Long instructions leave less room for your documents and chat history with this model."
-  - at 2,048 tokens or less, with the same length, a stronger note in its place. Its wording is a draft until Phase 4's kick-off, after U3b has decided what gives way;
+  - at 2,048 tokens or less, with the same length, a stronger note in its place: "This model's context window is very small. With instructions this long, Qube keeps little of the earlier conversation, and may leave your instructions out of replies that use your documents or the web." (UD66). The draft before it didn't say what the budget does (UV104);
   - the window is the one the budget uses; with an unknown window there is no note.
-  - The thresholds and wording are the owner's decision (UQ1).
+  - The thresholds and wording are the owner's decision (UQ1). The body is counted in characters (UD67).
 - **Deep research** (U6, UD59): the synthesis keeps the block only while its window holds it with 512 tokens of findings. Its sources are never trimmed to make room (UV100).
 - **User skills** (Phase 5) get their own budget term, sized from the skills actually asked for on the turn (UD13).
 
@@ -824,27 +837,29 @@ Revision 1's wrapper wording and labels that changed only when a profile was act
 
 ### 5.11 Settings UI (U4)
 
-A new card in **Settings → AI & Models**, above "Chat style & Reasoning skills", with the help anchor `instructions`. Its title is UQ2; the working title is "Custom instructions".
+A new card in **Settings → AI & Models**, above "Chat style & Reasoning skills", with the help anchor `instructions`. Its title is "Custom instructions", and each named set is a "profile" (UD64).
 
 **Controls:**
 
 - **Active profile:** a `SelectorButton` with "None (Qube's defaults)" and the profile names. Choosing a profile makes it active and loads it into the editor (UQ14).
-- **Editor:** a `QPlainTextEdit` showing the active profile's body, with a placeholder of short made-up examples.
-- **Character counter:** "1,234 / 4,000" (the limit from UD38). Typing past the cap is blocked, with the counter showing why.
+- **Editor:** a `QPlainTextEdit` showing the active profile's body, with a placeholder of three short made-up examples: language, length and format (UD64).
+- **Character counter:** "1,234 / 4,000" (the limit from UD38). Typing past the cap is blocked, with the counter showing why. A paste inserts what fits and says so; a stored text over the cap shows in full, and is saved once it is short enough (UD68, UV105).
 - **What the instructions control:**
-  - Read-only chips under the editor, from the detector's set (UD41), for example "Your instructions set: length · formatting" (wording UQ15).
+  - Read-only chips under the editor, from the detector's set (UD41), reading "Your instructions set: length · formatting · follow-up questions", with only the dimensions found (UD66).
   - With nothing detected, no chips.
 - **Lint notices** (UD16): one line each, under the editor, updated after typing pauses. They never block saving. Examples:
   - "Instructions can't start a web search. Type @internet in your message, or turn on the Web button."
   - "When Qube answers from sources, it still shows them."
 - **Saving:** after 500 ms without typing, and on focus-out. Closing Settings never loses text.
 - **Buttons:**
-  - New: blank, or from an example (UQ3);
+  - New: a blank profile, named in a dialog (UD64);
   - Rename;
   - Duplicate;
   - Delete, with a `PrestigeDialog` confirmation.
 - **"None"** disables the editor and keeps every profile.
+- **The AI & Models reset** keeps the profiles and the active choice, and its dialog says so (UD65).
 - **The small-window notes** from §5.7.
+- **The sources note** (UD50, UD66), when the instructions speak of sources (UD51's word list): "Qube can only name sources it was given, such as your documents or a web search. Without any, it doesn't name sources."
 
 **Tooltip**, in plain words, covers:
 - what instructions do;
@@ -3077,6 +3092,39 @@ The entries below are starting points for the briefs.
 
 ### Phase 4 — Settings UI and help: the release (U4, U5)
 
+**Kick-off review (2026-12-20, §12.4).** Read-only, against `e862e1e`. Approved by the owner the same day, with every recommendation in item 3.
+
+1. **References.** Since `31eb72f`, `main` gained S67 (#127), Phase 3 (#128) and U3e and U3f (#129). None touched a Phase 4 file. Phase 4's anchors now:
+   - the page: `build_section` (`ui/views/settings/sections/ai_models.py:78`). Its cards, in order: Engine & routing (`:85`), Local models & Startup (`:110`), Generation (`:192`), Chat style & Reasoning skills (`:379–436`), Hardware & inference (`:438`), Auxiliary cognition (`:667`). The new card goes between Generation and Chat style (§5.11);
+   - handlers: `SettingsView` is built from mixins (`ui/views/settings/settings_view.py:273`); it holds `self.llm_worker` (`:319`) and connects the native engine's `load_finished` to `_on_native_model_load_finished` (`:338`; `ui/views/settings/handlers/ai_models.py:254`); `hideEvent` (`:513`);
+   - the store: `get_instruction_store()` (`core/user_instructions/store.py:377`), `load_problem` (`:144`), `list_profiles` (`:156`), `create_profile` (`:172`), `duplicate_profile` (`:178`), `rename_profile` (`:185`), `update_body` (`:191`), `delete_profile` (`:197`), `set_active` (`:204`); `LoadProblem` (`:46`); `InvalidProfileError` (`:55`), whose codes are `body_too_long`, `name_empty`, `name_too_long`, `name_taken` and `too_many_profiles`; `StoreWriteError` (`:63`); the limits in `types.py` (4,000, 60 and 50);
+   - feedback: `governed_dimensions` (`core/user_instructions/governs.py:247`); `lint` and its draft notices (`core/user_instructions/lint.py:154`, `:25`); `window_note` and its notes (`core/user_instructions/window_note.py:28`, `:17`); UD51's word list `_SPEAKS_OF_SOURCES` (`core/user_instructions/prompt.py:32`);
+   - the window the budget uses: `LLMWorker._active_context_window` (`workers/llm_worker.py:1153`): the loaded native window, else the setting;
+   - dialogs: `PrestigeDialog(…, is_input=True, default_text=…)`, which gives `result_text` (`ui/components/prestige_dialog.py:197`); `SelectorButton` with a `QMenu`, as for the engine (`ai_models.py:91`);
+   - the reset: `SECTION_SETTING_KEYS["ai.models"]` (`core/settings_section_reset.py:19`) and its dialog (`ui/views/settings/handlers/persistence.py:640`);
+   - the tour: `build_settings_ai_models_tour` (`ui/onboarding/tours/settings/ai_models.py:59`), 13 steps from `welcome` to `chat_template_reset`;
+   - the controls help: `core/help_settings_controls.py` reads the labels from each section's source files by pattern (`SECTION_SOURCE_FILES["ai.models"]`, `:16`), and `scripts/generate_help_reference.py` writes `generated/controls/ai-models.md`;
+   - help: the sources under `assets/help/en/source/` (`features/settings/ai-models.md` exists), the manifest (75 documents), the golden questions (`tests/fixtures/help_golden_questions.json`, 98) and `scripts/eval_help_golden.py`;
+   - backups include `instruction_profiles.json` (`core/state_backup/paths.py:31`, U1). `pro.system_prompt_profiles` stays registered and gates nothing (`core/capabilities.py:92`, `:254`; UD2, UD10).
+2. **Findings.**
+   - Re-read and hold: UV14, UV15, UV16, UV22, UV33, UV56, UV57 and UV81. U5 writes what UV57 and UV81 say users should know.
+   - **UV18**, dated note: the card will sit on the page whose reset dialog says it restores "every setting on the AI & Models page" (UD65).
+   - **UV91**, dated note: the owner's decision for the release (UD63).
+   - New: **UV103**, **UV104** and **UV105** (§3). UV103 is V142 of the knowledge-retrieval plan, met again.
+   - Two timings on this machine, for the briefs' risks: a save of the store takes about 1 ms (median of 30, ten profiles of 4,000 characters, the file synced to disk); the lint and the detector together take about 4 ms on 3,900 characters.
+3. **Decisions, all agreed on 2026-12-20.**
+   - New: **UD63** (the release ships with the ship bar's gap and UV91 as known limits), **UD64** (names and the first run: settles UQ2, UQ3, UQ4 and UQ14), **UD65** (the reset keeps profiles), **UD66** (the wording under the editor: settles UQ15 and UD54's draft), **UD67** (the window note counts characters), **UD68** (text over the cap), **UD69** (the help tooling is fixed before U4c, outside this plan) and **UD70** (U4d).
+   - No proposal of §4.2 is for Phase 4 (UD10 is Phase 6's).
+4. **Assumptions.** None of A1–A14 is checked by a Phase 4 stage. New: **A15** (§12.7), checked by U4b before its code.
+5. **Split.** U4a as written was L: the card, saving, the cap, the notices and four management actions. Management becomes **U4d** (S, UD70). Order: **U4a, U4d, U4b, U4c, U5.** U4c waits for the help tooling's fix (UD69).
+6. **Interfaces.** As in the map (the store's API, `governed_dimensions`, `lint`, `window_note`), with these additions:
+   - `speaks_of_sources(text) -> bool` in `core/user_instructions/prompt.py`: UD51's word list made public, for the sources note. The prompt's use is unchanged;
+   - `sources_note(body) -> LintNotice | None`, beside `window_note`;
+   - `LLMWorker.active_context_window() -> int | None`, a public name for `_active_context_window`, for the Settings page;
+   - two new UI modules, so that `ai_models.py` doesn't grow by some 400 lines: `ui/views/settings/sections/ai_models_instructions.py` (the card) and `ui/views/settings/handlers/instructions.py` (`InstructionsHandlersMixin`). The section file joins `SECTION_SOURCE_FILES["ai.models"]`, so the controls help sees its labels.
+   - `prompt_tokens` (U3e) isn't used in Phase 4 (UD67).
+7. **Briefs:** under each stage below.
+
 **U4. Settings card.**
 
 - **U4a. The card** (M).
@@ -3084,22 +3132,134 @@ The entries below are starting points for the briefs.
   - *Contents:*
     - the selector, the editor, the counter and cap;
     - saving after a pause, on focus-out and on close;
-    - New, Rename, Duplicate, and Delete with a `PrestigeDialog`;
+    - ~~New, Rename, Duplicate, and Delete with a `PrestigeDialog`~~: moved to U4d (kick-off item 5);
     - "None";
     - the corrupt-file notice.
-  - *Tests:* UI tests with the `_qube_app` fixture: select, edit, save, the cap, the delete confirmation, "None", the corrupt-file notice, and nothing lost on close.
+  - *Tests:* UI tests with the `_qube_app` fixture: select, edit, save, the cap, ~~the delete confirmation~~ (U4d), "None", the corrupt-file notice, and nothing lost on close.
+  - **Brief (2026-12-20)**
+    - **Goal:** a user can choose a profile or "None", edit its text, and never lose it.
+    - **Change and why:** §5.11's card, without management (U4d), and §5.2's notices; UD64 and UD68.
+      - The card "Custom instructions", with the help anchor `instructions`, between Generation and Chat style & Reasoning skills.
+      - **Profile:** a `SelectorButton` with "None (Qube's defaults)" and the names, in the store's order. Choosing one calls `set_active` and loads its text. "None" calls `set_active(None)`, keeps every profile and disables the editor.
+      - **Editor:** a `QPlainTextEdit` whose placeholder shows three short made-up examples (language, length, format); a counter, "1,234 / 4,000", over the text as the store will save it (`normalize_body`).
+      - **The cap** (UD68): typing past it is blocked; a paste inserts what fits and says so; a stored text over it shows in full, and saving waits until it is short enough.
+      - **Saving:** 500 ms after the last keystroke, on focus-out, and when Settings hides (`hideEvent`, which closing the window also sends). An unchanged text isn't saved. A failed save (`StoreWriteError`) keeps the text in the editor, says "Couldn't save your instructions. Qube will try again when you next edit them.", and tries again at the next pause.
+      - **Load problems** (§5.2): one line in the card, until the user dismisses it:
+        - damaged: "Your saved instructions couldn't be read, so Qube set them aside and started fresh. The old file is kept next to the new one.";
+        - partly damaged: "Some saved instructions couldn't be read. The rest are here, and a copy of the old file is kept.";
+        - unreadable: "Qube can't read your saved instructions right now (the file may be locked). Changes can't be saved until it can.";
+        - newer: "These instructions were saved by a newer version of Qube, so they can't be changed here.";
+        - with unreadable and newer, the editor and the selector are read-only, because choosing a profile writes the file too (`set_active`).
+      - **The tooltip**, as §5.11: what instructions do; they don't choose tools or searches (UD5); Qube's rules on sources still apply; the companion has its own notes (UV14).
+    - **Touches:**
+      - new `ui/views/settings/sections/ai_models_instructions.py` (`build_instructions_card(host, *, is_dark)`), called from `build_section` before the Chat style card (`ai_models.py:379`);
+      - new `ui/views/settings/handlers/instructions.py` (`InstructionsHandlersMixin`), among `SettingsView`'s bases (`settings_view.py:273`), with its hide hook in `hideEvent` (`:513`);
+      - `core/help_settings_controls.py:16` (the new section file);
+      - no settings keys and no new Qt signals: the store is the only state.
+    - **Leaves alone:** every prompt (U14's 118 cases); the store's code and its file format; the worker; the other cards; the reset (U4d).
+    - **Depends on / unblocks:** Phases 1–3 / U4d, U4b, U4c.
+    - **Assumptions to check first:** none (A15 is U4b's).
+    - **Risks:**
+      - *Losing text:* each save path above has a test. Settings builds its sections lazily (`tests/test_settings_lazy_sections.py`): the card is built with its section, and a section never built has nothing to save.
+      - *The GUI thread:* a save writes the file and syncs it to disk, about 1 ms here. Slower disks or a virus scanner can take tens of milliseconds, once per pause.
+      - *The worker* reads the store at the start of each turn, under the store's lock, which a save holds for that time. The turn's snapshot (U3a) means a change during a turn applies from the next one.
+      - *The store is one object for the app:* tests use a store in a temporary folder and reset `core.user_instructions.store._store`, so no test sees another's file.
+      - *Themes and accessibility:* U4c.
+      - *Packaged builds:* no new package; PyInstaller finds the new modules through their imports.
+    - **Tests:** new `tests/test_settings_instructions_card.py`, with the `_qube_app` fixture:
+      - the selector lists "None" and the names; choosing activates and loads; "None" disables and keeps every profile;
+      - the counter; typing past the cap; a paste over the cap; a stored text over the cap, shown and not saved until short enough;
+      - saving after the pause, on focus-out and on hide; no save without a change; a failed save keeps the text and tries again;
+      - each load problem's line, and the read-only cases.
+      - Changed: `tests/test_help_settings_controls.py`, if it pins the list of files.
+    - **Acceptance:** the tests pass; U14's 118 cases unchanged; the full suite at its baseline (22,989 by its count, 9,495 test cases, on `e862e1e`); the manual check in a scratch `HOME` (§7.6): choose, edit, close Settings while typing and open it again, a file damaged by hand.
+    - **Rollback:** revert the commit. The store's file isn't touched by a revert.
+    - **Size:** M.
+- **U4d. Managing profiles** (S). New, split from U4a (kick-off item 5, UD70).
+  - **Brief (2026-12-20)**
+    - **Goal:** New, Rename, Duplicate and Delete, with a plain message when a name or the number of profiles isn't allowed.
+    - **Change and why:** §5.11's buttons; UD64 and UD65.
+      - **New** asks for a name (`PrestigeDialog` with `is_input=True`; "New profile", then "New profile 2" …), creates a blank profile (`create_profile`), makes it active and puts the cursor in the editor. It is disabled at 50 profiles, with the reason in its tooltip.
+      - **Rename:** the same dialog, with the current name.
+      - **Duplicate:** `duplicate_profile`, which names the copy; the copy becomes active.
+      - **Delete:** a `PrestigeDialog` with `tone="danger"`: "Delete "<name>"? Its instructions can't be recovered." On confirming, `delete_profile`; the selector shows "None" if it was the active profile.
+      - **Name errors** (`name_empty`, `name_too_long`, `name_taken`) open the dialog again with the reason, such as "A profile with this name already exists."
+      - **The AI & Models reset** keeps profiles (UD65): its dialog for this page adds "Your custom instructions are kept."
+    - **Touches:** U4a's two modules; `ui/views/settings/handlers/persistence.py:640` (the dialog's text for `ai.models`).
+    - **Leaves alone:** the store's code; prompts; the reset's keys.
+    - **Depends on / unblocks:** U4a / U4c (the tour shows the buttons).
+    - **Assumptions:** none.
+    - **Risks:** *the active profile deleted:* the next turn has none (the store clears the id), tested; *a dialog while a save waits:* the waiting save runs first.
+    - **Tests:** in `tests/test_settings_instructions_card.py`: each action; each name error; the limit of 50; Delete cancelled and confirmed; the active profile deleted. In `tests/test_settings_section_reset.py`: the dialog's text, and a reset leaves the store as it was.
+    - **Acceptance:** the tests pass; U14 unchanged; the full suite at its baseline; the manual check: create, rename, duplicate, delete and switch, "None" included.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - **U4b. Feedback** (S).
   - *Contents:* the chips from `governed_dimensions`, the lint notices, and the small-window note from `window_note` (§5.7).
   - *Tests:* the chips and notices update after typing pauses, and never block saving.
+  - **Brief (2026-12-20)**
+    - **Goal:** while typing, the user sees what their instructions control and what Qube won't do, without being stopped.
+    - **Change and why:** §5.11's chips and notices; UD16, UD41, UD45, UD50 and UD66, UD67.
+      - Under the editor, refreshed 500 ms after typing stops: the chips from `governed_dimensions(body)`; the lint's notices; the window note; the sources note. None of them blocks saving.
+      - The window note reads `LLMWorker.active_context_window()`, and is refreshed after a model load, an engine switch and a change of the context setting (A15). It counts characters (UD67).
+      - The wording is UD66's. The stronger note's text in `window_note.py` changes (UV104); the lint's notices stay as they are.
+    - **Touches:** U4a's two modules; `core/user_instructions/window_note.py` (`sources_note`, the stronger note's text); `core/user_instructions/prompt.py` (`speaks_of_sources`); `workers/llm_worker.py:1153` (the public name).
+    - **Leaves alone:** prompts (the word list is shared, and its use in the prompt is unchanged; U14); the detector and the lint's patterns (locked: UD41, U17b); the budget.
+    - **Depends on / unblocks:** U4a / U5 (help explains each line).
+    - **Assumptions to check first:** A15, before the code: read the engine's loaded window and the setting from the GUI thread during a turn on the stub bench.
+    - **Risks:** *false notices:* the lint was measured for them (U17b: none false on the held-out texts for its five notices); *cost:* about 4 ms per pause for the lint and the detector together; *an unknown window* (no model loaded, or an external server without a setting): no note, as `window_note` already does.
+    - **Tests:** the chips for each dimension and for none; each notice appears and clears; the window note at 2,048, 4,096 and 8,192 tokens, and again after a model load; the sources note on and off; nothing blocks saving; `tests/test_user_instructions_window_note.py` for the new text and `sources_note`; U14 unchanged.
+    - **Acceptance:** the tests pass; U14 unchanged; the full suite at its baseline; the manual check: the chips and notices in both themes.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - **U4c. Tour, controls help and accessibility** (S).
   - *Touches:* `ui/onboarding/tours/settings/ai_models.py`, `scripts/generate_help_reference.py`, labels and tab order.
   - *Tests:* the settings tours and the help generator tests.
+  - **Brief (2026-12-20)**
+    - **Goal:** the card is in the AI & Models tour and the controls help, and it works by keyboard and screen reader, in both themes.
+    - **Change and why:** §5.11's "Also in U4".
+      - A tour step, `custom_instructions`, after `generation`, pointing at the card.
+      - Accessible names and descriptions on the selector, the editor, the counter, the buttons and the notices. Tab order: selector, editor, New, Rename, Duplicate, Delete.
+      - The controls help regenerated: `generated/controls/ai-models.md` gains the card's labels.
+    - **Touches:** `ui/onboarding/tours/settings/ai_models.py`; the card's modules; `assets/help/en/source/generated/controls/ai-models.md` (generated) and its composed page.
+    - **Leaves alone:** prompts; the other tours; the other generated pages, which the help tooling's fix has brought up to date by then (UD69).
+    - **Depends on / unblocks:** U4a, U4d, the help tooling's fix (UD69) / U5.
+    - **Assumptions:** none.
+    - **Risks:** *the tour:* the step's target exists only once the section is built, so the step opens the section first, as the others do.
+    - **Tests:** `tests/test_settings_section_tours.py` (the step and its target); `tests/test_help_settings_controls.py` and `tests/test_help_reference_generator.py` (the labels); the tab order and the accessible names.
+    - **Acceptance:** the tests pass; `generate_help_reference.py --check` passes, run in a worktree; the manual check in the light and dark themes, by keyboard.
+    - **Rollback:** revert the commit.
+    - **Size:** S.
 - *Acceptance for U4:* the end-to-end manual check in a scratch `HOME` (§7.6); the controls help is regenerated.
 
 **U5. Help** (M).
 - *Changes:* §5.12.
 - *Tests:* manifest validation, the help generator tests, and the help golden eval with the new queries.
 - *Acceptance:* the new queries retrieve the new article.
+- **Brief (2026-12-20)**
+  - **Goal:** `@help` answers what custom instructions are, how to use them and what to expect, from what was measured.
+  - **Change and why:** §5.12 and §9; UD55 and UD63.
+    - **A reference article,** `features/custom-instructions.md` (its source and its composed page), on the template of `docs/in_app_help_knowledge_base.md` §6. It covers §5.12's list and, from the measurements:
+      - models differ in how well they follow instructions (U7c, U8a), without naming models;
+      - after a long conversation, a request in the current message can lose to the profile (UV91, UD63): say it in the message, switch to "None", or start a new chat;
+      - long instructions make every reply start later (UD55); with Think on, word limits make replies slower (UV81); very long answers can still be cut short in long threads (UV57);
+      - the chips find English only (UD41), and what each notice means;
+      - small windows: the note, and that Qube leaves the instructions out of a reply that can't hold them (UD57, UD59);
+      - privacy (§5.10), and that the companion's notes are separate (UV14).
+    - **An FAQ,** `faq/instructions-skills-memory-preferences.md`: which to use when.
+    - `features/settings/ai-models.md` gains a paragraph and a link.
+    - The manifest's entries and canonical answers; about 8 golden questions for the help eval.
+    - `docs/cognitive_router.md`: one paragraph, saying that instructions are prompt-only and come after routing (§9).
+    - `CHANGELOG.md`: one line under `### Added`. "What's new" belongs to the release, the owner's step.
+  - **Touches:** `assets/help/en/source/…` and the composed pages, `assets/help/en/manifest.json`, `tests/fixtures/help_golden_questions.json`, `docs/cognitive_router.md`, `CHANGELOG.md`.
+  - **Leaves alone:** code; prompts; other help pages, beyond the link.
+  - **Depends on / unblocks:** U4a–U4d / the release.
+  - **Assumptions:** none.
+  - **Risks:** *help that promises more than was measured:* each claim cites its UV or UD row in the draft the owner sees before the commit; *retrieval:* the golden eval must still pass its earlier questions.
+  - **Tests:** `validate_help_manifest.py`; the help generator and corpus tests; `eval_help_golden.py` with the new questions; the 13 help test files.
+  - **Acceptance:** each new question has the new article or the FAQ in its top 3 (`eval_help_golden.py`); the eval still meets its own targets (`assert_v1_targets`: top-1, top-3, canonical answers, settings paths); no earlier question loses its hit; the manual check: `@help` with three of the new questions.
+  - **Rollback:** revert the commit.
+  - **Size:** M.
 
 ### Phase 5 — Skills (U16, U18, U19, U10, U11, U12, U20, U21)
 
@@ -3381,9 +3541,9 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | ID | Question | Proposal | When |
 |---|---|---|---|
 | UQ1 | Limits: body cap, name length, profile count; the small-window note's thresholds and wording | Cap from U7 (UD20), 2,000 until then; 60; 50; window ≤ 4,096 tokens and body > 1,000 characters **Settled 2026-12-16 (UD38, UD45):** 4,000; 60; 50; the note as proposed, and a stronger one at 2,048 tokens. The stronger note's length threshold: UD54 | U8 |
-| UQ2 | The name shown in the UI | "Custom instructions", with "profiles" | Phase 4 kick-off |
-| UQ3 | First-run content: no profile, an empty "Default", or example templates under "New" | No profile; "New" offers blank or one of three made-up examples | Phase 4 kick-off |
-| UQ4 | Ship the Personalization display-name field with this plan? Its tier is the owner's decision | Owner's call | Phase 4 kick-off |
+| UQ2 | The name shown in the UI | "Custom instructions", with "profiles" **Settled 2026-12-20 (UD64):** as proposed | Phase 4 kick-off |
+| UQ3 | First-run content: no profile, an empty "Default", or example templates under "New" | No profile; "New" offers blank or one of three made-up examples **Settled 2026-12-20 (UD64):** no profile; "New" makes a blank one, and the editor's placeholder shows three examples; no example profiles | Phase 4 kick-off |
+| UQ4 | Ship the Personalization display-name field with this plan? Its tier is the owner's decision | Owner's call **Settled 2026-12-20 (UD64):** not in this plan | Phase 4 kick-off |
 | UQ5 | ~~A profile and a stored preference disagree: which wins?~~ | **Settled by UD17** (proposed) | — |
 | UQ6 | `@diagnostics`: exclude entirely, or carry the reply language only? | Exclude; revisit after U7 **Settled 2026-12-16 (UD46):** exclude | U8 |
 | UQ7 | ~~Suppress specific style defaults when a profile is active?~~ | **Settled by UD11**: soft hints on governed dimensions; U7 compares the alternatives | — |
@@ -3393,8 +3553,8 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | UQ11 | Forced skills on deep research: pass them into synthesis, or tell the user they don't apply | Owner's call after U6 | U12 |
 | UQ12 | ~~The empty embedding centroids: compute them, or retire the setting~~ | **Settled by UD15**: retire (U20) | — |
 | UQ13 | ~~Does backup restore restart the app?~~ | **Answered by UV33**: yes | — |
-| UQ14 | Can a profile be edited without making it active? | Not in the first UI; choosing a profile makes it active | Phase 4 kick-off |
-| UQ15 | The detector's vocabulary, and the chips' wording | *2026-12-15:* the vocabulary is moot since UD31. The chips' wording, "Your instructions set: …", waits for Phase 4's kick-off | U17a, U4 |
+| UQ14 | Can a profile be edited without making it active? | Not in the first UI; choosing a profile makes it active **Settled 2026-12-20 (UD64):** as proposed | Phase 4 kick-off |
+| UQ15 | The detector's vocabulary, and the chips' wording | *2026-12-15:* the vocabulary is moot since UD31. The chips' wording, "Your instructions set: …", waits for Phase 4's kick-off **Settled 2026-12-20 (UD66):** "Your instructions set: length · formatting · follow-up questions" | U17a, U4 |
 | UQ16 | Harmony: when format is governed, drop the guidance's format part entirely, or send the neutral "mixed" sentence? | Measure both in U7 **Settled 2026-12-16 (UD43):** drop it entirely | U8 |
 | UQ17 | The requested approach block: end of the system message, or with the last user message? | Measure both | U18 |
 | UQ18 | The retrieval personas say "natural, conversational tone". Does that defeat formal-tone profiles on WEB turns? | Measure in U7; if so, split that phrase into a soft "tone" part **Settled 2026-12-16 (UD46):** it doesn't; nothing to split | U8 |
@@ -3669,6 +3829,7 @@ This plan rests on assumptions that haven't been measured yet.
 | A12 | Built-in skills asked for with `@` improve answers | U21 | No suggestion chips (UD15) | Open |
 | A13 | The external inference plan's managed configuration (its C21) exists before U22 | Phase 6 kick-off | U22 waits | Open |
 | A14 | The tool's prompts and sampling equal what the worker sends for the same inputs (UV41) | U7b's fidelity check, on NONE-route scenarios | Run every scenario as a worker turn on the NONE route, and treat the sourced scenarios' results as indicative. Report it | *2026-12-15:* held in scratch on 5 of 5 plain turns. **Held in U7b (2026-12-15):** all 46 plain scenarios, in three layouts and as gpt-oss. The 22 scenarios with a search hold too, against worker turns whose search result is made up |
+| A15 | The Settings page can read the window the budget uses from the GUI thread (`LLMWorker._active_context_window`: the engine's loaded window, else the setting), and learns when it changes: a model load, an engine switch, the context setting | U4b, before its code | The note reads the setting only, and says so | Open |
 
 ### 12.8 Definition of done for a stage
 
@@ -3734,8 +3895,9 @@ Stop, report and wait for the owner when any of these happens:
 | U3c | U3a, U3b | — | U3d, U6 | Records U3b's skip reason |
 | U6 | U3a | — | U3b, U3c, U3d | |
 | U4a | U3, U8 | — | U6 | |
-| U4b | U4a, U17 | — | U4c | |
-| U4c | U4a | — | U4b | |
+| U4d | U4a | — | U4b | Split from U4a (UD70) |
+| U4b | U4a, U17 | A15 | U4d, U4c | |
+| U4c | U4a, U4d; the help tooling's fix (UD69) | — | U4b | |
 | U5 | U4, U8 | — | — | Written last |
 | U16 | U14b | — | Any stage after Phase 0 | |
 | U18 | U16, U7b | A9 | — | The owner approves its measurement |
@@ -3758,7 +3920,7 @@ Stop, report and wait for the owner when any of these happens:
 - Phase 4 doesn't ship before:
   - U3 and U6 are done, so every path in §5.5 behaves as help describes;
   - U8 has applied the measured choices;
-  - §7.3's ship bar is met, or the owner accepts the gap.
+  - §7.3's ship bar is met, or the owner accepts the gap. *2026-12-20:* the owner accepts it (UD63).
 - U18 changes behaviour for users of `@` skills, so it ships only after the owner approves its measurement.
 - U22's enforcement follows the external inference plan's CD15: without Team, its enforcement keys are ignored and logged.
 
@@ -3813,10 +3975,8 @@ Before you stop, even in the middle of a stage:
 ### 12.13 Resume point
 
 - **State (2026-12-20):**
-  - **Phase 3 is merged:** PR #128, `9320bd3`, on 2026-12-19. No release since 1.4.9.
-  - **U3e is done** (§6, U3e, As built): code `fd4e868`, with this document in the commit after it (`65214e4`), on `feat/user-instructions-phase3-followups`, from `main` at `9320bd3`, pushed. The skills reserve counts only when a skill can come (UD60), and the budget counts the profile with the model's tokenizer (UD61).
-  - **U3f is done** (§6, U3f, As built): code `14b1bbc`, with this document in the commit after it (`5004771`), on the same branch, pushed. The budget traces reach the record, the log and `@diagnostics` (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102).
-  - **PR #129** holds U3e and U3f: opened on the owner's ask on 2026-12-20, from `feat/user-instructions-phase3-followups` into `main`, which hadn't moved since `9320bd3`. The owner reports CI and merges.
+  - **Phase 3 is merged, with U3e and U3f:** PR #128 (`9320bd3`, 2026-12-19) and PR #129 (`e862e1e`, 2026-12-20). No release since 1.4.9.
+  - **Phase 4's kick-off review is done** (§6, Phase 4), and approved by the owner on 2026-12-20 with every recommendation: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70 and A15. U4d is split from U4a; UQ2–UQ4, UQ14 and UQ15 are settled; U4a, U4d, U4b, U4c and U5 have briefs. It is docs-only, on `feat/user-instructions-phase4`, from `main` at `e862e1e`; no PR.
   - Earlier, for the record:
   - Phases 0 to 2 are merged: PR #120 (`bccd29a`), #121 (`3f690cf`) and #124 (`a922099`).
   - UV88 is merged (#125, `b7d8a05`). UV87 became S66 of the knowledge-retrieval plan, also merged (#126, `31eb72f`); it made five of the eval's library questions file searches (UV93).
@@ -3827,14 +3987,15 @@ Before you stop, even in the middle of a stage:
   - **U3b is done** (§6, U3b, As built): code `b01b636`, with this document in the commit after it. The budget counts the block; a turn whose window can't hold it goes without it, built exactly as a turn with no profile. The profile check counts the skills reserve (UV96), on the owner's decision.
   - **U3c is done** (§6, U3c, As built): code `c34a2ec`, with this document in the commit after it. Each turn's routing-debug record says whether the profile applied, and why not, without its text or name; `@diagnostics` shows the fields; ADR 006. routing_debug.log is written at the end of the turn (UV97), without the whole-prompt trace, on the owner's decision.
   - **U6 is done** (§6, U6, As built): code `e4d2a05`, with this document in the commit after it. Deep research findings follow the profile's language and tone, under the report's own headings; a job whose window can't hold the profile goes without it (UD59). Phase 3's stages are all done.
+  - **U3e is done** (§6, U3e, As built): code `fd4e868`, with this document in `65214e4`. The skills reserve counts only when a skill can come (UD60), and the budget counts the profile with the model's tokenizer (UD61).
+  - **U3f is done** (§6, U3f, As built): code `14b1bbc`, with this document in `5004771`. The budget traces reach the record, the log and `@diagnostics` (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102).
 - **Next:**
-  1. CI on #129, which the owner reports; fix what fails on this branch, with the owner's go for each commit and push.
-  2. Phase 4's kick-off review (§12.4), on the owner's go, from `main` once #129 is merged.
+  1. U4a, on the owner's go (its brief is in §6, Phase 4). Then U4d, U4b, U4c and U5, one at a time, on this branch, with one PR for the phase when the owner asks (UD24).
+  2. The help tooling's fix (UD69, UV103), outside this plan, on its own branch, on the owner's go. It lands before U4c.
   3. UV100 is S68 of the knowledge-retrieval plan, any time; it doesn't block Phase 4.
   4. Outside this plan: the owner makes a release.
-  5. UV91 and the ship bar stay open before Phase 4.
 - **For the owner:** UV76, the check after a load that never runs, is outside this plan and needs a decision.
-- **Next free IDs:** U23, UD63, UV103, UQ26, A15. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** U23, UD71, UV106, UQ26, A16. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -3913,6 +4074,8 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-19 | — | Phase 3 merged as PR #128. The owner chose to fix UV96, UV101, UV98 and UV99 before Phase 4, as U3e and U3f, and UV100 as S68 of the knowledge-retrieval plan | Decided | `9320bd3` |
 | 2026-12-20 | U3e | The skills reserve only when a skill can come (UD60); the profile counted with the model's tokenizer, else `estimate_tokens` (UD61). The measurement found a real overflow on Mistral 7B with a Greek profile (UV101's dated note). 10 tests, 26 of 26 mistakes caught, U14 unchanged, the overflow turn rerun | Done | `fd4e868` |
 | 2026-12-20 | U3f | The budget traces reach the record, the log and `@diagnostics`, as they never had since S10 (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102). 7 tests and 2 golden cases, 17 of 17 mistakes caught, U14's 116 unchanged and 2 new, both checks rerun | Done | `14b1bbc` |
+| 2026-12-20 | — | U3e and U3f merged as PR #129 | Merged | `e862e1e` |
+| 2026-12-20 | — | Phase 4 kick-off review (§12.4): `main` at `e862e1e`; findings UV103–UV105, and dated notes on UV18 and UV91; UD63–UD70 agreed by the owner; A15; U4d split from U4a; UQ2–UQ4, UQ14 and UQ15 settled; briefs for U4a, U4d, U4b, U4c and U5 | Approved | This document |
 
 ---
 
