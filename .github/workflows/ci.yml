@@ -22,6 +22,8 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Validate help corpus
+        # bash runs with -e, so the step fails at the first command that fails; PowerShell reported only the last (S69, V142)
+        shell: bash
         run: |
           python scripts/generate_help_reference.py --check
           python scripts/compose_help_corpus.py --check
