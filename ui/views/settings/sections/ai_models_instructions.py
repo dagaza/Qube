@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QW
 
 from core.user_instructions.store import normalize_body
 from core.user_instructions.types import MAX_BODY_CHARS
+from ui.components.brand_buttons import apply_brand_danger
 from ui.components.selector_button import SelectorButton
 from ui.views.settings.settings_card_style import begin_settings_section_card
 from ui.views.settings.widgets import (
@@ -43,6 +44,9 @@ EDITOR_PLACEHOLDER = (
 EDITOR_PLACEHOLDER_NONE = (
     "No profile is active, so Qube uses its defaults. Choose a profile to edit its instructions."
 )
+
+NEW_TOOLTIP = "Create a blank profile and make it the active one."
+DUPLICATE_TOOLTIP = "Copy this profile, and make the copy the active one."
 
 
 def instructions_length(text: str) -> int:
@@ -153,6 +157,34 @@ def build_instructions_card(host, *, is_dark: bool) -> QWidget:
     host.instructions_profile_selector = SelectorButton(NONE_PROFILE_LABEL, is_dark=is_dark)
     host.instructions_profile_selector.setToolTip(INSTRUCTIONS_TOOLTIP)
     add_settings_field_row(form, "Profile", host.instructions_profile_selector)
+
+    # Managing profiles (U4d, UD64): New, Rename, Duplicate and Delete.
+    buttons_row = QWidget()
+    buttons_layout = QHBoxLayout(buttons_row)
+    buttons_layout.setContentsMargins(0, 0, 0, 0)
+    buttons_layout.setSpacing(8)
+    host.instructions_new_btn = QPushButton("New")
+    host.instructions_new_btn.setToolTip(NEW_TOOLTIP)
+    host.instructions_new_btn.clicked.connect(host._on_instructions_new)
+    host.instructions_rename_btn = QPushButton("Rename")
+    host.instructions_rename_btn.setToolTip("Rename this profile.")
+    host.instructions_rename_btn.clicked.connect(host._on_instructions_rename)
+    host.instructions_duplicate_btn = QPushButton("Duplicate")
+    host.instructions_duplicate_btn.setToolTip(DUPLICATE_TOOLTIP)
+    host.instructions_duplicate_btn.clicked.connect(host._on_instructions_duplicate)
+    host.instructions_delete_btn = QPushButton("Delete")
+    apply_brand_danger(host.instructions_delete_btn)
+    host.instructions_delete_btn.setToolTip("Delete this profile and its instructions.")
+    host.instructions_delete_btn.clicked.connect(host._on_instructions_delete)
+    for button in (
+        host.instructions_new_btn,
+        host.instructions_rename_btn,
+        host.instructions_duplicate_btn,
+        host.instructions_delete_btn,
+    ):
+        buttons_layout.addWidget(button)
+    buttons_layout.addStretch(1)
+    add_settings_full_width_row(form, buttons_row)
 
     host.instructions_editor = InstructionsEditor()
     host.instructions_editor.setMinimumHeight(150)

@@ -495,3 +495,241 @@ def test_the_card_sits_between_generation_and_chat_style_and_saves_on_hide(main_
     settings.hideEvent(QHideEvent())
     assert _body(work.id) == "One. Two."
     settings._instructions_save_timer.stop()
+
+
+# -- managing profiles (U4d) -----------------------------------------------------------
+
+import ui.views.settings.handlers.instructions as instructions_mod  # noqa: E402
+from ui.views.settings.handlers.instructions import (  # noqa: E402
+    LIMIT_TEXT,
+    NAME_ERROR_TEXTS,
+    PROFILES_CHANGE_FAILED_TEXT,
+    delete_message,
+    free_profile_name,
+)
+
+
+class _Dialogs:
+    """Stands in for PrestigeDialog: answers in order, and records what each dialog said."""
+
+    def __init__(self, answers) -> None:
+        self.answers = list(answers)
+        self.calls: list[tuple[str, str, dict]] = []
+
+    def __call__(self, _parent, title, message, **kwargs):
+        outer = self
+
+        class _Dialog:
+            def exec(self):
+                outer.calls.append((title, message, kwargs))
+                return outer.answers.pop(0)
+
+        return _Dialog()
+
+
+@pytest.fixture
+def dialogs(monkeypatch):
+    def install(*answers) -> _Dialogs:
+        stand_in = _Dialogs(answers)
+        monkeypatch.setattr(instructions_mod, "PrestigeDialog", stand_in)
+        return stand_in
+
+    return install
+
+
+def _names() -> list[str]:
+    return [p.name for p in _store().list_profiles()]
+
+
+def _active_name() -> str | None:
+    active = _store().active_profile_id
+    return next((p.name for p in _store().list_profiles() if p.id == active), None)
+
+
+def test_new_makes_a_blank_active_profile_with_the_cursor_in_the_editor(make_card, dialogs):
+    host = make_card()
+    asked = dialogs("New profile")
+    host.instructions_new_btn.click()
+    assert _names() == ["New profile"]
+    assert _active_name() == "New profile"
+    title, message, kwargs = asked.calls[0]
+    assert kwargs["is_input"] is True and kwargs["default_text"] == "New profile"
+    editor = host.instructions_editor
+    assert editor.isEnabled() and editor.toPlainText() == ""
+    assert editor.placeholderText() == EDITOR_PLACEHOLDER
+    assert host.instructions_profile_selector.text() == "New profile"
+    assert _menu_labels(host) == [NONE_PROFILE_LABEL, "New profile"]
+
+
+def test_new_offers_the_next_free_name(make_card, dialogs):
+    _store().create_profile("new profile")
+    host = make_card()
+    asked = dialogs(None)
+    host.instructions_new_btn.click()
+    assert asked.calls[0][2]["default_text"] == "New profile 2"
+    assert free_profile_name(["New profile", "New Profile 2"]) == "New profile 3"
+
+
+def test_a_refused_name_opens_the_dialog_again_with_the_reason(make_card, dialogs):
+    _store().create_profile("Work")
+    host = make_card()
+    too_long = "n" * (instructions_mod.MAX_NAME_CHARS + 1)
+    asked = dialogs("", too_long, "work", "Notes")
+    host.instructions_new_btn.click()
+    messages = [message for _title, message, _kwargs in asked.calls]
+    assert messages[0] == instructions_mod.NEW_MESSAGE
+    assert messages[1].startswith(NAME_ERROR_TEXTS["name_empty"])
+    assert messages[2].startswith(NAME_ERROR_TEXTS["name_too_long"])
+    assert messages[3].startswith("A profile with this name already exists.")
+    assert asked.calls[3][2]["default_text"] == "work"  # the name as typed
+    assert _names() == ["Work", "Notes"]
+    assert _active_name() == "Notes"
+
+
+def test_cancelling_new_changes_nothing(make_card, dialogs):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    dialogs(None)
+    host.instructions_new_btn.click()
+    assert _names() == ["Work"]
+    assert _active_name() == "Work"
+    assert host.instructions_editor.toPlainText() == "One."
+
+
+def test_new_saves_the_shown_text_first(make_card, dialogs):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    _type_at_end(host, " Two.")
+    dialogs("Home")
+    host.instructions_new_btn.click()
+    assert _body(work.id) == "One. Two."
+    assert _active_name() == "Home"
+
+
+def test_new_waits_while_the_shown_text_is_over_the_cap(make_card, dialogs, store_path):
+    _write_file(store_path, [_entry("p-long", "Long", "g" * (MAX_BODY_CHARS + 10))], active="p-long")
+    host = make_card()
+    _type_at_end(host, "")
+    QTest.keyClick(host.instructions_editor, Qt.Key.Key_Backspace)  # an edit that can't be saved yet
+    assert host._instructions_unsaved()
+    asked = dialogs("Other")
+    host.instructions_new_btn.click()
+    assert asked.calls == []
+    assert _names() == ["Long"]
+
+
+def test_new_and_duplicate_stop_at_the_limit(make_card, store_path):
+    profiles = [_entry(f"p-{i:02d}", f"Profile {i}", "") for i in range(instructions_mod.MAX_PROFILES)]
+    _write_file(store_path, profiles, active="p-00")
+    host = make_card()
+    assert not host.instructions_new_btn.isEnabled()
+    assert host.instructions_new_btn.toolTip() == LIMIT_TEXT
+    assert not host.instructions_duplicate_btn.isEnabled()
+    assert host.instructions_rename_btn.isEnabled() and host.instructions_delete_btn.isEnabled()
+
+
+def test_rename_changes_the_name_and_keeps_the_editors_text(make_card, dialogs):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    _type_at_end(host, " Two.")
+    asked = dialogs("Office")
+    host.instructions_rename_btn.click()
+    assert asked.calls[0][0] == instructions_mod.RENAME_TITLE
+    assert asked.calls[0][2]["default_text"] == "Work"
+    assert _names() == ["Office"]
+    assert host.instructions_profile_selector.text() == "Office"
+    assert _menu_labels(host) == [NONE_PROFILE_LABEL, "Office"]
+    assert host.instructions_editor.toPlainText() == "One. Two."
+    host._flush_instructions_save()
+    assert _body(work.id) == "One. Two."
+
+
+def test_rename_to_a_taken_name_says_so_and_cancel_keeps_the_name(make_card, dialogs):
+    work = _store().create_profile("Work", "One.")
+    _store().create_profile("Home")
+    _store().set_active(work.id)
+    host = make_card()
+    asked = dialogs("HOME", None)
+    host.instructions_rename_btn.click()
+    assert asked.calls[1][1].startswith("A profile with this name already exists.")
+    assert _names() == ["Work", "Home"]
+
+
+def test_duplicate_copies_the_latest_text_and_makes_the_copy_active(make_card):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    _type_at_end(host, " Two.")
+    host.instructions_duplicate_btn.click()
+    assert _names() == ["Work", "Work copy"]
+    assert _active_name() == "Work copy"
+    assert host.instructions_editor.toPlainText() == "One. Two."
+    assert _body(work.id) == "One. Two."
+
+
+def test_delete_asks_first_and_cancel_keeps_the_profile(make_card, dialogs):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    asked = dialogs(None)
+    host.instructions_delete_btn.click()
+    title, message, kwargs = asked.calls[0]
+    assert title == instructions_mod.DELETE_TITLE
+    assert message == delete_message("Work") == 'Delete "Work"? Its instructions can\'t be recovered.'
+    assert kwargs["tone"] == "danger"
+    assert _names() == ["Work"]
+    assert host.instructions_editor.toPlainText() == "One."
+
+
+def test_deleting_the_active_profile_leaves_none_active(make_card, dialogs):
+    work = _store().create_profile("Work", "One.")
+    _store().create_profile("Home", "Two.")
+    _store().set_active(work.id)
+    host = make_card()
+    dialogs(True)
+    host.instructions_delete_btn.click()
+    assert _names() == ["Home"]
+    assert _store().active_profile_id is None
+    assert _store().active_instructions() is None  # the next turn has no profile
+    assert host.instructions_profile_selector.text() == NONE_PROFILE_LABEL
+    assert not host.instructions_editor.isEnabled()
+    assert _menu_labels(host) == [NONE_PROFILE_LABEL, "Home"]
+
+
+def test_the_buttons_follow_the_shown_profile(make_card, store_path):
+    _store().create_profile("Work", "One.")
+    host = make_card()  # "None" shown
+    assert host.instructions_new_btn.isEnabled()
+    for button in (host.instructions_rename_btn, host.instructions_duplicate_btn, host.instructions_delete_btn):
+        assert not button.isEnabled()
+    _choose(host, "Work")
+    for button in (host.instructions_rename_btn, host.instructions_duplicate_btn, host.instructions_delete_btn):
+        assert button.isEnabled()
+
+
+def test_the_buttons_are_off_while_the_card_is_read_only(make_card, store_path):
+    _write_file(store_path, [_entry("p-new", "Work", "One.")], active="p-new", version=99)
+    host = make_card()
+    for button in (
+        host.instructions_new_btn,
+        host.instructions_rename_btn,
+        host.instructions_duplicate_btn,
+        host.instructions_delete_btn,
+    ):
+        assert not button.isEnabled()
+
+
+def test_a_change_that_cant_be_saved_says_so(make_card, dialogs, monkeypatch):
+    host = make_card()
+
+    def fail(name, body=""):
+        raise StoreWriteError("disk full")
+
+    monkeypatch.setattr(_store(), "create_profile", fail)
+    dialogs("Work")
+    host.instructions_new_btn.click()
+    assert host.instructions_status_label.text() == PROFILES_CHANGE_FAILED_TEXT
+    assert _names() == []

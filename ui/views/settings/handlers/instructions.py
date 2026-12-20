@@ -1,4 +1,4 @@
-"""Settings handler mixin: InstructionsHandlersMixin (user-instructions plan §5.11, U4a; UD64, UD68).
+"""Settings handler mixin: InstructionsHandlersMixin (user-instructions plan §5.11, U4a and U4d; UD64, UD68).
 
 The Custom instructions card reads the instruction store and saves to it. Nothing the user types is lost:
 the text is saved 500 ms after typing stops, when the editor loses focus, when Settings hides (closing the
@@ -8,6 +8,7 @@ window sends that too) and when Qube quits. A failed save keeps the text in the 
 from __future__ import annotations
 
 import logging
+import unicodedata
 
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QApplication, QListWidget, QMenu, QWidgetAction
@@ -20,8 +21,10 @@ from core.user_instructions.store import (
     StoreWriteError,
     get_instruction_store,
     normalize_body,
+    normalize_name,
 )
-from core.user_instructions.types import MAX_BODY_CHARS
+from core.user_instructions.types import MAX_BODY_CHARS, MAX_NAME_CHARS, MAX_PROFILES
+from ui.components.prestige_dialog import PrestigeDialog
 
 logger = logging.getLogger("Qube.UI.Settings.Instructions")
 
@@ -31,6 +34,33 @@ COUNTER_FLASH_MS = 1500
 SAVE_FAILED_TEXT = "Couldn't save your instructions. Qube will try again when you next edit them."
 CHOICE_FAILED_TEXT = "Couldn't change the profile: Qube couldn't save your choice."
 OVER_CAP_TEXT = f"Not saved: shorten to {MAX_BODY_CHARS:,} characters"  # UD68
+PROFILES_CHANGE_FAILED_TEXT = "Couldn't save the change to your profiles."
+LIMIT_TEXT = f"You have {MAX_PROFILES} profiles, the most Qube keeps. Delete one to add another."
+
+# U4d: managing profiles.
+NEW_PROFILE_NAME = "New profile"
+NEW_TITLE, NEW_MESSAGE = "New profile", "Name your new profile."
+RENAME_TITLE, RENAME_MESSAGE = "Rename profile", "Enter a new name for this profile."
+DELETE_TITLE = "Delete profile"
+NAME_ERROR_TEXTS = {
+    "name_empty": "The name can't be empty.",
+    "name_too_long": f"Names can be up to {MAX_NAME_CHARS} characters.",
+    "name_taken": "A profile with this name already exists.",
+}
+
+
+def delete_message(name: str) -> str:
+    return f'Delete "{name}"? Its instructions can\'t be recovered.'
+
+
+def free_profile_name(names, base: str = NEW_PROFILE_NAME) -> str:
+    """"New profile", then "New profile 2" …: the first name no profile has (names compare as the store does)."""
+    taken = {unicodedata.normalize("NFC", normalize_name(name)).casefold() for name in names}
+    candidate, number = base, 1
+    while unicodedata.normalize("NFC", candidate).casefold() in taken:
+        number += 1
+        candidate = f"{base} {number}"
+    return candidate
 
 
 def paste_truncated_text(inserted: int) -> str:
@@ -186,6 +216,7 @@ class InstructionsHandlersMixin:
         selector = self.instructions_profile_selector
         selector.setText(profile.name if profile else NONE_PROFILE_LABEL)
         refit_settings_selector_width(selector)
+        self._sync_instructions_buttons(len(profiles))
         self._sync_instructions_status()
 
     # -- choosing ------------------------------------------------------------
@@ -267,6 +298,149 @@ class InstructionsHandlersMixin:
             return self._save_instructions_now()
         except RuntimeError:  # the card's widgets are gone (Qube is closing)
             return True
+
+    # -- managing profiles (U4d) -------------------------------------------------
+
+    def _sync_instructions_buttons(self, profile_count: int) -> None:
+        from ui.views.settings.sections.ai_models_instructions import DUPLICATE_TOOLTIP, NEW_TOOLTIP
+
+        if not hasattr(self, "instructions_new_btn"):
+            return
+        writable = not self._instructions_read_only
+        shown = self._instructions_profile_id is not None
+        at_limit = profile_count >= MAX_PROFILES
+        self.instructions_new_btn.setEnabled(writable and not at_limit)
+        self.instructions_new_btn.setToolTip(LIMIT_TEXT if at_limit else NEW_TOOLTIP)
+        self.instructions_rename_btn.setEnabled(writable and shown)
+        self.instructions_duplicate_btn.setEnabled(writable and shown and not at_limit)
+        self.instructions_duplicate_btn.setToolTip(LIMIT_TEXT if at_limit else DUPLICATE_TOOLTIP)
+        self.instructions_delete_btn.setEnabled(writable and shown)
+
+    def _ask_instructions_name(self, *, title: str, message: str, default: str, confirm: str, attempt):
+        """Ask for a name until ``attempt(name)`` accepts it, or the user cancels (None).
+
+        A name the store refuses opens the dialog again, with the reason and the name as typed.
+        """
+        error, text = "", default
+        while True:
+            dialog = PrestigeDialog(
+                self.window(),
+                title,
+                f"{error}\n\n{message}" if error else message,
+                is_dark=self._instructions_is_dark,
+                is_input=True,
+                default_text=text,
+                confirm_text=confirm,
+            )
+            answer = dialog.exec()
+            if answer is None:
+                return None
+            try:
+                return attempt(answer)
+            except InvalidProfileError as exc:
+                if exc.code not in NAME_ERROR_TEXTS:
+                    raise
+                error, text = NAME_ERROR_TEXTS[exc.code], answer
+
+    def _instructions_change_failed(self, exc: Exception) -> None:
+        logger.warning("[Settings] instructions: changing profiles failed: %s", type(exc).__name__)
+        text = LIMIT_TEXT if getattr(exc, "code", "") == "too_many_profiles" else PROFILES_CHANGE_FAILED_TEXT
+        self._refresh_instructions_card()
+        self._set_instructions_status_override(text)
+
+    def _focus_instructions_editor(self) -> None:
+        editor = self.instructions_editor
+        editor.setFocus()
+        cursor = editor.textCursor()
+        cursor.movePosition(cursor.MoveOperation.End)
+        editor.setTextCursor(cursor)
+
+    def _on_instructions_new(self) -> None:
+        """A blank profile, named in a dialog, made active, with the cursor in the editor (UD64)."""
+        if self._instructions_read_only or not self._flush_instructions_save():
+            return  # the shown text isn't saved: showing another profile would lose it
+        store = get_instruction_store()
+        try:
+            profile = self._ask_instructions_name(
+                title=NEW_TITLE,
+                message=NEW_MESSAGE,
+                default=free_profile_name(p.name for p in store.list_profiles()),
+                confirm="CREATE",
+                attempt=store.create_profile,
+            )
+            if profile is None:
+                return
+            store.set_active(profile.id)
+        except (InvalidProfileError, StoreWriteError) as exc:
+            self._instructions_change_failed(exc)
+            return
+        self._refresh_instructions_card()
+        self._focus_instructions_editor()
+
+    def _on_instructions_rename(self) -> None:
+        profile_id = self._instructions_profile_id
+        if profile_id is None or self._instructions_read_only:
+            return
+        store = get_instruction_store()
+        current = next((p.name for p in store.list_profiles() if p.id == profile_id), "")
+
+        def rename(name: str) -> str:
+            store.rename_profile(profile_id, name)
+            return name
+
+        try:
+            if self._ask_instructions_name(
+                title=RENAME_TITLE, message=RENAME_MESSAGE, default=current, confirm="RENAME", attempt=rename
+            ) is None:
+                return
+        except (InvalidProfileError, StoreWriteError, KeyError) as exc:
+            self._instructions_change_failed(exc)
+            return
+        # The editor keeps its text, saved or not: only the names change.
+        from ui.views.settings.widgets import refit_settings_selector_width
+
+        profiles = store.list_profiles()
+        self._rebuild_instructions_selector(profiles)
+        self.instructions_profile_selector.setText(next(p.name for p in profiles if p.id == profile_id))
+        refit_settings_selector_width(self.instructions_profile_selector)
+
+    def _on_instructions_duplicate(self) -> None:
+        """A copy of the shown profile, with its latest text, made active."""
+        profile_id = self._instructions_profile_id
+        if profile_id is None or self._instructions_read_only or not self._flush_instructions_save():
+            return
+        store = get_instruction_store()
+        try:
+            copy = store.duplicate_profile(profile_id)
+            store.set_active(copy.id)
+        except (InvalidProfileError, StoreWriteError, KeyError) as exc:
+            self._instructions_change_failed(exc)
+            return
+        self._refresh_instructions_card()
+
+    def _on_instructions_delete(self) -> None:
+        profile_id = self._instructions_profile_id
+        if profile_id is None or self._instructions_read_only:
+            return
+        self._flush_instructions_save()  # a waiting save runs first, in case the deletion is cancelled
+        store = get_instruction_store()
+        name = next((p.name for p in store.list_profiles() if p.id == profile_id), "")
+        dialog = PrestigeDialog(
+            self.window(),
+            DELETE_TITLE,
+            delete_message(name),
+            is_dark=self._instructions_is_dark,
+            tone="danger",
+            confirm_text="DELETE",
+        )
+        if not dialog.exec():
+            return
+        try:
+            store.delete_profile(profile_id)  # if it was the active one, none is active now
+        except (StoreWriteError, KeyError) as exc:
+            self._instructions_change_failed(exc)
+            return
+        self._refresh_instructions_card()
 
     # -- the cap (UD68) ---------------------------------------------------------
 
