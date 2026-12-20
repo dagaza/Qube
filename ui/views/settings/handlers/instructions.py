@@ -339,9 +339,11 @@ class InstructionsHandlersMixin:
         at_limit = profile_count >= MAX_PROFILES
         self.instructions_new_btn.setEnabled(writable and not at_limit)
         self.instructions_new_btn.setToolTip(LIMIT_TEXT if at_limit else NEW_TOOLTIP)
+        self.instructions_new_btn.setAccessibleDescription(self.instructions_new_btn.toolTip())  # U4c
         self.instructions_rename_btn.setEnabled(writable and shown)
         self.instructions_duplicate_btn.setEnabled(writable and shown and not at_limit)
         self.instructions_duplicate_btn.setToolTip(LIMIT_TEXT if at_limit else DUPLICATE_TOOLTIP)
+        self.instructions_duplicate_btn.setAccessibleDescription(self.instructions_duplicate_btn.toolTip())
         self.instructions_delete_btn.setEnabled(writable and shown)
 
     def _ask_instructions_name(self, *, title: str, message: str, default: str, confirm: str, attempt):
@@ -505,12 +507,15 @@ class InstructionsHandlersMixin:
         return "", False
 
     def _sync_instructions_status(self) -> None:
+        from ui.views.settings.sections.ai_models_instructions import counter_accessible_name
+
         theme = view_resolved_theme(self, is_dark=self._instructions_is_dark)
         hint, warning = theme.style(SETTINGS_HINT), theme.style(SETTINGS_WARNING_LABEL)
 
         length = len(normalize_body(self.instructions_editor.toPlainText()))
         counter = self.instructions_counter_label
         counter.setText(f"{length:,} / {MAX_BODY_CHARS:,}")
+        counter.setAccessibleName(counter_accessible_name(length))
         counter_warns = length > MAX_BODY_CHARS or self._instructions_counter_flash
         counter.setObjectName("InstructionsWarning" if counter_warns else "SettingsHint")
         counter.setStyleSheet(warning if counter_warns else hint)

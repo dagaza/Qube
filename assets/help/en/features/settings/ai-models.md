@@ -85,6 +85,15 @@ Controls listed top-to-bottom for **Settings → AI & Models**.
 - **Repeat penalty**
 - **Presence penalty**
 
+### Custom instructions
+
+- **Dismiss**
+- **Profile**
+- **New**
+- **Rename**
+- **Duplicate**
+- **Delete**
+
 ### Chat style
 
 - **Encourage brief follow-ups on general chat**

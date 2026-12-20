@@ -628,6 +628,9 @@ def test_new_and_duplicate_stop_at_the_limit(make_card, store_path):
     assert host.instructions_new_btn.toolTip() == LIMIT_TEXT
     assert not host.instructions_duplicate_btn.isEnabled()
     assert host.instructions_rename_btn.isEnabled() and host.instructions_delete_btn.isEnabled()
+    # U4c: a screen reader hears the reason too
+    assert host.instructions_new_btn.accessibleDescription() == LIMIT_TEXT
+    assert host.instructions_duplicate_btn.accessibleDescription() == LIMIT_TEXT
 
 
 def test_rename_changes_the_name_and_keeps_the_editors_text(make_card, dialogs):
@@ -1012,3 +1015,127 @@ def test_settings_refreshes_the_notes_on_an_engine_switch_a_new_context_setting_
     finally:
         settings.llm_worker = real_worker
         settings._instructions_save_timer.stop()
+
+
+# -- by keyboard and screen reader (U4c) ------------------------------------------------------------------------------
+
+from ui.views.settings.sections.ai_models_instructions import (  # noqa: E402
+    EDITOR_ACCESSIBLE_DESCRIPTION,
+    EDITOR_ACCESSIBLE_NAME,
+    NOTICE_ACCESSIBLE_DESCRIPTION,
+    SELECTOR_ACCESSIBLE_DESCRIPTION,
+    SELECTOR_ACCESSIBLE_NAME,
+)
+
+
+def _tab_order(host, start, steps: int) -> list:
+    """Press Tab from ``start``, as a user does, and list where focus goes."""
+    host.activateWindow()
+    start.setFocus(Qt.FocusReason.TabFocusReason)
+    QApplication.processEvents()
+    seen = [QApplication.focusWidget()]
+    for _ in range(steps):
+        QTest.keyClick(QApplication.focusWidget(), Qt.Key.Key_Tab)
+        QApplication.processEvents()
+        seen.append(QApplication.focusWidget())
+    return seen
+
+
+def test_tab_goes_from_the_selector_to_the_editor_then_the_buttons(make_card):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    seen = _tab_order(host, host.instructions_profile_selector, 5)
+    assert seen == [
+        host.instructions_profile_selector,
+        host.instructions_editor,
+        host.instructions_new_btn,
+        host.instructions_rename_btn,
+        host.instructions_duplicate_btn,
+        host.instructions_delete_btn,
+    ]
+    assert host.instructions_editor.toPlainText() == "One."  # Tab moved focus; it didn't type
+
+
+def test_shift_tab_goes_back_the_same_way(make_card):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    host.activateWindow()
+    host.instructions_delete_btn.setFocus(Qt.FocusReason.TabFocusReason)
+    seen = [QApplication.focusWidget()]
+    for _ in range(5):
+        QTest.keyClick(QApplication.focusWidget(), Qt.Key.Key_Backtab, Qt.KeyboardModifier.ShiftModifier)
+        QApplication.processEvents()
+        seen.append(QApplication.focusWidget())
+    assert seen == [
+        host.instructions_delete_btn,
+        host.instructions_duplicate_btn,
+        host.instructions_rename_btn,
+        host.instructions_new_btn,
+        host.instructions_editor,
+        host.instructions_profile_selector,
+    ]
+
+
+def test_every_control_has_a_name_and_a_description(make_card):
+    host = make_card()
+    selector = host.instructions_profile_selector
+    assert (selector.accessibleName(), selector.accessibleDescription()) == (
+        SELECTOR_ACCESSIBLE_NAME,
+        SELECTOR_ACCESSIBLE_DESCRIPTION,
+    )
+    editor = host.instructions_editor
+    assert (editor.accessibleName(), editor.accessibleDescription()) == (
+        EDITOR_ACCESSIBLE_NAME,
+        EDITOR_ACCESSIBLE_DESCRIPTION,
+    )
+    for button, name in (
+        (host.instructions_new_btn, "New profile"),
+        (host.instructions_rename_btn, "Rename profile"),
+        (host.instructions_duplicate_btn, "Duplicate profile"),
+        (host.instructions_delete_btn, "Delete profile"),
+    ):
+        assert button.accessibleName() == name
+        assert button.accessibleDescription() == button.toolTip() != ""
+    for label in host.instructions_notice_labels:
+        assert label.accessibleDescription() == NOTICE_ACCESSIBLE_DESCRIPTION
+    assert host.instructions_profile_label.text() == "Profile"
+    assert host.instructions_profile_label.buddy() is selector
+
+
+def test_the_counter_says_its_value_in_words(make_card):
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    host = make_card()
+    assert host.instructions_counter_label.accessibleName() == "4 of 4,000 characters"
+    _type_at_end(host, " Two.")
+    assert host.instructions_counter_label.text() == "9 / 4,000"
+    assert host.instructions_counter_label.accessibleName() == "9 of 4,000 characters"
+
+
+def test_the_order_holds_in_settings(fresh_main_window, store_path):
+    """The chain is set while the card is built; it must survive the card joining the page."""
+    main_window = fresh_main_window
+    main_window._onboarding_start_scheduled = True  # no first-run tour: its panel would take the focus
+    main_window.nav_settings.click()
+    settings = main_window.peek_settings_view()
+    settings._ensure_section_built("ai.models")
+    work = _store().create_profile("Work", "One.")
+    _store().set_active(work.id)
+    settings._refresh_instructions_card()
+    main_window.show()
+    main_window.activateWindow()
+    settings.select_settings_section("ai.models", anchor="instructions")
+    QApplication.processEvents()
+    seen = _tab_order(main_window, settings.instructions_profile_selector, 5)
+    assert seen == [
+        settings.instructions_profile_selector,
+        settings.instructions_editor,
+        settings.instructions_new_btn,
+        settings.instructions_rename_btn,
+        settings.instructions_duplicate_btn,
+        settings.instructions_delete_btn,
+    ]
+    assert settings.instructions_card.isAncestorOf(settings.instructions_editor)
+    settings._instructions_save_timer.stop()

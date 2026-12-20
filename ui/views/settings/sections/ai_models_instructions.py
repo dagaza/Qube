@@ -1,4 +1,4 @@
-"""AI & Models → Custom instructions: the card (user-instructions plan §5.11, U4a, U4d and U4b; UD64, UD66, UD68).
+"""AI & Models → Custom instructions: the card (user-instructions plan §5.11, U4a to U4d; UD64, UD66, UD68).
 
 The card holds no state of its own: the instruction store is the only state, and
 ``InstructionsHandlersMixin`` (``ui/views/settings/handlers/instructions.py``) reads and saves it.
@@ -59,6 +59,19 @@ DIMENSION_WORDS = {
 GOVERNS_TOOLTIP = "Qube leaves out its own suggestions on these, so your instructions decide them."
 # The most notices at once: the lint's five, the window note and the sources note.
 NOTICE_SLOTS = 7
+
+# U4c: for screen readers. The counter's name is set with its value ("74 of 4,000 characters").
+SELECTOR_ACCESSIBLE_NAME = "Custom instructions profile"
+SELECTOR_ACCESSIBLE_DESCRIPTION = "The profile Qube follows in its replies. Choose None to use Qube's defaults."
+EDITOR_ACCESSIBLE_NAME = "Custom instructions"
+EDITOR_ACCESSIBLE_DESCRIPTION = (
+    f"Qube follows these in its replies. They are saved as you type, up to {MAX_BODY_CHARS:,} characters."
+)
+NOTICE_ACCESSIBLE_DESCRIPTION = "A note about your instructions. It doesn't stop them from being saved."
+
+
+def counter_accessible_name(length: int) -> str:
+    return f"{length:,} of {MAX_BODY_CHARS:,} characters"
 
 
 def governs_text(dimensions) -> str:
@@ -193,7 +206,12 @@ def build_instructions_card(host, *, is_dark: bool) -> QWidget:
 
     host.instructions_profile_selector = SelectorButton(NONE_PROFILE_LABEL, is_dark=is_dark)
     host.instructions_profile_selector.setToolTip(INSTRUCTIONS_TOOLTIP)
-    add_settings_field_row(form, "Profile", host.instructions_profile_selector)
+    host.instructions_profile_selector.setAccessibleName(SELECTOR_ACCESSIBLE_NAME)
+    host.instructions_profile_selector.setAccessibleDescription(SELECTOR_ACCESSIBLE_DESCRIPTION)
+    # A label of its own, so the controls help lists it (U4c); its buddy ties it to the selector, as a text label's would.
+    host.instructions_profile_label = QLabel("Profile")
+    host.instructions_profile_label.setBuddy(host.instructions_profile_selector)
+    add_settings_field_row(form, host.instructions_profile_label, host.instructions_profile_selector)
 
     # Managing profiles (U4d, UD64): New, Rename, Duplicate and Delete.
     buttons_row = QWidget()
@@ -223,7 +241,18 @@ def build_instructions_card(host, *, is_dark: bool) -> QWidget:
     buttons_layout.addStretch(1)
     add_settings_full_width_row(form, buttons_row)
 
+    for button, name in (
+        (host.instructions_new_btn, "New profile"),
+        (host.instructions_rename_btn, "Rename profile"),
+        (host.instructions_duplicate_btn, "Duplicate profile"),
+        (host.instructions_delete_btn, "Delete profile"),
+    ):
+        button.setAccessibleName(name)
+        button.setAccessibleDescription(button.toolTip())
+
     host.instructions_editor = InstructionsEditor()
+    host.instructions_editor.setAccessibleName(EDITOR_ACCESSIBLE_NAME)
+    host.instructions_editor.setAccessibleDescription(EDITOR_ACCESSIBLE_DESCRIPTION)
     host.instructions_editor.setMinimumHeight(150)
     host.instructions_editor.setTabChangesFocus(True)
     host.instructions_editor.setToolTip(INSTRUCTIONS_TOOLTIP)
@@ -266,6 +295,7 @@ def build_instructions_card(host, *, is_dark: bool) -> QWidget:
     host.instructions_notice_labels = []
     for _slot in range(NOTICE_SLOTS):
         label = NoticeLabel()
+        label.setAccessibleDescription(NOTICE_ACCESSIBLE_DESCRIPTION)
         label.setObjectName("SettingsHint")
         prepare_settings_wrapped_label(label)
         label.setVisible(False)
@@ -273,5 +303,19 @@ def build_instructions_card(host, *, is_dark: bool) -> QWidget:
         host.instructions_notice_labels.append(label)
 
     card_layout.addWidget(form_host)
+
+    # By keyboard (U4c): the selector, the editor, then New, Rename, Duplicate and Delete.
+    chain = (
+        host.instructions_profile_selector,
+        host.instructions_editor,
+        host.instructions_new_btn,
+        host.instructions_rename_btn,
+        host.instructions_duplicate_btn,
+        host.instructions_delete_btn,
+    )
+    for first, second in zip(chain, chain[1:]):
+        QWidget.setTabOrder(first, second)
+
+    host.instructions_card = card  # the AI & Models tour points at it (U4c)
     host._init_instructions_card(is_dark=is_dark)
     return card
