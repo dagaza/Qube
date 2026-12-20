@@ -489,6 +489,7 @@ class SettingsView(
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
+        self._refresh_instructions_feedback()  # U4b: the window may have changed while Settings was hidden
         self._sync_active_native_model_label()
         self._sync_native_chat_template_label()
         if hasattr(self, "_refresh_inference_transparency_panel"):

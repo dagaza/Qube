@@ -247,6 +247,8 @@ class NativeLlamaEngine(QThread):
         self._model_path: Optional[str] = None
         self._n_gpu_layers: int = 0
         self._n_ctx: int = 4096
+        # loaded_n_ctx(), recorded on this thread when a load finishes, for other threads (UD73).
+        self._loaded_window: Optional[int] = None
         self._n_threads: int = 1
         self._cancel_generation = False
         # S62 (V230): a Stop cancels the helper jobs put on the queue up to this seq, not later ones.
@@ -664,6 +666,14 @@ class NativeLlamaEngine(QThread):
         except Exception:
             value = int(self._n_ctx or 0)
         return value if value > 0 else None
+
+    def loaded_window(self) -> Optional[int]:
+        """The loaded model's context size, as recorded when its load finished, or None. Safe from any thread.
+
+        ``loaded_n_ctx()`` asks llama.cpp, which only this thread may do: while a model is being freed, its
+        context is gone before ``_llama`` is cleared, and reading it from another thread crashes Qube (UV106, UD73).
+        """
+        return self._loaded_window
 
     def count_tokens(self, text: str) -> Optional[int]:
         """Tokens for ``text`` with the loaded model's tokenizer (no BOS), or None if unloaded.
@@ -1239,6 +1249,7 @@ class NativeLlamaEngine(QThread):
             elif self._gpu_offload_inactive_reason:
                 ready_msg += " (CPU only — GPU offload unavailable in this session)"
             memory_pressure = self._memory_fit_after_load(path, n_gpu)
+            self._loaded_window = self.loaded_n_ctx()  # before load_finished, which the Settings page follows
             self.load_finished.emit(True, os.path.basename(path))
             self.status_update.emit(ready_msg)
             if memory_pressure is not None:
@@ -1251,6 +1262,7 @@ class NativeLlamaEngine(QThread):
             )
         except Exception as e:
             logger.exception("[Native] Load failed: %s", e)
+            self._loaded_window = None
             self._llama = None
             self._model_path = None
             self._inference_transparency_native = None
@@ -1334,6 +1346,7 @@ class NativeLlamaEngine(QThread):
             self._cancel_behavior_profile.clear()
 
     def _do_unload(self) -> None:
+        self._loaded_window = None  # first: the context is freed before _llama is cleared (UD73)
         self.request_cancel_generation()
         self._cancel_behavior_profile.set()
         self._chat_contract = None

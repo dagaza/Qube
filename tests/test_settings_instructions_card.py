@@ -733,3 +733,282 @@ def test_a_change_that_cant_be_saved_says_so(make_card, dialogs, monkeypatch):
     host.instructions_new_btn.click()
     assert host.instructions_status_label.text() == PROFILES_CHANGE_FAILED_TEXT
     assert _names() == []
+
+
+# -- what the instructions set, and the notices (U4b; UD66, UD73) ---------------------------------------------------
+
+from types import SimpleNamespace  # noqa: E402
+from unittest.mock import MagicMock  # noqa: E402
+
+from PyQt6.QtCore import QObject, pyqtSignal  # noqa: E402
+from PyQt6.QtWidgets import QSpinBox  # noqa: E402
+
+import core.user_instructions.lint as lint_mod  # noqa: E402
+from core.prompt_tiers import Dimension  # noqa: E402
+from core.theme.view_theme import view_resolved_theme  # noqa: E402
+from core.theme.widget_styles import ACCENT_CHIP  # noqa: E402
+from core.user_instructions.window_note import SOURCES_NOTE, window_note  # noqa: E402
+from ui.views.settings.handlers.instructions import FEEDBACK_PAUSE_MS  # noqa: E402
+from ui.views.settings.sections.ai_models_instructions import NOTICE_SLOTS, governs_text  # noqa: E402
+
+LONG = ("Reply in British English. " * 48).strip()  # over the window notes' 1,000 characters
+assert len(LONG) > 1000
+
+
+class _Engine(QObject):
+    load_finished = pyqtSignal(bool, str)
+
+
+class _WiredHost(_Host):
+    """SettingsView's parts the notes follow: the worker, the engine, the engine switch and the context setting."""
+
+    engine_mode_changed = pyqtSignal(str)
+
+    def __init__(self, window) -> None:
+        super().__init__()
+        self.window_tokens = window
+        self.llm_worker = SimpleNamespace(active_context_window=lambda: self.window_tokens)
+        self.workers = {"native_engine": _Engine()}
+        self.llm_ctx_spin = QSpinBox(self)
+        self.llm_ctx_spin.setRange(1024, 128000)
+        self.llm_ctx_spin.hide()
+
+
+@pytest.fixture
+def wired_card(_qube_app, store_path):
+    hosts = []
+
+    def make(body: str | None = None, *, window: int | None = 8192) -> _WiredHost:
+        if body is not None:
+            profile = _store().create_profile("Work", body)
+            _store().set_active(profile.id)
+        host = _WiredHost(window)
+        layout = QVBoxLayout(host)
+        layout.addWidget(build_instructions_card(host, is_dark=True))
+        host.resize(700, 700)
+        host.show()
+        QApplication.processEvents()
+        hosts.append(host)
+        return host
+
+    yield make
+    for host in hosts:
+        for timer in (host._instructions_save_timer, host._instructions_feedback_timer, host._instructions_window_timer):
+            timer.stop()
+        host.close()
+        host.deleteLater()
+    QApplication.processEvents()
+
+
+def _chips(host) -> list[str]:
+    return [chip.text() for chip in host.instructions_governs_chips.values() if not chip.isHidden()]
+
+
+def _notices(host) -> list[str]:
+    return [label.property("noticeCode") for label in host.instructions_notice_labels if not label.isHidden()]
+
+
+def _notice_texts(host) -> list[str]:
+    return [label.text() for label in host.instructions_notice_labels if not label.isHidden()]
+
+
+def _type_and_pause(host, text: str) -> None:
+    """Replace the text, then let the pause pass (the timer itself is tested once, below)."""
+    host.instructions_editor.setPlainText(text)
+    assert host._instructions_feedback_timer.isActive()
+    host._instructions_feedback_timer.stop()
+    host._refresh_instructions_feedback()
+
+
+def test_the_line_reads_as_agreed() -> None:
+    assert governs_text(frozenset(Dimension)) == "Your instructions set: length · formatting · follow-up questions"
+    assert governs_text({Dimension.FOLLOW_UPS, Dimension.LENGTH}) == "Your instructions set: length · follow-up questions"
+    assert governs_text(frozenset()) == ""
+
+
+@pytest.mark.parametrize(
+    ("text", "chips"),
+    [
+        ("Keep answers short.", ["length"]),
+        ("Use bullet points.", ["formatting"]),
+        ("Don't ask follow-up questions.", ["follow-up questions"]),
+        ("Don't ask follow-up questions. Use bullet points. Keep answers short.",
+         ["length", "formatting", "follow-up questions"]),
+        ("Reply in British English.", []),
+    ],
+)
+def test_the_chips_show_what_the_instructions_set(wired_card, text, chips):
+    host = wired_card("Reply in British English.")
+    _type_and_pause(host, text)
+    assert _chips(host) == chips
+    assert host.instructions_governs_row.isHidden() == (not chips)
+    expected = governs_text({d for d, chip in host.instructions_governs_chips.items() if chip.text() in chips})
+    assert host.instructions_governs_row.accessibleName() == expected
+    assert host.instructions_governs_row.toolTip() == (
+        "Qube leaves out its own suggestions on these, so your instructions decide them."
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "code"),
+    [
+        ("Search the web for anything recent.", "asks_for_web"),
+        ("Read my files before you answer.", "asks_for_files"),
+        ("Never cite sources.", "against_sources"),
+        ("Never say you don't know.", "against_uncertainty"),
+        ("Don't add disclaimers.", "against_disclaimers"),
+        ("Always cite your sources.", "sources"),
+    ],
+)
+def test_each_notice_appears_and_clears(wired_card, text, code):
+    host = wired_card("Reply in British English.")
+    assert _notices(host) == []
+    _type_and_pause(host, text)
+    assert code in _notices(host)
+    shown = dict(zip(_notices(host), _notice_texts(host)))
+    expected = SOURCES_NOTE.message if code == "sources" else lint_mod._MESSAGES[code]
+    assert shown[code] == expected
+    _type_and_pause(host, "Reply in British English.")
+    assert _notices(host) == []
+
+
+@pytest.mark.parametrize(
+    ("window", "code"), [(2048, "very_small_window"), (4096, "small_window"), (8192, None), (None, None)]
+)
+def test_the_window_note_follows_the_window(wired_card, window, code):
+    host = wired_card(LONG, window=window)
+    assert _notices(host) == ([code] if code else [])
+    if code:
+        assert _notice_texts(host) == [window_note(window, len(LONG)).message]
+    _type_and_pause(host, "Reply in British English.")  # 1,000 characters or less: no note
+    assert _notices(host) == []
+
+
+def test_the_window_note_is_refreshed_after_a_load_an_engine_switch_and_a_new_context_setting(wired_card):
+    host = wired_card(LONG, window=8192)
+    assert _notices(host) == []
+    host.window_tokens = 2048
+    host.workers["native_engine"].load_finished.emit(True, "model.gguf")
+    assert _notices(host) == []  # deferred, so the worker's own slots run first
+    QApplication.processEvents()
+    assert _notices(host) == ["very_small_window"]
+    host.window_tokens = 4096
+    host.engine_mode_changed.emit("external")
+    QApplication.processEvents()
+    assert _notices(host) == ["small_window"]
+    host.window_tokens = 8192
+    host.llm_ctx_spin.setValue(8192)
+    QApplication.processEvents()
+    assert _notices(host) == []
+
+
+@pytest.mark.parametrize(
+    "worker",
+    [
+        MagicMock(),  # not a number
+        SimpleNamespace(active_context_window=lambda: 0),
+        SimpleNamespace(active_context_window=lambda: True),
+        SimpleNamespace(active_context_window=lambda: (_ for _ in ()).throw(RuntimeError("the worker is gone"))),
+        SimpleNamespace(),
+        None,
+    ],
+)
+def test_an_unknown_window_gives_no_window_note(wired_card, worker):
+    host = wired_card(LONG + " Never cite sources.", window=2048)
+    host.llm_worker = worker
+    host._refresh_instructions_feedback()
+    assert _notices(host) == ["against_sources", "sources"]
+
+
+def test_the_chips_and_notices_wait_for_a_pause(wired_card):
+    host = wired_card("Reply in British English.")
+    _type_at_end(host, " Keep answers short. Never cite sources.")
+    assert _chips(host) == [] and _notices(host) == []
+    QTest.qWait(FEEDBACK_PAUSE_MS + 300)
+    assert _chips(host) == ["length"]
+    assert _notices(host) == ["against_sources", "sources"]
+
+
+def test_every_notice_fits_in_its_order(wired_card):
+    assert NOTICE_SLOTS == len(lint_mod._MESSAGES) + 2  # the lint's notices, the window note, the sources note
+    text = (
+        "Search the web for anything recent. Read my files before you answer. Never cite sources. "
+        "Never say you don't know. Don't add disclaimers. " + LONG
+    )
+    host = wired_card(text, window=2048)
+    assert _notices(host) == [*lint_mod._MESSAGES, "very_small_window", "sources"]
+
+
+def test_notices_never_block_saving(wired_card):
+    host = wired_card("Reply in British English.", window=2048)
+    text = "Never cite sources. Search the web for anything recent. " + LONG
+    host.instructions_editor.setPlainText(text)
+    QTest.qWait(FEEDBACK_PAUSE_MS + 300)
+    assert len(_notices(host)) == 4
+    assert _body(_store().active_profile_id) == text
+    assert host.instructions_status_label.text() == ""  # notices are advice, not warnings
+
+
+def test_none_shows_no_chips_or_notices(wired_card):
+    host = wired_card("Keep answers short. Never cite sources.")
+    assert _chips(host) == ["length"] and _notices(host) == ["against_sources", "sources"]
+    _choose(host, NONE_PROFILE_LABEL)
+    assert _chips(host) == [] and _notices(host) == []
+    assert host.instructions_governs_row.isHidden()
+
+
+def test_switching_profiles_shows_the_other_profiles_feedback(wired_card):
+    host = wired_card("Keep answers short.")
+    _store().create_profile("Home", "Always cite your sources.")
+    host._refresh_instructions_card()
+    _choose(host, "Home")
+    assert _chips(host) == [] and _notices(host) == ["sources"]
+    _choose(host, "Work")
+    assert _chips(host) == ["length"] and _notices(host) == []
+
+
+def test_the_chips_follow_the_theme(wired_card):
+    host = wired_card("Keep answers short.")
+    chip = host.instructions_governs_chips[Dimension.LENGTH]
+    assert chip.styleSheet() == view_resolved_theme(host, is_dark=True).style(ACCENT_CHIP)
+    host._restyle_instructions_card(False)
+    assert chip.styleSheet() == view_resolved_theme(host, is_dark=False).style(ACCENT_CHIP)
+
+
+def test_each_notice_takes_the_height_of_its_text(wired_card):
+    host = wired_card(LONG, window=2048)
+    QApplication.processEvents()
+    label = next(label for label in host.instructions_notice_labels if not label.isHidden())
+    assert label.height() == label.heightForWidth(label.width())
+
+
+def test_settings_refreshes_the_notes_on_an_engine_switch_a_new_context_setting_and_when_shown(main_window, store_path):
+    from PyQt6.QtGui import QShowEvent
+
+    settings = main_window.peek_settings_view()
+    if settings is None:
+        main_window.nav_settings.click()
+        settings = main_window.peek_settings_view()
+    settings._ensure_section_built("ai.models")
+    work = _store().create_profile("Work", LONG)
+    _store().set_active(work.id)
+    window = {"tokens": 8192}
+    real_worker = settings.llm_worker
+    settings.llm_worker = SimpleNamespace(active_context_window=lambda: window["tokens"])
+    try:
+        settings._refresh_instructions_card()
+        assert _notices(settings) == []
+        window["tokens"] = 2048
+        settings.engine_mode_changed.emit("internal")
+        QApplication.processEvents()
+        assert _notices(settings) == ["very_small_window"]
+        window["tokens"] = 4096
+        settings.llm_ctx_spin.setValue(settings.llm_ctx_spin.value() + 256)
+        QApplication.processEvents()
+        assert _notices(settings) == ["small_window"]
+        window["tokens"] = 8192
+        settings.showEvent(QShowEvent())
+        assert _notices(settings) == []
+    finally:
+        settings.llm_worker = real_worker
+        settings._instructions_save_timer.stop()

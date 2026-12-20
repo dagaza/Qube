@@ -1,4 +1,4 @@
-"""AI & Models → Custom instructions: the card (user-instructions plan §5.11, U4a; UD64, UD68).
+"""AI & Models → Custom instructions: the card (user-instructions plan §5.11, U4a, U4d and U4b; UD64, UD66, UD68).
 
 The card holds no state of its own: the instruction store is the only state, and
 ``InstructionsHandlersMixin`` (``ui/views/settings/handlers/instructions.py``) reads and saves it.
@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import unicodedata
 
-from PyQt6.QtCore import QMimeData, pyqtSignal
-from PyQt6.QtGui import QFocusEvent, QInputMethodEvent, QKeyEvent
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QWidget
+from PyQt6.QtCore import QMimeData, QSize, pyqtSignal
+from PyQt6.QtGui import QFocusEvent, QInputMethodEvent, QKeyEvent, QResizeEvent
+from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QSizePolicy, QWidget
 
+from core.prompt_tiers import Dimension
 from core.user_instructions.store import normalize_body
 from core.user_instructions.types import MAX_BODY_CHARS
 from ui.components.brand_buttons import apply_brand_danger
@@ -47,6 +48,23 @@ EDITOR_PLACEHOLDER_NONE = (
 
 NEW_TOOLTIP = "Create a blank profile and make it the active one."
 DUPLICATE_TOOLTIP = "Copy this profile, and make the copy the active one."
+
+# U4b (UD66): what the instructions set, as chips under the editor, in this order.
+GOVERNS_PREFIX = "Your instructions set:"
+DIMENSION_WORDS = {
+    Dimension.LENGTH: "length",
+    Dimension.FORMAT: "formatting",
+    Dimension.FOLLOW_UPS: "follow-up questions",
+}
+GOVERNS_TOOLTIP = "Qube leaves out its own suggestions on these, so your instructions decide them."
+# The most notices at once: the lint's five, the window note and the sources note.
+NOTICE_SLOTS = 7
+
+
+def governs_text(dimensions) -> str:
+    """UD66's line: "Your instructions set: length · formatting · follow-up questions", or "" when none is found."""
+    words = [word for dimension, word in DIMENSION_WORDS.items() if dimension in dimensions]
+    return f"{GOVERNS_PREFIX} {' · '.join(words)}" if words else ""
 
 
 def instructions_length(text: str) -> int:
@@ -134,6 +152,25 @@ class InstructionsEditor(QPlainTextEdit):
         self.focus_left.emit()
 
 
+class NoticeLabel(QLabel):
+    """A wrapped notice whose height follows its width.
+
+    The settings form sizes a row by its widget's size hint, and a wrapped QLabel's hint guesses a narrower width,
+    so each notice would get a spare line.
+    """
+
+    def sizeHint(self) -> QSize:  # noqa: N802 (Qt)
+        hint = super().sizeHint()
+        if self.wordWrap() and self.width() > 0:
+            hint.setHeight(self.heightForWidth(self.width()))
+        return hint
+
+    def resizeEvent(self, event: QResizeEvent) -> None:  # noqa: N802 (Qt)
+        super().resizeEvent(event)
+        if event.oldSize().width() != event.size().width():
+            self.updateGeometry()
+
+
 def build_instructions_card(host, *, is_dark: bool) -> QWidget:
     """The "Custom instructions" card, between Generation and Chat style & Reasoning skills (§5.11)."""
     card, card_layout = begin_settings_section_card(host, is_dark=is_dark)
@@ -203,6 +240,37 @@ def build_instructions_card(host, *, is_dark: bool) -> QWidget:
     status_layout.addWidget(host.instructions_status_label, stretch=1)
     status_layout.addWidget(host.instructions_counter_label)
     add_settings_full_width_row(form, status_row)
+
+    # What the instructions set, and the notices (U4b; UD16, UD50, UD66): refreshed after typing pauses, and never
+    # in the way of saving. One form row each, so wrapped lines get their height; a hidden row takes no room.
+    host.instructions_governs_row = QWidget()
+    host.instructions_governs_row.setToolTip(GOVERNS_TOOLTIP)
+    host.instructions_governs_row.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+    governs_layout = QHBoxLayout(host.instructions_governs_row)
+    governs_layout.setContentsMargins(0, 2, 0, 2)
+    governs_layout.setSpacing(6)
+    host.instructions_governs_prefix = QLabel(GOVERNS_PREFIX)
+    host.instructions_governs_prefix.setObjectName("SettingsHint")
+    governs_layout.addWidget(host.instructions_governs_prefix)
+    host.instructions_governs_chips = {}
+    for dimension, word in DIMENSION_WORDS.items():
+        chip = QLabel(word)
+        chip.setObjectName("InstructionsChip")
+        chip.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+        governs_layout.addWidget(chip)
+        host.instructions_governs_chips[dimension] = chip
+    governs_layout.addStretch(1)
+    host.instructions_governs_row.setVisible(False)
+    add_settings_full_width_row(form, host.instructions_governs_row)
+
+    host.instructions_notice_labels = []
+    for _slot in range(NOTICE_SLOTS):
+        label = NoticeLabel()
+        label.setObjectName("SettingsHint")
+        prepare_settings_wrapped_label(label)
+        label.setVisible(False)
+        add_settings_full_width_row(form, label)
+        host.instructions_notice_labels.append(label)
 
     card_layout.addWidget(form_host)
     host._init_instructions_card(is_dark=is_dark)

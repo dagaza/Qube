@@ -1,4 +1,4 @@
-"""Settings handler mixin: InstructionsHandlersMixin (user-instructions plan §5.11, U4a and U4d; UD64, UD68).
+"""Settings handler mixin: InstructionsHandlersMixin (user-instructions plan §5.11, U4a, U4d and U4b; UD64, UD66, UD68).
 
 The Custom instructions card reads the instruction store and saves to it. Nothing the user types is lost:
 the text is saved 500 ms after typing stops, when the editor loses focus, when Settings hides (closing the
@@ -14,7 +14,9 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QApplication, QListWidget, QMenu, QWidgetAction
 
 from core.theme.view_theme import view_resolved_theme
-from core.theme.widget_styles import SETTINGS_HINT, SETTINGS_WARNING_LABEL
+from core.theme.widget_styles import ACCENT_CHIP, SETTINGS_HINT, SETTINGS_WARNING_LABEL
+from core.user_instructions.governs import governed_dimensions
+from core.user_instructions.lint import LintNotice, lint
 from core.user_instructions.store import (
     InvalidProfileError,
     LoadProblem,
@@ -24,12 +26,14 @@ from core.user_instructions.store import (
     normalize_name,
 )
 from core.user_instructions.types import MAX_BODY_CHARS, MAX_NAME_CHARS, MAX_PROFILES
+from core.user_instructions.window_note import sources_note, window_note
 from ui.components.prestige_dialog import PrestigeDialog
 
 logger = logging.getLogger("Qube.UI.Settings.Instructions")
 
 SAVE_PAUSE_MS = 500
 COUNTER_FLASH_MS = 1500
+FEEDBACK_PAUSE_MS = 500  # the chips and notices follow typing pauses, as saving does
 
 SAVE_FAILED_TEXT = "Couldn't save your instructions. Qube will try again when you next edit them."
 CHOICE_FAILED_TEXT = "Couldn't change the profile: Qube couldn't save your choice."
@@ -113,6 +117,27 @@ class InstructionsHandlersMixin:
         self._instructions_flash_timer.setSingleShot(True)
         self._instructions_flash_timer.setInterval(COUNTER_FLASH_MS)
         self._instructions_flash_timer.timeout.connect(self._end_instructions_counter_flash)
+        self._instructions_feedback_timer = QTimer(self)
+        self._instructions_feedback_timer.setSingleShot(True)
+        self._instructions_feedback_timer.setInterval(FEEDBACK_PAUSE_MS)
+        self._instructions_feedback_timer.timeout.connect(self._refresh_instructions_feedback)
+        self._instructions_window_timer = QTimer(self)
+        self._instructions_window_timer.setSingleShot(True)
+        self._instructions_window_timer.setInterval(0)
+        self._instructions_window_timer.timeout.connect(self._refresh_instructions_feedback)
+        self._style_instructions_feedback()
+
+        # The window note follows the window the budget uses: a model load, an engine switch, the context setting
+        # (A15, UD73). An eject sends nothing; the note catches up at the next pause, or when Settings is shown.
+        engine_mode_changed = getattr(self, "engine_mode_changed", None)
+        if engine_mode_changed is not None:
+            engine_mode_changed.connect(self._on_instructions_window_changed)
+        native_engine = (getattr(self, "workers", None) or {}).get("native_engine")
+        if native_engine is not None and hasattr(native_engine, "load_finished"):
+            native_engine.load_finished.connect(self._on_instructions_window_changed)
+        context_spin = getattr(self, "llm_ctx_spin", None)
+        if context_spin is not None:
+            context_spin.valueChanged.connect(self._on_instructions_window_changed)
 
         editor = self.instructions_editor
         editor.textChanged.connect(self._on_instructions_text_changed)
@@ -218,6 +243,7 @@ class InstructionsHandlersMixin:
         refit_settings_selector_width(selector)
         self._sync_instructions_buttons(len(profiles))
         self._sync_instructions_status()
+        self._refresh_instructions_feedback()
 
     # -- choosing ------------------------------------------------------------
 
@@ -244,6 +270,8 @@ class InstructionsHandlersMixin:
         self._instructions_paste_note = ""
         self._instructions_status_override = ""
         self._sync_instructions_status()
+        if self._instructions_profile_id is not None:
+            self._instructions_feedback_timer.start()
         if self._instructions_profile_id is not None and not self._instructions_read_only:
             self._instructions_save_timer.start()
 
@@ -500,7 +528,70 @@ class InstructionsHandlersMixin:
             return
         self._instructions_is_dark = is_dark
         self._sync_instructions_status()
+        self._style_instructions_feedback()
         self._sync_instructions_problem_row()
+
+    # -- what the instructions set, and the notices (U4b) --------------------------
+
+    def _on_instructions_window_changed(self, *_args) -> None:
+        """Deferred, so the worker's own slots for the same change run first."""
+        if self._instructions_card_built():
+            self._instructions_window_timer.start()
+
+    def _instructions_context_window(self) -> int | None:
+        """The window the budget uses (``LLMWorker.active_context_window``, UD73), or None when it isn't known."""
+        read = getattr(getattr(self, "llm_worker", None), "active_context_window", None)
+        if not callable(read):
+            return None
+        try:
+            value = read()
+        except Exception as exc:  # the note is advice: without a window there is none
+            logger.debug("[Settings] instructions: no context window: %s", type(exc).__name__)
+            return None
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            return None
+        return value
+
+    def _instructions_feedback(self) -> tuple[frozenset, tuple[LintNotice, ...]]:
+        """The dimensions and notices for the editor's text as it will be saved; none without text (as for "None")."""
+        body = normalize_body(self.instructions_editor.toPlainText())
+        if not body:
+            return frozenset(), ()
+        notices = list(lint(body))
+        for note in (window_note(self._instructions_context_window(), len(body)), sources_note(body)):
+            if note is not None:
+                notices.append(note)
+        return governed_dimensions(body), tuple(notices)
+
+    def _refresh_instructions_feedback(self) -> None:
+        """The chips and the notices: the lint's, the window note, the sources note (UD66). Saving never waits on them."""
+        from ui.views.settings.sections.ai_models_instructions import governs_text
+
+        if not self._instructions_card_built():
+            return
+        self._instructions_feedback_timer.stop()
+        self._instructions_window_timer.stop()
+        dimensions, notices = self._instructions_feedback()
+        for dimension, chip in self.instructions_governs_chips.items():
+            chip.setVisible(dimension in dimensions)
+        self.instructions_governs_row.setVisible(bool(dimensions))
+        self.instructions_governs_row.setAccessibleName(governs_text(dimensions))
+
+        for index, label in enumerate(self.instructions_notice_labels):
+            notice = notices[index] if index < len(notices) else None
+            label.setText(notice.message if notice else "")
+            label.setProperty("noticeCode", notice.code if notice else "")
+            label.setVisible(notice is not None)
+
+    def _style_instructions_feedback(self) -> None:
+        theme = view_resolved_theme(self, is_dark=self._instructions_is_dark)
+        hint = theme.style(SETTINGS_HINT)
+        self.instructions_governs_prefix.setStyleSheet(hint)
+        chip = theme.style(ACCENT_CHIP)
+        for label in self.instructions_governs_chips.values():
+            label.setStyleSheet(chip)
+        for label in self.instructions_notice_labels:
+            label.setStyleSheet(hint)
 
     # -- load problems (§5.2) ---------------------------------------------------
 
