@@ -520,7 +520,9 @@ def test_which_variants_run() -> None:
     assert not set(TEXTS) & {v for s in _SCENARIOS.values() for v in variants_for(s, harmony=True)}  # by name only
     assert {v.name: v.base for v in VARIANTS.values() if v.base != "reference"} == {
         "block_always": "block_last", "block_last_no_sources": "block_last", "block_always_no_sources": "block_always",
-        "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
+        "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")},
+        # U18b: the requested approach block over the prompt the app builds without a profile and with one.
+        **{f"{prefix}requested_{place}{firm}": base for place in "ab" for firm in ("", "_firm") for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
     }
 
 

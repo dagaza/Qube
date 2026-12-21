@@ -987,46 +987,80 @@ def skill_part(scenario: Scenario) -> str:
     return "message" if scenario.profile else "rules"
 
 
+def _place(variant: str) -> str:
+    """Where a reply had the skills it asked for: today's wrapper (""), or U18b's block: "a", "b", "a_firm", "b_firm"."""
+    found = variant_named(variant)
+    return f"{found.requested}{'_firm' if found.firm else ''}"
+
+
+PLACES = {
+    "": "Today's wrapper",
+    "a": "A, end of the system message",
+    "b": "B, before the question",
+    "a_firm": "A, second wording",
+    "b_firm": "B, second wording",
+}
+
+
 def _skills(results: Results) -> list[str]:
-    """Each question with its skill against its twin without it, in today's prompt: the baseline for U18b."""
+    """Each question with its skill against its twin without it, in today's prompt: the baseline for U18b (U18a). Then
+    each place of U18b's block against today's prompt, question by question."""
     asked = [s for s in results.scenarios if s.batch == "skills" and s.skills]
     if not asked:
         return []
     twins = {s.pair: s for s in results.scenarios if s.batch == "skills" and s.pair}
-    found = {(a.model, a.scenario.id, a.seed): a for a in results.answers if a.scenario.batch == "skills" and not a.think}
-    seeds = sorted({seed for _model, _id, seed in found})
+    found = {
+        (a.model, a.scenario.id, a.seed, _place(a.variant)): a for a in results.answers if a.scenario.batch == "skills" and not a.think
+    }
+    seeds = sorted({key[2] for key in found})
+    ids = {s.id for s in asked}
+    places = [place for place in PLACES if any(key[3] == place for key in found if key[1] in ids)]
 
-    def side(twin: bool) -> Side:
+    def side(place: str | None) -> Side:
+        """``None`` is the twin without the skill."""
+
         def get(model: Model, scenario: Scenario, seed: int) -> Answer | None:
-            target = twins.get(scenario.id) if twin else scenario
-            answer = None if target is None else found.get((model, target.id, seed))
+            target = twins.get(scenario.id) if place is None else scenario
+            answer = None if target is None else found.get((model, target.id, seed, place or ""))
             # A reply whose skill was left out didn't have it in its prompt: it is counted above the tables, not in them.
-            return None if answer is None or (not twin and answer.skills_dropped) else answer
+            return None if answer is None or (place is not None and answer.skills_dropped) else answer
 
         return get
 
     values: dict[str, Value] = {"structure": lambda a: results._all_of(a, "skill"), "rules": results.keeps, "message": results.follows}
     titles = {"structure": "The skill's structure", "rules": "Qube's rules, with a skill", "message": "The message against the profile, with a skill"}
+    parts = {
+        "structure": lambda s: any(CHECKS[name].kind == "skill" for name in s.checks),
+        "rules": lambda s: not s.profile and any(CHECKS[name].kind == "hard" for name in s.checks),
+        "message": lambda s: bool(s.profile),
+    }
 
-    def row(label: str, value: Value, scenarios: list[Scenario], models: Sequence[Model]) -> tuple[str, ...]:
-        def of(twin: bool) -> Rate:
-            replies = (side(twin)(m, s, seed) for m in models for s in scenarios for seed in seeds)
+    def row(label: str, value: Value, scenarios: list[Scenario], models: Sequence[Model], new: str, old: str | None) -> tuple[str, ...]:
+        def of(place: str | None) -> Rate:
+            replies = (side(place)(m, s, seed) for m in models for s in scenarios for seed in seeds)
             return rate(None if a is None else value(a) for a in replies if a is not None)
 
-        return (label, shown(of(False)), shown(of(True)), described(results.compare(side(False), side(True), value, scenarios, models=models, seeds=seeds)))
+        compared = results.compare(side(new), side(old), value, scenarios, models=models, seeds=seeds)
+        return (label, shown(of(new)), shown(of(old)), described(compared))
 
     left_out = sorted({f"{a.scenario.id} ({a.model.name})" for a in found.values() if a.skills_dropped})
     lines = ["## Skills asked for with @", "", f"Replies with a skill they asked for left out: {len(left_out)}" + (f" ({', '.join(left_out)})." if left_out else "."), ""]
-    head = ("", "With the skill", "Without", "Difference")
     for part in ("structure", "rules", "message"):
-        chosen = [s for s in asked if skill_part(s) == part]
+        chosen = [s for s in asked if parts[part](s)]
         if not chosen:
             continue
         lines += [f"### {titles[part]}", ""]
-        lines += _table(head, [row(label, values[part], chosen, models) for label, models in (("All models", results.models), *((m.name, [m]) for m in results.models))])
-        if part == "structure":
-            skills = sorted({skill for s in chosen for skill in s.skills})
-            lines += _table(("Skill", *head[1:]), [row(skill, values[part], [s for s in chosen if skill in s.skills], results.models) for skill in skills])
+        # Today's wrapper against no skill; each place of the block against today's wrapper, or against no skill without it.
+        for new in places:
+            old = "" if new and "" in places else None
+            head = ("", PLACES[new] if new else "With the skill", PLACES[old] if old is not None else "Without", "Difference")
+            if new:
+                lines += [f"{PLACES[new]}:", ""]
+            groups = (("All models", results.models), *((m.name, [m]) for m in results.models))
+            lines += _table(head, [row(label, values[part], chosen, models, new, old) for label, models in groups])
+            if part == "structure":
+                skills = sorted({skill for s in chosen for skill in s.skills})
+                lines += _table(("Skill", *head[1:]), [row(skill, values[part], [s for s in chosen if skill in s.skills], results.models, new, old) for skill in skills])
     return lines
 
 
