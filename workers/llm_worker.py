@@ -5361,9 +5361,6 @@ class LLMWorker(QThread):
             file_search_active=file_search_active,
             narrative_active=narrative_active,
             decision=decision if isinstance(decision, dict) else None,
-            query_embedding=(
-                query_vector if query_vector is not None else intent_vector
-            ),
             web_capability_blocked=web_capability_blocked,
             explicit_web_empty_results=explicit_web_empty_results,
             rag_capability_blocked=rag_capability_blocked,

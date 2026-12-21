@@ -5,7 +5,6 @@ from __future__ import annotations
 import logging
 from typing import Iterable
 
-from core.skills.centroids import embedding_boost_score
 from core.skills.prompt_compose import compose_skill_prompt_block
 from core.skills.registry import get_skill, iter_skills
 from core.skills.types import (
@@ -117,16 +116,8 @@ def _score_skill(
     settings: SkillSettings,
 ) -> SkillActivation | None:
     base_score, signals = skill.score_signals(ctx)
-    emb_score, emb_signal = embedding_boost_score(
-        skill.id,
-        ctx.query_embedding,
-        enabled=settings.embedding_boost_enabled,
-    )
-    raw = max(base_score, emb_score)
     sig_list = list(signals)
-    if emb_signal:
-        sig_list.append(emb_signal)
-    final = min(1.0, raw)
+    final = min(1.0, base_score)
     if final < settings.min_activation_score:
         return None
     return SkillActivation(skill_id=skill.id, score=final, signals=tuple(sig_list))

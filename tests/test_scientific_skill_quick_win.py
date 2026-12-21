@@ -54,7 +54,6 @@ class TestScientificSkillQuickWin(unittest.TestCase):
             min_activation_score=0.55,
             max_active_skills=3,
             total_prompt_char_budget=1200,
-            embedding_boost_enabled=True,
             debug_log_enabled=False,
         )
         result = activate_skills(

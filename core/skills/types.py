@@ -26,7 +26,6 @@ class SkillContext:
     rag_capability_blocked: bool = False
     router_top_intent: str | None = None
     router_trace_summary: str | None = None
-    query_embedding: Any | None = None
     knowledge_service: str | None = None
     evidence_summary: EvidenceBundleSummary | None = None
 
@@ -84,7 +83,6 @@ class SkillSettings:
     min_activation_score: float = 0.55
     max_active_skills: int = 3
     total_prompt_char_budget: int = 1200
-    embedding_boost_enabled: bool = True
     debug_log_enabled: bool = False
 
 

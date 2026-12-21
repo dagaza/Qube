@@ -53,7 +53,6 @@ python3 -m unittest tests.test_skills_registry tests.test_skills_activation test
   "qube.skills.min_activation_score": 0.55,
   "qube.skills.max_active_skills": 3,
   "qube.skills.total_prompt_char_budget": 1200,
-  "qube.skills.embedding_boost_enabled": true,
   "qube.skills.debug_log_enabled": true
 }
 ```

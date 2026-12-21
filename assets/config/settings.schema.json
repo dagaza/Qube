@@ -376,7 +376,7 @@
   "qube.skills.embedding_boost_enabled": {
     "type": "boolean",
     "default": true,
-    "description": "When true, optional embedding centroid similarity may boost skill scores (substring remains primary)."
+    "description": "Retired and ignored. Skills no longer have an embedding boost; the key stays so older settings files load without a notice."
   },
   "qube.skills.debug_log_enabled": {
     "type": "boolean",
