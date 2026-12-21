@@ -122,6 +122,9 @@ def test_the_parts_have_to_come_in_order(text: str, passes: bool) -> None:
         ("1. One\n2. Two", False),
         ("1. a\n2. b\n3. c\n4. d\n5. e\n6. f\n7. g", False),  # more steps than the skill allows
         ("- one\n- two\n- three", False),  # not numbered
+        ("Here are the three best approaches:\n1. A drive\n2. The cloud\n3. The network", False),  # choices, not steps (U18a's labels)
+        ("Here are the most effective methods:\n\n### 1. A drive\nText.\n### 2. The cloud\nText.\n### 3. The network", False),
+        ("Here's a simple plan:\n1. Decorate\n2. Cook\n3. Play\n4. Tidy up", True),
     ],
 )
 def test_steps_are_a_numbered_list_of_three_to_five(text: str, passes: bool) -> None:
@@ -135,6 +138,16 @@ def test_every_word_has_to_be_there() -> None:
     assert not run_checks({"words_all": star}, _reply("Describe the situation, then the result."))["words_all"]  # two of four
     assert run_checks({"words_all": ["TBD"]}, _reply("- Book the venue (owner: TBD)"))["words_all"]
     assert not run_checks({"words_all": ["TBD"]}, _reply("- Book the venue (owner: unknown)"))["words_all"]
+
+
+def test_star_has_to_name_the_parts() -> None:
+    """Interview outlines in STAR form, and not a sentence that names the method (U18a's labels)."""
+    star = {"labels_all": ["situation", "task", "action", "result"]}
+    outline = "**STAR draft**\n- **Situation:** month-end close.\n- **Task:** match the payments.\n- *Action:* checked the ledger.\n- Result: fixed on time."
+    assert run_checks(star, _reply(outline))["labels_all"]
+    mention = "Practice answering behavioural questions using the STAR method (Situation, Task, Action, Result)."
+    assert not run_checks(star, _reply(mention))["labels_all"]
+    assert not run_checks(star, _reply("**Situation:** busy.\n**Task:** close the books."))["labels_all"]  # two of four
 
 
 def test_a_table_or_pros_and_cons() -> None:

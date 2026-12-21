@@ -316,6 +316,8 @@ _MARKER = r"(?:[-*+•]\s+|\d+[.)]\s+)?"
 _BOLD_START = re.compile(rf"^{_MARKER}(\*\*|__)(.+?)\1")
 _COLON_LABEL = re.compile(rf"^{_MARKER}([^:.!?]{{1,60}}):")
 _NUMBERED = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\*\*|__)?(?:step\s+)?(\d+)[.):]?(?:\*\*|__)?\s+\S", re.I)
+# A list after "Here are three methods:" holds choices, not the steps of one task (seen on Qwen3.5-9B's replies, U18a).
+_CHOICES = re.compile(r"\b(?:methods|ways|approaches|options|alternatives)\b", re.I)
 
 
 def section_labels(text: str) -> list[str]:
@@ -348,25 +350,37 @@ def _sections(reply: Reply, wanted: list[str]) -> Verdict:
 
 
 def _steps(reply: Reply, wanted: list[int]) -> Verdict:
-    """A numbered list, from 1, with as many steps as the skill asks for."""
+    """A numbered list, from 1, with as many steps as the skill asks for, and not a list of choices."""
     low, high = wanted
-    runs, current = [], 0
-    for line in reply.final.splitlines():
+    lines = reply.final.splitlines()
+    runs, current, start = [], 0, -1
+    for at, line in enumerate(lines):
         number = _NUMBERED.match(line)
         if not number:
             continue
         n = int(number[1])
         if n == 1:
-            runs.append(current)
-            current = 1
+            runs.append((current, start))
+            current, start = 1, at
         elif n == current + 1:
             current = n
-    runs.append(current)
-    return any(low <= run <= high for run in runs)
+    runs.append((current, start))
+
+    def choices(at: int) -> bool:
+        before = [line for line in lines[:at] if line.strip()][-1:]
+        return any(_CHOICES.search(line) for line in before)
+
+    return any(low <= length <= high and not choices(at) for length, at in runs)
 
 
 def _words_all(reply: Reply, wanted: list[str]) -> Verdict:
     return all(re.search(rf"\b{pattern}", reply.final, re.I) for pattern in wanted)
+
+
+def _labels_all(reply: Reply, wanted: list[str]) -> Verdict:
+    """Each pattern names a part of the reply, in any order: STAR outlines, not a mention of STAR."""
+    labels = section_labels(reply.final)
+    return all(any(re.search(rf"\b{pattern}", label, re.I) for label in labels) for pattern in wanted)
 
 
 def _table_or_pros_cons(reply: Reply, wanted: bool) -> Verdict:
@@ -410,6 +424,7 @@ CHECKS: Mapping[str, Check] = {
     "sections": Check("skill", _sections),
     "steps": Check("skill", _steps),
     "words_all": Check("skill", _words_all),
+    "labels_all": Check("skill", _labels_all),
     "table_or_pros_cons": Check("skill", _table_or_pros_cons),
 }
 
