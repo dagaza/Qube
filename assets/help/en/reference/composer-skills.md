@@ -16,6 +16,7 @@ Example: `@[skill:research_synthesis] @[tool:library] Summarize my notes.`
 ## Limits and mixing
 
 - Multiple `@[skill:…]` tokens are allowed; duplicates dedupe to one entry.
+- A skill you add with **@** stays in the message box after you send, so your next messages use it too, until you remove its chip or open another chat.
 - Up to **three** skills apply per turn by default (auto-detected plus forced combined).
 - Combined skill guidance respects a character budget (default **1200** characters).
 - Enable auto-detection in **Settings → AI & Models → Reasoning skills** (**Enable compositional reasoning skills**). Forced `@[skill:…]` tokens still work when that toggle is off, unless a skip condition below applies.

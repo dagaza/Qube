@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.37",
+  "corpus_version": "1.0.38",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -3118,7 +3118,7 @@
       ],
       "doc_id": "faq.instructions_skills_memory",
       "heading": "Instructions, skills, memory and preferences",
-      "answer": "Use **custom instructions** for how every reply should be written, **memory** for facts about you that Qube uses when they're relevant, a **skill** from the **@** list for a way of thinking on one message, and **@ tools** or the **Web** button to choose where an answer comes from."
+      "answer": "Use **custom instructions** for how every reply should be written, **memory** for facts about you that Qube uses when they're relevant, a **skill** from the **@** list for a way of thinking, which stays on your messages until you remove its chip, and **@ tools** or the **Web** button to choose where an answer comes from."
     }
   ],
   "actions": []

@@ -679,5 +679,11 @@
     "question": "Should I put my preferences in memory or in custom instructions?",
     "expected_doc_ids": ["faq.instructions_skills_memory", "features.custom_instructions"],
     "must_mention": ["Memory", "Custom instructions"]
+  },
+  {
+    "category": "faq",
+    "question": "Does a skill I pick with @ stay on my next message?",
+    "expected_doc_ids": ["reference.composer_skills", "faq.instructions_skills_memory"],
+    "must_mention": ["skill"]
   }
 ]

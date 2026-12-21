@@ -135,7 +135,7 @@ from core.composer_draft import (
     composer_prompt_required_request,
     deep_research_unavailable_request,
     deep_research_pro_downgrade_request,
-    draft_after_send_preserving_sticky_file,
+    draft_after_send,
     draft_from_text,
     merge_drafts,
     remove_routing_at,
@@ -4195,15 +4195,12 @@ class ConversationsView(QWidget):
         self._refresh_composer_chip_strip()
 
     def _reset_composer_after_send(self) -> None:
-        """Clear message body after send; keep file attachment chip for follow-up turns."""
+        """Clear the message body after send; keep the skill chips, and the file chip while the setting keeps it (U19)."""
         from core.app_settings import get_composer_keep_document_attached_for_chat
 
-        if get_composer_keep_document_attached_for_chat():
-            self._composer_draft = draft_after_send_preserving_sticky_file(
-                self._composer_draft
-            )
-        else:
-            self._composer_draft = ComposerDraft()
+        self._composer_draft = draft_after_send(
+            self._composer_draft, keep_file=get_composer_keep_document_attached_for_chat()
+        )
         if hasattr(self, "text_input"):
             self.text_input.blockSignals(True)
             self.text_input.clear()

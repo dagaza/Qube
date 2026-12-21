@@ -157,11 +157,14 @@ def add_skill(draft: ComposerDraft, mention: ComposerSkillMention) -> tuple[Comp
     return ComposerDraft(body=draft.body, routing=list(draft.routing), skills=skills), True
 
 
-def draft_after_send_preserving_sticky_file(draft: ComposerDraft) -> ComposerDraft:
-    """Post-send composer state: clear body and skills; keep a single file routing chip."""
-    file_routing = [att for att in draft.routing if att.kind == "file"]
-    sticky_file = file_routing[:1]
-    return ComposerDraft(body="", routing=sticky_file, skills=[])
+def draft_after_send(draft: ComposerDraft, *, keep_file: bool) -> ComposerDraft:
+    """Post-send composer state (U19; UD13d, UD88): clear the body and tool chips; keep the skill chips, and one file
+    chip when ``keep_file`` ("Keep attached library document for this chat").
+
+    Each message still carries its own skill tokens, and nothing is stored per chat: opening a chat clears the draft.
+    """
+    sticky_file = [att for att in draft.routing if att.kind == "file"][:1] if keep_file else []
+    return ComposerDraft(body="", routing=sticky_file, skills=list(draft.skills))
 
 
 def remove_routing_at(draft: ComposerDraft, index: int) -> ComposerDraft:
