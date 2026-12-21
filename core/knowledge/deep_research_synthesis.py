@@ -25,6 +25,12 @@ DEEP_RESEARCH_INSTRUCTIONS_SCOPE = (
 # U6 (UD57 for deep research): a job keeps the user's instructions only while the findings still get this many tokens,
 # or their whole limit when that is smaller. With less, the job goes without them, never with them cut.
 INSTRUCTIONS_MIN_FINDINGS_TOKENS = 512
+# S68 (D159): when the window can't hold the prompt with the findings' whole limit, the lowest-ranked sources are left
+# out until it holds the prompt with this many tokens for the findings, or their whole limit when that is smaller;
+# the findings' limit is then the room left. The sources come before the user's instructions.
+FINDINGS_FLOOR_TOKENS = 512
+# S68 (D159): not even one source fits the window with the findings' floor, so no call is made.
+STATUS_WINDOW_TOO_SMALL = "window_too_small"
 
 
 @dataclass(frozen=True)
@@ -37,15 +43,26 @@ class DeepResearchSynthesisResult:
     status: str = "not_run"
     # U6: "window" when the user's instructions were left out because the window can't hold them.
     instructions_skipped_reason: str = ""
+    # S68 (D159): the sources the prompt would hold whole, how many of them were left out to fit the model's window,
+    # and that window (0 when nothing was left out and the call was made).
+    sources_found: int = 0
+    sources_left_out: int = 0
+    window_tokens: int = 0
 
 
 _ASK_AGAIN = "The sources found are listed below; ask again to retry."
 
 
-def synthesis_note(status: str) -> str:
-    """The report's one line when the findings are missing or cut off (S62, D148; V231)."""
+def synthesis_note(status: str, *, window_tokens: int = 0) -> str:
+    """The report's one line when the findings are missing or cut off (S62, D148; V231), or when the window is too
+    small for any source (S68, D159)."""
     quiet_min = int(round(hpw.QUIET_PHASE_S / 60))
     stall_min = int(round(hpw.STALL_AFTER_WRITING_S / 60))
+    if status == STATUS_WINDOW_TOO_SMALL:
+        return (
+            f"_No findings: the model's context window ({int(window_tokens):,} tokens) is too small for these sources. "
+            "Raise Context limit in Settings → AI & Models._"
+        )
     if status == hpw.STATUS_CUT_OFF:
         return (
             f"_The findings stop here: the model wrote nothing new for {stall_min} minutes. "
@@ -62,6 +79,17 @@ def synthesis_note(status: str) -> str:
     if not reason:
         return ""
     return f"_No findings: {reason}. {_ASK_AGAIN}_"
+
+
+def sources_left_out_note(left_out: int, found: int, window_tokens: int) -> str:
+    """The report's line under findings written from fewer sources than were found (S68, D159)."""
+    if left_out <= 0:
+        return ""
+    verb = "was" if left_out == 1 else "were"
+    return (
+        f"_{left_out} of {found} sources {verb} left out to fit the model's context window "
+        f"({int(window_tokens):,} tokens)._"
+    )
 
 
 def build_numbered_retrieval_context(
@@ -175,10 +203,62 @@ def instructions_fit_synthesis(
     ctx = int(n_ctx or 0)
     if ctx <= 0:
         return True
-    count = count_tokens or estimate_tokens
-    prompt_tokens = int(count(system)) + int(count(user)) + 2 * PER_MESSAGE_TEMPLATE_TOKENS
     needed = min(max(0, int(max_tokens)), INSTRUCTIONS_MIN_FINDINGS_TOKENS)
-    return ctx - prompt_tokens - PROMPT_MARGIN_WHEN_KNOWN >= needed
+    return _room(ctx, system, user, count_tokens or estimate_tokens) >= needed
+
+
+def _room(n_ctx: int, system: str, user: str, count: Callable[[str], int]) -> int:
+    """Tokens the window leaves the findings: less the prompt, the template's tokens and the engine's margin."""
+    prompt_tokens = int(count(system)) + int(count(user)) + 2 * PER_MESSAGE_TEMPLATE_TOKENS
+    return int(n_ctx) - prompt_tokens - PROMPT_MARGIN_WHEN_KNOWN
+
+
+@dataclass(frozen=True)
+class SourcesFit:
+    sent: int  # sources in the prompt; 0 when not even one fits
+    found: int  # sources the prompt would hold whole (the character budget can leave the last ones out)
+    user: str
+    max_tokens: int
+
+
+def fit_sources_to_window(
+    *,
+    query: str,
+    bundle: EvidenceBundle,
+    ui_sources: list[dict],
+    char_budget: int,
+    system: str,
+    n_ctx: int | None,
+    max_tokens: int,
+    count_tokens: Callable[[str], int] | None = None,
+) -> SourcesFit:
+    """The synthesis prompt's sources, fitted to the window (S68, D159).
+
+    When the window holds the prompt with the findings' whole limit, or is unknown, every source goes and nothing
+    changes. Otherwise the lowest-ranked sources (the last ones) are left out until the window holds the prompt with
+    ``FINDINGS_FLOOR_TOKENS`` for the findings (their whole limit when smaller), and the findings' limit becomes the
+    room left. Counted with ``count_tokens``, the synthesis model's tokenizer, else ``estimate_tokens`` (U3e).
+    """
+
+    def user_for(sources: list[dict]) -> str:
+        context = build_numbered_retrieval_context(sources, char_budget=char_budget)
+        return build_deep_research_user_prompt(query=query, retrieval_context=context, bundle=bundle)
+
+    context = build_numbered_retrieval_context(ui_sources, char_budget=char_budget)
+    full_user = build_deep_research_user_prompt(query=query, retrieval_context=context, bundle=bundle)
+    found = sum(1 for s in ui_sources if isinstance(s, dict) and f"--- [{s.get('id')}]:" in context)
+    ctx = int(n_ctx or 0)
+    count = count_tokens or estimate_tokens
+    if ctx <= 0 or _room(ctx, system, full_user, count) >= max_tokens:
+        return SourcesFit(sent=found, found=found, user=full_user, max_tokens=max_tokens)
+    floor = min(max(0, int(max_tokens)), FINDINGS_FLOOR_TOKENS)
+    dicts = [s for s in ui_sources if isinstance(s, dict)]
+    for k in range(found, 0, -1):
+        user = full_user if k == found else user_for(dicts[:k])
+        room = _room(ctx, system, user, count)
+        if room >= floor:
+            return SourcesFit(sent=k, found=found, user=user, max_tokens=min(max_tokens, room))
+    return SourcesFit(sent=0, found=found, user="", max_tokens=0)
 
 
 def synthesize_deep_research_findings(
@@ -193,8 +273,10 @@ def synthesize_deep_research_findings(
 ) -> DeepResearchSynthesisResult:
     """Return cited findings markdown and cited-only UI sources.
 
-    ``user_instructions``: the job's block (U6), left out when ``n_ctx`` can't hold it with the findings' minimum,
-    counted with ``count_tokens`` (``instructions_fit_synthesis``).
+    ``n_ctx``: the synthesis model's window. The sources are fitted to it first (``fit_sources_to_window``, S68,
+    D159); when not even one fits, no call is made. ``user_instructions``: the job's block (U6), then left out when
+    the window can't hold it with the findings' minimum (``instructions_fit_synthesis``). Both counted with
+    ``count_tokens``. ``generate_fn`` gets ``max_tokens`` only when the window lowers the findings' limit.
     """
     if bundle is None or not bundle.sources:
         return DeepResearchSynthesisResult("", [], synthesized=False)
@@ -211,31 +293,63 @@ def synthesize_deep_research_findings(
     if not retrieval_context.strip() or generate_fn is None:
         return DeepResearchSynthesisResult("", ui_sources, synthesized=False)
 
-    user = build_deep_research_user_prompt(
-        query=query,
-        retrieval_context=retrieval_context,
-        bundle=bundle,
-    )
-    system = build_deep_research_system_prompt(
+    # The prompt with no profile; the sources are fitted to the window with it, before the user's instructions.
+    plain_system = build_deep_research_system_prompt(
         coverage=bundle.coverage,
         has_conflicts=bool(bundle.conflicts),
-        user_instructions=user_instructions,
     )
-    skipped = ""
-    if user_instructions and not instructions_fit_synthesis(
+    limit = profile_spec.synthesis_max_tokens
+    fit = fit_sources_to_window(
+        query=query,
+        bundle=bundle,
+        ui_sources=ui_sources,
+        char_budget=profile_spec.context_char_budget,
+        system=plain_system,
         n_ctx=n_ctx,
-        system=system,
-        user=user,
-        max_tokens=profile_spec.synthesis_max_tokens,
+        max_tokens=limit,
         count_tokens=count_tokens,
-    ):
-        # The prompt is then exactly the one with no profile.
-        system = build_deep_research_system_prompt(
+    )
+    left_out = fit.found - fit.sent
+    window = int(n_ctx or 0) if left_out else 0
+    if fit.sent == 0:
+        return DeepResearchSynthesisResult(
+            "",
+            ui_sources,
+            synthesized=False,
+            status=STATUS_WINDOW_TOO_SMALL,
+            instructions_skipped_reason="window" if user_instructions else "",
+            sources_found=fit.found,
+            sources_left_out=left_out,
+            window_tokens=int(n_ctx or 0),
+        )
+    user, max_tokens = fit.user, fit.max_tokens
+    system = plain_system
+    skipped = ""
+    if user_instructions:
+        with_instructions = build_deep_research_system_prompt(
             coverage=bundle.coverage,
             has_conflicts=bool(bundle.conflicts),
+            user_instructions=user_instructions,
         )
-        skipped = "window"
-    raw = generate_fn(system=system, user=user)
+        if instructions_fit_synthesis(
+            n_ctx=n_ctx,
+            system=with_instructions,
+            user=user,
+            max_tokens=limit,
+            count_tokens=count_tokens,
+        ):
+            system = with_instructions
+            if n_ctx:
+                room = _room(int(n_ctx), system, user, count_tokens or estimate_tokens)
+                max_tokens = min(max_tokens, room)
+        else:
+            # The prompt is then exactly the one with no profile.
+            skipped = "window"
+    if max_tokens < limit:
+        raw = generate_fn(system=system, user=user, max_tokens=max_tokens)
+    else:
+        raw = generate_fn(system=system, user=user)
+    sent_sources = [s for s in ui_sources if isinstance(s, dict)][: fit.sent] if left_out else ui_sources
     # ``generate_fn`` returns the text, or a ``HelperCallResult`` saying how the call ended (S62).
     if isinstance(raw, hpw.HelperCallResult):
         findings, status = str(raw.text or "").strip(), raw.status
@@ -252,9 +366,16 @@ def synthesize_deep_research_findings(
         )
 
     findings = _strip_redundant_findings_heading(findings)
-    findings, cited_sources = renumber_citations_by_appearance(findings, ui_sources)
+    findings, cited_sources = renumber_citations_by_appearance(findings, sent_sources)
     return DeepResearchSynthesisResult(
-        findings, cited_sources, synthesized=True, status=status, instructions_skipped_reason=skipped
+        findings,
+        cited_sources,
+        synthesized=True,
+        status=status,
+        instructions_skipped_reason=skipped,
+        sources_found=fit.found,
+        sources_left_out=left_out,
+        window_tokens=window,
     )
 
 
@@ -278,9 +399,12 @@ def compose_deep_research_report(
             lines.append(f"{idx}. {sq}")
         lines.append("")
 
-    note = synthesis_note(synthesis.status)
+    note = synthesis_note(synthesis.status, window_tokens=synthesis.window_tokens)
     if synthesis.findings_markdown.strip():
         lines.extend(["## Findings", "", synthesis.findings_markdown.strip(), ""])
+        left_out = sources_left_out_note(synthesis.sources_left_out, synthesis.sources_found, synthesis.window_tokens)
+        if left_out:
+            lines.extend([left_out, ""])
         if note:
             lines.extend([note, ""])
     elif bundle is not None and bundle.sources and note:

@@ -323,7 +323,8 @@ class DeepResearchWorker(QThread):
             max_tokens = profile_spec.synthesis_max_tokens
             on_progress = self._synthesis_progress_cb(request_id)
 
-            def generate_fn(system: str, user: str) -> HelperCallResult:
+            def generate_fn(system: str, user: str, max_tokens: int = max_tokens) -> HelperCallResult:
+                # S68 (D159): a smaller ``max_tokens`` when the window can't hold the findings' whole limit.
                 res = self._synthesis_generate(
                     system=system,
                     user=user,
@@ -344,8 +345,9 @@ class DeepResearchWorker(QThread):
             profile=profile_spec,
             # U6 (UD18): language and tone of the findings only; left out when the window can't hold it (UD57).
             user_instructions=instructions.block,
-            n_ctx=self._synthesis_n_ctx() if instructions.block else None,
-            count_tokens=self._synthesis_token_counter() if instructions.block else None,
+            # S68 (D159): the sources are fitted to the synthesis model's window, with or without instructions.
+            n_ctx=self._synthesis_n_ctx(),
+            count_tokens=self._synthesis_token_counter(),
         )
         if synthesis.instructions_skipped_reason:
             instructions = instructions.left_out(synthesis.instructions_skipped_reason)
