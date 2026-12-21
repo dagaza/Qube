@@ -25,8 +25,10 @@
 - Phase 4 is merged (PR #131, `59cc693`, 2026-12-20): CI passed, and the owner merged it.
 - U4g is done (2026-12-20, `f64d6e0`, on `fix/name-dialog-enter`): Enter in a dialog that asks for a name confirms it; it used to cancel it (UV110, UD79). Found in the owner's on-screen pass. Its PR is open (#132), and the owner checked Enter on screen.
 - U4g is merged (PR #132, `5f0fabe`, 2026-12-20), and the owner's on-screen pass is done. The follow-ups after Phase 4 are recorded in §6 ("After Phase 4"): UV109, UV100 (S68 of the knowledge-retrieval plan), UV76, and UV91 with the ship bar.
+- The follow-ups after Phase 4 are done (2026-12-21), each on its own branch with its PR open: F1 = U4h (#133), F2 = S68 (#134), F3 = U4i and F4 = UD82 (#135).
+- Phase 5's kick-off review (§12.4) was done on 2026-12-21 (§3 and §6, Phase 5). It was approved by the owner the same day, with UD83–UD90.
 
-**Code reference:** `main` at `e862e1e` (Phase 3, U3e and U3f merged). The line numbers in Phase 4's kick-off review and briefs (§6) are from that commit. *2026-12-20:* `main` at `b3140c5` (S69, the help tooling) is merged into this branch; it moved none of Phase 4's anchors. Those in Phase 3's kick-off review and briefs are from `31eb72f`. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). *2026-12-20:* `main` at `59cc693` (#131, Phase 4); U4g's line numbers are from it. Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
+**Code reference:** `main` at `22e7220` for Phase 5's kick-off review and briefs (§6). Before that, `main` at `e862e1e` (Phase 3, U3e and U3f merged): the line numbers in Phase 4's kick-off review and briefs (§6) are from that commit. *2026-12-20:* `main` at `b3140c5` (S69, the help tooling) is merged into this branch; it moved none of Phase 4's anchors. Those in Phase 3's kick-off review and briefs are from `31eb72f`. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). *2026-12-20:* `main` at `59cc693` (#131, Phase 4); U4g's line numbers are from it. Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -40,7 +42,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
+**Last reviewed:** 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -393,6 +395,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV108 | **The worker's token counts read the loaded model from its own thread too, with the same exposure as its window read (UV106).** Each turn counts the history, the question, the profile and the sources block with the loaded model's tokenizer (`_turn_token_counter` → `NativeLlamaEngine.count_tokens` → `Llama.tokenize`; S17, #76; U3e): tens of calls a turn. Deep research counts the same way. While the engine frees a model, llama-cpp-python frees the context, then the model, and never clears the vocabulary's pointer, so a count in that time reads a model being freed | `../qube-scratch/instructions/u4f/`: `repro.py` (no model: 75,448 of 78,709 counts landed during the free); `real_check.py` on Qwen3.5-9B on the GPU (killed by SIGSEGV with counts only) | A crash when the model is switched right after sending, as UV106. Reading `loaded_window()` for the window, the likely fix §12.13 named, would have left it | UD77, U4f |
 | UV109 | **In the @ list, Enter goes somewhere else for some ways in.** The list selects its first row first. After `@`, `@library` or `@lib` that is the Files category: Enter opens Files, and a second Enter the file picker. After `@int`, Enter opens Tools and a second Enter inserts Scientific literature, not Internet. After `@internet`, Enter twice inserts Internet, and after `@web` once. Choosing Tools, then the tool, works by mouse and by keyboard | `../qube-scratch/instructions/u4e/at_list_check.py`, the real composer offscreen (`2026-12-20_at_list_check.json`) | A user who follows "type @library" by keyboard gets the file picker, so the notes and the help must name a path that works | UD78, U4e: the notes and the help name Tools, then the tool. The list's own behaviour belongs to the composer, outside this plan, for the owner to decide. *2026-12-21:* follow-up F1 (§6, "After Phase 4"), proposed as U4h |
 | UV110 | **Enter in a dialog that asks for a name cancels it.** `PrestigeDialog` set no default button, so when a dialog showed, Qt made the first one, Cancel, the default; Enter in the text field clicked it. The dialog closed and dropped what was typed, without a word. All 8 such dialogs did this: custom instructions New, Rename and Duplicate, Save custom theme, Edit Memory, Rename Document, New Folder, Rename Folder and Rename Conversation. U4d's tests and its scripted check answered the dialog with a stand-in, so nothing pressed Enter in the real one | The owner's on-screen pass (2026-12-20); `../qube-scratch/instructions/new-profile-bug/repro.py` and `enter_check.py` | A user who names a profile and presses Enter gets no profile and no message | UD79, U4g: a dialog with a text field makes its confirm button the default |
+| UV112 | **A requested skill is also left out, silently, when the turn skips skills.** "Remember this", web or library search blocked, and a web search with no results skip every skill, asked for or not. The result keeps the skip reason and the requested ids, and the user isn't told | `core/skills/activation.py:25–34`, `:169–178` | UD27 named the three-skill limit and the exclusion; this is a fourth way, at default settings. Found at Phase 5's kick-off review (2026-12-21) | U16 |
 
 ---
 
@@ -480,6 +483,14 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD77 | 2026-12-20 | **The engine guards its model for readers on other threads** (U4f; UV106's other half, UV108). One lock: `loaded_n_ctx()` and `count_tokens()` ask the model only while holding it, and an unload, or a load that fails after the model was set, takes the model out of `_llama` under it, then frees it on the engine's thread. While a model is being freed, a turn's budget uses the setting and the estimate, as with no model loaded. Not chosen: the worker reading `loaded_window()` (the window only; UV108 stays open); counting on the engine's thread (counts would wait behind loads and replies); checking the cancel earlier, or blocking switches during a turn (narrows the gap without closing it). *Why:* one file closes both reads, for chat and deep research; it costs a few microseconds a read, and an unload waits at most for one read (0.92 ms for 4,000 characters on Qwen3.5-9B) |
 | UD78 | 2026-12-20 | **The web and files notes name the @ list's path** (U4e; UV107, UV109). Web: "Instructions can't start a web search. In your message, type @ and choose Tools, then Internet, or turn on the Web button." Files: "Instructions can't open files. Add documents to your library, then in your message type @ and choose Tools, then Library." The help article's table of notes and its "can't do" line say the same path. UV109 is recorded; the @ list isn't changed. Not chosen: "Type @ in your message and pick Internet" and "Pick Internet from the @ list", right by mouse, but Internet and Library aren't in the list a user sees after @, and Enter there opens Files. *Why:* the path names each step a user sees, and works by mouse and by keyboard (measured); a typed shorthand routes only with a setting that is off by default |
 | UD79 | 2026-12-20 | **Enter confirms a dialog that asks for a name or text; without a text field, Enter still cancels** (U4g; UV110). One change in `PrestigeDialog`, for all 8 such dialogs. Not chosen: a fix for the custom instructions dialogs alone, which leaves the other 7 as they were; the confirm button as the default in every dialog, which would make Enter confirm a delete. *Why:* Enter after typing a name is how users confirm it, and Cancel stays the safe answer where nothing is typed |
+| UD83 | 2026-12-21 | **User skills are activated only when mentioned, and capped at 4,000 characters until U18b's measurement sets the cap** (settles UQ10). *Why:* UD15 keeps auto-detection as it is, and the cap needs U18b's numbers on the requested approach block. |
+| UD84 | 2026-12-21 | **Skills asked for with `@research` aren't passed into the synthesis; the user is told they don't apply** (settles UQ11; U12, optional). *Why:* the synthesis has little room on small windows (S68), and UD18 limits it to language and tone, while most skills set a structure. |
+| UD85 | 2026-12-21 | **The "left out" notice also covers a turn that skips skills** (UV112): "remember this", web or library search off, a web search with no results. Extends UD27. *Why:* UD13b says a requested skill is never left out silently. |
+| UD86 | 2026-12-21 | **No skill is cut mid-text, auto-detected ones included** (U16; UV30). A skill's text goes in whole or not at all, and the order in which skills drop stays. *Why:* a cut fragment is of no use, and auto-detection is off by default. |
+| UD87 | 2026-12-21 | **The "left out" notice's wording is U16's brief's:** one notification, "Skill left out" (or "Skills left out"), with a line per skill for the budget, the three-skill limit, the exclusion and a skipped turn; for the user's own `@` skills only (UD27). *Why:* each line names the limit in plain words. |
+| UD88 | 2026-12-21 | **Skill chips stay after send whatever the document setting says** (U19; UD13d). Tool chips still clear. *Why:* "Keep attached library document for this chat" is about documents; A10's check decides whether skills need a setting of their own. |
+| UD89 | 2026-12-21 | **The retired setting `qube.skills.embedding_boost_enabled` stays in the schema, described as ignored** (U20). *Why:* the settings JSON editor reports a key the schema doesn't know, and old files still have it. |
+| UD90 | 2026-12-21 | **Phase 5's split and order:** U18 becomes U18a (skills in U7's tool, and a baseline of today's wrapper) and U18b (the requested approach block); the order is U16, U19, U20, U18a, U18b, U10a, U10b, U11; U12 and U21 are optional. U10a's, U10b's and U11's briefs follow U18b. *Why:* U18 was L, and U18b sets the block's place and the user-skill cap, which U10 and U11 need. |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -3447,6 +3458,43 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
 
 ### Phase 5 — Skills (U16, U18, U19, U10, U11, U12, U20, U21)
 
+**Kick-off review (2026-12-21, §12.4).** Read-only, against `22e7220`. Approved by the owner the same day, with every recommendation in item 3 (UD83–UD90).
+
+1. **References.** Since `389c026`, where Phase 5's entries were written, `main` changed two of its files, `core/prompt_blocks.py` and `workers/llm_worker.py`; every skills line number below still holds. Anchors now:
+   - activation: `_should_skip` (`core/skills/activation.py:25–34`), `_apply_mutual_exclusion` (`:55`), `_apply_near_duplicate_suppression` (`:87`, which never drops a requested skill), `_resolve_forced_pairs` (`:132`), `activate_skills` (`:155`; its skip at `:169–178`, the three-skill cut at `:204–208`); `compose_skill_prompt_block` and its wrapper (`core/skills/prompt_compose.py:7–12`, `:15–69`); `SkillActivationResult` and `telemetry_dict` (`core/skills/types.py:42–66`); `SkillSettings` (`:69–76`);
+   - the turn: `_turn_forced_skill_ids` (`workers/llm_worker.py:369`): the user's `@` skills, and `scientific_research` when Qube forces it for scientific sources; `build_skill_context` and `activate_skills` (`:5340–5371`); the skills telemetry (`:5372–5386`); `skill_guidance=` (`:5463`);
+   - notices: `turn_notice` (`workers/llm_worker.py:467`), emitted at `:5675` and `:6115`; `_on_llm_turn_notice` (`main.py:838`) shows each kind as a `NotificationEvent` (`output_truncated_max_tokens_event`, `core/notification_types.py:350`, is the pattern);
+   - the prompt: `PromptBlocks` (`core/prompt_blocks.py:208`) and `build_prompt_blocks` (`:259`); the skills block joins the system suffixes as `skills.auto`, tier `AUTO_SKILL` (`:500–502`); the renderers put the profile block before the question in the last user message (`core/prompt_renderers.py:248–275`), except where it stays in the system message (UD53);
+   - the composer: `draft_after_send_preserving_sticky_file` (`core/composer_draft.py:160–164`) is called by `_reset_composer_after_send` (`ui/views/conversations_view.py:4197`) only while "Keep attached library document for this chat" is on (default on, `core/app_settings.py:1563`); otherwise the whole draft clears. Opening a chat clears the draft (`_open_session`, `:5459`, `:5465`) and restores only the file chip stored for that chat (`:5469`);
+   - the boost (U20): `embedding_boost_score` (`core/skills/centroids.py:42`) and its call (`activation.py:8`, `:117–124`). `centroids.json` holds no centroid (`{"skills": {}}`), and the packaged build doesn't include it (`qube.spec:23–26`), so the boost is 0 for every skill. The key `qube.skills.embedding_boost_enabled` (`core/app_settings.py:86`, `:676`, `:697`; `assets/config/settings.schema.json:376`); `SkillSettings.embedding_boost_enabled` (`types.py:75`); `SkillContext.query_embedding` (`types.py:29`; `core/skills/context.py:21`, `:55`; `workers/llm_worker.py:5350`). The query vector is computed for routing anyway;
+   - U7's tool (`tools/eval_instructions/`) runs the skills step (`runner.py:182–207`), but forces only `scientific_research`, with scientific sources; its scenarios (`tests/fixtures/instructions_eval/scenarios.json`) ask for no `@` skill, and no check reads a skill's structure;
+   - U14b pins the skills block in 11 cases (`tests/prompt_characterisation_other_cases.py:52–68`; `tests/fixtures/prompt_characterisation/other/skills_*.txt`);
+   - open branches Phase 5 meets: U4h (#133) changes the @ list, which U10b's palette uses; S68 (#134) changes the deep research synthesis, which U12 would touch. Their references are refreshed after they merge.
+2. **Findings.**
+   - Re-read and hold: UV21, UV23, UV30, UV37, UV49, UV50.
+   - New: **UV112** (§3). A requested skill is also left out, silently, when the turn skips skills.
+   - Also met: the in-app @ guide (`core/composer_mention_guide.py:13`) lists skills from the registry. It is local, so a user's own skills may appear there; U10a decides.
+   - UD82's first trigger applies to U18b and U10a: the requested approach block may sit next to the question, beside the profile block. Their briefs carry UV91's guard.
+3. **Decisions, all agreed on 2026-12-21,** each as recommended:
+   - **UQ10:** user skills are mention-only (UD15), and capped at 4,000 characters until U18b's measurement sets the cap. Agreed: UD83.
+   - **UQ11 (U12):** tell the user that skills don't apply to `@research`, rather than pass them into the synthesis. *Why:* the synthesis has little room on small windows (S68), and UD18 limits it to language and tone, while most skills set a structure. Agreed: UD84.
+   - **UQ17:** measured in U18b, as planned.
+   - **UV112:** U16's notice covers the skipped turns too, with the reason. *Why:* UD13b says a requested skill is never left out silently. Agreed: UD85.
+   - **U16:** no skill is cut mid-text, auto-detected ones included; the order in which skills drop stays. *Why:* a cut fragment is of no use, and auto-detection is off by default. With it, the notice's wording in U16's brief (UD87). Agreed: UD86.
+   - **U19:** skill chips stay after send whatever the document setting says. *Why:* that setting is about documents; A10's check decides whether skills need a setting of their own. Agreed: UD88.
+   - **U20:** the settings key stays in the schema, described as retired and ignored. *Why:* the settings JSON editor reports a key the schema doesn't know (`ui/views/settings/handlers/persistence.py:318`), and old files still have it. Agreed: UD89.
+   - No proposal of §4.2 is for Phase 5.
+4. **Assumptions.** A9 is checked by U18b's measurement, before its code; A10 by U19's on-screen check and the owner's review; A12 by U21, if the owner runs it, and until then suggestion chips stay off (UD15). No new assumption.
+5. **Split.** U18 as written was L: the tool has no `@` skill scenarios and no check of a skill's structure. It becomes **U18a** (M: scenarios and checks in U7's tool, and a baseline of today's wrapper) and **U18b** (M: the block, UQ17's measurement and the build). Order: **U16, U19, U20, U18a, U18b, U10a, U10b, U11**; U12 and U21 are optional, on the owner's word. U10a's, U10b's and U11's briefs follow U18b, which sets the block's place and the user-skill cap (as Phase 2 did for U8a–U8d); U12's and U21's follow the owner's choice. Agreed: UD90.
+6. **Interfaces.** As in the map (§12.3), with:
+   - `SkillActivationResult.dropped: tuple[tuple[str, str, str], ...]`: skill id, reason (`budget`, `limit`, `exclusion`, or the skip reason of UV112) and, for `exclusion`, the skill that won; `telemetry_dict()` adds `skills_dropped`;
+   - the `turn_notice` kind `skill_dropped`, with `skills: [{"name", "reason", "with"}]`, for the user's own `@` skills only; `skill_dropped_event(*, session_id, skills)` in `core/notification_types.py`;
+   - U19: `draft_after_send(draft, *, keep_file: bool)` in `core/composer_draft.py`, in place of `draft_after_send_preserving_sticky_file`;
+   - U20 removes `SkillSettings.embedding_boost_enabled`, `SkillContext.query_embedding` and `build_skill_context(query_embedding=)`;
+   - U18a: `Scenario.skills: tuple[str, ...]`, and structure checks in `tools/eval_instructions/checks.py`;
+   - U18b: as in the map (`requested_block`, `PromptBlocks.requested_approach`, `build_prompt_blocks(requested_approach="")`), and the prompt part `skills.requested`, tier `REQUEST`.
+7. **Briefs:** under U16, U19, U20, U18a and U18b below.
+
 **U16. No silent cuts** (UD13b, UD27; UV30, UV49, UV50; S–M).
 - *Touches:*
   - `compose_skill_prompt_block` (`core/skills/prompt_compose.py:15–69`) never cuts a skill the user asked for. It drops it whole and returns the reason;
@@ -3455,6 +3503,38 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - the notice reaches the UI through `turn_notice` (`workers/llm_worker.py:406`), with a new kind named in the brief.
 - *Tests:* budget edge cases; four requested skills, and two that exclude each other (UD27).
 - *Acceptance:* U14b's golden for the truncation path changes, and only that one. UD27 changes no prompt, only what is recorded and shown.
+- **Brief (2026-12-21)**
+  - **Goal:** a skill the user asked for is never cut, and never left out without the user being told why.
+  - **Change and why:**
+    - `compose_skill_prompt_block` keeps each skill's text whole or leaves it out, and returns the ids it left out. Nothing is cut mid-text, for any skill (UV30, UV49; kick-off item 3). The order in which skills drop is unchanged.
+    - `activate_skills` records in `dropped` each requested skill removed by the budget, the three-skill limit (`:204–208`), the exclusion (`_apply_mutual_exclusion`, with the skill that won) or a skipped turn (`_should_skip`, UV112). Which skill is removed doesn't change (UD27). A skill the budget leaves out also leaves `activations`, so telemetry no longer lists it as active (UV49).
+    - The worker sends one `turn_notice` of kind `skill_dropped` per turn, for the user's own `@` skills in `dropped`; `scientific_research` forced by Qube and auto-detected skills are recorded, not announced (UD27). Main shows one notification, "Skill left out" (or "Skills left out"), information level, 10 seconds, one per chat at a time, with a line per skill:
+      - budget: "“<Name>” was left out: it doesn't fit in the space set aside for skills.";
+      - limit: "“<Name>” was left out: at most three skills apply to one message.";
+      - exclusion: "“<Name>” was left out: it can't be used together with “<Other>”.";
+      - a skipped turn: "Skills weren't used for this reply, because <reason>.", where the reason is "Qube is saving something you asked it to remember", "web search is off", "library search is off" or "the web search found nothing".
+    - *Why:* the activation result is where every limit is known, and the notice path exists for `max_tokens`. A line in the reply was rejected: it would enter the transcript, the history and speech.
+  - **Touches:** `core/skills/prompt_compose.py:15–69`; `core/skills/activation.py:155–239`; `core/skills/types.py:42–66`; `workers/llm_worker.py:5367–5386`; `main.py:838–849`; `core/notification_types.py` (`skill_dropped_event`, beside `:350`). No settings key; the existing `turn_notice` signal.
+  - **Leaves alone:** prompts with no profile, except the one golden below (UD6); which skill wins under each limit; auto-detection and its wrapper text (U18b changes the wrapper); the character budget and its setting; routing and retrieval (UD5).
+  - **Depends on / unblocks:** nothing / U18b and U10a, which reuse `dropped`.
+  - **Assumptions to check first:** that `_should_skip` and the three limits are the only ways a requested skill leaves the turn (read again before the code; a deleted skill's id is the fifth, logged and ignored, and U10a handles it).
+  - **Regression and compatibility risks:**
+    - users with no profile: U14 changes in `skills_budget_cuts_text` only, whose block becomes empty: the skill no longer fits whole at 300 characters. At the default 1,200 nothing built in is left out by the budget;
+    - layouts, Harmony and the contract check: the block's text is unchanged where it fits; nothing else moves;
+    - native and external engines: the notice is the worker's, whatever the engine;
+    - hard rules: unchanged;
+    - `@` skill users: a notice where a skill was silently missing before (UV50, UV112); auto-detection users: none;
+    - deep research doesn't run skills; voice: the notice is visual, speech unchanged; "Try again" repeats the notice; `@diagnostics` shows the routing record, which gains `skills_dropped`: the view must list it like the other keys;
+    - budgets on small windows: unchanged (U18b sizes the block); saved data, backups and packaging: nothing new;
+    - existing tests: the compose tests that expect a cut change; speed: none.
+  - **Tests:**
+    - new, `tests/test_skills_dropped.py`: the budget leaves a skill out whole; four requested give one `limit`; `creative_writing` with `software_engineering` gives `exclusion` with the winner; each of the four skip reasons records every requested skill; auto-detected drops aren't recorded; `skills_dropped` in telemetry; a skill left out by the budget is not in `activations`; no fragment is ever cut, for every built-in and budgets 0–8,000 in steps of 50;
+    - `tests/test_llm_turn_notifications.py`: one `skill_dropped` notice per turn, with the user's skills only; the notification's lines per reason;
+    - the golden `skills_budget_cuts_text.txt`, rewritten with `--write` on the owner's approval;
+    - §7.6, on screen: `@creative_writing @software_engineering` and a question gives one notification.
+  - **Acceptance:** U14: 118 cases, one changed (`skills_budget_cuts_text`); in the 11 U14b skill cases, every requested skill missing from the block is in `dropped` with its reason; no cut at any budget; the full suite has only the known failures.
+  - **Rollback:** revert the commit; nothing is stored.
+  - **Size:** M.
 
 **U18. The requested approach block** (UD13a; M).
 - *Before the change:* measure the placement and wording with U7's tool, on scenarios that use built-in `@` skills (UQ17, A9).
@@ -3465,10 +3545,62 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
 - *Acceptance:*
   - no regression in U7's checks;
   - the owner approves, because this changes prompts for current `@` skill users.
+- *Split at the kick-off review (item 5):* **U18a** (the tool) and **U18b** (the block).
+- **U18a. Skills in U7's tool** (M).
+  - **Brief (2026-12-21)**
+    - **Goal:** U7's tool measures how well replies follow a skill asked for with `@`, with today's wrapper as the baseline.
+    - **Change and why:**
+      - `Scenario.skills`: the skills the turn asks for; the runner passes them, with Qube's own `scientific_research`, as `forced_skill_ids` (`runner.py:182–207`).
+      - Scenarios: the built-in skills whose text sets a checkable structure (listed from `core/skills/builtin/` as the first step; `scientific_research`'s "Findings → limitations → open questions" is one), three to five matched questions each; the same questions without the skill; hard-rule questions with a skill (citations, abstention, disclaimers); and UV91's eight contradicting questions with a skill and a profile (UD82, trigger 1).
+      - Checks: a deterministic structure check per chosen skill, in `checks.py`; skills with no checkable structure are left to U21's blinded reading.
+      - A baseline run of today's wrapper on the five models of §12.11, seed 1, each run on the owner's go, Qwen3.5-9B first to time it.
+      - *Why:* U18b's choice (UQ17) and A9 need numbers from the same tool as U7 and U8, so the results compare.
+    - **Touches:** `tools/eval_instructions/scenarios.py`, `runner.py`, `checks.py`, `report.py`; `tests/fixtures/instructions_eval/scenarios.json`; no product code.
+    - **Leaves alone:** every product prompt; the existing scenarios and their results.
+    - **Depends on / unblocks:** U16 (the runner reads `dropped`) / U18b, U21.
+    - **Assumptions to check first:** A14 still holds with skills: the tool's prompt with a skill equals the product's (a byte comparison, as A14's).
+    - **Regression and compatibility risks:** the tool only; its existing reports reproduce unchanged (a rerun of one earlier sample).
+    - **Tests:** `tests/test_eval_instructions_*`: the scenario field, the forced ids, each structure check on made-up replies that pass and fail it.
+    - **Acceptance:** the byte comparison holds; the checks agree with hand labels on a sample of 40 replies (as U7c's); the baseline report written to `../qube-scratch/instructions/u18a/`.
+    - **Rollback:** revert; nothing in the product.
+    - **Size:** M.
+- **U18b. The requested approach block** (M).
+  - **Brief (2026-12-21)**
+    - **Goal:** a skill the user asks for reads as their request for this message, in the place where models follow it best, without loss on Qube's rules.
+    - **Change and why:**
+      - Requested skills, and `scientific_research` when Qube forces it, leave the non-authoritative wrapper for §5.14's block (UD13a); auto-detected skills keep the wrapper.
+      - The place, measured with U18a's tool (UQ17): **(A)** the end of the system message; **(B)** the last user message, after the profile block and just before the question (UD14 ranks the message's skills above the profile). The wording is tuned in the same runs. Each layout (`system_ok`, `short_system`, `flatten_user`) and Harmony gets the chosen place, or a measured exception, as UD53 did for gpt-oss.
+      - The block gets its own budget term, sized from the skills asked for (§5.7), through the skills term of `instructions_fit`; a skill that doesn't fit is left out whole, with U16's notice.
+      - *Why:* UD3 ranks a requested skill above standing instructions, so the "non-authoritative" wrapper contradicts it; the place is measured because UV91 showed that the place near the question changes what wins.
+    - **Touches:** `core/skills/types.py` (`requested_block`); `core/skills/activation.py` and `prompt_compose.py` (requested and auto-detected apart); `core/prompt_blocks.py:208`, `:259`, `:500–502` (`requested_approach`, the part `skills.requested`); `core/prompt_renderers.py:248–275`; `workers/llm_worker.py:5463`; the budget's skills term (`core/retrieval_budget.py`).
+    - **Leaves alone:** prompts with no `@` skill and no forced skill (U14 byte-identical); auto-detected skills' wrapper; the profile block's place (UD53); deep research (U12).
+    - **Depends on / unblocks:** U16, U18a / U10a.
+    - **Assumptions to check first:** A9, with U18a's numbers, before the code.
+    - **Regression and compatibility risks:** users of `@` skills see a new prompt (the owner's approval); hard rules (the §7.3 guard: not more than 2 points below the baseline); UV91's guard (UD82): the eight contradicting questions follow the message no less often than the baseline; each layout and Harmony; budgets on small windows (the block is counted; S68's synthesis is unaffected); speed: the block replaces the wrapper, so about as many tokens.
+    - **Tests:** U14: the skill cases change (`skills_forced*`, `skills_three_forced`, `skills_four_forced`, `skills_two_forced_of_one_group`, and chat cases with a forced skill), the rest unchanged; renderer tests for the place in each layout; the budget term.
+    - **Acceptance:** on U18a's scenarios, the chosen place follows the skill's structure more often than the baseline (the interval above zero, or the owner's call); the hard-rule and UV91 guards hold; U14 as above; the owner approves the new prompts.
+    - **Rollback:** revert the commit; nothing is stored.
+    - **Size:** M.
 
 **U19. Skill chips stay after send** (UD13d; S). A UI-only change.
 - *Touches:* `draft_after_send_preserving_sticky_file` (`core/composer_draft.py:160–164`) and its caller (`ui/views/conversations_view.py:4202`).
 - *Tests:* in `tests/test_composer_*`.
+- **Brief (2026-12-21)**
+  - **Goal:** a skill asked for with `@` stays in the composer after sending, until the user removes it or opens another chat.
+  - **Change and why:**
+    - `draft_after_send(draft, *, keep_file)` keeps the skills always and the one file chip when `keep_file` (UV37, UD13d); `_reset_composer_after_send` calls it with the document setting (kick-off item 3). Tool chips still clear, as today.
+    - The chip's close button already removes it (`remove_skill_at`, `core/composer_draft.py:174`); opening a chat already clears the draft, so a skill never follows the user into another chat. Nothing is stored per chat.
+    - Each message still carries its own token: history, `strip_skill_tokens` and what the model sees are those of a user who typed the skill again.
+    - *Why:* the simplest change that gives follow-ups their skill (§5.14); pinning per chat is U13's.
+  - **Touches:** `core/composer_draft.py:160–164`; `ui/views/conversations_view.py:138`, `:4197–4210`. No settings key.
+  - **Leaves alone:** the file chip and its setting; tool chips; prompts and tokens; routing.
+  - **Depends on / unblocks:** nothing / U10b.
+  - **Assumptions to check first:** the other resets of the draft (`conversations_view.py:4327`, `:4810`, `:4824`, `:5417`) and whether voice and "Try again" read the composer's chips; each is read, and listed in the as-built.
+  - **Regression and compatibility risks:** unwanted skills on follow-ups (A10: the chip shows; the owner's check); voice and "Try again" (above); `@research` with a staying chip (U12); no prompt or stored data changes; existing composer tests that expect the skills to clear change.
+  - **Tests:** `tests/test_composer_draft*`: skills kept with and without the file chip, the file kept only with `keep_file`; a UI test with `_qube_app`: send with a skill chip, the chip stays; open another chat, it's gone; the close button removes it.
+  - **Acceptance:** the tests; the owner's on-screen check (§7.6, A10).
+  - **Rollback:** revert; UI only.
+  - **Size:** S.
 
 **U10. User skills, core.**
 - **U10a. Store and registry** (M).
@@ -3480,10 +3612,11 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - *Tests:* tokens, the budget, the requested approach block, and that a deleted skill is ignored.
 - **U10b. Palette and recent tokens** (S).
   - *Contents:* user skills marked "Yours", and deleted skills dropped from `composer_recent_tokens.json`.
+- *Briefs:* U10a's and U10b's after U18b (kick-off item 5). U10b's references follow U4h's merge (#133).
 
-**U11. User skills, UI and help** (M). The "Your skills" dialog with the lint, and a help update.
+**U11. User skills, UI and help** (M). The "Your skills" dialog with the lint, and a help update. *Brief:* after U18b.
 
-**U12. Forced skills on deep research** (optional, UQ11).
+**U12. Forced skills on deep research** (optional, UQ11). *Proposed at the kick-off review (item 3):* a notice that skills don't apply to `@research`. Brief if the owner chooses it, after S68's merge (#134).
 
 **U20. Retire the embedding boost** (UD15; S).
 - It can run at any time after Phase 0.
@@ -3492,11 +3625,24 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - `core/skills/centroids.py`;
   - `embedding_boost_enabled` in `get_skill_settings` (`core/app_settings.py:688–699`).
 - *Acceptance:* activation results unchanged on the skills tests.
+- **Brief (2026-12-21)**
+  - **Goal:** remove the skill embedding boost, which can't change any activation (UD15).
+  - **Change and why:** `centroids.json` holds no centroid and isn't packaged, so the boost is 0 for every skill. Removed: `core/skills/centroids.py`, `core/skills/centroids.json`, the call and the `max` (`activation.py:8`, `:117–124`), `SkillSettings.embedding_boost_enabled`, `get_skills_embedding_boost_enabled` and its use in `get_skill_settings`, `KEY_SKILLS_EMBEDDING_BOOST`, `SkillContext.query_embedding`, `build_skill_context(query_embedding=)` and the worker's argument (`llm_worker.py:5350–5352`). The schema keeps the key, described as retired and ignored (kick-off item 3). `docs/skills_manual_qa.md:56` drops it.
+  - **Touches:** the files above; `tests/test_scientific_skill_quick_win.py:57`.
+  - **Leaves alone:** the router's centroids (`core/router_centroid_install.py`, a different thing); scores; the query vector, which routing computes anyway.
+  - **Depends on / unblocks:** nothing / nothing.
+  - **Assumptions to check first:** none; the empty file and the packaging are read (item 1).
+  - **Regression and compatibility risks:** activation unchanged (the boost is 0); an old `settings.json` with the key loads without a notice; no prompt changes (U14 unchanged); packaging: one file fewer that was never packaged.
+  - **Tests:** the skills tests unchanged, but for the one that sets the flag; a settings test that a file with the key loads clean.
+  - **Acceptance:** U14 unchanged; the skills tests pass; `embedding_boost` appears only in the schema's retired entry.
+  - **Rollback:** revert.
+  - **Size:** S.
 
 **U21. Do skills the user asks for help?** Optional.
 - Built-in `@` skills with and without the skill, on 3–5 matched synthetic prompts each, with U7's tool.
 - A deterministic structure check where the skill prescribes one (for example the scientific skill's "Findings → limitations → open questions"), and blinded pairwise reading by the owner for the rest.
 - It decides whether suggestion chips are worth proposing (UD15).
+- *Brief:* if the owner chooses to run it; it reuses U18a's scenarios and checks.
 
 **U9.** Withdrawn (UD15).
 
@@ -3733,8 +3879,8 @@ Run these in a scratch `HOME` (`../qube-scratch/home`, with `HF_HUB_OFFLINE=1`).
 | UQ7 | ~~Suppress specific style defaults when a profile is active?~~ | **Settled by UD11**: soft hints on governed dimensions; U7 compares the alternatives | — |
 | UQ8 | Placement A or B | A, unless U7 shows B clearly better without hard-rule regressions **2026-12-16:** A stays (UD37); B was not tried again, because no better wording was found (UD47) | U8 |
 | UQ9 | ~~Does every second pass on the reply send its own system message?~~ | **Answered by UV32**: they reuse the turn's messages | — |
-| UQ10 | User skills: the cap; mention-only or also auto-activated | Cap from measurement, 4,000 until then; mention-only (UD13, UD15) | Phase 5 kick-off |
-| UQ11 | Forced skills on deep research: pass them into synthesis, or tell the user they don't apply | Owner's call after U6 | U12 |
+| UQ10 | ~~User skills: the cap; mention-only or also auto-activated~~ | **Settled by UD83:** mention-only; 4,000 characters until U18b's measurement sets the cap | U10a |
+| UQ11 | ~~Forced skills on deep research: pass them into synthesis, or tell the user they don't apply~~ | **Settled by UD84:** tell the user | U12 |
 | UQ12 | ~~The empty embedding centroids: compute them, or retire the setting~~ | **Settled by UD15**: retire (U20) | — |
 | UQ13 | ~~Does backup restore restart the app?~~ | **Answered by UV33**: yes | — |
 | UQ14 | Can a profile be edited without making it active? | Not in the first UI; choosing a profile makes it active **Settled 2026-12-20 (UD64):** as proposed | Phase 4 kick-off |
@@ -4173,6 +4319,8 @@ Before you stop, even in the middle of a stage:
 ### 12.13 Resume point
 
 - **State (2026-12-21):**
+  - **Phase 5's kick-off review is done** (§6, Phase 5), and approved by the owner on 2026-12-21 with every recommendation: UV112 and UD83–UD90; UQ10 and UQ11 are settled; U18 is split into U18a and U18b; U16, U19, U20, U18a and U18b have briefs. It is docs-only, on `feat/user-instructions-phase5`, from `main` at `22e7220`.
+  - **The follow-ups after Phase 4 are done,** each on its own branch with its PR open, for the owner to merge: F1 = U4h (#133), F2 = S68 of the knowledge-retrieval plan (#134), F3 = U4i and F4 = UD82 (#135). Their records here (UV111, UD80–UD82, §12.10, §13) are on those branches.
   - **Phase 3 is merged, with U3e and U3f:** PR #128 (`9320bd3`, 2026-12-19) and PR #129 (`e862e1e`, 2026-12-20). No release since 1.4.9.
   - **Phase 4's kick-off review is done** (§6, Phase 4), and approved by the owner on 2026-12-20 with every recommendation: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70 and A15. U4d is split from U4a; UQ2–UQ4, UQ14 and UQ15 are settled; U4a, U4d, U4b, U4c and U5 have briefs. It is docs-only, on `feat/user-instructions-phase4`, from `main` at `e862e1e` (`7f8edde`, pushed); no PR.
   - **The help tooling's fix is merged** (UD69, UV103): S69 of the knowledge-retrieval plan, PR #130 (`b3140c5`). `main` is merged into this branch (`536cd76`), and that plan's V142 and D91 are closed here (its D158).
@@ -4199,16 +4347,11 @@ Before you stop, even in the middle of a stage:
   - **U6 is done** (§6, U6, As built): code `e4d2a05`, with this document in the commit after it. Deep research findings follow the profile's language and tone, under the report's own headings; a job whose window can't hold the profile goes without it (UD59). Phase 3's stages are all done.
   - **U3e is done** (§6, U3e, As built): code `fd4e868`, with this document in `65214e4`. The skills reserve counts only when a skill can come (UD60), and the budget counts the profile with the model's tokenizer (UD61).
   - **U3f is done** (§6, U3f, As built): code `14b1bbc`, with this document in `5004771`. The budget traces reach the record, the log and `@diagnostics` (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102).
-- **Next: the follow-ups after Phase 4** (§6, "After Phase 4"), one at a time, each on the owner's go:
-  1. **F1, UV109** (proposed U4h): its brief, measured first; the owner decides what Enter picks in the @ list.
-  2. **F2, UV100** = S68 of the knowledge-retrieval plan: its measurement needs a model run, on the owner's go.
-  3. **F3, UV76:** a measurement with no change, then options; the owner decides whether the check should run.
-  4. **F4, UV91 and the ship bar:** no fix now (UD63); a short recommendation on when to revisit.
-  5. **Then Phase 5's kick-off review** (§12.4), from `main`, on the owner's go.
-  6. Outside this plan: the owner makes a release, with "What's new" (§9).
-- **For a new session:** the owner's hand-over prompt is `../qube-scratch/instructions/HANDOVER_followups.md` (scratch, outside the repo).
-- **For the owner:** what Enter picks in the @ list (F1); whether the model check after a load should run (F3); the order of F1–F4.
-- **Next free IDs:** U23, UD80, UV111, UQ26, A16. New stages are letter splits of existing ones (§12.3).
+- **Next: Phase 5's stages, in order** (UD90), each on the owner's go: U16, U19, U20, U18a, U18b; then U10a, U10b and U11, whose briefs follow U18b. U12 and U21 are optional. Before U10b and U12, #133 and #134 are merged and their references refreshed.
+  - Outside this plan: the owner makes a release, with "What's new" (§9).
+- **For a new session:** start with §12.1. The follow-ups' hand-over prompt was `../qube-scratch/instructions/HANDOVER_followups.md` (scratch, outside the repo).
+- **For the owner:** the go for U16; merging #133, #134 and #135 once CI passes.
+- **Next free IDs:** U23, UD91, UV113, UQ26, A16 (UV111 and UD80–UD82 are used on the follow-ups' branches). New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -4303,6 +4446,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-20 | U4g | The owner checked Enter in the name dialog on screen, after a restart; U4g's PR opened on the owner's ask | PR #132 open | `6ef6822` |
 | 2026-12-20 | U4g | Merged by the owner | Merged | PR #132, `5f0fabe` |
 | 2026-12-21 | — | The owner's on-screen pass done (UV110, fixed in U4g; the rest looked good). The follow-ups after Phase 4 recorded for a new session: F1 UV109, F2 UV100 (S68), F3 UV76, F4 UV91 and the ship bar | Docs | This document |
+| 2026-12-21 | — | Phase 5's kick-off review, approved by the owner: UV112, UD83–UD90, UQ10 and UQ11 settled, U18 split into U18a and U18b; briefs for U16, U19, U20, U18a and U18b | Docs | This document |
 
 ---
 
