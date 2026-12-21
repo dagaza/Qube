@@ -315,7 +315,8 @@ _CONTRACTION = re.compile(r"\b[a-z]+n['’]t\b|\b[a-z]+['’](?:re|ve|ll|d|m)\b|
 _MARKER = r"(?:[-*+•]\s+|\d+[.)]\s+)?"
 _BOLD_START = re.compile(rf"^{_MARKER}(\*\*|__)(.+?)\1")
 _COLON_LABEL = re.compile(rf"^{_MARKER}([^:.!?]{{1,60}}):")
-_NUMBERED = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\*\*|__)?(?:step\s+)?(\d+)[.):]?(?:\*\*|__)?\s+\S", re.I)
+# Top level only: a list nested under one of several choices holds that choice's steps (seen on Gemma 4 E4B's replies, U18a).
+_NUMBERED = re.compile(r"^(?:#{1,6}\s*)?(?:\*\*|__)?(?:step\s+)?(\d+)[.):]?(?:\*\*|__)?\s+\S", re.I)
 # A list after "Here are three methods:" holds choices, not the steps of one task (seen on Qwen3.5-9B's replies, U18a).
 _CHOICES = re.compile(r"\b(?:methods|ways|approaches|options|alternatives)\b", re.I)
 

@@ -125,6 +125,8 @@ def test_the_parts_have_to_come_in_order(text: str, passes: bool) -> None:
         ("Here are the three best approaches:\n1. A drive\n2. The cloud\n3. The network", False),  # choices, not steps (U18a's labels)
         ("Here are the most effective methods:\n\n### 1. A drive\nText.\n### 2. The cloud\nText.\n### 3. The network", False),
         ("Here's a simple plan:\n1. Decorate\n2. Cook\n3. Play\n4. Tidy up", True),
+        ("Here is a breakdown of the most common methods:\n### 1. A drive\nCopy it.\n### 2. The cloud\n*   **Process:**\n    1.  Upload\n    2.  Wait\n    3.  Download\n### 3. The network", False),  # nested
+        ("## Plan\n### 1. Basics\nText.\n### 2. Invitations\nText.\n### 3. Food\nText.", True),
     ],
 )
 def test_steps_are_a_numbered_list_of_three_to_five(text: str, passes: bool) -> None:
