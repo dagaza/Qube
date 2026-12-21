@@ -489,9 +489,15 @@
   },
   {
     "category": "faq",
-    "question": "What is @underhood in the composer",
+    "question": "What is @diagnostics in the composer",
     "expected_doc_ids": ["faq.turn_diagnostics_composer", "reference.composer_tools"],
-    "must_mention": ["underhood", "diagnostics"]
+    "must_mention": ["@diagnostics", "Under the hood"]
+  },
+  {
+    "category": "faq",
+    "question": "What is @underhood in the composer",
+    "expected_doc_ids": ["faq.turn_diagnostics_composer"],
+    "must_mention": ["@diagnostics"]
   },
   {
     "category": "faq",

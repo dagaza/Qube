@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.37",
+  "corpus_version": "1.0.38",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -2382,7 +2382,7 @@
       ],
       "doc_id": "faq.turn_diagnostics_composer",
       "heading": "Under the hood",
-      "answer": "Attach **`@[tool:diagnostics]`** (alias **`@[tool:underhood]`**, palette **Under the hood**) to ask the model to explain a reply's routing and retrieval from recorded forensics, or right\u2011click a reply \u2192 **Explain under the hood\u2026**. For tabbed traces use **Sources \u2192 INSPECT RETRIEVAL**. Ask **`@[tool:help]`** for this guide in Library \u2192 Qube."
+      "answer": "Type **`@diagnostics`** in the composer and press Enter to attach **Under the hood** (`@[tool:diagnostics]`) and ask the model to explain a reply's routing and retrieval from recorded forensics, or right\u2011click a reply \u2192 **Explain under the hood\u2026**. For tabbed traces use **Sources \u2192 INSPECT RETRIEVAL**. Ask **`@[tool:help]`** for this guide in Library \u2192 Qube."
     },
     {
       "id": "faq.log_redaction_sharing.redact",

@@ -16,6 +16,8 @@
 - **Help:** The lists of controls for **Settings → General** and **Settings → Knowledge** now include **Keep attached library document for this chat**, the composer hint for a scoped document, and the relevance reranker's switch and download buttons, and the `@diagnostics` reference names its shorthand, `@[tool:underhood]`. The help pages were built from older copies, so these were missing.
 - **Chat:** Switching to another model, or changing the context size, right after sending a message can no longer crash Qube. Qube could read the old model while it was being unloaded.
 - **Dialogs:** Pressing Enter in a dialog that asks for a name, such as New Folder, Rename Conversation or a new custom instructions profile, now confirms it instead of closing it.
+- **Composer:** In the `@` list, Enter now picks what you typed: `@library` attaches **Library** and `@int` attaches **Internet**, each with one Enter. The list put its categories first whenever their description matched, so `@library` then Enter opened **Files**, and a second Enter the file picker; `@int` ended on **Scientific literature**. A category still comes first when you type its name, as in `@files`.
+- **Help:** **Under the hood** is now found by typing `@diagnostics` (or `@under`), as its tooltip and help say. They named `@underhood`, which the `@` list never found. A message that already holds `@[tool:underhood]` still works.
 
 ## [1.4.9] - 2026-12-13
 

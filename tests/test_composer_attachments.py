@@ -227,5 +227,41 @@ class TestComposerAttachments(unittest.TestCase):
         self.assertIn("@[tool:evidence]", tip)
 
 
+
+class TestDiagnosticsOldNames(unittest.TestCase):
+    """UD80: "@diagnostics" is Under the hood's name. "underhood" and "underthehood" are no longer offered, but text
+    that already holds them keeps working."""
+
+    def test_the_list_offers_diagnostics_not_the_old_names(self):
+        from core.composer_mention_search import search_composer_mentions
+
+        for old in ("underhood", "underthehood"):
+            with self.subTest(old=old):
+                self.assertEqual(search_composer_mentions(old, db=None, store=None), [])
+        hits = search_composer_mentions("diagnostics", db=None, store=None)
+        self.assertEqual(hits[0].payload.id, "diagnostics")
+
+    def test_tooltip_names_diagnostics(self):
+        tool = next(t for t in composer_tools_for_palette("diagnostics") if t["id"] == "diagnostics")
+        tip = composer_tool_tooltip(tool)
+        self.assertIn("Shorthand: @diagnostics.", tip)
+        self.assertNotIn("underhood", tip)
+
+    def test_typed_old_token_still_routes_to_diagnostics(self):
+        for old in ("underhood", "underthehood"):
+            with self.subTest(old=old):
+                clean, attachments = parse_attachments(f"@[tool:{old}] why?")
+                self.assertEqual(clean, "why?")
+                self.assertEqual([a.id for a in attachments], ["diagnostics"])
+                self.assertEqual(attachments[0].label, "Under the hood")
+
+    def test_typed_old_shorthand_still_lifts(self):
+        from core.composer_attachments import lift_bare_tool_mentions
+
+        text, atts = lift_bare_tool_mentions("@underhood explain this")
+        self.assertEqual(text, "explain this")
+        self.assertEqual([a.id for a in atts], ["diagnostics"])
+
+
 if __name__ == "__main__":
     unittest.main()

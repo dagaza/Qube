@@ -30,6 +30,7 @@ from core.integrations.search import CapabilityPaletteEntry, capability_palette_
 from core.composer_commands import COMPOSER_COMMANDS, ComposerCommand
 from core.composer_mention_search import (
     ComposerPaletteView,
+    rank_tools_for_query,
     resolve_scoped_filter,
     search_composer_mentions,
     section_label,
@@ -1075,7 +1076,7 @@ class ComposerMentionPopup(QWidget):
 
     def _populate_tools(self) -> None:
         q = self._search_query().lower()
-        for tool in composer_tools_for_palette(q):
+        for tool in rank_tools_for_query(q, composer_tools_for_palette(q)):
             label = tool["label"]
             desc = tool["description"]
             text = f"{label} — {desc}"
