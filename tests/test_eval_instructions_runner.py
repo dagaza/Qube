@@ -522,7 +522,7 @@ def test_which_variants_run() -> None:
         "block_always": "block_last", "block_last_no_sources": "block_last", "block_always_no_sources": "block_always",
         "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")},
         # U18b: the requested approach block over the prompt the app builds without a profile and with one.
-        **{f"{prefix}requested_{place}{firm}": base for place in "ab" for firm in ("", "_firm") for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
+        **{f"{prefix}requested_{place}{wording}": base for place, wording in (*((p, w) for p in "ab" for w in ("", "_firm")), ("b", "_message")) for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
     }
 
 

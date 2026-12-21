@@ -988,9 +988,10 @@ def skill_part(scenario: Scenario) -> str:
 
 
 def _place(variant: str) -> str:
-    """Where a reply had the skills it asked for: today's wrapper (""), or U18b's block: "a", "b", "a_firm", "b_firm"."""
+    """Where a reply had the skills it asked for: today's wrapper (""), or U18b's block: "a", "b", "a_firm", "b_firm",
+    "b_message"."""
     found = variant_named(variant)
-    return f"{found.requested}{'_firm' if found.firm else ''}"
+    return f"{found.requested}{'_firm' if found.firm else ''}{'_message' if found.message_first else ''}"
 
 
 PLACES = {
@@ -999,6 +1000,7 @@ PLACES = {
     "b": "B, before the question",
     "a_firm": "A, second wording",
     "b_firm": "B, second wording",
+    "b_message": "B, third wording",
 }
 
 

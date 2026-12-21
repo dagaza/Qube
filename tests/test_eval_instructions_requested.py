@@ -18,6 +18,7 @@ from tools.eval_instructions.scenarios import load_scenarios
 from tools.eval_instructions.variants import (
     REQUESTED_INTRODUCTION,
     REQUESTED_INTRODUCTION_FIRM,
+    REQUESTED_INTRODUCTION_MESSAGE,
     VARIANTS,
     requested_block,
     variants_for,
@@ -96,6 +97,13 @@ def test_b_is_just_before_the_question(benches) -> None:
     assert _WRAPPER not in _everything(messages) and "REQUESTED APPROACH" not in messages[0]["content"]
 
 
+def test_the_third_wording_is_b_s_own(benches) -> None:
+    assert [v.name for v in variants_for(_SKILLS["k33"], harmony=False, requested="b_message")] == ["block_last_requested_b_message"]
+    assert "requested_a_message" not in VARIANTS
+    content = _messages(benches["system_ok"], "k33", "block_last_requested_b_message")[-1]["content"]
+    assert f"[REQUESTED APPROACH]\n{REQUESTED_INTRODUCTION_MESSAGE}\n[Task decomposition] {_STEPS}\n\n[USER QUESTION]\n" in content
+
+
 def test_b_comes_after_the_sources_and_after_the_user_s_instructions(benches) -> None:
     with_sources = _messages(benches["system_ok"], "k22", "requested_b")[-1]["content"]
     assert with_sources.index("=== SYSTEM RETRIEVED CONTEXT ===") < with_sources.index("[REQUESTED APPROACH]") < with_sources.index("USER QUERY:\n")
@@ -154,6 +162,8 @@ def test_the_report_holds_each_place_against_today_s_prompt() -> None:
     assert "| All models | 100% (34–100, 2) | 0% (0–66, 2) | +100.0 points" in text[b:]
     assert "| All models | 50% (9–91, 2) | 0% (0–66, 2) | +50.0 points" in text[a:b]
     assert "|  | B, before the question | Today's wrapper | Difference |" in text
+    third = report(Results([*answers[:4], _answer("k01", steps, "requested_b_message"), _answer("k02", steps, "requested_b_message")], batches=["skills"]))
+    assert "|  | B, third wording | Today's wrapper | Difference |" in third
 
 
 def test_qube_s_rules_count_the_questions_that_also_have_a_structure() -> None:

@@ -94,6 +94,7 @@ class Variant:
     # (A) or just before the question (B). "" is today's wrapper.
     requested: Literal["", "a", "b"] = ""
     firm: bool = False  # the second wording of the requested approach block (U18b)
+    message_first: bool = False  # the third: without naming the block, and the message's own form first (U18b)
 
     @property
     def reach(self) -> Literal["all", "earlier replies", "first message", "no sources", "user message"]:
@@ -152,6 +153,15 @@ REQUESTED = tuple(
         ("block_last_", "block_last", {"placement": "last", "introduction": AWAY_FROM_THE_RULES}),
         ("reference_", "reference", {}),
     )
+) + tuple(
+    # After the first round, B only: Mistral named the block, and the eight questions against the profile lost to the
+    # skill where the message asks for another form.
+    Variant(f"{prefix}requested_b_message", requested="b", message_first=True, base=base, **options)
+    for prefix, base, options in (
+        ("", "no_profile", {"profile": False}),
+        ("block_last_", "block_last", {"placement": "last", "introduction": AWAY_FROM_THE_RULES}),
+        ("reference_", "reference", {}),
+    )
 )
 VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS, *TEXTS, *REQUESTED)}
 
@@ -170,7 +180,8 @@ APP_PROFILE, APP_PROFILE_HARMONY = "block_last", "reference"
 
 def variants_for(scenario: Scenario, *, harmony: bool, requested: str = "") -> tuple[Variant, ...]:
     """What runs when nothing else is asked for. ``requested`` is a place for the requested approach block (U18b): only
-    the questions with a skill run, since their twins' prompts don't change. ``_firm`` after it is the second wording."""
+    the questions with a skill run, since their twins' prompts don't change. ``_firm`` after it is the second wording,
+    ``b_message`` the third."""
     if scenario.group == "length":
         return LENGTHS
     if scenario.batch == "skills":  # today's prompt, the baseline for U18b (U18a)
@@ -306,6 +317,11 @@ REQUESTED_INTRODUCTION_FIRM = (
     "It takes precedence over Qube's default tone, length and formatting hints. "
     "Qube's rules on sources, citations and accuracy still apply."
 )
+REQUESTED_INTRODUCTION_MESSAGE = (
+    "The user asked you to apply the following approach to this message. "
+    "Follow it, within Qube's rules on sources, citations and accuracy, without mentioning it. "
+    "If the message itself asks for a different form, follow the message."
+)
 
 
 def requested_block(guidance: str, *, in_system: bool, introduction: str = REQUESTED_INTRODUCTION) -> str:
@@ -356,7 +372,8 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
         if not guidance:
             return base
         place = _requested_at_the_end if variant.requested == "a" else _requested_before_the_question
-        return replace(base, messages=place(base.messages, guidance, REQUESTED_INTRODUCTION_FIRM if variant.firm else REQUESTED_INTRODUCTION))
+        introduction = REQUESTED_INTRODUCTION_FIRM if variant.firm else REQUESTED_INTRODUCTION_MESSAGE if variant.message_first else REQUESTED_INTRODUCTION
+        return replace(base, messages=place(base.messages, guidance, introduction))
     with_sources = bool((blocks.get("retrieval_context") or "").strip())
     if variant.no_sources:
         base = build(replace(VARIANTS[variant.base], profile=variant.profile), scenario, blocks, policy, layout)

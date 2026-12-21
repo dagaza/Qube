@@ -70,7 +70,7 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--batches", default="first", help="first, second, sources, more_sources, opposite, expand: the questions of U7, those of U8a, two sets of profiles that ask for sources, messages that contradict the profile, follow-ups that ask for more detail, and skills asked for with @ (default: first)")
     parser.add_argument("--scenarios", default="", help="only these ids, from any batch")
     parser.add_argument("--variants", default="", help="only these, also drops=length+format (default: all that apply)")
-    parser.add_argument("--requested", choices=("", "a", "b", "a_firm", "b_firm"), default="", help="the batch skills: the requested approach block at the end of the system message (a) or before the question (b), in place of today's wrapper; _firm is its second wording (U18b)")
+    parser.add_argument("--requested", choices=("", "a", "b", "a_firm", "b_firm", "b_message"), default="", help="the batch skills: the requested approach block at the end of the system message (a) or before the question (b), in place of today's wrapper; _firm is its second wording, b_message the third (U18b)")
     parser.add_argument("--seeds", default="1")
     parser.add_argument("--think", action="store_true", help="Think on, for the scenarios of the Think sample, or for those named by --scenarios")
     parser.add_argument("--n-ctx", type=int, default=8192)
