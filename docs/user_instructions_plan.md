@@ -27,6 +27,7 @@
 - U4g is merged (PR #132, `5f0fabe`, 2026-12-20), and the owner's on-screen pass is done. The follow-ups after Phase 4 are recorded in §6 ("After Phase 4"): UV109, UV100 (S68 of the knowledge-retrieval plan), UV76, and UV91 with the ship bar.
 - The follow-ups after Phase 4 are done (2026-12-21), each on its own branch with its PR open: F1 = U4h (#133), F2 = S68 (#134), F3 = U4i and F4 = UD82 (#135).
 - Phase 5's kick-off review (§12.4) was done on 2026-12-21 (§3 and §6, Phase 5). It was approved by the owner the same day, with UD83–UD90.
+- U16 is done (2026-12-21, `ac29cd8`): a skill asked for with @ is never cut, and the user is told when one is left out, and why (UV30, UV49, UV50, UV112; UD85–UD87, UD91).
 
 **Code reference:** `main` at `22e7220` for Phase 5's kick-off review and briefs (§6). Before that, `main` at `e862e1e` (Phase 3, U3e and U3f merged): the line numbers in Phase 4's kick-off review and briefs (§6) are from that commit. *2026-12-20:* `main` at `b3140c5` (S69, the help tooling) is merged into this branch; it moved none of Phase 4's anchors. Those in Phase 3's kick-off review and briefs are from `31eb72f`. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). *2026-12-20:* `main` at `59cc693` (#131, Phase 4); U4g's line numbers are from it. Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -42,7 +43,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
+**Last reviewed:** 2026-12-21 (U16 as built, with UD91). Before that: 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -491,6 +492,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD88 | 2026-12-21 | **Skill chips stay after send whatever the document setting says** (U19; UD13d). Tool chips still clear. *Why:* "Keep attached library document for this chat" is about documents; A10's check decides whether skills need a setting of their own. |
 | UD89 | 2026-12-21 | **The retired setting `qube.skills.embedding_boost_enabled` stays in the schema, described as ignored** (U20). *Why:* the settings JSON editor reports a key the schema doesn't know, and old files still have it. |
 | UD90 | 2026-12-21 | **Phase 5's split and order:** U18 becomes U18a (skills in U7's tool, and a baseline of today's wrapper) and U18b (the requested approach block); the order is U16, U19, U20, U18a, U18b, U10a, U10b, U11; U12 and U21 are optional. U10a's, U10b's and U11's briefs follow U18b. *Why:* U18 was L, and U18b sets the block's place and the user-skill cap, which U10 and U11 need. |
+| UD91 | 2026-12-21 | **U16's notice is a warning, and a single skipped skill is named** (beyond U16's brief and UD87). The line for one skill skipped is "“<Name>” wasn't used for this reply, because <reason>."; two or more keep "Skills weren't used for this reply, because <reason>.". *Why:* information-level notices aren't shown while Qube's window has focus (`core/notification_policy.py:56`), so the user would never see it; "Response truncated" is a warning for the same reason. |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -3535,6 +3537,14 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - **Acceptance:** U14: 118 cases, one changed (`skills_budget_cuts_text`); in the 11 U14b skill cases, every requested skill missing from the block is in `dropped` with its reason; no cut at any budget; the full suite has only the known failures.
   - **Rollback:** revert the commit; nothing is stored.
   - **Size:** M.
+- **As built (2026-12-21, `ac29cd8`)**
+  - As the brief, with UD91: the notice is a warning, because information-level notices aren't shown while Qube's window has focus (`core/notification_policy.py:56`), as for "Response truncated"; and a single skipped skill is named in its line ("“Socratic tutor” wasn't used for this reply, because web search is off."). The brief's "Skills weren't used …" stays for two or more.
+  - The check first: only `_should_skip` and the three limits remove a requested skill; an unknown id is logged and ignored, as before (U10a).
+  - `compose_skill_prompt_block` returns the ids it left out, and tries the next skill after one that doesn't fit, as it already did once a skill had gone in. `activate_skills` records `dropped` in the order the user asked; `left_out_notice` (`core/skills/activation.py`) builds the payload, which carries the limit, so the line follows the setting ("at most two skills …"). The worker's step is `_announce_skills_left_out` (`workers/llm_worker.py`, beside `_turn_forced_skill_ids`); `skill_dropped_event` is in `core/notification_types.py`; `main.py`'s `_on_llm_turn_notice` shows it.
+  - `@diagnostics`: `skills_dropped` joins the routing record as `skills_active` does, a list of objects.
+  - U14b's two strict expected failures, for UV30 and UV49 (`tests/test_prompt_characterisation_other.py`), now pass and lost their markers.
+  - Tests: `tests/test_skills_dropped.py`, 19, the worker's step and `main.py`'s handler included. U14: 118 cases; `skills_budget_cuts_text` is empty now, rewritten on the owner's approval. 15 of 15 deliberate mistakes caught (`../qube-scratch/instructions/u16/mutation.txt`). The full suite: 23,383 by the JUnit count, 9,655 test cases, the 4 known failures (`../qube-scratch/instructions/u16/2026-12-21_u16_suite.xml`). CHANGELOG: one line under Fixed.
+  - Open: the §7.6 check on screen (`@creative_writing @software_engineering` and a question gives one notification), for the owner.
 
 **U18. The requested approach block** (UD13a; M).
 - *Before the change:* measure the placement and wording with U7's tool, on scenarios that use built-in `@` skills (UQ17, A9).
@@ -4232,13 +4242,14 @@ Stop, report and wait for the owner when any of these happens:
 | U4f | U4b | — | U4e | UV106's other half and UV108; after U5, before Phase 4's PR |
 | U4e | U4b, U5 | — | U4f | UV107 and UV109; after U4f, before Phase 4's PR |
 | U4g | U4d | — | — | UV110; after Phase 4's merge (#131), on its own branch |
-| U16 | U14b | — | Any stage after Phase 0 | |
-| U18 | U16, U7b | A9 | — | The owner approves its measurement |
+| U16 | U14b | — | Any stage after Phase 0 | UV112 too (UD85) |
+| U18a | U16, U7b | A14, with skills | U19, U20 | Split from U18 (UD90); the tool only; its baseline runs on the owner's go |
+| U18b | U18a | A9 | — | The owner approves its measurement and the new prompts |
 | U19 | — | A10 | Any stage after Phase 0 | UI only |
-| U10a | U1, U18 | — | U19 | |
+| U10a | U1, U18b | — | U19 | |
 | U10b | U10a | — | U11 | |
 | U11 | U10a, U4 | — | U10b | |
-| U12 | U6, U18 | — | — | Optional |
+| U12 | U6, U18b; S68 merged (#134) | — | — | Optional; a notice (UD84) |
 | U20 | U14b | — | Any stage after Phase 0 | |
 | U21 | U7b | A12 | Phase 5 | Optional |
 | U9 | — | — | — | Withdrawn |
@@ -4277,7 +4288,7 @@ Stop, report and wait for the owner when any of these happens:
 - **Baseline for Phase 2** (2026-12-15, `e64061b`, whose code equals `main` at `3f690cf`; same command): 7,294 tests; 7,285 passed, 1 skipped, 4 xfailed, and the same 4 failed. The file is `../qube-scratch/instructions/2026-12-15_u2b.xml`. One test was added after that run.
 - **Phase 3** (2026-12-19, U3a on `31eb72f`; same command, offscreen): 22,516 tests, 24 of them U3a's; the same 4 failed. The file is `../qube-scratch/instructions/u3a/2026-12-19_u3a_suite.xml`. `main` with S67 (`7f8be69`) has 37 more. After U3d: 22,525 tests (`u3d/2026-12-19_u3d_suite.xml`); after U3b: 22,817 (`u3b/2026-12-19_u3b_suite.xml`); after U3c: 22,832 (`u3c/2026-12-19_u3c_suite.xml`); after U6: 22,850 (`u6/2026-12-19_u6_suite.xml`); the same 4 failed each time. On `main` at `9320bd3`, after U3e: 22,966 (`u3e/2026-12-20_u3e_suite.xml`); after U3f: 22,989 (`u3f/2026-12-20_u3f_suite.xml`); the same 4 failed. U14 has 118 cases since U3f (116 before).
 - **Phase 4** (2026-12-20, `main` at `b3140c5` merged in; its code equals S69's branch, `32c456c`; same command, offscreen): 23,201 tests by the JUnit count, 9,502 test cases. The count includes unittest subtests: 205 of them are S69's. The same 4 failed. The file is `../qube-scratch/instructions/s69/2026-12-20_s69_suite.xml`.
-  - *Latest* (2026-12-20, after U4g): 23,341 tests by the JUnit count, 9,636 test cases; the same 4 failed. `main` at `5f0fabe` (#132) has the same code, so this is the follow-ups' baseline. The file is `../qube-scratch/instructions/u4g/2026-12-20_u4g_suite.xml`. After U4e: 23,331 and 9,626 (`u4e/2026-12-20_u4e_suite.xml`). After U4f: 23,327 and 9,622 (`u4f/2026-12-20_u4f_suite.xml`). After U4c and U5: 23,319 and 9,614 (`u5/2026-12-20_u5_suite.xml`).
+  - *Latest* (2026-12-21, after U16, on `feat/user-instructions-phase5`): 23,383 tests by the JUnit count, 9,655 test cases; the same 4 failed (`u16/2026-12-21_u16_suite.xml`). After U4g (2026-12-20): 23,341 tests by the JUnit count, 9,636 test cases; the same 4 failed. `main` at `5f0fabe` (#132) has the same code, so this is the follow-ups' baseline. The file is `../qube-scratch/instructions/u4g/2026-12-20_u4g_suite.xml`. After U4e: 23,331 and 9,626 (`u4e/2026-12-20_u4e_suite.xml`). After U4f: 23,327 and 9,622 (`u4f/2026-12-20_u4f_suite.xml`). After U4c and U5: 23,319 and 9,614 (`u5/2026-12-20_u5_suite.xml`).
   - Phase 4's counts come from `HOME=../qube-scratch/home HF_HUB_OFFLINE=1 QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=<file> tests/ > <log>`. It takes about 25 minutes here; read the JUnit file's `tests` attribute.
 - **Models on the GPU.** The repo's `.venv` has a CPU build of llama-cpp-python. Put `../qube-scratch/llama_vulkan` first on `PYTHONPATH` for model runs, as S64 and S65 did.
 - **Partial runs.** `tests/test_help_routing.py` replaces `lancedb` and `pyarrow` with mocks when nothing has imported them yet. Run before `tests/test_s10_evidence_pack.py` in a partial run, it causes 38 false failures there (`AttributeError: __version__`, 2026-12-15). Leave it out, or run it on its own.
@@ -4320,6 +4331,7 @@ Before you stop, even in the middle of a stage:
 
 - **State (2026-12-21):**
   - **Phase 5's kick-off review is done** (§6, Phase 5), and approved by the owner on 2026-12-21 with every recommendation: UV112 and UD83–UD90; UQ10 and UQ11 are settled; U18 is split into U18a and U18b; U16, U19, U20, U18a and U18b have briefs. It is docs-only, on `feat/user-instructions-phase5`, from `main` at `22e7220`.
+  - **U16 is done** (§6, U16, As built): code `ac29cd8`, with this document in the commit after it. A requested skill goes in whole or not at all, and the user is told when one is left out, and why; the notice's level and the single skipped skill's line are UD91. The owner's check on screen is open.
   - **The follow-ups after Phase 4 are done,** each on its own branch with its PR open, for the owner to merge: F1 = U4h (#133), F2 = S68 of the knowledge-retrieval plan (#134), F3 = U4i and F4 = UD82 (#135). Their records here (UV111, UD80–UD82, §12.10, §13) are on those branches.
   - **Phase 3 is merged, with U3e and U3f:** PR #128 (`9320bd3`, 2026-12-19) and PR #129 (`e862e1e`, 2026-12-20). No release since 1.4.9.
   - **Phase 4's kick-off review is done** (§6, Phase 4), and approved by the owner on 2026-12-20 with every recommendation: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70 and A15. U4d is split from U4a; UQ2–UQ4, UQ14 and UQ15 are settled; U4a, U4d, U4b, U4c and U5 have briefs. It is docs-only, on `feat/user-instructions-phase4`, from `main` at `e862e1e` (`7f8edde`, pushed); no PR.
@@ -4347,11 +4359,11 @@ Before you stop, even in the middle of a stage:
   - **U6 is done** (§6, U6, As built): code `e4d2a05`, with this document in the commit after it. Deep research findings follow the profile's language and tone, under the report's own headings; a job whose window can't hold the profile goes without it (UD59). Phase 3's stages are all done.
   - **U3e is done** (§6, U3e, As built): code `fd4e868`, with this document in `65214e4`. The skills reserve counts only when a skill can come (UD60), and the budget counts the profile with the model's tokenizer (UD61).
   - **U3f is done** (§6, U3f, As built): code `14b1bbc`, with this document in `5004771`. The budget traces reach the record, the log and `@diagnostics` (UV98); `@diagnostics` explains the instruction fields after a turn that involved a profile (UD62); U14 pins the real `@diagnostics` text (UV102).
-- **Next: Phase 5's stages, in order** (UD90), each on the owner's go: U16, U19, U20, U18a, U18b; then U10a, U10b and U11, whose briefs follow U18b. U12 and U21 are optional. Before U10b and U12, #133 and #134 are merged and their references refreshed.
+- **Next: Phase 5's stages, in order** (UD90), each on the owner's go: U19, U20, U18a, U18b; then U10a, U10b and U11, whose briefs follow U18b. U12 and U21 are optional. Before U10b and U12, #133 and #134 are merged and their references refreshed.
   - Outside this plan: the owner makes a release, with "What's new" (§9).
 - **For a new session:** start with §12.1. The follow-ups' hand-over prompt was `../qube-scratch/instructions/HANDOVER_followups.md` (scratch, outside the repo).
-- **For the owner:** the go for U16; merging #133, #134 and #135 once CI passes.
-- **Next free IDs:** U23, UD91, UV113, UQ26, A16 (UV111 and UD80–UD82 are used on the follow-ups' branches). New stages are letter splits of existing ones (§12.3).
+- **For the owner:** the go for U19; U16's check on screen (§7.6); merging #133, #134 and #135 once CI passes.
+- **Next free IDs:** U23, UD92, UV113, UQ26, A16 (UV111 and UD80–UD82 are used on the follow-ups' branches). New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session (§12.12).
 
@@ -4447,6 +4459,7 @@ Update this paragraph at the end of every session (§12.12).
 | 2026-12-20 | U4g | Merged by the owner | Merged | PR #132, `5f0fabe` |
 | 2026-12-21 | — | The owner's on-screen pass done (UV110, fixed in U4g; the rest looked good). The follow-ups after Phase 4 recorded for a new session: F1 UV109, F2 UV100 (S68), F3 UV76, F4 UV91 and the ship bar | Docs | This document |
 | 2026-12-21 | — | Phase 5's kick-off review, approved by the owner: UV112, UD83–UD90, UQ10 and UQ11 settled, U18 split into U18a and U18b; briefs for U16, U19, U20, U18a and U18b | Docs | This document |
+| 2026-12-21 | U16 | A skill asked for with @ is never cut, and the user is told when one is left out, and why (UV30, UV49, UV50, UV112); UD91 for the notice's level and a single skipped skill's line. 19 tests, 15 of 15 mistakes caught, U14 one case changed as planned (`skills_budget_cuts_text`) | Done | `ac29cd8` |
 
 ---
 
