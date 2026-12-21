@@ -70,11 +70,6 @@ def test_skill_budget_boundary() -> None:
     assert block(len(whole)).count("\n[") == 2
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="UV30: a skill longer than the budget is cut mid-text; U16 drops it whole",
-)
 def test_requested_skill_is_never_cut() -> None:
     case = _SKILLS["skills_budget_cuts_text"]
     fragment = get_skill(case.forced[0]).build_prompt_fragment(skill_context(case), 1.0)
@@ -83,11 +78,6 @@ def test_requested_skill_is_never_cut() -> None:
 
 
 @pytest.mark.parametrize("name", ["skills_budget_drops_last", "skills_budget_below_wrapper"])
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="UV49: a skill left out for the budget is still reported as active; U16 fixes it",
-)
 def test_active_skill_is_in_the_block(name) -> None:
     result = activate_case(_SKILLS[name])
     missing = [a.skill_id for a in result.activations if f"[{get_skill(a.skill_id).name}]" not in result.prompt_block]

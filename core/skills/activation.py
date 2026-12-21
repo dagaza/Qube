@@ -9,6 +9,9 @@ from core.skills.centroids import embedding_boost_score
 from core.skills.prompt_compose import compose_skill_prompt_block
 from core.skills.registry import get_skill, iter_skills
 from core.skills.types import (
+    DROPPED_BUDGET,
+    DROPPED_EXCLUSION,
+    DROPPED_LIMIT,
     Skill,
     SkillActivation,
     SkillActivationResult,
@@ -174,6 +177,7 @@ def activate_skills(
             token_budget_applied=0,
             skipped_reason=skip,
             forced_skill_ids=forced_unique,
+            dropped=tuple((sid, skip, "") for sid in forced_unique),  # UV112, UD85
         )
 
     if not settings.enabled and not forced_unique:
@@ -203,29 +207,50 @@ def activate_skills(
     )
     slots = max(0, settings.max_active_skills - len(forced_pairs))
     merged = list(forced_pairs) + auto_candidates[:slots]
-    merged = _apply_mutual_exclusion(merged)
-    merged = _apply_near_duplicate_suppression(merged)
+    excluded = _apply_mutual_exclusion(merged)
+    merged = _apply_near_duplicate_suppression(excluded)  # never drops a requested skill
     merged = merged[: max(1, settings.max_active_skills)] if merged else []
+
+    # Which requested skills the limits removed, and why (UD27). Which skill wins doesn't change.
+    after_exclusion = {s.id for s, _a in excluded}
+    kept = {s.id for s, _a in merged}
+    dropped: list[tuple[str, str, str]] = []
+    for skill, _act in forced_pairs:
+        if skill.id not in after_exclusion:
+            winner = next(
+                (s.id for s, _a in excluded if s.mutual_exclusion_group == skill.mutual_exclusion_group),
+                "",
+            )
+            dropped.append((skill.id, DROPPED_EXCLUSION, winner))
+        elif skill.id not in kept:
+            dropped.append((skill.id, DROPPED_LIMIT, ""))
 
     activations = tuple(act for _skill, act in merged)
     skills_by_id = {s.id: s for s, _a in merged}
-    auto_ids = tuple(
-        a.skill_id for a in activations if a.skill_id not in forced_ids
-    )
 
-    prompt_block, chars_used = compose_skill_prompt_block(
+    prompt_block, chars_used, left_out = compose_skill_prompt_block(
         activations=activations,
         skills_by_id=skills_by_id,
         ctx=ctx,
         total_char_budget=settings.total_prompt_char_budget,
     )
+    if left_out:
+        # A skill the budget leaves out is no longer active (UV49); a requested one is recorded.
+        dropped.extend(
+            (skill.id, DROPPED_BUDGET, "") for skill, _act in forced_pairs if skill.id in left_out
+        )
+        activations = tuple(a for a in activations if a.skill_id not in left_out)
+    auto_ids = tuple(
+        a.skill_id for a in activations if a.skill_id not in forced_ids
+    )
 
-    if activations:
+    if activations or dropped:
         logger.info(
-            "[Skills] active=%s forced=%s chars=%s",
+            "[Skills] active=%s forced=%s chars=%s dropped=%s",
             [a.skill_id for a in activations],
             list(forced_ids),
             chars_used,
+            dropped,
         )
 
     return SkillActivationResult(
@@ -235,4 +260,32 @@ def activate_skills(
         skipped_reason=None,
         forced_skill_ids=forced_unique,
         auto_skill_ids=auto_ids,
+        dropped=tuple(dropped),
     )
+
+
+def left_out_notice(
+    result: SkillActivationResult,
+    *,
+    requested: tuple[str, ...],
+    max_active_skills: int,
+) -> dict | None:
+    """The ``turn_notice`` payload for the user's own ``@`` skills that left the turn, else None (U16; UD27, UD87).
+
+    ``requested`` are the skills the user attached; a skill Qube forces and auto-detected skills are recorded in the
+    result, not announced.
+    """
+    mine = {sid.lower() for sid in requested}
+
+    def name(sid: str) -> str:
+        skill = get_skill(sid)
+        return skill.name if skill is not None else sid
+
+    skills = [
+        {"name": name(sid), "reason": reason, "with": name(other) if other else ""}
+        for sid, reason, other in result.dropped
+        if sid.lower() in mine
+    ]
+    if not skills:
+        return None
+    return {"kind": "skill_dropped", "skills": skills, "limit": int(max_active_skills)}

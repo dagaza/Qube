@@ -16,6 +16,7 @@
 - **Help:** The lists of controls for **Settings → General** and **Settings → Knowledge** now include **Keep attached library document for this chat**, the composer hint for a scoped document, and the relevance reranker's switch and download buttons, and the `@diagnostics` reference names its shorthand, `@[tool:underhood]`. The help pages were built from older copies, so these were missing.
 - **Chat:** Switching to another model, or changing the context size, right after sending a message can no longer crash Qube. Qube could read the old model while it was being unloaded.
 - **Dialogs:** Pressing Enter in a dialog that asks for a name, such as New Folder, Rename Conversation or a new custom instructions profile, now confirms it instead of closing it.
+- **Skills:** When a skill you ask for with @ is left out of a reply, Qube now tells you which one and why: at most three skills apply to a message, two of them can't be used together, it doesn't fit in the space set aside for skills, or the reply doesn't use skills, as when web search is off. They were left out without a word. A skill's text is also never cut short any more: it goes in whole, or not at all.
 
 ## [1.4.9] - 2026-12-13
 

@@ -18,15 +18,16 @@ def compose_skill_prompt_block(
     skills_by_id: dict[str, Skill],
     ctx: SkillContext,
     total_char_budget: int,
-) -> tuple[str, int]:
+) -> tuple[str, int, tuple[str, ...]]:
     """
-    Build wrapped skill guidance string.
+    Build the wrapped skill guidance string.
 
-    Returns (prompt_block, chars_used). Drops lowest-score fragments first when
-    over budget.
+    Returns (prompt_block, chars_used, left_out). Skills go in by score, then priority, then id. Each goes in whole or
+    not at all (UD86): one that doesn't fit the budget is left out, its id is in ``left_out``, and the next is tried.
+    No text is cut (UV30, UV49).
     """
     if not activations:
-        return "", 0
+        return "", 0, ()
 
     fragments: list[tuple[float, int, str, str]] = []
     for act in activations:
@@ -40,30 +41,26 @@ def compose_skill_prompt_block(
         fragments.append((act.score, skill.priority, skill.id, line))
 
     if not fragments:
-        return "", 0
+        return "", 0, ()
 
     overhead = len(_WRAPPER_HEAD) + len(_WRAPPER_TAIL) + 2
     budget = max(0, int(total_char_budget) - overhead)
 
     ordered = sorted(fragments, key=lambda x: (-x[0], -x[1], x[2]))
     kept: list[str] = []
+    left_out: list[str] = []
     used = 0
-    for _score, _prio, _sid, line in ordered:
+    for _score, _prio, sid, line in ordered:
         extra = len(line) + (1 if kept else 0)
-        if used + extra > budget and kept:
+        if used + extra > budget:
+            left_out.append(sid)
             continue
-        if used + extra > budget and not kept:
-            line = line[: max(0, budget - used)]
-            if line:
-                kept.append(line)
-                used += len(line)
-            break
         kept.append(line)
         used += extra
 
     if not kept:
-        return "", 0
+        return "", 0, tuple(left_out)
 
     body = "\n".join(kept)
     block = f"{_WRAPPER_HEAD}{body}\n{_WRAPPER_TAIL}"
-    return block, len(block)
+    return block, len(block), tuple(left_out)

@@ -38,6 +38,12 @@ class SkillActivation:
     signals: tuple[str, ...]
 
 
+# Why a requested skill left the turn (U16; UD27, UD85). A skipped turn gives the skip reason instead.
+DROPPED_BUDGET = "budget"
+DROPPED_LIMIT = "limit"
+DROPPED_EXCLUSION = "exclusion"
+
+
 @dataclass(frozen=True)
 class SkillActivationResult:
     activations: tuple[SkillActivation, ...]
@@ -46,6 +52,8 @@ class SkillActivationResult:
     skipped_reason: str | None = None
     forced_skill_ids: tuple[str, ...] = ()
     auto_skill_ids: tuple[str, ...] = ()
+    # Each requested skill that left the turn: (skill id, reason, the skill that won an exclusion, else "").
+    dropped: tuple[tuple[str, str, str], ...] = ()
 
     def telemetry_dict(self) -> dict[str, Any]:
         forced = set(self.forced_skill_ids)
@@ -63,6 +71,10 @@ class SkillActivationResult:
             "skills_auto": list(self.auto_skill_ids),
             "skills_prompt_chars": len(self.prompt_block or ""),
             "skills_skipped_reason": self.skipped_reason,
+            "skills_dropped": [
+                {"id": sid, "reason": reason, **({"with": other} if other else {})}
+                for sid, reason, other in self.dropped
+            ],
         }
 
 

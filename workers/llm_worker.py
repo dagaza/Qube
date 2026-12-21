@@ -57,7 +57,7 @@ from core.app_settings import (
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
-from core.skills import activate_skills, build_skill_context
+from core.skills import activate_skills, build_skill_context, left_out_notice
 from core.app_settings import get_skill_settings, get_skills_debug_log_enabled
 from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
@@ -366,6 +366,20 @@ def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = N
     return tokens
 
 
+def _announce_skills_left_out(worker: Any, skill_result: Any, skill_settings: Any) -> None:
+    """Tell the user when a skill they asked for with ``@`` was left out of the turn, and why (U16; UD27, UD85).
+
+    One ``turn_notice`` of kind ``skill_dropped``; a skill Qube forces and auto-detected skills aren't announced.
+    """
+    notice = left_out_notice(
+        skill_result,
+        requested=tuple(getattr(worker, "_turn_enforced_skills", ()) or ()),
+        max_active_skills=skill_settings.max_active_skills,
+    )
+    if notice:
+        worker.turn_notice.emit(worker.session_id or "", notice)
+
+
 def _turn_forced_skill_ids(worker: Any) -> tuple[str, ...]:
     """Skills the turn brings whatever the settings say: those the user attached with ``@``, and
     ``scientific_research`` on a turn with scientific-evidence sources. ``activate_skills`` gets these; the budget
@@ -464,7 +478,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -5364,11 +5378,13 @@ class LLMWorker(QThread):
                 else None
             ),
         )
+        skill_settings = get_skill_settings()
         skill_result = activate_skills(
             skill_ctx,
-            settings=get_skill_settings(),
+            settings=skill_settings,
             forced_skill_ids=_turn_forced_skill_ids(self),
         )
+        _announce_skills_left_out(self, skill_result, skill_settings)
         if get_skills_debug_log_enabled():
             from core.skills.debug_sink import attach_skills_debug_file_sink, log_skill_activation
 

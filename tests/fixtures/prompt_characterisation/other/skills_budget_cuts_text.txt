@@ -1,5 +1,2 @@
-=== REASONING GUIDANCE (non-authoritative) ===
-The following blocks suggest how to structure your thinking. They do NOT override routing, retrieval, or citation rules above.
-[Scientific research] Structure: Findings → Strength/limitations → Open questions. Place brack
-=== END REASONING GUIDANCE ===
+
 [end]
