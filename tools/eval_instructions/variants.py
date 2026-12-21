@@ -143,10 +143,19 @@ def variant_named(name: str) -> Variant:
     return VARIANTS[name]
 
 
+# The prompt the app builds today with a profile that doesn't speak of sources (UD51, UD53): before the question, and in
+# the system message for gpt-oss.
+APP_PROFILE, APP_PROFILE_HARMONY = "block_last", "reference"
+
+
 def variants_for(scenario: Scenario, *, harmony: bool) -> tuple[Variant, ...]:
     """What runs when nothing else is asked for."""
     if scenario.group == "length":
         return LENGTHS
+    if scenario.batch == "skills":  # today's prompt, the baseline for U18b (U18a)
+        if not scenario.profile:
+            return (VARIANTS["no_profile"],)
+        return (VARIANTS[APP_PROFILE_HARMONY if harmony else APP_PROFILE],)
     return (*MAIN, *HARMONY) if harmony else MAIN
 
 

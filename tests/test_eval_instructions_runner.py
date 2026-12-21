@@ -51,7 +51,7 @@ from tools.eval_instructions.variants import (
     variants_for,
 )
 
-_SCENARIOS = {s.id: s for s in load_scenarios()}
+_SCENARIOS = {s.id: s for s in load_scenarios() if s.batch != "skills"}  # its own tests: test_eval_instructions_skills.py
 _KINDS = ("system_ok", "short_system", "flatten_user", "harmony")
 _DIM = 8
 

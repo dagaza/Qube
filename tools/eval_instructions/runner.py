@@ -32,6 +32,7 @@ from core.discourse_intent import FollowUpClassification, FollowUpKind
 from core.prompt_blocks import resolve_retrieval_wrapper_mode
 from core.skills.activation import activate_skills
 from core.skills.context import build_skill_context
+from core.skills.types import SkillActivationResult
 from core.turn_context import TurnContext
 from tools.eval_instructions.checks import Reply, checks_for, measure, run_checks
 from tools.eval_instructions.scenarios import Scenario, turn_arguments
@@ -78,6 +79,14 @@ class AppTurn:
     layout: str
     request: dict[str, Any] | None  # what reached the engine; None for a turn that was put together here
     follow_up: FollowUpClassification = _NO_FOLLOW_UP
+    skills: SkillActivationResult | None = None  # what ``activate_skills`` made of the turn (U18a)
+
+    def skills_record(self) -> dict[str, Any]:
+        """The skills that went into the prompt, and those asked for that were left out, and why (U16)."""
+        if self.skills is None:
+            return {"skills_active": [], "skills_dropped": []}
+        record = self.skills.telemetry_dict()
+        return {"skills_active": [a["id"] for a in record["skills_active"]], "skills_dropped": record["skills_dropped"]}
 
 
 @dataclass(frozen=True)
@@ -126,7 +135,7 @@ class Bench:
         for n, message in enumerate(scenario.history):
             self.db.add_message(session, message["role"], message["content"], timestamp=f"2026-01-15 10:00:{n:02d}")
         seen: dict[str, Any] = {}
-        real_blocks, real_render = llm_worker.build_prompt_blocks, llm_worker.render_messages
+        real_blocks, real_render, real_skills = llm_worker.build_prompt_blocks, llm_worker.render_messages, llm_worker.activate_skills
         real_context = self.worker._resolve_turn_context_for_turn
 
         def blocks(**arguments: Any) -> Any:
@@ -136,6 +145,10 @@ class Bench:
         def render(built: Any, layout: str) -> Any:
             seen["layout"] = layout
             return real_render(built, layout)
+
+        def skills(*arguments: Any, **options: Any) -> SkillActivationResult:
+            seen["skills"] = real_skills(*arguments, **options)
+            return seen["skills"]
 
         def context(**arguments: Any) -> TurnContext:
             seen["follow_up"] = arguments["follow_up"]
@@ -154,14 +167,16 @@ class Bench:
         with (
             patch.object(llm_worker, "build_prompt_blocks", blocks),
             patch.object(llm_worker, "render_messages", render),
+            patch.object(llm_worker, "activate_skills", skills),
             patch.object(self.worker, "_resolve_turn_context_for_turn", context),
             patch.object(self.engine, "enqueue_generation", answer),
             patch.object(self.engine, "enqueue_simple_completion", no_helper),
         ):
-            self.worker.generate_response(scenario.query, session)
+            # The skills go as the composer sends them: none, unless the scenario asks for some (U18a).
+            self.worker.generate_response(scenario.query, session, **({"enforced_skills": scenario.skills} if scenario.skills else {}))
         if "request" not in seen:
             raise RuntimeError(f"the worker didn't get as far as the model on scenario {scenario.id}")
-        return AppTurn(seen["blocks"], seen["context"], seen["layout"], seen["request"], seen["follow_up"])
+        return AppTurn(seen["blocks"], seen["context"], seen["layout"], seen["request"], seen["follow_up"], seen.get("skills"))
 
     def _assembled(self, scenario: Scenario) -> AppTurn:
         """A turn after a search: the worker's own defaults, with what the search would have changed."""
@@ -193,8 +208,10 @@ class Bench:
                 knowledge_service=service,
             ),
             settings=get_skill_settings(),
-            # As the worker does for scientific evidence.
-            forced_skill_ids=("scientific_research",) if service == "scientific_evidence" and sources else (),
+            # Those asked for with @, then the one the worker adds for scientific evidence (``_turn_forced_skill_ids``).
+            forced_skill_ids=tuple(
+                dict.fromkeys((*scenario.skills, *(("scientific_research",) if service == "scientific_evidence" and sources else ())))
+            ),
         )
         blocks = {
             **plain.blocks,
@@ -206,7 +223,7 @@ class Bench:
             "reply_shape_parts": context.reply_shape.hint_parts,
             "skill_guidance": skills.prompt_block,
         }
-        return AppTurn(blocks, context, plain.layout, None)
+        return AppTurn(blocks, context, plain.layout, None, skills=skills)
 
     # -------------------------------------------------------- asking
 
@@ -413,6 +430,7 @@ def run(
             row.update(
                 same_as=twin["variant"] if twin else None,
                 dropped=list(question.prompt.dropped),
+                **question.app.skills_record(),
                 governed=sorted(d.value for d in question.prompt.policy.governed_dimensions),
                 prompt_chars=sum(len(m["content"]) for m in question.prompt.messages),
                 max_tokens=question.parameters["max_tokens"],

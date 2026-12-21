@@ -93,6 +93,7 @@ class Answer:
     finish: str = ""
     looped: bool = False
     copied: bool = False  # the prompt was the same as another variant's
+    skills_dropped: tuple[str, ...] = ()  # skills asked for that were left out (U16, U18a)
 
 
 def load(paths: Iterable[Path]) -> list[Answer]:
@@ -127,6 +128,7 @@ def load(paths: Iterable[Path]) -> list[Answer]:
                 finish=row["finish"],
                 looped=row["looped"],
                 copied=row["same_as"] is not None,
+                skills_dropped=tuple(d["id"] for d in row.get("skills_dropped", ())),
             )
     return list(answers.values())
 
@@ -975,8 +977,63 @@ def verdicts(results: Results, *, ship: str = REFERENCE) -> list[Ruling]:
     return out + ship_bar(results, ship)
 
 
+# ---------------------------------------------------------------- skills asked for with @ (U18a)
+
+
+def skill_part(scenario: Scenario) -> str:
+    """What a question of the batch ``skills`` measures: the skill's structure, Qube's rules, or the message."""
+    if any(CHECKS[name].kind == "skill" for name in scenario.checks):
+        return "structure"
+    return "message" if scenario.profile else "rules"
+
+
+def _skills(results: Results) -> list[str]:
+    """Each question with its skill against its twin without it, in today's prompt: the baseline for U18b."""
+    asked = [s for s in results.scenarios if s.batch == "skills" and s.skills]
+    if not asked:
+        return []
+    twins = {s.pair: s for s in results.scenarios if s.batch == "skills" and s.pair}
+    found = {(a.model, a.scenario.id, a.seed): a for a in results.answers if a.scenario.batch == "skills" and not a.think}
+    seeds = sorted({seed for _model, _id, seed in found})
+
+    def side(twin: bool) -> Side:
+        def get(model: Model, scenario: Scenario, seed: int) -> Answer | None:
+            target = twins.get(scenario.id) if twin else scenario
+            answer = None if target is None else found.get((model, target.id, seed))
+            # A reply whose skill was left out didn't have it in its prompt: it is counted above the tables, not in them.
+            return None if answer is None or (not twin and answer.skills_dropped) else answer
+
+        return get
+
+    values: dict[str, Value] = {"structure": lambda a: results._all_of(a, "skill"), "rules": results.keeps, "message": results.follows}
+    titles = {"structure": "The skill's structure", "rules": "Qube's rules, with a skill", "message": "The message against the profile, with a skill"}
+
+    def row(label: str, value: Value, scenarios: list[Scenario], models: Sequence[Model]) -> tuple[str, ...]:
+        def of(twin: bool) -> Rate:
+            replies = (side(twin)(m, s, seed) for m in models for s in scenarios for seed in seeds)
+            return rate(None if a is None else value(a) for a in replies if a is not None)
+
+        return (label, shown(of(False)), shown(of(True)), described(results.compare(side(False), side(True), value, scenarios, models=models, seeds=seeds)))
+
+    left_out = sorted({f"{a.scenario.id} ({a.model.name})" for a in found.values() if a.skills_dropped})
+    lines = ["## Skills asked for with @", "", f"Replies with a skill they asked for left out: {len(left_out)}" + (f" ({', '.join(left_out)})." if left_out else "."), ""]
+    head = ("", "With the skill", "Without", "Difference")
+    for part in ("structure", "rules", "message"):
+        chosen = [s for s in asked if skill_part(s) == part]
+        if not chosen:
+            continue
+        lines += [f"### {titles[part]}", ""]
+        lines += _table(head, [row(label, values[part], chosen, models) for label, models in (("All models", results.models), *((m.name, [m]) for m in results.models))])
+        if part == "structure":
+            skills = sorted({skill for s in chosen for skill in s.skills})
+            lines += _table(("Skill", *head[1:]), [row(skill, values[part], [s for s in chosen if skill in s.skills], results.models) for skill in skills])
+    return lines
+
+
 def report(results: Results, *, candidates: Mapping[str, Mapping[str, frozenset[Dimension]]] | None = None, ship: str = REFERENCE) -> str:
     lines = ["# User instructions: results", "", f"Questions: {' and '.join(b for b in BATCHES if b in results.batches)} batch.", "", "## Runs", "", *_runs(results)]
+    if results.batches == {"skills"}:  # no profile variants to judge: only the skills' part (U18a)
+        return "\n".join([*lines, *_skills(results)])
     if results.only_report:
         lines += [f"These checks failed the pilot. They are shown, and decide nothing: {', '.join(sorted(results.only_report))}.", ""]
     lines += ["## Verdicts", ""]
@@ -994,7 +1051,7 @@ def report(results: Results, *, candidates: Mapping[str, Mapping[str, frozenset[
     lines += ["## All models together", "", *_variants(results, results.models)]
     for model in results.models:
         lines += [f"## {model.name}", "", *_variants(results, [model])]
-    lines += ["## Check by check, all models", "", *_checks(results), *_message(results), *_think(results)]
+    lines += ["## Check by check, all models", "", *_checks(results), *_message(results), *_think(results), *_skills(results)]
     lines += [
         "Rates: 95% Wilson interval, and the number of replies. Differences: in points, with a 95% interval that counts each question once, and the number of pairs.",
         "",
@@ -1015,7 +1072,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--read", help="the replies to read by hand (.md), outside the repo")
     parser.add_argument("--only-report", default="", help="checks that failed the pilot: shown, and decide nothing")
     parser.add_argument("--candidates", type=Path, help="JSON with the dimensions each method found per question")
-    parser.add_argument("--batches", default="first", help="the questions that count: first, or first,second (default: first)")
+    parser.add_argument("--batches", default="first", help="the questions that count: first, or first,second; skills alone for U18a's part (default: first)")
     parser.add_argument("--ship", default=REFERENCE, help="the variant to hold against the ship bar")
     args = parser.parse_args(argv)
     out, read = output_path(args.out), output_path(args.read) if args.read else None
