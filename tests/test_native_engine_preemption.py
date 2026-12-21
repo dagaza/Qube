@@ -100,10 +100,10 @@ class PreemptionPolicyTests(unittest.TestCase):
 
     def test_purge_background_before_chat_enqueue_pattern(self) -> None:
         q = PriorityCommandQueue()
-        q.put({"op": "chat_once"}, priority=EnginePriority.background)
-        q.put({"op": "profile_behavior"}, priority=EnginePriority.maintenance)
+        q.put({"op": "chat_once", "debug_caller": "memory_extraction"}, priority=EnginePriority.background)
+        q.put({"op": "chat_once", "debug_caller": "title"}, priority=EnginePriority.background)
         q.put({"op": "generate"}, priority=EnginePriority.interactive)
-        removed = q.purge(lambda c: c.get("op") in ("chat_once", "profile_behavior"))
+        removed = q.purge(lambda c: c.get("op") == "chat_once")
         self.assertEqual(removed, 2)
         self.assertEqual(q.get().get("op"), "generate")
 

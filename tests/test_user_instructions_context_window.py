@@ -76,6 +76,17 @@ def _load(engine, *, llama=None, fail: bool = False, tmp_path) -> list:
     return seen
 
 
+def _status_failing_once_ready(sent: list):
+    """The load's status line fails once the model is ready: its last step, after the window was recorded."""
+
+    def emit(message):
+        sent.append(message)
+        if message.startswith("Native model ready"):
+            raise RuntimeError("status line failed")
+
+    return patch.object(engine_mod.NativeLlamaEngine, "status_update", SimpleNamespace(emit=emit))
+
+
 # -- the engine ------------------------------------------------------------------------------------------------------
 
 
@@ -100,14 +111,12 @@ def test_a_failed_load_records_none(tmp_path) -> None:
 
 def test_a_load_that_fails_after_the_window_was_recorded_clears_it(tmp_path) -> None:
     engine = _engine()
-
-    def fail(self, *_args, **_kwargs):
-        raise RuntimeError("queue closed")
-
-    with patch.object(engine_mod.NativeLlamaEngine, "_stamp_enqueue_meta", fail):
+    sent: list = []
+    with _status_failing_once_ready(sent):
         seen = _load(engine, llama=_Llama(3072), tmp_path=tmp_path)
     assert seen == [(True, 3072), (False, None)]
     assert engine.loaded_window() is None and engine._llama is None
+    assert sent[-1] == "Native engine load failed"
 
 
 def test_an_unload_clears_the_window_before_the_model_is_freed() -> None:
@@ -333,14 +342,10 @@ class _CountedLlama(_Llama):
             raise RuntimeError("free failed")
 
 
-def _fail_after_the_model_was_set(self, *_args, **_kwargs):
-    raise RuntimeError("queue closed")  # the load's last step, after the window was recorded
-
-
 def test_a_load_that_fails_after_the_model_was_set_frees_it_once(tmp_path) -> None:
     engine = _engine()
     llama = _CountedLlama(3072, engine)
-    with patch.object(engine_mod.NativeLlamaEngine, "_stamp_enqueue_meta", _fail_after_the_model_was_set):
+    with _status_failing_once_ready([]):
         seen = _load(engine, llama=llama, tmp_path=tmp_path)
     assert seen == [(True, 3072), (False, None)]
     assert llama.closed == 1  # freed on the engine's thread, not by whichever thread drops it last
@@ -351,7 +356,7 @@ def test_a_load_that_fails_after_the_model_was_set_frees_it_once(tmp_path) -> No
 def test_a_failed_load_whose_free_fails_still_reports_the_failure(tmp_path) -> None:
     engine = _engine()
     llama = _CountedLlama(3072, engine, free_fails=True)
-    with patch.object(engine_mod.NativeLlamaEngine, "_stamp_enqueue_meta", _fail_after_the_model_was_set):
+    with _status_failing_once_ready([]):
         seen = _load(engine, llama=llama, tmp_path=tmp_path)
     assert seen == [(True, 3072), (False, None)]
     assert llama.closed == 1 and engine._llama is None
