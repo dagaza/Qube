@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from core.skills.types import Skill, SkillActivation, SkillContext
-from core.user_instructions.prompt import REQUESTED_APPROACH_START, without_section_lines
+from core.skills.user_skill import is_user_skill_id
+from core.user_instructions.prompt import REQUESTED_APPROACH_START, clean_text, without_section_lines
 
 _WRAPPER_HEAD = (
     "=== REASONING GUIDANCE (non-authoritative) ===\n"
@@ -100,8 +101,8 @@ def compose_skill_blocks(
     others (U18b, UD13a).
 
     Returns (requested_block, auto_block, chars_used, left_out). Both share the budget, and the order and the rule of
-    ``compose_skill_prompt_block``: by score, then priority, then id, each skill whole or not at all. Without a requested
-    skill, the wrapper is exactly ``compose_skill_prompt_block``'s.
+    ``compose_skill_prompt_block``: by score, then priority, then id (the user's own, as asked for), each skill whole or
+    not at all. Without a requested skill, the wrapper is exactly ``compose_skill_prompt_block``'s.
     """
     if not any(act.skill_id in requested_ids for act in activations):
         auto, used, left_out = compose_skill_prompt_block(
@@ -118,6 +119,11 @@ def compose_skill_blocks(
         if body:
             fragments.append((act.score, skill.priority, skill.id, _line(skill, body)))
 
+    def order(fragment: tuple[float, int, str, str]) -> tuple[float, int, str]:
+        # The user's own share a priority and have random ids: they stay in the order they were asked for.
+        score, priority, sid, _text = fragment
+        return -score, -priority, "" if is_user_skill_id(sid) else sid
+
     # Each block's own text counts with its first skill, as ``compose_skill_prompt_block`` counts the wrapper's.
     heads = {True: len(_REQUESTED_HEAD), False: len(_WRAPPER_HEAD) + len(_WRAPPER_TAIL) + 2}
     budget = max(0, int(total_char_budget))
@@ -126,7 +132,7 @@ def compose_skill_blocks(
     auto: list[str] = []
     left_out: list[str] = []
     used = 0
-    for _score, _prio, sid, line in sorted(fragments, key=lambda x: (-x[0], -x[1], x[2])):
+    for _score, _prio, sid, line in sorted(fragments, key=order):
         is_requested = sid in requested_ids
         kept = requested if is_requested else auto
         extra = len(line) + (1 if kept else heads[is_requested])
@@ -136,6 +142,7 @@ def compose_skill_blocks(
         kept.append(line)
         used += extra
 
-    requested_block = _REQUESTED_HEAD + without_section_lines("\n".join(requested)) if requested else ""
+    # Names and texts can be the user's own (U10a): neither passes for a section or a chat template's marker.
+    requested_block = _REQUESTED_HEAD + without_section_lines(clean_text("\n".join(requested))) if requested else ""
     auto_block = f"{_WRAPPER_HEAD}{chr(10).join(auto)}\n{_WRAPPER_TAIL}" if auto else ""
     return requested_block, auto_block, len(requested_block) + len(auto_block), tuple(left_out)

@@ -16,7 +16,7 @@ from core.knowledge.types import (
     SERVICE_LEGAL_KNOWLEDGE,
     SERVICE_SCIENTIFIC_EVIDENCE,
 )
-from core.skills.registry import iter_skills
+from core.skills.registry import iter_builtin_skills
 from ui.views.settings.registry import SETTINGS_SECTIONS
 
 GENERATED_BANNER = (
@@ -43,7 +43,7 @@ def _advanced_tool_ids() -> list[str]:
 
 def _skills_mutual_exclusion_groups() -> dict[str, list[tuple[str, str]]]:
     groups: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    for skill in iter_skills():
+    for skill in iter_builtin_skills():
         group = getattr(skill, "mutual_exclusion_group", None)
         if group:
             groups[str(group)].append((skill.id, skill.name))
@@ -362,7 +362,7 @@ def generate_composer_skills_markdown() -> str:
         ]
     )
 
-    for skill in sorted(iter_skills(), key=lambda s: (s.name.lower(), s.id)):
+    for skill in sorted(iter_builtin_skills(), key=lambda s: (s.name.lower(), s.id)):
         lines.append(f"### {skill.name} — `@[skill:{skill.id}]`")
         lines.append("")
         desc = (skill.description or "").strip()

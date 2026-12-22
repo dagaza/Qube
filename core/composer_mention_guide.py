@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from core.composer_attachments import COMPOSER_TOOLS, composer_preset_tools
 from core.composer_command_defs import COMPOSER_COMMANDS
-from core.skills.registry import iter_skills
+from core.skills.registry import iter_builtin_skills
 
 
 def build_composer_mention_guide_text() -> str:
     """Return the full user-facing @ composer guide (plain text)."""
     skill_lines: list[str] = []
-    for skill in sorted(iter_skills(), key=lambda s: (s.name.lower(), s.id)):
+    for skill in sorted(iter_builtin_skills(), key=lambda s: (s.name.lower(), s.id)):
         desc = (skill.description or "").strip()
         if desc:
             skill_lines.append(f"  • {skill.name} — @[skill:{skill.id}]\n    {desc}")

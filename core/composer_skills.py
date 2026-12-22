@@ -13,13 +13,14 @@ from core.composer_attachments import (
     strip_tokens_for_display,
 )
 from core.skills.registry import get_skill
+from core.skills.user_skill import is_user_skill_id
 
 _SKILL_TOKEN_RE = re.compile(r"@\[skill:([^\]]+)\]", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
 class ComposerSkillMention:
-    """Palette selection for a built-in reasoning skill."""
+    """Palette selection for a reasoning skill, Qube's or the user's own."""
 
     id: str
     label: str
@@ -110,7 +111,8 @@ def list_skill_mentions_for_palette(
         key=lambda s: (-int(s.priority), s.name.lower(), s.id),
     )
     for skill in skills:
-        if q and q not in skill.id and q not in skill.name.lower():
+        id_text = "" if is_user_skill_id(skill.id) else skill.id  # the user's own have ids nobody reads (UD101)
+        if q and q not in id_text and q not in skill.name.lower():
             desc = (skill.description or "").lower()
             if q not in desc:
                 continue

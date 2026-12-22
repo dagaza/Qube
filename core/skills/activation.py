@@ -11,12 +11,14 @@ from core.skills.types import (
     DROPPED_BUDGET,
     DROPPED_EXCLUSION,
     DROPPED_LIMIT,
+    DROPPED_MISSING,
     Skill,
     SkillActivation,
     SkillActivationResult,
     SkillContext,
     SkillSettings,
 )
+from core.skills.user_skill import is_user_skill_id
 
 logger = logging.getLogger("Qube.Skills")
 
@@ -146,6 +148,10 @@ def _resolve_forced_pairs(
     return pairs
 
 
+def _is_deleted(skill_id: str, skill_by_id: dict[str, Skill]) -> bool:
+    return is_user_skill_id(skill_id) and skill_id not in skill_by_id and get_skill(skill_id) is None
+
+
 def activate_skills(
     ctx: SkillContext,
     *,
@@ -168,7 +174,9 @@ def activate_skills(
             token_budget_applied=0,
             skipped_reason=skip,
             forced_skill_ids=forced_unique,
-            dropped=tuple((sid, skip, "") for sid in forced_unique),  # UV112, UD85
+            dropped=tuple(
+                (sid, DROPPED_MISSING if _is_deleted(sid, {}) else skip, "") for sid in forced_unique
+            ),  # UV112, UD85
         )
 
     if not settings.enabled and not forced_unique:
@@ -187,7 +195,7 @@ def activate_skills(
 
     auto_candidates: list[tuple[Skill, SkillActivation]] = []
     for skill in skill_list if settings.enabled else ():  # auto-detection off: only the skills asked for (UD96)
-        if skill.id in forced_ids:
+        if skill.id in forced_ids or is_user_skill_id(skill.id):  # the user's own come only when asked for (UD15)
             continue
         act = _score_skill(skill, ctx, settings)
         if act is not None:
@@ -205,7 +213,9 @@ def activate_skills(
     # Which requested skills the limits removed, and why (UD27). Which skill wins doesn't change.
     after_exclusion = {s.id for s, _a in excluded}
     kept = {s.id for s, _a in merged}
-    dropped: list[tuple[str, str, str]] = []
+    dropped: list[tuple[str, str, str]] = [
+        (sid, DROPPED_MISSING, "") for sid in forced_unique if _is_deleted(sid, skill_by_id)
+    ]
     for skill, _act in forced_pairs:
         if skill.id not in after_exclusion:
             winner = next(

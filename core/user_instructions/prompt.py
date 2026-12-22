@@ -77,8 +77,8 @@ _TEMPLATE_MARKER = re.compile(
 )
 
 
-def _clean(body: str) -> str:
-    """The body as saved, unable to close its block or to pass for a chat template's marker."""
+def clean_text(body: str) -> str:
+    """The user's text as saved, unable to close its block or to pass for a chat template's marker."""
     body = _FRAME_LINE.sub(lambda m: m[1] or m[2], body.strip("\n").rstrip())
     # A space after the first bracket is enough: "< |im_end|>" is ordinary text to every tokenizer tried.
     return _TEMPLATE_MARKER.sub(lambda m: f"{m[0][0]} {m[0][1:]}", body)
@@ -90,9 +90,9 @@ def render_instructions_text(layers: Sequence[InstructionLayer]) -> str:
     if not active:
         return ""
     if all(layer.kind == "user" for layer in active):
-        return "\n".join([_INTRODUCTION, *(_clean(layer.body) for layer in active)])
+        return "\n".join([_INTRODUCTION, *(clean_text(layer.body) for layer in active)])
     introduction = f"{_INTRODUCTION} {_CONFLICTS}" if len(active) > 1 else _INTRODUCTION
-    sections = [f"{_HEADINGS[layer.kind]}\n{_clean(layer.body)}" for layer in active]
+    sections = [f"{_HEADINGS[layer.kind]}\n{clean_text(layer.body)}" for layer in active]
     return f"{introduction}\n" + "\n\n".join(sections)
 
 

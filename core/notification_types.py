@@ -401,6 +401,12 @@ def skill_dropped_event(
                 lines.append(f"“{name}” was left out: it can't be used together with “{other}”.")
             else:
                 lines.append(f"“{name}” was left out: it can't be used together with another skill you asked for.")
+    deleted = sum(1 for s in skills if str(s.get("reason") or "") == "missing")
+    if deleted == 1:
+        lines.append("One of your skills wasn't used, because it no longer exists.")
+    elif deleted:
+        count = _COUNT_WORDS.get(deleted, str(deleted)).capitalize()
+        lines.append(f"{count} of your skills weren't used, because they no longer exist.")
     if skipped:
         because = _SKILLS_SKIPPED_BECAUSE[str(skipped[0].get("reason"))]
         if len(skipped) == 1:
