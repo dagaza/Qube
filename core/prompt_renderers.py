@@ -216,7 +216,9 @@ def _build_flatten_last_user(blocks: PromptBlocks) -> str:
     if salience:
         parts.append(f"[ACTIVE TOPIC]\n{salience.strip()}")
 
+    requested = [blocks.requested_approach] if blocks.requested_approach else []  # just before the question (U18b)
     if body and mode == "background" and follow_up:
+        parts.extend(requested)
         parts.append(f"[USER QUESTION]\n{query}")
         parts.append(f"[BACKGROUND CONTEXT]\n{body}")
     else:
@@ -232,9 +234,22 @@ def _build_flatten_last_user(blocks: PromptBlocks) -> str:
             if exemplar:
                 chunk = f"{body}\n{exemplar.rstrip()}"
             parts.append(f"{label}\n{chunk}")
+        parts.extend(requested)
         parts.append(f"[USER QUESTION]\n{query}")
 
     return "\n\n".join(parts)
+
+
+def _with_requested_approach(content: str, question: str, block: str) -> str:
+    """The skills the user asked for, just before the question (U18b, UQ17): after the sources, whose wrapper ends with
+    the question's label, and after the user's instructions, which go in front of all of it."""
+    if not block:
+        return content
+    if content == question or not content.endswith(question):
+        return f"{block}\n\n{QUESTION_START}\n{content}"
+    wrapper = content[: len(content) - len(question)]
+    label = wrapper.rstrip("\n").rfind("\n") + 1  # "USER QUERY:" or "USER QUESTION:"
+    return f"{wrapper[:label]}{block}\n\n{wrapper[label:]}{question}"
 
 
 def _instructions_go_before_the_question(blocks: PromptBlocks, history: list[dict[str, Any]]) -> bool:
@@ -268,6 +283,8 @@ def _render_with_system_message(blocks: PromptBlocks, compose: Callable[[PromptB
             messages[-1]["content"] = _wrap_conversation_ref(original, body)
         else:
             messages[-1]["content"] = _wrap_retrieval(original, body, mode, blocks=blocks)
+    if blocks.requested_approach and messages[-1]["role"] == "user":
+        messages[-1]["content"] = _with_requested_approach(messages[-1]["content"], original, blocks.requested_approach)
     if instructions_move:
         question = messages[-1]["content"]
         if question == original:  # sources come with headings of their own

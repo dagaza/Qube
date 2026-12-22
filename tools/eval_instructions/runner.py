@@ -222,6 +222,7 @@ class Bench:
             "reply_shape_hint": context.reply_shape.system_reply_hint,
             "reply_shape_parts": context.reply_shape.hint_parts,
             "skill_guidance": skills.prompt_block,
+            "requested_approach": skills.requested_block,
         }
         return AppTurn(blocks, context, plain.layout, None, skills=skills)
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Iterable
 
-from core.skills.prompt_compose import compose_skill_prompt_block
+from core.skills.prompt_compose import compose_skill_blocks
 from core.skills.registry import get_skill, iter_skills
 from core.skills.types import (
     DROPPED_BUDGET,
@@ -219,11 +219,12 @@ def activate_skills(
     activations = tuple(act for _skill, act in merged)
     skills_by_id = {s.id: s for s, _a in merged}
 
-    prompt_block, chars_used, left_out = compose_skill_prompt_block(
+    requested_block, prompt_block, chars_used, left_out = compose_skill_blocks(
         activations=activations,
         skills_by_id=skills_by_id,
         ctx=ctx,
         total_char_budget=settings.total_prompt_char_budget,
+        requested_ids=frozenset(forced_ids),
     )
     if left_out:
         # A skill the budget leaves out is no longer active (UV49); a requested one is recorded.
@@ -252,6 +253,7 @@ def activate_skills(
         forced_skill_ids=forced_unique,
         auto_skill_ids=auto_ids,
         dropped=tuple(dropped),
+        requested_block=requested_block,
     )
 
 

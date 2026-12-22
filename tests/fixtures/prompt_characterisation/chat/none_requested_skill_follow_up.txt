@@ -1,0 +1,76 @@
+===== system_ok
+[system]
+You are Qube, a highly capable offline AI assistant. Answer naturally and accurately. Today's date is 2026-01-01. This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused. When the answer is open-ended (story, joke, explanation), you may add one brief optional follow-up or invitation if it fits naturally. Only apply section formatting when the answer requires multiple distinct ideas or steps. Do not force section structure for single-fact or single-sentence answers. No citations or meta commentary. This is a follow-up in plain chat — no retrieved sources are attached to this turn. Do NOT use bracket citation tokens like [1], [2], or [W]. Answer only the user's latest question; do not repeat or recap prior assistant answers unless the user explicitly asks for a summary.
+[end]
+[user]
+Tell me about tomato plants.
+[end]
+[assistant]
+Tomatoes are warm-season plants.
+[end]
+[user]
+[REQUESTED APPROACH]
+The user asked you to apply the following approach to this message. Follow it, within Qube's rules on sources, citations and accuracy.
+[Garden planner] Start from the climate, then the soil, then the plants.
+
+[USER QUESTION]
+Why does it need sun?
+[end]
+===== short_system
+[system]
+You are Qube, a highly capable offline AI assistant. Answer naturally and accurately. Today's date is 2026-01-01. This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused. When the answer is open-ended (story, joke, explanation), you may add one brief optional follow-up or invitation if it fits naturally. Only apply section formatting when the answer requires multiple distinct ideas or steps. Do not force section structure for single-fact or single-sentence answers. No citations or meta commentary. This is a follow-up in plain chat — no retrieved sources are attached to this turn. Do NOT use bracket citation tokens like [1], [2], or [W]. Answer only the user's latest question; do not repeat or recap prior assistant answers unless the user explicitly asks for a summary.
+[end]
+[user]
+Tell me about tomato plants.
+[end]
+[assistant]
+Tomatoes are warm-season plants.
+[end]
+[user]
+[REQUESTED APPROACH]
+The user asked you to apply the following approach to this message. Follow it, within Qube's rules on sources, citations and accuracy.
+[Garden planner] Start from the climate, then the soil, then the plants.
+
+[USER QUESTION]
+Why does it need sun?
+[end]
+===== flatten_user
+[user]
+Tell me about tomato plants.
+[end]
+[assistant]
+Tomatoes are warm-season plants.
+[end]
+[user]
+[ASSISTANT INSTRUCTIONS]
+- You are Qube, a highly capable offline AI assistant. Answer naturally and accurately.
+- Today's date is 2026-01-01.
+- This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing.
+- Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+- When the answer is open-ended (story, joke, explanation), you may add one brief optional follow-up or invitation if it fits naturally. Only apply section formatting when the answer requires multiple distinct ideas or steps. Do not force section structure for single-fact or single-sentence answers. No citations or meta commentary.
+- This is a follow-up in plain chat — no retrieved sources are attached to this turn. Do NOT use bracket citation tokens like [1], [2], or [W]. Answer only the user's latest question; do not repeat or recap prior assistant answers unless the user explicitly asks for a summary.
+
+[REQUESTED APPROACH]
+The user asked you to apply the following approach to this message. Follow it, within Qube's rules on sources, citations and accuracy.
+[Garden planner] Start from the climate, then the soil, then the plants.
+
+[USER QUESTION]
+Why does it need sun?
+[end]
+===== harmony
+<|start|>system<|message|>You are Qube, a highly capable offline AI assistant. Answer naturally and accurately. Today's date is 2026-01-01. This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused. When the answer is open-ended (story, joke, explanation), you may add one brief optional follow-up or invitation if it fits naturally. Only apply section formatting when the answer requires multiple distinct ideas or steps. Do not force section structure for single-fact or single-sentence answers. No citations or meta commentary. This is a follow-up in plain chat — no retrieved sources are attached to this turn. Do NOT use bracket citation tokens like [1], [2], or [W]. Answer only the user's latest question; do not repeat or recap prior assistant answers unless the user explicitly asks for a summary.
+
+Structure the user-visible reply as a brief opening line, then 2–4 short sections. Put each section label on its own line (examples: Cleaning, Temperature, Social). Write complete sentences in every section and end the reply after the last section. Do not restate the question, add a sources list, or narrate your reasoning process.<|end|>
+<|start|>user<|message|>[Conversation so far]
+User: Tell me about tomato plants.
+Assistant: Tomatoes are warm-season plants.
+
+[Current message]
+User: [REQUESTED APPROACH]
+The user asked you to apply the following approach to this message. Follow it, within Qube's rules on sources, citations and accuracy.
+[Garden planner] Start from the climate, then the soil, then the plants.
+
+[USER QUESTION]
+Why does it need sun?<|end|>
+<|start|>assistant<|channel|>final<|message|>
+[end]

@@ -53,6 +53,9 @@ class SkillActivationResult:
     auto_skill_ids: tuple[str, ...] = ()
     # Each requested skill that left the turn: (skill id, reason, the skill that won an exclusion, else "").
     dropped: tuple[tuple[str, str, str], ...] = ()
+    # The skills the user asked for, as §5.14's block for the question's user message (U18b). ``prompt_block`` keeps
+    # today's wrapper for the auto-detected ones.
+    requested_block: str = ""
 
     def telemetry_dict(self) -> dict[str, Any]:
         forced = set(self.forced_skill_ids)
@@ -68,7 +71,7 @@ class SkillActivationResult:
             ],
             "skills_forced": list(self.forced_skill_ids),
             "skills_auto": list(self.auto_skill_ids),
-            "skills_prompt_chars": len(self.prompt_block or ""),
+            "skills_prompt_chars": len(self.prompt_block or "") + len(self.requested_block or ""),
             "skills_skipped_reason": self.skipped_reason,
             "skills_dropped": [
                 {"id": sid, "reason": reason, **({"with": other} if other else {})}

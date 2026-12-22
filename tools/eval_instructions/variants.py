@@ -8,9 +8,10 @@ UD23). ``reference`` is what Phase 1 built; every other variant differs from it 
 keeps the block in the system message after earlier replies too, with the sentence: what the app is to build for gpt-oss
 (UD53).
 
-For the batch ``skills``, ``requested_a`` and ``requested_b`` and their ``*_requested_*`` forms take the skills asked for
-out of today's non-authoritative wrapper and into §5.14's requested approach block: at the end of the system message (A)
-or just before the question (B), the two places of UQ17 (U18b).
+For the batch ``skills``, ``requested_a`` and ``requested_b`` and their ``*_requested_*`` forms put the skills asked for
+in §5.14's requested approach block at the end of the system message (A) or just before the question (B), the two places
+of UQ17, in one of three wordings (U18b). They measured the place; since then the app puts the block at B, in the first
+wording, and these take the skills' lines from it.
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ from core.prompt_blocks import PromptBlocks, build_prompt_blocks
 from core.prompt_renderers import render_messages
 from core.prompt_tiers import Dimension, split_governed
 from core.reply_shape_policy import ReplyShapePolicy
-from core.skills.prompt_compose import _WRAPPER_HEAD, _WRAPPER_TAIL
+from core.skills.prompt_compose import _REQUESTED_HEAD, REQUESTED_INTRODUCTION
 from core.user_instructions.prompt import frame_for_system, frame_for_user_message, render_instructions_text
 from core.user_instructions.types import InstructionLayer
 from tools.eval_instructions.scenarios import Scenario, load_filler
@@ -90,8 +91,8 @@ class Variant:
     length: int = 0  # characters of the whole profile, the rest being filler (UD20)
     rule_at: Literal["start", "middle", "end"] = "start"
     base: str = "reference"  # the variant it differs from in one point
-    # U18b: the skills asked for leave today's wrapper for the requested approach block, at the end of the system message
-    # (A) or just before the question (B). "" is today's wrapper.
+    # U18b: the skills asked for in the requested approach block, at the end of the system message (A) or just before the
+    # question (B). "" is where the app puts them: the wrapper before U18b, the block at B since.
     requested: Literal["", "a", "b"] = ""
     firm: bool = False  # the second wording of the requested approach block (U18b)
     message_first: bool = False  # the third: without naming the block, and the message's own form first (U18b)
@@ -266,9 +267,10 @@ def _with_last(messages: list[dict[str, Any]], content: str) -> list[dict[str, A
     return [*messages[:-1], {**messages[-1], "content": content}]
 
 
-def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, with_sources: bool) -> list[dict[str, Any]]:
-    """The form that ``flatten_user`` uses. With sources, the app has already put its own headings around the question."""
-    question = messages[-1]["content"] if with_sources else f"[USER QUESTION]\n{messages[-1]['content']}"
+def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, labelled: bool) -> list[dict[str, Any]]:
+    """The form that ``flatten_user`` uses. With sources or the skills asked for (U18b), the app has already put its own
+    headings around the question (``labelled``)."""
+    question = messages[-1]["content"] if labelled else f"[USER QUESTION]\n{messages[-1]['content']}"
     return _with_last(messages, f"{frame_for_user_message(text)}\n\n{question}")
 
 
@@ -305,11 +307,7 @@ def _name_the_question_below(messages: list[dict[str, Any]], body: str) -> list[
 
 # ---------------------------------------------------------------- the requested approach block (U18b)
 
-REQUESTED_INTRODUCTION = (
-    "The user asked you to apply the following approach to this message. "
-    "Follow it, within Qube's rules on sources, citations and accuracy."
-)
-# Today's skills come before Qube's reply-shape hints, which can contradict them ("Do not restate or analyze the user's
+# Before U18b, the skills came before Qube's reply-shape hints, which can contradict them ("Do not restate or analyze the user's
 # request", or on gpt-oss "a brief opening line, then 2–4 short sections"). This one says which wins, as the user's
 # instructions do.
 REQUESTED_INTRODUCTION_FIRM = (
@@ -324,11 +322,16 @@ REQUESTED_INTRODUCTION_MESSAGE = (
 )
 
 
-def requested_block(guidance: str, *, in_system: bool, introduction: str = REQUESTED_INTRODUCTION) -> str:
-    """§5.14's block, with the skills' lines from today's wrapper. A user message gets a section heading instead."""
-    if not (guidance.startswith(_WRAPPER_HEAD) and guidance.endswith(_WRAPPER_TAIL)):
-        raise ValueError("the skills' guidance no longer has today's wrapper")
-    lines = guidance.removeprefix(_WRAPPER_HEAD).removesuffix(_WRAPPER_TAIL).strip()
+def skill_lines(blocks: dict[str, Any]) -> str:
+    """The lines of the skills the turn asked for, from the app's requested approach block."""
+    block = (blocks.get("requested_approach") or "").strip()
+    if block and not block.startswith(_REQUESTED_HEAD):
+        raise ValueError("the app's requested approach block no longer starts as it did")
+    return block.removeprefix(_REQUESTED_HEAD).strip()
+
+
+def requested_block(lines: str, *, in_system: bool, introduction: str = REQUESTED_INTRODUCTION) -> str:
+    """§5.14's block with the skills' lines. A user message gets a section heading, a system message a frame."""
     if in_system:
         return f"=== REQUESTED APPROACH ===\n{introduction}\n{lines}\n=== END REQUESTED APPROACH ==="
     return f"[REQUESTED APPROACH]\n{introduction}\n{lines}"
@@ -367,8 +370,8 @@ class Prompt:
 def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: ReplyShapePolicy, layout: str) -> Prompt:
     """``blocks`` are the arguments the app gives to ``build_prompt_blocks`` on this turn, without a profile."""
     if variant.requested:
-        guidance = (blocks.get("skill_guidance") or "").strip()
-        base = build(replace(variant, requested=""), scenario, {**blocks, "skill_guidance": ""} if guidance else blocks, policy, layout)
+        guidance = skill_lines(blocks)
+        base = build(replace(variant, requested=""), scenario, {**blocks, "requested_approach": ""} if guidance else blocks, policy, layout)
         if not guidance:
             return base
         place = _requested_at_the_end if variant.requested == "a" else _requested_before_the_question
@@ -396,7 +399,7 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
         moves = _block_is_in_the_system_message if variant.placement == "always" else _block_is_before_earlier_replies
         if not moves(messages):
             return build(VARIANTS[variant.base], scenario, blocks, policy, layout)
-        messages = _place_before_the_question(messages, text, with_sources=with_sources)
+        messages = _place_before_the_question(messages, text, labelled=with_sources or bool(built.requested_approach))
     if text and variant.reminder and _block_is_before_earlier_replies(messages):
         messages = _with_last(messages, f"{messages[-1]['content']}\n\n{REMINDER}")
     return Prompt(messages, replace(policy, governed_dimensions=governed), built.dropped_soft)

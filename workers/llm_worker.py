@@ -58,6 +58,8 @@ from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mo
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
 from core.skills import activate_skills, build_skill_context, left_out_notice
+from core.skills.prompt_compose import requested_block_reserve
+from core.skills.registry import get_skill
 from core.app_settings import get_skill_settings, get_skills_debug_log_enabled
 from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
@@ -402,16 +404,20 @@ def _turn_forced_skill_ids(worker: Any) -> tuple[str, ...]:
 
 
 def _turn_skills_reserve_chars(worker: Any) -> int:
-    """Room the budget keeps for the skills block: the whole skills budget when a skill can come on this turn
-    (auto-detection on, or a skill the turn forces), else none (U3e, UV96). Skills are chosen after the budget, but
-    everything that decides whether one can come is known before it. Unreadable settings keep the default reserve."""
+    """Room the budget keeps for the skills: the whole skills budget when auto-detection is on; with it off, what the
+    skills the turn forces can take in the requested approach block, at most the skills budget (U18b, UD13); else none
+    (U3e, UV96). Skills are chosen after the budget, but everything that decides which can come is known before it.
+    Unreadable settings keep the default reserve."""
     try:
         settings = get_skill_settings()
         budget = int(settings.total_prompt_char_budget)
         enabled = bool(settings.enabled)
     except Exception:
         return 1200
-    return budget if enabled or _turn_forced_skill_ids(worker) else 0
+    if enabled:
+        return budget
+    forced = [skill for skill in map(get_skill, _turn_forced_skill_ids(worker)) if skill is not None]
+    return min(budget, requested_block_reserve(forced))
 
 
 def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -> tuple[int, int | None, int]:
@@ -5474,6 +5480,7 @@ class LLMWorker(QThread):
             reply_shape_hint=turn_ctx.reply_shape.system_reply_hint,
             reply_shape_parts=turn_ctx.reply_shape.hint_parts,
             skill_guidance=skill_result.prompt_block,
+            requested_approach=skill_result.requested_block,
             retrieval_source_count=len(all_ui_sources),
             web_hit_count=sum(
                 1

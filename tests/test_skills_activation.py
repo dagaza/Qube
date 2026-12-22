@@ -243,7 +243,8 @@ class ExtendedSkillActivationTests(unittest.TestCase):
             settings=_ENABLED,
             forced_skill_ids=("socratic_tutor",),
         )
-        self.assertIn("[Socratic tutor]", result.prompt_block)
+        self.assertIn("[Socratic tutor]", result.requested_block)  # U18b
+        self.assertNotIn("[Socratic tutor]", result.prompt_block)
         self.assertIn("skills_forced", result.telemetry_dict())
 
     def test_forced_plus_auto_respects_max_active(self) -> None:

@@ -52,6 +52,8 @@ _SYSTEM_START = "=== USER INSTRUCTIONS ==="
 _SYSTEM_END = "=== END USER INSTRUCTIONS ==="
 _MESSAGE_START = "[USER INSTRUCTIONS]"
 QUESTION_START = "[USER QUESTION]"
+# The skills the user asked for with @, just before the question (U18b, UQ17).
+REQUESTED_APPROACH_START = "[REQUESTED APPROACH]"
 
 # A line of the body that looks like the frame would end the block early.
 _FRAME_LINE = re.compile(r"^[ \t]*(?:=+[ \t]*((?:END[ \t]+)?USER INSTRUCTIONS)[ \t]*=+|\[[ \t]*(USER INSTRUCTIONS)[ \t]*\])[ \t]*$", re.M | re.I)
@@ -59,7 +61,7 @@ _FRAME_LINE = re.compile(r"^[ \t]*(?:=+[ \t]*((?:END[ \t]+)?USER INSTRUCTIONS)[ 
 # The labels of what follows the block in a user message (``core/prompt_renderers.py``).
 _SECTION_LINE = re.compile(
     r"^[ \t]*(?:\[[ \t]*(ASSISTANT INSTRUCTIONS|ACTIVE TOPIC|USER QUESTION|(?:RETRIEVED|BACKGROUND) CONTEXT"
-    r"|REFERENCED CONVERSATION)[ \t]*\]"
+    r"|REFERENCED CONVERSATION|REQUESTED APPROACH)[ \t]*\]"
     r"|=+[ \t]*((?:SYSTEM RETRIEVED CONTEXT|POTENTIALLY RELEVANT USER CONTEXT|CITATION FORMAT"
     r"|(?:END[ \t]+)?REFERENCED CONVERSATION)\b[^=\n]*?)[ \t]*=+"
     r"|(USER (?:QUERY|QUESTION)):)[ \t]*$",
@@ -171,6 +173,11 @@ def frame_for_user_message(text: str) -> str:
     return f"{_MESSAGE_START}\n" + _SECTION_LINE.sub(lambda m: m[1] or m[2] or m[3], text) if text else ""
 
 
+def without_section_lines(text: str) -> str:
+    """Text that goes in front of the question with no line that can pass for one of its sections' labels."""
+    return _SECTION_LINE.sub(lambda m: m[1] or m[2] or m[3], text)
+
+
 def frame_away_from_the_rules(text: str) -> str:
     """The same section when Qube's rules are in the system message."""
     introduction, line_end, rest = text.partition("\n")
@@ -178,7 +185,8 @@ def frame_away_from_the_rules(text: str) -> str:
 
 
 def without_instructions(message: str) -> str:
-    """A user message without the block in front of its question, for code that reads the question back."""
-    if not message.startswith(f"{_MESSAGE_START}\n"):
+    """A user message without the blocks in front of its question, for code that reads the question back: the user's
+    instructions, and the skills they asked for (U18b)."""
+    if not message.startswith((f"{_MESSAGE_START}\n", f"{REQUESTED_APPROACH_START}\n")):
         return message
     return message.split(f"{QUESTION_START}\n", 1)[-1]

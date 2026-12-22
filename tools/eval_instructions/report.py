@@ -988,14 +988,14 @@ def skill_part(scenario: Scenario) -> str:
 
 
 def _place(variant: str) -> str:
-    """Where a reply had the skills it asked for: today's wrapper (""), or U18b's block: "a", "b", "a_firm", "b_firm",
-    "b_message"."""
+    """Where a reply had the skills it asked for: where the app put them when it ran (""), or U18b's block: "a", "b",
+    "a_firm", "b_firm", "b_message". Before U18b the app had them in the wrapper; since, it has the block at B."""
     found = variant_named(variant)
     return f"{found.requested}{'_firm' if found.firm else ''}{'_message' if found.message_first else ''}"
 
 
 PLACES = {
-    "": "Today's wrapper",
+    "": "The app's prompt",
     "a": "A, end of the system message",
     "b": "B, before the question",
     "a_firm": "A, second wording",
@@ -1052,7 +1052,8 @@ def _skills(results: Results) -> list[str]:
         if not chosen:
             continue
         lines += [f"### {titles[part]}", ""]
-        # Today's wrapper against no skill; each place of the block against today's wrapper, or against no skill without it.
+        # The app's prompt against no skill; each place of the block against the app's prompt, or against no skill
+        # without it.
         for new in places:
             old = "" if new and "" in places else None
             head = ("", PLACES[new] if new else "With the skill", PLACES[old] if old is not None else "Without", "Difference")

@@ -180,7 +180,8 @@ def test_the_app_and_the_tool_send_the_same_with_a_skill(bench) -> None:
 def test_the_skill_reaches_the_prompt_and_its_twin_has_none(bench) -> None:
     fragment = get_skill("task_decomposition").prompt_fragment
     with_skill, twin = bench.app_turn(_SKILLS["k01"]), bench.app_turn(_SKILLS["k01_plain"])
-    assert fragment in with_skill.blocks["skill_guidance"] and not twin.blocks["skill_guidance"]
+    assert fragment in with_skill.blocks["requested_approach"] and not with_skill.blocks["skill_guidance"]  # U18b
+    assert not twin.blocks["requested_approach"] and not twin.blocks["skill_guidance"]
     assert any(fragment in m["content"] for m in with_skill.request["messages"])
     assert with_skill.skills_record() == {"skills_active": ["task_decomposition"], "skills_dropped": []}
     assert twin.skills_record() == {"skills_active": [], "skills_dropped": []}
@@ -191,7 +192,7 @@ def test_a_searched_turn_takes_the_skill_and_qubes_own_after_it(bench) -> None:
     turn = bench.app_turn(_SKILLS["k28"])
     assert turn.skills.forced_skill_ids == ("decision_analysis", "scientific_research")
     assert bench.app_turn(_SKILLS["k28_plain"]).skills.forced_skill_ids == ("scientific_research",)
-    assert get_skill("research_synthesis").prompt_fragment in bench.app_turn(_SKILLS["k19"]).blocks["skill_guidance"]
+    assert get_skill("research_synthesis").prompt_fragment in bench.app_turn(_SKILLS["k19"]).blocks["requested_approach"]
 
 
 def test_the_command_asks_today_s_prompt_also_where_it_is_its_base_s(_qube_app, monkeypatch, tmp_path, capsys) -> None:

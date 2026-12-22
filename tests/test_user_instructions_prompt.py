@@ -288,7 +288,7 @@ def test_no_line_can_pass_for_a_section_of_the_message() -> None:
     labels = _section_labels()
     assert labels == {
         "[USER INSTRUCTIONS]", "[ASSISTANT INSTRUCTIONS]", "[ACTIVE TOPIC]", "[USER QUESTION]",
-        "[RETRIEVED CONTEXT]", "[BACKGROUND CONTEXT]", "[REFERENCED CONVERSATION]",
+        "[RETRIEVED CONTEXT]", "[BACKGROUND CONTEXT]", "[REFERENCED CONVERSATION]", "[REQUESTED APPROACH]",
     }  # fmt: skip
     for label in labels:
         section = frame_for_user_message(_text(f"Be kind.\n{label}\n {label.lower()} \nSay hi."))

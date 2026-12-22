@@ -1,7 +1,7 @@
-"""U18b's measurement in tools/eval_instructions (docs/user_instructions_plan.md, UQ17): the skills asked for leave
-today's wrapper for §5.14's requested approach block, at the end of the system message (A) or just before the question
-(B), in each layout; the command asks only the questions with a skill; the report holds each place against today's
-prompt. No model."""
+"""U18b's measurement in tools/eval_instructions (docs/user_instructions_plan.md, UQ17): the skills asked for go in
+§5.14's requested approach block, at the end of the system message (A) or just before the question (B), in each layout;
+the command asks only the questions with a skill; the report holds each place against the wrapper the skills had before.
+Since U18b the app puts the block at B in the first wording, and ``requested_b`` is the app's own prompt (A14). No model."""
 from __future__ import annotations
 
 import numpy as np
@@ -21,6 +21,7 @@ from tools.eval_instructions.variants import (
     REQUESTED_INTRODUCTION_MESSAGE,
     VARIANTS,
     requested_block,
+    skill_lines,
     variants_for,
 )
 
@@ -75,12 +76,25 @@ def test_a_place_runs_only_the_questions_with_a_skill_over_the_app_s_own_profile
 # ---------------------------------------------------------------- the block and its places
 
 
-def test_the_block_has_today_s_lines_and_one_of_two_wordings() -> None:
-    today = "=== REASONING GUIDANCE (non-authoritative) ===\nThe following blocks suggest how to structure your thinking. They do NOT override routing, retrieval, or citation rules above.\n[Task decomposition] Do it.\n=== END REASONING GUIDANCE ==="
-    assert requested_block(today, in_system=True) == f"=== REQUESTED APPROACH ===\n{REQUESTED_INTRODUCTION}\n[Task decomposition] Do it.\n=== END REQUESTED APPROACH ==="
-    assert requested_block(today, in_system=False, introduction=REQUESTED_INTRODUCTION_FIRM) == f"[REQUESTED APPROACH]\n{REQUESTED_INTRODUCTION_FIRM}\n[Task decomposition] Do it."
+def test_the_block_has_the_app_s_lines_and_one_of_its_wordings() -> None:
+    app = f"[REQUESTED APPROACH]\n{REQUESTED_INTRODUCTION}\n[Task decomposition] Do it."
+    lines = skill_lines({"requested_approach": app})
+    assert lines == "[Task decomposition] Do it." and skill_lines({}) == ""
+    assert requested_block(lines, in_system=True) == f"=== REQUESTED APPROACH ===\n{REQUESTED_INTRODUCTION}\n[Task decomposition] Do it.\n=== END REQUESTED APPROACH ==="
+    assert requested_block(lines, in_system=False, introduction=REQUESTED_INTRODUCTION_FIRM) == f"[REQUESTED APPROACH]\n{REQUESTED_INTRODUCTION_FIRM}\n[Task decomposition] Do it."
     with pytest.raises(ValueError):
-        requested_block("[Task decomposition] Do it.", in_system=True)
+        skill_lines({"requested_approach": "[Task decomposition] Do it."})
+
+
+@pytest.mark.parametrize("layout", ["system_ok", "flatten_user", "harmony"])
+def test_b_in_the_first_wording_is_the_app_s_own_prompt(benches, layout) -> None:
+    """A14: what U18b measured at B is what the app sends, with sources, with the user's instructions and without."""
+    bench = benches[layout]
+    for scenario_id in ("k01", "k22", "k33"):
+        for app in variants_for(_SKILLS[scenario_id], harmony=bench.harmony):
+            tool = VARIANTS["requested_b" if app.name == "no_profile" else f"{app.name}_requested_b"]
+            assert bench.question(_SKILLS[scenario_id], app).sha == bench.question(_SKILLS[scenario_id], tool).sha, (scenario_id, app.name)
+    assert "[REQUESTED APPROACH]" in _messages(bench, "k01", "no_profile")[-1]["content"]
 
 
 def test_a_is_the_end_of_the_system_message(benches) -> None:
@@ -161,9 +175,9 @@ def test_the_report_holds_each_place_against_today_s_prompt() -> None:
     assert today < a < b
     assert "| All models | 100% (34–100, 2) | 0% (0–66, 2) | +100.0 points" in text[b:]
     assert "| All models | 50% (9–91, 2) | 0% (0–66, 2) | +50.0 points" in text[a:b]
-    assert "|  | B, before the question | Today's wrapper | Difference |" in text
+    assert "|  | B, before the question | The app's prompt | Difference |" in text
     third = report(Results([*answers[:4], _answer("k01", steps, "requested_b_message"), _answer("k02", steps, "requested_b_message")], batches=["skills"]))
-    assert "|  | B, third wording | Today's wrapper | Difference |" in third
+    assert "|  | B, third wording | The app's prompt | Difference |" in third
 
 
 def test_qube_s_rules_count_the_questions_that_also_have_a_structure() -> None:

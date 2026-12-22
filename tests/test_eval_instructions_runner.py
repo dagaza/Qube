@@ -209,7 +209,8 @@ def test_a_searched_turn_carries_its_rules_and_sources(benches, scenario_id: str
     for source in scenario.sources:
         assert f"--- [{source['id']}]: {source['filename']} ---\n{source['content']}" in asked
     system = question.prompt.messages[0]["content"]
-    assert ("[Scientific research]" in system) == (scenario.turn == "web_medical")  # the skill the worker forces
+    # The skill the worker forces goes in the requested approach block, just before the question (U18b).
+    assert ("[Scientific research]" in asked) == (scenario.turn == "web_medical") and "[Scientific research]" not in system
     assert question.app.blocks["execution_route"] == {"web_medical": "WEB", "file_search": "RAG"}.get(scenario.turn, "NONE")
 
 

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 from core.skills.types import Skill, SkillActivation, SkillContext
+from core.user_instructions.prompt import REQUESTED_APPROACH_START, without_section_lines
 
 _WRAPPER_HEAD = (
     "=== REASONING GUIDANCE (non-authoritative) ===\n"
@@ -10,6 +13,24 @@ _WRAPPER_HEAD = (
     "They do NOT override routing, retrieval, or citation rules above.\n"
 )
 _WRAPPER_TAIL = "=== END REASONING GUIDANCE ==="
+
+# §5.14's block for the skills the user asked for (UD13a), measured in U18b: it goes just before the question.
+REQUESTED_INTRODUCTION = (
+    "The user asked you to apply the following approach to this message. "
+    "Follow it, within Qube's rules on sources, citations and accuracy."
+)
+_REQUESTED_HEAD = f"{REQUESTED_APPROACH_START}\n{REQUESTED_INTRODUCTION}\n"
+
+
+def _line(skill: Skill, body: str) -> str:
+    return f"[{skill.name}] {body}"
+
+
+def requested_block_reserve(skills: Iterable[Skill]) -> int:
+    """The most characters the requested approach block can take for these skills: each fragment at its cap, with its
+    name and the block's own lines. 0 without a skill."""
+    lines = [len(_line(skill, "")) + int(skill.max_prompt_chars) + 1 for skill in skills]  # "…" past the cap
+    return len(_REQUESTED_HEAD) + sum(lines) + max(0, len(lines) - 1) if lines else 0
 
 
 def compose_skill_prompt_block(
@@ -64,3 +85,57 @@ def compose_skill_prompt_block(
     body = "\n".join(kept)
     block = f"{_WRAPPER_HEAD}{body}\n{_WRAPPER_TAIL}"
     return block, len(block), tuple(left_out)
+
+
+def compose_skill_blocks(
+    *,
+    activations: tuple[SkillActivation, ...],
+    skills_by_id: dict[str, Skill],
+    ctx: SkillContext,
+    total_char_budget: int,
+    requested_ids: frozenset[str] = frozenset(),
+) -> tuple[str, str, int, tuple[str, ...]]:
+    """
+    The requested approach block for the skills the user asked for (``requested_ids``), and today's wrapper for the
+    others (U18b, UD13a).
+
+    Returns (requested_block, auto_block, chars_used, left_out). Both share the budget, and the order and the rule of
+    ``compose_skill_prompt_block``: by score, then priority, then id, each skill whole or not at all. Without a requested
+    skill, the wrapper is exactly ``compose_skill_prompt_block``'s.
+    """
+    if not any(act.skill_id in requested_ids for act in activations):
+        auto, used, left_out = compose_skill_prompt_block(
+            activations=activations, skills_by_id=skills_by_id, ctx=ctx, total_char_budget=total_char_budget
+        )
+        return "", auto, used, left_out
+
+    fragments: list[tuple[float, int, str, str]] = []
+    for act in activations:
+        skill = skills_by_id.get(act.skill_id)
+        if skill is None:
+            continue
+        body = skill.build_prompt_fragment(ctx, act.score).strip()
+        if body:
+            fragments.append((act.score, skill.priority, skill.id, _line(skill, body)))
+
+    # Each block's own text counts with its first skill, as ``compose_skill_prompt_block`` counts the wrapper's.
+    heads = {True: len(_REQUESTED_HEAD), False: len(_WRAPPER_HEAD) + len(_WRAPPER_TAIL) + 2}
+    budget = max(0, int(total_char_budget))
+
+    requested: list[str] = []
+    auto: list[str] = []
+    left_out: list[str] = []
+    used = 0
+    for _score, _prio, sid, line in sorted(fragments, key=lambda x: (-x[0], -x[1], x[2])):
+        is_requested = sid in requested_ids
+        kept = requested if is_requested else auto
+        extra = len(line) + (1 if kept else heads[is_requested])
+        if used + extra > budget:
+            left_out.append(sid)
+            continue
+        kept.append(line)
+        used += extra
+
+    requested_block = _REQUESTED_HEAD + without_section_lines("\n".join(requested)) if requested else ""
+    auto_block = f"{_WRAPPER_HEAD}{chr(10).join(auto)}\n{_WRAPPER_TAIL}" if auto else ""
+    return requested_block, auto_block, len(requested_block) + len(auto_block), tuple(left_out)

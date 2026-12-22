@@ -10,7 +10,7 @@ from dataclasses import replace
 from core.notification_policy import plan_delivery
 from core.notification_types import NotificationSeverity, skill_dropped_event
 from core.skills.activation import activate_skills, left_out_notice
-from core.skills.prompt_compose import _WRAPPER_HEAD, _WRAPPER_TAIL
+from core.skills.prompt_compose import _REQUESTED_HEAD
 from core.skills.registry import get_skill, iter_skills, reset_registry_for_tests
 from core.skills.types import DROPPED_BUDGET, DROPPED_EXCLUSION, DROPPED_LIMIT, SkillSettings
 from tests.prompt_characterisation_other_cases import (
@@ -30,8 +30,9 @@ _SKIPS = {
 
 
 def _block_lines(block: str) -> list[str]:
-    assert block.startswith(_WRAPPER_HEAD) and block.endswith(_WRAPPER_TAIL)
-    return block[len(_WRAPPER_HEAD) : -len(_WRAPPER_TAIL)].strip("\n").split("\n")
+    """The skills' lines of the requested approach block, where the skills asked for go (U18b)."""
+    assert block.startswith(_REQUESTED_HEAD)
+    return block[len(_REQUESTED_HEAD) :].split("\n")
 
 
 def _fragment(skill_id: str, ctx) -> str:
@@ -45,13 +46,13 @@ class RequestedSkillsDroppedTests(unittest.TestCase):
 
     def test_the_budget_leaves_a_skill_out_whole(self) -> None:
         result = activate_case(SkillCase("cut", forced=("scientific_research",), char_budget=300))
-        self.assertEqual(result.prompt_block, "")  # it was cut mid-text before (UV30)
+        self.assertEqual(result.requested_block + result.prompt_block, "")  # it was cut mid-text before (UV30)
         self.assertEqual(result.dropped, (("scientific_research", DROPPED_BUDGET, ""),))
         self.assertEqual(result.activations, ())  # no longer listed as active (UV49)
 
     def test_below_the_wrapper_the_skill_is_recorded_and_not_active(self) -> None:
         result = activate_case(SkillCase("tiny", forced=("scientific_research",), char_budget=100))
-        self.assertEqual(result.prompt_block, "")
+        self.assertEqual(result.requested_block + result.prompt_block, "")
         self.assertEqual(result.dropped, (("scientific_research", DROPPED_BUDGET, ""),))
         self.assertEqual(result.telemetry_dict()["skills_active"], [])
 
@@ -61,7 +62,7 @@ class RequestedSkillsDroppedTests(unittest.TestCase):
         dropped = {sid for sid, reason, _ in result.dropped if reason == DROPPED_BUDGET}
         self.assertTrue(dropped)
         self.assertEqual(kept | dropped, set(THREE_LONGEST_SKILLS))
-        self.assertEqual(len(_block_lines(result.prompt_block)), len(kept))
+        self.assertEqual(len(_block_lines(result.requested_block)), len(kept))
 
     def test_four_requested_skills_record_the_fourth_under_the_limit(self) -> None:
         result = activate_case(SkillCase("four", forced=(*THREE_LONGEST_SKILLS, "scientific_research")))
@@ -117,12 +118,13 @@ class RequestedSkillsDroppedTests(unittest.TestCase):
             whole = {_fragment(sid, ctx) for sid in forced}
             for budget in range(0, 8001, 50):
                 result = activate_case(SkillCase("any", forced=forced, char_budget=budget))
-                if not result.prompt_block:
+                self.assertEqual(result.prompt_block, "")
+                if not result.requested_block:
                     self.assertEqual({sid for sid, _r, _o in result.dropped}, set(forced))
                     continue
-                for line in _block_lines(result.prompt_block):
+                for line in _block_lines(result.requested_block):
                     self.assertIn(line, whole, (forced, budget))
-                self.assertLessEqual(len(result.prompt_block), budget)
+                self.assertLessEqual(len(result.requested_block), budget)
 
 
 class LeftOutNoticeTests(unittest.TestCase):
