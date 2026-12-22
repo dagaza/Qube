@@ -83,7 +83,6 @@ KEY_SKILLS_ENABLED = "qube.skills.enabled"
 KEY_SKILLS_MIN_ACTIVATION_SCORE = "qube.skills.min_activation_score"
 KEY_SKILLS_MAX_ACTIVE = "qube.skills.max_active_skills"
 KEY_SKILLS_PROMPT_CHAR_BUDGET = "qube.skills.total_prompt_char_budget"
-KEY_SKILLS_EMBEDDING_BOOST = "qube.skills.embedding_boost_enabled"
 KEY_SKILLS_DEBUG_LOG_ENABLED = "qube.skills.debug_log_enabled"
 KEY_CITATION_INTEGRITY_ENFORCE = "qube.citations.integrity_enforce"
 KEY_CITATION_INTEGRITY_UI_LINKIFY = "qube.citations.integrity_ui_linkify"
@@ -673,10 +672,6 @@ def get_skills_total_prompt_char_budget() -> int:
         return 1200
 
 
-def get_skills_embedding_boost_enabled() -> bool:
-    return bool(_store().get(KEY_SKILLS_EMBEDDING_BOOST, True))
-
-
 def get_skills_debug_log_enabled() -> bool:
     return bool(_store().get(KEY_SKILLS_DEBUG_LOG_ENABLED, False))
 
@@ -694,7 +689,6 @@ def get_skill_settings():
         min_activation_score=get_skills_min_activation_score(),
         max_active_skills=get_skills_max_active_skills(),
         total_prompt_char_budget=get_skills_total_prompt_char_budget(),
-        embedding_boost_enabled=get_skills_embedding_boost_enabled(),
         debug_log_enabled=get_skills_debug_log_enabled(),
     )
 

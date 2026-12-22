@@ -52,14 +52,15 @@ SKILL_CASES: tuple[SkillCase, ...] = (
     SkillCase("skills_none_match", auto=True),
     SkillCase("skills_forced", forced=("scientific_research",)),
     SkillCase("skills_forced_with_sources", forced=("scientific_research",), with_sources=True),
-    # The same skill, found by auto-detection: today the block is identical. U18 changes that.
+    # The same skill, found by auto-detection: it keeps the wrapper, where ``skills_forced`` has the requested approach
+    # block (U18b).
     SkillCase("skills_auto", _STUDY_QUERY, auto=True),
     SkillCase("skills_forced_and_auto", _STUDY_QUERY, forced=("socratic_tutor",), auto=True),
     # The higher score comes first, although the other skill has the higher priority.
     SkillCase("skills_auto_ranked_by_score", "Write an essay outline and proofread the draft, citing research evidence.", auto=True),
     SkillCase("skills_three_forced", forced=THREE_LONGEST_SKILLS),
-    # A requested skill is left out, and nothing says so (UV50): the limit is three skills, and two
-    # skills of one group exclude each other.
+    # A requested skill is left out: the limit is three skills, and two skills of one group exclude each other. U16
+    # says so in the chat (UV50).
     SkillCase("skills_four_forced", forced=(*THREE_LONGEST_SKILLS, "scientific_research")),
     SkillCase("skills_two_forced_of_one_group", forced=("creative_writing", "software_engineering")),
     # Budgets below the default, which only settings.json can set (UV30, UV49).
@@ -115,7 +116,9 @@ def activate_case(case: SkillCase) -> SkillActivationResult:
 
 def render_other_case(case: SkillCase | DeepResearchCase | DiagnosticsCase) -> str:
     if isinstance(case, SkillCase):
-        text = activate_case(case).prompt_block
+        result = activate_case(case)
+        # The skills asked for go in the requested approach block, then come the others' wrapper (U18b).
+        text = f"{result.requested_block}\n[end]\n{result.prompt_block}" if result.requested_block else result.prompt_block
     elif isinstance(case, DiagnosticsCase):
         text = diagnostics_system_addendum(diagnostics_bundle(case))
     else:

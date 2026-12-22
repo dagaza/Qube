@@ -66,10 +66,11 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     engine.add_argument("--stub", choices=("system_ok", "short_system", "flatten_user", "harmony"), help="no model: every answer is the same sentence")
     parser.add_argument("--out", help="the run file (.jsonl), outside the repo")
     parser.add_argument("--check-fidelity", action="store_true", help="compare the requests with the app's own turns, and ask nothing")
-    parser.add_argument("--groups", default="adherence,hard,message", help="adherence, hard, length, message (default: all but length)")
-    parser.add_argument("--batches", default="first", help="first, second, sources, more_sources, opposite, expand: the questions of U7, those of U8a, two sets of profiles that ask for sources, messages that contradict the profile, and follow-ups that ask for more detail (default: first)")
+    parser.add_argument("--groups", default="adherence,hard,message,skill", help="adherence, hard, length, message, skill (default: all but length)")
+    parser.add_argument("--batches", default="first", help="first, second, sources, more_sources, opposite, expand: the questions of U7, those of U8a, two sets of profiles that ask for sources, messages that contradict the profile, follow-ups that ask for more detail, and skills asked for with @ (default: first)")
     parser.add_argument("--scenarios", default="", help="only these ids, from any batch")
     parser.add_argument("--variants", default="", help="only these, also drops=length+format (default: all that apply)")
+    parser.add_argument("--requested", choices=("", "a", "b", "a_firm", "b_firm", "b_message", "lengths", "facts"), default="", help="the batch skills: the requested approach block at the end of the system message (a) or before the question (b), in place of where the app puts them; _firm is its second wording, b_message the third (U18b); lengths: the app's prompt and long skills of 1,000 to 4,000 characters (U18c); facts: its control, with lines that only state facts")
     parser.add_argument("--seeds", default="1")
     parser.add_argument("--think", action="store_true", help="Think on, for the scenarios of the Think sample, or for those named by --scenarios")
     parser.add_argument("--n-ctx", type=int, default=8192)
@@ -135,8 +136,9 @@ def main(argv: list[str] | None = None) -> int:
         questions = [
             (scenario, variant)
             for scenario in scenarios
-            for variant in ([variant_named(n) for n in _names(args.variants)] or variants_for(scenario, harmony=bench.harmony))
-            if not bench.is_its_base(scenario, variant)
+            for variant in ([variant_named(n) for n in _names(args.variants)] or variants_for(scenario, harmony=bench.harmony, requested=args.requested))
+            # The batch "skills" asks today's prompt by its name, also where it is its base's (U18a).
+            if scenario.batch == "skills" or not bench.is_its_base(scenario, variant)
         ]
         if not questions:
             raise SystemExit("nothing to ask: these variants don't change these prompts. They are for models with a system message, and for questions with earlier replies or, block_always, without")

@@ -51,7 +51,7 @@ from tools.eval_instructions.variants import (
     variants_for,
 )
 
-_SCENARIOS = {s.id: s for s in load_scenarios()}
+_SCENARIOS = {s.id: s for s in load_scenarios() if s.batch != "skills"}  # its own tests: test_eval_instructions_skills.py
 _KINDS = ("system_ok", "short_system", "flatten_user", "harmony")
 _DIM = 8
 
@@ -209,7 +209,8 @@ def test_a_searched_turn_carries_its_rules_and_sources(benches, scenario_id: str
     for source in scenario.sources:
         assert f"--- [{source['id']}]: {source['filename']} ---\n{source['content']}" in asked
     system = question.prompt.messages[0]["content"]
-    assert ("[Scientific research]" in system) == (scenario.turn == "web_medical")  # the skill the worker forces
+    # The skill the worker forces goes in the requested approach block, just before the question (U18b).
+    assert ("[Scientific research]" in asked) == (scenario.turn == "web_medical") and "[Scientific research]" not in system
     assert question.app.blocks["execution_route"] == {"web_medical": "WEB", "file_search": "RAG"}.get(scenario.turn, "NONE")
 
 
@@ -520,7 +521,11 @@ def test_which_variants_run() -> None:
     assert not set(TEXTS) & {v for s in _SCENARIOS.values() for v in variants_for(s, harmony=True)}  # by name only
     assert {v.name: v.base for v in VARIANTS.values() if v.base != "reference"} == {
         "block_always": "block_last", "block_last_no_sources": "block_last", "block_always_no_sources": "block_always",
-        "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")}
+        "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")},
+        # U18b: the requested approach block over the prompt the app builds without a profile and with one.
+        **{f"{prefix}requested_{place}{wording}": base for place, wording in (*((p, w) for p in "ab" for w in ("", "_firm")), ("b", "_message")) for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
+        # U18c: a long skill over the same prompts, and its control.
+        **{f"{prefix}skill_{facts}{length}_{place}": base for facts in ("", "facts_") for length in (1000, 2000, 4000) for place in ("start", "middle", "end") for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
     }
 
 

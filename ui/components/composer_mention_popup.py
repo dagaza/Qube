@@ -36,7 +36,8 @@ from core.composer_mention_search import (
     section_label,
 )
 from core.composer_mention_trigger import root_row_index_for_query
-from core.composer_skills import ComposerSkillMention, list_skill_mentions_for_palette
+from core.composer_skills import ComposerSkillMention, list_skill_mentions_for_palette, skill_row_detail
+from core.skills.user_skill import is_user_skill_id
 from core.platform.frameless_window import apply_translucent_window_chrome
 from core.theme.color_utils import with_alpha
 from core.theme.view_theme import view_resolved_theme
@@ -1090,16 +1091,15 @@ class ComposerMentionPopup(QWidget):
 
     def _populate_skills(self) -> None:
         q = self._search_query()
-        from core.skills.registry import get_skill
-
         mentions = list_skill_mentions_for_palette(query=q)
         for mention in mentions:
-            skill = get_skill(mention.id)
-            desc = skill.description if skill is not None else ""
+            desc = skill_row_detail(mention.id)
             text = f"{mention.label} — {desc}" if desc else mention.label
             row = QListWidgetItem(text)
             row.setData(Qt.ItemDataRole.UserRole, mention)
-            if desc:
+            if is_user_skill_id(mention.id):
+                tip = f"{text}. Added to your message as prompt guidance."
+            elif desc:
                 tip = (
                     f"{mention.label}. {desc} "
                     f"Inserts @[skill:{mention.id}] as prompt guidance."

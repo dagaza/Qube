@@ -363,6 +363,70 @@ def output_truncated_max_tokens_event(*, session_id: str) -> NotificationEvent:
     )
 
 
+# A turn that skips skills (``core.skills.activation._should_skip``) leaves out every skill the user asked for.
+_SKILLS_SKIPPED_BECAUSE = {
+    "explicit_remember": "Qube is saving something you asked it to remember",
+    "web_capability_blocked": "web search is off",
+    "rag_capability_blocked": "library search is off",
+    "explicit_web_empty_results": "the web search found nothing",
+}
+_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+
+
+def skill_dropped_event(
+    *,
+    session_id: str,
+    skills: list[dict],
+    limit: int = 3,
+) -> NotificationEvent:
+    """Skills the user asked for with @ that this reply left out, a line for each (U16; UD27, UD85, UD87).
+
+    ``skills``: ``{"name", "reason", "with"}`` from ``core.skills.left_out_notice``. Warning level, as for a cut reply:
+    information-level notices aren't shown while Qube's window has focus.
+    """
+    lines: list[str] = []
+    skipped = [s for s in skills if str(s.get("reason") or "") in _SKILLS_SKIPPED_BECAUSE]
+    for skill in skills:
+        name = str(skill.get("name") or "")
+        reason = str(skill.get("reason") or "")
+        if reason == "budget":
+            lines.append(f"“{name}” was left out: it doesn't fit in the space set aside for skills.")
+        elif reason == "window":
+            lines.append(f"“{name}” was left out: it doesn't fit with this model's context window.")
+        elif reason == "limit":
+            count = int(limit)
+            apply = "skill applies" if count == 1 else "skills apply"
+            lines.append(f"“{name}” was left out: at most {_COUNT_WORDS.get(count, str(count))} {apply} to one message.")
+        elif reason == "exclusion":
+            other = str(skill.get("with") or "")
+            if other:
+                lines.append(f"“{name}” was left out: it can't be used together with “{other}”.")
+            else:
+                lines.append(f"“{name}” was left out: it can't be used together with another skill you asked for.")
+    deleted = sum(1 for s in skills if str(s.get("reason") or "") == "missing")
+    if deleted == 1:
+        lines.append("One of your skills wasn't used, because it no longer exists.")
+    elif deleted:
+        count = _COUNT_WORDS.get(deleted, str(deleted)).capitalize()
+        lines.append(f"{count} of your skills weren't used, because they no longer exist.")
+    if skipped:
+        because = _SKILLS_SKIPPED_BECAUSE[str(skipped[0].get("reason"))]
+        if len(skipped) == 1:
+            lines.append(f"“{skipped[0].get('name') or ''}” wasn't used for this reply, because {because}.")
+        else:
+            lines.append(f"Skills weren't used for this reply, because {because}.")
+    return NotificationEvent(
+        title="Skill left out" if len(skills) == 1 else "Skills left out",
+        body="\n".join(lines),
+        severity=NotificationSeverity.WARNING,
+        category="turn",
+        auto_dismiss_ms=10_000,
+        dedupe_key=f"skill_dropped:{session_id}",
+        rate_limit_key="skill_dropped",
+        rate_limit_sec=5.0,
+    )
+
+
 def format_retry_in_progress_event(
     *,
     session_id: str,

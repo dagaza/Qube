@@ -57,7 +57,11 @@ from core.app_settings import (
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
-from core.skills import activate_skills, build_skill_context
+from core.skills import activate_skills, build_skill_context, left_out_notice
+from core.skills.activation import own_skills_that_come
+from core.skills.prompt_compose import own_skills_text, requested_block_reserve
+from core.skills.registry import get_skill
+from core.skills.user_skill import UserSkill
 from core.app_settings import get_skill_settings, get_skills_debug_log_enabled
 from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
@@ -260,6 +264,7 @@ from core.retrieval_budget import (
     history_token_budget,
     instructions_fit,
     message_tokens,
+    own_skills_fit,
     retrieval_char_budget,
 )
 from core.app_settings import (
@@ -366,38 +371,97 @@ def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = N
     return tokens
 
 
-def _turn_forced_skill_ids(worker: Any) -> tuple[str, ...]:
-    """Skills the turn brings whatever the settings say: those the user attached with ``@``, and
-    ``scientific_research`` on a turn with scientific-evidence sources. ``activate_skills`` gets these; the budget
-    reserves room for skills when there are any (U3e, UV96)."""
-    bundle = getattr(worker, "_turn_evidence_bundle", None)
-    return tuple(
-        dict.fromkeys(
-            (
-                *(getattr(worker, "_turn_enforced_skills", ()) or ()),
-                *(
-                    ("scientific_research",)
-                    if bundle is not None
-                    and bundle.knowledge_service == "scientific_evidence"
-                    and bundle.sources
-                    else ()
-                ),
-            )
-        )
+def _announce_skills_left_out(worker: Any, skill_result: Any, skill_settings: Any) -> None:
+    """Tell the user when a skill they asked for with ``@`` was left out of the turn, and why (U16; UD27, UD85).
+
+    One ``turn_notice`` of kind ``skill_dropped``; a skill Qube forces and auto-detected skills aren't announced.
+    """
+    notice = left_out_notice(
+        skill_result,
+        requested=tuple(getattr(worker, "_turn_enforced_skills", ()) or ()),
+        max_active_skills=skill_settings.max_active_skills,
     )
+    if notice:
+        worker.turn_notice.emit(worker.session_id or "", notice)
+
+
+def _turn_added_skill_ids(worker: Any) -> tuple[str, ...]:
+    """The skills Qube brings itself: ``scientific_research`` on a turn with scientific-evidence sources, unless the
+    user asked for it too, which makes it one of theirs."""
+    bundle = getattr(worker, "_turn_evidence_bundle", None)
+    if bundle is None or bundle.knowledge_service != "scientific_evidence" or not bundle.sources:
+        return ()
+    asked = getattr(worker, "_turn_enforced_skills", ()) or ()
+    return () if "scientific_research" in asked else ("scientific_research",)
+
+
+def _turn_forced_skill_ids(worker: Any) -> tuple[str, ...]:
+    """Skills the turn brings whatever the settings say: those the user attached with ``@``, and those Qube adds.
+    ``activate_skills`` gets these; the budget reserves room for skills when there are any (U3e, UV96)."""
+    asked = getattr(worker, "_turn_enforced_skills", ()) or ()
+    return (*dict.fromkeys(asked), *_turn_added_skill_ids(worker))
+
+
+def _turn_activation_arguments(worker: Any) -> dict[str, Any]:
+    """What ``activate_skills`` needs to bring the skills the turn's budget counted (U10c)."""
+    return {
+        "forced_skill_ids": _turn_forced_skill_ids(worker),
+        "added_skill_ids": _turn_added_skill_ids(worker),
+        "own_skills": getattr(worker, "_turn_own_skills", ()),
+        "window_left_out": getattr(worker, "_turn_own_skills_left_out", ()),
+    }
+
+
+def _turn_own_skills_in_prompt(worker: Any) -> tuple[UserSkill, ...]:
+    """The user's own skills this turn carries, in the order asked for (U10c)."""
+    own = getattr(worker, "_turn_own_skills", ())
+    if not own:
+        return ()
+    try:
+        max_active = int(get_skill_settings().max_active_skills)
+    except Exception:
+        max_active = 3
+    left_out = getattr(worker, "_turn_own_skills_left_out", ())
+    coming = own_skills_that_come(
+        own,
+        forced_skill_ids=_turn_forced_skill_ids(worker),
+        added_skill_ids=_turn_added_skill_ids(worker),
+        max_active=max_active,
+    )
+    return tuple(skill for skill in coming if skill.id not in left_out)
+
+
+def _turn_own_skills_tokens(worker: Any, count_tokens: TokenCounter | None = None) -> int:
+    """The user's own skills on this turn, in tokens: ``count_tokens`` or the estimate, never characters / 4 (UV124).
+    Counted once for each text, as ``_turn_instructions_tokens``."""
+    text = own_skills_text(_turn_own_skills_in_prompt(worker))
+    if not text:
+        return 0
+    key = (text, count_tokens is not None)
+    memo = getattr(worker, "_turn_own_skills_tokens_memo", None)
+    if memo is not None and memo[0] == key:
+        return memo[1]
+    tokens = int((count_tokens or estimate_tokens)(text))
+    worker._turn_own_skills_tokens_memo = (key, tokens)
+    return tokens
 
 
 def _turn_skills_reserve_chars(worker: Any) -> int:
-    """Room the budget keeps for the skills block: the whole skills budget when a skill can come on this turn
-    (auto-detection on, or a skill the turn forces), else none (U3e, UV96). Skills are chosen after the budget, but
-    everything that decides whether one can come is known before it. Unreadable settings keep the default reserve."""
+    """Room the budget keeps for Qube's skills: the whole skills budget when auto-detection is on; with it off, what the
+    skills the turn forces can take in the requested approach block, at most the skills budget (U18b, UD13); else none
+    (U3e, UV96). Skills are chosen after the budget, but everything that decides which can come is known before it.
+    Unreadable settings keep the default reserve. The user's own skills count apart (``_turn_own_skills_tokens``)."""
     try:
         settings = get_skill_settings()
         budget = int(settings.total_prompt_char_budget)
         enabled = bool(settings.enabled)
     except Exception:
         return 1200
-    return budget if enabled or _turn_forced_skill_ids(worker) else 0
+    if enabled:
+        return budget
+    found = map(get_skill, _turn_forced_skill_ids(worker))
+    forced = [skill for skill in found if skill is not None and not isinstance(skill, UserSkill)]
+    return min(budget, requested_block_reserve(forced))
 
 
 def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -> tuple[int, int | None, int]:
@@ -411,6 +475,14 @@ def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -
     except Exception:
         max_output = None
     return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
+
+
+def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
+    """The current question, which can't give way: the last message when it is the user's, else ``worker.prompt``."""
+    messages = [m for m in (history or []) if isinstance(m, dict)]
+    if messages and str(messages[-1].get("role") or "") == "user":
+        return messages[-1]
+    return {"content": str(getattr(worker, "prompt", "") or "")}
 
 
 def _turn_token_counter(worker: Any) -> TokenCounter | None:
@@ -464,7 +536,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -1212,6 +1284,7 @@ class LLMWorker(QThread):
                 reserve_retrieval=has_retrieval,
                 cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
                 instructions_tokens=instructions_tokens,
+                skills_tokens=_turn_own_skills_tokens(self, count_tokens),
             ),
             count_tokens=count_tokens,
         )
@@ -1254,7 +1327,47 @@ class LLMWorker(QThread):
             cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
             count_tokens=count_tokens,
             instructions_tokens=instructions_tokens,
+            skills_tokens=_turn_own_skills_tokens(self, count_tokens),
         )
+
+    def _fit_turn_skills_to_window(
+        self,
+        history: list,
+        *,
+        has_sources: bool,
+        extra_context_chars: int = 0,
+        count_tokens: TokenCounter | None = None,
+    ) -> None:
+        """U10c (UD104): leave out the user's own skills that this turn's window can't hold, the last one asked for first.
+
+        Earlier messages and the user's instructions give way before a skill does, so neither counts here. Each skill
+        goes in whole or not at all, and the user is told (``_announce_skills_left_out``). Runs before
+        ``_fit_turn_instructions_to_window``, which counts the skills that stay.
+        """
+        while skills := _turn_own_skills_in_prompt(self):
+            skills_tokens = _turn_own_skills_tokens(self, count_tokens)
+            n_ctx = self._active_context_window()
+            if own_skills_fit(
+                n_ctx=n_ctx,
+                skills_tokens=skills_tokens,
+                extra_context_chars=extra_context_chars,
+                skills_chars=_turn_skills_reserve_chars(self),
+                has_sources=has_sources,
+                question_tokens=message_tokens(_turn_question(self, history), count_tokens),
+            ):
+                return
+            self._turn_own_skills_left_out = (*getattr(self, "_turn_own_skills_left_out", ()), skills[-1].id)
+            logger.info(
+                "[LLM] A skill of the user's left out of this turn: the window can't hold it "
+                "(id=%s, %d tokens for %d skills by the %s, n_ctx=%s, sources=%s, attached=%d)",
+                skills[-1].id,
+                skills_tokens,
+                len(skills),
+                "model" if count_tokens else "estimate",
+                n_ctx,
+                has_sources,
+                extra_context_chars,
+            )
 
     def _fit_turn_instructions_to_window(
         self,
@@ -1275,19 +1388,14 @@ class LLMWorker(QThread):
             return
         skills_chars, _max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
         n_ctx = self._active_context_window()
-        messages = [m for m in (history or []) if isinstance(m, dict)]
-        question = (
-            messages[-1]
-            if messages and str(messages[-1].get("role") or "") == "user"
-            else {"content": str(getattr(self, "prompt", "") or "")}
-        )
         if instructions_fit(
             n_ctx=n_ctx,
             instructions_tokens=instructions_tokens,
             extra_context_chars=extra_context_chars,
             skills_chars=skills_chars,
             has_sources=has_sources,
-            question_tokens=message_tokens(question, count_tokens),
+            question_tokens=message_tokens(_turn_question(self, history), count_tokens),
+            skills_tokens=_turn_own_skills_tokens(self, count_tokens),
         ):
             return
         self._turn_instructions = snapshot.left_out("window")
@@ -1891,6 +1999,10 @@ class LLMWorker(QThread):
         # U3a: the user's instructions for this turn, read once (docs/user_instructions_plan.md §5.5).
         self._turn_instructions = TurnInstructions()
         self._turn_instructions_tokens_memo = None
+        # U10c: the user's own skills asked for on this turn, read once, and the ids its window can't hold.
+        self._turn_own_skills: tuple[UserSkill, ...] = ()
+        self._turn_own_skills_left_out: tuple[str, ...] = ()
+        self._turn_own_skills_tokens_memo = None
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
         # How the engine's stream ended ("stop": the model ended the reply itself).
@@ -3476,6 +3588,9 @@ class LLMWorker(QThread):
                 "diagnostics" if getattr(self, "_composer_diagnostics_active", False) else None
             ),
         )
+        # U10c: likewise the user's own skills, so the text the budget counts is the text the prompt carries.
+        asked = map(get_skill, dict.fromkeys(getattr(self, "_turn_enforced_skills", ()) or ()))
+        self._turn_own_skills = tuple(skill for skill in asked if isinstance(skill, UserSkill))
         web_vetoed = bool(
             isinstance(decision, dict) and decision.get("web_vetoed_tool_disabled")
         )
@@ -5108,6 +5223,13 @@ class LLMWorker(QThread):
         # retrieval when this turn has sources; then (S10, R5) size the block
         # from what is left.
         turn_count_tokens = _turn_token_counter(self)
+        # U10c (UD104): the user's own skills that the window can't hold are left out, before the instructions' check.
+        self._fit_turn_skills_to_window(
+            history,
+            has_sources=bool(all_ui_sources),
+            extra_context_chars=extra_context_chars,
+            count_tokens=turn_count_tokens,
+        )
         # U3b (UD57): the user's instructions are a fixed cost; a turn that can't hold them goes without them.
         self._fit_turn_instructions_to_window(
             history,
@@ -5162,17 +5284,21 @@ class LLMWorker(QThread):
         if isinstance(decision, dict):
             turn_instructions_chars = _turn_instructions_chars(self)
             turn_instructions_tokens = _turn_instructions_tokens(self, turn_count_tokens)
+            own_skills_tokens = _turn_own_skills_tokens(self, turn_count_tokens)
+            own_skills_trace = {"own_skills_tokens": own_skills_tokens} if own_skills_tokens else {}  # U10c
             decision["retrieval_budget"] = {
                 **retrieval_budget.as_trace(),
                 "used_chars": len(retrieval_prompt_body or ""),
                 "instructions_chars": turn_instructions_chars,
                 "instructions_tokens": turn_instructions_tokens,
+                **own_skills_trace,
             }
             decision["history_window"] = {
                 **history_window.as_trace(),
                 "counter": "model" if turn_count_tokens else "estimate",
                 "instructions_chars": turn_instructions_chars,
                 "instructions_tokens": turn_instructions_tokens,
+                **own_skills_trace,
             }
             # U3f (UV98): the record's outcome was taken before the budget ran; fill both traces in place.
             try:
@@ -5347,9 +5473,6 @@ class LLMWorker(QThread):
             file_search_active=file_search_active,
             narrative_active=narrative_active,
             decision=decision if isinstance(decision, dict) else None,
-            query_embedding=(
-                query_vector if query_vector is not None else intent_vector
-            ),
             web_capability_blocked=web_capability_blocked,
             explicit_web_empty_results=explicit_web_empty_results,
             rag_capability_blocked=rag_capability_blocked,
@@ -5364,11 +5487,13 @@ class LLMWorker(QThread):
                 else None
             ),
         )
+        skill_settings = get_skill_settings()
         skill_result = activate_skills(
             skill_ctx,
-            settings=get_skill_settings(),
-            forced_skill_ids=_turn_forced_skill_ids(self),
+            settings=skill_settings,
+            **_turn_activation_arguments(self),
         )
+        _announce_skills_left_out(self, skill_result, skill_settings)
         if get_skills_debug_log_enabled():
             from core.skills.debug_sink import attach_skills_debug_file_sink, log_skill_activation
 
@@ -5461,6 +5586,7 @@ class LLMWorker(QThread):
             reply_shape_hint=turn_ctx.reply_shape.system_reply_hint,
             reply_shape_parts=turn_ctx.reply_shape.hint_parts,
             skill_guidance=skill_result.prompt_block,
+            requested_approach=skill_result.requested_block,
             retrieval_source_count=len(all_ui_sources),
             web_hit_count=sum(
                 1

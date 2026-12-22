@@ -10,6 +10,12 @@ MAX_BODY_CHARS = 4000  # UD38: set from U7c's length runs
 MAX_NAME_CHARS = 60
 MAX_PROFILES = 50
 
+# The user's own skills (UD99, UD106).
+MAX_SKILL_BODY_CHARS = 1000
+MAX_SKILL_DESCRIPTION_CHARS = 120
+MAX_SKILLS = 50
+USER_SKILL_ID_PREFIX = "u."
+
 
 @dataclass(frozen=True)
 class InstructionProfile:
@@ -18,6 +24,19 @@ class InstructionProfile:
     id: str
     name: str
     body: str
+    created_at: str = ""
+    updated_at: str = ""
+
+
+@dataclass(frozen=True)
+class SavedSkill:
+    """One of the user's own skills. ``id`` is ``u.`` and 8 hex digits: made by Qube and never from the name, because ids
+    are logged (UD101). Times are as in ``InstructionProfile``."""
+
+    id: str
+    name: str
+    body: str
+    description: str = ""
     created_at: str = ""
     updated_at: str = ""
 

@@ -221,6 +221,9 @@ class PromptBlocks:
     topic_salience_hint: str = ""
     follow_up_active: bool = False
     skill_guidance: str = ""
+    # The skills the user asked for with @, as §5.14's block: every layout puts it in the last user message, just
+    # before the question (U18b, UQ17). ``skill_guidance`` keeps the auto-detected ones in the system message.
+    requested_approach: str = ""
     retrieval_source_count: int = 0
     web_hit_count: int = 0
     # The user's standing instructions with their introduction, without a frame: each layout adds its own, and
@@ -300,6 +303,7 @@ def build_prompt_blocks(
     reply_shape_hint: str = "",
     reply_shape_parts: tuple[TaggedPart, ...] = (),
     skill_guidance: str = "",
+    requested_approach: str = "",
     retrieval_source_count: int = 0,
     web_hit_count: int = 0,
     evidence_has_conflicts: bool = False,
@@ -591,6 +595,7 @@ def build_prompt_blocks(
         topic_salience_hint=salience,
         follow_up_active=bool(follow_up_active),
         skill_guidance=skill_block,
+        requested_approach="" if explicit_remember_active else (requested_approach or "").strip(),
         retrieval_source_count=int(retrieval_source_count or 0),
         web_hit_count=int(web_hit_count or 0),
         user_instructions=instructions,

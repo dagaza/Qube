@@ -158,14 +158,14 @@ _SECTION_BUILDERS = {
 
 
 def section_reset_message(section_id: str, title: str) -> str:
-    """The reset dialog's text. The AI & Models reset keeps the custom instructions (UD65), and says so."""
+    """The reset dialog's text. The AI & Models reset keeps the custom instructions and the user's skills (UD65, UV129), and says so."""
     message = (
         f"This will restore every setting on the {title} page to its "
         "default configuration.\n\n"
         "Custom overrides on this page will be removed. This cannot be undone."
     )
     if section_id == "ai.models":
-        message += "\n\nYour custom instructions are kept."
+        message += "\n\nYour custom instructions and your own skills are kept."
     return message
 
 

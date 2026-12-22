@@ -808,8 +808,13 @@ class WorkerHistoryWiringTests(unittest.TestCase):
             # auto-detection on, the turn's attributes, the reserve, history's budget on 4,096 with sources
             (True, {}, 1200, 722),
             (False, {}, 0, 872),
-            (False, {"_turn_enforced_skills": ("step_by_step",)}, 1200, 722),  # attached with @
-            (False, {"_turn_evidence_bundle": science}, 1200, 722),  # scientific_research comes
+            # Auto-detection off: what the skills the turn forces can take in the requested approach block (U18b),
+            # each at its cap: 578 characters (145 tokens) and 629 (158), which history and the sources share.
+            (False, {"_turn_enforced_skills": ("task_decomposition",)}, 578, 800),  # attached with @
+            (False, {"_turn_evidence_bundle": science}, 629, 793),  # scientific_research comes
+            (False, {"_turn_enforced_skills": ("step_by_step",)}, 0, 872),  # no such skill: none comes
+            # Three of the longest skills could take 1,459 characters: the skills budget caps the reserve.
+            (False, {"_turn_enforced_skills": ("meeting_processor", "decision_analysis", "problem_solving")}, 1200, 722),
             (False, {"_turn_evidence_bundle": SimpleNamespace(knowledge_service="scientific_evidence", sources=())}, 0, 872),
             (False, {"_turn_evidence_bundle": SimpleNamespace(knowledge_service="general_web", sources=("s1",))}, 0, 872),
             (False, {"_turn_enforced_skills": (), "_turn_evidence_bundle": None}, 0, 872),

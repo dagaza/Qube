@@ -89,6 +89,13 @@ _SKILL_BLOCK = (
     "[Garden planner] Start from the climate, then the soil, then the plants.\n"
     "=== END REASONING GUIDANCE ==="
 )
+# A skill asked for with @, as the activation gives it (U18b).
+_REQUESTED_BLOCK = (
+    "[REQUESTED APPROACH]\n"
+    "The user asked you to apply the following approach to this message. "
+    "Follow it, within Qube's rules on sources, citations and accuracy.\n"
+    "[Garden planner] Start from the climate, then the soil, then the plants."
+)
 _UNRELIABLE_HINT = (
     " The immediately previous assistant reply was unreliable and has been removed "
     "from conversation history. Do not infer facts from that missing turn; answer "
@@ -165,6 +172,14 @@ CASES: tuple[PromptCase, ...] = (
     _case("none_nvidia_family", internal_nvidia_family=True),
     _case("none_preferences", **_PREFERENCES),
     _case("none_skill", skill_guidance=_SKILL_BLOCK),
+    # A skill asked for with @ goes just before the question, an auto-detected one stays in the system message (U18b).
+    _case("none_requested_skill", requested_approach=_REQUESTED_BLOCK),
+    _case("none_requested_and_auto_skill", requested_approach=_REQUESTED_BLOCK, skill_guidance=_SKILL_BLOCK),
+    _case("none_requested_skill_follow_up", _FOLLOW_UP, follow_up=FollowUpKind.ANAPHORIC, requested_approach=_REQUESTED_BLOCK),
+    _case("none_requested_skill_background_memory", "What should I plant?", requested_approach=_REQUESTED_BLOCK,
+          **_MEMORY_BACKGROUND),
+    _case("none_requested_skill_background_memory_follow_up", "What should I plant next to it?",
+          follow_up=FollowUpKind.ANAPHORIC, requested_approach=_REQUESTED_BLOCK, **_MEMORY_BACKGROUND),
     _case("none_background_memory", "What should I plant?", **_MEMORY_BACKGROUND),
     _case("none_background_memory_follow_up", "What should I plant next to it?", follow_up=FollowUpKind.ANAPHORIC, **_MEMORY_BACKGROUND),
     _case("none_background_memory_after_empty_web", "What should I plant next to it?", follow_up=FollowUpKind.ANAPHORIC,
@@ -172,6 +187,9 @@ CASES: tuple[PromptCase, ...] = (
     _case("none_attached_chat", "What did we decide?", composer_conversation_ref=True, has_retrieval_sources=True,
           retrieval_context="User: Which soil is best?\nAssistant: Loam."),
     _case("none_attached_chat_without_text", "What did we decide?", composer_conversation_ref=True),
+    _case("none_attached_chat_requested_skill", "What did we decide?", composer_conversation_ref=True,
+          has_retrieval_sources=True, retrieval_context="User: Which soil is best?\nAssistant: Loam.",
+          requested_approach=_REQUESTED_BLOCK),
     # --- Turns with a persona of their own
     _case("diagnostics", "Why was the last reply short?", composer_diagnostics_attached=True,
           diagnostics_system_hint=_DIAGNOSTICS_HINT, has_retrieval_sources=True,
@@ -184,7 +202,8 @@ CASES: tuple[PromptCase, ...] = (
     # "Remember this" drops every later hint, so this case switches them all on.
     _case("remember_drops_later_hints", "Remember that I grow tomatoes.", explicit_remember_active=True,
           explicit_remember_body="I grow tomatoes", follow_up=FollowUpKind.ANAPHORIC, prior_unreliable=True,
-          skill_guidance=_SKILL_BLOCK, topic_salience_hint=_SUBJECT_HINT, scientific_medical_disclaimer=True,
+          skill_guidance=_SKILL_BLOCK, requested_approach=_REQUESTED_BLOCK, topic_salience_hint=_SUBJECT_HINT,
+          scientific_medical_disclaimer=True,
           financial_disclaimer=True, legal_disclaimer=True, prior_web_empty_follow_up=True, **_PREFERENCES),
     # --- Nothing to answer from
     _case("web_search_off", "What's the weather now?", web_capability_blocked=True),
@@ -243,6 +262,9 @@ CASES: tuple[PromptCase, ...] = (
     _case("web_finance", knowledge_service="finance_knowledge", financial_disclaimer=True, **_WEB_TWO),
     _case("web_legal", knowledge_service="legal_knowledge", legal_disclaimer=True, **_WEB_TWO),
     _case("web_skill_and_preferences", _EXPLICIT_STRUCTURE, skill_guidance=_SKILL_BLOCK, **_PREFERENCES, **_WEB_TWO),
+    _case("web_requested_skill", requested_approach=_REQUESTED_BLOCK, **_WEB_TWO),
+    _case("web_science_requested_skill", "Explain how vaccines work.", knowledge_service="scientific_evidence",
+          scientific_medical_disclaimer=True, requested_approach=_REQUESTED_BLOCK, **_WEB_TWO),
     _case("help_with_sources", _HELP, composer_help_attached=True, **_WEB_ONE),
     _case("help_with_canonical_answer", _HELP, composer_help_attached=True, help_canonical_hint=_HELP_CANONICAL_HINT, **_WEB_ONE),
 )

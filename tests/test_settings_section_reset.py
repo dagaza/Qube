@@ -72,7 +72,7 @@ def test_the_ai_models_reset_dialog_says_the_instructions_are_kept():
     from ui.views.settings.handlers import persistence
     from ui.views.settings.handlers.persistence import PersistenceHandlersMixin, section_reset_message
 
-    assert section_reset_message("ai.models", "AI & Models").endswith("\n\nYour custom instructions are kept.")
+    assert section_reset_message("ai.models", "AI & Models").endswith("\n\nYour custom instructions and your own skills are kept.")
     assert "custom instructions" not in section_reset_message("memory", "Memory")
 
     host = MagicMock()
@@ -83,7 +83,7 @@ def test_the_ai_models_reset_dialog_says_the_instructions_are_kept():
         PersistenceHandlersMixin._on_reset_section_defaults(host, "ai.models")
     message = dialog_cls.call_args.args[2]
     assert message == section_reset_message("ai.models", persistence.SECTION_RESET_LABELS["ai.models"])
-    assert message.endswith("Your custom instructions are kept.")
+    assert message.endswith("Your custom instructions and your own skills are kept.")
 
 
 def test_the_ai_models_reset_leaves_the_instruction_store_as_it_was(tmp_path, monkeypatch):

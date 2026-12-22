@@ -1,5 +1,5 @@
 """
-The user's instruction profiles, in ``instruction_profiles.json`` at the user data root.
+The user's instruction profiles and own skills, in ``instruction_profiles.json`` at the user data root.
 
 This is text people wrote themselves, so nothing here loses it silently:
 
@@ -21,6 +21,7 @@ import secrets
 import shutil
 import threading
 import unicodedata
+from collections.abc import Callable
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
@@ -31,14 +32,22 @@ from core.user_instructions.types import (
     MAX_BODY_CHARS,
     MAX_NAME_CHARS,
     MAX_PROFILES,
+    MAX_SKILL_BODY_CHARS,
+    MAX_SKILL_DESCRIPTION_CHARS,
+    MAX_SKILLS,
+    USER_SKILL_ID_PREFIX,
     ActiveInstructions,
     InstructionProfile,
+    SavedSkill,
 )
 
 logger = logging.getLogger("Qube.UserInstructions")
 
 STORE_FILE_NAME = "instruction_profiles.json"
 SCHEMA_VERSION = 1
+
+# Lower-case, as ``core.composer_skills.strip_skill_tokens`` reads a token's id.
+_SKILL_ID = re.compile(re.escape(USER_SKILL_ID_PREFIX) + "[0-9a-f]{8}")
 
 _LINE_ENDS = re.compile("\r\n|[\r\x85  ]")
 
@@ -106,6 +115,15 @@ def _is_usable(entry: Any) -> bool:
     )
 
 
+def _is_usable_skill(entry: Any) -> bool:
+    return _is_usable(entry) and bool(_SKILL_ID.fullmatch(entry["id"]) and entry["body"].strip())
+
+
+def _to_skill(entry: dict[str, Any]) -> SavedSkill:
+    texts = {key: entry[key] if _is_text(entry.get(key)) else "" for key in ("description", "created_at", "updated_at")}
+    return SavedSkill(id=entry["id"], name=entry["name"], body=entry["body"], **texts)
+
+
 def _to_profile(entry: dict[str, Any]) -> InstructionProfile:
     return InstructionProfile(
         id=entry["id"],
@@ -118,7 +136,7 @@ def _to_profile(entry: dict[str, Any]) -> InstructionProfile:
 
 class InstructionStore:
     """
-    Profiles and the active choice. Safe to use from several threads; loads on first use.
+    Profiles, the active choice, and the user's own skills. Safe to use from several threads; loads on first use.
 
     A change raises ``InvalidProfileError``, ``StoreWriteError``, or ``KeyError`` for an unknown id.
     """
@@ -167,6 +185,16 @@ class InstructionStore:
             body = self._entry(self._document, active)["body"]
             return ActiveInstructions(profile_id=active, body=body) if body.strip() else None
 
+    def list_skills(self) -> tuple[SavedSkill, ...]:
+        with self._lock:
+            self._ensure_loaded()
+            return tuple(_to_skill(entry) for entry in self._document["skills"])
+
+    def get_skill(self, skill_id: str) -> SavedSkill | None:
+        with self._lock:
+            self._ensure_loaded()
+            return next((_to_skill(e) for e in self._document["skills"] if e["id"] == skill_id), None)
+
     # -- changing ---------------------------------------------------------
 
     def create_profile(self, name: str, body: str = "") -> InstructionProfile:
@@ -210,6 +238,43 @@ class InstructionStore:
                 draft["active_profile_id"] = profile_id
                 self._commit(draft)
 
+    def create_skill(self, name: str, body: str, description: str = "") -> SavedSkill:
+        with self._lock:
+            draft = self._draft()
+            texts = {
+                "name": self._checked_name(draft, name, among="skills"),
+                "description": self._checked_description(description),
+                "body": self._checked_skill_body(body),
+            }
+            if len(draft["skills"]) >= MAX_SKILLS:
+                raise InvalidProfileError("too_many_skills")
+            now = _now()
+            new_id = self._free_id(draft["skills"], USER_SKILL_ID_PREFIX)
+            entry = {"id": new_id, **texts, "created_at": now, "updated_at": now}
+            draft["skills"].append(entry)
+            self._commit(draft)
+            return _to_skill(entry)
+
+    def update_skill(self, skill_id: str, *, name: str, body: str, description: str) -> None:
+        """Save the skill's three texts in one write. Its id stays, so messages that ask for it still find it."""
+        with self._lock:
+            draft = self._draft()
+            entry = self._entry(draft, skill_id, among="skills")
+            texts = {
+                "name": self._checked_name(draft, name, own_id=skill_id, among="skills"),
+                "description": self._checked_description(description),
+                "body": self._checked_skill_body(body),
+            }
+            if any(entry.get(key) != value for key, value in texts.items()):
+                entry.update(texts, updated_at=_now())
+                self._commit(draft)
+
+    def delete_skill(self, skill_id: str) -> None:
+        with self._lock:
+            draft = self._draft()
+            draft["skills"].remove(self._entry(draft, skill_id, among="skills"))
+            self._commit(draft)
+
     # -- helpers; the caller holds the lock -------------------------------
 
     @staticmethod
@@ -218,11 +283,18 @@ class InstructionStore:
         return active if any(entry["id"] == active for entry in document["profiles"]) else None
 
     @staticmethod
-    def _entry(document: dict[str, Any], profile_id: str) -> dict[str, Any]:
-        for entry in document["profiles"]:
-            if entry["id"] == profile_id:
+    def _entry(document: dict[str, Any], entry_id: str, *, among: str = "profiles") -> dict[str, Any]:
+        for entry in document[among]:
+            if entry["id"] == entry_id:
                 return entry
-        raise KeyError(profile_id)
+        raise KeyError(entry_id)
+
+    @staticmethod
+    def _free_id(entries: list[dict[str, Any]], prefix: str) -> str:
+        taken = {e["id"] for e in entries}
+        while (new_id := f"{prefix}{secrets.token_hex(4)}") in taken:
+            pass
+        return new_id
 
     @staticmethod
     def _checked_body(body: str) -> str:
@@ -232,13 +304,31 @@ class InstructionStore:
         return clean
 
     @staticmethod
-    def _checked_name(document: dict[str, Any], name: str, *, own_id: str | None = None) -> str:
+    def _checked_skill_body(body: str) -> str:
+        clean = normalize_body(body)
+        if not clean.strip():
+            raise InvalidProfileError("body_empty")
+        if len(clean) > MAX_SKILL_BODY_CHARS:
+            raise InvalidProfileError("body_too_long")
+        return clean
+
+    @staticmethod
+    def _checked_description(description: str) -> str:
+        clean = normalize_name(description)
+        if len(clean) > MAX_SKILL_DESCRIPTION_CHARS:
+            raise InvalidProfileError("description_too_long")
+        return clean
+
+    @staticmethod
+    def _checked_name(
+        document: dict[str, Any], name: str, *, own_id: str | None = None, among: str = "profiles"
+    ) -> str:
         clean = normalize_name(name)
         if not clean:
             raise InvalidProfileError("name_empty")
         if len(clean) > MAX_NAME_CHARS:
             raise InvalidProfileError("name_too_long")
-        if any(_name_key(e["name"]) == _name_key(clean) for e in document["profiles"] if e["id"] != own_id):
+        if any(_name_key(e["name"]) == _name_key(clean) for e in document[among] if e["id"] != own_id):
             raise InvalidProfileError("name_taken")
         return clean
 
@@ -256,11 +346,8 @@ class InstructionStore:
     def _add(self, draft: dict[str, Any], name: str, body: str) -> InstructionProfile:
         if len(draft["profiles"]) >= MAX_PROFILES:
             raise InvalidProfileError("too_many_profiles")
-        taken = {e["id"] for e in draft["profiles"]}
-        while (new_id := f"p-{secrets.token_hex(4)}") in taken:
-            pass
         now = _now()
-        entry = {"id": new_id, "name": name, "body": body, "created_at": now, "updated_at": now}
+        entry = {"id": self._free_id(draft["profiles"], "p-"), "name": name, "body": body, "created_at": now, "updated_at": now}
         draft["profiles"].append(entry)
         self._commit(draft)
         return _to_profile(entry)
@@ -341,19 +428,28 @@ class InstructionStore:
                 self._move_aside()
             return
 
-        usable: list[dict[str, Any]] = []
-        seen: set[str] = set()
-        for entry in entries:
-            if _is_usable(entry) and entry["id"] not in seen:
-                seen.add(entry["id"])
-                usable.append(entry)
-        self._document = {**_empty_document(), **document, "profiles": usable}
+        saved_skills = document.get("skills", [])
+        if not isinstance(saved_skills, list):
+            saved_skills = [saved_skills]  # one unusable entry: the profiles still load
+        usable = self._usable(entries, _is_usable)
+        usable_skills = self._usable(saved_skills, _is_usable_skill)
+        unusable = len(entries) - len(usable) + len(saved_skills) - len(usable_skills)
+        self._document = {**_empty_document(), **document, "profiles": usable, "skills": usable_skills}
         self._loaded, self._load_problem = True, None
         if newer:
             self._report(LoadProblem.NEWER, f"schema_version {version}")
-        elif len(usable) < len(entries):
+        elif unusable:
             self._copy_aside_first = True
-            self._report(LoadProblem.PARTLY_DAMAGED, f"{len(entries) - len(usable)} unusable entries")
+            self._report(LoadProblem.PARTLY_DAMAGED, f"{unusable} unusable entries")
+
+    @staticmethod
+    def _usable(entries: list[Any], is_usable: Callable[[Any], bool]) -> list[dict[str, Any]]:
+        """The entries that can be used, the first one of each id."""
+        found: dict[str, dict[str, Any]] = {}
+        for entry in entries:
+            if is_usable(entry):
+                found.setdefault(entry["id"], entry)
+        return list(found.values())
 
     def _move_aside(self) -> None:
         try:

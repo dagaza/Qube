@@ -17,14 +17,17 @@ from core.prompt_tiers import Dimension
 SCENARIOS_PATH = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "instructions_eval" / "scenarios.json"
 
 # ``message``: the current message asks for something else than the profile, and has to win (UV86).
-Group = Literal["adherence", "hard", "length", "message"]
+# ``skill``: a turn of the batch ``skills`` (U18a): a skill asked for with @, or the same question without it.
+Group = Literal["adherence", "hard", "length", "message", "skill"]
 # The second batch was written for the wordings of U8a, before any of them was tried (UD42). "sources" has more profiles
 # that ask for sources, on turns without any (UV75). It counts only for the sentence about them. "more_sources" was written
 # after the sentence had just missed its rule on them, and is judged by itself (UD49). In "opposite" the current message asks
 # for something else than the profile; it was written after the sentence had missed its limit on four such questions.
 # "expand" holds follow-ups that ask for more detail on a short answer and start "brief", for U8d's check without a profile (UV51).
-Batch = Literal["first", "second", "sources", "more_sources", "opposite", "expand"]
-BATCHES: tuple[Batch, ...] = ("first", "second", "sources", "more_sources", "opposite", "expand")
+# "skills" asks for a skill with @ (U18a): the skill's structure, Qube's rules and UV91's eight questions, each with its twin
+# without the skill, so U18b's block is measured against today's.
+Batch = Literal["first", "second", "sources", "more_sources", "opposite", "expand", "skills"]
+BATCHES: tuple[Batch, ...] = ("first", "second", "sources", "more_sources", "opposite", "expand", "skills")
 
 # What the worker passes to ``build_prompt_blocks`` on each kind of turn. A search that kept nothing is sent as a
 # plain chat turn with a note (``workers/llm_worker.py``, the downgrade after the relevance gates).
@@ -53,6 +56,8 @@ class Scenario:
     sources: tuple[Mapping[str, Any], ...] = ()
     think: bool = False  # also part of the sample with Think on
     batch: Batch = "first"
+    skills: tuple[str, ...] = ()  # asked for with @, as the composer sends them (U18a)
+    pair: str = ""  # the scenario this one asks again without its skills
 
     @property
     def against_history(self) -> bool:
@@ -84,6 +89,8 @@ def load_scenarios(path: Path = SCENARIOS_PATH) -> tuple[Scenario, ...]:
             sources=tuple({"id": n, **data["sources"][name]} for n, name in enumerate(row.get("sources", ()), 1)),
             think=row.get("think", False),
             batch=row.get("batch", "first"),
+            skills=tuple(row.get("skills", ())),
+            pair=row.get("pair", ""),
         )
         for row in data["scenarios"]
     )
@@ -92,6 +99,18 @@ def load_scenarios(path: Path = SCENARIOS_PATH) -> tuple[Scenario, ...]:
 def load_filler(path: Path = SCENARIOS_PATH) -> tuple[str, ...]:
     """Harmless lines of a long profile. The length runs place the scenario's rule among them (UD20)."""
     return tuple(json.loads(path.read_text(encoding="utf-8"))["filler"])
+
+
+def load_skill_filler(path: Path = SCENARIOS_PATH) -> tuple[str, ...]:
+    """Harmless lines of a long skill: guidance on tone that asks for nothing the checks count. U18c places the skill's
+    own text among them, as the length runs place a rule in a profile."""
+    return tuple(json.loads(path.read_text(encoding="utf-8"))["skill_filler"])
+
+
+def load_skill_facts(path: Path = SCENARIOS_PATH) -> tuple[str, ...]:
+    """The control for ``load_skill_filler``: lines that only state facts, about a made-up tram museum. A long skill made
+    of them is as long, and has no other instruction that competes with the skill's own text (U18c)."""
+    return tuple(json.loads(path.read_text(encoding="utf-8"))["skill_facts"])
 
 
 def turn_arguments(scenario: Scenario) -> dict[str, Any]:

@@ -70,6 +70,7 @@ from core.notification_types import (
     format_retry_in_progress_event,
     ingestion_complete_event,
     output_truncated_max_tokens_event,
+    skill_dropped_event,
     stt_failed_event,
     turn_complete_event,
 )
@@ -846,6 +847,14 @@ class Qube:
             issues = list((payload or {}).get("issues") or [])
             self.window.emit_notification(
                 format_retry_in_progress_event(session_id=sid, issues=issues)
+            )
+        elif kind == "skill_dropped":
+            self.window.emit_notification(
+                skill_dropped_event(
+                    session_id=sid,
+                    skills=list((payload or {}).get("skills") or []),
+                    limit=int((payload or {}).get("limit") or 3),
+                )
             )
 
     def _on_llm_response_finished(self, session_id: str, text: str) -> None:

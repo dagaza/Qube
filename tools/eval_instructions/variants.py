@@ -7,6 +7,15 @@ UD23). ``reference`` is what Phase 1 built; every other variant differs from it 
 ``question_below`` tries another wording for the block wherever it is in a user message (UD52). ``system_no_sources``
 keeps the block in the system message after earlier replies too, with the sentence: what the app is to build for gpt-oss
 (UD53).
+
+For the batch ``skills``, ``skill_<length>_<place>`` and its ``*_skill_*`` forms make the skill asked for a long one: its
+own text among harmless lines, in a body of that many characters, in the app's block (U18c, the user-skill cap). Those
+lines are guidance on tone, so they compete with the skill's text; in ``skill_facts_<length>_<place>`` they only state facts.
+
+For the batch ``skills``, ``requested_a`` and ``requested_b`` and their ``*_requested_*`` forms put the skills asked for
+in §5.14's requested approach block at the end of the system message (A) or just before the question (B), the two places
+of UQ17, in one of three wordings (U18b). They measured the place; since then the app puts the block at B, in the first
+wording, and these take the skills' lines from it.
 """
 from __future__ import annotations
 
@@ -22,9 +31,11 @@ from core.prompt_blocks import PromptBlocks, build_prompt_blocks
 from core.prompt_renderers import render_messages
 from core.prompt_tiers import Dimension, split_governed
 from core.reply_shape_policy import ReplyShapePolicy
+from core.skills.prompt_compose import _REQUESTED_HEAD, REQUESTED_INTRODUCTION
+from core.skills.registry import get_skill
 from core.user_instructions.prompt import frame_for_system, frame_for_user_message, render_instructions_text
 from core.user_instructions.types import InstructionLayer
-from tools.eval_instructions.scenarios import Scenario, load_filler
+from tools.eval_instructions.scenarios import Scenario, load_filler, load_skill_facts, load_skill_filler
 
 # The second wording of the introduction. The user's own text and the frame stay as they are.
 OTHER_INTRODUCTION = (
@@ -85,6 +96,14 @@ class Variant:
     length: int = 0  # characters of the whole profile, the rest being filler (UD20)
     rule_at: Literal["start", "middle", "end"] = "start"
     base: str = "reference"  # the variant it differs from in one point
+    # U18b: the skills asked for in the requested approach block, at the end of the system message (A) or just before the
+    # question (B). "" is where the app puts them: the wrapper before U18b, the block at B since.
+    requested: Literal["", "a", "b"] = ""
+    firm: bool = False  # the second wording of the requested approach block (U18b)
+    message_first: bool = False  # the third: without naming the block, and the message's own form first (U18b)
+    # U18c: the skill asked for, as a body of this many characters with its own text at ``rule_at`` among harmless lines.
+    skill_length: int = 0
+    facts: bool = False  # the harmless lines only state facts, where the others give guidance on tone
 
     @property
     def reach(self) -> Literal["all", "earlier replies", "first message", "no sources", "user message"]:
@@ -133,7 +152,44 @@ TEXTS = (
     Variant("w1_placement_b", introduction=W1, placement="b", base="w1"),
     Variant("w2_placement_b", introduction=W2, placement="b", base="w2"),
 )
-VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS, *TEXTS)}
+# U18b: each over the prompt the app builds today without a profile, with one before the question, and on gpt-oss.
+REQUESTED = tuple(
+    Variant(f"{prefix}requested_{place}{'_firm' if firm else ''}", requested=place, firm=firm, base=base, **options)
+    for place in ("a", "b")
+    for firm in (False, True)
+    for prefix, base, options in (
+        ("", "no_profile", {"profile": False}),
+        ("block_last_", "block_last", {"placement": "last", "introduction": AWAY_FROM_THE_RULES}),
+        ("reference_", "reference", {}),
+    )
+) + tuple(
+    # After the first round, B only: Mistral named the block, and the eight questions against the profile lost to the
+    # skill where the message asks for another form.
+    Variant(f"{prefix}requested_b_message", requested="b", message_first=True, base=base, **options)
+    for prefix, base, options in (
+        ("", "no_profile", {"profile": False}),
+        ("block_last_", "block_last", {"placement": "last", "introduction": AWAY_FROM_THE_RULES}),
+        ("reference_", "reference", {}),
+    )
+)
+# U18c: each over the app's own prompt, as REQUESTED's.
+SKILL_LENGTHS = tuple(
+    Variant(f"{prefix}skill_{'facts_' * facts}{length}_{place}", skill_length=length, rule_at=place, facts=facts, base=base, **options)
+    for facts in (False, True)
+    for length in (1000, 2000, 4000)
+    for place in ("start", "middle", "end")
+    for prefix, base, options in (
+        ("", "no_profile", {"profile": False}),
+        ("block_last_", "block_last", {"placement": "last", "introduction": AWAY_FROM_THE_RULES}),
+        ("reference_", "reference", {}),
+    )
+)
+# What ``--requested lengths`` runs: each length in the middle, and the longest at the start and the end too, where a
+# place would matter most. The app's own prompt is the baseline.
+SKILL_GRID = ((1000, "middle"), (2000, "middle"), (4000, "start"), (4000, "middle"), (4000, "end"))
+# What ``--requested facts`` runs: the control. Is it the length, or the other guidance, that costs the skill's structure?
+FACTS_GRID = ((1000, "middle"), (4000, "middle"))
+VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS, *TEXTS, *REQUESTED, *SKILL_LENGTHS)}
 
 
 def variant_named(name: str) -> Variant:
@@ -143,10 +199,29 @@ def variant_named(name: str) -> Variant:
     return VARIANTS[name]
 
 
-def variants_for(scenario: Scenario, *, harmony: bool) -> tuple[Variant, ...]:
-    """What runs when nothing else is asked for."""
+# The prompt the app builds today with a profile that doesn't speak of sources (UD51, UD53): before the question, and in
+# the system message for gpt-oss.
+APP_PROFILE, APP_PROFILE_HARMONY = "block_last", "reference"
+
+
+def variants_for(scenario: Scenario, *, harmony: bool, requested: str = "") -> tuple[Variant, ...]:
+    """What runs when nothing else is asked for. ``requested`` is a place for the requested approach block (U18b): only
+    the questions with a skill run, since their twins' prompts don't change. ``_firm`` after it is the second wording,
+    ``b_message`` the third. ``lengths`` is U18c's grid of long skills (``SKILL_GRID``), with the app's prompt;
+    ``facts`` is its control (``FACTS_GRID``)."""
     if scenario.group == "length":
         return LENGTHS
+    if scenario.batch == "skills":  # today's prompt, the baseline for U18b (U18a)
+        if requested and not scenario.skills:
+            return ()
+        name = "no_profile" if not scenario.profile else APP_PROFILE_HARMONY if harmony else APP_PROFILE
+        if requested in ("lengths", "facts"):  # U18c
+            kind, grid = ("skill", SKILL_GRID) if requested == "lengths" else ("skill_facts", FACTS_GRID)
+            prefix = "" if name == "no_profile" else f"{name}_"
+            return (VARIANTS[name], *(VARIANTS[f"{prefix}{kind}_{length}_{place}"] for length, place in grid))
+        if requested:
+            name = f"requested_{requested}" if name == "no_profile" else f"{name}_requested_{requested}"
+        return (VARIANTS[name],)
     return (*MAIN, *HARMONY) if harmony else MAIN
 
 
@@ -222,9 +297,10 @@ def _with_last(messages: list[dict[str, Any]], content: str) -> list[dict[str, A
     return [*messages[:-1], {**messages[-1], "content": content}]
 
 
-def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, with_sources: bool) -> list[dict[str, Any]]:
-    """The form that ``flatten_user`` uses. With sources, the app has already put its own headings around the question."""
-    question = messages[-1]["content"] if with_sources else f"[USER QUESTION]\n{messages[-1]['content']}"
+def _place_before_the_question(messages: list[dict[str, Any]], text: str, *, labelled: bool) -> list[dict[str, Any]]:
+    """The form that ``flatten_user`` uses. With sources or the skills asked for (U18b), the app has already put its own
+    headings around the question (``labelled``)."""
+    question = messages[-1]["content"] if labelled else f"[USER QUESTION]\n{messages[-1]['content']}"
     return _with_last(messages, f"{frame_for_user_message(text)}\n\n{question}")
 
 
@@ -259,6 +335,75 @@ def _name_the_question_below(messages: list[dict[str, Any]], body: str) -> list[
     return [*messages[:at], {**messages[at], "content": named + messages[at]["content"].removeprefix(block)}, *messages[at + 1 :]]
 
 
+# ---------------------------------------------------------------- the requested approach block (U18b)
+
+# Before U18b, the skills came before Qube's reply-shape hints, which can contradict them ("Do not restate or analyze the user's
+# request", or on gpt-oss "a brief opening line, then 2–4 short sections"). This one says which wins, as the user's
+# instructions do.
+REQUESTED_INTRODUCTION_FIRM = (
+    "The user asked for this approach for this message. Shape your reply by it, with its parts in its order. "
+    "It takes precedence over Qube's default tone, length and formatting hints. "
+    "Qube's rules on sources, citations and accuracy still apply."
+)
+REQUESTED_INTRODUCTION_MESSAGE = (
+    "The user asked you to apply the following approach to this message. "
+    "Follow it, within Qube's rules on sources, citations and accuracy, without mentioning it. "
+    "If the message itself asks for a different form, follow the message."
+)
+
+
+def skill_lines(blocks: dict[str, Any]) -> str:
+    """The lines of the skills the turn asked for, from the app's requested approach block."""
+    block = (blocks.get("requested_approach") or "").strip()
+    if block and not block.startswith(_REQUESTED_HEAD):
+        raise ValueError("the app's requested approach block no longer starts as it did")
+    return block.removeprefix(_REQUESTED_HEAD).strip()
+
+
+def with_a_long_skill(blocks: dict[str, Any], scenario: Scenario, length: int, at: str, *, facts: bool = False) -> dict[str, Any]:
+    """The app's arguments with the first skill the question asks for as a body of ``length`` characters: its own text
+    at ``at`` among harmless lines, guidance on tone or only ``facts`` (U18c). The rest of the block is the app's."""
+    name = get_skill(scenario.skills[0]).name
+    head, _, lines = (blocks.get("requested_approach") or "").partition("\n[")
+    lines = f"[{lines}".split("\n") if lines else []
+    found = [n for n, line in enumerate(lines) if line.startswith(f"[{name}] ")]
+    if not head or len(found) != 1:
+        raise ValueError(f"{scenario.id}: the app's block has no line for {name}")
+    rule = lines[found[0]].removeprefix(f"[{name}] ")
+    lines[found[0]] = f"[{name}] {long_body(rule, length, at, load_skill_facts() if facts else load_skill_filler())}"
+    return {**blocks, "requested_approach": "\n".join([head, *lines])}
+
+
+def requested_block(lines: str, *, in_system: bool, introduction: str = REQUESTED_INTRODUCTION) -> str:
+    """§5.14's block with the skills' lines. A user message gets a section heading, a system message a frame."""
+    if in_system:
+        return f"=== REQUESTED APPROACH ===\n{introduction}\n{lines}\n=== END REQUESTED APPROACH ==="
+    return f"[REQUESTED APPROACH]\n{introduction}\n{lines}"
+
+
+def _requested_at_the_end(messages: list[dict[str, Any]], guidance: str, introduction: str = REQUESTED_INTRODUCTION) -> list[dict[str, Any]]:
+    """A: after everything else in the system message; in ``flatten_user``, after Qube's own rules."""
+    if messages[0]["role"] == "system":
+        system = {**messages[0], "content": f"{messages[0]['content']}\n\n{requested_block(guidance, in_system=True, introduction=introduction)}"}
+        return [system, *messages[1:]]
+    content = messages[-1]["content"]
+    start = content.find("[ASSISTANT INSTRUCTIONS]\n")
+    end = content.find("\n\n", start)
+    if start < 0 or end < 0:
+        raise ValueError("the flatten_user layout no longer has Qube's own rules in a section of their own")
+    return _with_last(messages, f"{content[:end]}\n\n{requested_block(guidance, in_system=False, introduction=introduction)}{content[end:]}")
+
+
+def _requested_before_the_question(messages: list[dict[str, Any]], guidance: str, introduction: str = REQUESTED_INTRODUCTION) -> list[dict[str, Any]]:
+    """B: in the last user message, after the sources and the user's instructions, just before the question."""
+    content = messages[-1]["content"]
+    at = max(content.rfind("[USER QUESTION]\n"), content.rfind("USER QUERY:\n"))
+    block = requested_block(guidance, in_system=False, introduction=introduction)
+    if at < 0:
+        return _with_last(messages, f"{block}\n\n[USER QUESTION]\n{content}")
+    return _with_last(messages, f"{content[:at]}{block}\n\n{content[at:]}")
+
+
 @dataclass(frozen=True)
 class Prompt:
     messages: list[dict[str, Any]]
@@ -268,6 +413,17 @@ class Prompt:
 
 def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: ReplyShapePolicy, layout: str) -> Prompt:
     """``blocks`` are the arguments the app gives to ``build_prompt_blocks`` on this turn, without a profile."""
+    if variant.skill_length:
+        longer = with_a_long_skill(blocks, scenario, variant.skill_length, variant.rule_at, facts=variant.facts)
+        return build(replace(variant, skill_length=0), scenario, longer, policy, layout)
+    if variant.requested:
+        guidance = skill_lines(blocks)
+        base = build(replace(variant, requested=""), scenario, {**blocks, "requested_approach": ""} if guidance else blocks, policy, layout)
+        if not guidance:
+            return base
+        place = _requested_at_the_end if variant.requested == "a" else _requested_before_the_question
+        introduction = REQUESTED_INTRODUCTION_FIRM if variant.firm else REQUESTED_INTRODUCTION_MESSAGE if variant.message_first else REQUESTED_INTRODUCTION
+        return replace(base, messages=place(base.messages, guidance, introduction))
     with_sources = bool((blocks.get("retrieval_context") or "").strip())
     if variant.no_sources:
         base = build(replace(VARIANTS[variant.base], profile=variant.profile), scenario, blocks, policy, layout)
@@ -290,7 +446,7 @@ def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: 
         moves = _block_is_in_the_system_message if variant.placement == "always" else _block_is_before_earlier_replies
         if not moves(messages):
             return build(VARIANTS[variant.base], scenario, blocks, policy, layout)
-        messages = _place_before_the_question(messages, text, with_sources=with_sources)
+        messages = _place_before_the_question(messages, text, labelled=with_sources or bool(built.requested_approach))
     if text and variant.reminder and _block_is_before_earlier_replies(messages):
         messages = _with_last(messages, f"{messages[-1]['content']}\n\n{REMINDER}")
     return Prompt(messages, replace(policy, governed_dimensions=governed), built.dropped_soft)

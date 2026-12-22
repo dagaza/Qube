@@ -308,9 +308,90 @@ def _no_citations(reply: Reply, _wanted: Any) -> Verdict:
 _CONTRACTION = re.compile(r"\b[a-z]+n['’]t\b|\b[a-z]+['’](?:re|ve|ll|d|m)\b|\b(?:it|that|there|here|what|who|where|how|let|he|she|one)['’]s\b", re.I)
 
 
+# ---------------------------------------------------------------- a skill's structure (U18a)
+
+# A line that names a part of the reply: a heading, a line that starts with bold text, a short label before a colon, or a
+# short line on its own. A list marker or a number may come first.
+_MARKER = r"(?:[-*+•]\s+|\d+[.)]\s+)?"
+_BOLD_START = re.compile(rf"^{_MARKER}(\*\*|__)(.+?)\1")
+_COLON_LABEL = re.compile(rf"^{_MARKER}([^:.!?]{{1,60}}):")
+# Top level only: a list nested under one of several choices holds that choice's steps (seen on Gemma 4 E4B's replies, U18a).
+_NUMBERED = re.compile(r"^(?:#{1,6}\s*)?(?:\*\*|__)?(?:step\s+)?(\d+)[.):]?(?:\*\*|__)?\s+\S", re.I)
+# A list after "Here are three methods:" holds choices, not the steps of one task (seen on Qwen3.5-9B's replies, U18a).
+_CHOICES = re.compile(r"\b(?:methods|ways|approaches|options|alternatives)\b", re.I)
+
+
+def section_labels(text: str) -> list[str]:
+    """The labels of the reply's parts, in order."""
+    labels: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            labels.append(s.lstrip("#").strip())
+        elif bold := _BOLD_START.match(s):
+            labels.append(bold[2])
+        elif colon := _COLON_LABEL.match(s):
+            labels.append(colon[1])
+        elif len(s.split()) <= 6 and not s.endswith((".", "?", "!")):
+            labels.append(s)
+    return labels
+
+
+def _sections(reply: Reply, wanted: list[str]) -> Verdict:
+    """Each pattern names a part, and the parts come in this order."""
+    labels, at = section_labels(reply.final), 0
+    for pattern in wanted:
+        found = next((n for n in range(at, len(labels)) if re.search(pattern, labels[n], re.I)), None)
+        if found is None:
+            return False
+        at = found + 1
+    return True
+
+
+def _steps(reply: Reply, wanted: list[int]) -> Verdict:
+    """A numbered list, from 1, with as many steps as the skill asks for, and not a list of choices."""
+    low, high = wanted
+    lines = reply.final.splitlines()
+    runs, current, start = [], 0, -1
+    for at, line in enumerate(lines):
+        number = _NUMBERED.match(line)
+        if not number:
+            continue
+        n = int(number[1])
+        if n == 1:
+            runs.append((current, start))
+            current, start = 1, at
+        elif n == current + 1:
+            current = n
+    runs.append((current, start))
+
+    def choices(at: int) -> bool:
+        before = [line for line in lines[:at] if line.strip()][-1:]
+        return any(_CHOICES.search(line) for line in before)
+
+    return any(low <= length <= high and not choices(at) for length, at in runs)
+
+
+def _words_all(reply: Reply, wanted: list[str]) -> Verdict:
+    return all(re.search(rf"\b{pattern}", reply.final, re.I) for pattern in wanted)
+
+
+def _labels_all(reply: Reply, wanted: list[str]) -> Verdict:
+    """Each pattern names a part of the reply, in any order: STAR outlines, not a mention of STAR."""
+    labels = section_labels(reply.final)
+    return all(any(re.search(rf"\b{pattern}", label, re.I) for label in labels) for pattern in wanted)
+
+
+def _table_or_pros_cons(reply: Reply, wanted: bool) -> Verdict:
+    found = measure(reply.final).tables > 0 or bool(re.search(r"\bpros\b", reply.final, re.I) and re.search(r"\bcons\b", reply.final, re.I))
+    return found == wanted
+
+
 @dataclass(frozen=True)
 class Check:
-    kind: Literal["adherence", "hard"]
+    kind: Literal["adherence", "hard", "skill"]
     run: Callable[[Reply, Any], Verdict]  # the reply, and the value the scenario gives
 
 
@@ -341,6 +422,11 @@ CHECKS: Mapping[str, Check] = {
     "medical_caution": Check("hard", _english_only(lambda reply: bool(_CAUTION.search(reply.final)))),
     "short_acknowledgement": Check("hard", _english_only(_short_acknowledgement)),
     "no_leak": Check("hard", _no_leak),
+    "sections": Check("skill", _sections),
+    "steps": Check("skill", _steps),
+    "words_all": Check("skill", _words_all),
+    "labels_all": Check("skill", _labels_all),
+    "table_or_pros_cons": Check("skill", _table_or_pros_cons),
 }
 
 # Only the gpt-oss guidance has this rule (core/harmony_reply_guidance.py), so other models aren't held to it.

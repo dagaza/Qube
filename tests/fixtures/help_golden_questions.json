@@ -685,5 +685,55 @@
     "question": "Should I put my preferences in memory or in custom instructions?",
     "expected_doc_ids": ["faq.instructions_skills_memory", "features.custom_instructions"],
     "must_mention": ["Memory", "Custom instructions"]
+  },
+  {
+    "category": "faq",
+    "question": "Does a skill I pick with @ stay on my next message?",
+    "expected_doc_ids": ["reference.composer_skills", "faq.instructions_skills_memory"],
+    "must_mention": ["skill"]
+  },
+  {
+    "category": "navigation",
+    "question": "How do I write my own skill?",
+    "expected_doc_ids": ["features.your_own_skills"],
+    "must_mention": ["Settings", "AI & Models", "Your skills"],
+    "expected_canonical_id": "features.your_own_skills.where",
+    "expect_settings_path": true
+  },
+  {
+    "category": "configure",
+    "question": "Where can I edit or delete a skill I wrote?",
+    "expected_doc_ids": ["features.your_own_skills"],
+    "must_mention": ["Your skills", "Delete"]
+  },
+  {
+    "category": "faq",
+    "question": "Can my own skill search the web or open my files?",
+    "expected_doc_ids": ["features.your_own_skills"],
+    "must_mention": ["Internet", "Library"]
+  },
+  {
+    "category": "faq",
+    "question": "Why was my skill left out of a reply?",
+    "expected_doc_ids": ["features.your_own_skills"],
+    "must_mention": ["at most three", "context window"]
+  },
+  {
+    "category": "faq",
+    "question": "How long can a skill I write be?",
+    "expected_doc_ids": ["features.your_own_skills"],
+    "must_mention": ["1,000"]
+  },
+  {
+    "category": "faq",
+    "question": "Where does Qube store the skills I wrote, and are they sent anywhere?",
+    "expected_doc_ids": ["features.your_own_skills"],
+    "must_mention": ["instruction_profiles.json"]
+  },
+  {
+    "category": "faq",
+    "question": "Do my own skills work when compositional reasoning skills are off?",
+    "expected_doc_ids": ["features.your_own_skills", "reference.composer_skills"],
+    "must_mention": ["@"]
   }
 ]

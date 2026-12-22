@@ -253,7 +253,8 @@ def test_only_gpt_oss_is_told_not_to_list_sources() -> None:
 
 # ---------------------------------------------------------------- the scenarios
 
-_SCENARIOS = load_scenarios()
+# The batch "skills" has its own rules (no profile, and twins that ask a question again): tests/test_eval_instructions_skills.py.
+_SCENARIOS = tuple(s for s in load_scenarios() if s.batch != "skills")
 
 
 def test_the_scenarios_have_the_agreed_sizes() -> None:

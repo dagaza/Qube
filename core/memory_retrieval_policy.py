@@ -96,20 +96,15 @@ def apply_mmr(items: list[dict], *, lambda_: float = MMR_LAMBDA, top_k: int = 5)
 
     selected: list[dict] = []
     remaining = list(items)
+    texts = [(c.get("content") or "").strip().lower() for c in items]
+    # Each candidate's similarity to the closest pick so far, in step with ``remaining``. A round compares only with the
+    # newest pick: comparing with every pick again made a search with ``top_k`` 12 take over a second.
+    closest = [0.0] * len(items)
     while remaining and len(selected) < top_k:
         ranked: list[tuple[int, float, float]] = []
-        for idx, cand in enumerate(remaining):
+        for idx in range(len(remaining)):
             rel = _norm_rel(idx)
-            cand_text = (cand.get("content") or "").strip().lower()
-            max_sim = 0.0
-            for picked in selected:
-                picked_text = (picked.get("content") or "").strip().lower()
-                if not cand_text or not picked_text:
-                    continue
-                max_sim = max(
-                    max_sim,
-                    difflib.SequenceMatcher(None, cand_text, picked_text).ratio(),
-                )
+            max_sim = closest[idx]
             mmr = lambda_ * rel - (1.0 - lambda_) * max_sim
             ranked.append((idx, mmr, max_sim))
         ranked.sort(key=lambda item: item[1], reverse=True)
@@ -119,6 +114,16 @@ def apply_mmr(items: list[dict], *, lambda_: float = MMR_LAMBDA, top_k: int = 5)
                 pick_idx = idx
                 break
         selected.append(remaining.pop(pick_idx))
+        picked_text = texts.pop(pick_idx)
+        closest.pop(pick_idx)
+        if not picked_text or len(selected) >= top_k:
+            continue
+        # SequenceMatcher prepares its second text once and reuses it for every first text.
+        matcher = difflib.SequenceMatcher(None, "", picked_text)
+        for idx, cand_text in enumerate(texts):
+            if cand_text:
+                matcher.set_seq1(cand_text)
+                closest[idx] = max(closest[idx], matcher.ratio())
     return selected
 
 

@@ -598,6 +598,17 @@ class InstructionsHandlersMixin:
         for label in self.instructions_notice_labels:
             label.setStyleSheet(hint)
 
+    # -- the user's own skills (U11a) ---------------------------------------------
+
+    def _on_your_skills(self) -> None:
+        from ui.components.your_skills_dialog import show_your_skills
+
+        show_your_skills(self.window(), is_dark=self._instructions_is_dark)
+        # A renamed or deleted skill may be among the message box's chips and recent mentions.
+        conversations = getattr(self.window(), "conversations_view", None)
+        if conversations is not None and hasattr(conversations, "refresh_skill_chips"):
+            conversations.refresh_skill_chips()
+
     # -- load problems (§5.2) ---------------------------------------------------
 
     def _sync_instructions_problem_row(self) -> None:

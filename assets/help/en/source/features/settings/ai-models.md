@@ -34,6 +34,10 @@ These settings apply to **main chat completions** in Conversations (not sidecar/
 
 The **Custom instructions** card, below **Generation**, holds standing instructions Qube follows in every chat reply, such as the language, length or format you prefer, kept in named profiles. Choose a profile, or **None** for Qube's defaults. Instructions don't choose tools or searches, and Qube's rules on sources still apply. See [Custom instructions](../custom-instructions.md).
 
+## Reasoning skills
+
+**Enable compositional reasoning skills** lets Qube pick some of its own skills by itself; it is off by default. **Your skills…** is where you write your own, and pick them with **@** in a message; they work whether the switch is on or off. See [Your own skills](../your-own-skills.md).
+
 ## Hardware tuning (Internal Engine only)
 
 **GPU offload layers** and **CPU thread pool** live under **Show advanced hardware settings**. They apply only when **Internal Engine (native)** is selected — External Server hosts manage their own GPU/CPU. Changing layers or threads **reloads the active `.gguf`**. The slider’s **maximum** is a **memory safe cap** for your hardware (not the layer count of the loaded model); the **Inference stack** table summarizes cap, requested layers, and loaded configuration. See [Hardware tuning FAQ](../../faq/hardware-tuning-internal-engine.md).
@@ -71,3 +75,4 @@ AI models settings, native engine, local LLM, external server, GPU offload, LM S
 - [Internal engine vs external server FAQ](../../faq/internal-engine-vs-external-server.md) — when to use each
 - [Model won't load troubleshooting](../../troubleshooting/model-wont-load.md) — load failures and VRAM issues
 - [Custom instructions](../custom-instructions.md) — profiles of standing instructions for every reply
+- [Your own skills](../your-own-skills.md) — write an approach once, and pick it with @

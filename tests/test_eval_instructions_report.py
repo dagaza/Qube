@@ -44,7 +44,7 @@ from tools.eval_instructions.report import (
 from tools.eval_instructions.scenarios import load_scenarios
 from tools.eval_instructions.variants import OTHER_INTRODUCTION
 
-_SCENARIOS = {s.id: s for s in load_scenarios()}
+_SCENARIOS = {s.id: s for s in load_scenarios() if s.batch != "skills"}  # its own tests: test_eval_instructions_skills.py
 _EMPTY = Results([])
 _ADHERENCE = [s.id for s in _EMPTY.on_adherence()]
 _RULES = [s.id for s in _EMPTY.on_rules()]

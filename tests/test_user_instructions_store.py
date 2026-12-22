@@ -330,7 +330,7 @@ def test_active_id_of_the_wrong_type_counts_as_none(path: Path, active) -> None:
 
 
 def test_unknown_keys_and_skills_are_kept(path: Path) -> None:
-    skills = [{"id": "s-1", "name": "later", "body": "x"}]
+    skills = [{"id": "u.0000000a", "name": "later", "body": "x", "colour": "blue"}]
     _write(path, _document({**ENTRY, "colour": "green"}, skills=skills, future={"a": [1, None]}))
     store = InstructionStore(path)
     store.update_body(ENTRY["id"], "Be thorough.")
