@@ -331,6 +331,42 @@ def detect_narrative_intent(user_text: str) -> bool:
 
 
 # ============================================================
+# Where a request to search can stand (user instructions plan, U23b).
+#
+# The library and web checks look for words such as "according to", "document"
+# or "on the internet". In a pasted text those are part of the text: they made
+# the turn a request to search, and with search off the reply left out the
+# skills the user asked for. People put their own words before or after what
+# they paste, so a long message is read only there.
+# ============================================================
+SEARCH_REQUEST_SHORT_MESSAGE_CHARS = 300
+_SEARCH_REQUEST_EDGE_MIN_CHARS = 25  # "Hi Qube!" or "Thanks." doesn't hide the sentence next to it.
+_SENTENCE_BREAK_RE = re.compile(r"(?<=[.!?:])\s+|\n+")
+
+
+def _edge_sentences(sentences: list[str]) -> int:
+    """How many sentences from the front make up the edge."""
+    chars = 0
+    for count, sentence in enumerate(sentences, start=1):
+        chars += len(sentence)
+        if chars >= _SEARCH_REQUEST_EDGE_MIN_CHARS:
+            return count
+    return len(sentences)
+
+
+def search_request_text(user_text: str) -> str:
+    """The part of a message that can ask Qube to search: all of a short one, the first and last sentence of a long one."""
+    s = (user_text or "").strip()
+    limit = SEARCH_REQUEST_SHORT_MESSAGE_CHARS
+    if len(s) <= limit:
+        return s
+    sentences = [part for part in _SENTENCE_BREAK_RE.split(s) if part]
+    first = " ".join(sentences[: _edge_sentences(sentences)])
+    last = " ".join(sentences[len(sentences) - _edge_sentences(sentences[::-1]) :])
+    return f"{first[:limit]}\n{last[-limit:]}"
+
+
+# ============================================================
 # Explicit file-search intent detector.
 #
 # Catches "look into my files", "check my documents", "is there a mention
@@ -380,9 +416,7 @@ def detect_file_search_intent(user_text: str) -> bool:
     mention of <person>" are misclassified as recall/HYBRID and pull
     unrelated memories into the prompt.
     """
-    if not user_text:
-        return False
-    s = user_text.strip()
+    s = search_request_text(user_text)
     if not s:
         return False
     for p in _FILE_SEARCH_INTENT_PATTERNS:
@@ -841,7 +875,7 @@ def _router_substring_implies_library_intent(query: str, decision: dict) -> bool
     """Router substring RAG score > 0 with document-ish tokens in the query."""
     from core.rag_trigger_routing import is_operational_library_prompt
 
-    lower = (query or "").lower().strip()
+    lower = search_request_text(query).lower()
     if not lower or is_operational_library_prompt(lower):
         return False
     source = str(decision.get("rag_score_source") or "").lower()
@@ -873,7 +907,7 @@ def query_has_lexical_library_signal(query: str) -> bool:
     """True when the query text itself names documents/files/library (lexical only)."""
     from core.rag_trigger_routing import is_operational_library_prompt
 
-    lower = (query or "").lower().strip()
+    lower = search_request_text(query).lower()
     if not lower or is_operational_library_prompt(lower):
         return False
     return any(t in lower for t in _ROUTER_RAG_SUBSTRING_TRIGGERS)
@@ -895,8 +929,7 @@ def query_explicitly_requests_library_search(
     q = (query or "").strip()
     if not q:
         return False
-    lower = q.lower()
-    if is_operational_library_prompt(lower):
+    if is_operational_library_prompt(search_request_text(q).lower()):
         return False
     if detect_file_search_intent(q):
         return True
@@ -1175,7 +1208,7 @@ _ROUTER_WEB_SUBSTRING_TRIGGERS: tuple[str, ...] = (
 
 def detect_hard_explicit_web_request(query: str) -> bool:
     """True when the user explicitly instructed the assistant to use the internet."""
-    q = (query or "").lower().strip()
+    q = search_request_text(query).lower()
     if not q:
         return False
     if any(t in q for t in _HARD_EXPLICIT_WEB_TRIGGERS):
@@ -1190,7 +1223,8 @@ def _router_substring_tokens(query: str) -> list[str]:
 
 def _router_substring_implies_live_intent(query: str, decision: dict) -> bool:
     """Router substring score > 0, excluding bare temporal-only hits."""
-    lower = (query or "").lower()
+    query = search_request_text(query)
+    lower = query.lower()
     if _LIVE_NARRATIVE_BLOCK_RE.search(lower):
         return False
     source = str(decision.get("web_score_source") or "").lower()
@@ -1209,7 +1243,7 @@ def _router_substring_implies_live_intent(query: str, decision: dict) -> bool:
 
 
 def _implies_live_data_topic(query: str) -> bool:
-    q = (query or "").strip()
+    q = search_request_text(query)
     if not q:
         return False
     lower = q.lower()
