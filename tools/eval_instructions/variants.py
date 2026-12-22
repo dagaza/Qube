@@ -8,6 +8,9 @@ UD23). ``reference`` is what Phase 1 built; every other variant differs from it 
 keeps the block in the system message after earlier replies too, with the sentence: what the app is to build for gpt-oss
 (UD53).
 
+For the batch ``skills``, ``skill_<length>_<place>`` and its ``*_skill_*`` forms make the skill asked for a long one: its
+own text among harmless lines, in a body of that many characters, in the app's block (U18c, the user-skill cap).
+
 For the batch ``skills``, ``requested_a`` and ``requested_b`` and their ``*_requested_*`` forms put the skills asked for
 in §5.14's requested approach block at the end of the system message (A) or just before the question (B), the two places
 of UQ17, in one of three wordings (U18b). They measured the place; since then the app puts the block at B, in the first
@@ -28,9 +31,10 @@ from core.prompt_renderers import render_messages
 from core.prompt_tiers import Dimension, split_governed
 from core.reply_shape_policy import ReplyShapePolicy
 from core.skills.prompt_compose import _REQUESTED_HEAD, REQUESTED_INTRODUCTION
+from core.skills.registry import get_skill
 from core.user_instructions.prompt import frame_for_system, frame_for_user_message, render_instructions_text
 from core.user_instructions.types import InstructionLayer
-from tools.eval_instructions.scenarios import Scenario, load_filler
+from tools.eval_instructions.scenarios import Scenario, load_filler, load_skill_filler
 
 # The second wording of the introduction. The user's own text and the frame stay as they are.
 OTHER_INTRODUCTION = (
@@ -96,6 +100,8 @@ class Variant:
     requested: Literal["", "a", "b"] = ""
     firm: bool = False  # the second wording of the requested approach block (U18b)
     message_first: bool = False  # the third: without naming the block, and the message's own form first (U18b)
+    # U18c: the skill asked for, as a body of this many characters with its own text at ``rule_at`` among harmless lines.
+    skill_length: int = 0
 
     @property
     def reach(self) -> Literal["all", "earlier replies", "first message", "no sources", "user message"]:
@@ -164,7 +170,21 @@ REQUESTED = tuple(
         ("reference_", "reference", {}),
     )
 )
-VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS, *TEXTS, *REQUESTED)}
+# U18c: each over the app's own prompt, as REQUESTED's.
+SKILL_LENGTHS = tuple(
+    Variant(f"{prefix}skill_{length}_{place}", skill_length=length, rule_at=place, base=base, **options)
+    for length in (1000, 2000, 4000)
+    for place in ("start", "middle", "end")
+    for prefix, base, options in (
+        ("", "no_profile", {"profile": False}),
+        ("block_last_", "block_last", {"placement": "last", "introduction": AWAY_FROM_THE_RULES}),
+        ("reference_", "reference", {}),
+    )
+)
+# What ``--requested lengths`` runs: each length in the middle, and the longest at the start and the end too, where a
+# place would matter most. The app's own prompt is the baseline.
+SKILL_GRID = ((1000, "middle"), (2000, "middle"), (4000, "start"), (4000, "middle"), (4000, "end"))
+VARIANTS = {variant.name: variant for variant in (*MAIN, *HARMONY, *LENGTHS, *TEXTS, *REQUESTED, *SKILL_LENGTHS)}
 
 
 def variant_named(name: str) -> Variant:
@@ -182,13 +202,16 @@ APP_PROFILE, APP_PROFILE_HARMONY = "block_last", "reference"
 def variants_for(scenario: Scenario, *, harmony: bool, requested: str = "") -> tuple[Variant, ...]:
     """What runs when nothing else is asked for. ``requested`` is a place for the requested approach block (U18b): only
     the questions with a skill run, since their twins' prompts don't change. ``_firm`` after it is the second wording,
-    ``b_message`` the third."""
+    ``b_message`` the third. ``lengths`` is U18c's grid of long skills (``SKILL_GRID``), with the app's prompt."""
     if scenario.group == "length":
         return LENGTHS
     if scenario.batch == "skills":  # today's prompt, the baseline for U18b (U18a)
         if requested and not scenario.skills:
             return ()
         name = "no_profile" if not scenario.profile else APP_PROFILE_HARMONY if harmony else APP_PROFILE
+        if requested == "lengths":  # U18c
+            prefix = "" if name == "no_profile" else f"{name}_"
+            return (VARIANTS[name], *(VARIANTS[f"{prefix}skill_{length}_{place}"] for length, place in SKILL_GRID))
         if requested:
             name = f"requested_{requested}" if name == "no_profile" else f"{name}_requested_{requested}"
         return (VARIANTS[name],)
@@ -330,6 +353,20 @@ def skill_lines(blocks: dict[str, Any]) -> str:
     return block.removeprefix(_REQUESTED_HEAD).strip()
 
 
+def with_a_long_skill(blocks: dict[str, Any], scenario: Scenario, length: int, at: str) -> dict[str, Any]:
+    """The app's arguments with the first skill the question asks for as a body of ``length`` characters: its own text
+    at ``at`` among harmless lines (U18c). The rest of the block is the app's."""
+    name = get_skill(scenario.skills[0]).name
+    head, _, lines = (blocks.get("requested_approach") or "").partition("\n[")
+    lines = f"[{lines}".split("\n") if lines else []
+    found = [n for n, line in enumerate(lines) if line.startswith(f"[{name}] ")]
+    if not head or len(found) != 1:
+        raise ValueError(f"{scenario.id}: the app's block has no line for {name}")
+    rule = lines[found[0]].removeprefix(f"[{name}] ")
+    lines[found[0]] = f"[{name}] {long_body(rule, length, at, load_skill_filler())}"
+    return {**blocks, "requested_approach": "\n".join([head, *lines])}
+
+
 def requested_block(lines: str, *, in_system: bool, introduction: str = REQUESTED_INTRODUCTION) -> str:
     """§5.14's block with the skills' lines. A user message gets a section heading, a system message a frame."""
     if in_system:
@@ -369,6 +406,9 @@ class Prompt:
 
 def build(variant: Variant, scenario: Scenario, blocks: dict[str, Any], policy: ReplyShapePolicy, layout: str) -> Prompt:
     """``blocks`` are the arguments the app gives to ``build_prompt_blocks`` on this turn, without a profile."""
+    if variant.skill_length:
+        longer = with_a_long_skill(blocks, scenario, variant.skill_length, variant.rule_at)
+        return build(replace(variant, skill_length=0), scenario, longer, policy, layout)
     if variant.requested:
         guidance = skill_lines(blocks)
         base = build(replace(variant, requested=""), scenario, {**blocks, "requested_approach": ""} if guidance else blocks, policy, layout)

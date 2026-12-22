@@ -524,6 +524,8 @@ def test_which_variants_run() -> None:
         "question_below": "block_last", "question_below_no_sources": "question_below", **{f"{wording}_{more}": wording for wording in ("w1", "w2") for more in ("reminder", "placement_b")},
         # U18b: the requested approach block over the prompt the app builds without a profile and with one.
         **{f"{prefix}requested_{place}{wording}": base for place, wording in (*((p, w) for p in "ab" for w in ("", "_firm")), ("b", "_message")) for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
+        # U18c: a long skill over the same prompts.
+        **{f"{prefix}skill_{length}_{place}": base for length in (1000, 2000, 4000) for place in ("start", "middle", "end") for prefix, base in (("", "no_profile"), ("block_last_", "block_last"))},
     }
 
 
