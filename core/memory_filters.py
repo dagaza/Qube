@@ -145,26 +145,36 @@ def is_thin_content(content: str) -> bool:
 # Used to allow third-party / knowledge memories only when the user has
 # explicitly asked for them. Returns the fact body the user wants stored,
 # or ``None`` if no explicit-remember phrase was detected.
+#
+# The phrase counts where it opens the message, or opens a sentence of a short
+# one (user instructions plan, U23). Anywhere else it is usually part of a text
+# the user pasted ("Also note that the definition ...") or of a question
+# ("I can't remember that film"), and a turn read as a request to remember
+# answers nothing and uses no skills.
 # ============================================================
-_EXPLICIT_REMEMBER_RE = re.compile(
-    r"""
-    (?:^|[.!?;,\s])
+EXPLICIT_REMEMBER_SHORT_MESSAGE_CHARS = 300
+
+_REMEMBER_PHRASE = r"""
+    (?:please\s+)?
     (?:
-        please\s+ )?
-    (?:
-        remember\s+(?:that|this)?\s+
-      | note\s+(?:that|this)?\s+
-      | don'?t\s+forget\s+(?:that|this)?\s+
+        (?:remember|note|memorize|don['’]?t\s+forget)\s+(?:that|this)\s*[:,]?\s+
+        # Without "that", only a fact about the user: "don't forget to ..." is an instruction.
+      | don['’]?t\s+forget\s+(?=i\s|i['’]|(?:my|our)\s[^.!?]*?(?:\s(?:is|are|was|were)\b|['’]s\s))
       | make\s+(?:a\s+)?note\s*(?:that|:)?\s+
-      | keep\s+in\s+mind\s+(?:that)?\s+
-      | memorize\s+(?:that|this)?\s+
+      | keep\s+in\s+mind\s+that\s+
       | store\s+(?:this|that)\s+(?:in\s+memory)?\s*:?\s*
     )
     (?P<body>.+?)
     \s*[.!?]?\s*$
-    """,
+"""
+_REMEMBER_OPENS_MESSAGE_RE = re.compile(
+    r"""^(?:(?:hi|hey|hello|ok|okay|also|and|qube|thanks|thank\s+you|(?:can|could|would|will)\s+you
+        |i\s+want\s+you\s+to|i['’]d\s+like\s+you\s+to|please|just)[\s,!.]+)*"""
+    + _REMEMBER_PHRASE,
     re.IGNORECASE | re.VERBOSE,
 )
+_REMEMBER_OPENS_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+" + _REMEMBER_PHRASE, re.IGNORECASE | re.VERBOSE)
+_COMPOSER_TOKEN_RE = re.compile(r"@\[[^\]]*\]")
 
 
 def detect_explicit_remember(user_text: str) -> Optional[str]:
@@ -176,14 +186,16 @@ def detect_explicit_remember(user_text: str) -> Optional[str]:
         "don't forget my wifi password is ..."
         "keep in mind that I prefer dark mode"
         "make a note: I work part-time on Fridays"
+        "I moved last week. Remember that my new city is Leeds."
     """
-    if not user_text:
-        return None
-    s = user_text.strip()
+    # The reply is decided on the text as sent (no @ tokens, one line), the memory on the text as saved: read both alike.
+    s = " ".join(_COMPOSER_TOKEN_RE.sub(" ", user_text or "").split())
     if not s:
         return None
 
-    m = _EXPLICIT_REMEMBER_RE.search(s)
+    m = _REMEMBER_OPENS_MESSAGE_RE.match(s)
+    if not m and len(s) <= EXPLICIT_REMEMBER_SHORT_MESSAGE_CHARS:
+        m = _REMEMBER_OPENS_SENTENCE_RE.search(s)
     if not m:
         return None
 

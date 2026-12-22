@@ -124,6 +124,7 @@ A skill asked for with `@` goes into the `[REQUESTED APPROACH]` block of the las
 | U3.7 | With a profile | Activate a custom instructions profile and send with a skill | Both apply; the skill shapes the answer | Either ignored on every try |
 | U3.8 | A small window | Context limit 2,048, a web search, and two skills of about 1,000 characters | The first is used whole; the notice names the second and the context window | A cut skill; no notice |
 | U3.9 | Four at once | Pick four skills | The first three apply; the notice names the fourth | Silence |
+| U3.10 | Pasted text only | Pick the skill and paste a long text that contains "Also note that …", with nothing else | The reply follows the skill | "I've noted that …"; a notice about remembering |
 
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 

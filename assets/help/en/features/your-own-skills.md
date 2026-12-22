@@ -53,7 +53,7 @@ A skill you write can be up to 1,000 characters long, and you can keep up to 50 
 - **It can't start a web search or open files.** Type **@** and choose **Tools**, then **Internet** or **Library**, in the same message (`@[tool:internet]`, `@[tool:library]`). A note under your text says so when your skill asks for either; it doesn't stop you from saving.
 - **Qube's rules on sources and accuracy still apply.** Qube still shows its sources, and still says so when it doesn't know.
 - **It doesn't apply to deep research** (`@[tool:research]`), which has its own report structure.
-- **It isn't used when Qube saves something** you ask it to remember.
+- **It isn't used when Qube saves something** you ask it to remember, as in a message that starts with "Remember that…".
 
 With custom instructions active, both apply; if they disagree, say in your message which one you want.
 
