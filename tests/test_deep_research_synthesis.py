@@ -20,10 +20,14 @@ from core.knowledge.deep_research_synthesis import (  # noqa: E402
     _strip_redundant_findings_heading,
     build_deep_research_system_prompt,
     build_numbered_retrieval_context,
+    STATUS_WINDOW_TOO_SMALL,
+    build_deep_research_user_prompt,
     compose_deep_research_report,
     instructions_fit_synthesis,
+    sources_left_out_note,
     synthesize_deep_research_findings,
 )
+from core.knowledge.ui_adapter import bundle_to_ui_sources  # noqa: E402
 from core.knowledge.types import EvidenceObject, EvidenceBundle  # noqa: E402
 from core.retrieval_budget import estimate_tokens  # noqa: E402
 from core.user_instructions.prompt import frame_for_system, render_instructions_text  # noqa: E402
@@ -155,8 +159,9 @@ def _snapshot(body: str = _BODY) -> TurnInstructions:
 def _capture():
     calls: list[dict] = []
 
-    def gen(*, system: str, user: str) -> str:
-        calls.append({"system": system, "user": user})
+    def gen(*, system: str, user: str, **kw) -> str:
+        # S68 (D159): ``max_tokens`` comes only when the window lowers the findings' limit.
+        calls.append({"system": system, "user": user, "max_tokens": kw.get("max_tokens")})
         return "Ein Befund. [1] Noch einer. [2]"
 
     return calls, gen
@@ -254,7 +259,9 @@ class TestUserInstructionsInSynthesis(unittest.TestCase):
         full_calls, full = _capture()
         synthesize_deep_research_findings("Q", _two_sources(), generate_fn=full, user_instructions=_block())
         holds = _prompt_tokens(full_calls[0]) + 64 + INSTRUCTIONS_MIN_FINDINGS_TOKENS  # by the estimate
-        for counter, kept in ((None, True), (lambda t: estimate_tokens(t) * 2, False), (lambda t: estimate_tokens(t) // 2, True)):
+        # Denser on the instructions only: a count twice as dense on everything leaves no room for a source (S68).
+        denser = lambda t: estimate_tokens(t) * (2 if _BODY in t else 1)  # noqa: E731
+        for counter, kept in ((None, True), (denser, False), (lambda t: estimate_tokens(t) // 2, True)):
             calls, gen = _capture()
             result = synthesize_deep_research_findings(
                 "Q", _two_sources(), generate_fn=gen, user_instructions=_block(), n_ctx=holds, count_tokens=counter
@@ -351,12 +358,12 @@ class TestUserInstructionsInTheJob(unittest.TestCase):
     def test_the_job_counts_with_the_synthesis_models_tokenizer(self) -> None:
         """U3e (UV101): on the built-in engine the synthesis model's tokenizer decides; on an external one, the
         estimate. 2,048 tokens hold the job's prompt (about 431 tokens) by the estimate, not by a count ten times
-        denser."""
+        denser on the instructions (S68: a count that dense on everything leaves no room for any source)."""
         counted: list[str] = []
 
         def dense(text: str) -> int:
             counted.append(text)
-            return estimate_tokens(text) * 10
+            return estimate_tokens(text) * (10 if _BODY in text else 1)
 
         for engine_mode, kept in (("internal", False), ("external", True)):
             with self.subTest(engine_mode=engine_mode):
@@ -376,13 +383,18 @@ class TestUserInstructionsInTheJob(unittest.TestCase):
         drw._synthesis_llm.engine_mode = "internal"
         drw._synthesis_llm._native_engine = SimpleNamespace(count_tokens=lambda _t: None)
         self.assertIsNone(drw._synthesis_token_counter())
-        # A job with no profile doesn't count at all.
+        # S68 (D159): a job with no profile counts too, to fit its sources; on a window that holds them, its prompt is
+        # the one a job with an unknown window sends.
         counted.clear()
-        drw, _calls = self._worker(n_ctx=2048)
+        drw, calls = self._worker(n_ctx=2048)
         drw._synthesis_llm.engine_mode = "internal"
         drw._synthesis_llm._native_engine = SimpleNamespace(count_tokens=dense)
         self._finalize(drw, TurnInstructions(skipped_reason="none_active"))
-        self.assertEqual(counted, [])
+        self.assertTrue(counted)
+        unknown, unknown_calls = self._worker()
+        self._finalize(unknown, TurnInstructions(skipped_reason="none_active"))
+        self.assertEqual((calls[0]["system"], calls[0]["user"]), (unknown_calls[0]["system"], unknown_calls[0]["user"]))
+        self.assertEqual(calls[0]["max_tokens"], unknown_calls[0]["max_tokens"])
 
     def test_one_snapshot_per_job_taken_as_it_starts(self) -> None:
         drw, calls = self._worker(n_ctx=32000)
@@ -419,6 +431,219 @@ class TestUserInstructionsInTheJob(unittest.TestCase):
         with patch("workers.deep_research_worker.resolve_turn_instructions", side_effect=OSError("unreadable")):
             snapshot = DeepResearchWorker._job_instructions()
         self.assertEqual(snapshot, TurnInstructions(skipped_reason="none_active"))
+
+
+
+# --- S68 (D159): the sources fitted to the synthesis model's window -------------------------------------------------------
+def _six_sources() -> EvidenceBundle:
+    return _bundle(sources=tuple(_source(sid=f"s{i}", title=f"Trial {i}") for i in range(1, 7)))
+
+
+def _plain_system(bundle: EvidenceBundle) -> str:
+    return build_deep_research_system_prompt(coverage=bundle.coverage, has_conflicts=bool(bundle.conflicts))
+
+
+def _user_with(bundle: EvidenceBundle, k: int, *, query: str = "Q", char_budget: int = 12000) -> str:
+    ui = bundle_to_ui_sources(bundle)
+    for i, src in enumerate(ui, start=1):
+        src["id"] = i
+    context = build_numbered_retrieval_context(ui[:k], char_budget=char_budget)
+    return build_deep_research_user_prompt(query=query, retrieval_context=context, bundle=bundle)
+
+
+def _tokens(system: str, user: str) -> int:
+    return estimate_tokens(system) + estimate_tokens(user) + 16
+
+
+def _p(bundle: EvidenceBundle, k: int, **kw) -> int:
+    """The no-profile prompt with the first ``k`` sources, by the estimate."""
+    return _tokens(_plain_system(bundle), _user_with(bundle, k, **kw))
+
+
+class TestSourcesFitTheWindow(unittest.TestCase):
+    def _run(self, n_ctx, bundle=None, **kw):
+        calls, gen = _capture()
+        result = synthesize_deep_research_findings("Q", bundle or _six_sources(), generate_fn=gen, n_ctx=n_ctx, **kw)
+        return calls, result
+
+    def test_a_window_that_holds_everything_changes_nothing(self) -> None:
+        bundle = _six_sources()
+        whole = _p(bundle, 6) + 64 + 1400
+        for n_ctx in (None, 0, whole, 32000):
+            calls, result = self._run(n_ctx)
+            with self.subTest(n_ctx=n_ctx):
+                self.assertEqual(calls, [{"system": _plain_system(bundle), "user": _user_with(bundle, 6), "max_tokens": None}])
+                self.assertEqual((result.sources_found, result.sources_left_out, result.window_tokens), (6, 0, 0))
+                self.assertTrue(result.synthesized)
+
+    def test_the_findings_limit_is_the_room_left(self) -> None:
+        bundle = _six_sources()
+        for room, max_tokens in ((1399, 1399), (1000, 1000), (512, 512)):
+            calls, result = self._run(_p(bundle, 6) + 64 + room)
+            with self.subTest(room=room):
+                self.assertEqual(calls[0]["user"], _user_with(bundle, 6))
+                self.assertEqual(calls[0]["max_tokens"], max_tokens)
+                self.assertEqual(result.sources_left_out, 0)
+
+    def test_the_lowest_ranked_sources_are_left_out(self) -> None:
+        bundle = _six_sources()
+        for k in (5, 3, 1):
+            for spare, sent in ((0, k), (-1, k - 1)):
+                n_ctx = _p(bundle, k) + 64 + 512 + spare
+                calls, result = self._run(n_ctx)
+                with self.subTest(k=k, spare=spare):
+                    if sent == 0:
+                        self.assertEqual(calls, [])
+                        continue
+                    self.assertEqual(calls[0]["user"], _user_with(bundle, sent))
+                    self.assertIn(f"--- [{sent}]: Trial {sent} ---", calls[0]["user"])
+                    self.assertNotIn(f"--- [{sent + 1}]:", calls[0]["user"])
+                    self.assertEqual(calls[0]["max_tokens"], n_ctx - _p(bundle, sent) - 64)
+                    self.assertGreaterEqual(calls[0]["max_tokens"], 512)
+                    self.assertEqual((result.sources_found, result.sources_left_out, result.window_tokens),
+                                     (6, 6 - sent, n_ctx))
+
+    def test_a_limit_under_the_floor_is_the_whole_limit(self) -> None:
+        from dataclasses import replace
+
+        from core.knowledge.deep_research_profiles import get_profile_spec
+
+        bundle = _six_sources()
+        small = replace(get_profile_spec(None), synthesis_max_tokens=300)
+        calls, result = self._run(_p(bundle, 6) + 64 + 300, profile=small)
+        self.assertEqual((calls[0]["max_tokens"], result.sources_left_out), (None, 0))
+        # One token short: a source is left out so the findings keep their whole limit, which needs no lower one.
+        calls, result = self._run(_p(bundle, 6) + 64 + 299, profile=small)
+        self.assertEqual((calls[0]["max_tokens"], result.sources_left_out), (None, 1))
+
+    def test_no_source_fits_no_call(self) -> None:
+        bundle = _six_sources()
+        n_ctx = _p(bundle, 1) + 64 + 511
+        calls, result = self._run(n_ctx)
+        self.assertEqual(calls, [])
+        self.assertFalse(result.synthesized)
+        self.assertEqual(result.status, STATUS_WINDOW_TOO_SMALL)
+        self.assertEqual((result.window_tokens, result.sources_found), (n_ctx, 6))
+        self.assertEqual(len(result.ui_sources), 6)  # the sources found are still listed
+        self.assertEqual(result.instructions_skipped_reason, "")
+        report = compose_deep_research_report(query="Q", bundle=bundle, sub_queries=("Q",), synthesis=result)
+        self.assertIn(
+            f"_No findings: the model's context window ({n_ctx:,} tokens) is too small for these sources. "
+            "Raise Context limit in Settings → AI & Models._",
+            report,
+        )
+        self.assertNotIn("ask again", report)
+        self.assertIn("Trial 6", report)
+        # With the user's instructions, they were left out as well.
+        _calls, with_instructions = self._run(n_ctx, user_instructions=_block())
+        self.assertEqual(with_instructions.instructions_skipped_reason, "window")
+
+    def test_the_sources_come_before_the_instructions(self) -> None:
+        bundle = _six_sources()
+        with_system = build_deep_research_system_prompt(
+            coverage=bundle.coverage, has_conflicts=False, user_instructions=_block()
+        )
+        all_and_instructions = _tokens(with_system, _user_with(bundle, 6)) + 64 + 512
+        for n_ctx, sent, kept in (
+            (all_and_instructions + 1400 - 512, 6, True),  # everything, the findings' whole limit
+            (all_and_instructions, 6, True),  # everything, the floor for the findings
+            (all_and_instructions - 1, 6, False),  # every source, so no instructions
+            (_p(bundle, 6) + 64 + 512, 6, False),
+            (_p(bundle, 4) + 64 + 512, 4, False),  # sources left out, as with no instructions
+        ):
+            calls, result = self._run(n_ctx, user_instructions=_block())
+            with self.subTest(n_ctx=n_ctx):
+                self.assertEqual(calls[0]["user"], _user_with(bundle, sent))
+                self.assertEqual("USER INSTRUCTIONS" in calls[0]["system"], kept)
+                self.assertEqual(calls[0]["system"], with_system if kept else _plain_system(bundle))
+                self.assertEqual(result.instructions_skipped_reason, "" if kept else "window")
+                self.assertEqual(result.sources_left_out, 6 - sent)
+                room = n_ctx - _tokens(calls[0]["system"], calls[0]["user"]) - 64
+                self.assertEqual(calls[0]["max_tokens"], None if room >= 1400 else room)
+
+    def test_citations_number_the_sources_sent(self) -> None:
+        bundle = _six_sources()
+
+        def gen(*, system: str, user: str, **kw) -> str:
+            _ = system, user, kw
+            return "One finding. [2] Another. [1] A source not sent. [5]"
+
+        result = synthesize_deep_research_findings(
+            "Q", bundle, generate_fn=gen, n_ctx=_p(bundle, 3) + 64 + 512
+        )
+        self.assertEqual(result.sources_left_out, 3)
+        self.assertEqual([s["filename"] for s in result.ui_sources], ["Trial 2", "Trial 1"])
+        self.assertNotIn("[5]", result.findings_markdown)
+
+    def test_the_character_budget_leaves_out_its_own(self) -> None:
+        """Sources the character budget already leaves out are not counted as left out for the window."""
+        from dataclasses import replace
+
+        from core.knowledge.deep_research_profiles import get_profile_spec
+
+        bundle = _six_sources()
+        # Four blocks and the blank line after them: the budget cuts at the last blank line it holds.
+        budget = len(build_numbered_retrieval_context(
+            [{"id": i, "filename": f"Trial {i}", "content": f"Abstract for Trial {i}"} for i in range(1, 5)]
+        )) + 2
+        spec = replace(get_profile_spec(None), context_char_budget=budget)
+        calls, result = self._run(None, profile=spec)
+        self.assertNotIn("--- [5]:", calls[0]["user"])
+        self.assertEqual((result.sources_found, result.sources_left_out), (4, 0))
+        n_ctx = _p(bundle, 2, char_budget=budget) + 64 + 512
+        calls, result = self._run(n_ctx, profile=spec)
+        self.assertEqual(calls[0]["user"], _user_with(bundle, 2, char_budget=budget))
+        self.assertEqual((result.sources_found, result.sources_left_out), (4, 2))
+
+    def test_the_report_says_how_many_were_left_out(self) -> None:
+        from core.knowledge.deep_research_synthesis import DeepResearchSynthesisResult
+
+        bundle = _six_sources()
+        for left_out, found, line in (
+            (3, 10, "_3 of 10 sources were left out to fit the model's context window (2,048 tokens)._"),
+            (1, 5, "_1 of 5 sources was left out to fit the model's context window (2,048 tokens)._"),
+            (0, 6, None),
+        ):
+            synthesis = DeepResearchSynthesisResult(
+                "Key finding. [1]", [{"id": 1, "filename": "Trial 1", "content": "x"}], synthesized=True, status="ok",
+                sources_found=found, sources_left_out=left_out, window_tokens=2048 if left_out else 0,
+            )
+            report = compose_deep_research_report(query="Q", bundle=bundle, sub_queries=("Q",), synthesis=synthesis)
+            with self.subTest(left_out=left_out):
+                if line:
+                    self.assertIn("Key finding. [1]\n\n" + line + "\n", report)
+                else:
+                    self.assertNotIn("left out", report)
+        self.assertEqual(sources_left_out_note(0, 6, 2048), "")
+
+    def test_the_job_fits_its_sources(self) -> None:
+        from core.deep_research_pro_features import resolve_deep_research_profile
+        from workers.deep_research_worker import DeepResearchWorker
+
+        bundle = _six_sources()
+        result = DeepResearchResult(query="Q", sub_queries=("Q",), merged_bundle=bundle)
+        for n_ctx, sent in ((None, 6), (32000, 6), (_p(bundle, 4) + 64 + 512, 4), (_p(bundle, 1) + 64 + 511, 0)):
+            calls: list[dict] = []
+            res = hpw.HelperCallResult("A finding. [1]", "ok", 3.0, 9)
+            llm = SimpleNamespace(generate=lambda **k: "unused", generate_with_progress=lambda **k: calls.append(k) or res)
+            if n_ctx is not None:
+                llm._active_context_window = lambda n=n_ctx: n
+            drw = DeepResearchWorker(synthesis_llm=llm)
+            with patch.object(drw, "_record_bundle_trace"), patch.object(drw, "_emit_progress"):
+                report, sources, diagnostics, *_ = drw._finalize_report(
+                    result, {}, request_id="r1", session_id="s1",
+                    profile_spec=resolve_deep_research_profile().spec, instructions=None,
+                )
+            with self.subTest(n_ctx=n_ctx):
+                if sent == 0:
+                    self.assertEqual(calls, [])
+                    self.assertEqual(diagnostics["synthesis_status"], STATUS_WINDOW_TOO_SMALL)
+                    self.assertIn("is too small for these sources", report)
+                    self.assertEqual(len(sources), 6)
+                    continue
+                self.assertEqual(calls[0]["user"], _user_with(bundle, sent))
+                self.assertEqual(calls[0]["max_tokens"], 1400 if sent == 6 else n_ctx - _p(bundle, sent) - 64)
+                self.assertEqual("were left out" in report, sent < 6)
 
 
 if __name__ == "__main__":

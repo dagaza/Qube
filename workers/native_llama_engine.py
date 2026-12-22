@@ -21,18 +21,6 @@ from PyQt6.QtCore import QThread, pyqtSignal
 logger = logging.getLogger("Qube.NativeLLM")
 _debug_logger = logging.getLogger("Qube.NativeLLM.Debug")
 
-class _StopEventUnion:
-    """True when any wrapped threading.Event is set (for ablation cancel)."""
-
-    __slots__ = ("_events",)
-
-    def __init__(self, *events: threading.Event) -> None:
-        self._events = events
-
-    def is_set(self) -> bool:
-        return any(e.is_set() for e in self._events)
-
-
 from core.llama_cpp_import import get_llama_class
 
 from core.app_settings import (
@@ -131,22 +119,12 @@ from core.llm_execution_causality import (
     causality_report_enabled,
     maybe_emit_execution_causality_report,
 )
-from core.model_behavior import (
-    ModelBehaviorProfile,
-    apply_behavior_override_to_policy,
-    behavior_profile_log_event,
-    classify_model_behavior,
-    override_materially_changes_policy,
-    resolve_behavior_override,
-)
 from core.model_reasoning_profile import (
     ModelReasoningProfile,
     detect_model_reasoning_profile,
 )
 from core.model_publisher_guidance import apply_guidance_to_reasoning_profile
 from core.publisher_guidance_service import PublisherGuidanceService
-from core.model_override_store import get_override
-from core.prompt_ablation_harness import SCENARIO_BASELINE, run_ablation_test
 from core.prompt_integrity_validator import (
     compute_parity_score,
     load_lm_studio_reference_from_env,
@@ -237,7 +215,6 @@ class NativeLlamaEngine(QThread):
         super().__init__()
         self._cmd_queue = PriorityCommandQueue()
         self._stop = threading.Event()
-        self._cancel_behavior_profile = threading.Event()
         self._generation_epoch: int = 0
         self._active_job_epoch: int = 0
         self._last_job_cancelled: bool = False
@@ -270,10 +247,7 @@ class NativeLlamaEngine(QThread):
         self._model_reasoning_profile: Optional[ModelReasoningProfile] = None
         self._execution_mode: str = "unknown"
         self.execution_policy: Optional[ExecutionPolicy] = None
-        self._model_behavior_profile: Optional[ModelBehaviorProfile] = None
-        self._model_behavior_override: Optional[Dict[str, Any]] = None
         self._sampling_overrides: dict[str, Any] = {}
-        self._behavior_override_material: bool = False
         self._last_router_decision: Optional[RoutingDecision] = None
         self._router_profile_key: Optional[str] = None
         self._performance_store = ModelPerformanceStore()
@@ -325,15 +299,9 @@ class NativeLlamaEngine(QThread):
         self._last_job_timing = None
         return t
 
-    def _purge_pending_profile_ops(self) -> None:
-        """Drop queued behavior profiling so user-facing generate is not blocked."""
-        self._cmd_queue.purge(lambda c: c.get("op") == "profile_behavior")
-
     def _purge_pending_background_ops(self) -> None:
-        """Drop queued background extraction and maintenance ops when chat preempts."""
-        self._cmd_queue.purge(
-            lambda c: c.get("op") in ("chat_once", "profile_behavior")
-        )
+        """Drop queued background extraction ops when chat preempts."""
+        self._cmd_queue.purge(lambda c: c.get("op") == "chat_once")
 
     def _purge_queue_for_unload(self) -> None:
         """Drop pending load/generate/profile ops so eject is not stuck behind them."""
@@ -515,14 +483,12 @@ class NativeLlamaEngine(QThread):
     def get_execution_policy(self) -> ExecutionPolicy:
         """
         Single source of truth for reasoning display, stripping, and enforcement (recomputed live).
-        Applies load-time model behavior overrides when present (no prompt/sampling changes).
         """
         pol = resolve_execution_policy(
             self._model_reasoning_profile,
             get_native_reasoning_display_user_override(),
             get_engine_mode(),
         )
-        pol = apply_behavior_override_to_policy(pol, self._model_behavior_override)
         self.execution_policy = pol
         return pol
 
@@ -533,12 +499,11 @@ class NativeLlamaEngine(QThread):
         request started, not the one at the moment it runs. The model and engine mode still
         decide whether a call can reason. ``self.execution_policy`` is left as it is.
         """
-        pol = resolve_execution_policy(
+        return resolve_execution_policy(
             self._model_reasoning_profile,
             bool(user_think),
             get_engine_mode(),
         )
-        return apply_behavior_override_to_policy(pol, self._model_behavior_override)
 
     def get_model_reasoning_telemetry(self) -> Dict[str, Any]:
         """
@@ -555,8 +520,6 @@ class NativeLlamaEngine(QThread):
         rp = self._model_reasoning_profile
         path = self._model_path or ""
         pol = self.get_execution_policy()
-        mb = self._model_behavior_profile
-        mo = self._model_behavior_override
         pc = self._last_prompt_contract
         out: Dict[str, Any] = {
             "loaded": self._llama is not None,
@@ -572,10 +535,6 @@ class NativeLlamaEngine(QThread):
             "policy_execution_mode": pol.execution_mode,
             "policy_enforcement": pol.enforcement_mode,
             "allow_thinking_tokens": pol.allow_thinking_tokens,
-            "behavior_class": mb.behavior_class.value if mb else None,
-            "behavior_confidence": _safe_float(mb.confidence) if mb else None,
-            "override_active": bool(getattr(self, "_behavior_override_material", False)),
-            "override_summary": ((mo or {}).get("reason") or "")[:240] if mo else "",
             "prompt_contract_mode": getattr(pc, "mode", None) if pc else None,
             "prompt_contract_chat_format": getattr(pc, "chat_format", None) if pc else None,
             "prompt_contract_template_source": getattr(pc, "template_source", None) if pc else None,
@@ -768,9 +727,7 @@ class NativeLlamaEngine(QThread):
         n_threads: int,
     ) -> None:
         # Collapse queued load bursts (A->B->C clicks) so only the latest pending load remains.
-        self._cmd_queue.purge(
-            lambda c: c.get("op") in ("load", "profile_behavior")
-        )
+        self._cmd_queue.purge(lambda c: c.get("op") == "load")
         self._stamp_enqueue_meta(
             {
                 "op": "load",
@@ -785,8 +742,6 @@ class NativeLlamaEngine(QThread):
     def unload_model(self) -> None:
         """Request immediate unload: cancel in-flight work and jump ahead of queued ops."""
         self.request_cancel_generation()
-        self._cancel_behavior_profile.set()
-        self._purge_pending_profile_ops()
         self._purge_queue_for_unload()
         self._stamp_enqueue_meta({"op": "unload"}, priority=EnginePriority.control)
 
@@ -818,10 +773,8 @@ class NativeLlamaEngine(QThread):
         debug_exchange_id: int | None = None,
         debug_session_id: str = "",
     ) -> None:
-        self._cancel_behavior_profile.set()
         self._generation_epoch += 1
         self._purge_pending_background_ops()
-        self._purge_pending_profile_ops()
         self.request_cancel_generation()
         self._last_retrieval_context = (retrieval_context or "").strip()
         # Clear cancel before queueing so a job picked up immediately is not aborted.
@@ -872,7 +825,6 @@ class NativeLlamaEngine(QThread):
         ``think`` (S63): the user had Think on as the request started; the job reasons when the
         model can and the context holds the reasoning budget (deep research's synthesis only).
         """
-        self._purge_pending_profile_ops()
         self._stamp_enqueue_meta(
             {
                 "op": "chat_once",
@@ -909,8 +861,6 @@ class NativeLlamaEngine(QThread):
                     self._do_load(cmd)
                 elif op == "unload":
                     self._do_unload()
-                elif op == "profile_behavior":
-                    self._do_profile_behavior()
                 elif op == "generate":
                     self._do_generate(cmd)
                 elif op == "chat_once":
@@ -1264,12 +1214,6 @@ class NativeLlamaEngine(QThread):
             self.status_update.emit(ready_msg)
             if memory_pressure is not None:
                 self.memory_pressure_warning.emit(memory_pressure)
-            # Behavior profiling runs on a separate queued op so chat/generate is not
-            # blocked behind load-time ablation (Gemma 4 can hang in diagnostic completions).
-            self._stamp_enqueue_meta(
-                {"op": "profile_behavior", "debug_caller": "profile_behavior"},
-                priority=EnginePriority.maintenance,
-            )
         except Exception as e:
             logger.exception("[Native] Load failed: %s", e)
             self._loaded_window = None
@@ -1283,77 +1227,10 @@ class NativeLlamaEngine(QThread):
             self._execution_mode = "unknown"
             self.execution_policy = None
             self._prompt_layout_resolution = None
-            self._model_behavior_profile = None
-            self._model_behavior_override = None
-            self._behavior_override_material = False
             self._router_profile_key = None
             self._chat_contract = None
             self.load_finished.emit(False, str(e))
             self.status_update.emit("Native engine load failed")
-
-    def _do_profile_behavior(self) -> None:
-        """Load-time model behavior profiling (ablation); must not run inside _do_load."""
-        if self._llama is None:
-            return
-        if self._cancel_behavior_profile.is_set():
-            return
-        path = self._model_path or ""
-        pol = self.get_execution_policy()
-        stop_union = _StopEventUnion(self._stop, self._cancel_behavior_profile)
-        self._model_behavior_profile = None
-        self._model_behavior_override = None
-        self._behavior_override_material = False
-        try:
-            mname = (
-                self._model_reasoning_profile.model_name
-                if self._model_reasoning_profile
-                else ""
-            ) or os.path.basename(path)
-            if get_override(mname) is not None:
-                _debug_logger.info(
-                    "[LLM-SELF-HEAL] skip ablation — persisted override for model=%s",
-                    mname,
-                )
-                ablation = None
-            else:
-                ablation = run_ablation_test(
-                    self._llama,
-                    messages=[{"role": "user", "content": "Hello"}],
-                    model_profile=self._model_reasoning_profile,
-                    execution_policy=pol,
-                    scenarios=(SCENARIO_BASELINE,),
-                    max_tokens=32,
-                    temperature=0.0,
-                    seed=42,
-                    model_name=mname,
-                    completion_timeout_sec=90.0,
-                    stop_event=stop_union,
-                )
-            behavior_profile = classify_model_behavior(
-                ablation_report=ablation,
-                ground_truth_trace=None,
-                causality_report=None,
-                model_name=mname,
-            )
-            override = resolve_behavior_override(behavior_profile)
-            self._model_behavior_profile = behavior_profile
-            self._model_behavior_override = override
-            self._behavior_override_material = override_materially_changes_policy(
-                pol, override
-            )
-            _debug_logger.info(
-                behavior_profile_log_event(
-                    model=mname,
-                    profile=behavior_profile,
-                    override=override,
-                    override_active=self._behavior_override_material,
-                )
-            )
-            self.execution_policy = self.get_execution_policy()
-        except Exception as e:
-            logger.debug("[Native] model behavior profiling skipped: %s", e)
-        finally:
-            self._cancel_behavior_profile.clear()
 
     def _take_llama(self) -> Any:
         """Take the model out of ``_llama``, under ``_llama_lock``: no other thread can ask it from then on (U4f).
@@ -1380,7 +1257,6 @@ class NativeLlamaEngine(QThread):
     def _do_unload(self) -> None:
         self._loaded_window = None  # first: the Settings page stops showing the window at once (UD73)
         self.request_cancel_generation()
-        self._cancel_behavior_profile.set()
         self._chat_contract = None
         # The model leaves _llama before it is freed: llama-cpp-python frees its context, then the model, and a read
         # from another thread in that time crashed Qube (UV106, UV108).
@@ -1417,9 +1293,6 @@ class NativeLlamaEngine(QThread):
         self._template_output_profile = None
         self._execution_mode = "unknown"
         self.execution_policy = None
-        self._model_behavior_profile = None
-        self._model_behavior_override = None
-        self._behavior_override_material = False
         self._router_profile_key = None
         self._prompt_layout_resolution = None
         self.status_update.emit("Native model unloaded")
@@ -2114,7 +1987,6 @@ class NativeLlamaEngine(QThread):
             done_event.set()
             return
 
-        self._cancel_behavior_profile.clear()
         started_at = time.perf_counter()
         stream_t0 = time.monotonic()
         final_text = ""

@@ -52,10 +52,11 @@ _TOOL_ALIASES: dict[str, str] = {
     "mem": "memory",
     "scientific": "evidence",
     "under": "diagnostics",
-    "underhood": "diagnostics",
-    "underthehood": "diagnostics",
     "hood": "diagnostics",
 }
+# "underhood" and "underthehood" are no longer offered (UD80): @diagnostics and @under find Under the hood. They were
+# never found here anyway, since the palette filter runs first (UV111). Typed tokens still read them
+# (``COMPOSER_TOOL_ID_ALIASES``).
 
 
 class ComposerPaletteView(str, Enum):
@@ -71,6 +72,12 @@ class MentionSearchHit:
     label: str
     subtitle: str
     payload: Any
+    # How well the row matches, where ``score`` also holds a boost (an integration's recent use); None: ``score``.
+    rank: int | None = None
+
+    @property
+    def match_rank(self) -> int:
+        return self.score if self.rank is None else self.rank
 
 
 def resolve_palette_view(query: str, *, scoped_kind: str | None) -> ComposerPaletteView:
@@ -137,38 +144,56 @@ def _score_text(q: str, *, text: str, exact: bool = False) -> int:
     return 0
 
 
+def _names_first(name_score: int, description_score: int) -> int:
+    """A match in a name (id, label, title, alias) ranks above a match found only in a description (UD80).
+
+    ``@lib`` then matches the Library tool's name before the Files category's subtitle, "Reference a library
+    document", and ``@int`` the Internet tool before Scientific literature's "preprints".
+    """
+    if name_score > 0:
+        return name_score
+    return description_score // 2
+
+
 def _score_tool(q: str, tool: dict[str, str]) -> int:
     label = tool["label"]
     desc = tool["description"]
     tool_id = tool["id"]
-    best = max(
+    name = max(
         _score_text(q, text=tool_id, exact=True),
         _score_text(q, text=label),
-        _score_text(q, text=desc),
     )
     alias_target = _TOOL_ALIASES.get(q)
     if alias_target and alias_target == tool_id:
-        best = max(best, 90)
+        name = max(name, 90)
     for alias, target in _TOOL_ALIASES.items():
         if target == tool_id and (q.startswith(alias) or alias.startswith(q)):
-            best = max(best, 75)
-    return best
+            name = max(name, 75)
+    return _names_first(name, _score_text(q, text=desc))
+
+
+def rank_tools_for_query(query: str, tools: list[dict[str, str | bool]]) -> list[dict[str, str | bool]]:
+    """Tools by how well they match ``query``; with no query, or on ties, in the order given (UD80)."""
+    q = (query or "").strip().lower()
+    if not q:
+        return list(tools)
+    return sorted(tools, key=lambda tool: -_score_tool(q, tool))
 
 
 def _score_command(q: str, command: ComposerCommand) -> int:
-    return max(
+    name = max(
         _score_text(q, text=command.id, exact=True),
         _score_text(q, text=command.label),
-        _score_text(q, text=command.description),
     )
+    return _names_first(name, _score_text(q, text=command.description))
 
 
 def _score_skill(q: str, mention: ComposerSkillMention, description: str = "") -> int:
-    return max(
+    name = max(
         _score_text(q, text=mention.id, exact=True),
         _score_text(q, text=mention.label),
-        _score_text(q, text=description),
     )
+    return _names_first(name, _score_text(q, text=description))
 
 
 def _indexed_document(doc: dict, *, store) -> bool:
@@ -206,9 +231,8 @@ def search_composer_mentions(
 
     for idx in filter_root_row_indices(q):
         kind, title, subtitle = _MENTION_ROOT_CATEGORIES[idx]
-        score = max(
-            _score_text(q, text=title),
-            _score_text(q, text=kind),
+        score = _names_first(
+            max(_score_text(q, text=title), _score_text(q, text=kind)),
             _score_text(q, text=subtitle),
         )
         if score > 0:
@@ -252,6 +276,7 @@ def search_composer_mentions(
                 label=f"{prefix}{entry.label}",
                 subtitle=entry.subtitle,
                 payload=entry,
+                rank=entry.match_score,
             )
         )
         integration_count += 1
@@ -357,17 +382,21 @@ def search_composer_mentions(
 
 
 def group_search_hits(hits: list[MentionSearchHit]) -> list[MentionSearchHit]:
-    """Sort by section order, then score descending within each section."""
+    """Group by section: sections by their best match, then score descending within each section.
+
+    The section with the best match comes first, so Enter, which takes the first row, picks it (UD80). Sections
+    that match equally keep ``_SECTION_ORDER``, Categories first. An integration's recent-use boost orders rows
+    within its section, not the section among the others (``MentionSearchHit.rank``).
+    """
     grouped: dict[str, list[MentionSearchHit]] = {s: [] for s in _SECTION_ORDER}
     for hit in hits:
         if hit.section in grouped:
             grouped[hit.section].append(hit)
-    ordered: list[MentionSearchHit] = []
-    for section in _SECTION_ORDER:
-        rows = grouped[section]
+    for rows in grouped.values():
         rows.sort(key=lambda h: (-h.score, h.label.lower()))
-        ordered.extend(rows)
-    return ordered
+    sections = [s for s in _SECTION_ORDER if grouped[s]]
+    sections.sort(key=lambda s: -max(h.match_rank for h in grouped[s]))  # stable: ties keep _SECTION_ORDER
+    return [hit for section in sections for hit in grouped[section]]
 
 
 def section_label(section: str) -> str:

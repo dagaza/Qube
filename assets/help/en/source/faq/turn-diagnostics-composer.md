@@ -4,7 +4,7 @@
 
 - How do I debug one reply with **Under the hood**?
 - What is **Under the hood** (`@[tool:diagnostics]`) in the composer?
-- What is `@underhood` or `@under` in the `@` palette?
+- What is `@diagnostics` or `@under` in the `@` palette?
 - How is this different from **INSPECT RETRIEVAL**?
 - Can I ask **`@[tool:help]`** how this feature works?
 
@@ -16,7 +16,7 @@
 
 ## How to use it
 
-1. **Explain the last reply** — Type `@[tool:diagnostics]` or `@[tool:underhood]` in the composer (aliases: `underhood`, `underthehood`, `under`). The palette label is **Under the hood** — multi-word labels cannot be typed with spaces after `@`; pick **Under the hood** from **Tools** after typing `@under`, or insert the chip from the `@` menu.
+1. **Explain the last reply** — Type `@diagnostics` (or `@under`) in the composer and press **Enter** to pick **Under the hood** from the `@` list, or choose **Tools**, then **Under the hood**. You can also type the token `@[tool:diagnostics]` in your message.
 2. **Explain a specific reply** — Right‑click an assistant message → **Explain under the hood…** (preloads the composer chip for that message).
 3. **Ask in `@help`** — Attach **`@[tool:help]`** and ask e.g. “How does Under the hood work?” or “Explain turn diagnostics” — help searches this corpus (including this page).
 
@@ -36,7 +36,7 @@ After an explanation, use the message **⋮** menu to **Copy issue snippet** or 
 
 ## Also called
 
-diagnostics composer, under the hood, underhood, explain turn, turn forensics, orchestration explain, `@diagnostics`
+diagnostics composer, under the hood, explain turn, turn forensics, orchestration explain, `@diagnostics`
 
 ## Related
 

@@ -121,6 +121,8 @@ class CapabilityPaletteEntry:
     needs_review: bool
     ui_state: ConsentUIState
     score: int = 0
+    # The match alone, without the recent-use boost in ``score``: the composer ranks the section by it (UD80).
+    match_score: int = 0
 
     def to_attachment(self) -> ComposerAttachment:
         return ComposerAttachment(
@@ -181,6 +183,7 @@ def _palette_entry(
     descriptor: CapabilityDescriptor,
     *,
     score: int = 0,
+    match_score: int = 0,
 ) -> CapabilityPaletteEntry:
     store = ConsentStore(provider_id)
     grant = store.get(descriptor.urn)
@@ -201,6 +204,7 @@ def _palette_entry(
         needs_review=descriptor.needs_review,
         ui_state=ui_state,
         score=score,
+        match_score=match_score,
     )
 
 
@@ -259,6 +263,9 @@ def search_integrations_capabilities(
         )
         if score <= 0:
             continue
-        entries.append(_palette_entry(provider_id, descriptor, score=score))
+        match_score = _score_capability(q, descriptor, provider_id)
+        entries.append(
+            _palette_entry(provider_id, descriptor, score=score, match_score=match_score)
+        )
     entries.sort(key=lambda e: (-e.score, e.label.lower(), str(e.descriptor.urn)))
     return entries[:limit]
