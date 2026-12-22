@@ -41,6 +41,7 @@ class SkillActivation:
 DROPPED_BUDGET = "budget"
 DROPPED_LIMIT = "limit"
 DROPPED_EXCLUSION = "exclusion"
+DROPPED_WINDOW = "window"  # one of the user's own that the model's window can't hold (UD104)
 DROPPED_MISSING = "missing"  # one of the user's own, deleted since it was attached (UD105)
 
 

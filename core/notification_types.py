@@ -391,6 +391,8 @@ def skill_dropped_event(
         reason = str(skill.get("reason") or "")
         if reason == "budget":
             lines.append(f"“{name}” was left out: it doesn't fit in the space set aside for skills.")
+        elif reason == "window":
+            lines.append(f"“{name}” was left out: it doesn't fit with this model's context window.")
         elif reason == "limit":
             count = int(limit)
             apply = "skill applies" if count == 1 else "skills apply"

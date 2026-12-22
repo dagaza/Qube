@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from core.skills.types import Skill, SkillActivation, SkillContext
-from core.skills.user_skill import is_user_skill_id
+from core.skills.user_skill import UserSkill, is_user_skill_id
 from core.user_instructions.prompt import REQUESTED_APPROACH_START, clean_text, without_section_lines
 
 _WRAPPER_HEAD = (
@@ -32,6 +32,18 @@ def requested_block_reserve(skills: Iterable[Skill]) -> int:
     name and the block's own lines. 0 without a skill."""
     lines = [len(_line(skill, "")) + int(skill.max_prompt_chars) + 1 for skill in skills]  # "…" past the cap
     return len(_REQUESTED_HEAD) + sum(lines) + max(0, len(lines) - 1) if lines else 0
+
+
+def requested_text(lines: Iterable[str]) -> str:
+    """The requested approach block. Names and texts can be the user's own (U10a): neither passes for a section or a
+    chat template's marker."""
+    return _REQUESTED_HEAD + without_section_lines(clean_text("\n".join(lines)))
+
+
+def own_skills_text(skills: Iterable[UserSkill]) -> str:
+    """The most text the user's own skills add to a prompt: a block of their own. The budget counts it (U10c, UV124)."""
+    lines = [_line(skill, skill.body.strip()) for skill in skills]
+    return requested_text(lines) if lines else ""
 
 
 def compose_skill_prompt_block(
@@ -95,6 +107,7 @@ def compose_skill_blocks(
     ctx: SkillContext,
     total_char_budget: int,
     requested_ids: frozenset[str] = frozenset(),
+    last_ids: frozenset[str] = frozenset(),
 ) -> tuple[str, str, int, tuple[str, ...]]:
     """
     The requested approach block for the skills the user asked for (``requested_ids``), and today's wrapper for the
@@ -103,6 +116,9 @@ def compose_skill_blocks(
     Returns (requested_block, auto_block, chars_used, left_out). Both share the budget, and the order and the rule of
     ``compose_skill_prompt_block``: by score, then priority, then id (the user's own, as asked for), each skill whole or
     not at all. Without a requested skill, the wrapper is exactly ``compose_skill_prompt_block``'s.
+
+    The user's own skills go in outside the budget (U10c, UD103): the window decides about them before the turn's
+    prompt is built. ``last_ids`` take only the room that the other requested skills leave (UD107).
     """
     if not any(act.skill_id in requested_ids for act in activations):
         auto, used, left_out = compose_skill_prompt_block(
@@ -128,21 +144,30 @@ def compose_skill_blocks(
     heads = {True: len(_REQUESTED_HEAD), False: len(_WRAPPER_HEAD) + len(_WRAPPER_TAIL) + 2}
     budget = max(0, int(total_char_budget))
 
-    requested: list[str] = []
-    auto: list[str] = []
-    left_out: list[str] = []
+    ordered = sorted(fragments, key=order)
+    ids = [sid for _score, _prio, sid, _text in ordered]
+    asked_last = max((i for i, sid in enumerate(ids) if sid in requested_ids - last_ids), default=-1)
+    # Room is given in the prompt's order, but ``last_ids`` wait for the last of the other requested skills.
+    turns = sorted(range(len(ids)), key=lambda i: (max(i, asked_last), i < asked_last and ids[i] in last_ids))
+    in_prompt: set[str] = set()
+    counted = {True: 0, False: 0}
     used = 0
-    for _score, _prio, sid, line in sorted(fragments, key=order):
-        is_requested = sid in requested_ids
-        kept = requested if is_requested else auto
-        extra = len(line) + (1 if kept else heads[is_requested])
-        if used + extra > budget:
-            left_out.append(sid)
+    for i in turns:
+        _score, _prio, sid, line = ordered[i]
+        if is_user_skill_id(sid):
+            in_prompt.add(sid)
             continue
-        kept.append(line)
+        is_requested = sid in requested_ids
+        extra = len(line) + (1 if counted[is_requested] else heads[is_requested])
+        if used + extra > budget:
+            continue
+        in_prompt.add(sid)
+        counted[is_requested] += 1
         used += extra
 
-    # Names and texts can be the user's own (U10a): neither passes for a section or a chat template's marker.
-    requested_block = _REQUESTED_HEAD + without_section_lines(clean_text("\n".join(requested))) if requested else ""
+    requested = [line for _score, _prio, sid, line in ordered if sid in in_prompt and sid in requested_ids]
+    auto = [line for _score, _prio, sid, line in ordered if sid in in_prompt and sid not in requested_ids]
+    left_out = [sid for sid in ids if sid not in in_prompt]
+    requested_block = requested_text(requested) if requested else ""
     auto_block = f"{_WRAPPER_HEAD}{chr(10).join(auto)}\n{_WRAPPER_TAIL}" if auto else ""
     return requested_block, auto_block, len(requested_block) + len(auto_block), tuple(left_out)

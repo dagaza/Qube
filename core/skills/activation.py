@@ -12,13 +12,14 @@ from core.skills.types import (
     DROPPED_EXCLUSION,
     DROPPED_LIMIT,
     DROPPED_MISSING,
+    DROPPED_WINDOW,
     Skill,
     SkillActivation,
     SkillActivationResult,
     SkillContext,
     SkillSettings,
 )
-from core.skills.user_skill import is_user_skill_id
+from core.skills.user_skill import UserSkill, is_user_skill_id
 
 logger = logging.getLogger("Qube.Skills")
 
@@ -128,12 +129,15 @@ def _score_skill(
 def _resolve_forced_pairs(
     forced_skill_ids: tuple[str, ...],
     skill_by_id: dict[str, Skill],
+    *,
+    announce: bool = True,
 ) -> list[tuple[Skill, SkillActivation]]:
     pairs: list[tuple[Skill, SkillActivation]] = []
     for sid in forced_skill_ids:
         skill = skill_by_id.get(sid) or get_skill(sid)
         if skill is None:
-            logger.warning("[Skills] Unknown enforced skill id=%s (ignored)", sid)
+            if announce:
+                logger.warning("[Skills] Unknown enforced skill id=%s (ignored)", sid)
             continue
         pairs.append(
             (
@@ -148,6 +152,25 @@ def _resolve_forced_pairs(
     return pairs
 
 
+def _within_limit(
+    pairs: list[tuple[Skill, SkillActivation]], max_active: int, added_ids: Iterable[str]
+) -> list[tuple[Skill, SkillActivation]]:
+    """At most ``max_active`` skills, in order; the ones Qube adds itself, which follow the ones asked for, come beside
+    them (UV127, UD107)."""
+    return [pair for i, pair in enumerate(pairs) if i < max(1, max_active) or pair[0].id in added_ids]
+
+
+def own_skills_that_come(
+    own_skills: Iterable[UserSkill], *, forced_skill_ids: tuple[str, ...], added_skill_ids: tuple[str, ...], max_active: int
+) -> tuple[UserSkill, ...]:
+    """The user's own skills that ``activate_skills`` keeps after the exclusions and the limit, in the order asked for:
+    the ones the budget has to make room for (U10c)."""
+    own = {skill.id: skill for skill in own_skills}
+    pairs = _apply_mutual_exclusion(_resolve_forced_pairs(forced_skill_ids, own, announce=False))
+    kept = _within_limit(pairs, max_active, added_skill_ids)
+    return tuple(own[skill.id] for skill, _act in kept if skill.id in own)
+
+
 def _is_deleted(skill_id: str, skill_by_id: dict[str, Skill]) -> bool:
     return is_user_skill_id(skill_id) and skill_id not in skill_by_id and get_skill(skill_id) is None
 
@@ -158,8 +181,16 @@ def activate_skills(
     settings: SkillSettings | None = None,
     skills: Iterable[Skill] | None = None,
     forced_skill_ids: tuple[str, ...] = (),
+    added_skill_ids: tuple[str, ...] = (),
+    own_skills: Iterable[UserSkill] = (),
+    window_left_out: Iterable[str] = (),
 ) -> SkillActivationResult:
-    """Score, rank, and compose skill prompt injection for one turn."""
+    """Score, rank, and compose skill prompt injection for one turn.
+
+    ``added_skill_ids``: the forced skills Qube brings itself, which don't count toward the limit (UD107).
+    ``own_skills``: the user's own as the turn read them, so an edit meanwhile changes nothing; ``window_left_out``: the
+    ids of those its window can't hold (U10c).
+    """
     if settings is None:
         from core.app_settings import get_skill_settings
 
@@ -189,7 +220,7 @@ def activate_skills(
         )
 
     skill_list = list(skills) if skills is not None else list(iter_skills())
-    skill_by_id = {s.id: s for s in skill_list}
+    skill_by_id = {s.id: s for s in (*skill_list, *own_skills)}
     forced_pairs = _resolve_forced_pairs(forced_unique, skill_by_id)
     forced_ids = {s.id for s, _a in forced_pairs}
 
@@ -208,7 +239,9 @@ def activate_skills(
     merged = list(forced_pairs) + auto_candidates[:slots]
     excluded = _apply_mutual_exclusion(merged)
     merged = _apply_near_duplicate_suppression(excluded)  # never drops a requested skill
-    merged = merged[: max(1, settings.max_active_skills)] if merged else []
+    merged = _within_limit(merged, settings.max_active_skills, added_skill_ids)
+    # Beyond the limit, Qube's own addition takes only the room the others leave (UD107); within it, as ever.
+    beyond_limit = frozenset(added_skill_ids) if len(merged) > max(1, settings.max_active_skills) else frozenset()
 
     # Which requested skills the limits removed, and why (UD27). Which skill wins doesn't change.
     after_exclusion = {s.id for s, _a in excluded}
@@ -225,6 +258,9 @@ def activate_skills(
             dropped.append((skill.id, DROPPED_EXCLUSION, winner))
         elif skill.id not in kept:
             dropped.append((skill.id, DROPPED_LIMIT, ""))
+        elif skill.id in window_left_out:
+            dropped.append((skill.id, DROPPED_WINDOW, ""))
+    merged = [pair for pair in merged if pair[0].id not in window_left_out]
 
     activations = tuple(act for _skill, act in merged)
     skills_by_id = {s.id: s for s, _a in merged}
@@ -235,6 +271,7 @@ def activate_skills(
         ctx=ctx,
         total_char_budget=settings.total_prompt_char_budget,
         requested_ids=frozenset(forced_ids),
+        last_ids=beyond_limit,
     )
     if left_out:
         # A skill the budget leaves out is no longer active (UV49); a requested one is recorded.

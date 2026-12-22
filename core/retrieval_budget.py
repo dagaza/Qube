@@ -118,6 +118,7 @@ def _room_after_fixed_costs(
     skills_chars: int,
     max_output_tokens: int | None,
     instructions_tokens: int = 0,
+    skills_tokens: int = 0,
 ) -> int:
     """Window minus answer reserve, prompt overhead and margin (before history and retrieval)."""
     overhead_tokens = int(
@@ -129,7 +130,7 @@ def _room_after_fixed_costs(
             )
             / CHARS_PER_TOKEN_ESTIMATE
         )
-    ) + max(0, int(instructions_tokens))
+    ) + max(0, int(instructions_tokens)) + max(0, int(skills_tokens))
     return ctx - output_reserve_tokens(ctx, max_output_tokens) - overhead_tokens - SAFETY_MARGIN_TOKENS
 
 
@@ -167,12 +168,14 @@ def retrieval_char_budget(
     cap_chars: int = DEFAULT_RETRIEVAL_CHARS,
     count_tokens: TokenCounter | None = None,
     instructions_tokens: int = 0,
+    skills_tokens: int = 0,
 ) -> RetrievalBudget:
     """Character budget for the retrieval block on this turn.
 
     ``count_tokens`` (plan S17) counts history and the question with the loaded
     model's tokenizer; the fixed overhead and the block stay estimates.
-    ``instructions_tokens`` is the user's instructions as the prompt carries them (U3b, U3e).
+    ``instructions_tokens`` is the user's instructions as the prompt carries them (U3b, U3e), and ``skills_tokens``
+    their own skills (U10c); ``skills_chars`` is the room kept for Qube's skills.
     """
     cap = max(MIN_RETRIEVAL_CHARS, int(cap_chars))
     ctx = _context_size(n_ctx)
@@ -189,6 +192,7 @@ def retrieval_char_budget(
             skills_chars=skills_chars,
             max_output_tokens=max_output_tokens,
             instructions_tokens=instructions_tokens,
+            skills_tokens=skills_tokens,
         )
         - history_tokens
         - (count(query) if query else 0)
@@ -205,7 +209,13 @@ def retrieval_char_budget(
 
 
 def _free_after_minimums(
-    ctx: int, *, extra_context_chars: int, skills_chars: int, has_sources: bool, instructions_tokens: int = 0
+    ctx: int,
+    *,
+    extra_context_chars: int,
+    skills_chars: int,
+    has_sources: bool,
+    instructions_tokens: int = 0,
+    skills_tokens: int = 0,
 ) -> int:
     """Tokens left for history once the real fixed costs and the answer's minimum are counted.
 
@@ -216,11 +226,17 @@ def _free_after_minimums(
     skills = math.ceil(max(0, int(skills_chars)) / CHARS_PER_TOKEN_ESTIMATE)
     extra = math.ceil(max(0, int(extra_context_chars)) / DENSE_CHARS_PER_TOKEN)
     instructions = max(0, int(instructions_tokens))
-    return ctx - fixed - answer - skills - extra - instructions
+    return ctx - fixed - answer - skills - extra - instructions - max(0, int(skills_tokens))
 
 
 def _minimum_history_tokens(
-    ctx: int, *, extra_context_chars: int, skills_chars: int, has_sources: bool, instructions_tokens: int = 0
+    ctx: int,
+    *,
+    extra_context_chars: int,
+    skills_chars: int,
+    has_sources: bool,
+    instructions_tokens: int = 0,
+    skills_tokens: int = 0,
 ) -> int:
     """Tokens history keeps on a small window, as far as the real fixed costs allow."""
     minimum = MIN_HISTORY_TOKENS_WITH_SOURCES if has_sources else MIN_HISTORY_TOKENS
@@ -230,6 +246,7 @@ def _minimum_history_tokens(
         skills_chars=skills_chars,
         has_sources=has_sources,
         instructions_tokens=instructions_tokens,
+        skills_tokens=skills_tokens,
     )
     return max(0, min(minimum, free))
 
@@ -242,6 +259,7 @@ def instructions_fit(
     skills_chars: int = 0,
     has_sources: bool = False,
     question_tokens: int = 0,
+    skills_tokens: int = 0,
 ) -> bool:
     """Whether this turn can hold the user's instructions (U3b, UD57).
 
@@ -253,17 +271,46 @@ def instructions_fit(
     """
     if max(0, int(instructions_tokens or 0)) == 0:
         return True
-    ctx = _context_size(n_ctx)
-    if ctx <= 0:
-        return True
-    free = _free_after_minimums(
-        ctx,
+    return _holds(
+        n_ctx,
         extra_context_chars=extra_context_chars,
         skills_chars=skills_chars,
         has_sources=has_sources,
+        question_tokens=question_tokens,
         instructions_tokens=instructions_tokens,
+        skills_tokens=skills_tokens,
     )
-    return free - max(0, int(question_tokens)) >= 0
+
+
+def own_skills_fit(
+    *,
+    n_ctx: int | None,
+    skills_tokens: int,
+    extra_context_chars: int = 0,
+    skills_chars: int = 0,
+    has_sources: bool = False,
+    question_tokens: int = 0,
+) -> bool:
+    """Whether this turn can hold the user's own skills it was asked for (U10c, UD104), as ``instructions_fit`` asks for
+    their instructions. The instructions don't count: they give way first."""
+    if max(0, int(skills_tokens or 0)) == 0:
+        return True
+    return _holds(
+        n_ctx,
+        extra_context_chars=extra_context_chars,
+        skills_chars=skills_chars,
+        has_sources=has_sources,
+        question_tokens=question_tokens,
+        skills_tokens=skills_tokens,
+    )
+
+
+def _holds(n_ctx: int | None, *, question_tokens: int, **costs) -> bool:
+    """Whether the costs leave the question and the answer's minimum their room. True for an unknown window."""
+    ctx = _context_size(n_ctx)
+    if ctx <= 0:
+        return True
+    return _free_after_minimums(ctx, **costs) - max(0, int(question_tokens)) >= 0
 
 
 def history_token_budget(
@@ -275,6 +322,7 @@ def history_token_budget(
     reserve_retrieval: bool = True,
     cap_chars: int = DEFAULT_RETRIEVAL_CHARS,
     instructions_tokens: int = 0,
+    skills_tokens: int = 0,
 ) -> int | None:
     """Tokens the chat history, current question included, may use on this turn (plan S17).
 
@@ -284,7 +332,7 @@ def history_token_budget(
     once retrieval would drop below its cap, and on small ones the two split the
     room evenly. On windows so small that this leaves next to nothing, history
     keeps ``_minimum_history_tokens``. Unknown ``n_ctx`` gives ``None``: no token
-    limit, as before S17. ``instructions_tokens`` (U3b, U3e) counts in both.
+    limit, as before S17. ``instructions_tokens`` (U3b, U3e) and ``skills_tokens`` (U10c) count in both.
     """
     ctx = _context_size(n_ctx)
     if ctx <= 0:
@@ -297,6 +345,7 @@ def history_token_budget(
             skills_chars=skills_chars,
             max_output_tokens=max_output_tokens,
             instructions_tokens=instructions_tokens,
+            skills_tokens=skills_tokens,
         ),
     )
     if reserve_retrieval:
@@ -310,6 +359,7 @@ def history_token_budget(
             skills_chars=skills_chars,
             has_sources=reserve_retrieval,
             instructions_tokens=instructions_tokens,
+            skills_tokens=skills_tokens,
         ),
     )
 

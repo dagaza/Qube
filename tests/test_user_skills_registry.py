@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import logging
 import time
-from types import SimpleNamespace
 
 import pytest
 
@@ -219,11 +218,3 @@ def test_published_text_lists_qube_s_skills_only(store: InstructionStore) -> Non
     assert skill_mention_from_id(saved.id) is not None
     assert generate_all_reference_markdown() == help_before
     assert build_composer_mention_guide_text() == guide_before
-
-
-def test_the_budget_s_reserve_counts_it(store: InstructionStore) -> None:
-    from workers.llm_worker import _turn_skills_reserve_chars
-
-    saved = store.create_skill("Weekly report", "x" * 500)
-    worker = SimpleNamespace(_turn_enforced_skills=(saved.id,), _turn_evidence_bundle=None)
-    assert _turn_skills_reserve_chars(worker) >= len(_activate(saved.id).requested_block)
