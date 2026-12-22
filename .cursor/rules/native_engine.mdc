@@ -1,5 +1,5 @@
 ---
-description: Dual-engine inference (external vs internal llama.cpp), VRAM/CPU thread limits, n_gpu_layers and n_threads wiring, Settings sliders & toolbar UX, Prestige disabled styling, model reasoning profile, model_behavior (load-time ablation + execution overrides), template_override (Phase 4 model-name stops + anchor), model_override_store (Phase 5 ~/.qube/model_overrides.json self-heal from ablation), central ExecutionPolicy, Conversations Think toggle, prompt_template_router (infer_template_type, apply_reasoning_injection, build_prompt_bundle), diagnostic ablation harness, native LLM debug stack (token trace, causality, counterfactual) and env-gated JSON logs.
+description: Dual-engine inference (external vs internal llama.cpp), VRAM/CPU thread limits, n_gpu_layers and n_threads wiring, Settings sliders & toolbar UX, Prestige disabled styling, model reasoning profile, template_override (Phase 4 model-name stops + anchor), model_override_store (Phase 5 ~/.qube/model_overrides.json self-heal from ablation), central ExecutionPolicy, Conversations Think toggle, prompt_template_router (infer_template_type, apply_reasoning_injection, build_prompt_bundle), diagnostic ablation harness, native LLM debug stack (token trace, causality, counterfactual) and env-gated JSON logs.
 globs:
   - core/app_settings.py
   - core/execution_policy.py
@@ -7,7 +7,6 @@ globs:
   - core/cpu_threads.py
   - core/gpu_monitor.py
   - core/model_reasoning_profile.py
-  - core/model_behavior.py
   - core/model_override_store.py
   - core/model_router.py
   - core/model_performance_store.py
@@ -70,7 +69,7 @@ globs:
 
 - **`ExecutionPolicy`:** **`execution_mode`** (`direct` \| `thinking` \| `hybrid`), **`allow_thinking_tokens`**, **`strip_thinking_output`**, **`ui_display_thinking`**, **`tts_strip_thinking`**, **`enforcement_mode`**.
 - **`resolve_execution_policy(profile, user_think_enabled, engine_mode)`** — strict cases: non-thinking or external → direct + hard strip; thinking model + user OFF → strip + hard; thinking model + user ON + non-hybrid profile → **`thinking`** + soft; user ON + **`profile.default_mode == "hybrid"`** → **`hybrid`** + soft. **`resolve_user_think_enabled`** merges unset override with profile defaults.
-- **`NativeLlamaEngine`:** **`get_execution_policy()`** recomputes and caches on **`self.execution_policy`** (applies load-time **`model_behavior`** overrides from **`core/model_behavior.py`** when set); **`get_model_reasoning_telemetry()`** includes **`ui_display_thinking`**, **`policy_execution_mode`**, strip flags, **`behavior_class`**, **`behavior_confidence`**, **`override_active`**, **`override_summary`**, etc. After load: **`[LLM-DEBUG] execution_policy=...`**, optional **`llm_model_behavior_profile`** JSON on **`Qube.NativeLLM.Debug`**. Prompt validation uses **`get_execution_policy().execution_mode`** for the logged **`execution_mode`** field.
+- **`NativeLlamaEngine`:** **`get_execution_policy()`** recomputes and caches on **`self.execution_policy`**; **`get_model_reasoning_telemetry()`** includes **`ui_display_thinking`**, **`policy_execution_mode`**, strip flags, etc. After load: **`[LLM-DEBUG] execution_policy=...`**. Prompt validation uses **`get_execution_policy().execution_mode`** for the logged **`execution_mode`** field.
 - **UI:** **`ui/views/conversations_view.py`** — **Think** toggle persists preference; **checked / styling** follows telemetry **`ui_display_thinking`** (policy projection), not duplicated resolver logic in the view. **`refresh_think_toggle()`** runs from **`main.py`** via **`_on_native_model_load_finished`** (connected to **`native_llama_engine.load_finished`**) and from **`showEvent`** when the Conversations screen is shown (re-sync if the model finished loading elsewhere).
 
 **User-facing invariant:** Internal reasoning, scratchpads, model planning monologues, role/template tokens, and thinking blocks must never be visible in chat or audible through TTS. The Think policy/telemetry may describe model capability or future controlled UX, but the runtime stream presented to the user is final-answer-only.
@@ -142,16 +141,11 @@ Single place for native prompt **representation** used with **`ExecutionPolicy`*
 
 - **Persistence:** **`~/.qube/model_overrides.json`** — keyed by **`model_name`**. **`LearnedOverride`** holds **`extra_stop_tokens`**, **`enforce_assistant_anchor`**, and optional metadata fields (**`force_execution_mode`**, **`enforcement_mode`**, **`strip_thinking`**) learned from ablation heuristics; **only** **`extra_stop_tokens`** + **`enforce_assistant_anchor`** are applied in **`build_prompt_bundle`** (merged stops + anchor suffix check); policy metadata is **not** applied in the router (execution policy unchanged there). Logger: **`[LLM-SELF-HEAL-APPLY]`** on **`Qube.PromptTemplateRouter`**.
 - **Learning:** **`core/prompt_ablation_harness.infer_override_from_ablation`** inspects **`AblationReport`** (baseline scenario + scores); **`run_ablation_test`** calls **`store_override`** when non-**`None`**. Log: **`[LLM-SELF-HEAL]`** on **`Qube.PromptAblation`**.
-- **`workers/native_llama_engine.py`:** If **`get_override(mname)`** returns a record, **skips** **`run_ablation_test`** for load-time behavior profiling (log **`[LLM-SELF-HEAL] skip ablation`** on **`Qube.NativeLLM.Debug`**); otherwise passes **`model_name=mname`** into **`run_ablation_test`** so stored keys match **`ModelReasoningProfile.model_name`** lookups in **`build_prompt_bundle`**.
-
-## Model behavior profiling (`core/model_behavior.py`, load-time only)
-
-- After **`detect_model_reasoning_profile`** and baseline **`get_execution_policy()`**, the engine runs **`run_ablation_test`** once **unless** a persisted self-heal override exists (see above) — small **`max_tokens`**, deterministic seed. **`classify_model_behavior`** + **`resolve_behavior_override`** may adjust **`ExecutionPolicy`** fields via **`apply_behavior_override_to_policy`** (no prompt/sampling changes in those helpers). Failures are non-fatal.
-- Telemetry and **`llm_model_behavior_profile`** JSON (see **`Qube.NativeLLM.Debug`**) expose **`behavior_class`**, confidence, and whether an override materially changed policy.
+- **No check runs at load.** The load-time behavior check and `core/model_behavior.py` were removed (UD81 in `docs/user_instructions_plan.md`): the check never ran. Stored overrides come only from the ablation CLI, and `build_prompt_bundle` still reads them.
 
 ## Diagnostic prompt ablation (non-production)
 
-- **`core/prompt_ablation_harness.py`** — **`run_ablation_test`**, **`AblationReport`**, fixed **`AblationScenario`** list (e.g. BASELINE, NO_SYSTEM_CONSTRAINT, NO_STOP_TOKENS). Uses **`create_completion(prompt=...)`** — **not** the app **`create_chat_completion(messages=...)`** chat path. End of run: **`infer_override_from_ablation`** → optional **`store_override`** → **`~/.qube/model_overrides.json`**. **`NativeLlamaEngine`** calls **`run_ablation_test`** **once per load** for **`model_behavior`** profiling when no persisted self-heal entry exists (see **Self-healing** above); the **CLI** is for manual experiments and also persists learned overrides when heuristics fire.
+- **`core/prompt_ablation_harness.py`** — **`run_ablation_test`**, **`AblationReport`**, fixed **`AblationScenario`** list (e.g. BASELINE, NO_SYSTEM_CONSTRAINT, NO_STOP_TOKENS). Uses **`create_completion(prompt=...)`** — **not** the app **`create_chat_completion(messages=...)`** chat path. End of run: **`infer_override_from_ablation`** → optional **`store_override`** → **`~/.qube/model_overrides.json`**. Only the **CLI** runs it, for manual experiments; it persists learned overrides when heuristics fire.
 - **CLI:** **`python -m tools.run_ablation`** — see **`.cursor/rules/tools-diagnostics.mdc`**.
 
 ## Model reasoning profile & execution mode (metadata only)
