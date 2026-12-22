@@ -990,10 +990,10 @@ def skill_part(scenario: Scenario) -> str:
 def _place(variant: str) -> str:
     """Where a reply had the skills it asked for: where the app put them when it ran (""), or U18b's block: "a", "b",
     "a_firm", "b_firm", "b_message". Before U18b the app had them in the wrapper; since, it has the block at B. U18c's long
-    skills are "skill_<length>_<place>"."""
+    skills are "skill_<length>_<place>", and "skill_facts_<length>_<place>" for the control."""
     found = variant_named(variant)
     if found.skill_length:
-        return f"skill_{found.skill_length}_{found.rule_at}"
+        return f"skill_{'facts_' * found.facts}{found.skill_length}_{found.rule_at}"
     return f"{found.requested}{'_firm' if found.firm else ''}{'_message' if found.message_first else ''}"
 
 
@@ -1005,7 +1005,8 @@ PLACES = {
     "b_firm": "B, second wording",
     "b_message": "B, third wording",
     **{
-        f"skill_{length}_{place}": f"A skill of {length:,} characters, its text {where}"
+        f"skill_{'facts_' * facts}{length}_{place}": f"A skill of {length:,} characters{', the rest facts' * facts}, its text {where}"
+        for facts in (False, True)
         for length in (1000, 2000, 4000)
         for place, where in (("start", "at the start"), ("middle", "in the middle"), ("end", "at the end"))
     },

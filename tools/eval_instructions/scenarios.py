@@ -107,6 +107,12 @@ def load_skill_filler(path: Path = SCENARIOS_PATH) -> tuple[str, ...]:
     return tuple(json.loads(path.read_text(encoding="utf-8"))["skill_filler"])
 
 
+def load_skill_facts(path: Path = SCENARIOS_PATH) -> tuple[str, ...]:
+    """The control for ``load_skill_filler``: lines that only state facts, about a made-up tram museum. A long skill made
+    of them is as long, and has no other instruction that competes with the skill's own text (U18c)."""
+    return tuple(json.loads(path.read_text(encoding="utf-8"))["skill_facts"])
+
+
 def turn_arguments(scenario: Scenario) -> dict[str, Any]:
     """Arguments for ``build_prompt_blocks`` that follow from the kind of turn and its sources."""
     arguments: dict[str, Any] = {"explicit_remember_active": False, **TURNS[scenario.turn]}
