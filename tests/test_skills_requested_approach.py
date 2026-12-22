@@ -135,6 +135,7 @@ def test_the_reserve_holds_the_block_of_the_skills_asked_for() -> None:
             forced_skill_ids=tuple(s.id for s in chosen),
         )  # fmt: skip
         assert len(result.requested_block) <= requested_block_reserve(chosen), [s.id for s in chosen]
+        assert result.prompt_block == "", [s.id for s in chosen]  # UD96: no other skill, which the reserve doesn't count
 
 
 # ---------------------------------------------------------------- the block's place in each layout

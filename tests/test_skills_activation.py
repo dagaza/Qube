@@ -237,6 +237,27 @@ class ExtendedSkillActivationTests(unittest.TestCase):
         self.assertEqual(result.forced_skill_ids, ("decision_analysis",))
         self.assertIn("forced:composer", result.activations[0].signals)
 
+    def test_with_auto_detection_off_only_the_skills_asked_for_come(self) -> None:
+        """UV120, UD96: a skill asked for doesn't bring the ones its question would trigger."""
+        notes = _ctx("Here are my meeting notes: Priya updates the website by Friday, and someone must book the venue.")
+        for forced in (("meeting_processor",), ("meeting_processor", "socratic_tutor")):
+            with self.subTest(forced=forced):
+                off = activate_skills(notes, settings=SkillSettings(enabled=False), forced_skill_ids=forced)
+                self.assertEqual([a.skill_id for a in off.activations], list(forced))
+                self.assertEqual(off.telemetry_dict()["skills_auto"], [])
+                self.assertEqual(off.prompt_block, "")
+        on = activate_skills(notes, settings=SkillSettings(enabled=True), forced_skill_ids=("meeting_processor",))
+        self.assertEqual([a.skill_id for a in on.activations], ["meeting_processor", "calendar_tasks"])
+        self.assertIn("[Calendar", on.prompt_block)
+
+    def test_an_unknown_skill_asked_for_brings_no_other_with_auto_detection_off(self) -> None:
+        result = activate_skills(
+            _ctx("Can you break down this project step by step?"),
+            settings=SkillSettings(enabled=False),
+            forced_skill_ids=("no_such_skill",),
+        )
+        self.assertEqual((result.activations, result.prompt_block, result.requested_block), ((), "", ""))
+
     def test_forced_skill_in_prompt_block(self) -> None:
         result = activate_skills(
             _ctx("hello"),

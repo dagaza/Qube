@@ -186,7 +186,7 @@ def activate_skills(
     forced_ids = {s.id for s, _a in forced_pairs}
 
     auto_candidates: list[tuple[Skill, SkillActivation]] = []
-    for skill in skill_list:
+    for skill in skill_list if settings.enabled else ():  # auto-detection off: only the skills asked for (UD96)
         if skill.id in forced_ids:
             continue
         act = _score_skill(skill, ctx, settings)
