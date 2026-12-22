@@ -130,6 +130,7 @@ A message on the card says what happened:
 
 - [AI & Models settings](settings/ai-models.md) — where the card is, with the other model settings
 - [Instructions, skills, memory and preferences](../faq/instructions-skills-memory-preferences.md) — which to use when
+- [Your own skills](your-own-skills.md) — an approach for one kind of task, picked with @
 - [What do @ mentions do?](../faq/what-do-at-mentions-do.md) — choosing web search, Library or a skill
 - [Generation parameters](../faq/generation-parameters.md) — context limit and reply length
 - [Cognitive Router — how routing works](../faq/cognitive-router-how-routing-works.md) — how Qube decides where an answer comes from

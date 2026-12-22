@@ -9,6 +9,7 @@ Welcome to the Qube in-app help corpus. Browse these documents in **Library → 
 | See every `@` tool token | [Composer tools](reference/composer-tools.md) |
 | Understand `@` file, chat, and routing | [Composer attachments](reference/composer-attachments.md) |
 | See `@` skills | [Composer skills](reference/composer-skills.md) |
+| Write your own skill for a task you repeat | [Your own skills](features/your-own-skills.md) |
 | Reset tours or guidance | [Composer commands](reference/composer-commands.md) |
 | Find a Settings page | [Settings sections](reference/settings-sections.md) |
 | Connect an MCP server (filesystem example) | [Connect an MCP server](workflows/connect-mcp-server.md) |

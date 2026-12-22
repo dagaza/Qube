@@ -18,7 +18,8 @@ Example: `@[skill:research_synthesis] @[tool:library] Summarize my notes.`
 - Multiple `@[skill:…]` tokens are allowed; duplicates dedupe to one entry.
 - A skill you add with **@** stays in the message box after you send, so your next messages use it too, until you remove its chip or open another chat.
 - Up to **three** skills apply per turn by default (auto-detected plus forced combined).
-- Combined skill guidance respects a character budget (default **1200** characters).
+- Qube's own skills share a character budget (default **1200** characters). Skills you wrote have room of their own, as far as the model's context window allows.
+- To write your own, open **Settings → AI & Models → Reasoning skills → Your skills…**. They appear in the **@** list marked **Yours**. See [Your own skills](../features/your-own-skills.md).
 - Enable auto-detection in **Settings → AI & Models → Reasoning skills** (**Enable compositional reasoning skills**). Forced `@[skill:…]` tokens still work when that toggle is off, unless a skip condition below applies.
 
 ## When skills are skipped
@@ -119,4 +120,5 @@ reasoning skills, skill tokens, prompt frameworks
 
 - [Composer attachments](composer-attachments.md) — routing vs skills
 - [Composer tools](composer-tools.md)
+- [Your own skills](../features/your-own-skills.md) — write a skill and pick it with @
 - [AI & Models settings](../features/settings/ai-models.md) — enable reasoning skills
