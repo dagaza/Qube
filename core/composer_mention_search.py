@@ -13,7 +13,8 @@ from core.composer_attachments import (
 )
 from core.composer_commands import COMPOSER_COMMANDS, ComposerCommand
 from core.composer_mention_trigger import filter_root_row_indices
-from core.composer_skills import ComposerSkillMention, list_skill_mentions_for_palette
+from core.composer_skills import ComposerSkillMention, list_skill_mentions_for_palette, skill_row_detail
+from core.skills.user_skill import is_user_skill_id
 
 _MENTION_ROOT_CATEGORIES: tuple[tuple[str, str, str], ...] = (
     ("file", "Files", "Reference a library document"),
@@ -189,10 +190,9 @@ def _score_command(q: str, command: ComposerCommand) -> int:
 
 
 def _score_skill(q: str, mention: ComposerSkillMention, description: str = "") -> int:
-    name = max(
-        _score_text(q, text=mention.id, exact=True),
-        _score_text(q, text=mention.label),
-    )
+    # The user's own skills have ids nobody reads (UV128).
+    id_score = 0 if is_user_skill_id(mention.id) else _score_text(q, text=mention.id, exact=True)
+    name = max(id_score, _score_text(q, text=mention.label))
     return _names_first(name, _score_text(q, text=description))
 
 
@@ -339,26 +339,22 @@ def search_composer_mentions(
 
     from core.skills.registry import get_skill
 
-    skill_rows = list_skill_mentions_for_palette(query=q, limit=skill_limit * 2)
-    skill_count = 0
-    for mention in skill_rows:
+    skill_hits: list[MentionSearchHit] = []
+    for mention in list_skill_mentions_for_palette(query=q, limit=None):
         skill = get_skill(mention.id)
-        desc = skill.description if skill is not None else ""
-        score = _score_skill(q, mention, desc)
-        if score <= 0:
-            continue
-        hits.append(
-            MentionSearchHit(
-                section="skills",
-                score=score,
-                label=mention.label,
-                subtitle=desc,
-                payload=mention,
+        score = _score_skill(q, mention, skill.description if skill is not None else "")
+        if score > 0:
+            skill_hits.append(
+                MentionSearchHit(
+                    section="skills",
+                    score=score,
+                    label=mention.label,
+                    subtitle=skill_row_detail(mention.id),
+                    payload=mention,
+                )
             )
-        )
-        skill_count += 1
-        if skill_count >= skill_limit:
-            break
+    # The best matches, whoever wrote them; the sort is stable, so equal ones keep the palette's order (UV128).
+    hits.extend(sorted(skill_hits, key=lambda hit: -hit.score)[:skill_limit])
 
     cmd_count = 0
     for command in COMPOSER_COMMANDS:

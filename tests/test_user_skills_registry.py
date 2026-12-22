@@ -76,7 +76,7 @@ def test_the_token_goes_from_the_list_to_the_turn_and_survives_a_rename(store: I
     clean, attachments, skills = parse_composer_input(text)
     assert (clean, attachments, skills) == ("How was the week?", [], (saved.id,))
     (again,) = draft_from_text(text).skills
-    assert again.label == "Weekly report" and skill_chip_tooltip(again) == "Weekly report — For the team"
+    assert again.label == "Weekly report" and skill_chip_tooltip(again) == "Weekly report — Yours · For the team"
     assert "[Weekly report] Start with the result." in _activate(*skills).requested_block
 
 

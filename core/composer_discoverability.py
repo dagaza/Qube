@@ -10,6 +10,7 @@ from typing import Any, Literal
 from core.composer_attachments import ComposerAttachment, composer_tool_by_id
 from core.composer_skills import ComposerSkillMention, skill_mention_from_id
 from core.paths import user_data_root
+from core.skills.user_skill import is_user_skill_id
 
 RecentMentionKind = Literal["tool", "skill", "file", "conversation", "capability"]
 
@@ -88,6 +89,14 @@ def _save_recent_raw(entries: list[dict[str, Any]]) -> None:
     )
 
 
+def _current(mention: RecentMention | None) -> RecentMention | None:
+    """The mention as it reads now: one of the user's skills by its present name, or None once deleted (UD109)."""
+    if mention is None or mention.kind != "skill" or not is_user_skill_id(mention.id):
+        return mention
+    skill = skill_mention_from_id(mention.id)
+    return RecentMention(kind="skill", id=skill.id, label=skill.label) if skill is not None else None
+
+
 def record_recent_mention(
     *,
     kind: RecentMentionKind,
@@ -106,7 +115,7 @@ def record_recent_mention(
         if parsed is not None
     ]
     filtered = [item for item in existing if item.storage_key() != mention.storage_key()]
-    updated = [mention, *filtered][:MAX_RECENT_MENTION_TOKENS]
+    updated = [m for m in map(_current, (mention, *filtered)) if m is not None][:MAX_RECENT_MENTION_TOKENS]
     _save_recent_raw([item.to_mapping() for item in updated])
 
 
@@ -121,7 +130,7 @@ def record_recent_skill(mention: ComposerSkillMention) -> None:
 def list_recent_mentions(*, limit: int = MAX_RECENT_MENTION_TOKENS) -> list[RecentMention]:
     mentions: list[RecentMention] = []
     for raw in _load_recent_raw():
-        parsed = RecentMention.from_mapping(raw)
+        parsed = _current(RecentMention.from_mapping(raw))
         if parsed is not None:
             mentions.append(parsed)
         if len(mentions) >= max(1, limit):

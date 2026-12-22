@@ -97,10 +97,19 @@ def skill_mention_from_id(skill_id: str) -> ComposerSkillMention | None:
     return ComposerSkillMention(id=skill.id, label=skill.name)
 
 
+def skill_row_detail(skill_id: str) -> str:
+    """What follows a skill's name in the @ list: its description, after "Yours" for the user's own (UD109)."""
+    skill = get_skill(skill_id)
+    description = (skill.description or "").strip() if skill is not None else ""
+    if not is_user_skill_id(skill_id):
+        return description
+    return f"Yours · {description}" if description else "Yours"
+
+
 def list_skill_mentions_for_palette(
     *,
     query: str = "",
-    limit: int = 80,
+    limit: int | None = 80,
 ) -> list[ComposerSkillMention]:
     from core.skills.registry import iter_skills
 
@@ -117,6 +126,6 @@ def list_skill_mentions_for_palette(
             if q not in desc:
                 continue
         rows.append(ComposerSkillMention(id=skill.id, label=skill.name))
-        if len(rows) >= limit:
+        if limit is not None and len(rows) >= limit:
             break
     return rows
