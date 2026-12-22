@@ -3946,6 +3946,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - Screenshots in both themes, on a large and a small window (`u11/sheet_dark.png`, `sheet_light.png`).
   - U14: 0 of 126 changed; the five help checks pass. The full suite, without UV113's file: 24,220 tests by the JUnit count, 10,430 test cases, the 4 known failures.
   - *Known and left:* quitting from the tray with unsaved changes, then choosing KEEP EDITING, leaves Qube open without its tray icon, since `_request_app_exit` hides it first. Closing the window then quits Qube.
+  - *On-screen pass, first finding (2026-12-22):* the description beside **Your skills…** wrapped out of line with the button. It now stands under the button, across the card.
   - *Still to do:* the owner's on-screen pass, with U10b's rows and chips.
 - **U11b, as built (2026-12-22, `b0cf8fb`)**
   - As the brief: `features/your-own-skills.md`, updates to the five related pages and the start page, help corpus 1.0.40 (78 documents), the CHANGELOG, ADR 001's note and nine manual checks (U3.1–U3.9 in `docs/skills_manual_qa.md`).

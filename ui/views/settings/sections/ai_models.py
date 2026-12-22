@@ -43,6 +43,7 @@ from core.auxiliary_cognition import get_cognition_models_dir
 from core.cpu_threads import max_cpu_threads_for_ui
 from core.gpu_layers_cap import max_safe_n_gpu_layers, is_unified_gpu_memory
 from ui.components.brand_buttons import apply_brand_danger, apply_brand_primary
+from ui.components.instructions_editor import NoticeLabel
 from ui.components.selector_button import SelectorButton
 from ui.components.toggle import PrestigeToggle
 from ui.views.settings.handlers.bootstrap_downloads import make_bootstrap_download_row
@@ -448,15 +449,17 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     host.your_skills_btn.setToolTip(YOUR_SKILLS_HINT)
     host.your_skills_btn.setAccessibleDescription(YOUR_SKILLS_HINT)
     host.your_skills_btn.clicked.connect(host._on_your_skills)
-    host.your_skills_hint = QLabel(YOUR_SKILLS_HINT)
+    host.your_skills_hint = NoticeLabel(YOUR_SKILLS_HINT)
     host.your_skills_hint.setObjectName("SettingsHint")
     prepare_settings_wrapped_label(host.your_skills_hint)
     your_skills_row = QWidget()
     your_skills_layout = QHBoxLayout(your_skills_row)
     your_skills_layout.setContentsMargins(0, 0, 0, 0)
     your_skills_layout.addWidget(host.your_skills_btn)
-    your_skills_layout.addWidget(host.your_skills_hint, stretch=1)
+    your_skills_layout.addStretch(1)
     add_settings_full_width_row(chat_form, your_skills_row)
+    # Under the button, across the card: beside it, the wrapped text stood out of line with the button.
+    add_settings_full_width_row(chat_form, host.your_skills_hint)
     chat_card_layout.addWidget(chat_form_host)
     section_layout.addWidget(chat_card)
 
