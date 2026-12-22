@@ -61,7 +61,7 @@ python scripts/eval_help_golden.py
 python scripts/eval_help_production.py
 
 pytest tests/ -v --tb=short -m "not packaging"
-pip-audit -r requirements.txt --ignore-vuln CVE-2025-69872
+pip-audit -r requirements.txt --ignore-vuln CVE-2025-69872 --ignore-vuln CVE-2026-137940
 ```
 
 For doc-only changes that do not affect help content, `pytest` alone is usually enough locally — CI will still run the full suite.

@@ -35,4 +35,5 @@ jobs:
         run: pytest tests/ -v --tb=short -m "not packaging"
 
       - name: Security audit
-        run: pip-audit -r requirements.txt --ignore-vuln CVE-2025-69872
+        # Ignored until a fixed release exists (docs/local_validation.md): CVE-2025-69872 (diskcache), CVE-2026-137940 (Pillow; remove at 13.1.0)
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2025-69872 --ignore-vuln CVE-2026-137940
