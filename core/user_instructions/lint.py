@@ -38,6 +38,9 @@ _MESSAGES = {
     "against_disclaimers": "On some topics, such as health, money and law, Qube can still add a short disclaimer.",
 }
 
+# For one of the user's own skills (U11a, UD110): the same notes, about a skill.
+_SKILL_MESSAGES = {code: message.replace("Instructions can't", "A skill can't") for code, message in _MESSAGES.items()}
+
 
 def _any(*patterns: str) -> re.Pattern[str]:
     return re.compile("|".join(f"(?:{p})" for p in patterns))
@@ -177,3 +180,8 @@ def lint(body: str) -> tuple[LintNotice, ...]:
         if _DISCLAIMERS.search(refusal):
             found.add("against_disclaimers")
     return tuple(LintNotice(code, message) for code, message in _MESSAGES.items() if code in found)
+
+
+def lint_skill(body: str) -> tuple[LintNotice, ...]:
+    """``lint`` for the text of one of the user's own skills."""
+    return tuple(LintNotice(notice.code, _SKILL_MESSAGES[notice.code]) for notice in lint(body))

@@ -142,7 +142,12 @@ from core.composer_draft import (
     remove_skill_at,
     serialize_draft,
 )
-from core.composer_skills import ComposerSkillMention, parse_composer_input, strip_all_composer_tokens_for_display
+from core.composer_skills import (
+    ComposerSkillMention,
+    parse_composer_input,
+    skill_mention_from_id,
+    strip_all_composer_tokens_for_display,
+)
 from core.composer_sticky_tools import composer_sticky_knowledge_switched_request
 from core.help_action_blocks import HelpActionChip, parse_help_action_blocks
 from core.app_notification_types import AppNotificationRequest
@@ -4484,6 +4489,13 @@ class ConversationsView(QWidget):
         self._refresh_composer_chip_strip()
         if hasattr(self, "text_input"):
             self.text_input.setFocus()
+
+    def refresh_skill_chips(self) -> None:
+        """After the user's skills changed: their chips and recent mentions show the present names (U11a)."""
+        self._composer_draft.skills = [
+            skill_mention_from_id(skill.id) or skill for skill in self._composer_draft.skills
+        ]
+        self._refresh_composer_chip_strip()
 
     def _refresh_composer_recent_mentions(self) -> None:
         row = getattr(self, "composer_recent_row", None)

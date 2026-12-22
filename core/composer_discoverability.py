@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -11,6 +12,8 @@ from core.composer_attachments import ComposerAttachment, composer_tool_by_id
 from core.composer_skills import ComposerSkillMention, skill_mention_from_id
 from core.paths import user_data_root
 from core.skills.user_skill import is_user_skill_id
+
+logger = logging.getLogger("Qube.ComposerDiscoverability")
 
 RecentMentionKind = Literal["tool", "skill", "file", "conversation", "capability"]
 
@@ -117,6 +120,17 @@ def record_recent_mention(
     filtered = [item for item in existing if item.storage_key() != mention.storage_key()]
     updated = [m for m in map(_current, (mention, *filtered)) if m is not None][:MAX_RECENT_MENTION_TOKENS]
     _save_recent_raw([item.to_mapping() for item in updated])
+
+
+def forget_deleted_skills() -> None:
+    """Take the user's deleted skills, and their names, out of the file at once (U11a)."""
+    saved = [parsed for parsed in map(RecentMention.from_mapping, _load_recent_raw()) if parsed is not None]
+    kept = [mention for mention in map(_current, saved) if mention is not None]
+    if len(kept) < len(saved):
+        try:
+            _save_recent_raw([mention.to_mapping() for mention in kept])
+        except OSError as exc:
+            logger.warning("[Composer] recent mentions not updated: %s", type(exc).__name__)
 
 
 def record_recent_attachment(attachment: ComposerAttachment) -> None:

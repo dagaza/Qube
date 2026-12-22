@@ -105,6 +105,7 @@ Controls listed top-to-bottom for **Settings → AI & Models**.
 ### Reasoning skills
 
 - **Enable compositional reasoning skills**
+- **Your skills…**
 - **Show advanced hardware settings**
 - **GPU offload layers**
 - **CPU thread pool**
