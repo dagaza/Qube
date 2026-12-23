@@ -6,6 +6,7 @@
 - Memory Manager is empty—what enables capture?
 - The assistant forgot a fact I saved manually
 - Why does Qube say it couldn't save that to memory?
+- Why did the assistant make up something about me?
 
 ## What it is
 
@@ -21,6 +22,8 @@ Recall problems usually mean the fact was never stored, memory automation is dis
 - Ask in the language you saved it in. In English this works best.
 
 A loosely related question, such as asking for a snack when you saved an allergy, often doesn't bring the fact up. Mention it in your message when it matters.
+
+**Asked for something it was never told, a model can make up an answer.** In the first message of a chat, Qube tells it to say that it doesn't have it saved. Smaller models sometimes guess anyway, most often about earlier chats (“What did I tell you about my job?”). Check **Memory Manager** when an answer about you looks unfamiliar.
 
 When Qube can't save it, it says **I couldn't save that to memory** and why:
 

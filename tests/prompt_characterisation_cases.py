@@ -151,6 +151,9 @@ CASES: tuple[PromptCase, ...] = (
     _case("none_history_ends_with_reply", history=(("user", "Hello."), ("assistant", "Hello, how can I help?"))),
     _case("none_date_from_clock", date_from_clock=True),
     _case("none_date_omitted", current_date=""),
+    # --- Plain chat: a chat's first message (U26c)
+    _case("none_first_message", "What's my cat called?", first_message=True),
+    _case("none_first_message_background_memory", "What should I plant?", first_message=True, **_MEMORY_BACKGROUND),
     # --- Plain chat: follow-ups
     _case("none_follow_up_anaphoric", _FOLLOW_UP, follow_up=FollowUpKind.ANAPHORIC),
     _case("none_follow_up_compare", "And versus peppers?", follow_up=FollowUpKind.COMPARE),

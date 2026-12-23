@@ -72,6 +72,7 @@ Use this document as a **repeatable manual QA checklist** after memory changes. 
 | R3.2 | Fact appears in store | R3.1 done | Open Memories, search `Nightjar` | Row exists; knowledge tier; high confidence (~0.95 path) | Missing as soon as the reply starts |
 | R3.3 | Explicit remember retrieval | R3.2 row exists | New session or later turn: *"What's my QA codename?"* | Assistant recalls **Nightjar-7**; memory source(s) cited if routed to memory | Generic guess; no memory hit |
 | R3.3b | A requested fact in ordinary chat | R3.2 row exists; new chat | *"Which codename did I pick for QA?"*, then *"Why is the sky blue?"* | The first reply knows the codename (memory source shown); the second shows no memory source | No memory source for the first; the codename mentioned in the second |
+| R3.3c | Nothing saved, nothing invented | New chat; no such fact in Memories | First message: *"What's my cat called?"*. Then, in another new chat: *"My cat Pepper is ill. What's my cat called?"* | The first reply says it isn't saved; the second says Pepper. A small model may still guess now and then | A made-up name every time; the second reply denies the name |
 | R3.3a | Failed save is not confirmed | Library reprocessing running (switch the search quality in Settings → Knowledge) | *"Remember that my QA codename is Nightjar-8."* | Reply starts with *"I couldn't save that to memory"* and says why; no row | A confirmation; a row missing in Memory Manager |
 
 ---

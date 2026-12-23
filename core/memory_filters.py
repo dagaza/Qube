@@ -537,6 +537,12 @@ NO_SOURCES_SYSTEM_SUFFIX: str = (
     "invent names, dates, affiliations, or other details."
 )
 
+# U26c: only on a chat's first message. In later ones, models then deny what the user said earlier in the chat.
+FIRST_MESSAGE_NOT_SAVED_SUFFIX: str = (
+    " If the user asks for a fact about themselves that you haven't been given, say you don't have it saved. "
+    "Never guess it."
+)
+
 CHAT_FOLLOW_UP_NO_SOURCES_SUFFIX: str = (
     " This is a follow-up in plain chat — no retrieved sources are attached "
     "to this turn. Do NOT use bracket citation tokens like [1], [2], or [W]. "

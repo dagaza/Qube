@@ -2884,6 +2884,8 @@ class LLMWorker(QThread):
         self._ensure_cross_session_server_flush()
 
         history = self.db.get_session_history(self.session_id) if self.session_id else []
+        # U26c: read before the history is shortened, so a long chat never counts as a new one.
+        first_message = len(history) == 1 and not getattr(self, "_turn_attachments", None)
         history = self._bound_session_history(history)
         clean_prompt = self.prompt.lower().strip()
 
@@ -5649,6 +5651,7 @@ class LLMWorker(QThread):
             ),
             user_instructions=self._turn_instructions.block,
             governed_dimensions=self._turn_instructions.governs,
+            first_message=first_message,
         )
         # U3c (UD9, UD19): whether the user's instructions applied to this turn, and why not; never their text or name.
         try:

@@ -43,6 +43,7 @@ _HARD = (
     "follow_up.no_sources",
     "follow_up.web_empty",
     "harmony.rule",
+    "memory.not_saved",
     "nudge.rule",
     "prefs.apply",
     "prefs.hint",
