@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Literal
 from core.app_notification_types import AppNotificationRequest
 
 if TYPE_CHECKING:
+    from core.gpu_offload_fit import GpuOffloadReduction
     from core.model_memory_fit import ModelMemoryPressure
 
 
@@ -293,6 +294,40 @@ def native_model_memory_pressure_event(pressure: ModelMemoryPressure) -> Notific
         dedupe_key=f"native_model_memory_pressure:{pressure.kind}",
         rate_limit_key=f"native_model_memory_pressure:{pressure.kind}",
         rate_limit_sec=rate_limit_sec,
+        tray_bump=True,
+    )
+
+
+def native_gpu_offload_reduced_event(reduction: GpuOffloadReduction) -> NotificationEvent:
+    """Say that a model was loaded with fewer GPU layers than Settings asks for."""
+    gib = 1024**3
+    name = str(reduction.model_name or "").strip() or "The model"
+    if reduction.n_gpu_layers <= 0:
+        title = "Model loaded on the CPU"
+        result = "Qube loaded it on the CPU instead"
+    else:
+        title = "Model loaded partly on the GPU"
+        result = (
+            f"Qube put {reduction.n_gpu_layers} of its {reduction.n_layers} layers on the "
+            "GPU and the rest on the CPU"
+        )
+    body = (
+        f"{name} needs about {reduction.needed_bytes / gib:.1f} GB of graphics memory with "
+        f"your GPU offload layers, but only {reduction.free_bytes / gib:.1f} GB is free. "
+        f"{result}, so replies may be slower. To use the GPU more, close other apps and "
+        "load the model again, or choose a smaller model."
+    )
+    return NotificationEvent(
+        title=title,
+        body=body,
+        severity=NotificationSeverity.WARNING,
+        category="system",
+        action_label="Open AI & Models",
+        action_id="open_settings_section:ai.models",
+        auto_dismiss_ms=0,
+        dedupe_key=f"native_gpu_offload_reduced:{name}",
+        rate_limit_key=f"native_gpu_offload_reduced:{name}",
+        rate_limit_sec=120.0,
         tray_bump=True,
     )
 

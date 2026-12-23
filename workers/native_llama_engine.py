@@ -153,6 +153,11 @@ from core.native_engine_queue import (
     priority_label,
 )
 from core.native_engine_timing import EngineJobTiming, timing_from_cmd
+from core.gpu_offload_fit import (
+    GpuOffloadReduction,
+    cpu_ctx_that_fits,
+    reduce_gpu_layers_to_fit,
+)
 from core.model_memory_fit import (
     ModelMemoryPressure,
     available_memory_bytes,
@@ -210,6 +215,8 @@ class NativeLlamaEngine(QThread):
     load_finished = pyqtSignal(bool, str)  # ok, message
     # core.model_memory_fit.ModelMemoryPressure: weights don't fit in free memory
     memory_pressure_warning = pyqtSignal(object)
+    # core.gpu_offload_fit.GpuOffloadReduction: loaded with fewer GPU layers than Settings
+    gpu_offload_reduced = pyqtSignal(object)
 
     def __init__(self):
         super().__init__()
@@ -269,6 +276,8 @@ class NativeLlamaEngine(QThread):
         self._last_retrieval_context: str = ""
         self._inference_transparency_native: Optional[Dict[str, Any]] = None
         self._gpu_offload_inactive_reason: str | None = None
+        # Set when the last load used fewer GPU layers than requested, to fit in memory.
+        self._gpu_offload_reduction: Optional[GpuOffloadReduction] = None
         # Memory fit (core.model_memory_fit): weights held in the file cache, the
         # loaded model's details for the toast, and the disk-read counter at job start.
         self._file_backed_weight_bytes: int = 0
@@ -918,22 +927,39 @@ class NativeLlamaEngine(QThread):
             raise last_exc
         raise RuntimeError("Native model load produced no result")
 
+    def _fit_load_to_memory(
+        self, path: str, *, n_gpu: int, n_ctx: int, had_model: bool
+    ) -> tuple[int, int]:
+        """``(n_gpu_layers, n_ctx)`` that fit in memory now. Runs after the unload.
+
+        Too many GPU layers must be caught here: the load can succeed and the first reply
+        then abort the process (see core.gpu_offload_fit).
+        """
+        from core.native_context_cap import cap_native_load_n_ctx
+
+        self._gpu_offload_reduction = None
+        capped_ctx, ctx_cap_reason = cap_native_load_n_ctx(
+            requested=n_ctx, n_gpu_layers=n_gpu, model_path=path
+        )
+        if n_gpu > 0 and get_build_snapshot(refresh=True).get("supports_gpu_offload"):
+            self._gpu_offload_reduction = reduce_gpu_layers_to_fit(
+                path, requested=n_gpu, n_ctx=capped_ctx, after_unload=had_model
+            )
+        if self._gpu_offload_reduction is not None:
+            n_gpu = self._gpu_offload_reduction.n_gpu_layers
+            if n_gpu <= 0:
+                # The cap was for the GPU's share of memory; RAM may hold more.
+                return 0, cpu_ctx_that_fits(path, requested=n_ctx)
+        if ctx_cap_reason:
+            self.status_update.emit(
+                f"Context capped to {capped_ctx:,} tokens for GPU load (unified memory)"
+            )
+        return n_gpu, capped_ctx
+
     def _do_load(self, cmd: dict) -> None:
         path = resolve_internal_model_path(cmd.get("path") or "")
         requested_n_gpu = int(cmd.get("n_gpu_layers", 0))
-        n_gpu = requested_n_gpu
         requested_n_ctx = int(cmd.get("n_ctx", 4096))
-        from core.native_context_cap import cap_native_load_n_ctx
-
-        n_ctx, ctx_cap_reason = cap_native_load_n_ctx(
-            requested=requested_n_ctx,
-            n_gpu_layers=n_gpu,
-            model_path=path,
-        )
-        if ctx_cap_reason:
-            self.status_update.emit(
-                f"Context capped to {n_ctx:,} tokens for GPU load (unified memory)"
-            )
         n_threads = int(cmd.get("n_threads") or 0)
         if n_threads < 1:
             n_threads = max(1, int(os.cpu_count() or 4))
@@ -952,6 +978,7 @@ class NativeLlamaEngine(QThread):
             self.status_update.emit("Native engine load failed: missing shard files")
             return
 
+        had_model = self._llama is not None
         self._do_unload()
         Llama = get_llama_class()
         if Llama is None:
@@ -959,6 +986,10 @@ class NativeLlamaEngine(QThread):
             self.status_update.emit("Native engine: llama_cpp unavailable")
             return
         try:
+            n_gpu, n_ctx = self._fit_load_to_memory(
+                path, n_gpu=requested_n_gpu, n_ctx=requested_n_ctx, had_model=had_model
+            )
+            planned_n_gpu = n_gpu
             self.status_update.emit("Loading native model…")
             self._llama, n_gpu, n_ctx, load_label = self._instantiate_llama(
                 Llama,
@@ -972,6 +1003,9 @@ class NativeLlamaEngine(QThread):
             self._n_ctx = n_ctx
             self._n_threads = n_threads
             self._load_fallback_label = load_label
+            if planned_n_gpu > 0 and load_label.startswith("cpu"):
+                # The lowered layers didn't load either: this is the CPU fallback.
+                self._gpu_offload_reduction = None
             try:
                 self._model_reasoning_profile = detect_model_reasoning_profile(
                     self._llama,
@@ -1143,14 +1177,14 @@ class NativeLlamaEngine(QThread):
                 self._inference_transparency_native = snapshot_from_loaded_llama(
                     self._llama,
                     model_path=path,
-                    requested_n_gpu_layers=requested_n_gpu,
+                    requested_n_gpu_layers=planned_n_gpu,
                     n_ctx=n_ctx,
                     n_threads=n_threads,
                     role="native",
                 )
                 build = get_build_snapshot(refresh=True)
                 self._gpu_offload_inactive_reason = gpu_offload_inactive_reason(
-                    requested_n_gpu_layers=requested_n_gpu,
+                    requested_n_gpu_layers=planned_n_gpu,
                     supports_gpu_offload=bool(build.get("supports_gpu_offload")),
                     load_fallback_label=load_label,
                     dri_render_accessible=dri_render_node_accessible(),
@@ -1208,10 +1242,18 @@ class NativeLlamaEngine(QThread):
                 ready_msg += " (CPU fallback — adjust GPU layers in Settings)"
             elif self._gpu_offload_inactive_reason:
                 ready_msg += " (CPU only — GPU offload unavailable in this session)"
+            elif self._gpu_offload_reduction is not None:
+                ready_msg += (
+                    f" ({planned_n_gpu} GPU layers — the GPU has no room for more)"
+                    if planned_n_gpu > 0
+                    else " (CPU — the GPU has no room for it)"
+                )
             memory_pressure = self._memory_fit_after_load(path, n_gpu)
             self._loaded_window = self.loaded_n_ctx()  # before load_finished, which the Settings page follows
             self.load_finished.emit(True, os.path.basename(path))
             self.status_update.emit(ready_msg)
+            if self._gpu_offload_reduction is not None:
+                self.gpu_offload_reduced.emit(self._gpu_offload_reduction)
             if memory_pressure is not None:
                 self.memory_pressure_warning.emit(memory_pressure)
         except Exception as e:
