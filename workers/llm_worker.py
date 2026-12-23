@@ -142,6 +142,7 @@ from core.output_validation_sanitize import sanitize_output_for_validation
 from core.output_validation_trace import log_output_validation_trace
 from core.stream_replace_policy import resolve_stream_replacement
 from core.explicit_memory import not_saved_reply, save_explicit_fact
+from core.stated_facts import add_stated_facts, find_stated_facts
 from core.memory_filters import (
     detect_recall_intent,
     should_apply_recall_fusion,
@@ -3920,8 +3921,25 @@ class LLMWorker(QThread):
                     exclude_presentation_preferences=True,
                     **mem_kwargs,
                 )
-                memory_context = mem_result.get("memory_context", "")
-                all_ui_sources.extend(mem_result.get("memory_sources", []))
+            # U26b: the facts the user asked Qube to remember, when they bear on
+            # the question. They have a gate of their own, so a follow-up keeps
+            # them ("And when does my flight leave?").
+            stated_facts = find_stated_facts(
+                retrieval_query,
+                self.embedding_cache.get_embedding(retrieval_query),
+                self.store,
+                mode_id=getattr(self.embedder, "active_mode_id", None),
+                query_fingerprint=self._memory_query_fingerprint(
+                    retrieval_query,
+                    include_preference=False,
+                    include_knowledge=True,
+                    include_episode=False,
+                    include_context=False,
+                ),
+            )
+            mem_result = add_stated_facts(stated_facts, mem_result)
+            memory_context = mem_result.get("memory_context", "")
+            all_ui_sources.extend(mem_result.get("memory_sources", []))
 
         # ---- RAG ----
         if execution_route in ["RAG", "HYBRID"] and (

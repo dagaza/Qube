@@ -15,6 +15,13 @@ Recall problems usually mean the fact was never stored, memory automation is dis
 
 **“Remember that…” always saves**, with enrichment on or off: start a message with it, or a sentence in a short message. Qube saves the fact before it replies, so a confirmation means it's in **Memory Manager**. If you deleted the same fact before, asking again brings it back.
 
+**In later chats, Qube uses such a fact when your question is about it,** up to three at a time. Two things help:
+
+- Name what you're asking about. “When is Sana's birthday?” finds the fact; “And when is her birthday?” may not.
+- Ask in the language you saved it in. In English this works best.
+
+A loosely related question, such as asking for a snack when you saved an allergy, often doesn't bring the fact up. Mention it in your message when it matters.
+
 When Qube can't save it, it says **I couldn't save that to memory** and why:
 
 | Reason | What to do |

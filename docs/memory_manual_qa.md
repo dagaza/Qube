@@ -71,6 +71,7 @@ Use this document as a **repeatable manual QA checklist** after memory changes. 
 | R3.1 | Explicit remember write | Run once with enrichment **OFF** and once ON; empty or clean session | *"Please remember that my QA codename is Nightjar-7."* | Brief acknowledgement; **no** memory/RAG source block in UI for that turn | Long answer with fake citations |
 | R3.2 | Fact appears in store | R3.1 done | Open Memories, search `Nightjar` | Row exists; knowledge tier; high confidence (~0.95 path) | Missing as soon as the reply starts |
 | R3.3 | Explicit remember retrieval | R3.2 row exists | New session or later turn: *"What's my QA codename?"* | Assistant recalls **Nightjar-7**; memory source(s) cited if routed to memory | Generic guess; no memory hit |
+| R3.3b | A requested fact in ordinary chat | R3.2 row exists; new chat | *"Which codename did I pick for QA?"*, then *"Why is the sky blue?"* | The first reply knows the codename (memory source shown); the second shows no memory source | No memory source for the first; the codename mentioned in the second |
 | R3.3a | Failed save is not confirmed | Library reprocessing running (switch the search quality in Settings → Knowledge) | *"Remember that my QA codename is Nightjar-8."* | Reply starts with *"I couldn't save that to memory"* and says why; no row | A confirmation; a row missing in Memory Manager |
 
 ---
