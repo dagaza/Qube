@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import pathlib
 import struct
 import sys
@@ -46,6 +47,18 @@ QWEN_9B_BYTES = 7_458_301_152
 QWEN_9B = GgufMemoryShape(n_layers=32, kv_bytes_per_token=32_768)
 
 
+# Sizes the test files report. Files that large would fill the disk: Windows allocates what Linux leaves sparse.
+_REPORTED_SIZES: dict[str, int] = {}
+
+
+@pytest.fixture(autouse=True)
+def _reported_sizes(monkeypatch):
+    real = os.path.getsize
+    monkeypatch.setattr(os.path, "getsize", lambda path: _REPORTED_SIZES.get(str(path)) or real(path))
+    yield
+    _REPORTED_SIZES.clear()
+
+
 def _string(text: str) -> bytes:
     raw = text.encode()
     return struct.pack("<Q", len(raw)) + raw
@@ -67,8 +80,8 @@ def _gguf(path, keys: dict, *, size: int = 0) -> str:
         body += _string(key) + _value(value)
     with open(path, "wb") as f:
         f.write(body)
-        if size:
-            f.truncate(size)  # sparse: no real bytes written
+    if size:
+        _REPORTED_SIZES[str(path)] = size
     return str(path)
 
 
