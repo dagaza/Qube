@@ -63,7 +63,7 @@ pydantic_core==2.41.5
 Pygments==2.20.0
 pynvml==13.0.1
 pyparsing==3.3.2
-pypdf==6.21.4
+pypdf==7.2.0
 pyspellchecker==0.9.1
 pymupdf
 PyQt6==6.11.0
