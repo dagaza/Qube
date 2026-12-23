@@ -76,6 +76,8 @@ See [Composer attachments](../reference/composer-attachments.md) and [What do `@
 | **RAG capability veto** | Library route but **Local Knowledge Base** master switch off (no bypass) | **RAG** → **NONE**; **HYBRID** → **MEMORY** only |
 | **Discourse web veto** | Ungrounded “search for this” with no topic | **WEB** → **NONE** |
 
+**Naming a document or the web isn’t enough.** The phrasing rules above look for a request to search: “What does the lease say about pets?” or “Look it up online”. “How do I make a PDF smaller?” or “Write a poem about the weather” stay in plain chat. They read English best. Attach the file or use **`@[tool:library]`** or **`@[tool:internet]`** when Qube misses a request.
+
 **Bypasses for Library when master RAG is off:** NLP Auto-Activator phrases, custom trigger lines, explicit file-search intent, **`@[file:…]`** attachments.
 
 ## Web vs Hybrid Internet Mode
