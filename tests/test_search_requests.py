@@ -12,6 +12,8 @@ from core.memory_filters import (
     query_implies_live_web_intent,
 )
 
+from core.search_requests import is_about_a_text_in_the_chat
+
 # As the router reports a word it matched itself.
 BY_WORD = {
     "rag_score_source": "substring", "rag_score_final": 0.5, "web_score_source": "substring", "web_score_final": 0.5,
@@ -174,3 +176,60 @@ def test_a_long_message_without_an_end_is_read_quickly() -> None:
     for text in ("the " * 75, "my a " * 60, "look " * 60, "uploaded a " * 27):
         _library(text), _web(text)
     assert time.perf_counter() - start < 1.0
+
+
+# ------------------------------------------------------------------ a text in the chat (U27b)
+
+CONTRACT = (
+    "Here is the contract I was sent. The work starts on 4 March and the fee is 900 euros, paid in two parts. Either side"
+    " may end the agreement with three weeks' notice in writing. The painter brings the ladders and the paint; the owner"
+    " clears the rooms beforehand. Damage to the floor is paid for by the painter. Extra rooms cost 150 euros each."
+)
+LETTER = (
+    "Dear Ms Holm,\n\nI am writing about the noise from the pump in the yard. It has run every night this week from eleven"
+    " until about four, and none of us can sleep. Could you please have it looked at, or switch it off at night until it is"
+    " repaired? I would be glad to be there when the technician comes. Thank you for your help.\n\nKind regards"
+)
+BEES = "Bees collect nectar from flowers and dry it in the hive until it is thick enough to keep. " * 5
+PASTED = [("user", CONTRACT), ("assistant", "Thanks. What would you like to know?")]
+WROTE = [("user", "Write a letter to my neighbour about the noisy pump."), ("assistant", LETTER)]
+TALKED = [("user", "How do bees make honey?"), ("assistant", BEES)]
+ANSWERED = [("user", "What does the lease say about pets?"), ("assistant", "The lease allows one cat. [1] " + BEES)]
+
+
+@pytest.mark.parametrize(("earlier", "text"), [
+    (PASTED, "What does the contract say about notice?"),
+    (PASTED, "Summarise the document."),
+    (PASTED + TALKED, "According to the contract, who brings the ladders?"),
+    (WROTE, "Translate the letter into Spanish."),
+    (WROTE, "Read the letter about the pump again and make it friendlier."),
+    ([], "What does the contract say about notice?\n\n" + CONTRACT),
+    ([], CONTRACT + "\n\nSummarise the document."),
+    ([], "Compare the letter with the reply below.\n\n" + LETTER),
+])
+def test_a_text_in_the_chat_is_no_library_request(earlier, text) -> None:
+    assert _library(text) and is_about_a_text_in_the_chat(text, earlier)
+
+
+@pytest.mark.parametrize(("earlier", "text"), [
+    ([], "What does the contract say about notice?"),
+    ([("user", "I got a contract."), ("assistant", "Congratulations!")], "What does the contract say about notice?"),
+    (PASTED, "What do my files say about the boiler pressure?"),
+    (PASTED, "What does lease.pdf say about pets?"),
+    (PASTED, "What does the van contract say about mileage?"),
+    (PASTED, "What does the contract I uploaded say about notice?"),
+    (WROTE, "What does the letter from the council say?"),
+    (WROTE, "What does the onboarding pdf say about holidays?"),
+    (TALKED, "What does the lease say about subletting?"),
+    ([], "What does the insurance pdf I uploaded say about this? " + CONTRACT),
+])
+def test_another_document_is_still_a_library_request(earlier, text) -> None:
+    assert _library(text) and not is_about_a_text_in_the_chat(text, earlier)
+
+
+def test_a_second_question_about_a_library_document_is_one_too() -> None:
+    text = "What does the lease say about heating?"
+    assert is_about_a_text_in_the_chat(text, ANSWERED)
+    assert not is_about_a_text_in_the_chat(text, ANSWERED, follows_library_answer=True)
+    # A text in the message itself comes first.
+    assert is_about_a_text_in_the_chat("Summarise the document.\n\n" + CONTRACT, ANSWERED, follows_library_answer=True)

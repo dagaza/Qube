@@ -184,3 +184,64 @@ def live_question_text(text: str) -> str:
         for s in _sentences(text)
         if not _NOT_LIVE.search(s) and not _HOW_TO.match(s) and (not _about_the_words(s) or _LIVE_NOW.search(s))
     )
+
+
+# ---------------------------------------------------------------- a text in the chat (U27b)
+
+# A pasted text, or something Qube wrote, is at least this long.
+_A_TEXT_CHARS = 300
+_PHRASE = re.compile(
+    rf"\b(?:the|this|that|which|my|our)\s+(?P<which>{_WORDS}{{0,3}}?)(?P<noun>{_DOC})\b"
+    r"(?:\s+(?:about|on|called|named|titled|from|of)\b(?P<more>(?:\s+[\w'’-]+){1,4}))?",
+    re.I,
+)
+_IN_THE_LIBRARY = _compiled(
+    rf"\b{_FILE_NAME}",
+    rf"\b(?:my|our)\s+{_WORDS}{{0,2}}?(?:documents|docs|files|notes|library|knowledge\s*base|pdfs)\b",
+    r"\b(?:uploaded|imported|library|knowledge\s*base)\b",
+)
+_SMALL = frozenset({"the", "this", "that", "our", "your", "and", "for", "from", "with", "into", "whole", "last"})
+_ANY_TEXT = ("doc", "document", "file")
+
+
+def _mentions(text: str, word: str) -> bool:
+    stem = word.lower().rstrip("s")
+    return re.search(rf"\b{re.escape(stem[:5] if len(stem) > 5 else stem)}", text) is not None
+
+
+def is_about_a_text_in_the_chat(
+    message: str, earlier: list[tuple[str, str]], *, follows_library_answer: bool = False
+) -> bool:
+    """
+    True when the document a message asks about is most likely in the chat itself.
+
+    "What does the contract say about notice?" after pasting one, or "Translate the letter" after Qube wrote it.
+    ``earlier`` holds the chat's (role, content) pairs before this message. Only for a message that
+    :func:`asks_for_documents`.
+    """
+    asking = [s for s in _sentences(message) if len(s) <= _A_TEXT_CHARS and asks_for_documents(s)]
+    question = " ".join(asking)
+    if not question or any(p.search(question) for p in _IN_THE_LIBRARY):
+        return False
+    rest = message
+    for sentence in asking:
+        rest = rest.replace(sentence, " ")
+    pasted_here = len(rest.strip()) >= _A_TEXT_CHARS
+    texts = [(role, content) for role, content in earlier if len(content or "") >= _A_TEXT_CHARS]
+    if not pasted_here and (not texts or follows_library_answer):
+        return False
+    chat = " ".join([rest, *(content or "" for _role, content in earlier)]).lower()
+    phrase = _PHRASE.search(question)
+    if phrase is None:
+        return False
+    noun = phrase["noun"].lower()
+    which, more = (
+        [word for word in (part or "").split() if len(word) > 2 and word.lower() not in _SMALL]
+        for part in (phrase["which"], phrase["more"])
+    )
+    which += more[:1]  # "about the pump again": the pump says which one
+    if any(not _mentions(chat, word) for word in which):
+        return False  # "the van contract" or "the letter from the council", in a chat that mentions neither
+    if not which and (pasted_here or noun.rstrip("s") in _ANY_TEXT):
+        return True
+    return _mentions(chat, noun)

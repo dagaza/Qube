@@ -70,13 +70,14 @@ See [Composer attachments](../reference/composer-attachments.md) and [What do `@
 |----------|------|--------|
 | **Recall fusion** | “Tell me about X”, “who is Y”, similar recall phrasing | **NONE**, **MEMORY**, or **RAG** → **HYBRID** (Memory **and** Library) |
 | **Discourse downgrade** | High-confidence follow-up with an active topic in thread | **MEMORY** / **RAG** / **HYBRID** → **NONE** (answer from chat context) |
+| **Clear document request** | Library search is on and you ask for your documents (“What does the lease say about pets?”), unless you mean a text in the chat itself | **NONE** → **RAG**; **MEMORY** → **HYBRID** |
 | **Custom Library triggers** | Your phrases under **Settings → Knowledge** | Upgrade toward **RAG** (or keep **HYBRID**) |
 | **Manual / auto web** | **Web** toggle, `@[tool:internet]`, live-web phrasing, or **Hybrid Internet Mode** + router web intent | Force **WEB** |
 | **Proactive web veto** | Router picked **WEB** but internet tool is off and no explicit web trigger | **WEB** → **NONE** |
 | **RAG capability veto** | Library route but **Local Knowledge Base** master switch off (no bypass) | **RAG** → **NONE**; **HYBRID** → **MEMORY** only |
 | **Discourse web veto** | Ungrounded “search for this” with no topic | **WEB** → **NONE** |
 
-**Naming a document or the web isn’t enough.** The phrasing rules above look for a request to search: “What does the lease say about pets?” or “Look it up online”. “How do I make a PDF smaller?” or “Write a poem about the weather” stay in plain chat. They read English best. Attach the file or use **`@[tool:library]`** or **`@[tool:internet]`** when Qube misses a request.
+**Naming a document or the web isn’t enough.** The phrasing rules above look for a request to search: “What does the lease say about pets?” or “Look it up online”. “How do I make a PDF smaller?” or “Write a poem about the weather” stay in plain chat, and so does a question about a text you pasted or Qube wrote in this chat. They read English best. Attach the file or use **`@[tool:library]`** or **`@[tool:internet]`** when Qube misses a request.
 
 **Bypasses for Library when master RAG is off:** NLP Auto-Activator phrases, custom trigger lines, explicit file-search intent, **`@[file:…]`** attachments.
 
