@@ -442,7 +442,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV137 | **So can a short message.** "Write a one-page document about bees.", "How do I make a PDF smaller?" and "Explain what a citation is." each count as a request to search the library. With library search off, a turn without a search route is then told to say that it can't search the user's documents. How often that spoils a reply isn't measured. | U27 |
 | UV138 | **`apply_mmr` can use another passage's relevance score.** After the first pick it looks up scores by the place in the shortened list (`_norm_rel(idx)`, `core/memory_retrieval_policy.py`), so a passage can get the score of one before it. Putting it right changes which passages are picked, so it needs a measurement. | Not planned yet |
 | UV139 | **More requests to remember were lost in silence** than UV134 says, with the setting on too: while the library is reprocessed, with no search model loaded, when the store write fails, for a fact like one the user deleted, and for one over 300 characters. The reply confirmed each. Fixed by U26a. *Measured 2026-12-23; the last from the code* |
-| UV140 | **The daily clean-up can delete a fact the user asked for.** `EnrichmentWorker._maybe_run_decay_sweep` lowers each memory's score and deletes it below 0.15, also with the setting off. Simulated with one sweep a day: a fact never looked up goes on day 19, and one found five times but never cited on day 4. A sweep needs Qube to run for 24 hours without a restart, so many users never get one. U26b makes it worse: a fact found more often without being cited goes sooner. Older than U26, not fixed; the owner decides. `../qube-scratch/instructions/u26/removal.py` |
+| UV140 | **The daily clean-up can delete a fact the user asked for.** `EnrichmentWorker._maybe_run_decay_sweep` lowers each memory's score and deletes it below 0.15, also with the setting off. Simulated with one sweep a day: a fact never looked up goes on day 19, and one found five times but never cited on day 4. A sweep needs Qube to run for 24 hours without a restart, so many users never get one. U26b makes it worse: a fact found more often without being cited goes sooner. Older than U26. Fixed on the owner's decision (UD117, `20e4ea8`). `../qube-scratch/instructions/u26/removal.py` |
 
 ---
 
@@ -567,6 +567,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD114 | 2026-12-22 | **What the user explicitly asks Qube to remember is always saved** (UV134), also with memory enrichment off; the setting still governs what Qube picks up by itself. **U26 comes before U25**, on a branch and a PR of its own: the fault is older than Phase 5 and doesn't hold up its PR. *Not chosen:* only saying that memory is off |
 | UD115 | 2026-12-22 | **Where a request to search can stand** (UV136): in a message of over 300 characters, only in its first and last sentence. Built before Phase 5's PR is merged. **Short messages (UV137) are U27, after U26,** measured first |
 | UD116 | 2026-12-23 | **How U26 is built:** in three stages, U26a, U26b and U26c. The fact is saved before the reply. When it can't be, Qube writes the reply itself, with the reason. Asking again overrides an earlier deletion. Plain chat turns use facts the user stated that score −2 or more (U26b). A changed fact ("shoe size 43", then "44") leaves both in memory: a follow-up of its own, not part of U26 |
+| UD117 | 2026-12-23 | **Only the user removes a fact they asked Qube to remember** (UV140): the daily clean-up skips it, and a learned copy doesn't replace it. Still possible, and left to the follow-up on changed facts: a learned fact that the background model judges to contradict it takes its place |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -4037,7 +4038,26 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - The setting's RAM note stays true: no model is loaded or asked. Help corpus 1.0.43, as the open PR #138 uses 1.0.42.
   - Tests: `tests/test_explicit_memory_save.py`, 18 test cases, 16 of 16 deliberate mistakes caught. U14: 0 of 126 changed. The full suite: 10,512 test cases, the 4 known failures. With the real search model: 18 requests, median 12 ms, longest 15 ms.
   - Not checked on screen (A10): one request with the setting off, one while the library is reprocessed (`docs/memory_manual_qa.md`, R3.1 to R3.3a).
- (UV132, UV133, UD113; not started; after U26 and U27, before U24). Four parts:
+
+  **U26b, first part as built** (`20e4ea8`, 2026-12-23), UV140 and UD117:
+  - `is_requested_memory` (`core/explicit_memory.py`): the row's mark, or, for rows saved before U26a, a stored message whose request is the row's content. Read in `_maybe_run_decay_sweep` and, for the "duplicate" verdict, in `_store_facts`.
+  - Tests: 7 test cases more in `tests/test_explicit_memory_save.py` (25), 20 of 20 deliberate mistakes caught in U26a's and this part's code. The full suite: 10,519 test cases, the 4 known failures. In the simulation, both facts are still there after 60 days.
+
+  **U26b, the search measured** (2026-12-23, not built): the 10 nearest facts, three kept at most, on all three search models (`../qube-scratch/instructions/u26/measure_b.py`). With 528 facts:
+
+  | Rule | Asks for the fact (38) | Fact would help (20) | No fact needed, one let in (60) | About the person, one let in (22) |
+  |---|---|---|---|---|
+  | Relevance score −2, each of the three models | 37 | 4 | 8 | 3 |
+  | Without the relevance model: Fast, cosine 0.70 | 35 | 8 | 7 | 2 |
+  | Balanced, 0.84 | 35 | 5 | 5 | 2 |
+  | Power, 0.66 | 35 | 6 | 6 | 3 |
+
+  - One of the 3 is right to come up at −2: a fact of the second set answers that question of the first.
+  - A direct question brings another fact too in 3 of 38 cases at −2, and in 1 to 3 with the cosine cuts. With 28 facts the counts in the table are the same.
+  - Median 23 to 26 ms, 95th percentile 34 to 61 ms.
+  - The cosine cuts were chosen on these same questions. A custom search model has no measured cut.
+
+**U25. A skill and an attached document** (UV132, UV133, UD113; not started; after U26 and U27, before U24). Four parts:
   - *Send without a message:* a document and a skill are enough. Qube asks the model to apply that skill to that document.
   - *Say what is attached:* the prompt names the document the user attached and says it is the text to work on.
   - *The whole document, when the task needs it and it fits:* for a task such as a summary, in place of the best-matching passages. A question about the document keeps today's search.
@@ -4694,7 +4714,7 @@ Stop, report and wait for the owner when any of these happens:
 | U22 | Phase 4; the external inference plan's C21 | A13 | U13 | Future; enforcement on Team |
 | U23, U23b | — | — | — | Done; from the owner's on-screen pass |
 | U26a | Phase 5 merged | — | — | Done |
-| U26b | U26a; UV140 settled | Fast and Power search models, and turns without the relevance model | — | Next |
+| U26b | U26a | Fast and Power search models, and turns without the relevance model | — | In progress: UV140 fixed, search measured |
 | U26c | U26b | Replies on several models; each long run on the owner's go | — | Changes a prompt (U14) |
 | U27 | U26 (order only) | Requests found and false alarms, with search on and off | — | Touches routing (§12.9) |
 | U25 | U26, U27 (order only) | Replies on several models; each long run on the owner's go | — | `docs/conversation_file_persistence_plan.md` limits it |
@@ -4794,12 +4814,12 @@ Before you stop, even in the middle of a stage:
 - **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. No release since 1.4.9, so users don't have Phase 5 yet.
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. **Next: U26b** (find saved facts on plain chat turns), then U26c, then **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
 - **Branch:** `fix/remember-that`, from `main` at `f33c643`, for U26. No PR yet.
-- **The exact next step:** the owner's decision on UV140 (may the daily clean-up delete what the user asked for?), then U26b's measurement on the Fast and Power search models. No U26b code before its go.
+- **The exact next step:** the owner's go on U26b's search as measured (§6, U26), then build it.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
 - **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02); and one thing seen outside this plan, not looked into: the tray icon is lost after quitting from the tray with unsaved changes and then choosing to keep editing.
 - **For a new session:** the hand-over is `../qube-scratch/instructions/HANDOVER_u26.md` (scratch, outside the repo).
-- **Next free IDs:** U28, UD117, UV141, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
+- **Next free IDs:** U28, UD118, UV141, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
 
 Update this block at the end of every session (§12.12).
 
@@ -4968,6 +4988,7 @@ Update this block at the end of every session (§12.12).
 | 2026-12-22 | U26 | "Remember that …" keeps its word (UV134, UV135), from the on-screen pass; scope and order agreed (UD114) | Planned, first after Phase 5's PR (#137) | – |
 | 2026-12-22 | Phase 5 | The owner finished the on-screen pass and merged PR #137; CI on `main` passed. §12 brought up to date for a new session, and starting points added to U26, U27, U25 and U24 | Merged | `f33c643` |
 | 2026-12-23 | U26a | "Remember that …" saves before it confirms (UV134, UV139, UD116). 18 test cases, 16 of 16 mistakes caught, U14 unchanged; UV140 found | Done; on-screen check to do | `d142611` |
+| 2026-12-23 | U26b | First part: only the user removes a fact they asked for (UV140, UD117). 7 test cases, 20 of 20 mistakes caught. The search measured on all three search models | Search to build | `20e4ea8` |
 
 ---
 
