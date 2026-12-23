@@ -141,6 +141,8 @@ from core.output_token_budget import (
 from core.output_validation_sanitize import sanitize_output_for_validation
 from core.output_validation_trace import log_output_validation_trace
 from core.stream_replace_policy import resolve_stream_replacement
+from core.explicit_memory import not_saved_reply, save_explicit_fact
+from core.stated_facts import add_stated_facts, find_stated_facts
 from core.memory_filters import (
     detect_recall_intent,
     should_apply_recall_fusion,
@@ -1100,6 +1102,8 @@ class LLMWorker(QThread):
     def _reset_turn_enrichment_flags(self) -> None:
         self._turn_enrichment_mode: str = "full"
         self._turn_skip_enrichment_reason: str | None = None
+        # U26a: whether this turn saved what the user asked to remember; None when they didn't ask.
+        self._turn_explicit_remember_saved: bool | None = None
 
     def _mark_skip_enrichment(self, reason: str) -> None:
         """Mark this turn as ``skip`` enrichment, unless an explicit-remember
@@ -1120,6 +1124,16 @@ class LLMWorker(QThread):
     def _mark_explicit_remember_mode(self, reason: str = "explicit_remember_write_only") -> None:
         self._turn_enrichment_mode = "explicit_only"
         self._turn_skip_enrichment_reason = reason
+
+    def _reply_without_model(self, text: str) -> str:
+        """Show, speak and store ``text`` as this turn's whole reply."""
+        self._turn_execution_route = "NONE"
+        self._reset_tts_dedupe_state()
+        self.token_streamed.emit(self.session_id or "", text)
+        self._queue_tts_sentence(text)
+        self._persist_assistant_turn(text, [])
+        self._successfully_finished = True
+        return text
 
     def _ensure_router_centroids(self) -> None:
         if not getattr(self, "cognitive_router", None):
@@ -2778,6 +2792,7 @@ class LLMWorker(QThread):
                     "skip_enrichment": mode == "skip",
                     "enrichment_mode": mode,
                     "skip_reason": reason,
+                    "explicit_remember_saved": getattr(self, "_turn_explicit_remember_saved", None),
                     "salvage_message_ids": list(getattr(self, "_pending_salvage_message_ids", []) or []),
                     "salvage_reason": "history_window" if getattr(self, "_pending_salvage_message_ids", None) else None,
                 }
@@ -2869,6 +2884,8 @@ class LLMWorker(QThread):
         self._ensure_cross_session_server_flush()
 
         history = self.db.get_session_history(self.session_id) if self.session_id else []
+        # U26c: read before the history is shortened, so a long chat never counts as a new one.
+        first_message = len(history) == 1 and not getattr(self, "_turn_attachments", None)
         history = self._bound_session_history(history)
         clean_prompt = self.prompt.lower().strip()
 
@@ -3038,8 +3055,9 @@ class LLMWorker(QThread):
         #       RESULTS: Internet search failed..." block, causing the LLM
         #       to loop on the "[W]" token (StreamRepetitionGuard cancelled
         #       the stream, producing the visible "[W][W][W]" stub bug).
-        # The enrichment worker still picks the fact up asynchronously; we
-        # just answer with a brief acknowledgment here.
+        # The fact is saved here, before the reply (U26a), whether or not
+        # memory enrichment is on; the model then acknowledges it briefly.
+        # When it can't be saved, Qube says so itself and no model runs.
         # ============================================================
         explicit_remember_body = detect_explicit_remember(self.prompt)
         explicit_remember_active = bool(explicit_remember_body)
@@ -3047,11 +3065,22 @@ class LLMWorker(QThread):
         # T3.3: an explicit-remember turn is a write turn — we do NOT want to
         # run the normal extractor over the brief acknowledgement the
         # assistant will emit, because that text is easily misread as a
-        # third-party claim. The explicit-remember bypass (synthesised
-        # server-side from the user's own message) still runs on the
-        # enrichment worker side under the ``explicit_only`` mode.
+        # third-party claim. ``explicit_only`` keeps it off; the payload's
+        # ``explicit_remember_saved`` tells the enrichment worker that the
+        # request itself is dealt with.
         if explicit_remember_active:
             self._mark_explicit_remember_mode()
+            save_result = save_explicit_fact(
+                explicit_remember_body,
+                user_text=getattr(self, "_persist_content", None) or self.prompt,
+                embedder=self.embedder,
+                store=self.store,
+                session_id=str(self.session_id or ""),
+                message_id=self._turn_last_user_msg_id,
+            )
+            self._turn_explicit_remember_saved = save_result.saved
+            if not save_result.saved:
+                return self._reply_without_model(not_saved_reply(save_result))
 
         # ============================================================
         # 0.5 EXPLICIT FILE-SEARCH OVERRIDE (Memory v6.1)
@@ -3894,8 +3923,25 @@ class LLMWorker(QThread):
                     exclude_presentation_preferences=True,
                     **mem_kwargs,
                 )
-                memory_context = mem_result.get("memory_context", "")
-                all_ui_sources.extend(mem_result.get("memory_sources", []))
+            # U26b: the facts the user asked Qube to remember, when they bear on
+            # the question. They have a gate of their own, so a follow-up keeps
+            # them ("And when does my flight leave?").
+            stated_facts = find_stated_facts(
+                retrieval_query,
+                self.embedding_cache.get_embedding(retrieval_query),
+                self.store,
+                mode_id=getattr(self.embedder, "active_mode_id", None),
+                query_fingerprint=self._memory_query_fingerprint(
+                    retrieval_query,
+                    include_preference=False,
+                    include_knowledge=True,
+                    include_episode=False,
+                    include_context=False,
+                ),
+            )
+            mem_result = add_stated_facts(stated_facts, mem_result)
+            memory_context = mem_result.get("memory_context", "")
+            all_ui_sources.extend(mem_result.get("memory_sources", []))
 
         # ---- RAG ----
         if execution_route in ["RAG", "HYBRID"] and (
@@ -5605,6 +5651,7 @@ class LLMWorker(QThread):
             ),
             user_instructions=self._turn_instructions.block,
             governed_dimensions=self._turn_instructions.governs,
+            first_message=first_message,
         )
         # U3c (UD9, UD19): whether the user's instructions applied to this turn, and why not; never their text or name.
         try:

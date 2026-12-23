@@ -20,6 +20,7 @@ from core.memory_filters import (
     CITATION_DISCIPLINE_SUFFIX,
     CONVERSATION_REF_SYSTEM_SUFFIX,
     FILE_SEARCH_RULE_PART,
+    FIRST_MESSAGE_NOT_SAVED_SUFFIX,
     GROUNDED_ANSWER_SYSTEM_SUFFIX,
     NARRATIVE_RECALL_SYSTEM_SUFFIX,
     NATURAL_PROSE_PART,
@@ -313,6 +314,7 @@ def build_prompt_blocks(
     user_instructions: str = "",
     governed_dimensions: frozenset[Dimension] = frozenset(),
     instructions_stay_in_system: bool = False,
+    first_message: bool = False,
 ) -> PromptBlocks:
     """
     Assemble persona + suffix lists for the current turn.
@@ -569,6 +571,20 @@ def build_prompt_blocks(
         and not no_sources
     ):
         add_suffix(TaggedPart("follow_up.no_sources", CHAT_FOLLOW_UP_NO_SOURCES_SUFFIX))
+
+    if (
+        first_message
+        and route == "NONE"
+        and not explicit_remember_active
+        and not composer_conversation_ref
+        and not composer_diagnostics_attached
+        and not web_capability_blocked
+        and not rag_capability_blocked
+        and not file_search_active
+        and not narrative_active
+        and not no_sources
+    ):
+        add_suffix(TaggedPart("memory.not_saved", FIRST_MESSAGE_NOT_SAVED_SUFFIX))
 
     wrapper_mode = retrieval_wrapper_mode
     if wrapper_mode is None:
