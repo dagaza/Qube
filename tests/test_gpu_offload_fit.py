@@ -10,15 +10,16 @@ from unittest.mock import patch
 
 import pytest
 
-from core import gpu_layers_cap, gpu_offload_fit
+from core import gpu_layers_cap, gpu_offload_fit, llama_device_memory
 from core.gguf_memory_shape import GgufMemoryShape, gguf_total_bytes, read_gguf_memory_shape
 from core.gpu_offload_fit import (
     GIB,
     GpuMemoryFree,
+    GpuLoadFit,
     GpuOffloadReduction,
     cpu_ctx_that_fits,
+    fit_gpu_load,
     plan_gpu_layers,
-    reduce_gpu_layers_to_fit,
 )
 from core.notification_types import NotificationSeverity, native_gpu_offload_reduced_event
 
@@ -200,12 +201,127 @@ def test_dedicated_gpu_without_room_uses_the_cpu() -> None:
 # --- free memory -----------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("kind", ["none", "apple_unified"])
-def test_not_checked_where_free_memory_is_unknown(kind, tmp_path) -> None:
+def _read_with(kind: str, gpu, *, platform: str = "win32", own=None, available=64 * GIB):
     with patch.object(gpu_layers_cap, "detect_gpu_vram_bytes"), patch.object(
         gpu_layers_cap, "gpu_memory_kind", return_value=kind
+    ), patch.object(
+        gpu_layers_cap, "nvidia_free_vram_bytes", return_value=None
+    ), patch.object(llama_device_memory, "read_llama_gpu_memory", return_value=gpu), patch.object(
+        llama_device_memory, "ram_set_aside_for_gpu_bytes", return_value=own
+    ), patch.object(gpu_offload_fit.sys, "platform", platform), patch(
+        "core.model_memory_fit.available_memory_bytes", return_value=available
     ):
-        assert reduce_gpu_layers_to_fit(_gemma_file(tmp_path), requested=54, n_ctx=2048) is None
+        return gpu_offload_fit.read_free_gpu_memory()
+
+
+def _llama_gpu(free: int, *, integrated: bool):
+    return llama_device_memory.LlamaGpuMemory(free * GIB, 64 * GIB, integrated)
+
+
+def test_loads_as_requested_where_nothing_reports_free_memory(tmp_path) -> None:
+    assert _read_with("none", None) is None
+    with patch.object(gpu_offload_fit, "read_free_gpu_memory", return_value=None):
+        fit = fit_gpu_load(_gemma_file(tmp_path), requested=54, n_ctx=2048)
+    assert fit == GpuLoadFit(54, 2048)
+
+
+@pytest.mark.parametrize("kind", ["none", "nvidia"])
+def test_llama_cpp_reports_cards_qube_cannot_read_itself(kind) -> None:
+    card = _llama_gpu(10, integrated=False)
+    assert _read_with(kind, card) == GpuMemoryFree(10 * GIB, unified=False)
+
+
+def test_integrated_gpu_on_linux_is_limited_by_free_ram() -> None:
+    got = _read_with("none", _llama_gpu(12, integrated=True), platform="linux", available=9 * GIB)
+    assert got == GpuMemoryFree(8 * GIB, unified=True)
+
+
+def test_integrated_gpu_on_windows_counts_memory_set_aside_for_it() -> None:
+    gpu = _llama_gpu(80, integrated=True)  # 96 GB set aside, little RAM left for Windows
+    assert _read_with("none", gpu, own=96 * GIB, available=9 * GIB).free_bytes == 80 * GIB
+    assert _read_with("none", gpu, own=GIB, available=9 * GIB).free_bytes == 9 * GIB
+    assert _read_with("none", gpu, own=None, available=9 * GIB).free_bytes == 80 * GIB
+
+
+def test_apple_is_logged_but_loads_as_requested(tmp_path, caplog) -> None:
+    memory = _read_with("apple_unified", _llama_gpu(10, integrated=False))
+    assert memory == GpuMemoryFree(10 * GIB, unified=True, enforced=False)
+    naps: list[float] = []
+    with patch.object(gpu_offload_fit, "read_free_gpu_memory", return_value=memory):
+        with caplog.at_level("INFO", logger="Qube.GpuOffloadFit"):
+            fit = fit_gpu_load(
+                _gemma_file(tmp_path), requested=54, n_ctx=8192, after_unload=True, sleep=naps.append
+            )
+    assert fit == GpuLoadFit(54, 8192) and naps == []
+    assert "not applied on this system" in caplog.text
+
+
+def test_shared_memory_gets_a_smaller_context_before_the_cpu(tmp_path) -> None:
+    path = _gemma_file(tmp_path)
+    with patch.object(
+        gpu_offload_fit, "read_free_gpu_memory", return_value=GpuMemoryFree(int(18.5 * GIB), True)
+    ):
+        assert fit_gpu_load(path, requested=54, n_ctx=32_000) == GpuLoadFit(54, 4096)
+        assert fit_gpu_load(path, requested=54, n_ctx=3000) == GpuLoadFit(54, 3000)
+
+
+# --- llama.cpp's figures ---------------------------------------------------------------
+
+
+class _Fn:
+    def __init__(self, call) -> None:
+        self._call = call
+
+    def __call__(self, *args):
+        return self._call(*args)
+
+
+def _fake_libraries(devices):
+    """``devices``: (type, free, total) as ggml reports them."""
+
+    class Registry:
+        ggml_backend_dev_count = _Fn(lambda: len(devices))
+        ggml_backend_dev_get = _Fn(lambda i: i)
+
+    def memory(i, free, total) -> None:
+        free._obj.value, total._obj.value = devices[i][1:]
+
+    class Base:
+        ggml_backend_dev_type = _Fn(lambda i: devices[i][0])
+        ggml_backend_dev_memory = _Fn(memory)
+
+    return patch.object(llama_device_memory, "_load_libraries", return_value=(Registry, Base))
+
+
+@pytest.mark.parametrize(
+    ("devices", "expected"),
+    [
+        ([(2, 5, 16), (0, 32, 32)], (5, 16, True)),
+        ([(1, 7, 8), (1, 10, 12), (2, 5, 16), (0, 32, 32)], (17, 20, False)),
+        ([(1, 2**64 - 100, 8)], (0, 8, False)),
+        ([(1, 1, 1), (0, 32, 32), (3, 32, 32)], None),
+        ([], None),
+    ],
+)
+def test_uses_the_gpus_llama_cpp_would_use(devices, expected) -> None:
+    with _fake_libraries(devices):
+        got = llama_device_memory.read_llama_gpu_memory()
+    assert (got and (got.free_bytes, got.total_bytes, got.integrated)) == expected
+
+
+def test_no_figures_when_the_library_has_no_such_function() -> None:
+    with patch.object(llama_device_memory, "_load_libraries", side_effect=AttributeError("gone")):
+        assert llama_device_memory.read_llama_gpu_memory() is None
+
+
+def test_installed_llama_cpp_still_has_the_functions() -> None:
+    pytest.importorskip("llama_cpp")
+    try:
+        registry, _base = llama_device_memory._load_libraries()
+    except RuntimeError:
+        pytest.skip("llama_cpp not usable here")
+    assert registry.ggml_backend_dev_count() >= 1  # the CPU is a device too
+    llama_device_memory.read_llama_gpu_memory()
 
 
 def test_shared_memory_is_limited_by_free_ram() -> None:
@@ -241,22 +357,19 @@ def test_waits_for_the_previous_model_to_be_freed(tmp_path) -> None:
     low, high = GpuMemoryFree(9 * GIB, True), GpuMemoryFree(24 * GIB, True)
     naps: list[float] = []
     with patch.object(gpu_offload_fit, "read_free_gpu_memory", side_effect=[low, low, high]):
-        assert (
-            reduce_gpu_layers_to_fit(
-                path, requested=54, n_ctx=2048, after_unload=True, sleep=naps.append
-            )
-            is None
-        )
+        fit = fit_gpu_load(path, requested=54, n_ctx=2048, after_unload=True, sleep=naps.append)
+    assert fit == GpuLoadFit(54, 2048)
     assert len(naps) == 2
     with patch.object(gpu_offload_fit, "read_free_gpu_memory", return_value=low):
-        reduced = reduce_gpu_layers_to_fit(path, requested=54, n_ctx=2048, sleep=naps.append)
+        reduced = fit_gpu_load(path, requested=54, n_ctx=2048, sleep=naps.append).reduction
     assert len(naps) == 2  # nothing was unloaded, so no wait
     assert reduced is not None and reduced.n_gpu_layers == 0
 
 
 def test_a_failing_check_loads_as_requested(tmp_path) -> None:
     with patch.object(gpu_offload_fit, "read_free_gpu_memory", side_effect=OSError("gone")):
-        assert reduce_gpu_layers_to_fit(_gemma_file(tmp_path), requested=54, n_ctx=2048) is None
+        fit = fit_gpu_load(_gemma_file(tmp_path), requested=54, n_ctx=2048)
+    assert fit == GpuLoadFit(54, 2048)
 
 
 def test_cpu_context_fits_next_to_the_weights(tmp_path) -> None:
@@ -313,15 +426,16 @@ class _Llama:
         return int(self.loaded_with["n_ctx"])
 
 
-def _load(path: str, reduction, *, gpu_build: bool = True):
+def _load(path: str, reduction, *, gpu_build: bool = True, n_ctx: int = 32_000):
     engine = engine_mod.NativeLlamaEngine()
+    fit = GpuLoadFit(reduction.n_gpu_layers if reduction else 54, n_ctx, reduction)
     seen, finished = [], []
     engine.gpu_offload_reduced.connect(seen.append)
     engine.load_finished.connect(lambda ok, msg: finished.append(ok))
     with patch.object(engine_mod, "get_llama_class", return_value=_Llama), patch.object(
         engine_mod, "get_build_snapshot", return_value={"supports_gpu_offload": gpu_build}
     ), patch.object(
-        engine_mod, "reduce_gpu_layers_to_fit", return_value=reduction
+        engine_mod, "fit_gpu_load", return_value=fit
     ) as check, patch.object(
         engine_mod, "cpu_ctx_that_fits", return_value=11_264
     ), patch.object(engine_mod, "upsert_profile_from_loaded_model"), patch(
@@ -359,6 +473,12 @@ def test_engine_loads_as_requested_when_it_fits(tmp_path) -> None:
     _engine, kwargs, seen, finished, _check = _load(_gemma_file(tmp_path), None)
     assert (kwargs["n_gpu_layers"], kwargs["n_ctx"]) == (54, 32_000)
     assert finished == [True] and seen == []
+
+
+def test_engine_uses_the_smaller_context(tmp_path) -> None:
+    _engine, kwargs, seen, _finished, _check = _load(_gemma_file(tmp_path), None, n_ctx=8192)
+    assert (kwargs["n_gpu_layers"], kwargs["n_ctx"]) == (54, 8192)
+    assert seen == []
 
 
 def test_engine_skips_the_check_without_gpu_support(tmp_path) -> None:

@@ -156,7 +156,7 @@ from core.native_engine_timing import EngineJobTiming, timing_from_cmd
 from core.gpu_offload_fit import (
     GpuOffloadReduction,
     cpu_ctx_that_fits,
-    reduce_gpu_layers_to_fit,
+    fit_gpu_load,
 )
 from core.model_memory_fit import (
     ModelMemoryPressure,
@@ -942,14 +942,16 @@ class NativeLlamaEngine(QThread):
             requested=n_ctx, n_gpu_layers=n_gpu, model_path=path
         )
         if n_gpu > 0 and get_build_snapshot(refresh=True).get("supports_gpu_offload"):
-            self._gpu_offload_reduction = reduce_gpu_layers_to_fit(
+            fit = fit_gpu_load(
                 path, requested=n_gpu, n_ctx=capped_ctx, after_unload=had_model
             )
-        if self._gpu_offload_reduction is not None:
-            n_gpu = self._gpu_offload_reduction.n_gpu_layers
-            if n_gpu <= 0:
+            self._gpu_offload_reduction = fit.reduction
+            if fit.n_gpu_layers <= 0:
                 # The cap was for the GPU's share of memory; RAM may hold more.
                 return 0, cpu_ctx_that_fits(path, requested=n_ctx)
+            if fit.n_ctx < capped_ctx:
+                ctx_cap_reason = "gpu_memory_free"
+            n_gpu, capped_ctx = fit.n_gpu_layers, fit.n_ctx
         if ctx_cap_reason:
             self.status_update.emit(
                 f"Context capped to {capped_ctx:,} tokens for GPU load (unified memory)"

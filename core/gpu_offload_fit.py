@@ -10,16 +10,21 @@ So the engine compares the model with the GPU memory that is free now, and lower
 layers for this load when it doesn't fit. The setting itself isn't changed.
 
 * Dedicated GPU memory (NVIDIA, AMD cards): as many layers as fit; the rest on the CPU.
-* Memory shared with the system (AMD APUs): none. The layers would use the same RAM
-  either way, and a GPU that runs out takes the desktop down with it.
-* Apple Silicon, and GPUs whose free memory Qube can't read (AMD and Intel on Windows,
-  Intel on Linux): not checked; the load goes ahead as before.
+* Memory shared with the system (integrated GPUs): a smaller context first, as the load
+  retries do, then no GPU layers. They would use the same RAM either way, and a GPU that
+  runs out takes the desktop down with it.
+* Apple Silicon: only logged. The figure is Apple's recommended limit, not a hard one, and
+  a load over it hasn't been tested, so the load goes ahead as before.
+
+Free memory comes from NVIDIA's library or Linux's amdgpu driver, and from llama.cpp for
+every other GPU (AMD and Intel on Windows, Intel on Linux).
 """
 
 from __future__ import annotations
 
 import logging
 import os
+import sys
 import time
 from dataclasses import dataclass
 from typing import Callable, Optional
@@ -39,6 +44,8 @@ DISCRETE_RESERVE_BYTES = GIB // 4
 # On a dedicated GPU a context that doesn't fit fails cleanly and the load retries with a
 # smaller one, so lower layers only when they don't fit even with the smallest.
 SMALLEST_RETRY_CTX = 2048
+# Contexts to try on a shared-memory GPU before giving it up (as core.native_llama_load).
+SMALLER_CTX_STEPS = (8192, 4096, 2048)
 # Context cache per token when the header doesn't tell (as core.native_context_cap).
 UNKNOWN_KV_BYTES_PER_TOKEN = 512 * 1024
 MIN_CPU_CTX = 2048
@@ -52,6 +59,7 @@ _RECHECKS_AFTER_UNLOAD = 8
 class GpuMemoryFree:
     free_bytes: int
     unified: bool
+    enforced: bool = True  # False: log the result, but load as requested
 
 
 @dataclass(frozen=True)
@@ -65,6 +73,15 @@ class GpuOffloadReduction:
     needed_bytes: int
     free_bytes: int
     unified: bool
+
+
+@dataclass(frozen=True)
+class GpuLoadFit:
+    """What to load with. ``reduction`` is set when GPU layers were lowered."""
+
+    n_gpu_layers: int
+    n_ctx: int
+    reduction: Optional[GpuOffloadReduction] = None
 
 
 def _needed_bytes(
@@ -101,103 +118,146 @@ def plan_gpu_layers(
     return min(fitting, shape.n_layers - 1, max(0, requested - 1)), needed
 
 
+def _shared_with_system(free_bytes: int, *, own_bytes: Optional[int]) -> int:
+    """Cap an integrated GPU's free memory at what the system has left.
+
+    Its shared part is ordinary RAM. ``own_bytes`` is what the GPU has besides; when
+    that's unknown the driver's figure is used as it is.
+    """
+    from core.model_memory_fit import LOAD_FIT_MARGIN_BYTES, available_memory_bytes
+
+    available = available_memory_bytes()
+    if available is None or own_bytes is None:
+        return free_bytes
+    return min(free_bytes, own_bytes + max(0, available - LOAD_FIT_MARGIN_BYTES))
+
+
+def _free_memory_from_llama(kind: str) -> Optional[GpuMemoryFree]:
+    from core.llama_device_memory import ram_set_aside_for_gpu_bytes, read_llama_gpu_memory
+
+    gpu = read_llama_gpu_memory()
+    if gpu is None:
+        return None
+    if kind == "apple_unified":
+        return GpuMemoryFree(gpu.free_bytes, unified=True, enforced=False)
+    if not gpu.integrated:
+        return GpuMemoryFree(gpu.free_bytes, unified=False)
+    own = 0 if sys.platform.startswith("linux") else ram_set_aside_for_gpu_bytes()
+    return GpuMemoryFree(_shared_with_system(gpu.free_bytes, own_bytes=own), unified=True)
+
+
 def read_free_gpu_memory() -> Optional[GpuMemoryFree]:
-    """GPU memory free now, or None when this machine doesn't report it."""
+    """GPU memory free now, or None when nothing on this machine reports it."""
     from core.gpu_layers_cap import (
         amdgpu_free_bytes,
         detect_gpu_vram_bytes,
         gpu_memory_kind,
         nvidia_free_vram_bytes,
     )
-    from core.model_memory_fit import LOAD_FIT_MARGIN_BYTES, available_memory_bytes
 
     detect_gpu_vram_bytes()
     kind = gpu_memory_kind()
     if kind == "nvidia":
         free = nvidia_free_vram_bytes()
-        return None if free is None else GpuMemoryFree(free, unified=False)
-    if kind not in ("amd_discrete", "amd_unified"):
-        return None
-    unified = kind == "amd_unified"
-    amd = amdgpu_free_bytes(unified=unified)
-    if amd is None:
-        return None
-    vram, shared = amd
-    if not unified:
-        return GpuMemoryFree(vram, unified=False)
-    # The shared part is ordinary RAM, so it can't be more than the system has left.
-    available = available_memory_bytes()
-    if available is not None:
-        shared = min(shared, max(0, available - LOAD_FIT_MARGIN_BYTES))
-    return GpuMemoryFree(vram + shared, unified=True)
+        if free is not None:
+            return GpuMemoryFree(free, unified=False)
+    elif kind in ("amd_discrete", "amd_unified"):
+        unified = kind == "amd_unified"
+        amd = amdgpu_free_bytes(unified=unified)
+        if amd is not None:
+            own, shared = amd
+            if not unified:
+                return GpuMemoryFree(own, unified=False)
+            return GpuMemoryFree(
+                _shared_with_system(own + shared, own_bytes=own), unified=True
+            )
+    return _free_memory_from_llama(kind)
 
 
-def reduce_gpu_layers_to_fit(
+def fit_gpu_load(
     path: str,
     *,
     requested: int,
     n_ctx: int,
     after_unload: bool = False,
     sleep: Callable[[float], None] = time.sleep,
-) -> Optional[GpuOffloadReduction]:
-    """The lower layer count to load ``path`` with, or None to load as requested.
+) -> GpuLoadFit:
+    """GPU layers and context to load ``path`` with: as requested, or lower to fit.
 
     ``after_unload``: a model was just freed; look again for up to 2 s before lowering.
     """
-    if int(requested) <= 0:
-        return None
+    requested, n_ctx = int(requested), int(n_ctx)
+    as_requested = GpuLoadFit(requested, n_ctx)
+    if requested <= 0:
+        return as_requested
     try:
         memory = read_free_gpu_memory()
         if memory is None:
-            return None
+            return as_requested
         shape = read_gguf_memory_shape(path)
         model_bytes = gguf_total_bytes(path)
         if shape is None or model_bytes <= 0:
-            return None
+            return as_requested
 
-        def plan(mem: GpuMemoryFree) -> tuple[int, int]:
-            return plan_gpu_layers(
-                requested=int(requested),
-                n_ctx=int(n_ctx),
-                model_bytes=model_bytes,
-                shape=shape,
-                memory=mem,
-            )
+        def plan(mem: GpuMemoryFree) -> tuple[int, int, int]:
+            """(gpu layers, context, bytes needed for that context)"""
+            contexts = [n_ctx]
+            if mem.unified:
+                contexts += [c for c in SMALLER_CTX_STEPS if c < n_ctx]
+            for ctx in contexts:
+                layers, needed = plan_gpu_layers(
+                    requested=requested,
+                    n_ctx=ctx,
+                    model_bytes=model_bytes,
+                    shape=shape,
+                    memory=mem,
+                )
+                if layers >= requested:
+                    return layers, ctx, needed
+            return layers, n_ctx, needed
 
-        layers, needed = plan(memory)
-        rechecks = _RECHECKS_AFTER_UNLOAD if after_unload else 0
-        while layers < requested and rechecks > 0:
+        layers, ctx, needed = plan(memory)
+        rechecks = _RECHECKS_AFTER_UNLOAD if after_unload and memory.enforced else 0
+        while (layers, ctx) != (requested, n_ctx) and rechecks > 0:
             rechecks -= 1
             sleep(_RECHECK_INTERVAL_S)
             memory = read_free_gpu_memory() or memory
-            layers, needed = plan(memory)
+            layers, ctx, needed = plan(memory)
     except Exception as e:
         logger.warning("[GpuOffloadFit] check failed, loading as requested: %s", e)
-        return None
+        return as_requested
 
-    reduced = layers < requested
+    lowered = (layers, ctx) != (requested, n_ctx)
     logger.log(
-        logging.WARNING if reduced else logging.INFO,
+        logging.WARNING if lowered else logging.INFO,
         "[GpuOffloadFit] requested=%s of %s layers, using %s "
-        "(needs %.2f GB, free %.2f GB, shared_memory=%s, n_ctx=%s)",
+        "(needs %.2f GB, free %.2f GB, shared_memory=%s, n_ctx=%s of %s)%s",
         requested,
         shape.n_layers,
         layers,
         needed / GIB,
         memory.free_bytes / GIB,
         memory.unified,
+        ctx,
         n_ctx,
+        "" if memory.enforced else " not applied on this system, loading as requested",
     )
-    if not reduced:
-        return None
-    return GpuOffloadReduction(
-        model_name=os.path.basename(path),
-        n_layers=shape.n_layers,
-        requested_gpu_layers=min(int(requested), shape.n_layers),
-        n_gpu_layers=layers,
-        needed_bytes=needed,
-        free_bytes=memory.free_bytes,
-        unified=memory.unified,
+    if not memory.enforced:
+        return as_requested
+    if layers >= requested:
+        return GpuLoadFit(requested, ctx)
+    return GpuLoadFit(
+        layers,
+        ctx,
+        GpuOffloadReduction(
+            model_name=os.path.basename(path),
+            n_layers=shape.n_layers,
+            requested_gpu_layers=min(requested, shape.n_layers),
+            n_gpu_layers=layers,
+            needed_bytes=needed,
+            free_bytes=memory.free_bytes,
+            unified=memory.unified,
+        ),
     )
 
 

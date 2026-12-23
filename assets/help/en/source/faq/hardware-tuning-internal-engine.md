@@ -77,11 +77,11 @@ The slider's maximum doesn't depend on the model, so a large model can need more
 | Message | What Qube did |
 |---------|---------------|
 | **Model loaded partly on the GPU** | Put as many layers as fit on your graphics card, and the rest on the CPU. |
-| **Model loaded on the CPU** | Used no GPU layers. On AMD integrated graphics Qube always does this when the model doesn't fit, because the GPU shares its memory with your desktop. |
+| **Model loaded on the CPU** | Used no GPU layers. On integrated graphics (AMD or Intel), Qube does this when the model doesn't fit even with a smaller context, because the GPU shares its memory with your desktop. |
 
 Your **GPU offload layers** setting stays as it is. To use the GPU more, close other apps and load the model again, or choose a smaller model or quantisation. The numbers are in `~/.qube/logs/qube.log` (search for `[GpuOffloadFit]`).
 
-Qube checks NVIDIA GPUs, and AMD GPUs on Linux. On other systems it can't read the free graphics memory, so lower **GPU offload layers** yourself if a large model crashes.
+Qube checks NVIDIA, AMD and Intel GPUs on Windows and Linux. On Apple Silicon it only writes the result to the log, so lower **GPU offload layers** yourself if a large model fails there.
 
 ### VRAM and context limit together
 
