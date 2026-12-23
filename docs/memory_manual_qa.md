@@ -20,7 +20,7 @@ Use this document as a **repeatable manual QA checklist** after memory changes. 
 
 **Recommended baseline for memory QA sessions**
 
-- Settings → Performance: **Memory Enrichment & Reflection = ON** (default)
+- Settings → Performance: **Memory Enrichment & Reflection = ON** (it is off by default)
 - Use a **fresh or dedicated test session** so episode/promotion state is predictable
 - After chat turns that should create memories, open **Memories** (nav index 2) and click **Refresh** (or navigate away and back)
 - For worker-heavy tests (reflection, promotion, consolidation), plan a **multi-day** or **simulated multi-day** session (see Section 12–13) or accept 6h+ wait
@@ -36,7 +36,7 @@ Use this document as a **repeatable manual QA checklist** after memory changes. 
 | ID | Test | Preconditions | Steps | Pass criteria | Fail signals |
 |----|------|---------------|-------|---------------|--------------|
 | S1.1 | Enrichment master toggle | App running | Turn **Memory Enrichment & Reflection** OFF → chat 5 turns with clear facts → Memories | No **new** rows after refresh; existing rows still visible | New facts appear; app hangs on send |
-| S1.2 | Enrichment re-enable | S1.1 done | Turn enrichment ON → say *"Remember that my favorite color is teal for QA test S1.2"* | Within ~1–2 min, new preference/knowledge row with that content in Memory Manager | No row after 5 min; extraction error toast |
+| S1.2 | Enrichment re-enable | S1.1 done | Turn enrichment ON → say *"I always write dates as day-month-year, QA test S1.2"* | Within ~1–2 min, new preference/knowledge row with that content in Memory Manager | No row after 5 min; extraction error toast |
 | S1.3 | Promotion toggle default | Fresh settings | Open Settings → Performance | **Enable Memory Promotion** is **OFF** by default | ON by default without user action |
 | S1.4 | Promotion toggle wiring | Promotion OFF | Enable promotion → chat (no crash) → disable → chat | No errors; worker respects toggle (no promotions while off) | Crash on toggle; promotions while off |
 | S1.5 | Promotion preset | Promotion ON | Change preset Conservative → Standard → Aggressive | Selector shows label; persists after app restart | Preset resets; UI blank |
@@ -64,13 +64,14 @@ Use this document as a **repeatable manual QA checklist** after memory changes. 
 
 ## Section 3 — Explicit Remember
 
-**Capability tested:** `detect_explicit_remember` bypasses retrieval, seeds a high-confidence fact, and skips full extractor LLM on acknowledgement turns.
+**Capability tested:** `detect_explicit_remember` bypasses retrieval; the chat turn saves the fact before the reply (`core/explicit_memory.py`), with enrichment on or off, and no extractor runs on the acknowledgement.
 
 | ID | Test | Preconditions | Steps | Pass criteria | Fail signals |
 |----|------|---------------|-------|---------------|--------------|
-| R3.1 | Explicit remember write | Enrichment ON, empty or clean session | *"Please remember that my QA codename is Nightjar-7."* | Brief acknowledgement; **no** memory/RAG source block in UI for that turn | Long answer with fake citations |
-| R3.2 | Fact appears in store | R3.1 done | Open Memories, search `Nightjar` | Row exists; knowledge or preference tier; high confidence (~0.95 path) | Missing after 5 min |
+| R3.1 | Explicit remember write | Run once with enrichment **OFF** and once ON; empty or clean session | *"Please remember that my QA codename is Nightjar-7."* | Brief acknowledgement; **no** memory/RAG source block in UI for that turn | Long answer with fake citations |
+| R3.2 | Fact appears in store | R3.1 done | Open Memories, search `Nightjar` | Row exists; knowledge tier; high confidence (~0.95 path) | Missing as soon as the reply starts |
 | R3.3 | Explicit remember retrieval | R3.2 row exists | New session or later turn: *"What's my QA codename?"* | Assistant recalls **Nightjar-7**; memory source(s) cited if routed to memory | Generic guess; no memory hit |
+| R3.3a | Failed save is not confirmed | Library reprocessing running (switch the search quality in Settings → Knowledge) | *"Remember that my QA codename is Nightjar-8."* | Reply starts with *"I couldn't save that to memory"* and says why; no row | A confirmation; a row missing in Memory Manager |
 
 ---
 

@@ -13,7 +13,7 @@
 
 **Memory pipeline** starts with one everyday control:
 
-- **Enable Memory Enrichment & Reflection** — extracts durable facts, session episodic summaries, and periodic LLM audits that flag suspicious memories (uses more RAM)
+- **Enable Memory Enrichment & Reflection** — extracts durable facts, session episodic summaries, and periodic LLM audits that flag suspicious memories (uses more RAM). Off by default. With it off, Qube still saves what you ask it to with “Remember that…”, without using more RAM
 
 Turn on **Show advanced memory settings** to reveal optional background workers:
 

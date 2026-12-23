@@ -6,6 +6,7 @@ import json
 import re
 from queue import Queue, Empty
 
+from core.explicit_memory import MAX_FACT_CHARS, MAX_STRENGTH, explicit_fact, new_fact_payload
 from core.lance_row_id import LANCE_ROW_ID_SELECT, lance_row_delete_filter, lance_row_id
 from core.preference_inference import (
     apply_inferred_to_profile,
@@ -111,13 +112,13 @@ class EnrichmentWorker(QThread):
 
         # Quality controls
         self.MIN_CONFIDENCE = 0.65
-        self.MAX_FACT_LENGTH = 300
+        self.MAX_FACT_LENGTH = MAX_FACT_CHARS
 
         # Similarity threshold for deduplication
         self.DUPLICATE_DISTANCE_THRESHOLD = 0.22
 
         # Reinforcement safety cap (prevents infinite growth)
-        self.MAX_STRENGTH = 50
+        self.MAX_STRENGTH = MAX_STRENGTH
 
         # Phase B: nearest-neighbor cluster join threshold.
         # If the closest existing memory is within this vector distance we
@@ -512,6 +513,18 @@ class EnrichmentWorker(QThread):
         if mode == "skip":
             return
 
+        # U26a: the chat turn already saved what the user asked to remember, or told them it couldn't. There is nothing
+        # left to store; keep the turn's place in the episode cadence and report the save.
+        saved_in_turn = payload.get("explicit_remember_saved")
+        if mode == "explicit_only" and saved_in_turn is not None:
+            if saved_in_turn:
+                try:
+                    self._maybe_summarise_session(session_id)
+                except Exception as e:
+                    logger.debug(f"[Memory v6] episode summariser failed: {e}")
+                self.extraction_finished.emit(session_id, 1)
+            return
+
         if not self._wait_for_chat_llm_idle():
             return
 
@@ -734,18 +747,7 @@ Return JSON ONLY:
             user_text = last_user.get("content") or ""
             body = detect_explicit_remember(user_text)
             if body:
-                facts = list(facts) + [
-                    {
-                        "subject": "third_party",
-                        "source_role": "user",
-                        "durability": "long_term",
-                        "category": "knowledge",
-                        "content": body,
-                        "provenance_quote": user_text.strip(),
-                        "confidence": 0.95,
-                        "_explicit_remember": True,
-                    }
-                ]
+                facts = list(facts) + [explicit_fact(body, user_text)]
                 logger.info(
                     "[Memory v6] explicit-remember bypass seeded: %r",
                     body[:80],
@@ -1367,9 +1369,10 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
                 # explicitly removed via the Memory Manager. Cheap L2
                 # check against an in-memory matrix kept in sync with
                 # ``~/.qube/memory_negatives.json``.
+                # A request to remember overrides an earlier deletion (U26a).
                 try:
                     neg_list = get_memory_negative_list()
-                    if neg_list.is_negative(vector, threshold=DEFAULT_REJECT_DISTANCE):
+                    if not fact.get("_explicit_remember") and neg_list.is_negative(vector, threshold=DEFAULT_REJECT_DISTANCE):
                         logger.info(
                             "[Memory v6] dropped candidate (negative_list): %r",
                             content[:80],
@@ -1410,51 +1413,15 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
                 # ========================================================
 
                 now_ts = int(time.time())
-                base_payload = {
-                    "type": "fact",
-                    "category": category,
-                    "content": content,
-                    "confidence": confidence,
-
-                    # typed schema (Phase A)
-                    "subject": subject,
-                    "source_role": source_role,
-                    "durability": durability,
-                    "provenance_quote": provenance_quote,
-
-                    # Phase B provenance
-                    "source_session_id": session_id,
-                    "source_message_ids": list(source_message_ids),
-                    "origin": origin,
-                    "links_to_document_ids": list(links_to_document_ids),
-
-                    # v5 core
-                    "strength": 1,
-
-                    # clustering (now embedding-based)
-                    "cluster": cluster_key,
-
-                    # v6 importance + decay
-                    "importance": confidence,
-                    "decay": 1.0,
-
-                    # Phase C usage counters + reflection bookkeeping
-                    "times_retrieved": 0,
-                    "times_cited_positively": 0,
-                    "last_used_at": now_ts,
-                    "last_reflected_at": 0,
-                    "flagged_for_review": False,
-
-                    "timestamp": now_ts,
-                    "first_seen_at": now_ts,
-                    "retrieval_query_fps": [],
-                    "unique_query_count": 0,
-                    "retrieval_days": [],
-                    "retrieval_score_sum": 0.0,
-                    "retrieval_score_count": 0,
-                    "times_salvage_considered": 0,
-                    "times_episode_overlap": 0,
-                }
+                base_payload = new_fact_payload(
+                    fact,
+                    origin=origin,
+                    cluster=cluster_key,
+                    session_id=session_id,
+                    source_message_ids=source_message_ids,
+                    links_to_document_ids=links_to_document_ids,
+                    now_ts=now_ts,
+                )
                 if turn_context.get("salvage_mode"):
                     base_payload["times_salvage_considered"] = 1
                 merge_action_boundary_fields(fact, base_payload)
