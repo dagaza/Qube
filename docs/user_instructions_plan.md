@@ -4842,8 +4842,8 @@ Before you stop, even in the middle of a stage:
 
 - **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. No release since 1.4.9, so users don't have Phase 5 yet.
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. After U26: **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
-- **Branch:** `fix/remember-that`, from `main` at `f33c643`, for U26. No PR yet.
-- **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c), then the PR on their ask. `main` has moved since the branch started (#138, #139) and needs merging in first. Then U27.
+- **Branch:** `fix/remember-that`, from `main` at `f33c643`, for U26. `main` at `c74b37c` (#138, #139) is merged in (`861d014`), and the PR was opened on 2026-12-23, on the owner's ask. After the merge: 24,462 tests by the JUnit count, 10,672 test cases, the 4 known failures.
+- **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
 - **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02); and one thing seen outside this plan, not looked into: the tray icon is lost after quitting from the tray with unsaved changes and then choosing to keep editing.
