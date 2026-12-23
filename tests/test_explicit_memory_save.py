@@ -278,3 +278,60 @@ def test_the_memory_worker_does_not_save_the_request_again(_app, bench, store, s
     assert [r["strength"] for r in rows] == ([1] if saved else [])
     assert reported == ([1] if saved else [])
     assert episodes.call_count == int(saved)
+
+
+# ------------------------------------------------------------------ it stays until the user deletes it (UV140)
+
+
+def _days_of_clean_up(worker, days: int) -> None:
+    now = enrichment_module.time.time()
+    for day in range(1, days + 1):
+        with patch.object(enrichment_module.time, "time", lambda day=day: now + day * 86400):
+            worker._last_decay_sweep = 0
+            worker._maybe_run_decay_sweep()
+
+
+def _learned(content: str) -> dict:
+    return {"subject": "third_party", "source_role": "user", "durability": "long_term", "category": "knowledge",
+            "content": content, "provenance_quote": content, "confidence": 0.9}
+
+
+def _worker(store) -> EnrichmentWorker:
+    return EnrichmentWorker(_Embedder(), store, None, extraction_llm=_NoModel(), cognition_llm=_NoModel())
+
+
+@pytest.mark.parametrize("marked", [True, False], ids=["saved now", "saved before U26a"])
+def test_the_daily_clean_up_keeps_a_requested_fact(_app, store, marked) -> None:
+    worker = _worker(store)
+    _save(store)
+    worker._store_facts([_learned("the harbour ferry leaves at noon")], {"session_id": "s"})
+    for row in store.table.search().select(["_rowid", "text", "source", "chunk_id", "vector"]).limit(10).to_list():
+        payload = json.loads(row["text"])
+        payload["times_retrieved"] = 5
+        if not marked:
+            payload.pop("_explicit_remember", None)
+        assert worker._rewrite_memory_row(row, payload)
+    _days_of_clean_up(worker, 30)
+    # The fact Qube learned by itself still fades.
+    assert [r["content"] for r in _memories(store)] == [FACT]
+
+
+def test_a_learned_copy_does_not_take_the_place_of_a_requested_fact(_app, store) -> None:
+    _save(store)
+    with patch.object(enrichment_module, "get_memory_negative_list") as negatives:
+        negatives.return_value.is_negative.return_value = False
+        _worker(store)._store_facts([_learned(FACT)], {"session_id": "s"})
+    (row,) = _memories(store)
+    assert row["_explicit_remember"] is True and row["strength"] == 1
+
+
+@pytest.mark.parametrize("changed", [
+    {"origin": "document_derived"},
+    {"content": "the user has a kite"},
+    {"provenance_quote": FACT},
+    {"category": "context"},
+])
+def test_a_learned_fact_is_not_taken_for_a_request(changed) -> None:
+    asked = {"origin": "user_stated", "category": "knowledge", "content": FACT, "provenance_quote": REQUEST}
+    assert explicit_memory.is_requested_memory(asked)
+    assert not explicit_memory.is_requested_memory({**asked, **changed})

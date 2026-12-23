@@ -212,7 +212,7 @@ Use this document as a **repeatable manual QA checklist** after memory changes. 
 | U8.1 | Retrieval counter | Row exists | Ask questions that retrieve it 3+ times (recall phrasing) | Memory Manager meta shows `used X/Y` with **X (retrieved) increasing** | Counters stuck at 0 |
 | U8.2 | Citation counter | Memory retrieved | Answer that cites memory with `[N]` | **Y (cited)** increments after enrichment drain (~30s) | Cited count never moves |
 | U8.3 | retrieval_days (v7.1) | Same memory retrieved on **different calendar days** (or QA simulates by manual payload edit in dev) | Inspect payload (export or debug) | `retrieval_days` contains ISO dates, max 16, deduped | Missing days |
-| U8.4 | Decay behavior | Old low-use memory (QA: aged test row) | Retrieve many times on other memories; wait for decay sweep (24h) | Stale row ranks lower or purged if decay < 0.15 | Ancient junk always top hit |
+| U8.4 | Decay behavior | Old low-use memory (QA: aged test row) | Retrieve many times on other memories; wait for decay sweep (24h) | Stale row ranks lower or purged if decay < 0.15; a row saved with "Remember that …" is never purged | Ancient junk always top hit |
 
 **Drain interval:** **30s** batch flush ([`core/memory_usage_drain.py`](../core/memory_usage_drain.py)).
 

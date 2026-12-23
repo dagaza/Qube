@@ -52,6 +52,8 @@ To fix wording without deleting, use **Edit** instead — provenance and metadat
 
 The negative list prevents “I deleted this yesterday but Qube saved it again after a similar chat.” It does **not** erase chat transcripts in **Conversations**.
 
+A fact Qube learned by itself can be removed when it goes unused for a long time. One you asked for with “Remember that…” stays until you delete it.
+
 ## Delete memory vs other “forget” actions
 
 | Action | What it removes | Recreated automatically? |

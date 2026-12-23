@@ -6,7 +6,7 @@ import json
 import re
 from queue import Queue, Empty
 
-from core.explicit_memory import MAX_FACT_CHARS, MAX_STRENGTH, explicit_fact, new_fact_payload
+from core.explicit_memory import MAX_FACT_CHARS, MAX_STRENGTH, explicit_fact, is_requested_memory, new_fact_payload
 from core.lance_row_id import LANCE_ROW_ID_SELECT, lance_row_delete_filter, lance_row_id
 from core.preference_inference import (
     apply_inferred_to_profile,
@@ -1454,6 +1454,9 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
                         verdict, old_content[:60], content[:60],
                     )
 
+                    if verdict == "duplicate" and is_requested_memory(old_payload):
+                        # The user's own request already says it: keep their row, and its protection (UV140).
+                        continue
                     if verdict == "duplicate":
                         # Reinforce strength on the existing row, do NOT insert a
                         # new row. Use SAFE delete+re-add so we can bump strength.
@@ -1662,6 +1665,10 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
             try:
                 payload = json.loads(row.get("text", "{}") or "{}")
             except Exception:
+                continue
+
+            # What the user asked Qube to remember stays until they delete it (UV140).
+            if is_requested_memory(payload):
                 continue
 
             last_used = int(payload.get("last_used_at") or payload.get("timestamp") or now)

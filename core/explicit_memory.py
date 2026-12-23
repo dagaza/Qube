@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from core.lance_row_id import LANCE_ROW_ID_SELECT, lance_row_delete_filter, lance_row_id
-from core.memory_filters import derive_memory_tier, merge_action_boundary_fields
+from core.memory_filters import derive_memory_tier, detect_explicit_remember, merge_action_boundary_fields
 from core.preference_inference import apply_inferred_to_profile, classify_preference_from_fact
 
 logger = logging.getLogger("Qube.ExplicitMemory")
@@ -109,6 +109,19 @@ def new_fact_payload(
 
 def _same_text(a: str, b: str) -> bool:
     return " ".join(a.lower().split()).rstrip(".!") == " ".join(b.lower().split()).rstrip(".!")
+
+
+def is_requested_memory(payload: dict[str, Any]) -> bool:
+    """True for a fact the user asked Qube to remember, which only the user removes (UV140).
+
+    Rows saved before U26a carry no mark; they hold the message they came from, and its request is their content.
+    """
+    if payload.get("_explicit_remember"):
+        return True
+    if payload.get("origin") != "user_stated" or payload.get("category") != "knowledge":
+        return False
+    body = detect_explicit_remember(str(payload.get("provenance_quote") or ""))
+    return bool(body) and _same_text(body, str(payload.get("content") or ""))
 
 
 def _nearest_memories(store, vector) -> list[dict]:
@@ -255,6 +268,7 @@ __all__ = [
     "REASON_TOO_LONG",
     "REASON_WRITE_FAILED",
     "explicit_fact",
+    "is_requested_memory",
     "new_fact_payload",
     "not_saved_reply",
     "save_explicit_fact",
