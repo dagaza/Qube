@@ -10,6 +10,7 @@
 - What happens if I set GPU layers higher than my model has?
 - Should I use more layers on Apple Silicon or AMD integrated graphics?
 - Why are replies very slow and my computer sluggish when system monitors show free memory?
+- Why does Qube say **Model loaded on the CPU** or **Model loaded partly on the GPU**?
 - What do the **Model may not fit in memory** and **Model is being read from disk** warnings mean?
 
 ## What it is
@@ -68,6 +69,19 @@ Each `.gguf` has a fixed number of transformer blocks (layer count). That count 
 Use the read-only **Inference stack** panel (below Hardware tuning, and on **Telemetry → Inference stack**) to see the **safe layer cap**, GPU memory kind, and the **loaded model’s layer configuration** (requested vs model total).
 
 Layer memory use is **model-dependent** (size, quantisation, architecture). A **Q4** quant needs less memory than **Q8** at the same layer count — if loads fail, lower layers **and/or** pick a smaller quant in **Model Manager**.
+
+### When the layers don't fit on the GPU
+
+The slider's maximum doesn't depend on the model, so a large model can need more graphics memory than there is. Before each load, Qube compares the model and its context with the graphics memory that is free. When they don't fit, it uses fewer GPU layers for that load and tells you:
+
+| Message | What Qube did |
+|---------|---------------|
+| **Model loaded partly on the GPU** | Put as many layers as fit on your graphics card, and the rest on the CPU. |
+| **Model loaded on the CPU** | Used no GPU layers. On integrated graphics (AMD or Intel), Qube does this when the model doesn't fit even with a smaller context, because the GPU shares its memory with your desktop. |
+
+Your **GPU offload layers** setting stays as it is. To use the GPU more, close other apps and load the model again, or choose a smaller model or quantisation. The numbers are in `~/.qube/logs/qube.log` (search for `[GpuOffloadFit]`).
+
+Qube checks NVIDIA, AMD and Intel GPUs on Windows and Linux. On Apple Silicon it only writes the result to the log, so lower **GPU offload layers** yourself if a large model fails there.
 
 ### VRAM and context limit together
 
