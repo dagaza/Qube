@@ -33,6 +33,7 @@
 - **Skills:** With three skills asked for with @, a reply that uses scientific sources now also keeps Qube's own guidance on citing and weighing evidence. It was left out without a word.
 - **Composer:** In the `@` list, Enter now picks what you typed: `@library` attaches **Library** and `@int` attaches **Internet**, each with one Enter. The list put its categories first whenever their description matched, so `@library` then Enter opened **Files**, and a second Enter the file picker; `@int` ended on **Scientific literature**. A category still comes first when you type its name, as in `@files`.
 - **Help:** **Under the hood** is now found by typing `@diagnostics` (or `@under`), as its tooltip and help say. They named `@underhood`, which the `@` list never found. A message that already holds `@[tool:underhood]` still works.
+- **Local models:** A model too large for the graphics memory no longer crashes Qube at the first message. Qube put all of its layers on the GPU, the load succeeded, and the first reply then ran out of memory and closed the app. Qube now compares the model with the graphics memory that is free before it loads. On a graphics card, it puts as many layers on the GPU as fit; on a graphics chip that shares the main memory, it tries a smaller context first and then loads the model on the CPU. A message says so, and your **GPU offload layers** setting isn't changed. This covers NVIDIA, AMD and Intel GPUs on Windows and Linux; on Macs, Qube only notes the result in its log.
 
 ## [1.4.9] - 2026-12-13
 
