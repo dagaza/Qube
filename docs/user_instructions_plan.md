@@ -44,6 +44,7 @@
 - U23 is done (2026-12-22, `9b58289`): a pasted text that contains "note that" is no longer taken as a request to remember, which left out the user's skills (UV130, UD111). Found in the owner's on-screen pass.
 - U23b is done (2026-12-22, `79f1255`): nor are words such as "according to" in a pasted text taken as a request to search (UV136, UD115). Also from the owner's on-screen pass.
 - **Phase 5 is merged** (PR #137, `f33c643`, 2026-12-22): CI passed, the owner finished the on-screen pass, and merged it. Four follow-ups from that pass come next, in this order: U26, U27, U25, U24 (§6, "After Phase 5"; §12.13).
+- U26a is done (2026-12-23, `d142611`): "remember that …" is saved before the reply, with memory enrichment on or off, and Qube says so when it can't save (UV134, UV139, UD116).
 
 **Code reference:** `main` at `f33c643` (Phase 5 merged) for the follow-ups after Phase 5: U26, U27, U25 and U24 (§6). Before that, `main` at `22e7220` for Phase 5's kick-off review and briefs (§6). Before that, `main` at `e862e1e` (Phase 3, U3e and U3f merged): the line numbers in Phase 4's kick-off review and briefs (§6) are from that commit. *2026-12-20:* `main` at `b3140c5` (S69, the help tooling) is merged into this branch; it moved none of Phase 4's anchors. Those in Phase 3's kick-off review and briefs are from `31eb72f`. Those in §3.6 and in Phase 2's kick-off review and briefs are from `3f690cf`. Those in §3.5 and in Phase 1's briefs are from `bccd29a`, and all others from `389c026` (Release 1.4.9). *2026-12-20:* `main` at `59cc693` (#131, Phase 4); U4g's line numbers are from it. *2026-12-21:* `main` at `22e7220` (the follow-ups recorded; its code equals `5f0fabe`); U4h's line numbers are from it. *2026-12-22:* `main` at `f609129` (#133–#136) is merged into this branch; briefs written after it cite the merged code. Each is updated at the kick-off review of the phase that uses it; re-check a line number before editing
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
@@ -59,7 +60,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-22 (after PR #137's merge: §12 brought up to date for a new session, with starting points for U26, U27, U25 and U24). Before that: 2026-12-22 (U23b as built and U27 planned, with UV136–UV138 and UD115). Before that: 2026-12-22 (U26 planned, with UV134, UV135 and UD114). Before that: 2026-12-22 (U25 planned, with UV132, UV133 and UD113). Before that: 2026-12-22 (U23 as built, with UV130, UV131, UD111 and UD112). Before that: 2026-12-22 (U11b as built). Before that: 2026-12-22 (U11a as built, with UD110). Before that: 2026-12-22 (U11's brief, with UV129). Before that: 2026-12-22 (U10b as built). Before that: 2026-12-22 (U10b's brief, with UV128 and UD109). Before that: 2026-12-22 (U10c as built, with UD107 and UD108). Before that: 2026-12-22 (U10c's brief, with UV127). Before that: 2026-12-22 (U10a as built). Before that: 2026-12-22 (U10a's brief, approved by the owner, with UV123–UV126, UD101–UD106 and U10c). Before that: 2026-12-22 (`main` at `f609129` merged into this branch, with U4h's records, UD81 and UD82). Before that: 2026-12-22 (U18c as built, with UV121, UV122 and UD98–UD100; #136 merged). Before that: 2026-12-22 (U18d as built; #133, #134 and #135 merged). Before that: 2026-12-22 (U18b's follow-ups: UV120, UD96 and UD97, U18d's and U18c's briefs). Before that: 2026-12-22 (U18b as built, with UV116–UV119 and UD93–UD95). Before that: 2026-12-21 (U18a as built, with UV114 and UV115). Before that: 2026-12-21 (U20 as built). Before that: 2026-12-21 (U19 as built, with UD92 and UV113). Before that: 2026-12-21 (U16 as built, with UD91). Before that: 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
+**Last reviewed:** 2026-12-23 (U26a as built, with UV139, UV140 and UD116). Before that: 2026-12-22 (after PR #137's merge: §12 brought up to date for a new session, with starting points for U26, U27, U25 and U24). Before that: 2026-12-22 (U23b as built and U27 planned, with UV136–UV138 and UD115). Before that: 2026-12-22 (U26 planned, with UV134, UV135 and UD114). Before that: 2026-12-22 (U25 planned, with UV132, UV133 and UD113). Before that: 2026-12-22 (U23 as built, with UV130, UV131, UD111 and UD112). Before that: 2026-12-22 (U11b as built). Before that: 2026-12-22 (U11a as built, with UD110). Before that: 2026-12-22 (U11's brief, with UV129). Before that: 2026-12-22 (U10b as built). Before that: 2026-12-22 (U10b's brief, with UV128 and UD109). Before that: 2026-12-22 (U10c as built, with UD107 and UD108). Before that: 2026-12-22 (U10c's brief, with UV127). Before that: 2026-12-22 (U10a as built). Before that: 2026-12-22 (U10a's brief, approved by the owner, with UV123–UV126, UD101–UD106 and U10c). Before that: 2026-12-22 (`main` at `f609129` merged into this branch, with U4h's records, UD81 and UD82). Before that: 2026-12-22 (U18c as built, with UV121, UV122 and UD98–UD100; #136 merged). Before that: 2026-12-22 (U18d as built; #133, #134 and #135 merged). Before that: 2026-12-22 (U18b's follow-ups: UV120, UD96 and UD97, U18d's and U18c's briefs). Before that: 2026-12-22 (U18b as built, with UV116–UV119 and UD93–UD95). Before that: 2026-12-21 (U18a as built, with UV114 and UV115). Before that: 2026-12-21 (U20 as built). Before that: 2026-12-21 (U19 as built, with UD92 and UV113). Before that: 2026-12-21 (U16 as built, with UD91). Before that: 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -440,6 +441,8 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV136 | **A pasted text could count as a request to search.** The library checks look for words such as "according to", "document", "pdf" or "citation" anywhere in a message, and the web checks for "on the internet" or "find … online" (`core/memory_filters.py`). With that search off, the prompt says to tell the user so, and every skill asked for is left out. Library search is off by default. 10 of 18 harmless invented texts set one off. Found by the owner with a skill and a pasted text. | U23b (done) |
 | UV137 | **So can a short message.** "Write a one-page document about bees.", "How do I make a PDF smaller?" and "Explain what a citation is." each count as a request to search the library. With library search off, a turn without a search route is then told to say that it can't search the user's documents. How often that spoils a reply isn't measured. | U27 |
 | UV138 | **`apply_mmr` can use another passage's relevance score.** After the first pick it looks up scores by the place in the shortened list (`_norm_rel(idx)`, `core/memory_retrieval_policy.py`), so a passage can get the score of one before it. Putting it right changes which passages are picked, so it needs a measurement. | Not planned yet |
+| UV139 | **More requests to remember were lost in silence** than UV134 says, with the setting on too: while the library is reprocessed, with no search model loaded, when the store write fails, for a fact like one the user deleted, and for one over 300 characters. The reply confirmed each. Fixed by U26a. *Measured 2026-12-23; the last from the code* |
+| UV140 | **The daily clean-up can delete a fact the user asked for.** `EnrichmentWorker._maybe_run_decay_sweep` lowers each memory's score and deletes it below 0.15, also with the setting off. Simulated with one sweep a day: a fact never looked up goes on day 19, and one found five times but never cited on day 4. A sweep needs Qube to run for 24 hours without a restart, so many users never get one. U26b makes it worse: a fact found more often without being cited goes sooner. Older than U26, not fixed; the owner decides. `../qube-scratch/instructions/u26/removal.py` |
 
 ---
 
@@ -563,6 +566,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD113 | 2026-12-22 | **U25 fixes UV132 and UV133 together, after Phase 5's PR and before U24.** Letting people send a skill and a document with no message, without the whole document, would give a confident summary of a small part of it. A document with no skill and no message stays blocked |
 | UD114 | 2026-12-22 | **What the user explicitly asks Qube to remember is always saved** (UV134), also with memory enrichment off; the setting still governs what Qube picks up by itself. **U26 comes before U25**, on a branch and a PR of its own: the fault is older than Phase 5 and doesn't hold up its PR. *Not chosen:* only saying that memory is off |
 | UD115 | 2026-12-22 | **Where a request to search can stand** (UV136): in a message of over 300 characters, only in its first and last sentence. Built before Phase 5's PR is merged. **Short messages (UV137) are U27, after U26,** measured first |
+| UD116 | 2026-12-23 | **How U26 is built:** in three stages, U26a, U26b and U26c. The fact is saved before the reply. When it can't be, Qube writes the reply itself, with the reason. Asking again overrides an earlier deletion. Plain chat turns use facts the user stated that score −2 or more (U26b). A changed fact ("shoe size 43", then "44") leaves both in memory: a follow-up of its own, not part of U26 |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -3990,7 +3994,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
 
   *Start from:* `core/memory_filters.py`: `search_request_text` (`:357`, U23b), `_ROUTER_RAG_SUBSTRING_TRIGGERS` (`:841`) and `query_has_lexical_library_signal` (`:906`) for the library; `_HARD_EXPLICIT_WEB_TRIGGERS` (`:1119`) and `compute_web_capability_blocked` (`:1319`) for the web; `RAG_CAPABILITY_DISABLED_SUFFIX` (`:817`), the text that tells the model it can't search. `workers/llm_worker.py:3612` decides that library search was asked for while it is off, and `core/skills/activation.py:30` (`_should_skip`) then leaves the skills out. Library search is off by default. This touches routing, so §12.9 applies: the owner decides on the measured options.
 
-**U26. "Remember that …" keeps its word** (UV134, UV135, UD114; not started; **next**). Four parts:
+**U26. "Remember that …" keeps its word** (UV134, UV135, UV139, UV140, UD114, UD116). Split into U26a (done), U26b (next) and U26c. Four parts:
   - *Always save an explicit request,* with enrichment on or off. The worker's `explicit_only` mode needs the embedder and no chat model. With the setting off, nothing else may run: no extraction, no episodes, no reflection.
   - *Never confirm a save that didn't happen:* the user is told when it fails. The reply is written before the save, so the brief must say how.
   - *Find those facts when they matter,* also on a plain chat turn. Measured first, on questions that need a saved fact and questions that don't, so that unrelated facts stay out of replies (plan S35's gate, D55, is the place to start).
@@ -4007,7 +4011,33 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - `docs/memory_manual_qa.md` calls the setting's default ON; it is off. U26 corrects it.
   - The evidence behind UV134 and UV135 can be run again, with no chat model: `../qube-scratch/instructions/tools/memory_path.py <empty folder>`, with a scratch `HOME`.
 
-**U25. A skill and an attached document** (UV132, UV133, UD113; not started; after U26 and U27, before U24). Four parts:
+  **Brief (2026-12-23)**, approved by the owner the same day (UD116). Measured on 28 invented facts and 140 questions, with the Balanced search model and no chat model (`../qube-scratch/instructions/u26/`).
+  - *Saving* needs no chat model: 28 of 28 facts saved, in about 20 ms each. It can therefore happen before the reply, and the reply can depend on it.
+  - *Finding,* when a plain chat turn also searches saved facts, by the relevance model's score. Every fact is scored directly:
+
+    | Cut-off | Asks for the fact (38) | Fact would help (20) | No fact needed, one let in (60) | About the person, nothing saved, one let in (22) |
+    |---|---|---|---|---|
+    | −6 (S35's, for recall) | 37 | 11 | 16 | 10 |
+    | −4 | 37 | 6 | 10 | 4 |
+    | **−2** | 37 | 4 | 8 | 2 |
+    | 2 | 35 | 0 | 3 | 0 |
+    | Embedding only, cosine 0.84 | 35 | 5 | 5 | 2 |
+
+    Today, 1 of the first 24 direct questions finds its fact. About half of the "no fact needed" questions share a subject with a fact on purpose.
+  - *U26a, save and confirm.* The chat worker saves the fact when it detects the request, before the prompt is built. When it can't, Qube writes the reply itself, with the reason.
+  - *U26b, find.* Plain chat turns also search the facts the user stated and keep those scoring −2 or more, three at most. Facts taken from documents stay out; recall turns keep −6. Without the relevance model, a strict embedding cut per search model: measure Fast and Power first. Acceptance on these questions, through the real search: at least 36 of 38 found, at most 8 of 60 and 2 of 22 let in. Settle UV140 before it or with it.
+  - *U26c, admit it.* One line in the prompt when a question is about the user and nothing was found. It needs U14's approval and runs on several models, each on the owner's go.
+
+  **U26a as built** (`d142611`, 2026-12-23):
+  - `core/explicit_memory.py` (new): `save_explicit_fact`, `not_saved_reply`, and `new_fact_payload`, which `EnrichmentWorker._store_facts` now uses too, so there is one row format. Rows saved on request carry `_explicit_remember`.
+  - `workers/llm_worker.py`: the save where `detect_explicit_remember` is read; `_reply_without_model` for the failure reply (shown, spoken and stored; the engine isn't called). The hand-over payload gains `explicit_remember_saved`, and `EnrichmentWorker._process_turn` then stores nothing more; it keeps the episode count and the "Memories saved" notice.
+  - Four reasons for not saving: over 300 characters, library being reprocessed, no search model, failed write. The limit is the one the memory worker already had; until now a longer request was dropped in silence.
+  - Differences from the memory worker's path, for requests only: no check against deleted memories, no check for text that reads like a model's excuse ("I don't have internet access at the cabin" is a fact), and no model judging whether two facts are the same. Only the same text replaces a row, and the new row is written first.
+  - Store writes from two threads: 60 saves, 60 rewrites and 2,000 library rows at once, no error and nothing lost.
+  - The setting's RAM note stays true: no model is loaded or asked. Help corpus 1.0.43, as the open PR #138 uses 1.0.42.
+  - Tests: `tests/test_explicit_memory_save.py`, 18 test cases, 16 of 16 deliberate mistakes caught. U14: 0 of 126 changed. The full suite: 10,512 test cases, the 4 known failures. With the real search model: 18 requests, median 12 ms, longest 15 ms.
+  - Not checked on screen (A10): one request with the setting off, one while the library is reprocessed (`docs/memory_manual_qa.md`, R3.1 to R3.3a).
+ (UV132, UV133, UD113; not started; after U26 and U27, before U24). Four parts:
   - *Send without a message:* a document and a skill are enough. Qube asks the model to apply that skill to that document.
   - *Say what is attached:* the prompt names the document the user attached and says it is the text to work on.
   - *The whole document, when the task needs it and it fits:* for a task such as a summary, in place of the best-matching passages. A question about the document keeps today's search.
@@ -4663,7 +4693,9 @@ Stop, report and wait for the owner when any of these happens:
 | U13 | Phase 4 | — | U22 | Future; Pro |
 | U22 | Phase 4; the external inference plan's C21 | A13 | U13 | Future; enforcement on Team |
 | U23, U23b | — | — | — | Done; from the owner's on-screen pass |
-| U26 | Phase 5 merged | Which facts reach plain chat turns, measured | — | Next |
+| U26a | Phase 5 merged | — | — | Done |
+| U26b | U26a; UV140 settled | Fast and Power search models, and turns without the relevance model | — | Next |
+| U26c | U26b | Replies on several models; each long run on the owner's go | — | Changes a prompt (U14) |
 | U27 | U26 (order only) | Requests found and false alarms, with search on and off | — | Touches routing (§12.9) |
 | U25 | U26, U27 (order only) | Replies on several models; each long run on the owner's go | — | `docs/conversation_file_persistence_plan.md` limits it |
 | U24 | U25 (order only) | Every reader of the cleaned text; replies with and without the breaks | — | U14 can't show it |
@@ -4691,7 +4723,7 @@ Stop, report and wait for the owner when any of these happens:
   | Known failures | `test_linux_ggml_release_verify` ×2 and `test_type_to_search` ×2; also `test_single_instance` (stale socket) while Qube is open |
   | Left out | `tests/test_system_settings_ui_smoke.py`, which often crashes the run (UV113) |
   | U14 | `.venv/bin/python -m tools.regen_prompt_goldens`: 126 cases, 0 changed. `--write` only with the owner's approval |
-  | The five help checks | In `scripts/`: `generate_help_reference.py --check`, `compose_help_corpus.py --check`, `validate_help_manifest.py`, `eval_help_golden.py`, `eval_help_production.py`. When help changes, raise `corpus_version` (1.0.41 now) |
+  | The five help checks | In `scripts/`: `generate_help_reference.py --check`, `compose_help_corpus.py --check`, `validate_help_manifest.py`, `eval_help_golden.py`, `eval_help_production.py`. When help changes, raise `corpus_version` (1.0.43 now) |
   | CI | One Windows job, about 30 minutes. A test that takes over 300 seconds ends the whole run |
   | GitHub's CLI | `gh pr edit` and plain `gh pr view N` fail here. Use `gh pr view N --json …` and `gh api -X PATCH repos/<owner>/<repo>/pulls/N -F body=@<file>` |
 
@@ -4757,17 +4789,17 @@ Before you stop, even in the middle of a stage:
 
 ### 12.13 Resume point
 
-**Now (2026-12-22, after PR #137's merge):**
+**Now (2026-12-23, after U26a):**
 
 - **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. No release since 1.4.9, so users don't have Phase 5 yet.
-- **Next: U26** ("Remember that …" keeps its word), then **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
-- **Branch:** `fix/remember-that`, from `main` at `f33c643`, for U26. Its first commit is this update of the document; it holds no code yet.
-- **The exact next step:** follow §12.1, then write U26's brief under its entry in §6, with measured options for its four parts. No code before the owner approves it.
+- **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. **Next: U26b** (find saved facts on plain chat turns), then U26c, then **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
+- **Branch:** `fix/remember-that`, from `main` at `f33c643`, for U26. No PR yet.
+- **The exact next step:** the owner's decision on UV140 (may the daily clean-up delete what the user asked for?), then U26b's measurement on the Fast and Power search models. No U26b code before its go.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
 - **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02); and one thing seen outside this plan, not looked into: the tray icon is lost after quitting from the tray with unsaved changes and then choosing to keep editing.
 - **For a new session:** the hand-over is `../qube-scratch/instructions/HANDOVER_u26.md` (scratch, outside the repo).
-- **Next free IDs:** U28, UD116, UV139, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
+- **Next free IDs:** U28, UD117, UV141, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
 
 Update this block at the end of every session (§12.12).
 
@@ -4935,6 +4967,7 @@ Update this block at the end of every session (§12.12).
 | 2026-12-22 | U25 | A skill and an attached document (UV132, UV133), from the on-screen pass; scope and order agreed (UD113) | Planned, after Phase 5's PR | – |
 | 2026-12-22 | U26 | "Remember that …" keeps its word (UV134, UV135), from the on-screen pass; scope and order agreed (UD114) | Planned, first after Phase 5's PR (#137) | – |
 | 2026-12-22 | Phase 5 | The owner finished the on-screen pass and merged PR #137; CI on `main` passed. §12 brought up to date for a new session, and starting points added to U26, U27, U25 and U24 | Merged | `f33c643` |
+| 2026-12-23 | U26a | "Remember that …" saves before it confirms (UV134, UV139, UD116). 18 test cases, 16 of 16 mistakes caught, U14 unchanged; UV140 found | Done; on-screen check to do | `d142611` |
 
 ---
 
