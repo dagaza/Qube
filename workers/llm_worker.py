@@ -55,6 +55,7 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
+from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
 from core.skills import activate_skills, build_skill_context, left_out_notice
@@ -383,6 +384,15 @@ def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = N
     tokens = prompt_tokens(snapshot.block, count_tokens)
     worker._turn_instructions_tokens_memo = (key, tokens)
     return tokens
+
+
+def _message_behind(history: list, earlier_question: str | None = None) -> str:
+    """The user's message as saved, with its line breaks (U24): this turn's, or the one that asked ``earlier_question``,
+    which a retry ("Try again.") stands for."""
+    texts = [str(m.get("content") or "") for m in reversed(history) if isinstance(m, dict) and m.get("role") == "user"]
+    if earlier_question:
+        texts = [text for text in texts[1:] if one_line(message_lines(text)) == one_line(earlier_question)]
+    return texts[0] if texts else ""
 
 
 def _turn_retrieval_cap_chars(worker: Any) -> int:
@@ -5578,7 +5588,9 @@ class LLMWorker(QThread):
                     and prompt_rewrite is not None
                     and prompt_rewrite.applied
                 ):
-                    last["content"] = prompt_rewrite.grounded
+                    last["content"] = restore_lines(
+                        prompt_rewrite.grounded, _message_behind(history, retry_question)
+                    )
                 grounded[-1] = last
             # Persist keeps raw @[tool:…] tokens for UI; strip them for the model.
             prompt_history = strip_composer_tokens_from_history(grounded)

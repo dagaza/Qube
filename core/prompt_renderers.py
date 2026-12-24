@@ -91,20 +91,10 @@ def _normalize_history(blocks: PromptBlocks) -> list[dict[str, Any]]:
     return out
 
 
-def _strip_wrapped_query(content: str) -> str:
-    c = str(content or "")
-    for tail in (_RETRIEVAL_WRAPPER_TAIL, _BACKGROUND_WRAPPER_TAIL):
-        if tail in c:
-            return c.split(tail, 1)[-1].strip()
-    if "[USER QUESTION]\n" in c:
-        return c.split("[USER QUESTION]\n", 1)[-1].strip()
-    return c
-
-
 def _last_user_raw_content(blocks: PromptBlocks) -> str:
     for m in reversed(_normalize_history(blocks)):
         if m.get("role") == "user":
-            return _strip_wrapped_query(str(m.get("content") or ""))
+            return str(m.get("content") or "")
     return ""
 
 
