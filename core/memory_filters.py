@@ -14,6 +14,8 @@ import re
 import unicodedata
 from typing import Optional
 
+from core.search_requests import asks_for_documents, asks_for_the_web, live_question_text
+
 # ============================================================
 # Assistant failure / refusal patterns.
 #
@@ -386,9 +388,12 @@ _FILE_SEARCH_INTENT_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         # Explicit "check / search my files" family.
         r"\b(?:check|search|scan|browse|read|review|find\s+(?:in|something\s+in))\s+(?:in\s+|through\s+|inside\s+)?(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|folder|folders|directory|knowledge\s*base|kb)\b",
         # "in my files / documents / notes" used as a locus.
-        r"\bin\s+(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|knowledge\s*base|kb)\b",
-        # "is there a / any mention|reference|note of X in ..."
-        r"\bis\s+there\s+(?:a|any)\s+(?:mention|reference|note|record|entry)\s+(?:of|about|for)\b",
+        # U27a: not "in the notes of a perfume" or "in the library of an old school".
+        r"\bin\s+(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|knowledge\s*base|kb)\b(?!\s+of\s+an?\b)",
+        # "is there a / any mention|note of X in ...". U27a: "reference" and "record" only with a document,
+        # not in "Is there a record for the longest hiccups?".
+        r"\bis\s+there\s+(?:a|any)\s+(?:mention|note|entry)\s+(?:of|about|for)\b",
+        r"\bis\s+there\s+(?:a|any)\s+(?:reference|record)\s+(?:of|about|for)\b.*\b(?:files?|documents?|docs?|notes?|library|pdfs?|reports?)\b",
         # "does (it|this|my file|my document|my notes) (say|mention|contain|talk about)"
         r"\bdoes\s+(?:it|this|that|my\s+(?:file|document|notes?|docs?|library))\s+(?:say|mention|contain|talk\s+about|reference)\b",
         # "according to my files / documents / notes"
@@ -842,31 +847,6 @@ STRICT_ISOLATION_RULE_PART: str = (
 
 STRICT_ISOLATION_SYSTEM_SUFFIX: str = STRICT_ISOLATION_RULE_PART + NATURAL_PROSE_PART
 
-# Document/library substring signals aligned with cognitive-router RAG lane
-# triggers (subset — avoid import cycles with ``cognitive_router``).
-_ROUTER_RAG_SUBSTRING_TRIGGERS: tuple[str, ...] = (
-    "pdf",
-    "document",
-    "documents",
-    "according to",
-    "based on my",
-    "in my files",
-    "in my library",
-    "in my notes",
-    "knowledge base",
-    "my library",
-    "my files",
-    "my documents",
-    "local file",
-    "uploaded",
-    "citation",
-    "source says",
-    "manual says",
-    "spec says",
-    "readme",
-)
-
-
 def library_lane_allowed(
     *,
     mcp_rag_enabled: bool,
@@ -875,23 +855,6 @@ def library_lane_allowed(
 ) -> bool:
     """True when the library/RAG leg may run this turn (master switch or bypass)."""
     return bool(mcp_rag_enabled or force_rag_via_trigger or scoped_library_active)
-
-
-def _router_substring_implies_library_intent(query: str, decision: dict) -> bool:
-    """Router substring RAG score > 0 with document-ish tokens in the query."""
-    from core.rag_trigger_routing import is_operational_library_prompt
-
-    lower = search_request_text(query).lower()
-    if not lower or is_operational_library_prompt(lower):
-        return False
-    source = str(decision.get("rag_score_source") or "").lower()
-    try:
-        score = float(decision.get("rag_score_final") or 0.0)
-    except (TypeError, ValueError):
-        score = 0.0
-    if source != "substring" or score <= 0.0:
-        return False
-    return any(t in lower for t in _ROUTER_RAG_SUBSTRING_TRIGGERS)
 
 
 def _router_embedding_implies_library_intent(decision: dict) -> bool:
@@ -910,13 +873,11 @@ def _router_embedding_implies_library_intent(decision: dict) -> bool:
 
 
 def query_has_lexical_library_signal(query: str) -> bool:
-    """True when the query text itself names documents/files/library (lexical only)."""
+    """True when the query text itself asks for the user's documents (lexical only; U27a: naming one isn't enough)."""
     from core.rag_trigger_routing import is_operational_library_prompt
 
-    lower = search_request_text(query).lower()
-    if not lower or is_operational_library_prompt(lower):
-        return False
-    return any(t in lower for t in _ROUTER_RAG_SUBSTRING_TRIGGERS)
+    text = search_request_text(query)
+    return not is_operational_library_prompt(text.lower()) and asks_for_documents(text)
 
 
 def query_explicitly_requests_library_search(
@@ -926,9 +887,9 @@ def query_explicitly_requests_library_search(
 ) -> bool:
     """True when the user explicitly scoped the turn to local documents/library.
 
-    Uses file-search regexes, document-ish tokens in the query text, and
-    router substring RAG confirmation — but **not** embedding scores or
-    ``recall_fusion`` routing metadata (those belong to retrieval routing only).
+    Uses the query text only: file-search regexes and :mod:`core.search_requests`.
+    ``decision`` is not read; routing scores and ``recall_fusion`` are about
+    retrieval, not about what the user asked for.
     """
     from core.rag_trigger_routing import is_operational_library_prompt
 
@@ -939,11 +900,7 @@ def query_explicitly_requests_library_search(
         return False
     if detect_file_search_intent(q):
         return True
-    if query_has_lexical_library_signal(q):
-        return True
-    if isinstance(decision, dict) and _router_substring_implies_library_intent(q, decision):
-        return True
-    return False
+    return query_has_lexical_library_signal(q)
 
 
 def query_implies_library_intent(
@@ -1122,26 +1079,6 @@ def should_downgrade_short_vague_retrieval_on_first_turn(
     return not (memory_ok or rag_ok)
 
 
-_HARD_EXPLICIT_WEB_TRIGGERS: tuple[str, ...] = (
-    "look online",
-    "search online",
-    "search the web",
-    "search on the web",
-    "search on the internet",
-    "search the internet",
-    "find on the internet",
-    "find online",
-    "google",
-    "check online",
-    "web search",
-    "on the internet",
-    "on the web",
-    "from the internet",
-    "from the web",
-    "browse the web",
-    "browse the internet",
-)
-
 # Router substring tokens that must not alone imply live-web intent (see
 # ``mcp.cognitive_router._WEB_TRIGGERS`` — duplicated here to avoid import
 # cycles with ``cognitive_router``).
@@ -1149,20 +1086,10 @@ _TEMPORAL_WEB_SUBSTRINGS: frozenset[str] = frozenset(
     {"today", "latest", "current", "right now"}
 )
 
-# Topic-agnostic: "<verb> … online", "online … <verb>", or "online for …".
-_EXPLICIT_WEB_VERB_ONLINE = re.compile(
-    r"(?:"
-    r"\b(?:search|look|find|check|get|browse|google)\b.{0,48}\bonline\b|"
-    r"\bonline\b.{0,48}\b(?:search|look|find|check|get|browse|google)\b|"
-    r"\bonline\s+for\b"
-    r")",
-    re.I,
-)
-
 # Live-world retrieval patterns (not explicit web commands).
 _LIVE_WEATHER_RE = re.compile(
     r"\b(?:"
-    r"today'?s?\s+weather|weather\s+(?:in|for|today|forecast|this)|"
+    r"today'?s?\s+weather|weather\s+(?:in|for(?!\s+an?\b)|today|tomorrow|forecast|this)|"
     r"(?:latest|current)\s+weather(?:\s+forecast)?|"
     r"what(?:'s|\s+is)\s+(?:the\s+)?weather|"
     r"how(?:'s|\s+is)\s+(?:the\s+)?weather"
@@ -1171,7 +1098,7 @@ _LIVE_WEATHER_RE = re.compile(
 )
 _LIVE_NEWS_RE = re.compile(
     r"\b(?:"
-    r"(?:recent|latest|current)\s+news|news\s+about|trending\s+on|"
+    r"(?:recent|latest|current|today'?s)\s+news|news\s+about|trending\s+on|"
     r"what(?:'s|\s+is)\s+trending"
     r")\b",
     re.I,
@@ -1179,7 +1106,7 @@ _LIVE_NEWS_RE = re.compile(
 _LIVE_DATA_TOPIC_RES: tuple[re.Pattern[str], ...] = tuple(
     re.compile(p, re.I)
     for p in (
-        r"\bwho\s+won\b",
+        r"\bwho\s+won\b(?!\s+more\b)",
         r"\blive\s+score\b",
         r"\bexchange\s+rate\b",
         r"\bair\s+quality\b",
@@ -1196,12 +1123,6 @@ _LIVE_NARRATIVE_BLOCK_RE = re.compile(
     re.I,
 )
 _ROUTER_WEB_SUBSTRING_TRIGGERS: tuple[str, ...] = (
-    "look online",
-    "search the web",
-    "find on the internet",
-    "google",
-    "check online",
-    "web search",
     "news",
     "current",
     "latest",
@@ -1214,12 +1135,7 @@ _ROUTER_WEB_SUBSTRING_TRIGGERS: tuple[str, ...] = (
 
 def detect_hard_explicit_web_request(query: str) -> bool:
     """True when the user explicitly instructed the assistant to use the internet."""
-    q = search_request_text(query).lower()
-    if not q:
-        return False
-    if any(t in q for t in _HARD_EXPLICIT_WEB_TRIGGERS):
-        return True
-    return bool(_EXPLICIT_WEB_VERB_ONLINE.search(q))
+    return asks_for_the_web(search_request_text(query))
 
 
 def _router_substring_tokens(query: str) -> list[str]:
@@ -1229,7 +1145,7 @@ def _router_substring_tokens(query: str) -> list[str]:
 
 def _router_substring_implies_live_intent(query: str, decision: dict) -> bool:
     """Router substring score > 0, excluding bare temporal-only hits."""
-    query = search_request_text(query)
+    query = live_question_text(search_request_text(query))
     lower = query.lower()
     if _LIVE_NARRATIVE_BLOCK_RE.search(lower):
         return False
@@ -1249,7 +1165,7 @@ def _router_substring_implies_live_intent(query: str, decision: dict) -> bool:
 
 
 def _implies_live_data_topic(query: str) -> bool:
-    q = search_request_text(query)
+    q = live_question_text(search_request_text(query))
     if not q:
         return False
     lower = q.lower()

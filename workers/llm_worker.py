@@ -143,6 +143,7 @@ from core.output_validation_trace import log_output_validation_trace
 from core.stream_replace_policy import resolve_stream_replacement
 from core.explicit_memory import not_saved_reply, save_explicit_fact
 from core.stated_facts import add_stated_facts, find_stated_facts
+from core.search_requests import is_about_a_text_in_the_chat
 from core.memory_filters import (
     detect_recall_intent,
     should_apply_recall_fusion,
@@ -3473,6 +3474,31 @@ class LLMWorker(QThread):
             if isinstance(decision, dict):
                 decision["short_vague_first_turn_suppressed"] = True
 
+        # U27a, U27b: a clear request for the user's documents, unless the text it means is in this chat.
+        explicit_library_request = query_explicitly_requests_library_search(clean_prompt)
+        about_a_text_in_the_chat = (
+            explicit_library_request
+            and not scoped_library_active
+            and is_about_a_text_in_the_chat(
+                self.prompt,
+                [(str(m.get("role") or ""), str(m.get("content") or "")) for m in history[:-1]],
+                follows_library_answer=str(prior_execution_route).upper() in ("RAG", "HYBRID"),
+            )
+        )
+        explicit_library_request = explicit_library_request and not about_a_text_in_the_chat
+        if (
+            explicit_library_request
+            and self.mcp_rag_enabled
+            and not explicit_remember_active
+            and not scoped_library_active
+            and not narrative_active
+            and not attachment_patch
+            and execution_route in ("NONE", "MEMORY")
+        ):
+            execution_route = {"NONE": "RAG", "MEMORY": "HYBRID"}[execution_route]
+            decision["library_request"] = True
+            logger.info("[LLM Worker] Clear request for the user's documents; routing to %s", execution_route)
+
         force_rag_via_trigger = False
         # Custom NLP triggers: upgrade retrieval without clobbering HYBRID.
         if not explicit_remember_active and not scoped_library_active and self.mcp_auto_enabled:
@@ -3632,10 +3658,6 @@ class LLMWorker(QThread):
             force_web=force_web,
             web_vetoed=web_vetoed,
             query=clean_prompt,
-            decision=decision if isinstance(decision, dict) else None,
-        )
-        explicit_library_request = query_explicitly_requests_library_search(
-            clean_prompt,
             decision=decision if isinstance(decision, dict) else None,
         )
         rag_capability_blocked = bool(
@@ -4930,9 +4952,11 @@ class LLMWorker(QThread):
         # and the cross-encoder gate kept none ("not in your documents").
         library_insufficient = bool(
             str((rag_result or {}).get("sufficiency") or "") == "insufficient" and not all_ui_sources
+            and not about_a_text_in_the_chat  # U27b: the chat has it, whatever the library lacks
         )
         memory_insufficient = bool(
             str((mem_result or {}).get("sufficiency") or "") == "insufficient" and not all_ui_sources
+            and not about_a_text_in_the_chat
         )
         if isinstance(decision, dict):
             for _key, _res in (("library_gate", rag_result), ("memory_gate", mem_result)):

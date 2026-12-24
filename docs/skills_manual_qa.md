@@ -270,6 +270,7 @@ For a fast release check:
 | Compositional ≤3 skills | ☐ | |
 | Routing unchanged (R6.x) | ☐ | |
 | Explicit remember skips skills | ☐ | |
+| A forced skill is kept with library search off: "How do I make a PDF smaller?" | ☐ | |
 | Prompt contains guidance wrapper | ☐ | |
 | `unittest` skills tests green | ☐ | |
 

@@ -34,12 +34,12 @@ def _web(text: str) -> bool:
 @pytest.mark.parametrize(
     "sentence",
     [
-        "The prizes were given out according to an agreed plan.",
-        "Every member signs a document in January.",
+        "The prizes were given out according to my notes.",
+        "What does the document say about members?",
         "Old photos are kept in the library of the school.",
         "Is there a mention of the flood? Nobody knows.",
-        "Someone found the first trophy online for a small sum.",
-        "The race was shown on the internet for the first time.",
+        "Check online who found the first trophy.",
+        "Is there anything on the internet about the race?",
         "People ask what the weather in April is like.",
         "It made the latest news in two towns.",
         "Then came news from the river.",
@@ -48,7 +48,7 @@ def _web(text: str) -> bool:
 def test_words_inside_a_pasted_text_are_no_request(sentence: str) -> None:
     text = f"{CLUB} {sentence}{CLUB}"
     assert not _library(text) and not detect_file_search_intent(text) and not _web(text)
-    assert _library(sentence) or _web(sentence)  # The same words count in a short message, as before.
+    assert _library(sentence) or _web(sentence)  # The same sentence counts in a short message.
 
 
 @pytest.mark.parametrize(
@@ -69,7 +69,7 @@ def test_a_request_before_or_after_a_pasted_text_counts(message: str, library: b
 
 def test_a_short_message_is_read_whole() -> None:
     limit = SEARCH_REQUEST_SHORT_MESSAGE_CHARS
-    start, middle, end = "The first sentence is long enough. ", "The pdf is here. ", "The last sentence is long enough."
+    start, middle, end = "The first sentence is long enough. ", "Read the pdf now. ", "The last sentence is long enough."
     fits = start + middle + "z" * (limit - len(start + middle + end) - 2) + ". " + end
     assert len(fits) == limit
     assert search_request_text(fits) == fits and _library(fits)
