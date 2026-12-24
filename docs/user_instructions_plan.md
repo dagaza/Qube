@@ -4974,7 +4974,7 @@ Before you stop, even in the middle of a stage:
 - **U25 is merged:** PR #142 (`e3bb15b`, 2026-12-24). The owner's on-screen check passed for U25.1 to U25.6; U25.7 failed.
 - **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. The owner's on-screen check passed (U25.7 to U25.9). Merged as PR #143 (`b34f7e4`, 2026-12-24), CI passed.
 - **U24 is merged:** PR #144 (`eddf3e9`, 2026-12-24), CI passed. The owner's on-screen check passed (U24.1 to U24.7).
-- **Outside this plan:** leaving Qube with unsaved changes is fixed on `fix/tray-icon-after-cancelled-quit` (`ui/open_dialogs.py`; checks Q1 to Q4 in `docs/skills_manual_qa.md`). **The exact next step:** the owner's on-screen check of it, then the release of 1.5.0, as proposed to the owner.
+- **Outside this plan:** leaving Qube with unsaved changes is fixed on `fix/tray-icon-after-cancelled-quit` (`ui/open_dialogs.py`; checks Q1 to Q4 in `docs/skills_manual_qa.md`). The owner's on-screen check passed, and the PR is open. **The exact next step:** its CI and the owner's merge, then the release of 1.5.0, as proposed to the owner.
 - **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
 - **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
