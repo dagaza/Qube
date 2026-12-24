@@ -11,6 +11,7 @@
 - **Composer:** The `@` search now shows the best-matching skills. It looked only at the first 16 matches, so a short search could miss a better one.
 
 ### Fixed
+- **App:** Choosing **Exit Qube** or **Restart Qube** and then keeping your unsaved changes now leaves Qube as it was. The tray icon and the desktop companion disappeared, and after a restart you had called off, the next exit restarted Qube. With unsaved changes in the `settings.json` editor, Qube could quit all the same and lose them.
 - **Chat:** The model now gets your messages with their line breaks and indentation. Qube put every message on one line first, so a pasted letter lost its paragraphs, code its indentation and a table its empty cells. In a chat with an attached conversation, messages still go in as one line.
 - **Chat:** Your messages now show with their line breaks and indentation, in older chats too. They were shown on one line. Copying a selection from your message keeps its line breaks.
 - **Chat:** With a document attached, "Make this shorter" or "Translate that into Spanish" now works on Qube's last reply. Qube gave the model the document again, so it often summarised or translated that instead. Name the document, as in "Make the document shorter", to work on the document itself. English requests only; others work as before.
