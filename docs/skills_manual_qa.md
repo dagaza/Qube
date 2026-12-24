@@ -142,6 +142,18 @@ A small document has up to 8,000 characters. The terminal log says what went in:
 | U25.8 | Translation | After a summary, "Translate that into Spanish" | The summary in Spanish | "Aplicar la habilidad"; the whole document |
 | U25.9 | The document again | Then "Now summarise this document in one sentence." | The document is read: `Attached document in the prompt` in the log | An answer from the chat alone |
 
+### Line breaks in messages (U24)
+
+Press Shift+Enter for a new line, or paste. The chat still shows your message on one line (UV150); judge the reply.
+
+| ID | Test | Steps | Pass criteria | Fail signals |
+|----|------|-------|---------------|--------------|
+| U24.1 | Letter | Paste a letter of three short paragraphs under "Change Monday to Friday in this letter and change nothing else. Reply with the letter only." | The reply has the same paragraphs | One block of text |
+| U24.2 | List | "Number the items on this list and keep their order.", then five items of two words, one per line, without dashes | Five numbered items, none split or joined | Two items on one line |
+| U24.3 | Follow-up | "Tell me about Python.", then "Why does it fail here?" with a few lines of indented code under it | The reply quotes or fixes the code with its indentation. The debug log shows `[Referring to Python]` above the code, on several lines | The code on one line |
+| U24.4 | Try again | After U24.1, "Try again." | A letter with its paragraphs again | One block of text |
+| U24.5 | One line | A short question | As before | — |
+
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 
 ```
