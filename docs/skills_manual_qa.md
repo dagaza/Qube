@@ -138,7 +138,9 @@ A small document has up to 8,000 characters. The terminal log says what went in:
 | U25.4 | Larger, with room | A document of about 20,000 characters, **Context limit** 16,384 or more, "Summarise this document" | The summary covers the beginning, middle and end; no notice | Only a few sections |
 | U25.5 | Larger, no room | The same with **Context limit** 4,096 | Notice "Based on part of the document" with a share | No notice |
 | U25.6 | A question | The same document, a question on one detail | A right answer from a few sources, as before; no notice | All passages listed |
-| U25.7 | Later message | After a summary, "Make that shorter" | The summary gets shorter | The document is summarised again |
+| U25.7 | Later message | After a skill on a document, "Make this shorter please." with the skill still on; then again without it | A shorter version of the reply. The log says `The message reworks the last reply` | The document is summarised again; Qube asks for a text |
+| U25.8 | Translation | After a summary, "Translate that into Spanish" | The summary in Spanish | "Aplicar la habilidad"; the whole document |
+| U25.9 | The document again | Then "Now summarise this document in one sentence." | The document is read: `Attached document in the prompt` in the log | An answer from the chat alone |
 
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 

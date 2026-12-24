@@ -207,7 +207,18 @@ def _normalize_concept_subject(subject: str) -> Optional[str]:
 _TOPIC_TRAILING_JUNK = re.compile(r"(?:[\s?!,;:<>]|(?<![A-Z])\.)+$")
 
 
+# "Apply the skill to the attached document." names no topic. The composer writes it for the user (user instructions
+# plan, U25), and as the topic it told the model that "this" in "Make this shorter" meant "Apply the skill".
+_SKILL_REQUEST = re.compile(
+    r"^(?:@\[[^\]]*\]\s*)*(?:please\s+)?(?:apply|use)\s+(?:the|this|that|these|both|my)\s+skills?"
+    r"(?=\s*(?:[.!]|$|to\b|on\b|for\b|with\b))",
+    re.I,
+)
+
+
 def _extract_topic_from_text(text: str) -> tuple[Optional[str], TopicType]:
+    if _SKILL_REQUEST.match((text or "").strip()):
+        return None, "unknown"
     topic, topic_type = _extract_topic_candidate(text)
     if topic:
         # "What is actor-network theory?>" kept "?>" in the topic (plan S6).

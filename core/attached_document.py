@@ -4,14 +4,19 @@ The file-scoped search picks about five passages by their match with the message
 in particular. So a small document goes in whole with every message, and a larger one when the message is a task on all
 of it: whole when the window has room, else as the search's best passages with others spread evenly over it, and the
 user is told. A question about a larger document keeps the search. A line in front of the sources names the document as the text to work on; without
-it, some models asked for a text they already had.
+it, some models asked for a text they already had. A message that only reworks the last reply ("Make this shorter")
+gets no document: with it in the prompt, the models summarised the document again.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Literal, Sequence
+from typing import Any, Literal, Sequence
+
+from core.composer_attachments import parse_attachments
+from core.composer_skills import strip_skill_tokens
+from core.discourse_retry import reply_failed
 
 AttachedTextMode = Literal["whole", "spread"]
 
@@ -131,6 +136,117 @@ def is_whole_document_task(message: str) -> bool:
     return instruction and bool(_POINTS_AT_IT.search(text))
 
 
+# --- Does the message only rework the last reply? ---------------------------------------------------------------------
+
+# Every word of such a message is in these lists, so any other word ("deadlines", "letter", "longer") keeps the document.
+_REWORK_WORDS = frozenset(
+    "shorten shorter short brief briefer briefly concise succinct compact tighter tighten trim condense half long wordy "
+    "simplify simpler simple simply clearer clearly plain plainer easier complicated formal informal formally casual "
+    "polite politely snappy snappier halve friendly friendlier professional reword rephrase paraphrase".split()
+)
+_LANGUAGES = frozenset(
+    "arabic bulgarian catalan chinese croatian czech danish dutch english estonian finnish french german greek hebrew "
+    "hindi hungarian indonesian irish italian japanese korean latin latvian lithuanian mandarin norwegian persian "
+    "polish portuguese romanian russian serbian slovak slovenian spanish swedish thai turkish ukrainian urdu "
+    "vietnamese welsh".split()
+)
+_UNITS = frozenset("word words sentence sentences line lines paragraph paragraphs page pages point points bullet bullets".split())
+_REPLY_WORDS = frozenset("reply answer response summary translation".split())
+_OTHER_WORDS = _REPLY_WORDS | frozenset(
+    "this that it pls that's it's your last previous version one make get have keep say dumb boil put write rewrite cut give use translate "
+    "read is was can could would will you we please now just also qube ok okay great good nice perfect thanks thank and but "
+    "then so i i'd want like need let's me for again instead too bit little lot much even far way more less very really "
+    "not still a an the of by to in into with using down up somewhat about around under at most only same other "
+    "different fewer terms language length size two three four five six seven eight ten few single".split()
+)
+_FOR_SOMEONE = re.compile(r"\bfor\s+(?:an?|my)\s+(?!" + _KIND + r"\b)[\w-]+(?=[\s.!?]*$)", re.I)
+_NO_REWORK = re.compile(
+    r"^(?:is|was)\b"  # "Is this too long?"
+    r"|\b(?:the|this|that|your|last|previous)\s+(?:last\s+)?(?:word|sentence|line|paragraph|page|point|bullet)s?\b"
+    r"|\b(?:sentence|line|paragraph|page|point)s?\s+\d"
+    # "A short summary" asks for one of the document; "a shorter summary" is about the last reply.
+    r"|\ban?\s+(?:(?:very|really)\s+)?(?:short|brief|concise|compact|succinct|simple|plain|formal|half|one)\b.*\b(?:summary|answer|version)\b",
+    re.I,
+)
+_THE_REPLY = re.compile(r"\b(?:that|reply|answer|response|summary|translation)\b", re.I)
+_SHORT_REPLY_CHARS = 200
+
+
+def _asks_for_another_form(text: str) -> bool:
+    text = _FOR_SOMEONE.sub("", text)
+    words = re.findall(r"[^\W_]+(?:['-][^\W_]+)*", text.lower())
+    if not words or _NO_REWORK.search(text):
+        return False
+    if not all(w in _REWORK_WORDS or w in _LANGUAGES or w in _UNITS or w in _OTHER_WORDS or w.isdigit() for w in words):
+        return False
+    if "translate" in words:
+        return any(w in _LANGUAGES for w in words)
+    return any(w in _REWORK_WORDS or w in _LANGUAGES or w in _UNITS for w in words)
+
+
+def reworks_last_reply(message: str, history: Sequence[Any], filename: str) -> bool:
+    """Whether the message only asks for the last reply in another form, so that the turn needs no document.
+
+    ``history`` holds the chat with this message last. A doubtful message keeps the document, as does one that names
+    it, adds to the task ("and list the dates") or asks for more than the reply has ("longer"). So does the first
+    message with this document: there "this" is the document. English only.
+    """
+    text = " ".join((message or "").replace("’", "'").split())
+    earlier = [m for m in history[:-1] if isinstance(m, dict)]
+    if not text or not earlier or str(earlier[-1].get("role") or "") != "assistant":
+        return False
+    reply = str(earlier[-1].get("content") or "").strip()
+    if not reply:
+        return False
+    attached = [
+        attachment.id
+        for m in earlier
+        if m.get("role") == "user"
+        for attachment in parse_attachments(str(m.get("content") or ""))[1]
+        if attachment.kind == "file"
+    ]
+    if not attached or attached[-1] != filename:
+        return False
+    # After a reply of a line or two, "this" and "it" may be the document: "When is it due?", "On 14 February.",
+    # "Translate this into Spanish." There only "that" and "your answer" are the reply.
+    if len(reply) < _SHORT_REPLY_CHARS and (reply_failed(reply) or not _THE_REPLY.search(text)):
+        return False
+    return _asks_for_another_form(text)
+
+
+def skills_not_yet_applied(skills: Sequence[str], history: Sequence[Any]) -> tuple[str, ...]:
+    """``skills`` without those the last reply was made with, for a message that reworks that reply.
+
+    The composer keeps the skill chips on. Applied again, a skill that says "ask for the text if there is none" made
+    the model ask for one. A skill added since goes in. ``history`` holds the chat with this message last.
+    """
+    for message in reversed(history[:-1]):
+        if isinstance(message, dict) and message.get("role") == "user":
+            applied = strip_skill_tokens(str(message.get("content") or ""))[0]
+            return tuple(skill for skill in skills if skill.strip().lower() not in applied)
+    return tuple(skills)
+
+
+_CODE = re.compile(r"(```.*?(?:```|\Z)|`[^`\n]*`)", re.S)
+_CITATION = re.compile(r"[ \t]*(?<![\w\])])\[(?:\d+|[wW])\](?!\()")
+
+
+def without_citations(history: Sequence[Any]) -> list[Any]:
+    """The chat with the source numbers taken out of its replies, but not out of code, for a turn without sources.
+
+    With "[1]" left in a reply it had to shorten, Phi-4 mini invented references and web links for the numbers.
+    """
+
+    def clean(text: str) -> str:
+        parts = _CODE.split(text)  # the odd ones are code
+        return "".join(part if i % 2 else _CITATION.sub("", part) for i, part in enumerate(parts))
+
+    return [
+        {**m, "content": clean(str(m.get("content") or ""))} if isinstance(m, dict) and m.get("role") == "assistant" else m
+        for m in history
+    ]
+
+
 # --- What goes into the prompt ----------------------------------------------------------------------------------------
 
 
@@ -220,6 +336,9 @@ __all__ = [
     "AttachedText",
     "attached_document_line",
     "is_whole_document_task",
+    "reworks_last_reply",
+    "skills_not_yet_applied",
     "sources_from_chunks",
     "spread_evenly",
+    "without_citations",
 ]
