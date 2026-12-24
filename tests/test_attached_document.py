@@ -18,6 +18,7 @@ import workers.llm_worker as llm_worker  # noqa: E402
 from core.attached_document import (  # noqa: E402
     attached_document_line,
     is_whole_document_task,
+    reworks_last_reply,
     sources_from_chunks,
     spread_evenly,
 )
@@ -167,7 +168,7 @@ def test_earlier_messages_keep_their_half_of_the_room(turn) -> None:
 
 
 def test_after_a_reply_this_may_mean_the_reply(turn) -> None:
-    reply = turn("Make it shorter.", history=(("user", TASK), ("assistant", "It is about the rent.")))
+    reply = turn("Turn this into a checklist.", history=(("user", TASK), ("assistant", "It is about the rent.")))
     assert LATER_LINE in reply.prompt and FIRST_LINE not in reply.prompt and "to this chat." in reply.prompt
 
 
@@ -175,9 +176,35 @@ def test_after_a_reply_this_may_mean_the_reply(turn) -> None:
 def test_the_request_the_composer_writes_is_not_the_subject(turn, request_text) -> None:
     """As the chat's subject, it told the model that "this" meant "Apply the skill"."""
     talk = (("user", f"@[skill:compare] @[file:small.md] {request_text}"), ("assistant", "It is about the rent."))
-    reply = turn("Make this shorter please.", history=talk)
+    reply = turn("Turn this into a checklist.", history=talk)
     assert LATER_LINE in reply.prompt
     assert "onversation subject" not in reply.prompt and "onversation topic" not in reply.prompt
+
+
+SUMMARY = "Summary-1. The rent is due on the first day of the month. " * 5
+
+
+@pytest.mark.parametrize("document", ["small.md", "large.md"])
+@pytest.mark.parametrize("text", ["Make this shorter please.", "Translate that into Spanish."])
+def test_reworking_the_last_reply_needs_no_document(turn, document, text) -> None:
+    """U25.7: with the document in the prompt, the models summarised it again."""
+    talk = (("user", f"@[skill:compare] @[file:{document}] {APPLY_SKILL_TO_DOCUMENT}"), ("assistant", SUMMARY))
+    nothing_else = patch.object(turn.worker, "_memory_search_hybrid", side_effect=AssertionError)
+    with nothing_else, patch.object(turn.worker, "_rag_search_hybrid", side_effect=AssertionError), \
+            patch.object(llm_worker, "run_web_retrieval", side_effect=AssertionError):
+        reply = turn(text, document, history=talk)
+    assert reply.passages == [] and "The user attached" not in reply.prompt and "could not be read" not in reply.prompt
+    assert "Summary-1" in reply.prompt and text in reply.prompt and "Apply the skill (" not in reply.prompt
+    assert reply.sources == [] and reply.notices == []
+
+
+@pytest.mark.parametrize(("text", "talk"), [
+    ("Now summarise this for me.", (("user", f"@[file:small.md] {TASK}"), ("assistant", SUMMARY))),
+    ("Make this shorter please.", ()),
+    ("Make this shorter please.", (("user", "Hello"), ("assistant", SUMMARY))),  # attached to this message only
+])
+def test_the_document_stays_when_it_may_be_meant(turn, text, talk) -> None:
+    assert turn(text, history=talk).passages == list(range(8))
 
 
 @pytest.mark.parametrize(("text", "topic"), [
@@ -294,6 +321,46 @@ def test_tasks_on_the_whole_document(text) -> None:
 ])
 def test_questions_and_tasks_on_a_part(text) -> None:
     assert not is_whole_document_task(text)
+
+
+def _chat(message: str, reply: str = SUMMARY, file: str = "a.md") -> list[dict]:
+    return [{"role": "user", "content": f"@[skill:compare] @[file:{file}] {TASK}"}, {"role": "assistant", "content": reply},
+            {"role": "user", "content": message}]
+
+
+@pytest.mark.parametrize("text", [
+    "Make this shorter please.", "Make that shorter", "Can you make it a bit shorter?", "Even shorter.", "Shorten this",
+    "Translate that into Spanish.", "Please translate it into German", "Now in French", "In Spanish please",
+    "Shorten it to 100 words", "Cut that down to two sentences", "Condense this into three bullet points",
+    "Rephrase that", "Say that in simpler terms", "That’s too long", "Make this more formal", "Simplify the summary",
+    "Can you shorten the summary to one paragraph?", "Thanks! Now make it shorter", "Make this shorter for my boss",
+    "Your answer is too long, shorten it", "A shorter version please", "Make this half the length",
+])
+def test_messages_that_only_rework_the_last_reply(text) -> None:
+    assert reworks_last_reply(text, _chat(text), "a.md")
+
+
+@pytest.mark.parametrize("text", [
+    "", "Now summarise this for me.", "Summarise it in two sentences", "Make the document shorter",
+    "Make this letter shorter", "Translate the document into Spanish", "Translate this", "Make this longer",
+    "Make this shorter and add the deadlines", "Shorten the second section", "Rewrite the first line",
+    "Shorten the last sentence", "Translate page 2 into French", "Turn this into a checklist", "Is this too long?",
+    "What does this say?", "When is it due?", "In March", "Write a short summary", "Give me a brief summary in French",
+    "A one-page summary please", "Make this shorter for my letter", "Explain it in Spanish", "Thanks!", "Repeat that",
+])
+def test_other_messages_keep_the_document(text) -> None:
+    assert not reworks_last_reply(text, _chat(text), "a.md")
+
+
+@pytest.mark.parametrize(("text", "chat", "expected"), [
+    ("Make this shorter", _chat("", file="b.md"), False),  # another document since
+    ("Translate this into Spanish", _chat("", "On 14 February."), False),  # the document, more likely
+    ("Translate that into Spanish", _chat("", "On 14 February."), True),
+    ("Make that shorter", _chat("", "I can't access the document."), False),
+    ("Make this shorter", _chat("", ""), False), ("Make this shorter", _chat("")[2:], False), ("Make this shorter", [], False),
+])
+def test_the_chat_decides_what_this_can_mean(text, chat, expected) -> None:
+    assert reworks_last_reply(text, chat, "a.md") is expected
 
 
 # --- A skill and a document without a message -------------------------------------------------------------------------

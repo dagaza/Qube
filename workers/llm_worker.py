@@ -299,6 +299,7 @@ from core.attached_document import (
     AttachedText,
     attached_document_line,
     is_whole_document_task,
+    reworks_last_reply,
     sources_from_chunks,
     spread_evenly,
 )
@@ -3255,6 +3256,11 @@ class LLMWorker(QThread):
             if attachment_patch.get("attachment_file"):
                 attachment_file_active = True
                 self._turn_source_filter = attachment_patch.get("source_filter")
+                # U25b: "Make this shorter" works on the last reply. The turn stays scoped to the document, so Qube
+                # doesn't pick another search by itself, but gets none of its text.
+                if reworks_last_reply(self.prompt, history, str(self._turn_source_filter or "")):
+                    attachment_patch = {**attachment_patch, "route": "none", "strategy": "attachment_file_last_reply"}
+                    logger.info("[LLM Worker] The message reworks the last reply; the attached document stays out")
             if attachment_patch.get("attachment_conversation"):
                 attachment_conversation_active = True
                 ref_sid = attachment_patch.get("referenced_session_id")
