@@ -35,6 +35,7 @@ from PyQt6.QtGui import (
 )
 import qtawesome as qta
 from core.paths import install_root, resource_path
+from ui.open_dialogs import close_open_dialogs
 from ui.app_icon import apply_window_branding, finalize_window_branding
 from ui.views.conversations_view import ConversationsView
 from ui.views.settings_view import SettingsView
@@ -4591,7 +4592,9 @@ class MainWindow(QMainWindow):
         return tc is not None and tc.available
 
     def _request_app_exit(self) -> None:
-        """Force a real app exit instead of hide-to-tray."""
+        """Force a real app exit instead of hide-to-tray. Nothing happens when the user keeps unsaved changes."""
+        if not close_open_dialogs():
+            return
         self._force_app_exit = True
         if self._companion_controller is not None:
             self._companion_controller.shutdown()
@@ -4884,8 +4887,12 @@ class MainWindow(QMainWindow):
         )
 
     def request_application_restart(self) -> None:
+        """Quit and start again. Nothing happens when the user keeps unsaved changes."""
+        if not close_open_dialogs():
+            return
         self._force_app_exit = True
         if not relaunch_and_quit():
+            self._force_app_exit = False
             PrestigeDialog(
                 self,
                 "Restart failed",

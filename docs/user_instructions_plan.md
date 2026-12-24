@@ -4225,7 +4225,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - **Possibly worse:** counting the rows of a table, 9 → 6 of 12. Sorting a list was worse in the first set (5 → 2 of 6), not in the second (6 → 7 of 12).
   - **Limits:** short English messages, strict requests, small models. Longer pastes, rewritten follow-ups and earlier messages weren't measured with a model.
   - **Also seen:** the check for broken replies hid two replies in each version of the first set (`unfinished_numbering`, `repeated_punctuation`), perhaps wrongly. Not looked into.
-  - Tests: `tests/test_message_lines.py`, 55 test cases; 19 of 19 deliberate mistakes caught, two of them after a test case was added for each. The bubble: `tests/test_user_bubble_lines.py`, 7 test cases; 2 of 2 mistakes caught. U14: unchanged. The full suite: 24,931 tests by the JUnit count, 11,141 test cases, the 4 known failures. `test_stale_socket_without_ack_allows_listen` fails too when an earlier run of Qube has left its socket file in the temporary folder, so the suite ran with a folder of its own. Not checked on screen: `docs/skills_manual_qa.md`, U24.1 to U24.7.
+  - Tests: `tests/test_message_lines.py`, 55 test cases; 19 of 19 deliberate mistakes caught, two of them after a test case was added for each. The bubble: `tests/test_user_bubble_lines.py`, 7 test cases; 2 of 2 mistakes caught. U14: unchanged. The full suite: 24,931 tests by the JUnit count, 11,141 test cases, the 4 known failures. `test_stale_socket_without_ack_allows_listen` fails too when an earlier run of Qube has left its socket file in the temporary folder, so the suite ran with a folder of its own. The owner's on-screen check passed (`docs/skills_manual_qa.md`, U24.1 to U24.7).
   - Runs: `../qube-scratch/instructions/u24/`.
 
 **U12. Forced skills on deep research** (optional, UQ11). *Proposed at the kick-off review (item 3):* a notice that skills don't apply to `@research`. Brief if the owner chooses it, after S68's merge (#134).
@@ -4973,13 +4973,14 @@ Before you stop, even in the middle of a stage:
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. After U26: **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
 - **U25 is merged:** PR #142 (`e3bb15b`, 2026-12-24). The owner's on-screen check passed for U25.1 to U25.6; U25.7 failed.
 - **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. The owner's on-screen check passed (U25.7 to U25.9). Merged as PR #143 (`b34f7e4`, 2026-12-24), CI passed.
-- **U24 is built** on `feat/message-line-breaks`, pushed, no PR. **The exact next step:** the owner's on-screen check (`docs/skills_manual_qa.md`, U24.1 to U24.7); the PR when they ask.
+- **U24 is merged:** PR #144 (`eddf3e9`, 2026-12-24), CI passed. The owner's on-screen check passed (U24.1 to U24.7).
+- **Outside this plan:** leaving Qube with unsaved changes is fixed on `fix/tray-icon-after-cancelled-quit` (`ui/open_dialogs.py`; checks Q1 to Q4 in `docs/skills_manual_qa.md`). The owner's on-screen check passed, and the PR is open. **The exact next step:** its CI and the owner's merge, then the release of 1.5.0, as proposed to the owner.
 - **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
 - **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
-- **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02); and one thing seen outside this plan, not looked into: the tray icon is lost after quitting from the tray with unsaved changes and then choosing to keep editing.
+- **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; and removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02).
 - **For a new session:** the hand-over is `../qube-scratch/instructions/HANDOVER_u26.md` (scratch, outside the repo).
 - **Next free IDs:** U28, UD125, UV151, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
 
@@ -5156,7 +5157,7 @@ Update this block at the end of every session (§12.12).
 | 2026-12-24 | U27b | With library search on, a clear request searches the library (UV143, UD120); a question about a text in the chat doesn't. Right document 7 → 33 of 40 on Balanced. UV145 found | Done; on-screen check to do | `00dad35` |
 | 2026-12-24 | U25 | A small attached document goes in whole, a larger one for a task on all of it; a skill and a document need no message (UD121, UD122). Key facts, small documents: 14 → 37 of 44. UV146 found | Done; on-screen check to do | `2993910` |
 | 2026-12-24 | U25b | "Make this shorter" and "Translate that into Spanish" work on the last reply, not on the attached document (UV146, UV147, UD123). Replies that went back to the document: 14 → 0 of 36. UV148 found | Done; checked on screen | `59f640c`, `e412d76` |
-| 2026-12-24 | U24 | The model gets messages with their line breaks (UV131, UD124). Right replies to pasted text: 69 → 115 of 186. UV149 and UV150 found | Done; on-screen check to do | `4bb261d`, `026a66e` |
+| 2026-12-24 | U24 | The model gets messages with their line breaks (UV131, UD124). Right replies to pasted text: 69 → 115 of 186. UV149 and UV150 found | Done; checked on screen | `4bb261d`, `026a66e` |
 
 ---
 
