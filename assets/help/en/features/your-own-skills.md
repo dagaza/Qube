@@ -31,7 +31,7 @@ custom skills, write a skill, create a skill, my skills, user skills, personal s
 ## How to…
 
 1. **Write a skill** — Click **New**. Give it a **Name**, and a **Description** if you like: it appears beside the name in the **@** list and is searched there too. Under **What Qube should do**, write the approach, for example: "Turn my notes into a weekly report. Start with the result, then the risks, then the plan for next week." Then click **Save**.
-2. **Use it** — Type **@** in your message, choose **Skills**, then pick it; or type **@** and part of its name. It stays in the message box after you send, so your next messages use it too, until you remove its chip or open another chat.
+2. **Use it** — Type **@** in your message, choose **Skills**, then pick it; or type **@** and part of its name. It stays in the message box after you send, so your next messages use it too, until you remove its chip or open another chat. With a document attached, you can send a skill without a message: Qube applies it to the document.
 3. **Change it** — Choose it in **Your skills…**, edit it and click **Save**. Qube uses the new text from your next message. After a rename, messages and chips that already have the skill still find it.
 4. **Delete it** — Choose it and click **Delete**. It can't be recovered. In earlier messages its chip then says **Deleted skill**.
 

@@ -408,6 +408,10 @@ class RoutingDebugEnvFlagsTests(unittest.TestCase):
 
 
 class RoutingDebugSinkTests(unittest.TestCase):
+    def setUp(self) -> None:
+        # Importing main attaches the app's own sink, and attaching again keeps the first one.
+        detach_routing_debug_file_sink_for_tests()
+
     def tearDown(self) -> None:
         detach_routing_debug_file_sink_for_tests()
         lg = logging.getLogger(ROUTING_DEBUG_LOGGER_NAME)

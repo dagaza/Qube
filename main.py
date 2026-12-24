@@ -70,6 +70,7 @@ from core.notification_types import (
     format_retry_in_progress_event,
     ingestion_complete_event,
     output_truncated_max_tokens_event,
+    document_partial_event,
     skill_dropped_event,
     stt_failed_event,
     turn_complete_event,
@@ -854,6 +855,14 @@ class Qube:
                     session_id=sid,
                     skills=list((payload or {}).get("skills") or []),
                     limit=int((payload or {}).get("limit") or 3),
+                )
+            )
+        elif kind == "document_partial":
+            self.window.emit_notification(
+                document_partial_event(
+                    session_id=sid,
+                    name=str((payload or {}).get("name") or ""),
+                    share=float((payload or {}).get("share") or 0.0),
                 )
             )
 

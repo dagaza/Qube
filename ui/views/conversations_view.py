@@ -4765,6 +4765,7 @@ class ConversationsView(QWidget):
             record_recent_attachment(att)
         for skill in self._composer_draft.skills:
             record_recent_skill(skill)
+        self._composer_draft.fill_skill_request()
         raw = serialize_draft(self._composer_draft)
         clean, attachments, enforced_skills = parse_composer_input(raw)
         routing = resolve_attachment_routing(attachments)

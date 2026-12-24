@@ -126,6 +126,20 @@ A skill asked for with `@` goes into the `[REQUESTED APPROACH]` block of the las
 | U3.9 | Four at once | Pick four skills | The first three apply; the notice names the fourth | Silence |
 | U3.10 | Pasted text only | Pick the skill and paste a long text that contains "Also note that …", "according to" and "on the internet" in the middle, with nothing else, and library and web search off | The reply follows the skill | "I've noted that …"; a notice about remembering, or that library or web search is off |
 
+### A skill and an attached document (U25 of the user instructions plan)
+
+A small document has up to 8,000 characters. The terminal log says what went in: `Attached document in the prompt: whole` or `spread`.
+
+| ID | Test | Steps | Pass criteria | Fail signals |
+|----|------|-------|---------------|--------------|
+| U25.1 | No message | Attach a small document, pick a skill, send | "Apply the skill to the attached document." appears as your message; the reply follows the skill | Send blocked; "Please paste the text" |
+| U25.2 | Document alone | Attach a document, no skill, no message, send | Qube asks for a message | It is sent |
+| U25.3 | Small document | Ask "Summarise this", then a question on its last section | Both are right; **Sources** lists all passages in order | Parts missing |
+| U25.4 | Larger, with room | A document of about 20,000 characters, **Context limit** 16,384 or more, "Summarise this document" | The summary covers the beginning, middle and end; no notice | Only a few sections |
+| U25.5 | Larger, no room | The same with **Context limit** 4,096 | Notice "Based on part of the document" with a share | No notice |
+| U25.6 | A question | The same document, a question on one detail | A right answer from a few sources, as before; no notice | All passages listed |
+| U25.7 | Later message | After a summary, "Make that shorter" | The summary gets shorter | The document is summarised again |
+
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 
 ```

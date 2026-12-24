@@ -6,9 +6,12 @@
 
 ### Changed
 - **Chat:** A skill you add with @ now stays in the message box after you send, so your follow-up questions use it too. Remove it with its close button; opening another chat clears it.
+- **Chat:** Qube now reads a small attached document whole, up to about 8,000 characters, with every message, as long as the context window has room. It used to look up about five passages that matched your message, so "Summarise this" was answered from part of the text. For a task on a larger document, such as a summary or a translation, the whole text also goes in when there is room. When there isn't, Qube uses passages from all over the document and tells you what share of it the reply is based on. Replies about an attached document can take longer to start. Questions about a larger document are looked up as before.
+- **Composer:** You can send an attached document with a skill without writing a message. Qube asks the model to apply the skill to the document.
 - **Composer:** The `@` search now shows the best-matching skills. It looked only at the first 16 matches, so a short search could miss a better one.
 
 ### Fixed
+- **Chat:** Qube now tells the model which document you attached. Some models answered "Please paste the text" with the document already in front of them.
 - **Memory:** "Remember that …" now saves the fact whether or not **Enable Memory Enrichment & Reflection** is on. It was off by default, and Qube still answered that it had made a note. The fact is now saved before the reply, and when it can't be saved, Qube says so and why. Asking for a memory you once deleted brings it back.
 - **Memory:** Qube now uses the facts you asked it to remember in ordinary chat, when they bear on your question. After "Remember that my dentist is on Mill Street", asking "Where is my dentist?" often got a guess, since Qube looked at those facts only for questions such as "What do you remember about …?".
 - **Memory:** Asked in a new chat for something about you that it was never told, such as "When is my wedding anniversary?", Qube now tells the model to say it isn't saved instead of guessing. Some smaller models made up an answer. It can still happen, and more so later in a chat, where nothing changes.
