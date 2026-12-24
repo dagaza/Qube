@@ -462,6 +462,24 @@ def skill_dropped_event(
     )
 
 
+def document_partial_event(*, session_id: str, name: str, share: float) -> NotificationEvent:
+    """The attached document didn't fit whole, so the reply is based on passages from all over it (U25)."""
+    percent = min(99, max(1, round(100 * float(share))))
+    return NotificationEvent(
+        title="Based on part of the document",
+        body=(
+            f"“{' '.join(str(name).split())}” doesn't fit in this model's context window. "
+            f"This reply is based on passages from all over it, about {percent}% of its text."
+        ),
+        severity=NotificationSeverity.WARNING,
+        category="turn",
+        auto_dismiss_ms=10_000,
+        dedupe_key=f"document_partial:{session_id}",
+        rate_limit_key="document_partial",
+        rate_limit_sec=5.0,
+    )
+
+
 def format_retry_in_progress_event(
     *,
     session_id: str,

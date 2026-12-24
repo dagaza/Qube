@@ -10,7 +10,7 @@ import uuid
 import os
 import queue
 import threading
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlparse
 
 from core.app_settings import (
@@ -277,6 +277,7 @@ from core.app_settings import (
     get_knowledge_answer_type_shadow_enabled,
 )
 from core.query_slots_llm import run_shadow_slot_extraction
+from core.reindex_state import is_reindex_in_progress
 from core.answer_type_llm import run_shadow_answer_type
 from core.dual_query_retrieval import merge_memory_search_results, merge_rag_search_results
 from core.sidecar_query_rewrite import propose_query_expansion
@@ -294,6 +295,13 @@ from core.rag_trigger_routing import (
     matches_custom_rag_trigger,
 )
 from core.assistant_activity import HELP_SEARCH_STATUS, LIBRARY_SEARCH_STATUS
+from core.attached_document import (
+    AttachedText,
+    attached_document_line,
+    is_whole_document_task,
+    sources_from_chunks,
+    spread_evenly,
+)
 from core.composer_attachments import (
     attachment_summary,
     build_referenced_conversation_context,
@@ -372,6 +380,12 @@ def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = N
     tokens = prompt_tokens(snapshot.block, count_tokens)
     worker._turn_instructions_tokens_memo = (key, tokens)
     return tokens
+
+
+def _turn_retrieval_cap_chars(worker: Any) -> int:
+    """Most characters of sources on this turn: the usual limit, or what the attached document's text needs (U25)."""
+    attached = getattr(worker, "_turn_attached_text", None)
+    return max(worker.MAX_TOTAL_RETRIEVAL_CHARS, attached.needs_chars if attached is not None else 0)
 
 
 def _announce_skills_left_out(worker: Any, skill_result: Any, skill_settings: Any) -> None:
@@ -539,7 +553,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -1272,6 +1286,83 @@ class LLMWorker(QThread):
             return None
         return value if value > 0 else None
 
+    def _attached_document_text(
+        self, history: list, other_sources: list, search: Callable[[], dict]
+    ) -> AttachedText | None:
+        """U25: the attached document's own text for this turn, or None to search it for passages as before.
+
+        A small document goes in whole with every message; a larger one for a task on all of it, whole when the window
+        has room, else as the best passages of ``search`` with others spread over it. The room is what this turn's history and retrieval budgets give
+        sources of that size, so earlier messages keep at least half of it.
+        """
+        name = str(getattr(self, "_turn_source_filter", None) or "")
+        if not name or self._active_context_window() is None or is_reindex_in_progress():
+            return None
+        try:
+            sources = sources_from_chunks(name, self.store.document_chunks(name))
+        except Exception:
+            logger.warning("[LLM Worker] Could not read the attached document's passages", exc_info=True)
+            return None
+        if not sources:
+            return None
+
+        def block(chosen: list[dict]) -> str:
+            rows = [{**row, "id": i} for i, row in enumerate([*other_sources, *chosen], start=1)]
+            return self._format_sources_for_llm_prompt(rows, char_budget=0)
+
+        text = block(sources)
+        task = is_whole_document_task(self.prompt)
+        if len(text) > self.MAX_TOTAL_RETRIEVAL_CHARS and not task:
+            return None
+
+        first = not any(isinstance(m, dict) and m.get("role") == "assistant" for m in history or [])
+        count_tokens = _turn_token_counter(self)
+        count = count_tokens or estimate_tokens
+
+        def attach(chosen: list[dict], *, whole: bool, share: float) -> tuple[AttachedText, str]:
+            line = attached_document_line(name, whole=whole, first_message=first)
+            body = f"{line}\n\n{block(chosen)}"
+            return AttachedText(name, tuple(chosen), "whole" if whole else "spread", share, first, len(body)), body
+
+        def room_for(attached: AttachedText, body: str) -> int:
+            """Characters of a text like ``body`` this turn can hold; 0 when there is no room to speak of."""
+            self._turn_attached_text = attached  # the budgets read its size
+            try:
+                kept = self._fit_history_for_turn(history, has_retrieval=True, count_tokens=count_tokens).messages
+                budget = self._retrieval_budget_for_turn(kept, count_tokens=count_tokens)
+            finally:
+                self._turn_attached_text = None
+            if budget.tokens is None:
+                return 0
+            return min(budget.chars, int(len(body) * budget.tokens / max(1, count(body))))
+
+        whole, body = attach(sources, whole=True, share=1.0)
+        room = room_for(whole, body)
+        if room >= len(body):
+            return whole
+        if not task:
+            return None
+
+        # The passages that match the message, and others spread over the document: the line in front and the turn's other sources take room too.
+        others = len(block([]))
+        beside = len(body) - len(text) + others
+        costs = [len(block([row])) - others + 2 for row in sources]
+        lengths = [len(row["content"]) for row in sources]
+        positions = {row["chunk_id"]: i for i, row in enumerate(sources)}
+        found = [row.get("chunk_id") for row in search().get("sources") or []]
+        best = [positions[number] for number in found if number in positions]
+        for _attempt in range(8):
+            chosen = spread_evenly(costs, room - beside, best)
+            if len(chosen) < 2:
+                return None  # next to nothing fits: the search's best passages are worth more
+            share = sum(lengths[i] for i in chosen) / max(1, sum(lengths))
+            part, body = attach([sources[i] for i in chosen], whole=False, share=share)
+            fits = room_for(part, body)
+            if fits >= len(body):
+                return part
+            room = min(fits, int(room * 0.9))
+        return None
+
     def _fit_history_for_turn(
         self,
         history: list,
@@ -1297,7 +1388,7 @@ class LLMWorker(QThread):
                 skills_chars=skills_chars,
                 max_output_tokens=max_output,
                 reserve_retrieval=has_retrieval,
-                cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
+                cap_chars=_turn_retrieval_cap_chars(self),
                 instructions_tokens=instructions_tokens,
                 skills_tokens=_turn_own_skills_tokens(self, count_tokens),
             ),
@@ -1339,11 +1430,23 @@ class LLMWorker(QThread):
             extra_context_chars=extra_context_chars,
             skills_chars=skills_chars,
             max_output_tokens=max_output,
-            cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
+            cap_chars=_turn_retrieval_cap_chars(self),
             count_tokens=count_tokens,
             instructions_tokens=instructions_tokens,
             skills_tokens=_turn_own_skills_tokens(self, count_tokens),
         )
+
+    def _introduce_attached_document(self, body: str) -> str:
+        """U25: put the line that names the attached document in front of its text, and tell the user when it's a part."""
+        attached = self._turn_attached_text
+        # The budget was measured for this text; should it have been cut all the same, never call it whole.
+        whole = attached.mode == "whole" and attached.sources[-1]["content"] in body
+        if not whole:
+            self.turn_notice.emit(
+                self.session_id or "",
+                {"kind": "document_partial", "name": attached.filename, "share": attached.share},
+            )
+        return f"{attached_document_line(attached.filename, whole=whole, first_message=attached.first_message)}\n\n{body}"
 
     def _fit_turn_skills_to_window(
         self,
@@ -2018,6 +2121,7 @@ class LLMWorker(QThread):
         self._turn_own_skills: tuple[UserSkill, ...] = ()
         self._turn_own_skills_left_out: tuple[str, ...] = ()
         self._turn_own_skills_tokens_memo = None
+        self._turn_attached_text: AttachedText | None = None  # U25: the attached document's own text
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
         # How the engine's stream ended ("stop": the model ended the reply itself).
@@ -3973,14 +4077,30 @@ class LLMWorker(QThread):
         ):
             self.context_retrieved.emit(True)
             rag_q = decision.get("rag_query") or retrieval_query
-            rag_result = self._rag_search_hybrid(
-                rag_q,
-                query_vector,
-                query_expansion,
-                source_filter=getattr(self, "_turn_source_filter", None),
-                shadow_path=shadow_lm.PATH_LIBRARY_CHAT,
-                relevance_gate=True,  # S35 (D55); a file-scoped search keeps the floors
-            )
+
+            def search_library() -> dict:
+                return self._rag_search_hybrid(
+                    rag_q,
+                    query_vector,
+                    query_expansion,
+                    source_filter=getattr(self, "_turn_source_filter", None),
+                    shadow_path=shadow_lm.PATH_LIBRARY_CHAT,
+                    relevance_gate=True,  # S35 (D55); a file-scoped search keeps the floors
+                )
+
+            # U25: a small attached document, or one the message is a task on, goes in as text, not as search hits.
+            if attachment_file_active:
+                self._turn_attached_text = self._attached_document_text(history, all_ui_sources, search_library)
+            if self._turn_attached_text is not None:
+                rag_result = {"llm_context": "", "sources": [dict(s) for s in self._turn_attached_text.sources]}
+                logger.info(
+                    "[LLM Worker] Attached document in the prompt: %s, %d passages, %.0f%% of its text",
+                    self._turn_attached_text.mode,
+                    len(self._turn_attached_text.sources),
+                    100 * self._turn_attached_text.share,
+                )
+            else:
+                rag_result = search_library()
             # 🔑 Use += to ensure we don't accidentally wipe out other tool data
             tool_context += rag_result.get("llm_context", "")
             rag_sources = rag_result.get("sources", []) or []
@@ -5396,6 +5516,8 @@ class LLMWorker(QThread):
                     all_ui_sources,
                 ),
             )
+        if self._turn_attached_text is not None and retrieval_prompt_body:
+            retrieval_prompt_body = self._introduce_attached_document(retrieval_prompt_body)
         if attachment_ctx:
             if retrieval_prompt_body:
                 retrieval_prompt_body = (

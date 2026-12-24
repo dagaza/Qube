@@ -22,6 +22,8 @@ from core.skills.user_skill import is_user_skill_id
 DELETED_SKILL_LABEL = "Deleted skill"
 ROUTING_REJECT_ONE_SOURCE = "one_source_limit"
 COMPOSER_ONE_SOURCE_DISMISS_MS = 5000
+APPLY_SKILL_TO_DOCUMENT = "Apply the skill to the attached document."
+APPLY_SKILLS_TO_DOCUMENT = "Apply the skills to the attached document."
 
 
 @dataclass
@@ -36,8 +38,11 @@ class ComposerDraft:
         return not (self.body or "").strip() and not self.routing and not self.skills
 
     def routing_requires_body(self) -> bool:
-        """True when tool/file chips are present but the composer body is empty."""
-        if (self.body or "").strip():
+        """True when tool/file chips are present but the composer body is empty.
+
+        A document with a skill needs no message: ``fill_skill_request`` asks for the skill to be applied (U25).
+        """
+        if (self.body or "").strip() or self._skill_works_on_file():
             return False
         for att in self.routing:
             if att.kind == "tool":
@@ -46,6 +51,14 @@ class ComposerDraft:
                 if is_diagnostics_tool_id(att.id):
                     return False
         return any(att.kind in ("tool", "file") for att in self.routing)
+
+    def _skill_works_on_file(self) -> bool:
+        return bool(self.skills) and any(att.kind == "file" for att in self.routing)
+
+    def fill_skill_request(self) -> None:
+        """Without a message, ask for the skills to be applied to the attached document, in words the user sees."""
+        if not (self.body or "").strip() and self._skill_works_on_file():
+            self.body = APPLY_SKILL_TO_DOCUMENT if len(self.skills) == 1 else APPLY_SKILLS_TO_DOCUMENT
 
     def clone(self) -> ComposerDraft:
         return ComposerDraft(
