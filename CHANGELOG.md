@@ -11,6 +11,7 @@
 - **Composer:** The `@` search now shows the best-matching skills. It looked only at the first 16 matches, so a short search could miss a better one.
 
 ### Fixed
+- **Chat:** With a document attached, "Make this shorter" or "Translate that into Spanish" now works on Qube's last reply. Qube gave the model the document again, so it often summarised or translated that instead. Name the document, as in "Make the document shorter", to work on the document itself. English requests only; others work as before.
 - **Chat:** Qube now tells the model which document you attached. Some models answered "Please paste the text" with the document already in front of them.
 - **Memory:** "Remember that …" now saves the fact whether or not **Enable Memory Enrichment & Reflection** is on. It was off by default, and Qube still answered that it had made a note. The fact is now saved before the reply, and when it can't be saved, Qube says so and why. Asking for a memory you once deleted brings it back.
 - **Memory:** Qube now uses the facts you asked it to remember in ordinary chat, when they bear on your question. After "Remember that my dentist is on Mill Street", asking "Where is my dentist?" often got a guess, since Qube looked at those facts only for questions such as "What do you remember about …?".

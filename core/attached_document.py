@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Literal, Sequence
 
 from core.composer_attachments import parse_attachments
+from core.composer_skills import strip_skill_tokens
 from core.discourse_retry import reply_failed
 
 AttachedTextMode = Literal["whole", "spread"]
@@ -213,6 +214,39 @@ def reworks_last_reply(message: str, history: Sequence[Any], filename: str) -> b
     return _asks_for_another_form(text)
 
 
+def skills_not_yet_applied(skills: Sequence[str], history: Sequence[Any]) -> tuple[str, ...]:
+    """``skills`` without those the last reply was made with, for a message that reworks that reply.
+
+    The composer keeps the skill chips on. Applied again, a skill that says "ask for the text if there is none" made
+    the model ask for one. A skill added since goes in. ``history`` holds the chat with this message last.
+    """
+    for message in reversed(history[:-1]):
+        if isinstance(message, dict) and message.get("role") == "user":
+            applied = strip_skill_tokens(str(message.get("content") or ""))[0]
+            return tuple(skill for skill in skills if skill.strip().lower() not in applied)
+    return tuple(skills)
+
+
+_CODE = re.compile(r"(```.*?(?:```|\Z)|`[^`\n]*`)", re.S)
+_CITATION = re.compile(r"[ \t]*(?<![\w\])])\[(?:\d+|[wW])\](?!\()")
+
+
+def without_citations(history: Sequence[Any]) -> list[Any]:
+    """The chat with the source numbers taken out of its replies, but not out of code, for a turn without sources.
+
+    With "[1]" left in a reply it had to shorten, Phi-4 mini invented references and web links for the numbers.
+    """
+
+    def clean(text: str) -> str:
+        parts = _CODE.split(text)  # the odd ones are code
+        return "".join(part if i % 2 else _CITATION.sub("", part) for i, part in enumerate(parts))
+
+    return [
+        {**m, "content": clean(str(m.get("content") or ""))} if isinstance(m, dict) and m.get("role") == "assistant" else m
+        for m in history
+    ]
+
+
 # --- What goes into the prompt ----------------------------------------------------------------------------------------
 
 
@@ -303,6 +337,8 @@ __all__ = [
     "attached_document_line",
     "is_whole_document_task",
     "reworks_last_reply",
+    "skills_not_yet_applied",
     "sources_from_chunks",
     "spread_evenly",
+    "without_citations",
 ]

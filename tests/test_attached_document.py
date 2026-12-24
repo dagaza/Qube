@@ -21,6 +21,7 @@ from core.attached_document import (  # noqa: E402
     reworks_last_reply,
     sources_from_chunks,
     spread_evenly,
+    without_citations,
 )
 from core.composer_attachments import ComposerAttachment  # noqa: E402
 from core.composer_draft import (  # noqa: E402
@@ -84,7 +85,7 @@ def turn(_app, tmp_path):
     shown: list[list[dict]] = []  # all of them before the reply, then those it cites
     bench.worker.sources_found.connect(lambda _session, sources: shown.append(sources))
 
-    def turn(text, document="small.md", *, n_ctx=8192, history=()):
+    def turn(text, document="small.md", *, n_ctx=8192, history=(), skills=()):
         session = bench.db.create_session(title="u25")
         for role, content in history:
             bench.db.add_message(session, role, content)
@@ -92,7 +93,7 @@ def turn(_app, tmp_path):
         shown.clear()
         attachments = [ComposerAttachment(kind="file", id=document, label=document)] if document else []
         with patch.object(bench.worker, "_active_context_window", lambda: n_ctx):
-            bench.worker.generate_response(text, session, attachments=attachments)
+            bench.worker.generate_response(text, session, attachments=attachments, enforced_skills=skills)
         prompt = "\n".join(str(m["content"]) for m in bench.engine.requests[-1]["messages"])
         found = [int(n) for n in re.findall(r"Passage-(\d+)", prompt)]
         return SimpleNamespace(prompt=prompt, passages=found, notices=list(notices), sources=shown[0] if shown else [])
@@ -181,7 +182,7 @@ def test_the_request_the_composer_writes_is_not_the_subject(turn, request_text) 
     assert "onversation subject" not in reply.prompt and "onversation topic" not in reply.prompt
 
 
-SUMMARY = "Summary-1. The rent is due on the first day of the month. " * 5
+SUMMARY = "Summary-1. The rent is due on the first day of the month [1]. " * 5
 
 
 @pytest.mark.parametrize("document", ["small.md", "large.md"])
@@ -191,11 +192,36 @@ def test_reworking_the_last_reply_needs_no_document(turn, document, text) -> Non
     talk = (("user", f"@[skill:compare] @[file:{document}] {APPLY_SKILL_TO_DOCUMENT}"), ("assistant", SUMMARY))
     nothing_else = patch.object(turn.worker, "_memory_search_hybrid", side_effect=AssertionError)
     with nothing_else, patch.object(turn.worker, "_rag_search_hybrid", side_effect=AssertionError), \
-            patch.object(llm_worker, "run_web_retrieval", side_effect=AssertionError):
+            patch.object(llm_worker, "run_web_retrieval", side_effect=AssertionError), \
+            patch.object(llm_worker, "find_stated_facts", side_effect=AssertionError):
         reply = turn(text, document, history=talk)
     assert reply.passages == [] and "The user attached" not in reply.prompt and "could not be read" not in reply.prompt
     assert "Summary-1" in reply.prompt and text in reply.prompt and "Apply the skill (" not in reply.prompt
+    assert "month [1]" not in reply.prompt and "month." in reply.prompt  # the numbers have no sources on this turn
     assert reply.sources == [] and reply.notices == []
+    assert "month [1]" in turn(TASK, document, history=talk).prompt
+
+
+def test_source_numbers_leave_replies_but_not_code_or_messages() -> None:
+    reply = "Costs 5,900 [1] [2].\n\n* 26 plots [W].\n`a [1]` x[0] [3](http://a)\n```\nb = [1]\n```\nEnd [4]"
+    chat = [{"role": "user", "content": "See [1]"}, {"role": "assistant", "content": reply}]
+    assert without_citations(chat) == [chat[0], {"role": "assistant", "content":
+        "Costs 5,900.\n\n* 26 plots.\n`a [1]` x[0] [3](http://a)\n```\nb = [1]\n```\nEnd"}]
+    assert chat[1]["content"] == reply
+
+
+@pytest.mark.parametrize(("text", "applied", "goes_in"), [
+    ("Make this shorter please.", "meeting_processor", False),  # the last reply already follows it
+    ("Make this shorter please.", "creative_writing", True),  # added since
+    ("Now summarise this for me.", "meeting_processor", True),  # works on the document again
+])
+def test_a_skill_the_last_reply_follows_is_not_applied_to_it_again(turn, text, applied, goes_in) -> None:
+    """The composer keeps the skill on. Asked to shorten its reply, the model then asked for a text to summarise."""
+    talk = (("user", "@[skill:creative_writing] Hello"), ("assistant", "Hello."),
+            ("user", f"@[skill:{applied}] @[file:small.md] {APPLY_SKILL_TO_DOCUMENT}"), ("assistant", SUMMARY))
+    if applied == "creative_writing":
+        talk = talk[2:]
+    assert ("[REQUESTED APPROACH]" in turn(text, history=talk, skills=("meeting_processor",)).prompt) is goes_in
 
 
 @pytest.mark.parametrize(("text", "talk"), [
@@ -357,7 +383,9 @@ def test_other_messages_keep_the_document(text) -> None:
     ("Translate this into Spanish", _chat("", "On 14 February."), False),  # the document, more likely
     ("Translate that into Spanish", _chat("", "On 14 February."), True),
     ("Make that shorter", _chat("", "I can't access the document."), False),
-    ("Make this shorter", _chat("", ""), False), ("Make this shorter", _chat("")[2:], False), ("Make this shorter", [], False),
+    ("Make that shorter", _chat("", ""), False),
+    ("Make that shorter", [{"role": "user", "content": "@[file:a.md] " + SUMMARY}, {"role": "user", "content": ""}], False),
+    ("Make this shorter", _chat("")[2:], False), ("Make this shorter", [], False),
 ])
 def test_the_chat_decides_what_this_can_mean(text, chat, expected) -> None:
     assert reworks_last_reply(text, chat, "a.md") is expected

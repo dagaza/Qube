@@ -300,8 +300,10 @@ from core.attached_document import (
     attached_document_line,
     is_whole_document_task,
     reworks_last_reply,
+    skills_not_yet_applied,
     sources_from_chunks,
     spread_evenly,
+    without_citations,
 )
 from core.composer_attachments import (
     attachment_summary,
@@ -2123,6 +2125,7 @@ class LLMWorker(QThread):
         self._turn_own_skills_left_out: tuple[str, ...] = ()
         self._turn_own_skills_tokens_memo = None
         self._turn_attached_text: AttachedText | None = None  # U25: the attached document's own text
+        self._turn_reworks_reply = False  # U25b: the message only asks for the last reply in another form
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
         # How the engine's stream ended ("stop": the model ended the reply itself).
@@ -3260,6 +3263,8 @@ class LLMWorker(QThread):
                 # doesn't pick another search by itself, but gets none of its text.
                 if reworks_last_reply(self.prompt, history, str(self._turn_source_filter or "")):
                     attachment_patch = {**attachment_patch, "route": "none", "strategy": "attachment_file_last_reply"}
+                    self._turn_reworks_reply = True
+                    self._turn_enforced_skills = skills_not_yet_applied(self._turn_enforced_skills, history)
                     logger.info("[LLM Worker] The message reworks the last reply; the attached document stays out")
             if attachment_patch.get("attachment_conversation"):
                 attachment_conversation_active = True
@@ -5577,6 +5582,8 @@ class LLMWorker(QThread):
                 grounded[-1] = last
             # Persist keeps raw @[tool:…] tokens for UI; strip them for the model.
             prompt_history = strip_composer_tokens_from_history(grounded)
+            if self._turn_reworks_reply:
+                prompt_history = without_citations(prompt_history)
 
         # ============================================================
         # 3. PROMPT BUILD

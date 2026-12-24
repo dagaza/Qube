@@ -14,6 +14,7 @@ When you attach **`@[file:…]`** (or upload from Conversations), Qube can keep 
 - **A small document** (up to about 8,000 characters, some three pages) goes in **whole with every message**, when the context window has room.
 - **A larger document, for a task on all of it**, such as “Summarise this” or “Translate it”, also goes in whole when there is room. When there isn't, Qube uses passages from all over the document and tells you what share of it the reply is based on.
 - **A question about a larger document** **searches that file again** (chunk retrieval with a filename filter)—the model does not “remember” the PDF from earlier turns.
+- **A message that only asks for the last reply in another form**, such as “Make this shorter” or “Translate that into Spanish”, works on **that reply** and doesn't read the file. To work on the file again, name it: “Make the document shorter”.
 
 This is separate from **`@[tool:library]`**, which searches **all** ingested documents.
 
