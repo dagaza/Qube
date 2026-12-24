@@ -60,7 +60,7 @@
 
 **Ids are never renumbered.** A withdrawn id stays, marked as withdrawn. Revision 2 reorders the phases but keeps revision 1's stage ids.
 
-**Last reviewed:** 2026-12-24 (U27 as built, with UV143 to UV145, UD119 and UD120). Before that: 2026-12-23 (U26 as built, with UV139 to UV142 and UD116 to UD118). Before that: 2026-12-22 (after PR #137's merge: §12 brought up to date for a new session, with starting points for U26, U27, U25 and U24). Before that: 2026-12-22 (U23b as built and U27 planned, with UV136–UV138 and UD115). Before that: 2026-12-22 (U26 planned, with UV134, UV135 and UD114). Before that: 2026-12-22 (U25 planned, with UV132, UV133 and UD113). Before that: 2026-12-22 (U23 as built, with UV130, UV131, UD111 and UD112). Before that: 2026-12-22 (U11b as built). Before that: 2026-12-22 (U11a as built, with UD110). Before that: 2026-12-22 (U11's brief, with UV129). Before that: 2026-12-22 (U10b as built). Before that: 2026-12-22 (U10b's brief, with UV128 and UD109). Before that: 2026-12-22 (U10c as built, with UD107 and UD108). Before that: 2026-12-22 (U10c's brief, with UV127). Before that: 2026-12-22 (U10a as built). Before that: 2026-12-22 (U10a's brief, approved by the owner, with UV123–UV126, UD101–UD106 and U10c). Before that: 2026-12-22 (`main` at `f609129` merged into this branch, with U4h's records, UD81 and UD82). Before that: 2026-12-22 (U18c as built, with UV121, UV122 and UD98–UD100; #136 merged). Before that: 2026-12-22 (U18d as built; #133, #134 and #135 merged). Before that: 2026-12-22 (U18b's follow-ups: UV120, UD96 and UD97, U18d's and U18c's briefs). Before that: 2026-12-22 (U18b as built, with UV116–UV119 and UD93–UD95). Before that: 2026-12-21 (U18a as built, with UV114 and UV115). Before that: 2026-12-21 (U20 as built). Before that: 2026-12-21 (U19 as built, with UD92 and UV113). Before that: 2026-12-21 (U16 as built, with UD91). Before that: 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
+**Last reviewed:** 2026-12-24 (U25 as built, with UV146, UD121 and UD122). Before that: 2026-12-24 (U27 as built, with UV143 to UV145, UD119 and UD120). Before that: 2026-12-23 (U26 as built, with UV139 to UV142 and UD116 to UD118). Before that: 2026-12-22 (after PR #137's merge: §12 brought up to date for a new session, with starting points for U26, U27, U25 and U24). Before that: 2026-12-22 (U23b as built and U27 planned, with UV136–UV138 and UD115). Before that: 2026-12-22 (U26 planned, with UV134, UV135 and UD114). Before that: 2026-12-22 (U25 planned, with UV132, UV133 and UD113). Before that: 2026-12-22 (U23 as built, with UV130, UV131, UD111 and UD112). Before that: 2026-12-22 (U11b as built). Before that: 2026-12-22 (U11a as built, with UD110). Before that: 2026-12-22 (U11's brief, with UV129). Before that: 2026-12-22 (U10b as built). Before that: 2026-12-22 (U10b's brief, with UV128 and UD109). Before that: 2026-12-22 (U10c as built, with UD107 and UD108). Before that: 2026-12-22 (U10c's brief, with UV127). Before that: 2026-12-22 (U10a as built). Before that: 2026-12-22 (U10a's brief, approved by the owner, with UV123–UV126, UD101–UD106 and U10c). Before that: 2026-12-22 (`main` at `f609129` merged into this branch, with U4h's records, UD81 and UD82). Before that: 2026-12-22 (U18c as built, with UV121, UV122 and UD98–UD100; #136 merged). Before that: 2026-12-22 (U18d as built; #133, #134 and #135 merged). Before that: 2026-12-22 (U18b's follow-ups: UV120, UD96 and UD97, U18d's and U18c's briefs). Before that: 2026-12-22 (U18b as built, with UV116–UV119 and UD93–UD95). Before that: 2026-12-21 (U18a as built, with UV114 and UV115). Before that: 2026-12-21 (U20 as built). Before that: 2026-12-21 (U19 as built, with UD92 and UV113). Before that: 2026-12-21 (U16 as built, with UD91). Before that: 2026-12-21 (Phase 5's kick-off review, approved). Before that: 2026-12-21 (the follow-ups after Phase 4, U4g's merge and the end of the on-screen pass, for a new session). Before that: 2026-12-20 (U4g's PR opened, #132, and the owner's check on screen). Before that: 2026-12-20 (U4g as built, with UV110 and UD79; Phase 4 merged, #131). Before that: 2026-12-20 (Phase 4's PR opened, #131). Before that: 2026-12-20 (U4e as built, with UV109 and UD78). Before that: 2026-12-20 (U4f as built, with UV108 and UD77). Before that: 2026-12-20 (the hand-over to a new session: §12.11, §12.13, and U5's U14 gate). Before that: 2026-12-20 (U5 as built, with UV107 and UD76). Before that: 2026-12-20 (U4c as built, and UD75). Before that: 2026-12-20 (U4b as built, with UV106, UD73 and UD74). Before that: 2026-12-20 (U4d as built, and UD72). Before that: 2026-12-20 (U4a as built, and UD71). Before that: 2026-12-20 (the help tooling's fix merged, as S69 of the knowledge-retrieval plan: dated notes on UV103, UD69, U4a and U4c; `main` merged into this branch). Before that: 2026-12-20 (Phase 4's kick-off review: UV103–UV105, dated notes on UV18 and UV91, UD63–UD70, A15, U4d split from U4a, UQ2–UQ4, UQ14 and UQ15 settled). Before that: 2026-12-20 (U3f as built, UD62, UV102, dated notes on UV98 and UV99). Before that: 2026-12-20 (U3e as built, UD60 and UD61, dated notes on UV12, UV96 and UV101; U3f and S68 recorded). Before that: 2026-12-19 (U6 as built, UD59, UV100 and UV101). Before that: 2026-12-19 (U3c as built, and UV97 to UV99). Before that: 2026-12-19 (U3b as built, and UV96). Before that: 2026-12-19 (U3d as built). Before that: 2026-12-19 (U3a as built). Before that: 2026-12-19 (UV72's dated note after S67, and the resume point). Before that: 2026-12-19 (Phase 3's kick-off review).
 
 This repository is public. This document holds no real conversation text, no personal data and no commercial terms. Example instructions and questions are made up.
 
@@ -448,6 +448,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV143 | **With library search on, most clear requests for a document aren't searched.** "What does the onboarding pdf say about holidays?" stays in plain chat: the router needs two of its words, or a score well above chat's. On U27's messages, 49 of 84 requests. Asked with library search off, the same message is told that it is off | U27b |
 | UV144 | **The older file-search patterns take some harmless messages for a search,** also with library search off: "How do I open the document in Word?", "Show me the file formats Word can open.", "Does it say anything about me that I like rain?". U27a tightened two of them | Not planned |
 | UV145 | **The router can search the library for a text that is in the chat.** After pasting a contract, "What does the contract say about notice?" gets passages from a saved lease with the Fast or Power search model. In U27b's chat scenarios, 3 of 22 such questions; it was so before | Not planned |
+| UV146 | **"Translate that into Spanish" after a summary can translate the document.** With a document attached, Phi and Mistral went on past the summary into the document, before U25 and with it; Mistral's reply is longer now (180 seconds, before 62). Gemma translated the summary only. "Make that shorter" worked on all four models | Not planned |
 
 ---
 
@@ -576,6 +577,8 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD118 | 2026-12-23 | **Qube says when a fact about the user isn't saved, on a chat's first message only** (U26c, `dd61871`). The line, last in Qube's instructions: "If the user asks for a fact about themselves that you haven't been given, say you don't have it saved. Never guess it." *Not chosen:* the line on every message, since models then deny what the chat already says; a firmer wording, for the same reason; a check for questions about the user, which missed some and works in English only |
 | UD119 | 2026-12-24 | **A request to search, not a word** (UV137): the library and web checks look for a clear request, sentence by sentence (U27a, `831d0ad`). **U27b:** with library search on, a clear request should always search the library (UV143); measured with documents first, for the owner's decision |
 | UD120 | 2026-12-24 | **With library search on, a clear request always searches the library** (U27b, `00dad35`), as if the router had chosen it. *Not chosen:* treating it like "search my files", which also searches with the switch off and leaves memory out |
+| UD121 | 2026-12-24 | **An attached document of up to 8,000 characters goes in whole with every message** (U25), agreed by the owner as an exception to `docs/conversation_file_persistence_plan.md`. A larger one does so only for a task on all of it. *Not chosen:* a special rule for Phi |
+| UD122 | 2026-12-24 | **When the document doesn't fit, the search's best passages share the room with passages spread over it** (U25), and the user is told the share. *Not chosen:* an even spread alone, which lost the section a request was about |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -4124,7 +4127,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - Tests: `tests/test_first_message_not_saved.py`, 26 test cases, 16 of 16 deliberate mistakes caught. U14: 126 cases unchanged, 2 new, approved by the owner. The app's prompt equals the measured one, 12 of 12. The full suite: 10,628 test cases, the 4 known failures and 3 that waited for the new goldens; four test cases came after it, with the related tests run again. Not checked on screen (A10): `docs/memory_manual_qa.md`, R3.3c.
   - Runs and labels: `../qube-scratch/instructions/u26/u26c/`; every step in `U26C_DRAFT.md` next to it.
 
-**U25. A skill and an attached document** (UV132, UV133, UD113; not started; after U26 and U27, before U24). Four parts:
+**U25. A skill and an attached document** (UV132, UV133, UD113, UD121, UD122; done, as built below; before U24). Four parts:
   - *Send without a message:* a document and a skill are enough. Qube asks the model to apply that skill to that document.
   - *Say what is attached:* the prompt names the document the user attached and says it is the text to work on.
   - *The whole document, when the task needs it and it fits:* for a task such as a summary, in place of the best-matching passages. A question about the document keeps today's search.
@@ -4133,6 +4136,39 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   Before any code: a brief, and a measurement on several models (each long run needs the owner's go). The hard part is telling a task on the whole document from a question about it; the brief brings measured options. `docs/conversation_file_persistence_plan.md` rules out sending the full text on *every* turn, for a document kept on a chat; the brief must stay within that or bring it to the owner. Check too: small windows, the room for the reply and history, citations, documents kept on a chat, the skills' order of giving way (UD103, UD108). U14 must not change without an attached document.
 
   *Start from:* `ComposerDraft.routing_requires_body` (`core/composer_draft.py:38`), with its callers in `ui/views/conversations_view.py` (`:4322`, `:4754`) and the notice at `core/composer_draft.py:277`; the search inside one document and its full-document fallback in `mcp/rag_tool.py` (`:473`–`:492`), with `MAX_CONTEXT_CHARS` (`:15`); `reconstruct_document` (`rag/store.py:319`); the prompt, `core/prompt_blocks.py`; the budget, `core/retrieval_budget.py`.
+
+  **U25 as built** (`2993910`, 2026-12-24), UD121, UD122:
+  - `core/attached_document.py`: the rule that tells a task on the whole document from a question, the line that names the document, and the choice of passages when it doesn't fit. `LLMWorker._attached_document_text` uses it, only when a file is attached.
+  - **What the model gets:**
+
+    | Document | Message | In the prompt |
+    |---|---|---|
+    | Up to 8,000 characters | any | the whole text, when the window has room |
+    | Larger | a task on all of it | the whole text when there is room; else the search's best passages in up to half of it, and others spread over the document. A notice gives the share |
+    | Larger | a question | the search, as before |
+
+  - Earlier messages keep at least half of the room. While the library is being reprocessed, or if the text can't be read, the search runs as before.
+  - After an earlier reply, the line doesn't claim that "this" means the document.
+  - A document and a skill go out without a message: "Apply the skill to the attached document." is sent, and the user sees it. A document alone still needs one.
+  - **Step 1, before the code** (224 replies, four models, two invented documents): key facts of 264, today 134, with the line 149, with the whole text 198, with both 201. Asked for a text it had, of 16: 3, 0, 2, 0. Mean seconds: 21, 23, 31, 34.
+  - **The finished code**, one reply for each model and task, on Phi-4 mini, Gemma 4 E4B, Mistral 7B and Qwen3.5-9B; key facts found by a pattern list:
+
+    | Task | Before | Now |
+    |---|---|---|
+    | Small document, action list | 7 of 24 | 18 of 24 |
+    | Small document, summary | 7 of 20 | 19 of 20 |
+    | Too large to fit, summary | 6 of 20 | 11 of 20 |
+    | Too large to fit, main takeaways | 5 of 20 | 10 of 20 |
+    | Too large to fit, action list | 6 of 16 | 11 of 16 |
+    | Too large to fit, "List every amount of money" | 48 of 68 | 40 of 68 |
+
+  - The last row is Phi (13 to 4); the other three together went from 35 to 36 of 51.
+  - **Found while measuring:** the first version used only evenly spread passages, and they stepped over the section on costs: Phi and Gemma found 1 and 0 of 17 amounts, before 13 and 14. So the best passages go in too (UD122). For small documents, three of the four models ran on that first version, which gives them the same prompt.
+  - **Phi:** in step 1, two of its replies with both changes were broken. Ten repeats each: broken 5 of 10 with the whole text alone, 1 of 10 with the line too. Its summaries held fewer key facts with the line (9 of 25, against 18).
+  - **The rule** was widened on five message sets, each new when first run. The last one, of 25 tasks and 25 questions: 14 and 2 wrongly taken for tasks. It was changed a little after that, so the final rule has no unseen score. A missed task on a larger document gets the search, as before.
+  - **Limits:** small samples, scored without hiding the version, on two invented documents in English. Replies take longer. Small windows hold less: with the stub model, a document of 3,800 characters went in whole from 4,096 tokens, and one of 7,200 from 6,144 in a new chat and from 8,192 in a long one. Below that, a question gets the search and a task gets passages. UV146.
+  - Tests: `tests/test_attached_document.py`, 183 test cases; 25 of 26 deliberate mistakes caught, and the other changes nothing. U14: 0 of 128 changed. The full suite: 24,786 tests by the JUnit count, 10,996 test cases, the 4 known failures. Not checked on screen (A10): `docs/skills_manual_qa.md`, "A skill and an attached document".
+  - Runs: `../qube-scratch/instructions/u25/`.
 
 **U24. Line breaks in messages** (UV131, UD112; not started; after U25). Keep the line breaks of a typed or pasted message in what the model gets. Before any code: a brief, with every reader of the cleaned text (routing, search queries, titles, detectors), and a measurement of replies to pasted lists, tables and code with and without the breaks. U14 can't show the change, because its cases start after the cleaning.
 
@@ -4807,11 +4843,11 @@ Stop, report and wait for the owner when any of these happens:
   | What | How |
   |---|---|
   | The full suite, about 3 minutes | `../qube-scratch/instructions/tools/run_suite.sh ../qube-scratch/instructions/<stage>`, from the repo root. It prints the totals and every failure; a part may exit 1 or -6 |
-  | Expected on `f33c643` | 24,284 tests by the JUnit count, 10,494 test cases |
+  | Expected on `2993910` | 24,786 tests by the JUnit count, 10,996 test cases (`f33c643`: 24,284 and 10,494) |
   | Known failures | `test_linux_ggml_release_verify` ×2 and `test_type_to_search` ×2; also `test_single_instance` (stale socket) while Qube is open |
   | Left out | `tests/test_system_settings_ui_smoke.py`, which often crashes the run (UV113) |
   | U14 | `.venv/bin/python -m tools.regen_prompt_goldens`: 128 cases, 0 changed. `--write` only with the owner's approval |
-  | The five help checks | In `scripts/`: `generate_help_reference.py --check`, `compose_help_corpus.py --check`, `validate_help_manifest.py`, `eval_help_golden.py`, `eval_help_production.py`. When help changes, raise `corpus_version` (1.0.43 now) |
+  | The five help checks | In `scripts/`: `generate_help_reference.py --check`, `compose_help_corpus.py --check`, `validate_help_manifest.py`, `eval_help_golden.py`, `eval_help_production.py`. When help changes, raise `corpus_version` (1.0.45 now) |
   | CI | One Windows job, about 30 minutes. A test that takes over 300 seconds ends the whole run |
   | GitHub's CLI | `gh pr edit` and plain `gh pr view N` fail here. Use `gh pr view N --json …` and `gh api -X PATCH repos/<owner>/<repo>/pulls/N -F body=@<file>` |
 
@@ -4877,18 +4913,19 @@ Before you stop, even in the middle of a stage:
 
 ### 12.13 Resume point
 
-**Now (2026-12-24, after U27b):**
+**Now (2026-12-24, after U25):**
 
 - **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. No release since 1.4.9, so users don't have Phase 5 yet.
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. After U26: **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
-- **U27a and U27b are done** (`831d0ad`, `00dad35`) on `fix/short-message-library-search`, from `main` at `d9cba62`; no PR yet. **The exact next step:** the owner's on-screen check, then the PR on their ask. Then U25 and U24, each from the newest `main`.
+- **U25 is done** (`2993910`) on `feat/attached-document-whole-text`, from `main` at `d354709`; not pushed. **The exact next step:** the owner's on-screen check (`docs/skills_manual_qa.md`, "A skill and an attached document"), then the push and the PR on their ask. Then U24, from the newest `main`.
+- **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
 - **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
 - **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02); and one thing seen outside this plan, not looked into: the tray icon is lost after quitting from the tray with unsaved changes and then choosing to keep editing.
 - **For a new session:** the hand-over is `../qube-scratch/instructions/HANDOVER_u26.md` (scratch, outside the repo).
-- **Next free IDs:** U28, UD121, UV146, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
+- **Next free IDs:** U28, UD123, UV147, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
 
 Update this block at the end of every session (§12.12).
 
@@ -5061,6 +5098,7 @@ Update this block at the end of every session (§12.12).
 | 2026-12-23 | U26c | On a chat's first message, Qube says when a fact about the user isn't saved (UD118). Five measured steps on four models; 26 test cases, 16 of 16 mistakes caught. UV141 and UV142 found | Done; on-screen check to do | `dd61871` |
 | 2026-12-24 | U27a | Mentioning a document or the web is no request to search (UV137, UD119). False alarms 10 → 2 of 36, requests missed 7 → 4 of 26, on unseen messages. UV143 and UV144 found | Done; on-screen check to do | `831d0ad` |
 | 2026-12-24 | U27b | With library search on, a clear request searches the library (UV143, UD120); a question about a text in the chat doesn't. Right document 7 → 33 of 40 on Balanced. UV145 found | Done; on-screen check to do | `00dad35` |
+| 2026-12-24 | U25 | A small attached document goes in whole, a larger one for a task on all of it; a skill and a document need no message (UD121, UD122). Key facts, small documents: 14 → 37 of 44. UV146 found | Done; on-screen check to do | `2993910` |
 
 ---
 
