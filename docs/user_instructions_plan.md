@@ -581,7 +581,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD120 | 2026-12-24 | **With library search on, a clear request always searches the library** (U27b, `00dad35`), as if the router had chosen it. *Not chosen:* treating it like "search my files", which also searches with the switch off and leaves memory out |
 | UD121 | 2026-12-24 | **An attached document of up to 8,000 characters goes in whole with every message** (U25), agreed by the owner as an exception to `docs/conversation_file_persistence_plan.md`. A larger one does so only for a task on all of it. *Not chosen:* a special rule for Phi |
 | UD122 | 2026-12-24 | **When the document doesn't fit, the search's best passages share the room with passages spread over it** (U25), and the user is told the share. *Not chosen:* an even spread alone, which lost the section a request was about |
-| UD123 | 2026-12-24 | **A message that only reworks the last reply gets no document** (U25b), agreed by the owner. *Not chosen:* a line saying that "this" is most likely the last reply; it shortened 1 of 10. Two details are the agent's, for the owner to confirm: a skill the reply already follows isn't applied to it again, and the reply's source numbers are taken out of the prompt |
+| UD123 | 2026-12-24 | **A message that only reworks the last reply gets no document** (U25b), agreed by the owner. *Not chosen:* a line saying that "this" is most likely the last reply; it shortened 1 of 10. Two details, confirmed by the owner: a skill the reply already follows isn't applied to it again, and the reply's source numbers are taken out of the prompt |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -4194,7 +4194,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - **The source numbers:** with them left in, Phi invented references or web links in 3 of 12 replies, and in none on `main`. Without them, in 0 of 3 of Phi's; one of those gave an invented e-mail address. All 6 replies, from Phi and Mistral, were shorter than the summary.
   - **The rule** on 50 new messages: 0 of 25 wrongly recognised, 17 of 25 requests recognised; 24 after adding words, so the final rule has no unseen score.
   - **Limits:** small samples; the versions weren't hidden while scoring. Qwen was left out: the graphics chip had reset during its run. Translation without the source numbers wasn't measured. After feedback on a text, "Make this shorter" shortens the feedback; naming the text ("my letter") brings it back.
-  - Tests: `tests/test_attached_document.py`, 256 test cases; 28 of 28 deliberate mistakes caught. The full suite: 24,869 tests by the JUnit count, 11,079 test cases, the 4 known failures. The finished code gives the prompt that was measured without the source numbers. Not checked on screen (A10): `docs/skills_manual_qa.md`, U25.7 to U25.9.
+  - Tests: `tests/test_attached_document.py`, 256 test cases; 28 of 28 deliberate mistakes caught. The full suite: 24,869 tests by the JUnit count, 11,079 test cases, the 4 known failures. The finished code gives the prompt that was measured without the source numbers. The owner's on-screen check passed (`docs/skills_manual_qa.md`, U25.7 to U25.9).
   - Runs: `../qube-scratch/instructions/u25/rework/`, scored by `score_rework.py`.
 
 **U24. Line breaks in messages** (UV131, UD112; not started; after U25). Keep the line breaks of a typed or pasted message in what the model gets. Before any code: a brief, with every reader of the cleaned text (routing, search queries, titles, detectors), and a measurement of replies to pasted lists, tables and code with and without the breaks. U14 can't show the change, because its cases start after the cleaning.
@@ -4945,7 +4945,7 @@ Before you stop, even in the middle of a stage:
 - **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. No release since 1.4.9, so users don't have Phase 5 yet.
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. After U26: **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
 - **U25 is merged:** PR #142 (`e3bb15b`, 2026-12-24). The owner's on-screen check passed for U25.1 to U25.6; U25.7 failed.
-- **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. **The exact next step:** the owner's on-screen check of U25.7 to U25.9 (`docs/skills_manual_qa.md`), then the PR on their ask. Then U24, from the newest `main`.
+- **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. The owner's on-screen check passed (U25.7 to U25.9), and the PR is open. **The exact next step:** its CI and the owner's merge. Then U24, from the newest `main`.
 - **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
 - **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
@@ -5127,7 +5127,7 @@ Update this block at the end of every session (§12.12).
 | 2026-12-24 | U27a | Mentioning a document or the web is no request to search (UV137, UD119). False alarms 10 → 2 of 36, requests missed 7 → 4 of 26, on unseen messages. UV143 and UV144 found | Done; on-screen check to do | `831d0ad` |
 | 2026-12-24 | U27b | With library search on, a clear request searches the library (UV143, UD120); a question about a text in the chat doesn't. Right document 7 → 33 of 40 on Balanced. UV145 found | Done; on-screen check to do | `00dad35` |
 | 2026-12-24 | U25 | A small attached document goes in whole, a larger one for a task on all of it; a skill and a document need no message (UD121, UD122). Key facts, small documents: 14 → 37 of 44. UV146 found | Done; on-screen check to do | `2993910` |
-| 2026-12-24 | U25b | "Make this shorter" and "Translate that into Spanish" work on the last reply, not on the attached document (UV146, UV147, UD123). Replies that went back to the document: 14 → 0 of 36. UV148 found | Done; on-screen check to do | `59f640c`, `e412d76` |
+| 2026-12-24 | U25b | "Make this shorter" and "Translate that into Spanish" work on the last reply, not on the attached document (UV146, UV147, UD123). Replies that went back to the document: 14 → 0 of 36. UV148 found | Done; checked on screen | `59f640c`, `e412d76` |
 
 ---
 
