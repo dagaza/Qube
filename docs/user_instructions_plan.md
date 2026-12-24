@@ -452,7 +452,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UV147 | **After a skill, "Make this shorter" didn't work on the reply** (U25.7, the owner's on-screen check). Two causes. The request the composer writes, "Apply the skill to the attached document.", was taken for the chat's subject, so the model was told that "this" meant "Apply the skill". And with the document in the prompt, the models summarised it again | U25b |
 | UV148 | **A skill that stays on can ask for a text again.** The composer keeps skill chips (U19). With its skill still on and no document in the prompt, Gemma answered "Make this shorter" with "Please provide the text you would like me to summarize", 3 of 3. U25b solves it for chats with an attached document. In a chat without one it is likely, and not measured | U25b, in part; the rest not planned |
 | UV149 | **A chat attached with @ reaches the model without its line breaks**, the replies in it included (`build_referenced_conversation_context`, `core/composer_attachments.py`). The user's own message on such a turn also goes in as one line. Found in U24's brief; the effect isn't measured | Not planned |
-| UV150 | **The chat shows a sent message on one line.** `draft_from_text` takes the bubble's text from `parse_composer_input`. The message is saved with its breaks, so older messages could show them too. The message box also loses them when a text with an @ token is typed or pasted into it. Found while building U24 | For the owner to decide |
+| UV150 | **The chat showed a sent message on one line.** `draft_from_text` takes the bubble's text from `parse_composer_input`. The message is saved with its breaks, so older messages show them too. *Still open:* the message box loses them when a text with an @ token is typed or pasted into it. Found while building U24 | U24; the message box not planned |
 
 ---
 
@@ -584,7 +584,7 @@ Verified on 2026-12-15 against `3f690cf`, by code reading, scratch scripts with 
 | UD121 | 2026-12-24 | **An attached document of up to 8,000 characters goes in whole with every message** (U25), agreed by the owner as an exception to `docs/conversation_file_persistence_plan.md`. A larger one does so only for a task on all of it. *Not chosen:* a special rule for Phi |
 | UD122 | 2026-12-24 | **When the document doesn't fit, the search's best passages share the room with passages spread over it** (U25), and the user is told the share. *Not chosen:* an even spread alone, which lost the section a request was about |
 | UD123 | 2026-12-24 | **A message that only reworks the last reply gets no document** (U25b), agreed by the owner. *Not chosen:* a line saying that "this" is most likely the last reply; it shortened 1 of 10. Two details, confirmed by the owner: a skill the reply already follows isn't applied to it again, and the reply's source numbers are taken out of the prompt |
-| UD124 | 2026-12-24 | **The model gets messages with their line breaks, rewritten follow-ups included** (U24), agreed by the owner after the measurement. Turns with a chat attached with @ stay out (UV149) |
+| UD124 | 2026-12-24 | **The model gets messages with their line breaks, rewritten follow-ups included** (U24), agreed by the owner after the measurement. Turns with a chat attached with @ stay out (UV149). Agreed the same day: the chat shows the breaks too (UV150) |
 
 The owner delegated UD11–UD15 to the review's recommendations. In full:
 
@@ -4209,6 +4209,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - A message of one line gives exactly the prompt it gave, also when it is a rewritten follow-up.
   - `restore_lines` puts the breaks back into a follow-up that Qube rewrote: "[Referring to Python]" in front, a name in place of "she", or "Try again." for an earlier question. When the wording differs by more than a few words, it leaves Qube's one line.
   - Routing, searches and detectors still get one line.
+  - The chat shows a sent message with its line breaks, in older chats too (UV150; `log_user_message`, `ui/views/conversations_view.py`). "Copy" on a selection in it now gives line breaks, not U+2029.
   - `_strip_wrapped_query` (`core/prompt_renderers.py`) is gone. It cut a user's message at a pasted line "[USER QUESTION]" or "USER QUERY:", which one-line messages never held. No other code put those labels in the history.
   - **Measured** on Gemma 4 E4B, Phi-4 mini and Mistral 7B, 2 seeds, with checks written before the runs. The second set of 17 messages was new and fixed before its run. The runs used a prototype; on 30 whole turns with a stub model, the finished code differs from `main` only in whitespace too, with the same searches:
 
@@ -4224,7 +4225,7 @@ Recorded on 2026-12-21, at the owner's ask, for a new session: what is known abo
   - **Possibly worse:** counting the rows of a table, 9 → 6 of 12. Sorting a list was worse in the first set (5 → 2 of 6), not in the second (6 → 7 of 12).
   - **Limits:** short English messages, strict requests, small models. Longer pastes, rewritten follow-ups and earlier messages weren't measured with a model.
   - **Also seen:** the check for broken replies hid two replies in each version of the first set (`unfinished_numbering`, `repeated_punctuation`), perhaps wrongly. Not looked into.
-  - Tests: `tests/test_message_lines.py`, 55 test cases; 19 of 19 deliberate mistakes caught, two of them after a test case was added for each. U14: unchanged. The full suite: 24,924 tests by the JUnit count, 11,134 test cases, the 4 known failures. A fifth, `test_stale_socket_without_ack_allows_listen`, failed because an earlier run of Qube had left its socket file in the temporary folder; with a folder of its own it passes. Not checked on screen: `docs/skills_manual_qa.md`, U24.1 to U24.5.
+  - Tests: `tests/test_message_lines.py`, 55 test cases; 19 of 19 deliberate mistakes caught, two of them after a test case was added for each. The bubble: `tests/test_user_bubble_lines.py`, 7 test cases; 2 of 2 mistakes caught. U14: unchanged. The full suite: 24,931 tests by the JUnit count, 11,141 test cases, the 4 known failures. `test_stale_socket_without_ack_allows_listen` fails too when an earlier run of Qube has left its socket file in the temporary folder, so the suite ran with a folder of its own. Not checked on screen: `docs/skills_manual_qa.md`, U24.1 to U24.7.
   - Runs: `../qube-scratch/instructions/u24/`.
 
 **U12. Forced skills on deep research** (optional, UQ11). *Proposed at the kick-off review (item 3):* a notice that skills don't apply to `@research`. Brief if the owner chooses it, after S68's merge (#134).
@@ -4972,7 +4973,7 @@ Before you stop, even in the middle of a stage:
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. After U26: **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
 - **U25 is merged:** PR #142 (`e3bb15b`, 2026-12-24). The owner's on-screen check passed for U25.1 to U25.6; U25.7 failed.
 - **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. The owner's on-screen check passed (U25.7 to U25.9). Merged as PR #143 (`b34f7e4`, 2026-12-24), CI passed.
-- **U24 is built** on `feat/message-line-breaks`, pushed, no PR. **The exact next step:** the owner's on-screen check (`docs/skills_manual_qa.md`, U24.1 to U24.5) and their decision on UV150; the PR when they ask.
+- **U24 is built** on `feat/message-line-breaks`, pushed, no PR. **The exact next step:** the owner's on-screen check (`docs/skills_manual_qa.md`, U24.1 to U24.7); the PR when they ask.
 - **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
 - **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
@@ -5155,7 +5156,7 @@ Update this block at the end of every session (§12.12).
 | 2026-12-24 | U27b | With library search on, a clear request searches the library (UV143, UD120); a question about a text in the chat doesn't. Right document 7 → 33 of 40 on Balanced. UV145 found | Done; on-screen check to do | `00dad35` |
 | 2026-12-24 | U25 | A small attached document goes in whole, a larger one for a task on all of it; a skill and a document need no message (UD121, UD122). Key facts, small documents: 14 → 37 of 44. UV146 found | Done; on-screen check to do | `2993910` |
 | 2026-12-24 | U25b | "Make this shorter" and "Translate that into Spanish" work on the last reply, not on the attached document (UV146, UV147, UD123). Replies that went back to the document: 14 → 0 of 36. UV148 found | Done; checked on screen | `59f640c`, `e412d76` |
-| 2026-12-24 | U24 | The model gets messages with their line breaks (UV131, UD124). Right replies to pasted text: 69 → 115 of 186. UV149 and UV150 found | Done; on-screen check to do | `4bb261d` |
+| 2026-12-24 | U24 | The model gets messages with their line breaks (UV131, UD124). Right replies to pasted text: 69 → 115 of 186. UV149 and UV150 found | Done; on-screen check to do | `4bb261d`, `026a66e` |
 
 ---
 

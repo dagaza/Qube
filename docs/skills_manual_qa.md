@@ -144,7 +144,7 @@ A small document has up to 8,000 characters. The terminal log says what went in:
 
 ### Line breaks in messages (U24)
 
-Press Shift+Enter for a new line, or paste. The chat still shows your message on one line (UV150); judge the reply.
+Press Shift+Enter for a new line, or paste.
 
 | ID | Test | Steps | Pass criteria | Fail signals |
 |----|------|-------|---------------|--------------|
@@ -153,6 +153,8 @@ Press Shift+Enter for a new line, or paste. The chat still shows your message on
 | U24.3 | Follow-up | "Tell me about Python.", then "Why does it fail here?" with a few lines of indented code under it | The reply quotes or fixes the code with its indentation. The debug log shows `[Referring to Python]` above the code, on several lines | The code on one line |
 | U24.4 | Try again | After U24.1, "Try again." | A letter with its paragraphs again | One block of text |
 | U24.5 | One line | A short question | As before | — |
+| U24.6 | Your message | Look at the letter and the code you sent; then open an older chat with a pasted text | They show as written, with paragraphs and indentation; nothing is cut off at the bottom | One block of text |
+| U24.7 | Copy | Select part of your letter, right-click, copy, paste elsewhere | The line breaks are there | One line, or odd characters |
 
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 
