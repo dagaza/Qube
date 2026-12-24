@@ -149,6 +149,7 @@ from core.composer_skills import (
     strip_all_composer_tokens_for_display,
 )
 from core.composer_sticky_tools import composer_sticky_knowledge_switched_request
+from core.message_lines import restore_lines
 from core.help_action_blocks import HelpActionChip, parse_help_action_blocks
 from core.app_notification_types import AppNotificationRequest
 from core.conversation_branch import BranchError, branch_session
@@ -635,7 +636,7 @@ class ChatUserBubble(QPlainTextEdit):
         def _copy():
             cur = self.textCursor()
             if cur.hasSelection():
-                QApplication.clipboard().setText(cur.selectedText())
+                QApplication.clipboard().setText(cur.selection().toPlainText())  # selectedText() has U+2029 for a line break
             elif self.toPlainText():
                 QApplication.clipboard().setText(self.toPlainText())
 
@@ -3722,7 +3723,7 @@ class ConversationsView(QWidget):
         self._pending_ttft_ms = None
 
         parsed = draft_from_text(text)
-        display_body = (parsed.body or "").strip()
+        display_body = restore_lines(parsed.body, text)
         if not display_body:
             display_body = strip_all_composer_tokens_for_display(text)
 
