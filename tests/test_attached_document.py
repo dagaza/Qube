@@ -171,6 +171,25 @@ def test_after_a_reply_this_may_mean_the_reply(turn) -> None:
     assert LATER_LINE in reply.prompt and FIRST_LINE not in reply.prompt and "to this chat." in reply.prompt
 
 
+@pytest.mark.parametrize("request_text", [APPLY_SKILL_TO_DOCUMENT, APPLY_SKILLS_TO_DOCUMENT])
+def test_the_request_the_composer_writes_is_not_the_subject(turn, request_text) -> None:
+    """As the chat's subject, it told the model that "this" meant "Apply the skill"."""
+    talk = (("user", f"@[skill:compare] @[file:small.md] {request_text}"), ("assistant", "It is about the rent."))
+    reply = turn("Make this shorter please.", history=talk)
+    assert LATER_LINE in reply.prompt
+    assert "onversation subject" not in reply.prompt and "onversation topic" not in reply.prompt
+
+
+@pytest.mark.parametrize(("text", "topic"), [
+    ("Please use the skill on this file", None), ("Apply my skills.", None),
+    ("What is a skill tree?", "a skill tree"), ("What does the lease say about pets?", "pets"),
+])
+def test_only_a_request_to_use_a_skill_names_no_topic(text, topic) -> None:
+    from core.discourse_state import _extract_topic_from_text
+
+    assert _extract_topic_from_text(text)[0] == topic
+
+
 def test_nothing_changes_without_an_attached_document(turn) -> None:
     turn.worker.mcp_rag_enabled = True
     with patch.object(turn.worker, "_attached_document_text", side_effect=AssertionError):
