@@ -4974,13 +4974,14 @@ Before you stop, even in the middle of a stage:
 - **U25 is merged:** PR #142 (`e3bb15b`, 2026-12-24). The owner's on-screen check passed for U25.1 to U25.6; U25.7 failed.
 - **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. The owner's on-screen check passed (U25.7 to U25.9). Merged as PR #143 (`b34f7e4`, 2026-12-24), CI passed.
 - **U24 is merged:** PR #144 (`eddf3e9`, 2026-12-24), CI passed. The owner's on-screen check passed (U24.1 to U24.7).
-- **Outside this plan:** leaving Qube with unsaved changes is fixed on `fix/tray-icon-after-cancelled-quit` (`ui/open_dialogs.py`; checks Q1 to Q4 in `docs/skills_manual_qa.md`). The owner's on-screen check passed, and the PR is open. **The exact next step:** its CI and the owner's merge, then the release of 1.5.0, as proposed to the owner.
+- **Outside this plan:** leaving Qube with unsaved changes is fixed (`ui/open_dialogs.py`; checks Q1 to Q4 in `docs/skills_manual_qa.md`, passed on screen): PR #145 (`ad6ffbb`, 2026-12-24).
+- **Release 1.5.0 is prepared** on `release/1.5.0`: changelog, "What's new" in the help and the README, version files. **The exact next step:** the owner's review and merge, then the tag `v1.5.0`, which publishes it, on the owner's word.
 - **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
 - **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
-- **For the owner:** the next release, with "What's new" (§9); whether to look into UV113; and removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02).
+- **For the owner:** whether to look into UV113; and removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02).
 - **For a new session:** the hand-over is `../qube-scratch/instructions/HANDOVER_u26.md` (scratch, outside the repo).
 - **Next free IDs:** U28, UD125, UV151, UQ26, A16. New stages are letter splits of existing ones (§12.3), or the next free number.
 

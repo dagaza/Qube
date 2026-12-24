@@ -60,6 +60,8 @@ Optional **voice input**, text-to-speech, and a **Desktop Companion** orb are av
 
 **Composer & `@` routing** — Per-message control: `@library`, `@file`, `@evidence`, `@finance`, `@legal`, `@research`, `@internet`, `@memory`, `@help`, custom **`@[tool:user:…]` presets**, and **`@[skill:…]`** reasoning frameworks. The cognitive router handles everyday phrasing; attach `@` when you want a specific pathway.
 
+**Custom instructions & your own skills** — Tell Qube how to answer (language, length, format, tone) in named profiles, and write reusable approaches for tasks you repeat, picked with `@`. Neither can start a search or change Qube's rules on sources.
+
 **Library** — A persistent document corpus: ingest PDFs, EPUBs, and text; search titles and indexed body text; preview from the vector index; **Chat with document** prefills `@file`. Shipped help lives in **Library → Qube** and is reachable via **`@help`** without mixing into your uploads.
 
 **Memory Manager** — Long-term facts distilled from chat — preferences, projects, knowledge — with tier filters, edit/flag/delete, export, and a negative list so deleted memories stay gone.
@@ -244,7 +246,7 @@ Qube uses a native **PyQt6** desktop shell — not Electron and not a browser ta
 
 The pre–launch rewrite README (453 lines of technical detail) is preserved at [docs/archive/readme-pre-launch-rewrite.md](docs/archive/readme-pre-launch-rewrite.md).
 
-**What's new:** [v1.0.1](CHANGELOG.md#101---2026-06-28) — first-run bootstrap, phased model downloads, WinGet first-launch fixes.
+**What's new:** [v1.5.0](CHANGELOG.md#150---2026-12-24) — custom instructions, your own skills, answers from the whole of an attached document, and "Remember that …" that always saves.
 
 ---
 
