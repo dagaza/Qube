@@ -24,7 +24,7 @@ at mentions, composer attachments, @ tools, @ skills, @ commands, tool tokens
 
 1. Type **`@`** in the composer to open the palette.
 2. Choose a **tool** when you need Library, internet/web discovery, Live Sources, or another routing target.
-3. Add a **skill** alongside a tool when you want a structured reasoning frame (research synthesis, etc.).
+3. Add a **skill** alongside a tool when you want a structured reasoning frame (research synthesis, etc.). Skills you wrote yourself are in the same list, marked **Yours**.
 4. Use **commands** for app actions—not for model prompts.
 5. Consult generated reference pages in **Library → Qube** for the authoritative token list on your version.
 6. **Typed shorthands** — To route by typing `@research` or `@internet` without the palette, enable **Settings → General → Composer → Treat typed @tool shorthands as routing**. Off by default; the `@` picker and chips are recommended.
@@ -38,5 +38,6 @@ at mentions, composer attachments, @ tools, @ skills, @ commands, tool tokens
 - [Composer tools reference](../reference/composer-tools.md) — every `@[tool:…]` token
 - [Under the hood — @diagnostics composer](turn-diagnostics-composer.md) — explain a reply's orchestration in chat
 - [Composer skills reference](../reference/composer-skills.md) — `@[skill:…]` tokens
+- [Your own skills](../features/your-own-skills.md) — write a skill and pick it with `@`
 - [Composer commands reference](../reference/composer-commands.md) — immediate actions
 - [Help settings](../features/settings/help.md) — composer guide entry point

@@ -53,7 +53,6 @@ python3 -m unittest tests.test_skills_registry tests.test_skills_activation test
   "qube.skills.min_activation_score": 0.55,
   "qube.skills.max_active_skills": 3,
   "qube.skills.total_prompt_char_budget": 1200,
-  "qube.skills.embedding_boost_enabled": true,
   "qube.skills.debug_log_enabled": true
 }
 ```
@@ -109,6 +108,62 @@ python3 -m unittest tests.test_skills_registry tests.test_skills_activation test
 | P3.5 | Bypass global off | Set `qube.skills.enabled: false`, repeat P3.4 | Forced skill still activates (`skills_forced` populated) | No skill guidance |
 | P3.6 | Token stripped | After P3.4, inspect LLM debug user message | User message does **not** contain `@[skill:…]` | Raw token in LLM input |
 | P3.7 | Combine with tool | `@[skill:research_synthesis] @[tool:library] Summarize my uploaded notes` | Both tokens parsed; routing uses library (RAG); skill does not override route | Skill changes route; library ignored |
+
+### The user's own skills, and skills with an active profile (Phase 5 of the user instructions plan)
+
+A skill asked for with `@` goes into the `[REQUESTED APPROACH]` block of the last user message, just before the question; only auto-detected skills use `=== REASONING GUIDANCE ===`.
+
+| ID | Test | Steps | Pass criteria | Fail signals |
+|----|------|-------|---------------|--------------|
+| U3.1 | Write one | **Settings → AI & Models → Reasoning skills → Your skills…** → **New**; name, text, **Save** | It is in the list; `@` → **Skills** shows it first, marked **Yours** | Not found; its id is visible |
+| U3.2 | Use it, switch off | **Enable compositional reasoning skills** off; pick the skill and send | The reply follows it; `skills_forced` holds its `u.…` id, and no name or text is in the logs | Skill ignored; name in a log |
+| U3.3 | The chip stays | Send a second message | The chip is still there and the skill applies; **×** removes it; another chat clears it | Chip gone after send |
+| U3.4 | Edit and rename | Change the text and name, **Save**, send again | The new text is used; the chip and the recent list show the new name | Old text or name |
+| U3.5 | Unsaved changes | Edit, then press Escape, **Close**, choose another skill, or quit Qube | Qube asks; Enter keeps the changes | Text lost |
+| U3.6 | Delete | Delete it with its chip still in the message box, then send | Notice "One of your skills wasn't used, because it no longer exists."; the old message's chip says **Deleted skill** | Silence; an id on the chip |
+| U3.7 | With a profile | Activate a custom instructions profile and send with a skill | Both apply; the skill shapes the answer | Either ignored on every try |
+| U3.8 | A small window | Context limit 2,048, a web search, and two skills of about 1,000 characters | The first is used whole; the notice names the second and the context window | A cut skill; no notice |
+| U3.9 | Four at once | Pick four skills | The first three apply; the notice names the fourth | Silence |
+| U3.10 | Pasted text only | Pick the skill and paste a long text that contains "Also note that …", "according to" and "on the internet" in the middle, with nothing else, and library and web search off | The reply follows the skill | "I've noted that …"; a notice about remembering, or that library or web search is off |
+
+### A skill and an attached document (U25 of the user instructions plan)
+
+A small document has up to 8,000 characters. The terminal log says what went in: `Attached document in the prompt: whole` or `spread`.
+
+| ID | Test | Steps | Pass criteria | Fail signals |
+|----|------|-------|---------------|--------------|
+| U25.1 | No message | Attach a small document, pick a skill, send | "Apply the skill to the attached document." appears as your message; the reply follows the skill | Send blocked; "Please paste the text" |
+| U25.2 | Document alone | Attach a document, no skill, no message, send | Qube asks for a message | It is sent |
+| U25.3 | Small document | Ask "Summarise this", then a question on its last section | Both are right; **Sources** lists all passages in order | Parts missing |
+| U25.4 | Larger, with room | A document of about 20,000 characters, **Context limit** 16,384 or more, "Summarise this document" | The summary covers the beginning, middle and end; no notice | Only a few sections |
+| U25.5 | Larger, no room | The same with **Context limit** 4,096 | Notice "Based on part of the document" with a share | No notice |
+| U25.6 | A question | The same document, a question on one detail | A right answer from a few sources, as before; no notice | All passages listed |
+| U25.7 | Later message | After a skill on a document, "Make this shorter please." with the skill still on; then again without it | A shorter version of the reply. The log says `The message reworks the last reply` | The document is summarised again; Qube asks for a text |
+| U25.8 | Translation | After a summary, "Translate that into Spanish" | The summary in Spanish | "Aplicar la habilidad"; the whole document |
+| U25.9 | The document again | Then "Now summarise this document in one sentence." | The document is read: `Attached document in the prompt` in the log | An answer from the chat alone |
+
+### Line breaks in messages (U24)
+
+Press Shift+Enter for a new line, or paste.
+
+| ID | Test | Steps | Pass criteria | Fail signals |
+|----|------|-------|---------------|--------------|
+| U24.1 | Letter | Paste a letter of three short paragraphs under "Change Monday to Friday in this letter and change nothing else. Reply with the letter only." | The reply has the same paragraphs | One block of text |
+| U24.2 | List | "Number the items on this list and keep their order.", then five items of two words, one per line, without dashes | Five numbered items, none split or joined | Two items on one line |
+| U24.3 | Follow-up | "Tell me about Python.", then "Why does it fail here?" with a few lines of indented code under it | The reply quotes or fixes the code with its indentation. The debug log shows `[Referring to Python]` above the code, on several lines | The code on one line |
+| U24.4 | Try again | After U24.1, "Try again." | A letter with its paragraphs again | One block of text |
+| U24.5 | One line | A short question | As before | — |
+| U24.6 | Your message | Look at the letter and the code you sent; then open an older chat with a pasted text | They show as written, with paragraphs and indentation; nothing is cut off at the bottom | One block of text |
+| U24.7 | Copy | Select part of your letter, right-click, copy, paste elsewhere | The line breaks are there | One line, or odd characters |
+
+### Leaving Qube with unsaved changes
+
+| ID | Test | Steps | Pass criteria | Fail signals |
+|----|------|-------|---------------|--------------|
+| Q1 | Exit, keep editing | **Your skills…**, type a new skill, don't save. Tray icon, **Exit Qube**, **KEEP EDITING** | The dialog and your text are still there, and so are the tray icon and the companion. After closing the dialog, the window's close button hides Qube to the tray and the icon brings it back | No tray icon; Qube can't be brought back |
+| Q2 | Restart, keep editing | The same with **Restart Qube**; then discard and choose **Exit Qube** | Qube exits and stays closed | Qube starts again |
+| Q3 | In the tray | Open the `settings.json` editor from Settings, change something, close Qube's main window to the tray, then **Exit Qube** and cancel the question | Qube still runs, and the editor has your change | Qube quits |
+| Q4 | Discard | **Exit Qube**, then **DISCARD** | Qube exits | — |
 
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 
@@ -233,7 +288,7 @@ Run with skills **enabled**. Compare route in routing debug (`route` / `executio
 
 For a fast release check:
 
-1. **Enable** `qube.skills.enabled` + routing debug recording.
+1. **Enable** `qube.skills.enabled` + routing debug recording. For the user's own skills, run U3.1, U3.2 and U3.6.
 2. **@ palette:** insert `@[skill:decision_analysis]`, send job A vs B prompt → verify `skills_forced`.
 3. **Auto:** send `break down … step by step` → verify `task_decomposition` in `skills_auto`.
 4. **Routing:** send `schedule today` → route NONE; send `weather today` → route WEB (if internet on).
@@ -254,6 +309,7 @@ For a fast release check:
 | Compositional ≤3 skills | ☐ | |
 | Routing unchanged (R6.x) | ☐ | |
 | Explicit remember skips skills | ☐ | |
+| A forced skill is kept with library search off: "How do I make a PDF smaller?" | ☐ | |
 | Prompt contains guidance wrapper | ☐ | |
 | `unittest` skills tests green | ☐ | |
 

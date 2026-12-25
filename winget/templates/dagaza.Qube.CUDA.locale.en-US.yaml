@@ -12,7 +12,7 @@ ShortDescription: Local AI desktop assistant (CUDA GPU offload build for NVIDIA)
 Description: >-
   Qube is a fully local, privacy-first AI desktop assistant. This package is
   the CUDA GPU offload build for NVIDIA GPUs.
-PackageUrl: https://github.com/dagaza/Qube
+PackageUrl: https://www.qubeapp.eu
 Tags:
   - ai
   - assistant

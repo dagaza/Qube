@@ -29,14 +29,14 @@ where.exe python   # should point inside .venv\Scripts
 
 ```powershell
 pytest tests/ -v --tb=short -m "not packaging"
-pip-audit -r requirements.txt --ignore-vuln CVE-2025-69872
+pip-audit -r requirements.txt --ignore-vuln CVE-2025-69872 --ignore-vuln CVE-2026-137940
 ```
 
 If `pytest` still resolves to `C:\Python310\Scripts\pytest.exe`, use:
 
 ```powershell
 python -m pytest tests/ -v --tb=short -m "not packaging"
-python -m pip_audit -r requirements.txt --ignore-vuln CVE-2025-69872
+python -m pip_audit -r requirements.txt --ignore-vuln CVE-2025-69872 --ignore-vuln CVE-2026-137940
 ```
 
 ## Full release build (optional)
@@ -160,6 +160,7 @@ Implementation: `core/bootstrap_download.py` (`bootstrap_download_should_mock`,
 | `Unknown config option: qt_api` | `pytest-qt` not installed (old global pytest) |
 | `pip-audit` not recognized | Not installed; run `pip install -r requirements-dev.txt` in venv |
 | `pip-audit` flags `diskcache` / CVE-2025-69872 | Transitive via `llama-cpp-python`; no patched release yet — audit step ignores this ID until upstream fixes it |
+| `pip-audit` flags `pillow` / CVE-2026-137940 | Transitive via `fastembed`; every release up to 13.0.0 is affected, and the fix is due in 13.1.0. The flaw is a crash in `ImageMath` division by -1, which Qube doesn't use — audit step ignores this ID; remove it once 13.1.0 is out |
 | Circular import in `prompt_blocks` | Fixed — import `render_system_ok_messages` from `core.prompt_renderers` |
 | `No module named 'packaging.version'` | Do not use a top-level or `tests/packaging/` folder — it shadows PyPI `packaging`. Release smoke tests live in `tests/release_smoke/` |
 | `iscc` not recognized / choco Access denied | Inno Setup not installed; install from [jrsoftware.org](https://jrsoftware.org/isinfo.php) or run `choco install innosetup -y` in **elevated** PowerShell |

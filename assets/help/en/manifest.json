@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.36",
+  "corpus_version": "1.0.47",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -322,6 +322,64 @@
         "faq.audit_session_privacy",
         "faq.log_redaction_sharing",
         "troubleshooting.search_models"
+      ]
+    },
+    {
+      "id": "features.your_own_skills",
+      "path": "features/your-own-skills.md",
+      "title": "Your own skills",
+      "type": "feature",
+      "tags": [
+        "skills",
+        "your-skills",
+        "composer"
+      ],
+      "synonyms": [
+        "custom skills",
+        "write a skill",
+        "create a skill",
+        "my own skills",
+        "user skills",
+        "prompt templates",
+        "saved prompts"
+      ],
+      "related": [
+        "reference.composer_skills",
+        "faq.instructions_skills_memory",
+        "features.custom_instructions",
+        "faq.at_mentions",
+        "features.settings.ai_models"
+      ]
+    },
+    {
+      "id": "features.custom_instructions",
+      "path": "features/custom-instructions.md",
+      "title": "Custom instructions",
+      "type": "feature",
+      "tags": [
+        "custom-instructions",
+        "instructions",
+        "profiles",
+        "system-prompt",
+        "reply-style"
+      ],
+      "synonyms": [
+        "custom instructions",
+        "system prompt",
+        "custom prompt",
+        "standing instructions",
+        "instruction profiles",
+        "reply style",
+        "answer style",
+        "how qube answers"
+      ],
+      "related": [
+        "features.settings.ai_models",
+        "faq.instructions_skills_memory",
+        "faq.at_mentions",
+        "faq.generation_parameters",
+        "faq.cognitive_router",
+        "faq.diagnostic_logs_advanced"
       ]
     },
     {
@@ -2023,9 +2081,33 @@
       ]
     },
     {
+      "id": "faq.instructions_skills_memory",
+      "path": "faq/instructions-skills-memory-preferences.md",
+      "title": "Instructions, skills, memory and preferences: which to use when",
+      "type": "faq",
+      "tags": [
+        "custom-instructions",
+        "skills",
+        "memory",
+        "preferences"
+      ],
+      "synonyms": [
+        "instructions vs memory",
+        "instructions vs skills",
+        "custom instructions or memory",
+        "where to put my preferences"
+      ],
+      "related": [
+        "features.custom_instructions",
+        "faq.memory_vs_library",
+        "faq.at_mentions",
+        "features.memory_manager"
+      ]
+    },
+    {
       "id": "release.whats_new",
       "path": "release/whats-new.md",
-      "title": "What's new in Qube Help (v1)",
+      "title": "What's new in Qube and its help",
       "type": "release",
       "tags": [
         "release",
@@ -2327,7 +2409,7 @@
       ],
       "doc_id": "faq.turn_diagnostics_composer",
       "heading": "Under the hood",
-      "answer": "Attach **`@[tool:diagnostics]`** (alias **`@[tool:underhood]`**, palette **Under the hood**) to ask the model to explain a reply's routing and retrieval from recorded forensics, or right\u2011click a reply \u2192 **Explain under the hood\u2026**. For tabbed traces use **Sources \u2192 INSPECT RETRIEVAL**. Ask **`@[tool:help]`** for this guide in Library \u2192 Qube."
+      "answer": "Type **`@diagnostics`** in the composer and press Enter to attach **Under the hood** (`@[tool:diagnostics]`) and ask the model to explain a reply's routing and retrieval from recorded forensics, or right\u2011click a reply \u2192 **Explain under the hood\u2026**. For tabbed traces use **Sources \u2192 INSPECT RETRIEVAL**. Ask **`@[tool:help]`** for this guide in Library \u2192 Qube."
     },
     {
       "id": "faq.log_redaction_sharing.redact",
@@ -3035,6 +3117,101 @@
       "doc_id": "troubleshooting.library_search_empty",
       "heading": "Empty Library search",
       "answer": "Confirm files finished ingesting (**Chunks Indexed**), search models are ready under **Settings \u2192 Knowledge** (**Prepare search models**), and attach `@[tool:library]` or enable **Local Knowledge Base**."
+    },
+    {
+      "id": "features.your_own_skills.limits",
+      "question_patterns": [
+        "long skill",
+        "skill length",
+        "skill characters",
+        "many skills"
+      ],
+      "doc_id": "features.your_own_skills",
+      "heading": "How long a skill can be",
+      "answer": "A skill you write can be up to **1,000 characters** long, and you can keep up to **50** skills. A name can have up to 60 characters and a description up to 120. One clear approach works better than many small rules. Write them in **Settings → AI & Models → Reasoning skills → Your skills…**."
+    },
+    {
+      "id": "features.your_own_skills.storage",
+      "question_patterns": [
+        "store skills",
+        "skills stored",
+        "skills sent",
+        "skills computer",
+        "skills private"
+      ],
+      "doc_id": "features.your_own_skills",
+      "heading": "Where the skills you wrote are stored",
+      "answer": "Qube stores your skills on your computer, in `instruction_profiles.json` in its data folder, and includes them in backups. With the **Internal Engine** they never leave your computer. With an **External Server**, a skill is sent to the server you configured with each message that uses it."
+    },
+    {
+      "id": "features.your_own_skills.left_out",
+      "question_patterns": [
+        "skill left",
+        "skill ignored",
+        "skill skipped",
+        "skill dropped"
+      ],
+      "doc_id": "features.your_own_skills",
+      "heading": "Why a skill was left out",
+      "answer": "Qube tells you when a reply doesn't use a skill you picked, and why. At most **three** skills apply to one message, and a skill that doesn't fit with the model's context window is left out whole: shorten it, use one at a time, or raise **Context limit** in **Settings → AI & Models**. Skills are also left out when Qube saves something you asked it to remember, or when the message asked for a source that is turned off."
+    },
+    {
+      "id": "features.your_own_skills.cannot",
+      "question_patterns": [
+        "skill search",
+        "skill web",
+        "skill files",
+        "skill internet"
+      ],
+      "doc_id": "features.your_own_skills",
+      "heading": "What a skill can't do",
+      "answer": "A skill can't start a web search or open files. In the same message, type **@** and choose **Tools**, then **Internet** or **Library** (`@[tool:internet]`, `@[tool:library]`). The skill then shapes how Qube answers from what it finds."
+    },
+    {
+      "id": "features.your_own_skills.where",
+      "question_patterns": [
+        "write skill",
+        "create skill",
+        "custom skill",
+        "edit skill",
+        "change skill",
+        "delete skill",
+        "write skills",
+        "create skills"
+      ],
+      "doc_id": "features.your_own_skills",
+      "heading": "Your own skills (AI & Models)",
+      "answer": "Open **Settings → AI & Models → Reasoning skills** and click **Your skills…**. Click **New**, give the skill a name, write what Qube should do, and click **Save**. To use it, type **@** in your message, choose **Skills**, then pick it. Your own skills are marked **Yours** in the list.",
+      "action_id": "open_settings_ai_models"
+    },
+    {
+      "id": "features.custom_instructions.where",
+      "question_patterns": [
+        "set custom instructions",
+        "where are custom instructions",
+        "how to set custom instructions",
+        "turn off custom instructions",
+        "system prompt",
+        "standing instructions",
+        "instruction profile",
+        "make qube always reply"
+      ],
+      "doc_id": "features.custom_instructions",
+      "heading": "Custom instructions (AI & Models)",
+      "answer": "Open **Settings → AI & Models → Custom instructions**. Click **New**, name the profile, and type how you'd like Qube to answer, such as the language, length or format. Qube saves as you type and follows the active profile from your next message. Choose **None** to go back to Qube's defaults.",
+      "action_id": "open_settings_ai_models"
+    },
+    {
+      "id": "faq.instructions_skills_memory.which",
+      "question_patterns": [
+        "custom instructions and memory",
+        "memory or custom instructions",
+        "custom instructions or memory",
+        "custom instructions vs memory"
+      ],
+      "doc_id": "faq.instructions_skills_memory",
+      "heading": "Instructions, skills, memory and preferences",
+      "answer": "Use **custom instructions** for how every reply should be written, **memory** for facts about you that Qube uses when they're relevant, a **skill** from the **@** list for a way of thinking, which stays on your messages until you remove its chip, and **@ tools** or the **Web** button to choose where an answer comes from."
     }
   ],
   "actions": []

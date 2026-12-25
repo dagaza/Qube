@@ -40,9 +40,16 @@ class SkillsRouterNonRegressionTests(unittest.TestCase):
         self.assertEqual(_simulate("search the web for python tutorials"), "WEB")
 
     def test_skills_package_does_not_import_cognitive_router(self) -> None:
-        skills_dir = Path(ROOT) / "core" / "skills"
+        self._assert_package_does_not_import_router("skills")
+
+    def test_user_instructions_package_does_not_import_cognitive_router(self) -> None:
+        self._assert_package_does_not_import_router("user_instructions")
+
+    def _assert_package_does_not_import_router(self, package: str) -> None:
+        files = sorted((Path(ROOT) / "core" / package).rglob("*.py"))
+        self.assertTrue(files)
         forbidden = ("cognitive_router", "memory_filters")
-        for py in skills_dir.rglob("*.py"):
+        for py in files:
             tree = ast.parse(py.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):

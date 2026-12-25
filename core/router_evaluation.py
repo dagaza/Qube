@@ -16,6 +16,7 @@ from typing import Any, Iterable, Optional
 
 import numpy as np
 
+from core.discourse_subject import asks_about_something_new
 from core.memory_filters import (
     detect_explicit_remember,
     detect_file_search_intent,
@@ -385,9 +386,14 @@ def simulate_execution_route(
     follow_up: Any = None,
     discourse_state: Any = None,
     case_flags: Optional[dict[str, Any]] = None,
+    history: Any = None,
 ) -> tuple[str, str]:
     """
     Apply LLMWorker-style post-router overrides.
+
+    ``history`` is the conversation before the turn. Without it the follow-up
+    downgrade cannot tell a follow-up about something new (plan S66) and applies
+    as before; ``evaluate_case`` passes it.
 
     Returns ``(execution_route, override_reason)``.
     """
@@ -442,6 +448,11 @@ def simulate_execution_route(
         and execution_route in ("MEMORY", "RAG", "HYBRID")
         and not narrative_active
         and not decision.get("recall_fusion")
+        # Plan S66 (A2n, D155): a follow-up about something new keeps its route, as in LLMWorker.
+        and not (
+            history is not None
+            and asks_about_something_new(prompt, history, getattr(discourse_state, "subject", None))
+        )
     ):
         execution_route = "NONE"
         override_reason = "discourse_follow_up_downgrade"
@@ -773,6 +784,7 @@ def evaluate_case(
             follow_up=follow_up,
             discourse_state=discourse_state,
             case_flags=case.flags,
+            history=case.history,
         )
         execution_pre_norm = normalize_route(execution_pre)
 

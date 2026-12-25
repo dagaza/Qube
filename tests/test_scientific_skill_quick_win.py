@@ -54,7 +54,6 @@ class TestScientificSkillQuickWin(unittest.TestCase):
             min_activation_score=0.55,
             max_active_skills=3,
             total_prompt_char_budget=1200,
-            embedding_boost_enabled=True,
             debug_log_enabled=False,
         )
         result = activate_skills(
@@ -65,7 +64,8 @@ class TestScientificSkillQuickWin(unittest.TestCase):
         self.assertIsNone(result.skipped_reason)
         self.assertEqual(len(result.activations), 1)
         self.assertEqual(result.activations[0].skill_id, "scientific_research")
-        self.assertIn("Findings", result.prompt_block)
+        self.assertIn("Findings", result.requested_block)  # Qube forces it: the requested approach block (U18b)
+        self.assertEqual(result.prompt_block, "")
 
 
 if __name__ == "__main__":

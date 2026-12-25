@@ -32,7 +32,33 @@ Structure your answer:
 5) Issue report snippet — a markdown fenced block with: app version, truncated session id, message id, route, model, and a 5-line summary"""
 
 
-def diagnostics_system_addendum() -> str:
+# U3f (UV99): how to read the user-instructions fields (U3c). Without it, models read ``soft_hints_dropped`` as hints
+# that applied. Sent only when the explained turn involved a profile, so with none the text is unchanged (UD6).
+_INSTRUCTIONS_FIELDS_SECTION = """User instructions (read orchestration.routing.record.instructions):
+- instructions_active true means the user's own standing instructions (their profile) were in that turn's prompt; instructions_governs lists what they set, such as length or format.
+- soft_hints_dropped lists Qube's own default style hints that were NOT sent because the user's instructions set the same thing: those hints did not apply, the user's instructions did.
+- instructions_skipped_reason says why no instructions were in the prompt: none_active (no profile is active), diagnostics (never on @diagnostics turns) or window (the model's context window could not hold them).
+- The instructions apply on every route and strategy. The bundle never holds their text or name; do not guess them."""
+
+
+def explained_turn_involved_instructions(bundle: dict | None) -> bool:
+    """True when the bundle's explained turn had the user's instructions in its prompt, or left them out because the
+    window couldn't hold them (U3b): its routing record's ``instructions`` block says so."""
+    if not isinstance(bundle, dict):
+        return False
+    orchestration = bundle.get("orchestration")
+    routing = orchestration.get("routing") if isinstance(orchestration, dict) else None
+    record = routing.get("record") if isinstance(routing, dict) else None
+    fields = record.get("instructions") if isinstance(record, dict) else None
+    if not isinstance(fields, dict):
+        return False
+    return fields.get("instructions_active") is True or fields.get("instructions_skipped_reason") == "window"
+
+
+def diagnostics_system_addendum(bundle: dict | None = None) -> str:
+    """The @diagnostics system text; with the user-instructions section when the explained turn involved a profile."""
+    if explained_turn_involved_instructions(bundle):
+        return _DIAGNOSTICS_SYSTEM_ADDENDUM + "\n\n" + _INSTRUCTIONS_FIELDS_SECTION
     return _DIAGNOSTICS_SYSTEM_ADDENDUM
 
 

@@ -337,7 +337,7 @@ class RoutingDebugSerializeForLogTests(unittest.TestCase):
         self.assertIn("tier3_lane_bias", payload)
         self.assertIn("model_router", payload)
         self.assertIn("chat_contract", payload)
-        self.assertIn("engine_input_trace", payload)
+        self.assertNotIn("engine_input_trace", payload)
         self.assertNotIn("trace", payload)
         self.assertNotIn("decision", payload)
 
@@ -345,6 +345,18 @@ class RoutingDebugSerializeForLogTests(unittest.TestCase):
         payload = serialize_record_for_log(self._record(), verbose=True, redact_query=False)
         self.assertIn("trace", payload)
         self.assertIn("decision", payload)
+
+    def test_the_log_never_carries_the_prompt(self) -> None:
+        # U3c, UV97: the engine-input trace holds the whole prompt; it stays in the in-app record only.
+        record = self._record()
+        for verbose in (False, True):
+            line = json.dumps(serialize_record_for_log(record, verbose=verbose, redact_query=False))
+            self.assertNotIn("engine_input_trace", line)
+        verbose_payload = serialize_record_for_log(record, verbose=True, redact_query=False)
+        self.assertIn("model_router", verbose_payload["trace"])
+        self.assertEqual(verbose_payload["decision"]["route"], "hybrid")
+        self.assertEqual(record.trace["engine_input_trace"], {"trace_id": 42})
+        self.assertEqual(record.decision["trace"]["engine_input_trace"], {"trace_id": 42})
 
     def test_redacted_query(self) -> None:
         payload = serialize_record_for_log(self._record(), verbose=False, redact_query=True)
@@ -396,6 +408,10 @@ class RoutingDebugEnvFlagsTests(unittest.TestCase):
 
 
 class RoutingDebugSinkTests(unittest.TestCase):
+    def setUp(self) -> None:
+        # Importing main attaches the app's own sink, and attaching again keeps the first one.
+        detach_routing_debug_file_sink_for_tests()
+
     def tearDown(self) -> None:
         detach_routing_debug_file_sink_for_tests()
         lg = logging.getLogger(ROUTING_DEBUG_LOGGER_NAME)
@@ -797,6 +813,107 @@ class RetrievalOutcomeTests(unittest.TestCase):
         assert updated is not None
         self.assertEqual(updated.trace["skills"]["skills_prompt_chars"], 120)
         self.assertEqual(updated.decision["skills_active"][0]["id"], "task_decomposition")
+
+    def test_merge_instructions_into_latest(self) -> None:
+        # U3c (UD9, UD19): the instructions fields join the decision and the trace, as the skills do.
+        buf = RoutingDebugBuffer()
+        self.assertIsNone(buf.merge_instructions_into_latest(_instructions_fields()))  # no record yet
+        buf.append(build_record(query="q", decision={"route": "none", "strategy": "adaptive_v4"}, session_id="s", turn_id=1))
+        self.assertIsNone(buf.merge_instructions_into_latest({}))
+        fields = _instructions_fields()
+        updated = buf.merge_instructions_into_latest(fields)
+        assert updated is not None
+        self.assertIs(buf.latest(), updated)
+        self.assertEqual(updated.trace["instructions"], fields)
+        self.assertEqual(updated.decision["instructions_governs"], ["format", "length"])
+        fields["instructions_governs"].append("follow_ups")  # a copy is kept
+        self.assertEqual(updated.trace["instructions"]["instructions_governs"], ["format", "length"])
+
+    def test_the_log_carries_the_instructions_fields(self) -> None:
+        trace = _base_trace()
+        rec = build_record(query="q", decision={"route": "none", "trace": trace}, session_id="s", turn_id=1)
+        self.assertNotIn("instructions", serialize_record_for_log(rec))
+        buf = RoutingDebugBuffer()
+        buf.append(rec)
+        merged = buf.merge_instructions_into_latest(_instructions_fields())
+        self.assertEqual(serialize_record_for_log(merged)["instructions"], _instructions_fields())
+
+    def _with_outcome(self) -> RoutingDebugBuffer:
+        """A record with its retrieval outcome, taken as the worker takes it: before the budget, so both traces empty."""
+        buf = RoutingDebugBuffer()
+        decision = {"route": "web", "strategy": "adaptive_v4"}
+        buf.append(build_record(query="q", decision=decision, session_id="s", turn_id=1))
+        outcome = build_retrieval_outcome_snapshot(
+            decision=decision, execution_route_pre_downgrade="WEB", execution_route_final="WEB",
+            memory_hits=0, rag_hits=0, web_hits=2,
+        )
+        self.assertEqual((outcome["retrieval_budget"], outcome["history_window"]), ({}, {}))
+        buf.merge_retrieval_outcome_into_latest(outcome)
+        return buf
+
+    def test_merge_budget_into_latest(self) -> None:
+        # U3f (UV98): the S10 and S17 traces fill the outcome in place; every other field stays.
+        budget, window = _budget_traces()
+        self.assertIsNone(RoutingDebugBuffer().merge_budget_into_latest(retrieval_budget=budget, history_window=window))
+        bare = RoutingDebugBuffer()
+        bare.append(build_record(query="q", decision={"route": "none", "strategy": "adaptive_v4"}, session_id="s", turn_id=1))
+        before = bare.latest()
+        self.assertIsNone(bare.merge_budget_into_latest(retrieval_budget=budget, history_window=window))  # no outcome
+        self.assertIs(bare.latest(), before)
+        buf = self._with_outcome()
+        self.assertIsNone(buf.merge_budget_into_latest(retrieval_budget=None, history_window=None))
+        outcome_before = dict(buf.latest().trace["retrieval_outcome"])
+        updated = buf.merge_budget_into_latest(retrieval_budget=budget, history_window=window)
+        assert updated is not None
+        self.assertIs(buf.latest(), updated)
+        outcome = updated.trace["retrieval_outcome"]
+        self.assertEqual((outcome["retrieval_budget"], outcome["history_window"]), (budget, window))
+        self.assertEqual({k: v for k, v in outcome.items() if k not in ("retrieval_budget", "history_window")},
+                         {k: v for k, v in outcome_before.items() if k not in ("retrieval_budget", "history_window")})
+        self.assertEqual((updated.decision["retrieval_budget"], updated.decision["history_window"]), (budget, window))
+        self.assertEqual(updated.decision["route"], "web")
+        window["kept"] = 99  # a copy is kept
+        self.assertEqual(updated.trace["retrieval_outcome"]["history_window"]["kept"], 3)
+        self.assertEqual(updated.decision["history_window"]["kept"], 3)
+
+    def test_merge_budget_fills_what_it_is_given(self) -> None:
+        budget, _window = _budget_traces()
+        buf = self._with_outcome()
+        updated = buf.merge_budget_into_latest(retrieval_budget=budget, history_window=None)
+        assert updated is not None
+        self.assertEqual(updated.trace["retrieval_outcome"]["retrieval_budget"], budget)
+        self.assertEqual(updated.trace["retrieval_outcome"]["history_window"], {})
+
+    def test_the_log_carries_the_budget_traces(self) -> None:
+        budget, window = _budget_traces()
+        buf = self._with_outcome()
+        self.assertEqual(serialize_record_for_log(buf.latest())["retrieval_outcome"]["history_window"], {})
+        merged = buf.merge_budget_into_latest(retrieval_budget=budget, history_window=window)
+        line = serialize_record_for_log(merged)["retrieval_outcome"]
+        self.assertEqual((line["retrieval_budget"], line["history_window"]), (budget, window))
+
+
+def _budget_traces() -> tuple[dict[str, Any], dict[str, Any]]:
+    """S10's and S17's traces as the worker writes them: numbers and reasons, no text."""
+    return (
+        {"chars": 6352, "tokens": 1588, "n_ctx": 4096, "reason": "n_ctx", "used_chars": 92,
+         "instructions_chars": 445, "instructions_tokens": 112},
+        {"kept": 3, "dropped": 0, "tokens": 44, "budget_tokens": 816, "reason": "fits", "truncated": False,
+         "counter": "estimate", "instructions_chars": 445, "instructions_tokens": 112},
+    )
+
+
+def _instructions_fields() -> dict[str, Any]:
+    """U3c's fields as a turn with a profile records them: no text, no name (§5.9)."""
+    return {
+        "instructions_active": True,
+        "instructions_profile_id": "p-1",
+        "instructions_chars": 91,
+        "instructions_hash8": "0badf00d",
+        "instructions_governs": ["format", "length"],
+        "soft_hints_dropped": ["reply_shape.structured_default", "align.soft_length"],
+        "instructions_skipped_reason": "",
+    }
 
 
 if __name__ == "__main__":

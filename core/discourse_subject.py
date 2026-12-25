@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable, Optional
 
 from core.discourse_acronyms import extract_acronym_definitions
+from core.discourse_patterns import question_after_frame
 from core.retrieval_query_cleanup import strip_request_frames
 
 RELATION_CONTINUATION = "continuation"
@@ -166,6 +167,13 @@ _PREDICATE_STOP = frozenset(
         "contain contains have has need needs exist exists matter matters"
     ).split()
 )
+# Plan S66 (A0, D155): in "Do my garden notes say when to water?" the subject ends
+# before the verb. Do-support takes the base form; words that are often nouns
+# ("note", "list", "show", "state") are left out.
+_DO_LEADS = frozenset(("do", "does", "did"))
+_REPORTING_VERBS = frozenset(
+    "say mention cover include describe explain allow discuss talk mean recommend suggest specify permit".split()
+)
 _PRONOUN_LEADS = frozenset("it its they them this that these those he she we you i there".split())
 _STOPWORDS = frozenset(
     (
@@ -244,10 +252,11 @@ def _yes_no_subject(text: str) -> Optional[str]:
     words = m.group(1).split()
     if not words or words[0].lower() in _PRONOUN_LEADS:
         return None
+    do_lead = text.strip().split(None, 1)[0].lower() in _DO_LEADS
     out: list[str] = []
     for word in words[:5]:
         bare = word.strip(",;:").lower()
-        if bare in _PREDICATE_STOP:
+        if bare in _PREDICATE_STOP or (do_lead and out and bare in _REPORTING_VERBS):
             break
         out.append(word.strip(",;:"))
     if not out or len(out) > 4:
@@ -482,9 +491,11 @@ def relate_turn(
     """How ``turn`` relates to the tracked ``subject``.
 
     Returns ``(relation, new_subject, facet, reasons)``. ``earlier_turn``: the
-    turn is in the history being replayed (``extract_turn_subject``).
+    turn is in the history being replayed (``extract_turn_subject``). A turn
+    "<frame>: <question>" whose frame only points forward is related by its
+    question (plan S66, D155).
     """
-    raw = _COMPOSER_TOKEN.sub("", turn or "").strip()
+    raw = _COMPOSER_TOKEN.sub("", question_after_frame(turn)).strip()
     cleaned = clean_turn(raw)
     body = _strip_connective(cleaned)
     own = extract_turn_subject(raw, earlier_turn=earlier_turn)
@@ -850,6 +861,65 @@ def compose_retrieval_text(turn: str, track: SubjectTrack) -> Optional[str]:
     return f"{subject} {body}"
 
 
+# Plan S66 (A2n, D155): what a follow-up asks about, after "about", "on", "what about",
+# "mention", "cover" or "include", up to the end or a closing "in it / in them / there".
+_NEW_FACET = re.compile(
+    r"\b(?:about|on|regarding|concerning|mention|mentions|cover|covers|include|includes)\s+(.+?)"
+    r"\s*(?:[?.!]|$|\b(?:in\s+(?:it|them|there)|there)\b)",
+    re.I,
+)
+# Words that name no facet of their own: function words, request and format words.
+_NOT_A_FACET = _STOPWORDS | _FRAME_WORDS | _PRONOUN_LEADS | frozenset(
+    (
+        "can could would should will shall may might must does did done doing have has had having get gets got "
+        "say says said tell told give gave show make made put take took use used want need know think mean means "
+        "like just also only again even still really very much many few lot lots bit thing things way ways "
+        "simply simpler simple short shorter brief briefly long longer plain clear clearer easy easier quick quickly "
+        "table list bullet bullets sentence sentences paragraph line lines words word example examples summary "
+        "summarise summarize summarised translate english french german spanish detail details meaning normal "
+        "usual okay fine sure true right wrong yes yeah answer reply question point part version step steps "
+        "first second third last next often how why what when where which who whose whom here there then than "
+        "into onto over under about above below between after before during while because since until so if or "
+        "not no nor all any each every both either neither some such own same other another anything something "
+        "everything nothing someone anyone everyone none mine yours ours theirs his hers him her she he i me my we "
+        "us our you your they them their its it this that these those am is are was were be been being "
+        "anyway though although however whether else instead rather quite enough too"
+    ).split()
+)
+_FACET_WORD = re.compile(r"[a-z][a-z'-]{2,}")
+
+
+def _word_stem(word: str) -> str:
+    for suffix in ("ings", "ing", "ies", "es", "s", "ed"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            return word[: -len(suffix)]
+    return word
+
+
+def asks_about_something_new(turn: str, history: Iterable[Any] | None, subject: str | None) -> bool:
+    """True when a follow-up asks about something the conversation does not hold (plan S66, D155).
+
+    The words after "about", "on", "what about", "mention", "cover" or "include" hold
+    one that is in no earlier message and not in ``subject``: "What do my garden notes
+    say about the bed behind the shed?", "Is there anything in them about grafting?".
+    S28's downgrade keeps a library or memory route for such a turn. ``history`` may or
+    may not end with ``turn`` (the worker persists the user message first).
+    """
+    m = _NEW_FACET.search(clean_turn(turn))
+    if not m:
+        return False
+    current = (turn or "").strip()
+    held: set[str] = set()
+    for message in history or []:
+        text = _content(message)
+        if text.strip() != current:
+            held.update(_word_stem(w) for w in _FACET_WORD.findall(text.lower()))
+    held.update(_word_stem(w) for w in _FACET_WORD.findall((subject or "").lower()))
+    return any(
+        w not in _NOT_A_FACET and _word_stem(w) not in held for w in _FACET_WORD.findall(m.group(1).lower())
+    )
+
+
 __all__ = [
     "REASON_ANSWER_REFERENT",
     "REASON_LIST_ITEM",
@@ -859,6 +929,7 @@ __all__ = [
     "RELATION_NONE",
     "RELATION_NO_PRIOR",
     "SubjectTrack",
+    "asks_about_something_new",
     "clean_turn",
     "compose_retrieval_text",
     "context_signals",

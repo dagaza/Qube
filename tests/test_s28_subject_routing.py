@@ -112,7 +112,12 @@ class TestFollowUpDowngrade(unittest.TestCase):
     def _route(self, history, turn, router_route):
         fu, st, _r = build_discourse_resolution(turn, list(history))
         return simulate_execution_route(
-            prompt=turn, decision={"route": router_route}, config=RouterEvalConfig(), follow_up=fu, discourse_state=st
+            prompt=turn,
+            decision={"route": router_route},
+            config=RouterEvalConfig(),
+            follow_up=fu,
+            discourse_state=st,
+            history=list(history),
         )
 
     def test_recall_is_not_dropped_for_a_turn_without_the_subject(self):
@@ -121,9 +126,14 @@ class TestFollowUpDowngrade(unittest.TestCase):
         self.assertEqual(self._route(LEDGER, "Remind me what we concluded about my bread last time.", "hybrid"), ("HYBRID", ""))
 
     def test_a_follow_up_on_the_subject_still_stays_in_chat(self):
-        self.assertEqual(
-            self._route(OAUTH, "what about the security risks?", "rag"), ("NONE", "discourse_follow_up_downgrade")
-        )
+        for turn in ("Tell me more.", "What about the authorization code flow?"):
+            with self.subTest(turn=turn):
+                self.assertEqual(self._route(OAUTH, turn, "rag"), ("NONE", "discourse_follow_up_downgrade"))
+
+    def test_a_follow_up_about_something_new_keeps_its_route(self):
+        # Plan S66 (D155): the conversation holds nothing about security risks. Before
+        # S66 this turn stayed in chat, as the test above.
+        self.assertEqual(self._route(OAUTH, "what about the security risks?", "rag"), ("RAG", ""))
 
 
 class TestWebVeto(unittest.TestCase):

@@ -1,5 +1,43 @@
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
+**In short:** tell Qube how to answer with **custom instructions**, write **your own skills**, and get answers from the whole of an attached document instead of a few passages. "Remember that …" now saves what you ask, and pasted text keeps its line breaks.
+
+### Added
+- **Chat:** **Custom instructions** tell Qube how to answer, such as the language, length, format or tone. They apply to every chat reply, and to the language and tone of deep research findings. Keep up to 50 profiles of 4,000 characters each in **Settings → AI & Models → Custom instructions** and choose one, or **None**. Qube shows what your instructions set and notes where one can't work. They never choose searches or tools, and Qube's rules on sources and accuracy still apply. They stay on your computer, or go with each message to the External Server you configured.
+- **Skills:** Write your own skills: an approach for a task you repeat, such as a weekly report or a lesson plan. Keep up to 50 of 1,000 characters each in **Settings → AI & Models → Reasoning skills → Your skills…**, then type @ in a message and pick one. They're used only when you pick them, can't start a search or open files, and are included in backups.
+
+### Changed
+- **Attached documents:** Qube now reads a small one whole, up to about 8,000 characters, with every message, as long as the context window has room. For a task on a larger one, such as a summary or a translation, the whole text also goes in when there is room. When there isn't, Qube uses passages from all over the document and tells you what share of it the reply is based on. It used to look up about five matching passages, so "Summarise this" was answered from part of the text. Replies can take longer to start. Questions about a larger document are looked up as before.
+- **Skills:** A skill you add with @ now stays in the message box after you send, until you remove it or open another chat. You can also send an attached document with a skill and no message.
+
+### Fixed
+- **Chat:** Your messages keep their line breaks and indentation, both for the model and on screen, in older chats too. Qube put every message on one line, so a pasted letter lost its paragraphs, code its indentation and a table its empty cells. In a chat with an attached conversation, the model still gets them on one line.
+- **Chat:** With a document attached, "Make this shorter" or "Translate that into Spanish" now works on Qube's last reply instead of the document. To work on the document, name it: "Make the document shorter". English requests only; others work as before.
+- **Chat:** Qube now tells the model which document you attached. Some models asked you to paste the text.
+- **Memory:** "Remember that …" now saves the fact before the reply, and Qube says so when it can't. With **Enable Memory Enrichment & Reflection** off, as it is by default, Qube said it had made a note but saved nothing. "Don't forget my … is …" and "Remember this: …" work too, and asking for a memory you once deleted brings it back.
+- **Memory:** Qube uses the facts you asked it to remember in ordinary chat, when they bear on your question. Its daily clean-up no longer deletes them.
+- **Memory:** Asked in a new chat for something about you that it was never told, such as "When is my wedding anniversary?", Qube now tells the model to say it isn't saved. Smaller models can still make up an answer, more so later in a chat.
+- **Search:** Mentioning a document or the web is no longer taken as a request to search, and neither are words such as "according to" inside a long pasted text. "How do I make a PDF smaller?" could make Qube say that library search is off and leave out the skills you had picked. In the same way, "note that" in a pasted text is no longer taken as a request to remember something.
+- **Library:** With library search on, a clear request such as "What does the lease say about pets?" now always searches your documents. Many were answered without looking. "What do my garden notes say about …?" and "Do my lab files cover …?" now work too.
+- **Chat:** A question after a short instruction, such as "Please be brief: what does pip do?", is now a new question instead of a follow-up on the last answer. "Did he win a Nobel Prize?" after a question about a person now refers to that person.
+- **Chat:** Numbered lists are no longer cut off at "4." in longer chats, and a reply that keeps repeating the same paragraph is stopped after a few copies. Some small models did that for over three minutes.
+- **Chat:** With a context of about 2,000 tokens, Qube no longer forgets the conversation between messages. On small contexts such as 4,096 tokens, more of the conversation and of the search results now fits.
+- **Chat:** With gpt-oss, asking for more detail on a short answer now gets a fuller reply in a few short sections.
+- **Deep research:** On a small context window, deep research now writes its findings instead of failing with "the model call failed". It leaves out the lowest-ranked sources that don't fit and says how many. When not even one fits, the report names **Context limit** in **Settings → AI & Models**.
+- **Scientific evidence:** Answers to health questions carry Qube's "not medical advice" caution more reliably: also with plurals such as "patients", with everyday words such as "heartburn", and when none of the sources found address the question.
+- **Local models:** A model too large for the graphics memory no longer crashes Qube at the first message. On a graphics card, Qube puts as many layers on the GPU as fit. On a graphics chip that shares the main memory, it tries a smaller context first and then loads the model on the CPU. A message says so, and your **GPU offload layers** setting isn't changed. This covers Windows and Linux.
+- **Local models:** Switching to another model, or changing the context size, right after sending a message can no longer crash Qube.
+- **Skills:** When a skill you pick with @ is left out of a reply, Qube now says which one and why, and a skill's text is never cut short. With **Enable compositional reasoning skills** off, a skill you pick no longer brings others along. With three picked, a reply from scientific sources keeps Qube's guidance on citing.
+- **Composer:** In the `@` list, Enter now picks what you typed: `@library` attaches **Library** and `@int` attaches **Internet**, each with one Enter. A search for a skill now shows the best matches.
+- **App:** Choosing **Exit Qube** or **Restart Qube** and then keeping your unsaved changes now leaves Qube as it was. The tray icon and the desktop companion disappeared, the next exit could restart Qube, and changes in the `settings.json` editor could be lost.
+- **Dialogs:** Pressing Enter in a dialog that asks for a name, such as New Folder or Rename Conversation, now confirms it instead of closing it.
+- **Help and diagnostics:** **Under the hood** is now found by typing `@diagnostics`, and it shows how much of the conversation and of the search results fit in the context window; those numbers were always empty. The help lists controls of **Settings → General** and **Settings → Knowledge** that were missing.
+
+### Security
+- **Dependencies:** `pypdf` is updated to 7.2.0, which fixes CVE-2026-150312. Qube's own code reads PDFs with another library.
+
 ## [1.4.9] - 2026-12-13
 
 ### Added

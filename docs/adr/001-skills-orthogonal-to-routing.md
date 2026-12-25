@@ -4,6 +4,13 @@
 **Date:** 2026-06-13  
 **Deciders:** Qube maintainers (documented after external architecture review)
 
+> **Update, 2026-12-22 (user instructions plan, Phase 5).** The decision stands: skills never route. What changed is where
+> their text goes. Skills the user asks for with `@`, and `scientific_research` when Qube adds it on turns with scientific
+> sources, go into a `[REQUESTED APPROACH]` block just before the question; auto-detected skills keep the `=== REASONING
+> GUIDANCE ===` block in the system message. Users can write skills of their own (`core/skills/user_skill.py`): they never
+> score, so they never start by themselves, and their text can't choose a tool. Embedding boosts are gone, so option C's
+> "same pattern as optional embedding boost" describes the past.
+
 ## Context
 
 Qube has two related but distinct subsystems:

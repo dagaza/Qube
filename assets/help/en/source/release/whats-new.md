@@ -1,16 +1,30 @@
-# What's new in Qube Help (v1.0.34)
+# What's new in Qube 1.5.0 and its help (v1.0.47)
 
 ## Common questions
 
+- What's new in Qube 1.5.0?
 - What changed in the help documentation?
 - How do I search built-in help from chat?
 - Where is the full documentation index?
 
+## New in Qube 1.5.0
+
+1. **[Custom instructions](../features/custom-instructions.md)** — tell Qube how to answer, such as the language, length, format or tone, in **Settings → AI & Models → Custom instructions**. They apply to every chat reply.
+2. **[Your own skills](../features/your-own-skills.md)** — write an approach for a task you repeat in **Settings → AI & Models → Reasoning skills → Your skills…**, then type **@** in a message and pick it. [Which to use when](../faq/instructions-skills-memory-preferences.md) compares the two with memory and preferences.
+3. **[Attached documents](../faq/sticky-library-document-chat.md)** — Qube reads a small one whole. For a task on a larger one, such as a summary, it uses the whole text when it fits, and otherwise tells you what share the reply is based on.
+4. **"Remember that …"** — saves the fact before the reply, and Qube says so when it can't. Chat uses these facts when they bear on your question. See [Manage long-term memory](../workflows/manage-long-term-memory.md).
+5. **Pasted text** — letters, lists, tables and code keep their line breaks, for the model and in the chat.
+6. **Large local models** — one that doesn't fit in the graphics memory no longer crashes Qube at the first message. See [Hardware tuning (Internal Engine)](../faq/hardware-tuning-internal-engine.md).
+
+`CHANGELOG.md` in Qube's repository lists every change.
+
 ## What it is
 
-This page summarizes the **v English help corpus** shipped with Qube. The corpus lives in **Library → Qube** and powers **`@[tool:help]`** in **Conversations**.
+This page lists what's new in Qube, and summarizes the **English help corpus** shipped with it. The corpus lives in **Library → Qube** and powers **`@[tool:help]`** in **Conversations**.
 
 **Current app builds** can **add documents from Conversations** — composer upload button, **@ → Files → Upload new document…**, and drag-and-drop into chat, with the same indexing pipeline as Library. See [Add a document from Conversations](../workflows/add-document-from-conversations.md).
+
+**v1.0.35** documents **sticky library document scope per chat** — file chip persistence, voice follow-ups, session restore, composer hint, and **Settings → General → Composer** toggles. See [Sticky library document for one chat](../faq/sticky-library-document-chat.md) and [Chat with a library document](../workflows/chat-with-a-library-document.md).
 
 **v1.0.34** documents **read-only** built-in **Library → Qube** help (no delete/rename/move) and automatic help re-index when articles are missing.
 

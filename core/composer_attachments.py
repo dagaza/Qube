@@ -21,6 +21,8 @@ _TOKEN_RE = re.compile(
 CONVERSATION_REF_BUDGET = 7000
 
 # Single-token shorthands for tools whose palette label contains spaces.
+# Old names, still read in typed tokens such as ``@[tool:underhood]`` so that text already written keeps working, but
+# no longer offered in the @ list, its tooltip or the help: ``@diagnostics`` is the name (UD80).
 COMPOSER_TOOL_ID_ALIASES: dict[str, str] = {
     "underhood": "diagnostics",
     "underthehood": "diagnostics",
@@ -205,7 +207,7 @@ _TOOL_USAGE_HINTS: dict[str, str] = {
     "help": "Use for how-to questions, settings locations, and troubleshooting.",
     "diagnostics": (
         "Use to investigate routing, retrieval, and generation for a prior reply. "
-        "Shorthand: @[tool:underhood] (the label is multi-word; spaces cannot follow @)."
+        "Shorthand: @diagnostics."
     ),
     "memory": "Use to recall facts saved from past chats.",
     "science": "Same routing as @evidence; prefer @evidence in the palette.",

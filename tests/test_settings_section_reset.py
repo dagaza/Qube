@@ -61,3 +61,47 @@ class SettingsSectionResetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# -- U4d (user-instructions plan, UD65): the AI & Models reset keeps the custom instructions ----------
+
+
+def test_the_ai_models_reset_dialog_says_the_instructions_are_kept():
+    from unittest.mock import MagicMock
+
+    from ui.views.settings.handlers import persistence
+    from ui.views.settings.handlers.persistence import PersistenceHandlersMixin, section_reset_message
+
+    assert section_reset_message("ai.models", "AI & Models").endswith("\n\nYour custom instructions and your own skills are kept.")
+    assert "custom instructions" not in section_reset_message("memory", "Memory")
+
+    host = MagicMock()
+    host.window.return_value = None
+    dialog_cls = MagicMock()
+    dialog_cls.return_value.exec.return_value = None  # cancelled
+    with patch.object(persistence, "PrestigeDialog", dialog_cls):
+        PersistenceHandlersMixin._on_reset_section_defaults(host, "ai.models")
+    message = dialog_cls.call_args.args[2]
+    assert message == section_reset_message("ai.models", persistence.SECTION_RESET_LABELS["ai.models"])
+    assert message.endswith("Your custom instructions and your own skills are kept.")
+
+
+def test_the_ai_models_reset_leaves_the_instruction_store_as_it_was(tmp_path, monkeypatch):
+    import core.user_instructions.store as store_mod
+    from core.user_instructions.store import InstructionStore
+
+    reset_settings_store_for_tests()
+    with patch.object(SettingsStore, "_migrate_from_qsettings", return_value=False):
+        settings_store_module._store = SettingsStore(user_path=tmp_path / "settings.json")
+    store_path = tmp_path / "instruction_profiles.json"
+    monkeypatch.setattr(store_mod, "_store", InstructionStore(store_path))
+    store = store_mod.get_instruction_store()
+    work = store.create_profile("Work", "Reply in British English.")
+    store.set_active(work.id)
+    before = store_path.read_bytes()
+    try:
+        reset_settings_section("ai.models")
+    finally:
+        reset_settings_store_for_tests()
+    assert store_path.read_bytes() == before
+    assert InstructionStore(store_path).active_profile_id == work.id

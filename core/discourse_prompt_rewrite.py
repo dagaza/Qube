@@ -199,6 +199,15 @@ def score_rewrite_anchor(anchor: str, *, user_message: str = "") -> AnchorScore:
     return AnchorScore(False, 0.0, reject_reason="low_relevance")
 
 
+def _names_anchor(message: str, anchor: str) -> bool:
+    """True when ``message`` holds ``anchor`` as whole words, case and spacing aside (plan S66)."""
+    a = " ".join((anchor or "").split())
+    if not a:
+        return False
+    pattern = r"(?<!\w)" + r"\s+".join(re.escape(w) for w in a.split(" ")) + r"(?!\w)"
+    return bool(re.search(pattern, message or "", re.I))
+
+
 def _unchanged(original: str, reason: str) -> DiscoursePromptRewrite:
     return DiscoursePromptRewrite(
         original=original,
@@ -270,14 +279,18 @@ def resolve_discourse_prompt_rewrite(
     if referent:
         score = score_rewrite_anchor(referent, user_message=original)
         if score.usable and score.confidence >= REWRITE_CONFIDENCE_MIN:
-            return DiscoursePromptRewrite(
-                original=original,
-                grounded=f"[Referring to {referent}]\n\n{original}",
-                rewrite_anchor=referent,
-                rewrite_confidence=score.confidence,
-                rewrite_reason="referent_anchor",
-                applied=True,
-            )
+            if not _names_anchor(original, referent):
+                return DiscoursePromptRewrite(
+                    original=original,
+                    grounded=f"[Referring to {referent}]\n\n{original}",
+                    rewrite_anchor=referent,
+                    rewrite_confidence=score.confidence,
+                    rewrite_reason="referent_anchor",
+                    applied=True,
+                )
+            # Plan S66 (B2, D155): the message names it already ("What about Rust?"),
+            # or took it from its own words ("Did he win a Nobel Prize?"): try the subject.
+            referent = ""
 
     # Plan S28 (D65): the subject the turn continues, not the legacy active_topic.
     topic = (discourse.continued_subject() or "") if discourse else ""

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import glob
 import logging
+import os
 import platform
 import sys
 from typing import Literal, Optional
@@ -91,6 +92,54 @@ def _read_linux_amdgpu_meminfo(filename: str) -> int:
         elif raw > 0:
             best = max(best, raw * 1024)
     return best
+
+
+def nvidia_free_vram_bytes() -> Optional[int]:
+    """Free memory over all NVIDIA GPUs (llama.cpp splits a model between them)."""
+    try:
+        import pynvml
+
+        pynvml.nvmlInit()
+        return sum(
+            int(pynvml.nvmlDeviceGetMemoryInfo(pynvml.nvmlDeviceGetHandleByIndex(i)).free)
+            for i in range(int(pynvml.nvmlDeviceGetCount()))
+        )
+    except Exception as e:
+        logger.debug("NVIDIA free memory probe failed: %s", e)
+        return None
+
+
+def _read_amdgpu_meminfo_file(device_dir: str, name: str) -> int:
+    with open(os.path.join(device_dir, name), encoding="utf-8") as f:
+        return int(f.read().strip())
+
+
+def amdgpu_free_bytes(*, unified: bool) -> Optional[tuple[int, int]]:
+    """``(own memory, shared system memory)`` free now on the AMD GPU(s) Linux reports.
+
+    With ``unified``, the integrated GPU's two pools. Otherwise the cards' own memory,
+    integrated GPUs next to them left out, and 0 shared.
+    """
+    if not sys.platform.startswith("linux"):
+        return None
+    gpus: list[tuple[int, int, int]] = []  # (total own, free own, free shared)
+    for path in glob.glob("/sys/class/drm/card*/device/mem_info_vram_total"):
+        device_dir = os.path.dirname(path)
+        try:
+            vram, vram_used, gtt, gtt_used = (
+                _read_amdgpu_meminfo_file(device_dir, f"mem_info_{name}")
+                for name in ("vram_total", "vram_used", "gtt_total", "gtt_used")
+            )
+        except (OSError, ValueError):
+            continue
+        gpus.append((vram, max(0, vram - vram_used), max(0, gtt - gtt_used)))
+    if not gpus:
+        return None
+    largest = max(gpus)
+    if unified:
+        return largest[1], largest[2]
+    cards = [g for g in gpus if g[0] > _APU_CARVEOUT_MAX_BYTES] or [largest]
+    return sum(g[1] for g in cards), 0
 
 
 def _linux_amdgpu_carveout_bytes() -> int:

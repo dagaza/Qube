@@ -4,6 +4,7 @@ from __future__ import annotations
 import unittest
 
 from core.discourse_intent import FollowUpClassification, FollowUpKind
+from core.prompt_tiers import Dimension, PromptTier
 from core.reply_shape_policy import (
     detect_enumeration_intent,
     resolve_reply_shape_policy,
@@ -60,6 +61,36 @@ class TestReplyShapePolicy(unittest.TestCase):
         )
         self.assertEqual(policy.format_intent, "structured")
 
+    def test_expand_follow_up_after_a_lookup_is_structured(self) -> None:
+        """UV51 (U8d): a "brief" start would tell gpt-oss to answer in one concise reply."""
+        fu = FollowUpClassification(FollowUpKind.EXPAND, 0.7, ("expand",))
+        for route in ("NONE", "LLM", ""):
+            policy = resolve_reply_shape_policy(execution_route=route, user_query="What is humus in more detail?", follow_up=fu)
+            self.assertEqual((policy.chat_format_mode, policy.format_intent), ("structured", "structured"), route)
+            self.assertEqual(policy.instruction_conflicts, ("brief_vs_expand",))
+            self.assertEqual(policy.resolution_notes, ("upgraded_brief_to_structured_for_expand",))
+        without = resolve_reply_shape_policy(execution_route="NONE", user_query="What is humus in more detail?")
+        self.assertEqual(without.chat_format_mode, "brief")
+
+    def test_expand_follow_up_keeps_the_other_modes(self) -> None:
+        """UD56: only "brief" upgrades; unlike a compare follow-up, "mixed" stays."""
+        fu = FollowUpClassification(FollowUpKind.EXPAND, 0.7, ("expand",))
+        for route, query, mode in (("NONE", "Say more.", "mixed"), ("RAG", "What is humus in more detail?", "structured"), ("WEB", "Say more.", "structured")):
+            policy = resolve_reply_shape_policy(execution_route=route, user_query=query, follow_up=fu)
+            self.assertEqual((policy.chat_format_mode, policy.format_intent), (mode, "structured"), route)
+            self.assertEqual((policy.instruction_conflicts, policy.resolution_notes), ((), ()), route)
+        inactive = FollowUpClassification(FollowUpKind.EXPAND, 0.1, ("expand",))
+        self.assertFalse(inactive.active)
+        policy = resolve_reply_shape_policy(execution_route="NONE", user_query="What is humus in more detail?", follow_up=inactive)
+        self.assertEqual(policy.chat_format_mode, "brief")
+        for kind in set(FollowUpKind) - {FollowUpKind.EXPAND}:
+            other = FollowUpClassification(kind, 0.7, (kind.value,))
+            policy = resolve_reply_shape_policy(execution_route="NONE", user_query="What is humus?", follow_up=other)
+            self.assertNotIn("brief_vs_expand", policy.instruction_conflicts, kind)
+            self.assertNotIn("upgraded_brief_to_structured_for_expand", policy.resolution_notes, kind)
+            if kind in (FollowUpKind.ANAPHORIC, FollowUpKind.ELLIPSIS, FollowUpKind.TIPS_FOR_THIS):
+                self.assertEqual((policy.chat_format_mode, policy.resolution_notes), ("mixed", ("relaxed_brief_to_mixed_for_follow_up",)), kind)
+
     def test_structured_intent_includes_markdown_heading_guidance(self) -> None:
         policy = resolve_reply_shape_policy(
             execution_route="NONE",
@@ -99,6 +130,58 @@ class TestReplyShapePolicy(unittest.TestCase):
             prior_turn_unreliable=True,
         )
         self.assertIn("confident", policy.system_reply_hint.lower())
+
+
+class TestHintParts(unittest.TestCase):
+    """The hint's tags (user instructions plan, U15b): a request is never dropped, a guess may be."""
+
+    REQUEST = (PromptTier.REQUEST, None)
+    SOFT_FORMAT = (PromptTier.SOFT, Dimension.FORMAT)
+    SOFT_LENGTH = (PromptTier.SOFT, Dimension.LENGTH)
+    HARD = (PromptTier.HARD, None)
+
+    def _check(self, query, name, tag, source, *, route="NONE", kind=None) -> None:
+        follow_up = FollowUpClassification(kind, 0.9) if kind is not None else None
+        for unreliable in (False, True):
+            with self.subTest(query=query, route=route, kind=kind, unreliable=unreliable):
+                policy = resolve_reply_shape_policy(
+                    execution_route=route, user_query=query, follow_up=follow_up, prior_turn_unreliable=unreliable
+                )
+                expected = [(f"reply_shape.{name}", *tag)] if name else []
+                if unreliable:
+                    expected.append(("reply_shape.uncertainty", *self.HARD))
+                self.assertEqual([(p.name, p.tier, p.dimension) for p in policy.hint_parts], expected)
+                self.assertEqual(policy.format_source, source)
+                joined = "".join(p.text for p in policy.hint_parts)
+                self.assertEqual(joined, f" {policy.system_reply_hint}" if policy.system_reply_hint else "")
+
+    def test_requests_in_the_message(self) -> None:
+        self._check("Compare clay and loam", "structured_request", self.REQUEST, "query_explicit")
+        self._check("Compare clay and loam", "structured_request", self.REQUEST, "query_explicit", route="WEB")
+        self._check("Explain the difference between clay and loam", "structured_request", self.REQUEST, "query_explicit")
+
+    def test_enumerations_are_requests_whatever_set_the_mode(self) -> None:
+        self._check("List common garden pests", "enumeration", self.REQUEST, "query_explicit")
+        self._check("What are the main types of soil?", "enumeration", self.REQUEST, "query_explicit")
+        self._check("Explain the types of soil", "enumeration", self.REQUEST, "query_explicit")
+        self._check("What are the main types of soil?", "enumeration", self.REQUEST, "query_explicit", route="RAG")
+
+    def test_compare_and_expand_follow_ups_are_requests(self) -> None:
+        for kind in (FollowUpKind.COMPARE, FollowUpKind.EXPAND):
+            self._check("Say more", "structured_request", self.REQUEST, "query_explicit", kind=kind)
+            self._check("Explain that", "structured_request", self.REQUEST, "query_explicit", kind=kind)
+
+    def test_guesses_are_soft(self) -> None:
+        self._check("Explain photosynthesis", "structured_default", self.SOFT_FORMAT, "query_topic")
+        self._check("What is the capital of France?", "structured_default", self.SOFT_FORMAT, "route", route="WEB")
+        self._check("What is the capital of France?", "brief", self.SOFT_LENGTH, "lookup")
+
+    def test_other_follow_ups_are_hard(self) -> None:
+        for kind in (FollowUpKind.ANAPHORIC, FollowUpKind.ELLIPSIS, FollowUpKind.TIPS_FOR_THIS):
+            self._check("And in winter?", "follow_up", self.HARD, "default", kind=kind)
+
+    def test_no_hint_without_a_signal(self) -> None:
+        self._check("Thoughts on the meeting yesterday", None, None, "default")
 
 
 if __name__ == "__main__":

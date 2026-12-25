@@ -10,7 +10,7 @@ from core.composer_draft import (
     add_skill,
     composer_one_source_limit_request,
     composer_prompt_required_request,
-    draft_after_send_preserving_sticky_file,
+    draft_after_send,
     routing_chip_unavailable_message,
     routing_chip_tooltip,
     draft_from_text,
@@ -153,7 +153,7 @@ class TestComposerDraft(unittest.TestCase):
         updated = remove_routing_at(draft, 0)
         self.assertEqual(len(updated.routing), 0)
 
-    def test_draft_after_send_preserves_file_routing_only(self) -> None:
+    def test_draft_after_send_keeps_the_file_and_the_skills(self) -> None:
         draft = ComposerDraft(
             body="What does section 3 say?",
             routing=[
@@ -164,9 +164,9 @@ class TestComposerDraft(unittest.TestCase):
                 ComposerSkillMention(id="research_synthesis", label="Research Synthesis"),
             ],
         )
-        after = draft_after_send_preserving_sticky_file(draft)
+        after = draft_after_send(draft, keep_file=True)
         self.assertEqual(after.body, "")
-        self.assertEqual(len(after.skills), 0)
+        self.assertEqual([s.id for s in after.skills], ["research_synthesis"])  # U19: skill chips stay (UD13d)
         self.assertEqual(len(after.routing), 1)
         self.assertEqual(after.routing[0].kind, "file")
         self.assertEqual(after.routing[0].id, "contract.pdf")
@@ -178,9 +178,24 @@ class TestComposerDraft(unittest.TestCase):
                 ComposerAttachment(kind="tool", id="library", label="Library"),
             ],
         )
-        after = draft_after_send_preserving_sticky_file(draft)
+        after = draft_after_send(draft, keep_file=True)
         self.assertEqual(after.body, "")
         self.assertEqual(after.routing, [])
+
+    def test_draft_after_send_keeps_the_skills_without_the_file_setting(self) -> None:
+        draft = ComposerDraft(
+            body="And the next part?",
+            routing=[ComposerAttachment(kind="file", id="contract.pdf", label="contract.pdf")],
+            skills=[
+                ComposerSkillMention(id="socratic_tutor", label="Socratic tutor"),
+                ComposerSkillMention(id="decision_analysis", label="Decision analysis"),
+            ],
+        )
+        after = draft_after_send(draft, keep_file=False)
+        self.assertEqual(after.body, "")
+        self.assertEqual(after.routing, [])
+        self.assertEqual([s.id for s in after.skills], ["socratic_tutor", "decision_analysis"])
+        self.assertIsNot(after.skills, draft.skills)
 
     def test_routing_requires_body_for_tool_without_text(self) -> None:
         draft = ComposerDraft(

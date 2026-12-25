@@ -1,6 +1,6 @@
 # Deploy GitHub Pages (docs site)
 
-Publishes the [`docs/`](../docs/) folder as a static site (landing page at `docs/index.html`).
+Publishes a single redirect page (`docs/index.html`) that forwards `https://dagaza.github.io/Qube/` to the official website, **https://www.qubeapp.eu** (canonical link + instant redirect, so search engines consolidate on qubeapp.eu).
 
 ## Enable once
 
@@ -9,8 +9,9 @@ Publishes the [`docs/`](../docs/) folder as a static site (landing page at `docs
 
 ## What gets published
 
-- Landing page: `https://dagaza.github.io/Qube/` → `docs/index.html`
+- `https://dagaza.github.io/Qube/` → `docs/index.html` (redirects to www.qubeapp.eu)
 - Linked assets under `assets/` (screenshots, logo, social preview) via relative paths
+- Nothing else from `docs/` is published: user guides are hosted on www.qubeapp.eu/docs (synced by the website's `scripts/sync-user-docs.mjs`)
 
 ## Triggers
 

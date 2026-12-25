@@ -29,7 +29,7 @@ forget memory, remove saved memory, clear what qube learned, delete long-term me
 1. Open **Memory Manager** and locate the card.
 2. Click **Delete** on the row.
 3. Confirm in the **Delete Memory** dialog — deletion is **permanent**.
-4. Qube adds the fact to `~/.qube/memory_negatives.json` (the negative list) so near-duplicate extraction candidates are rejected on later enrichment passes.
+4. Qube adds the fact to `~/.qube/memory_negatives.json` (the negative list) so near-duplicate extraction candidates are rejected on later enrichment passes. Asking Qube to “remember that…” overrides this.
 
 To fix wording without deleting, use **Edit** instead — provenance and metadata are kept and the text is re-embedded.
 
@@ -52,6 +52,8 @@ To fix wording without deleting, use **Edit** instead — provenance and metadat
 
 The negative list prevents “I deleted this yesterday but Qube saved it again after a similar chat.” It does **not** erase chat transcripts in **Conversations**.
 
+A fact Qube learned by itself can be removed when it goes unused for a long time. One you asked for with “Remember that…” stays until you delete it.
+
 ## Delete memory vs other “forget” actions
 
 | Action | What it removes | Recreated automatically? |
@@ -59,7 +61,7 @@ The negative list prevents “I deleted this yesterday but Qube saved it again a
 | **Delete** in Memory Manager | One long-term memory row + negative-list entry | Unlikely for near-duplicates |
 | **Delete all visible** | All filtered memory rows | Same per row |
 | Clear / delete a **Conversations** thread | Chat messages in that session | Memory may still exist if already extracted |
-| Disable **Enable Memory Enrichment & Reflection** | Nothing existing — stops **new** capture | Old rows remain until you delete them |
+| Disable **Enable Memory Enrichment & Reflection** | Nothing existing — stops **automatic** capture; “Remember that…” still saves | Old rows remain until you delete them |
 | **Uninstall Qube** (optional data wipe) | Entire `~/.qube` folder if you choose | N/A |
 
 See [Conversations vs memory context](conversations-vs-memory-context.md) and [Memory vs Library](memory-vs-library.md).

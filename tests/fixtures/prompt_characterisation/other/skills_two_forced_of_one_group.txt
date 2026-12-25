@@ -1,0 +1,6 @@
+[REQUESTED APPROACH]
+The user asked you to apply the following approach to this message. Follow it, within Qube's rules on sources, citations and accuracy.
+[Software engineering] For technical tasks: clarify requirements → identify constraints → propose minimal solution → note edge cases/tests. Prefer runnable snippets over pseudocode when the user asks for code.
+[end]
+
+[end]

@@ -43,6 +43,7 @@ from core.auxiliary_cognition import get_cognition_models_dir
 from core.cpu_threads import max_cpu_threads_for_ui
 from core.gpu_layers_cap import max_safe_n_gpu_layers, is_unified_gpu_memory
 from ui.components.brand_buttons import apply_brand_danger, apply_brand_primary
+from ui.components.instructions_editor import NoticeLabel
 from ui.components.selector_button import SelectorButton
 from ui.components.toggle import PrestigeToggle
 from ui.views.settings.handlers.bootstrap_downloads import make_bootstrap_download_row
@@ -72,6 +73,11 @@ from ui.views.settings.widgets import (
     track_internal_ai_label,
     wrap_subsection,
     add_settings_full_width_row,
+)
+
+YOUR_SKILLS_HINT = (
+    "Write your own approaches, and pick them with @ in a message. "
+    "They work whether or not the switch above is on."
 )
 
 
@@ -376,6 +382,11 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     generation_card_layout.addWidget(generation_form_host)
     section_layout.addWidget(generation_card)
 
+    # --- Custom instructions card (user-instructions plan U4a) ---
+    from ui.views.settings.sections.ai_models_instructions import build_instructions_card
+
+    section_layout.addWidget(build_instructions_card(host, is_dark=is_dark))
+
     # --- Chat style & Reasoning skills card ---
     chat_card, chat_card_layout = begin_settings_section_card(host, is_dark=is_dark)
     chat_form_host, chat_form = prepare_settings_card_form(chat_card_layout)
@@ -414,8 +425,8 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     _skills_enabled_tip = (
         "When enabled, Qube auto-detects up to three reasoning skills per turn and "
         "injects non-authoritative prompt guidance after routing (does not change "
-        "routes or tools). Type @ in the composer to force a specific skill with "
-        "@[skill:skill_id] — forced skills work even when this toggle is off. "
+        "routes or tools). Type @ in the composer and choose Skills to pick one "
+        "yourself — a skill you pick works even when this toggle is off. "
         "Off by default."
     )
     host.skills_enabled_toggle.setToolTip(_skills_enabled_tip)
@@ -432,6 +443,23 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     host.skills_enabled_toggle.blockSignals(False)
     host.skills_enabled_toggle.toggled.connect(host._on_skills_enabled_toggled)
     add_settings_full_width_row(chat_form, skills_row)
+
+    # The user's own skills (U11a, UD110).
+    host.your_skills_btn = QPushButton("Your skills…")
+    host.your_skills_btn.setToolTip(YOUR_SKILLS_HINT)
+    host.your_skills_btn.setAccessibleDescription(YOUR_SKILLS_HINT)
+    host.your_skills_btn.clicked.connect(host._on_your_skills)
+    host.your_skills_hint = NoticeLabel(YOUR_SKILLS_HINT)
+    host.your_skills_hint.setObjectName("SettingsHint")
+    prepare_settings_wrapped_label(host.your_skills_hint)
+    your_skills_row = QWidget()
+    your_skills_layout = QHBoxLayout(your_skills_row)
+    your_skills_layout.setContentsMargins(0, 0, 0, 0)
+    your_skills_layout.addWidget(host.your_skills_btn)
+    your_skills_layout.addStretch(1)
+    add_settings_full_width_row(chat_form, your_skills_row)
+    # Under the button, across the card: beside it, the wrapped text stood out of line with the button.
+    add_settings_full_width_row(chat_form, host.your_skills_hint)
     chat_card_layout.addWidget(chat_form_host)
     section_layout.addWidget(chat_card)
 

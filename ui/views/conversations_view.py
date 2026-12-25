@@ -135,15 +135,21 @@ from core.composer_draft import (
     composer_prompt_required_request,
     deep_research_unavailable_request,
     deep_research_pro_downgrade_request,
-    draft_after_send_preserving_sticky_file,
+    draft_after_send,
     draft_from_text,
     merge_drafts,
     remove_routing_at,
     remove_skill_at,
     serialize_draft,
 )
-from core.composer_skills import ComposerSkillMention, parse_composer_input, strip_all_composer_tokens_for_display
+from core.composer_skills import (
+    ComposerSkillMention,
+    parse_composer_input,
+    skill_mention_from_id,
+    strip_all_composer_tokens_for_display,
+)
 from core.composer_sticky_tools import composer_sticky_knowledge_switched_request
+from core.message_lines import restore_lines
 from core.help_action_blocks import HelpActionChip, parse_help_action_blocks
 from core.app_notification_types import AppNotificationRequest
 from core.conversation_branch import BranchError, branch_session
@@ -630,7 +636,7 @@ class ChatUserBubble(QPlainTextEdit):
         def _copy():
             cur = self.textCursor()
             if cur.hasSelection():
-                QApplication.clipboard().setText(cur.selectedText())
+                QApplication.clipboard().setText(cur.selection().toPlainText())  # selectedText() has U+2029 for a line break
             elif self.toPlainText():
                 QApplication.clipboard().setText(self.toPlainText())
 
@@ -3717,7 +3723,7 @@ class ConversationsView(QWidget):
         self._pending_ttft_ms = None
 
         parsed = draft_from_text(text)
-        display_body = (parsed.body or "").strip()
+        display_body = restore_lines(parsed.body, text)
         if not display_body:
             display_body = strip_all_composer_tokens_for_display(text)
 
@@ -4195,15 +4201,12 @@ class ConversationsView(QWidget):
         self._refresh_composer_chip_strip()
 
     def _reset_composer_after_send(self) -> None:
-        """Clear message body after send; keep file attachment chip for follow-up turns."""
+        """Clear the message body after send; keep the skill chips, and the file chip while the setting keeps it (U19)."""
         from core.app_settings import get_composer_keep_document_attached_for_chat
 
-        if get_composer_keep_document_attached_for_chat():
-            self._composer_draft = draft_after_send_preserving_sticky_file(
-                self._composer_draft
-            )
-        else:
-            self._composer_draft = ComposerDraft()
+        self._composer_draft = draft_after_send(
+            self._composer_draft, keep_file=get_composer_keep_document_attached_for_chat()
+        )
         if hasattr(self, "text_input"):
             self.text_input.blockSignals(True)
             self.text_input.clear()
@@ -4488,6 +4491,13 @@ class ConversationsView(QWidget):
         if hasattr(self, "text_input"):
             self.text_input.setFocus()
 
+    def refresh_skill_chips(self) -> None:
+        """After the user's skills changed: their chips and recent mentions show the present names (U11a)."""
+        self._composer_draft.skills = [
+            skill_mention_from_id(skill.id) or skill for skill in self._composer_draft.skills
+        ]
+        self._refresh_composer_chip_strip()
+
     def _refresh_composer_recent_mentions(self) -> None:
         row = getattr(self, "composer_recent_row", None)
         if row is None:
@@ -4756,6 +4766,7 @@ class ConversationsView(QWidget):
             record_recent_attachment(att)
         for skill in self._composer_draft.skills:
             record_recent_skill(skill)
+        self._composer_draft.fill_skill_request()
         raw = serialize_draft(self._composer_draft)
         clean, attachments, enforced_skills = parse_composer_input(raw)
         routing = resolve_attachment_routing(attachments)

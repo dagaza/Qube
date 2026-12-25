@@ -35,4 +35,4 @@ These scripts are **developer / lab** utilities. They do not run inside the PyQt
 ## Relationship to in-app logging
 
 - **`QUBE_LLM_DEBUG`**, **`QUBE_LLM_TOKEN_TRACE`**, **`QUBE_LLM_CAUSALITY`**, **`QUBE_LLM_COUNTERFACTUAL`**, **`QUBE_LLM_REFERENCE_JSON`** drive JSON lines consumed by **`view_llm_logs`** and parity tooling — see **`.cursor/rules/native_engine.mdc`**.
-- Internal engine load may emit **`llm_model_behavior_profile`** (from **`core/model_behavior`**, using the same **`run_ablation_test`** harness as this CLI when no persisted **`model_override_store`** entry exists — load-only, not per chat turn). Persisted self-heal overrides are documented in **`.cursor/rules/native_engine.mdc`**.
+- Loading a model runs no ablation; only this CLI does. Persisted self-heal overrides are documented in **`.cursor/rules/native_engine.mdc`**.

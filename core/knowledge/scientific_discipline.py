@@ -56,6 +56,7 @@ __all__ = (
     "detect_scientific_discipline",
     "discipline_pack_version",
     "is_medical_query",
+    "needs_medical_note",
     "preferred_adapters_for_discipline",
 )
 
@@ -89,10 +90,29 @@ _PHYSICS_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
     )
 )
 
+# Plan S67 (D156): each word also matches its plural ("patients", "treatments",
+# "therapies"), so a question in the plural takes the biomedical route as its
+# singular does. No word is added: routing builds on no per-discipline word
+# list (D126).
 _MEDICAL_HINTS = re.compile(
-    r"\b(drug|medication|medicine|disease|symptom|treatment|clinical|patient|"
-    r"therapy|diagnosis|fda|vaccine|diabetes|cancer|ozempic|semaglutide|trial|"
-    r"hospital|mortality|efficacy|randomized)\b",
+    r"\b(drugs?|medications?|medicines?|diseases?|symptoms?|treatments?|clinical|patients?|"
+    r"therap(?:y|ies)|diagnos(?:is|es)|fda|vaccines?|diabetes|cancers?|ozempic|semaglutide|trials?|"
+    r"hospitals?|mortality|efficacy|randomized)\b",
+    re.IGNORECASE,
+)
+
+# Plan S67 (D156): everyday health words that give an Evidence answer the "not
+# medical advice" note without choosing its route. The medical check comes
+# before every other discipline, and these words would take biology and
+# chemistry questions off their sources ("antibiotics", "aspirin").
+_HEALTH_NOTE_HINTS = re.compile(
+    r"\b(doctors?|physicians?|pharmacists?|nurses?|prescriptions?|doses?|dosages?|"
+    r"side[\s-]effects?|antibiotics?|painkillers?|supplements?|vitamins?|ibuprofen|"
+    r"paracetamol|acetaminophen|aspirin|surger(?:y|ies)|pregnant|pregnanc(?:y|ies)|"
+    r"heartburn|insomnia|migraines?|headaches?|asthma|allerg(?:y|ies)|eczema|acne|"
+    r"arthritis|hypertension|blood[\s-]pressure|cholesterol|infections?|flu|influenza|"
+    r"covid(?:-19)?|fevers?|pains?|injur(?:y|ies)|illness(?:es)?|obesity|dementia|"
+    r"alzheimer(?:'s|s)?|heart[\s-]attacks?)\b",
     re.IGNORECASE,
 )
 
@@ -201,8 +221,19 @@ _ENGINEERING_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
 
 
 def is_medical_query(query: str) -> bool:
+    """True when the question takes the biomedical route."""
     text = query or ""
     return bool(BIOMEDICAL_ACTIVATOR.matches_query(text) or _MEDICAL_HINTS.search(text))
+
+
+def needs_medical_note(query: str) -> bool:
+    """True when an Evidence answer gets the "not medical advice" note (plan S67, D156).
+
+    Every question that takes the biomedical route gets it, and so does one that
+    uses an everyday health word ("Can coffee make heartburn worse?").
+    """
+    text = query or ""
+    return is_medical_query(text) or bool(_HEALTH_NOTE_HINTS.search(text))
 
 
 @dataclass(frozen=True)

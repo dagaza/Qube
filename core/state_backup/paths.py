@@ -28,6 +28,7 @@ ESSENTIAL_ROOT_FILES: tuple[str, ...] = (
     "model_overrides.json",
     "prompt_layout_overrides.json",
     "user_profile.json",
+    "instruction_profiles.json",
     "composer_recent_tokens.json",
     "memory_negatives.json",
     "notification_history.json",

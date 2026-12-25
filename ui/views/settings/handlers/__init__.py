@@ -6,6 +6,7 @@ from ui.views.settings.handlers.bootstrap_downloads import BootstrapDownloadsHan
 from ui.views.settings.handlers.companion import CompanionHandlersMixin
 from ui.views.settings.handlers.diagnostics import DiagnosticsHandlersMixin
 from ui.views.settings.handlers.generation import GenerationMixin
+from ui.views.settings.handlers.instructions import InstructionsHandlersMixin
 from ui.views.settings.handlers.knowledge import KnowledgeHandlersMixin
 from ui.views.settings.handlers.licensing import LicenseHandlersMixin
 from ui.views.settings.handlers.uninstall import UninstallHandlersMixin
@@ -26,6 +27,7 @@ __all__ = [
     "CompanionHandlersMixin",
     "DiagnosticsHandlersMixin",
     "GenerationMixin",
+    "InstructionsHandlersMixin",
     "KnowledgeHandlersMixin",
     "LicenseHandlersMixin",
     "UninstallHandlersMixin",

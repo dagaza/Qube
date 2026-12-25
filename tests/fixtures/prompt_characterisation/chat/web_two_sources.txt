@@ -1,0 +1,118 @@
+===== system_ok
+[system]
+Retrieved sources have been provided for this turn. Use them when they are relevant to the user's question. Do not state that you are offline or cannot browse the internet. CRITICAL: Respond directly to the user in a natural, conversational tone. Do NOT output your internal reasoning, 'Step 1' thoughts, or search metadata. Write only the user-facing response. Cite using the numbered bracket ids from context ([1], [2], etc.) only when a source supports the claim—never echo SOURCE headers, never use Markdown links or URLs after citations. If none of the sources are relevant, say so plainly first without brackets. NEVER reply with only a bracket citation token like [1], [2], or [W]. A citation annotates a sentence — it is never the whole answer. Cite a source only for claims that source directly supports; do not force a citation onto unrelated sentences. Always write a full natural-language reply that answers the user's question in your own words; place citations at the end of the sentences they support. If the retrieved sources do not address the user's question, say so clearly in the first sentence without bracket citations, then answer from general knowledge only if you label that part as general knowledge. Multiple web sources are numbered [1], [2], and so on—cite only those ids; do NOT use [W] on this turn. Today's date is 2026-01-01. When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+=== SYSTEM RETRIEVED CONTEXT ===
+The following numbered sources are available for this answer. Do NOT use [W] when multiple numbered sources are listed.
+
+--- [1]: garden-notes.pdf ---
+Tomatoes need six hours of sun.
+
+--- [2]: soil-guide.pdf ---
+Clay soil drains slowly.
+=== CITATION FORMAT (follow exactly) ===
+Cite a source only when it directly supports the sentence.
+If none of the sources address the question, say so plainly without brackets.
+
+The number must match the id on the source block that supports that sentence (from --- [N]: title ---), not sentence order or list numbering.
+
+Example pattern only — substitute the real ids from the source headers above:
+One factual sentence. [n]
+Another factual sentence from a different source block. [m]
+
+Do not explain citations. Do not describe rules. Apply the pattern in your answer.
+================================
+
+USER QUERY:
+Tell me about tomato plants.
+[end]
+===== short_system
+[system]
+Use relevant retrieved sources in context to answer the user's query. Cite with [1], [2], etc. only when a source supports the claim. If none are relevant, say so without brackets. Never write [SOURCE N]. Never reply with only a citation token. Do NOT use [W] when multiple sources are listed. NEVER reply with only a bracket citation token like [1], [2], or [W]. A citation annotates a sentence — it is never the whole answer. Cite a source only for claims that source directly supports; do not force a citation onto unrelated sentences. Always write a full natural-language reply that answers the user's question in your own words; place citations at the end of the sentences they support. If the retrieved sources do not address the user's question, say so clearly in the first sentence without bracket citations, then answer from general knowledge only if you label that part as general knowledge. Multiple web sources are numbered [1], [2], and so on—cite only those ids; do NOT use [W] on this turn. Today's date is 2026-01-01. When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+=== SYSTEM RETRIEVED CONTEXT ===
+The following numbered sources are available for this answer. Do NOT use [W] when multiple numbered sources are listed.
+
+--- [1]: garden-notes.pdf ---
+Tomatoes need six hours of sun.
+
+--- [2]: soil-guide.pdf ---
+Clay soil drains slowly.
+=== CITATION FORMAT (follow exactly) ===
+Cite a source only when it directly supports the sentence.
+If none of the sources address the question, say so plainly without brackets.
+
+The number must match the id on the source block that supports that sentence (from --- [N]: title ---), not sentence order or list numbering.
+
+Example pattern only — substitute the real ids from the source headers above:
+One factual sentence. [n]
+Another factual sentence from a different source block. [m]
+
+Do not explain citations. Do not describe rules. Apply the pattern in your answer.
+================================
+
+USER QUERY:
+Tell me about tomato plants.
+[end]
+===== flatten_user
+[user]
+[ASSISTANT INSTRUCTIONS]
+- Use relevant retrieved sources in context to answer the user's query. Cite with [1], [2], etc. only when a source supports the claim. If none are relevant, say so without brackets. Never write [SOURCE N]. Never reply with only a citation token. Do NOT use [W] when multiple sources are listed.
+- NEVER reply with only a bracket citation token like [1], [2], or [W]. A citation annotates a sentence — it is never the whole answer. Cite a source only for claims that source directly supports; do not force a citation onto unrelated sentences. Always write a full natural-language reply that answers the user's question in your own words; place citations at the end of the sentences they support. If the retrieved sources do not address the user's question, say so clearly in the first sentence without bracket citations, then answer from general knowledge only if you label that part as general knowledge.
+- Multiple web sources are numbered [1], [2], and so on—cite only those ids; do NOT use [W] on this turn.
+- Today's date is 2026-01-01.
+- When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity.
+- Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+[RETRIEVED CONTEXT]
+--- [1]: garden-notes.pdf ---
+Tomatoes need six hours of sun.
+
+--- [2]: soil-guide.pdf ---
+Clay soil drains slowly.
+=== CITATION FORMAT (follow exactly) ===
+Cite a source only when it directly supports the sentence.
+If none of the sources address the question, say so plainly without brackets.
+
+The number must match the id on the source block that supports that sentence (from --- [N]: title ---), not sentence order or list numbering.
+
+Example pattern only — substitute the real ids from the source headers above:
+One factual sentence. [n]
+Another factual sentence from a different source block. [m]
+
+Do not explain citations. Do not describe rules. Apply the pattern in your answer.
+
+[USER QUESTION]
+Tell me about tomato plants.
+[end]
+===== harmony
+<|start|>system<|message|>Retrieved sources have been provided for this turn. Use them when they are relevant to the user's question. Do not state that you are offline or cannot browse the internet. CRITICAL: Respond directly to the user in a natural, conversational tone. Do NOT output your internal reasoning, 'Step 1' thoughts, or search metadata. Write only the user-facing response. Cite using the numbered bracket ids from context ([1], [2], etc.) only when a source supports the claim—never echo SOURCE headers, never use Markdown links or URLs after citations. If none of the sources are relevant, say so plainly first without brackets. NEVER reply with only a bracket citation token like [1], [2], or [W]. A citation annotates a sentence — it is never the whole answer. Cite a source only for claims that source directly supports; do not force a citation onto unrelated sentences. Always write a full natural-language reply that answers the user's question in your own words; place citations at the end of the sentences they support. If the retrieved sources do not address the user's question, say so clearly in the first sentence without bracket citations, then answer from general knowledge only if you label that part as general knowledge. Multiple web sources are numbered [1], [2], and so on—cite only those ids; do NOT use [W] on this turn. Today's date is 2026-01-01. When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+Structure the user-visible reply as a brief opening line, then 2–4 short sections. Put each section label on its own line (examples: Cleaning, Temperature, Social). Write complete sentences in every section and end the reply after the last section. Do not restate the question, add a sources list, or narrate your reasoning process.<|end|>
+<|start|>user<|message|>=== SYSTEM RETRIEVED CONTEXT ===
+The following numbered sources are available for this answer. Do NOT use [W] when multiple numbered sources are listed.
+
+--- [1]: garden-notes.pdf ---
+Tomatoes need six hours of sun.
+
+--- [2]: soil-guide.pdf ---
+Clay soil drains slowly.
+=== CITATION FORMAT (follow exactly) ===
+Cite a source only when it directly supports the sentence.
+If none of the sources address the question, say so plainly without brackets.
+
+The number must match the id on the source block that supports that sentence (from --- [N]: title ---), not sentence order or list numbering.
+
+Example pattern only — substitute the real ids from the source headers above:
+One factual sentence. [n]
+Another factual sentence from a different source block. [m]
+
+Do not explain citations. Do not describe rules. Apply the pattern in your answer.
+================================
+
+USER QUERY:
+Tell me about tomato plants.<|end|>
+<|start|>assistant<|channel|>final<|message|>
+[end]

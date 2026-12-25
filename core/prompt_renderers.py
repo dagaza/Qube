@@ -6,6 +6,8 @@ compatibility layouts for weak system-role adherence (e.g. Mistral Instruct v0.x
 """
 from __future__ import annotations
 
+from collections.abc import Callable
+from dataclasses import replace
 from typing import Any
 
 from core.memory_filters import RECALL_FUSION_SYSTEM_SUFFIX
@@ -13,9 +15,11 @@ from core.prompt_blocks import (
     PromptBlocks,
     RetrievalWrapperMode,
     compose_system_prompt,
+    compose_system_text,
     is_explicit_remember_persona,
 )
 from core.prompt_layout import PromptLayout, normalize_prompt_layout
+from core.user_instructions.prompt import QUESTION_START, frame_away_from_the_rules, frame_for_user_message
 
 _RETRIEVAL_WRAPPER_HEAD = (
     "=== SYSTEM RETRIEVED CONTEXT ===\n"
@@ -87,20 +91,10 @@ def _normalize_history(blocks: PromptBlocks) -> list[dict[str, Any]]:
     return out
 
 
-def _strip_wrapped_query(content: str) -> str:
-    c = str(content or "")
-    for tail in (_RETRIEVAL_WRAPPER_TAIL, _BACKGROUND_WRAPPER_TAIL):
-        if tail in c:
-            return c.split(tail, 1)[-1].strip()
-    if "[USER QUESTION]\n" in c:
-        return c.split("[USER QUESTION]\n", 1)[-1].strip()
-    return c
-
-
 def _last_user_raw_content(blocks: PromptBlocks) -> str:
     for m in reversed(_normalize_history(blocks)):
         if m.get("role") == "user":
-            return _strip_wrapped_query(str(m.get("content") or ""))
+            return str(m.get("content") or "")
     return ""
 
 
@@ -176,10 +170,9 @@ def _suffixes_for_compact_layout(blocks: PromptBlocks) -> list[str]:
 
 
 def _compact_system_prompt(blocks: PromptBlocks) -> str:
-    text = _short_persona(blocks)
-    for suf in _suffixes_for_compact_layout(blocks):
-        text += suf
-    return text
+    return compose_system_text(
+        _short_persona(blocks), blocks.user_instructions, _suffixes_for_compact_layout(blocks)
+    )
 
 
 def _flatten_instruction_bullets(blocks: PromptBlocks) -> str:
@@ -204,12 +197,18 @@ def _build_flatten_last_user(blocks: PromptBlocks) -> str:
     salience = (blocks.topic_salience_hint or "").strip()
     follow_up = bool(blocks.follow_up_active)
 
-    parts = [f"[ASSISTANT INSTRUCTIONS]\n{_flatten_instruction_bullets(blocks)}"]
+    parts: list[str] = []
+    if blocks.user_instructions:
+        # Its own section, not a bullet: bullets lose their line breaks.
+        parts.append(frame_for_user_message(blocks.user_instructions))
+    parts.append(f"[ASSISTANT INSTRUCTIONS]\n{_flatten_instruction_bullets(blocks)}")
 
     if salience:
         parts.append(f"[ACTIVE TOPIC]\n{salience.strip()}")
 
+    requested = [blocks.requested_approach] if blocks.requested_approach else []  # just before the question (U18b)
     if body and mode == "background" and follow_up:
+        parts.extend(requested)
         parts.append(f"[USER QUESTION]\n{query}")
         parts.append(f"[BACKGROUND CONTEXT]\n{body}")
     else:
@@ -225,44 +224,73 @@ def _build_flatten_last_user(blocks: PromptBlocks) -> str:
             if exemplar:
                 chunk = f"{body}\n{exemplar.rstrip()}"
             parts.append(f"{label}\n{chunk}")
+        parts.extend(requested)
         parts.append(f"[USER QUESTION]\n{query}")
 
     return "\n\n".join(parts)
 
 
-def render_system_ok_messages(blocks: PromptBlocks) -> list[dict[str, Any]]:
-    """One system message + history; retrieval wrapper on last user turn."""
-    system_prompt = compose_system_prompt(blocks)
+def _with_requested_approach(content: str, question: str, block: str) -> str:
+    """The skills the user asked for, just before the question (U18b, UQ17): after the sources, whose wrapper ends with
+    the question's label, and after the user's instructions, which go in front of all of it."""
+    if not block:
+        return content
+    if content == question or not content.endswith(question):
+        return f"{block}\n\n{QUESTION_START}\n{content}"
+    wrapper = content[: len(content) - len(question)]
+    label = wrapper.rstrip("\n").rfind("\n") + 1  # "USER QUERY:" or "USER QUESTION:"
+    return f"{wrapper[:label]}{block}\n\n{wrapper[label:]}{question}"
+
+
+def _instructions_go_before_the_question(blocks: PromptBlocks, history: list[dict[str, Any]]) -> bool:
+    """After earlier replies, models follow the user's instructions far more often there (UD48).
+
+    On a first message they keep Qube's rules better with the instructions in the system message. gpt-oss keeps them
+    there throughout: it already follows them there, and before the question it follows a contradicting message less
+    often (UD53).
+    """
+    return (
+        bool(blocks.user_instructions)
+        and not blocks.instructions_stay_in_system
+        and bool(history)
+        and history[-1]["role"] == "user"
+        and any(message["role"] == "assistant" for message in history)
+    )
+
+
+def _render_with_system_message(blocks: PromptBlocks, compose: Callable[[PromptBlocks], str]) -> list[dict[str, Any]]:
+    history = _normalize_history(blocks)
+    instructions_move = _instructions_go_before_the_question(blocks, history)
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": system_prompt},
-        *_normalize_history(blocks),
+        {"role": "system", "content": compose(replace(blocks, user_instructions="") if instructions_move else blocks)},
+        *history,
     ]
     body = (blocks.retrieval_context or "").strip()
     mode = blocks.retrieval_wrapper_mode or "none"
-    if body and messages and messages[-1].get("role") == "user":
-        original = str(messages[-1].get("content") or "")
+    original = messages[-1]["content"]
+    if body and messages[-1]["role"] == "user":
         if blocks.composer_conversation_ref:
             messages[-1]["content"] = _wrap_conversation_ref(original, body)
         else:
             messages[-1]["content"] = _wrap_retrieval(original, body, mode, blocks=blocks)
+    if blocks.requested_approach and messages[-1]["role"] == "user":
+        messages[-1]["content"] = _with_requested_approach(messages[-1]["content"], original, blocks.requested_approach)
+    if instructions_move:
+        question = messages[-1]["content"]
+        if question == original:  # sources come with headings of their own
+            question = f"{QUESTION_START}\n{question}"
+        messages[-1]["content"] = f"{frame_away_from_the_rules(blocks.user_instructions)}\n\n{question}"
     return messages
+
+
+def render_system_ok_messages(blocks: PromptBlocks) -> list[dict[str, Any]]:
+    """One system message + history; retrieval wrapper on last user turn."""
+    return _render_with_system_message(blocks, compose_system_prompt)
 
 
 def render_short_system_messages(blocks: PromptBlocks) -> list[dict[str, Any]]:
     """Compact system block; retrieval stays on the last user message."""
-    messages: list[dict[str, Any]] = [
-        {"role": "system", "content": _compact_system_prompt(blocks)},
-        *_normalize_history(blocks),
-    ]
-    body = (blocks.retrieval_context or "").strip()
-    mode = blocks.retrieval_wrapper_mode or "none"
-    if body and messages and messages[-1].get("role") == "user":
-        original = str(messages[-1].get("content") or "")
-        if blocks.composer_conversation_ref:
-            messages[-1]["content"] = _wrap_conversation_ref(original, body)
-        else:
-            messages[-1]["content"] = _wrap_retrieval(original, body, mode, blocks=blocks)
-    return messages
+    return _render_with_system_message(blocks, _compact_system_prompt)
 
 
 def render_flattened_instruct_messages(blocks: PromptBlocks) -> list[dict[str, Any]]:

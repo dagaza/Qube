@@ -7,12 +7,13 @@
     <authors>dagaza</authors>
     <owners>dagaza</owners>
     <copyright>Copyright (c) 2026 Dan Zadobrischi</copyright>
-    <projectUrl>https://github.com/dagaza/Qube</projectUrl>
+    <projectUrl>https://www.qubeapp.eu</projectUrl>
+    <projectSourceUrl>https://github.com/dagaza/Qube</projectSourceUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/dagaza/Qube@main/assets/logos/qube_logo_256.png</iconUrl>
     <licenseUrl>https://github.com/dagaza/Qube/blob/main/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <packageSourceUrl>https://github.com/dagaza/Qube/tree/main/chocolatey</packageSourceUrl>
-    <docsUrl>https://github.com/dagaza/Qube/blob/main/README.md</docsUrl>
+    <docsUrl>https://www.qubeapp.eu/docs</docsUrl>
     <bugTrackerUrl>https://github.com/dagaza/Qube/issues</bugTrackerUrl>
     <tags>{{TAGS}}</tags>
     <summary>{{SUMMARY}}</summary>

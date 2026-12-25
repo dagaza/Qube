@@ -14,6 +14,8 @@ import re
 import unicodedata
 from typing import Optional
 
+from core.search_requests import asks_for_documents, asks_for_the_web, live_question_text
+
 # ============================================================
 # Assistant failure / refusal patterns.
 #
@@ -145,26 +147,36 @@ def is_thin_content(content: str) -> bool:
 # Used to allow third-party / knowledge memories only when the user has
 # explicitly asked for them. Returns the fact body the user wants stored,
 # or ``None`` if no explicit-remember phrase was detected.
+#
+# The phrase counts where it opens the message, or opens a sentence of a short
+# one (user instructions plan, U23). Anywhere else it is usually part of a text
+# the user pasted ("Also note that the definition ...") or of a question
+# ("I can't remember that film"), and a turn read as a request to remember
+# answers nothing and uses no skills.
 # ============================================================
-_EXPLICIT_REMEMBER_RE = re.compile(
-    r"""
-    (?:^|[.!?;,\s])
+EXPLICIT_REMEMBER_SHORT_MESSAGE_CHARS = 300
+
+_REMEMBER_PHRASE = r"""
+    (?:please\s+)?
     (?:
-        please\s+ )?
-    (?:
-        remember\s+(?:that|this)?\s+
-      | note\s+(?:that|this)?\s+
-      | don'?t\s+forget\s+(?:that|this)?\s+
+        (?:remember|note|memorize|don['’]?t\s+forget)\s+(?:that|this)\s*[:,]?\s+
+        # Without "that", only a fact about the user: "don't forget to ..." is an instruction.
+      | don['’]?t\s+forget\s+(?=i\s|i['’]|(?:my|our)\s[^.!?]*?(?:\s(?:is|are|was|were)\b|['’]s\s))
       | make\s+(?:a\s+)?note\s*(?:that|:)?\s+
-      | keep\s+in\s+mind\s+(?:that)?\s+
-      | memorize\s+(?:that|this)?\s+
+      | keep\s+in\s+mind\s+that\s+
       | store\s+(?:this|that)\s+(?:in\s+memory)?\s*:?\s*
     )
     (?P<body>.+?)
     \s*[.!?]?\s*$
-    """,
+"""
+_REMEMBER_OPENS_MESSAGE_RE = re.compile(
+    r"""^(?:(?:hi|hey|hello|ok|okay|also|and|qube|thanks|thank\s+you|(?:can|could|would|will)\s+you
+        |i\s+want\s+you\s+to|i['’]d\s+like\s+you\s+to|please|just)[\s,!.]+)*"""
+    + _REMEMBER_PHRASE,
     re.IGNORECASE | re.VERBOSE,
 )
+_REMEMBER_OPENS_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+" + _REMEMBER_PHRASE, re.IGNORECASE | re.VERBOSE)
+_COMPOSER_TOKEN_RE = re.compile(r"@\[[^\]]*\]")
 
 
 def detect_explicit_remember(user_text: str) -> Optional[str]:
@@ -176,14 +188,16 @@ def detect_explicit_remember(user_text: str) -> Optional[str]:
         "don't forget my wifi password is ..."
         "keep in mind that I prefer dark mode"
         "make a note: I work part-time on Fridays"
+        "I moved last week. Remember that my new city is Leeds."
     """
-    if not user_text:
-        return None
-    s = user_text.strip()
+    # The reply is decided on the text as sent (no @ tokens, one line), the memory on the text as saved: read both alike.
+    s = " ".join(_COMPOSER_TOKEN_RE.sub(" ", user_text or "").split())
     if not s:
         return None
 
-    m = _EXPLICIT_REMEMBER_RE.search(s)
+    m = _REMEMBER_OPENS_MESSAGE_RE.match(s)
+    if not m and len(s) <= EXPLICIT_REMEMBER_SHORT_MESSAGE_CHARS:
+        m = _REMEMBER_OPENS_SENTENCE_RE.search(s)
     if not m:
         return None
 
@@ -319,6 +333,42 @@ def detect_narrative_intent(user_text: str) -> bool:
 
 
 # ============================================================
+# Where a request to search can stand (user instructions plan, U23b).
+#
+# The library and web checks look for words such as "according to", "document"
+# or "on the internet". In a pasted text those are part of the text: they made
+# the turn a request to search, and with search off the reply left out the
+# skills the user asked for. People put their own words before or after what
+# they paste, so a long message is read only there.
+# ============================================================
+SEARCH_REQUEST_SHORT_MESSAGE_CHARS = 300
+_SEARCH_REQUEST_EDGE_MIN_CHARS = 25  # "Hi Qube!" or "Thanks." doesn't hide the sentence next to it.
+_SENTENCE_BREAK_RE = re.compile(r"(?<=[.!?:])\s+|\n+")
+
+
+def _edge_sentences(sentences: list[str]) -> int:
+    """How many sentences from the front make up the edge."""
+    chars = 0
+    for count, sentence in enumerate(sentences, start=1):
+        chars += len(sentence)
+        if chars >= _SEARCH_REQUEST_EDGE_MIN_CHARS:
+            return count
+    return len(sentences)
+
+
+def search_request_text(user_text: str) -> str:
+    """The part of a message that can ask Qube to search: all of a short one, the first and last sentence of a long one."""
+    s = (user_text or "").strip()
+    limit = SEARCH_REQUEST_SHORT_MESSAGE_CHARS
+    if len(s) <= limit:
+        return s
+    sentences = [part for part in _SENTENCE_BREAK_RE.split(s) if part]
+    first = " ".join(sentences[: _edge_sentences(sentences)])
+    last = " ".join(sentences[len(sentences) - _edge_sentences(sentences[::-1]) :])
+    return f"{first[:limit]}\n{last[-limit:]}"
+
+
+# ============================================================
 # Explicit file-search intent detector.
 #
 # Catches "look into my files", "check my documents", "is there a mention
@@ -338,9 +388,12 @@ _FILE_SEARCH_INTENT_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         # Explicit "check / search my files" family.
         r"\b(?:check|search|scan|browse|read|review|find\s+(?:in|something\s+in))\s+(?:in\s+|through\s+|inside\s+)?(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|folder|folders|directory|knowledge\s*base|kb)\b",
         # "in my files / documents / notes" used as a locus.
-        r"\bin\s+(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|knowledge\s*base|kb)\b",
-        # "is there a / any mention|reference|note of X in ..."
-        r"\bis\s+there\s+(?:a|any)\s+(?:mention|reference|note|record|entry)\s+(?:of|about|for)\b",
+        # U27a: not "in the notes of a perfume" or "in the library of an old school".
+        r"\bin\s+(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|knowledge\s*base|kb)\b(?!\s+of\s+an?\b)",
+        # "is there a / any mention|note of X in ...". U27a: "reference" and "record" only with a document,
+        # not in "Is there a record for the longest hiccups?".
+        r"\bis\s+there\s+(?:a|any)\s+(?:mention|note|entry)\s+(?:of|about|for)\b",
+        r"\bis\s+there\s+(?:a|any)\s+(?:reference|record)\s+(?:of|about|for)\b.*\b(?:files?|documents?|docs?|notes?|library|pdfs?|reports?)\b",
         # "does (it|this|my file|my document|my notes) (say|mention|contain|talk about)"
         r"\bdoes\s+(?:it|this|that|my\s+(?:file|document|notes?|docs?|library))\s+(?:say|mention|contain|talk\s+about|reference)\b",
         # "according to my files / documents / notes"
@@ -351,6 +404,10 @@ _FILE_SEARCH_INTENT_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\b(?:pull\s+up|open|show\s+me)\s+(?:my|the)\s+(?:files?|documents?|docs?|notes?|library|folder)\b",
         # "what do my (files|documents|notes) say about X"
         r"\bwhat\s+do\s+my\s+(?:files?|documents?|docs?|notes?|library)\s+(?:say|contain|mention)\b",
+        # Plan S66 (C, D155): up to two words before the noun, "Do my lab files cover …?",
+        # and so "What do my garden notes say about …?".
+        r"\bdo(?:es)?\s+my\s+(?:[a-z][\w'-]*\s+){0,2}(?:files?|documents?|docs?|notes?|library)\s+"
+        r"(?:say|mention|contain|talk\s+about|reference|cover|include)\b",
     )
 )
 
@@ -364,9 +421,7 @@ def detect_file_search_intent(user_text: str) -> bool:
     mention of <person>" are misclassified as recall/HYBRID and pull
     unrelated memories into the prompt.
     """
-    if not user_text:
-        return False
-    s = user_text.strip()
+    s = search_request_text(user_text)
     if not s:
         return False
     for p in _FILE_SEARCH_INTENT_PATTERNS:
@@ -407,15 +462,21 @@ CONVERSATION_REF_SYSTEM_SUFFIX: str = (
 )
 
 
-FILE_SEARCH_SYSTEM_SUFFIX: str = (
+# The last sentence of the two rules below. It is about style, so it has its own
+# tag in the prompt (user instructions plan, UD26).
+NATURAL_PROSE_PART: str = " Always answer with natural prose."
+
+FILE_SEARCH_RULE_PART: str = (
     " The user has explicitly asked you to search their local files / "
     "documents / notes. Answer ONLY from the numbered document sources "
     "below. If none of the document sources contain the requested "
     "information, say so plainly in one sentence. Do NOT bring in facts "
     "from long-term memory (user preferences, names, or unrelated stored "
     "memories) on this turn, even if memory entries happen to be "
-    "available. Always answer with natural prose."
+    "available."
 )
+
+FILE_SEARCH_SYSTEM_SUFFIX: str = FILE_SEARCH_RULE_PART + NATURAL_PROSE_PART
 
 
 # ============================================================
@@ -479,6 +540,12 @@ NO_SOURCES_SYSTEM_SUFFIX: str = (
     "matching the user's question in their files or memory. Do NOT "
     "emit any bracket citation tokens such as [1], [2], or [W]. Do NOT "
     "invent names, dates, affiliations, or other details."
+)
+
+# U26c: only on a chat's first message. In later ones, models then deny what the user said earlier in the chat.
+FIRST_MESSAGE_NOT_SAVED_SUFFIX: str = (
+    " If the user asks for a fact about themselves that you haven't been given, say you don't have it saved. "
+    "Never guess it."
 )
 
 CHAT_FOLLOW_UP_NO_SOURCES_SUFFIX: str = (
@@ -770,38 +837,15 @@ RAG_CAPABILITY_DISABLED_SUFFIX: str = (
     "Do NOT re-announce unrelated stored preferences."
 )
 
-STRICT_ISOLATION_SYSTEM_SUFFIX: str = (
+STRICT_ISOLATION_RULE_PART: str = (
     " Strict Isolation Mode: answer ONLY from numbered document sources "
     "in the retrieved context below. Do NOT use general model knowledge "
     "or unrelated long-term memory entries to fill gaps. If none of the "
     "document sources contain the requested information, say so plainly "
-    "in one sentence and stop. Always answer with natural prose."
+    "in one sentence and stop."
 )
 
-# Document/library substring signals aligned with cognitive-router RAG lane
-# triggers (subset — avoid import cycles with ``cognitive_router``).
-_ROUTER_RAG_SUBSTRING_TRIGGERS: tuple[str, ...] = (
-    "pdf",
-    "document",
-    "documents",
-    "according to",
-    "based on my",
-    "in my files",
-    "in my library",
-    "in my notes",
-    "knowledge base",
-    "my library",
-    "my files",
-    "my documents",
-    "local file",
-    "uploaded",
-    "citation",
-    "source says",
-    "manual says",
-    "spec says",
-    "readme",
-)
-
+STRICT_ISOLATION_SYSTEM_SUFFIX: str = STRICT_ISOLATION_RULE_PART + NATURAL_PROSE_PART
 
 def library_lane_allowed(
     *,
@@ -811,23 +855,6 @@ def library_lane_allowed(
 ) -> bool:
     """True when the library/RAG leg may run this turn (master switch or bypass)."""
     return bool(mcp_rag_enabled or force_rag_via_trigger or scoped_library_active)
-
-
-def _router_substring_implies_library_intent(query: str, decision: dict) -> bool:
-    """Router substring RAG score > 0 with document-ish tokens in the query."""
-    from core.rag_trigger_routing import is_operational_library_prompt
-
-    lower = (query or "").lower().strip()
-    if not lower or is_operational_library_prompt(lower):
-        return False
-    source = str(decision.get("rag_score_source") or "").lower()
-    try:
-        score = float(decision.get("rag_score_final") or 0.0)
-    except (TypeError, ValueError):
-        score = 0.0
-    if source != "substring" or score <= 0.0:
-        return False
-    return any(t in lower for t in _ROUTER_RAG_SUBSTRING_TRIGGERS)
 
 
 def _router_embedding_implies_library_intent(decision: dict) -> bool:
@@ -846,13 +873,11 @@ def _router_embedding_implies_library_intent(decision: dict) -> bool:
 
 
 def query_has_lexical_library_signal(query: str) -> bool:
-    """True when the query text itself names documents/files/library (lexical only)."""
+    """True when the query text itself asks for the user's documents (lexical only; U27a: naming one isn't enough)."""
     from core.rag_trigger_routing import is_operational_library_prompt
 
-    lower = (query or "").lower().strip()
-    if not lower or is_operational_library_prompt(lower):
-        return False
-    return any(t in lower for t in _ROUTER_RAG_SUBSTRING_TRIGGERS)
+    text = search_request_text(query)
+    return not is_operational_library_prompt(text.lower()) and asks_for_documents(text)
 
 
 def query_explicitly_requests_library_search(
@@ -862,25 +887,20 @@ def query_explicitly_requests_library_search(
 ) -> bool:
     """True when the user explicitly scoped the turn to local documents/library.
 
-    Uses file-search regexes, document-ish tokens in the query text, and
-    router substring RAG confirmation — but **not** embedding scores or
-    ``recall_fusion`` routing metadata (those belong to retrieval routing only).
+    Uses the query text only: file-search regexes and :mod:`core.search_requests`.
+    ``decision`` is not read; routing scores and ``recall_fusion`` are about
+    retrieval, not about what the user asked for.
     """
     from core.rag_trigger_routing import is_operational_library_prompt
 
     q = (query or "").strip()
     if not q:
         return False
-    lower = q.lower()
-    if is_operational_library_prompt(lower):
+    if is_operational_library_prompt(search_request_text(q).lower()):
         return False
     if detect_file_search_intent(q):
         return True
-    if query_has_lexical_library_signal(q):
-        return True
-    if isinstance(decision, dict) and _router_substring_implies_library_intent(q, decision):
-        return True
-    return False
+    return query_has_lexical_library_signal(q)
 
 
 def query_implies_library_intent(
@@ -1059,26 +1079,6 @@ def should_downgrade_short_vague_retrieval_on_first_turn(
     return not (memory_ok or rag_ok)
 
 
-_HARD_EXPLICIT_WEB_TRIGGERS: tuple[str, ...] = (
-    "look online",
-    "search online",
-    "search the web",
-    "search on the web",
-    "search on the internet",
-    "search the internet",
-    "find on the internet",
-    "find online",
-    "google",
-    "check online",
-    "web search",
-    "on the internet",
-    "on the web",
-    "from the internet",
-    "from the web",
-    "browse the web",
-    "browse the internet",
-)
-
 # Router substring tokens that must not alone imply live-web intent (see
 # ``mcp.cognitive_router._WEB_TRIGGERS`` — duplicated here to avoid import
 # cycles with ``cognitive_router``).
@@ -1086,20 +1086,10 @@ _TEMPORAL_WEB_SUBSTRINGS: frozenset[str] = frozenset(
     {"today", "latest", "current", "right now"}
 )
 
-# Topic-agnostic: "<verb> … online", "online … <verb>", or "online for …".
-_EXPLICIT_WEB_VERB_ONLINE = re.compile(
-    r"(?:"
-    r"\b(?:search|look|find|check|get|browse|google)\b.{0,48}\bonline\b|"
-    r"\bonline\b.{0,48}\b(?:search|look|find|check|get|browse|google)\b|"
-    r"\bonline\s+for\b"
-    r")",
-    re.I,
-)
-
 # Live-world retrieval patterns (not explicit web commands).
 _LIVE_WEATHER_RE = re.compile(
     r"\b(?:"
-    r"today'?s?\s+weather|weather\s+(?:in|for|today|forecast|this)|"
+    r"today'?s?\s+weather|weather\s+(?:in|for(?!\s+an?\b)|today|tomorrow|forecast|this)|"
     r"(?:latest|current)\s+weather(?:\s+forecast)?|"
     r"what(?:'s|\s+is)\s+(?:the\s+)?weather|"
     r"how(?:'s|\s+is)\s+(?:the\s+)?weather"
@@ -1108,7 +1098,7 @@ _LIVE_WEATHER_RE = re.compile(
 )
 _LIVE_NEWS_RE = re.compile(
     r"\b(?:"
-    r"(?:recent|latest|current)\s+news|news\s+about|trending\s+on|"
+    r"(?:recent|latest|current|today'?s)\s+news|news\s+about|trending\s+on|"
     r"what(?:'s|\s+is)\s+trending"
     r")\b",
     re.I,
@@ -1116,7 +1106,7 @@ _LIVE_NEWS_RE = re.compile(
 _LIVE_DATA_TOPIC_RES: tuple[re.Pattern[str], ...] = tuple(
     re.compile(p, re.I)
     for p in (
-        r"\bwho\s+won\b",
+        r"\bwho\s+won\b(?!\s+more\b)",
         r"\blive\s+score\b",
         r"\bexchange\s+rate\b",
         r"\bair\s+quality\b",
@@ -1133,12 +1123,6 @@ _LIVE_NARRATIVE_BLOCK_RE = re.compile(
     re.I,
 )
 _ROUTER_WEB_SUBSTRING_TRIGGERS: tuple[str, ...] = (
-    "look online",
-    "search the web",
-    "find on the internet",
-    "google",
-    "check online",
-    "web search",
     "news",
     "current",
     "latest",
@@ -1151,12 +1135,7 @@ _ROUTER_WEB_SUBSTRING_TRIGGERS: tuple[str, ...] = (
 
 def detect_hard_explicit_web_request(query: str) -> bool:
     """True when the user explicitly instructed the assistant to use the internet."""
-    q = (query or "").lower().strip()
-    if not q:
-        return False
-    if any(t in q for t in _HARD_EXPLICIT_WEB_TRIGGERS):
-        return True
-    return bool(_EXPLICIT_WEB_VERB_ONLINE.search(q))
+    return asks_for_the_web(search_request_text(query))
 
 
 def _router_substring_tokens(query: str) -> list[str]:
@@ -1166,7 +1145,8 @@ def _router_substring_tokens(query: str) -> list[str]:
 
 def _router_substring_implies_live_intent(query: str, decision: dict) -> bool:
     """Router substring score > 0, excluding bare temporal-only hits."""
-    lower = (query or "").lower()
+    query = live_question_text(search_request_text(query))
+    lower = query.lower()
     if _LIVE_NARRATIVE_BLOCK_RE.search(lower):
         return False
     source = str(decision.get("web_score_source") or "").lower()
@@ -1185,7 +1165,7 @@ def _router_substring_implies_live_intent(query: str, decision: dict) -> bool:
 
 
 def _implies_live_data_topic(query: str) -> bool:
-    q = (query or "").strip()
+    q = live_question_text(search_request_text(query))
     if not q:
         return False
     lower = q.lower()
@@ -1287,12 +1267,21 @@ PREFERENCE_APPLICATION_SUFFIX: str = (
     "re-acknowledge preferences unless the user explicitly asks."
 )
 
-CHAT_PERSONALITY_SUFFIX: str = (
+CHAT_PERSONALITY_OFFER_PART: str = (
     " When the answer is open-ended (story, joke, explanation), you may "
-    "add one brief optional follow-up or invitation if it fits naturally. "
-    "Only apply section formatting when the answer requires multiple distinct "
+    "add one brief optional follow-up or invitation if it fits naturally."
+)
+
+CHAT_PERSONALITY_FORMAT_PART: str = (
+    " Only apply section formatting when the answer requires multiple distinct "
     "ideas or steps. Do not force section structure for single-fact or "
-    "single-sentence answers. No citations or meta commentary."
+    "single-sentence answers."
+)
+
+CHAT_PERSONALITY_RULE_PART: str = " No citations or meta commentary."
+
+CHAT_PERSONALITY_SUFFIX: str = (
+    CHAT_PERSONALITY_OFFER_PART + CHAT_PERSONALITY_FORMAT_PART + CHAT_PERSONALITY_RULE_PART
 )
 
 
@@ -1451,6 +1440,8 @@ __all__ = [
     "MEMORY_TIERS",
     "RECALL_FUSION_SYSTEM_SUFFIX",
     "CONVERSATION_REF_SYSTEM_SUFFIX",
+    "NATURAL_PROSE_PART",
+    "FILE_SEARCH_RULE_PART",
     "FILE_SEARCH_SYSTEM_SUFFIX",
     "CITATION_DISCIPLINE_SUFFIX",
     "GROUNDED_ANSWER_SYSTEM_SUFFIX",
@@ -1459,6 +1450,7 @@ __all__ = [
     "EVIDENCE_CONFLICT_SYNTHESIS_SUFFIX",
     "EVIDENCE_LOW_RELIABILITY_SYNTHESIS_SUFFIX",
     "RAG_CAPABILITY_DISABLED_SUFFIX",
+    "STRICT_ISOLATION_RULE_PART",
     "STRICT_ISOLATION_SYSTEM_SUFFIX",
     "EXPLICIT_WEB_EMPTY_SUFFIX",
     "COMPOSER_WEB_EMPTY_SUFFIX",
@@ -1476,6 +1468,9 @@ __all__ = [
     "should_run_internet_search_for_route",
     "compute_web_capability_blocked",
     "PREFERENCE_APPLICATION_SUFFIX",
+    "CHAT_PERSONALITY_OFFER_PART",
+    "CHAT_PERSONALITY_FORMAT_PART",
+    "CHAT_PERSONALITY_RULE_PART",
     "CHAT_PERSONALITY_SUFFIX",
     "NARRATIVE_RECALL_SYSTEM_SUFFIX",
     "is_action_sensitive",

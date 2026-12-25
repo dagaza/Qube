@@ -15,10 +15,15 @@ from core.composer_skills import (
     format_skill_token,
     parse_composer_input,
     skill_mention_from_id,
+    skill_row_detail,
 )
+from core.skills.user_skill import is_user_skill_id
 
+DELETED_SKILL_LABEL = "Deleted skill"
 ROUTING_REJECT_ONE_SOURCE = "one_source_limit"
 COMPOSER_ONE_SOURCE_DISMISS_MS = 5000
+APPLY_SKILL_TO_DOCUMENT = "Apply the skill to the attached document."
+APPLY_SKILLS_TO_DOCUMENT = "Apply the skills to the attached document."
 
 
 @dataclass
@@ -33,8 +38,11 @@ class ComposerDraft:
         return not (self.body or "").strip() and not self.routing and not self.skills
 
     def routing_requires_body(self) -> bool:
-        """True when tool/file chips are present but the composer body is empty."""
-        if (self.body or "").strip():
+        """True when tool/file chips are present but the composer body is empty.
+
+        A document with a skill needs no message: ``fill_skill_request`` asks for the skill to be applied (U25).
+        """
+        if (self.body or "").strip() or self._skill_works_on_file():
             return False
         for att in self.routing:
             if att.kind == "tool":
@@ -43,6 +51,14 @@ class ComposerDraft:
                 if is_diagnostics_tool_id(att.id):
                     return False
         return any(att.kind in ("tool", "file") for att in self.routing)
+
+    def _skill_works_on_file(self) -> bool:
+        return bool(self.skills) and any(att.kind == "file" for att in self.routing)
+
+    def fill_skill_request(self) -> None:
+        """Without a message, ask for the skills to be applied to the attached document, in words the user sees."""
+        if not (self.body or "").strip() and self._skill_works_on_file():
+            self.body = APPLY_SKILL_TO_DOCUMENT if len(self.skills) == 1 else APPLY_SKILLS_TO_DOCUMENT
 
     def clone(self) -> ComposerDraft:
         return ComposerDraft(
@@ -74,7 +90,9 @@ def draft_from_text(text: str) -> ComposerDraft:
         if mention is not None:
             skills.append(mention)
         else:
-            skills.append(ComposerSkillMention(id=sid, label=sid))
+            # A deleted skill of the user's: its id means nothing to them (UD109).
+            label = DELETED_SKILL_LABEL if is_user_skill_id(sid) else sid
+            skills.append(ComposerSkillMention(id=sid, label=label))
     return ComposerDraft(body=clean, routing=list(attachments), skills=skills)
 
 
@@ -157,11 +175,14 @@ def add_skill(draft: ComposerDraft, mention: ComposerSkillMention) -> tuple[Comp
     return ComposerDraft(body=draft.body, routing=list(draft.routing), skills=skills), True
 
 
-def draft_after_send_preserving_sticky_file(draft: ComposerDraft) -> ComposerDraft:
-    """Post-send composer state: clear body and skills; keep a single file routing chip."""
-    file_routing = [att for att in draft.routing if att.kind == "file"]
-    sticky_file = file_routing[:1]
-    return ComposerDraft(body="", routing=sticky_file, skills=[])
+def draft_after_send(draft: ComposerDraft, *, keep_file: bool) -> ComposerDraft:
+    """Post-send composer state (U19; UD13d, UD88): clear the body and tool chips; keep the skill chips, and one file
+    chip when ``keep_file`` ("Keep attached library document for this chat").
+
+    Each message still carries its own skill tokens, and nothing is stored per chat: opening a chat clears the draft.
+    """
+    sticky_file = [att for att in draft.routing if att.kind == "file"][:1] if keep_file else []
+    return ComposerDraft(body="", routing=sticky_file, skills=list(draft.skills))
 
 
 def remove_routing_at(draft: ComposerDraft, index: int) -> ComposerDraft:
@@ -344,6 +365,10 @@ def skill_chip_tooltip(mention: ComposerSkillMention) -> str:
     from core.skills.registry import get_skill
 
     skill = get_skill(mention.id)
+    if is_user_skill_id(mention.id):
+        if skill is None:
+            return "This skill no longer exists, so it isn't used."
+        return f"{mention.label} — {skill_row_detail(mention.id)}"
     if skill is None:
         return f"Skill guidance: {mention.label}"
     desc = (skill.description or "").strip()

@@ -1,0 +1,68 @@
+===== system_ok
+[system]
+You explain how Qube orchestrated a prior chat turn using only the diagnostics bundle provided in context. Teach clearly; distinguish FACT from HYPOTHESIS. Use ONLY facts present in the TURN DIAGNOSTICS BUNDLE in the user message.
+Label each claim as FACT or HYPOTHESIS. Today's date is 2026-01-01. When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+=== POTENTIALLY RELEVANT USER CONTEXT (optional) ===
+Background preferences or context below may apply. Prefer the conversation history above unless directly relevant. Do NOT cite with [1] or [W] tokens.
+
+--- TURN DIAGNOSTICS BUNDLE ---
+{"route": "NONE"}
+--- END TURN DIAGNOSTICS BUNDLE ---
+================================
+
+USER QUERY:
+Why was the last reply short?
+[end]
+===== short_system
+[system]
+You explain how Qube orchestrated a prior chat turn using only the diagnostics bundle provided in context. Teach clearly; distinguish FACT from HYPOTHESIS. Use ONLY facts present in the TURN DIAGNOSTICS BUNDLE in the user message.
+Label each claim as FACT or HYPOTHESIS. Today's date is 2026-01-01. When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+=== POTENTIALLY RELEVANT USER CONTEXT (optional) ===
+Background preferences or context below may apply. Prefer the conversation history above unless directly relevant. Do NOT cite with [1] or [W] tokens.
+
+--- TURN DIAGNOSTICS BUNDLE ---
+{"route": "NONE"}
+--- END TURN DIAGNOSTICS BUNDLE ---
+================================
+
+USER QUERY:
+Why was the last reply short?
+[end]
+===== flatten_user
+[user]
+[ASSISTANT INSTRUCTIONS]
+- You explain how Qube orchestrated a prior chat turn using only the diagnostics bundle provided in context. Teach clearly; distinguish FACT from HYPOTHESIS.
+- Use ONLY facts present in the TURN DIAGNOSTICS BUNDLE in the user message. Label each claim as FACT or HYPOTHESIS.
+- Today's date is 2026-01-01.
+- When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity.
+- Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+[BACKGROUND CONTEXT]
+--- TURN DIAGNOSTICS BUNDLE ---
+{"route": "NONE"}
+--- END TURN DIAGNOSTICS BUNDLE ---
+
+[USER QUESTION]
+Why was the last reply short?
+[end]
+===== harmony
+<|start|>system<|message|>You explain how Qube orchestrated a prior chat turn using only the diagnostics bundle provided in context. Teach clearly; distinguish FACT from HYPOTHESIS. Use ONLY facts present in the TURN DIAGNOSTICS BUNDLE in the user message.
+Label each claim as FACT or HYPOTHESIS. Today's date is 2026-01-01. When the user asks for a list, comparison, or step-by-step explanation, use clear Markdown structure (bullets, numbered lists, or tables as appropriate). For substantial multi-section answers, prefer Markdown headings (##, ###) over bold-only section labels. Skip headings for single-sentence or single-fact answers. Do not force a single sentence when more structure improves clarity. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+Structure the user-visible reply as a brief opening line, then 2–4 short sections. Put each section label on its own line (examples: Cleaning, Temperature, Social). Write complete sentences in every section and end the reply after the last section. Do not restate the question, add a sources list, or narrate your reasoning process.<|end|>
+<|start|>user<|message|>=== POTENTIALLY RELEVANT USER CONTEXT (optional) ===
+Background preferences or context below may apply. Prefer the conversation history above unless directly relevant. Do NOT cite with [1] or [W] tokens.
+
+--- TURN DIAGNOSTICS BUNDLE ---
+{"route": "NONE"}
+--- END TURN DIAGNOSTICS BUNDLE ---
+================================
+
+USER QUERY:
+Why was the last reply short?<|end|>
+<|start|>assistant<|channel|>final<|message|>
+[end]

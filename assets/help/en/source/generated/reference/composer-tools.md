@@ -86,7 +86,7 @@ Use for how-to questions, settings locations, and troubleshooting.
 
 Explain orchestration for a chat turn using recorded diagnostics
 
-Use to investigate routing, retrieval, and generation for a prior reply.
+Use to investigate routing, retrieval, and generation for a prior reply. Shorthand: @diagnostics.
 
 ### Memory — `@[tool:memory]`
 

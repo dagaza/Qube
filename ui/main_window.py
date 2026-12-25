@@ -35,6 +35,7 @@ from PyQt6.QtGui import (
 )
 import qtawesome as qta
 from core.paths import install_root, resource_path
+from ui.open_dialogs import close_open_dialogs
 from ui.app_icon import apply_window_branding, finalize_window_branding
 from ui.views.conversations_view import ConversationsView
 from ui.views.settings_view import SettingsView
@@ -413,6 +414,7 @@ class MainWindow(QMainWindow):
             self._native_engine.memory_pressure_warning.connect(
                 self._on_native_memory_pressure_warning
             )
+            self._native_engine.gpu_offload_reduced.connect(self._on_native_gpu_offload_reduced)
         self._setup_tray()
         self._setup_companion()
         self._start_timers()
@@ -3331,6 +3333,14 @@ class MainWindow(QMainWindow):
         if isinstance(pressure, ModelMemoryPressure):
             self.emit_notification(native_model_memory_pressure_event(pressure))
 
+    def _on_native_gpu_offload_reduced(self, reduction: object) -> None:
+        """Toast when a load used fewer GPU layers than Settings, because they didn't fit."""
+        from core.gpu_offload_fit import GpuOffloadReduction
+        from core.notification_types import native_gpu_offload_reduced_event
+
+        if isinstance(reduction, GpuOffloadReduction):
+            self.emit_notification(native_gpu_offload_reduced_event(reduction))
+
     def _on_native_engine_status_update(self, message: str) -> None:
         msg = str(message or "").strip()
         if msg == "Loading native model…":
@@ -3463,12 +3473,14 @@ class MainWindow(QMainWindow):
                 cpu_fallback = str(
                     getattr(self._native_engine, "_load_fallback_label", "requested")
                 ).startswith("cpu")
-            self.emit_notification(
-                native_model_reloaded_from_settings_event(
-                    model_name=model_name,
-                    cpu_fallback=cpu_fallback,
+            # When the GPU layers were lowered to fit, that toast tells it instead.
+            if getattr(self._native_engine, "_gpu_offload_reduction", None) is None:
+                self.emit_notification(
+                    native_model_reloaded_from_settings_event(
+                        model_name=model_name,
+                        cpu_fallback=cpu_fallback,
+                    )
                 )
-            )
             self.update_status("Model reloaded with updated settings", force=True)
         elif ok and self._native_engine is not None:
             inactive_reason = getattr(
@@ -4580,7 +4592,9 @@ class MainWindow(QMainWindow):
         return tc is not None and tc.available
 
     def _request_app_exit(self) -> None:
-        """Force a real app exit instead of hide-to-tray."""
+        """Force a real app exit instead of hide-to-tray. Nothing happens when the user keeps unsaved changes."""
+        if not close_open_dialogs():
+            return
         self._force_app_exit = True
         if self._companion_controller is not None:
             self._companion_controller.shutdown()
@@ -4873,8 +4887,12 @@ class MainWindow(QMainWindow):
         )
 
     def request_application_restart(self) -> None:
+        """Quit and start again. Nothing happens when the user keeps unsaved changes."""
+        if not close_open_dialogs():
+            return
         self._force_app_exit = True
         if not relaunch_and_quit():
+            self._force_app_exit = False
             PrestigeDialog(
                 self,
                 "Restart failed",

@@ -31,45 +31,54 @@ if TYPE_CHECKING:
 _PUNCT_RUN = PUNCT_RUN
 _PUNCT_CHARS_RE = PUNCT_CHARS
 _SPACED_PUNCT_TAIL_RE = SPACED_PUNCT_RUN
-_BARE_NUMBERED_LINE = re.compile(r"^\s*(\d+)\.\s*(.*)$", re.M)
+_NUMBERED_LINE = re.compile(r"^\s*\d+\.\s*(.*)$")
+# A numbered line that holds only these has no text.
+_EMPTY_ITEM_CHARS = " .…·•‐‑‒–—-*_|:"
+_EMPTY_ITEMS_FOR_LOOP = 4
+# A loop repeats one, two or three items in turn. Short items are often answers
+# ("True", "B") or a plan ("Rest"), and those repeat in ordinary lists.
+_MAX_REPEATED_ITEMS = 3
+_SHORT_ITEM_CHARS = 12
+_REPEATS_FOR_LOOP = 4
+_REPEATS_FOR_LOOP_SHORT = 8
+# Three long items, four times over, don't fit in the other checks' tail.
+_LIST_TAIL_CHARS = 2000
+# A paragraph or a block of lines that comes back again and again is longer than any tail the other checks read
+# (UV88). Finished lines are compared, and a line's first and second appearance still count as news, so a block
+# printed twice is left alone. Lines seen more often add up, news starts the count again, and the stream stops once
+# _STALE_LINE_CHARS have gone by with nothing new.
+_STALE_LINE_MIN_CHARS = 20
+_STALE_LINE_NEWS = 2
+_STALE_LINE_CHARS = 1200
+# A line without an end is kept only this far, so a stream without line breaks can't grow it without bound.
+_STALE_LINE_MAX_CHARS = 4000
+_SPACES = re.compile(r"\s+")
 
 
 def _numbered_list_loop_degenerate(tail: str) -> bool:
-    """Detect runaway or empty numbered-list generation in the stream tail."""
-    if not tail:
-        return False
-    window = tail[-500:]
-    bare_run: list[int] = []
-    item_run: list[str] = []
-    for line in window.splitlines():
-        m = _BARE_NUMBERED_LINE.match(line)
-        if not m:
-            if len(bare_run) >= 4:
-                recent = bare_run[-4:]
-                if recent == list(range(recent[0], recent[0] + 4)):
-                    return True
-            bare_run.clear()
-            item_run.clear()
+    """True when the numbered list at the end of the stream is empty or repeats itself.
+
+    Numbers in a row are no sign of a loop: every list has them. Only finished
+    lines count, because the last one is still being written.
+    """
+    items: list[str] = []
+    for line in (tail or "").split("\n")[:-1]:
+        if not line.strip():
             continue
-        num = int(m.group(1))
-        item = (m.group(2) or "").strip()
-        bare_run.append(num)
-        item_run.append(item)
-        if len(bare_run) >= 4:
-            recent_nums = bare_run[-4:]
-            if recent_nums == list(range(recent_nums[0], recent_nums[0] + 4)):
-                recent_items = item_run[-4:]
-                if all(len(x) <= 2 for x in recent_items):
-                    return True
-        if len(item_run) >= 4:
-            recent_items = item_run[-4:]
-            if all(len(x) <= 2 for x in recent_items):
-                return True
-            if len(set(recent_items)) == 1 and recent_items[0]:
-                return True
-    if len(bare_run) >= 4:
-        recent = bare_run[-4:]
-        if recent == list(range(recent[0], recent[0] + 4)):
+        match = _NUMBERED_LINE.match(line)
+        if match is None:
+            items.clear()
+            continue
+        items.append(match.group(1).strip(_EMPTY_ITEM_CHARS).casefold())
+    if len(items) < _EMPTY_ITEMS_FOR_LOOP:
+        return False
+    if not any(items[-_EMPTY_ITEMS_FOR_LOOP:]):
+        return True
+    for size in range(1, _MAX_REPEATED_ITEMS + 1):
+        block = items[-size:]
+        short = any(len(item) <= _SHORT_ITEM_CHARS for item in block)
+        repeats = _REPEATS_FOR_LOOP_SHORT if short else _REPEATS_FOR_LOOP
+        if items[-size * repeats:] == block * repeats:
             return True
     return False
 
@@ -106,6 +115,9 @@ class StreamRepetitionGuard:
     ``[1] [1] [1] ...``). Legitimate prose does not produce that many
     consecutive identical whitespace-separated tokens.
 
+    It also stops a stream whose finished lines have brought nothing new for a
+    while: a paragraph or a block of lines that the model repeats (UV88).
+
     The guard is fed every streamed delta via :meth:`observe`; once it trips
     it stays tripped (idempotent) and the caller should break out of the
     stream loop and cancel the underlying generation.
@@ -118,6 +130,10 @@ class StreamRepetitionGuard:
         "_max_atom_chars",
         "_min_atom_chars",
         "_enable_list_loop_guard",
+        "_list_tail",
+        "_line_partial",
+        "_line_counts",
+        "_stale_chars",
         "_tripped",
         "_trip_reason",
     )
@@ -137,6 +153,10 @@ class StreamRepetitionGuard:
         self._max_atom_chars: int = int(max_atom_chars)
         self._min_atom_chars: int = int(min_atom_chars)
         self._enable_list_loop_guard: bool = bool(enable_list_loop_guard)
+        self._list_tail: str = ""
+        self._line_partial: str = ""
+        self._line_counts: dict[str, int] = {}
+        self._stale_chars: int = 0
         self._tripped: bool = False
         self._trip_reason: Optional[str] = None
 
@@ -169,9 +189,17 @@ class StreamRepetitionGuard:
             self._trip_reason = "spaced punctuation degeneration in stream tail"
             return True
 
-        if self._enable_list_loop_guard and _numbered_list_loop_degenerate(self._buffer):
+        if self._enable_list_loop_guard:
+            self._list_tail = (self._list_tail + delta)[-_LIST_TAIL_CHARS:]
+            # Only finished lines count, so there is nothing new to read without one.
+            if "\n" in delta and _numbered_list_loop_degenerate(self._list_tail):
+                self._tripped = True
+                self._trip_reason = "numbered list loop degeneration in stream tail"
+                return True
+
+        if self._nothing_new_in_lines(delta):
             self._tripped = True
-            self._trip_reason = "numbered list loop degeneration in stream tail"
+            self._trip_reason = "repeated lines with nothing new in stream"
             return True
 
         # Empty table cells are not a repeated atom (S65).
@@ -194,6 +222,28 @@ class StreamRepetitionGuard:
             f"repeated atom {first!r} x{self._min_repeats} in stream tail"
         )
         return True
+
+    def _nothing_new_in_lines(self, delta: str) -> bool:
+        """True once _STALE_LINE_CHARS of finished lines have gone by without a new one (UV88)."""
+        text = self._line_partial + delta
+        if "\n" not in delta:
+            self._line_partial = text[:_STALE_LINE_MAX_CHARS]
+            return False
+        *finished, rest = text.split("\n")
+        self._line_partial = rest[:_STALE_LINE_MAX_CHARS]
+        for line in finished:
+            key = _SPACES.sub(" ", line[:_STALE_LINE_MAX_CHARS]).strip().casefold()
+            if len(key) < _STALE_LINE_MIN_CHARS:
+                continue
+            seen = self._line_counts.get(key, 0) + 1
+            self._line_counts[key] = seen
+            if seen <= _STALE_LINE_NEWS:
+                self._stale_chars = 0
+                continue
+            self._stale_chars += len(key)
+            if self._stale_chars >= _STALE_LINE_CHARS:
+                return True
+        return False
 
     @property
     def tripped(self) -> bool:

@@ -13,13 +13,14 @@ from core.composer_attachments import (
     strip_tokens_for_display,
 )
 from core.skills.registry import get_skill
+from core.skills.user_skill import is_user_skill_id
 
 _SKILL_TOKEN_RE = re.compile(r"@\[skill:([^\]]+)\]", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
 class ComposerSkillMention:
-    """Palette selection for a built-in reasoning skill."""
+    """Palette selection for a reasoning skill, Qube's or the user's own."""
 
     id: str
     label: str
@@ -96,10 +97,19 @@ def skill_mention_from_id(skill_id: str) -> ComposerSkillMention | None:
     return ComposerSkillMention(id=skill.id, label=skill.name)
 
 
+def skill_row_detail(skill_id: str) -> str:
+    """What follows a skill's name in the @ list: its description, after "Yours" for the user's own (UD109)."""
+    skill = get_skill(skill_id)
+    description = (skill.description or "").strip() if skill is not None else ""
+    if not is_user_skill_id(skill_id):
+        return description
+    return f"Yours · {description}" if description else "Yours"
+
+
 def list_skill_mentions_for_palette(
     *,
     query: str = "",
-    limit: int = 80,
+    limit: int | None = 80,
 ) -> list[ComposerSkillMention]:
     from core.skills.registry import iter_skills
 
@@ -110,11 +120,12 @@ def list_skill_mentions_for_palette(
         key=lambda s: (-int(s.priority), s.name.lower(), s.id),
     )
     for skill in skills:
-        if q and q not in skill.id and q not in skill.name.lower():
+        id_text = "" if is_user_skill_id(skill.id) else skill.id  # the user's own have ids nobody reads (UD101)
+        if q and q not in id_text and q not in skill.name.lower():
             desc = (skill.description or "").lower()
             if q not in desc:
                 continue
         rows.append(ComposerSkillMention(id=skill.id, label=skill.name))
-        if len(rows) >= limit:
+        if limit is not None and len(rows) >= limit:
             break
     return rows

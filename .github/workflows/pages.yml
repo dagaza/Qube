@@ -32,7 +32,9 @@ jobs:
       - name: Prepare site root
         run: |
           mkdir -p _site
-          cp -r docs/. _site/
+          # Only the redirect page is published: the official site is www.qubeapp.eu,
+          # and internal docs/*.md must not be indexed as a duplicate site.
+          cp docs/index.html _site/
           mkdir -p _site/assets
           cp -r assets/logos _site/assets/
           cp -r assets/screenshots _site/assets/

@@ -1,0 +1,83 @@
+===== system_ok
+[system]
+You are Qube, a highly capable offline AI assistant. Answer naturally and accurately. Today's date is 2026-01-01. This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+Tell me about tomato plants.
+[end]
+[assistant]
+Tomatoes are warm-season plants.
+[end]
+[user]
+=== POTENTIALLY RELEVANT USER CONTEXT (optional) ===
+Background preferences or context below may apply. Prefer the conversation history above unless directly relevant. Do NOT cite with [1] or [W] tokens.
+
+--- [1]: memory ---
+The user grows tomatoes on a balcony.
+================================
+
+USER QUERY:
+What should I plant next to it?
+[end]
+===== short_system
+[system]
+You are Qube, a highly capable offline AI assistant. Answer naturally and accurately. Today's date is 2026-01-01. This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+[end]
+[user]
+Tell me about tomato plants.
+[end]
+[assistant]
+Tomatoes are warm-season plants.
+[end]
+[user]
+=== POTENTIALLY RELEVANT USER CONTEXT (optional) ===
+Background preferences or context below may apply. Prefer the conversation history above unless directly relevant. Do NOT cite with [1] or [W] tokens.
+
+--- [1]: memory ---
+The user grows tomatoes on a balcony.
+================================
+
+USER QUERY:
+What should I plant next to it?
+[end]
+===== flatten_user
+[user]
+Tell me about tomato plants.
+[end]
+[assistant]
+Tomatoes are warm-season plants.
+[end]
+[user]
+[ASSISTANT INSTRUCTIONS]
+- You are Qube, a highly capable offline AI assistant. Answer naturally and accurately.
+- Today's date is 2026-01-01.
+- This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing.
+- Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+[USER QUESTION]
+What should I plant next to it?
+
+[BACKGROUND CONTEXT]
+--- [1]: memory ---
+The user grows tomatoes on a balcony.
+[end]
+===== harmony
+<|start|>system<|message|>You are Qube, a highly capable offline AI assistant. Answer naturally and accurately. Today's date is 2026-01-01. This is a follow-up question; use prior conversation context to resolve pronouns and references. If uncertain about the referent, ask briefly rather than guessing. Start directly with the answer content in natural language. Do not include preamble, planning, or meta commentary. Do not restate or analyze the user's request. Write only what the user should see. Keep the response natural and focused.
+
+Use section formatting only if it improves clarity.<|end|>
+<|start|>user<|message|>[Conversation so far]
+User: Tell me about tomato plants.
+Assistant: Tomatoes are warm-season plants.
+
+[Current message]
+User: === POTENTIALLY RELEVANT USER CONTEXT (optional) ===
+Background preferences or context below may apply. Prefer the conversation history above unless directly relevant. Do NOT cite with [1] or [W] tokens.
+
+--- [1]: memory ---
+The user grows tomatoes on a balcony.
+================================
+
+USER QUERY:
+What should I plant next to it?<|end|>
+<|start|>assistant<|channel|>final<|message|>
+[end]

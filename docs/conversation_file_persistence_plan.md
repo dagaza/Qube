@@ -64,7 +64,7 @@ Align with **sticky knowledge toggles**, but for **one library file per thread**
 **Non-goals (initial slice)**
 
 - Multi-file sticky set per thread.
-- Auto-inject full document text every turn (keep chunk retrieval).
+- Auto-inject full document text every turn (keep chunk retrieval). *2026-12-24, exception agreed by the owner (`docs/user_instructions_plan.md`, U25): a document of up to 8,000 characters goes in whole with every message, when the context window has room.*
 - Sticky file across **new** chats opened from sidebar without storing per-session state (address in Phase 2 if needed).
 
 ### B.2 Design choice (recommended): sticky file chip + worker merge
@@ -157,6 +157,8 @@ Sticky file does **not** mean “load whole PDF into context.” Each scoped tur
 - Injects into prompt + history.
 
 This matches Cursor-like behavior for large files.
+
+*2026-12-24 (`docs/user_instructions_plan.md`, U25):* this now holds for questions about documents over 8,000 characters. Smaller ones go in whole, and a task on all of a larger one gets the whole text, or passages from all over it when the window has no room.
 
 ### B.7 Success metrics (manual QA)
 

@@ -32,8 +32,6 @@ _PRIORITY_NAMES: dict[int, str] = {
 def priority_for_op(op: str, *, task: Any = None) -> EnginePriority:
     if op in ("load", "unload", "shutdown"):
         return EnginePriority.control
-    if op == "profile_behavior":
-        return EnginePriority.maintenance
     if op == "generate":
         return EnginePriority.interactive
     if op == "chat_once":

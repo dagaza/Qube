@@ -27,6 +27,15 @@ Controls listed top-to-bottom for **Settings → AI & Models**.
 - **Repeat penalty**
 - **Presence penalty**
 
+### Custom instructions
+
+- **Dismiss**
+- **Profile**
+- **New**
+- **Rename**
+- **Duplicate**
+- **Delete**
+
 ### Chat style
 
 - **Encourage brief follow-ups on general chat**
@@ -34,6 +43,7 @@ Controls listed top-to-bottom for **Settings → AI & Models**.
 ### Reasoning skills
 
 - **Enable compositional reasoning skills**
+- **Your skills…**
 - **Show advanced hardware settings**
 - **GPU offload layers**
 - **CPU thread pool**

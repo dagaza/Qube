@@ -10,7 +10,7 @@ import uuid
 import os
 import queue
 import threading
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlparse
 
 from core.app_settings import (
@@ -55,9 +55,14 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
+from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
-from core.skills import activate_skills, build_skill_context
+from core.skills import activate_skills, build_skill_context, left_out_notice
+from core.skills.activation import own_skills_that_come
+from core.skills.prompt_compose import own_skills_text, requested_block_reserve
+from core.skills.registry import get_skill
+from core.skills.user_skill import UserSkill
 from core.app_settings import get_skill_settings, get_skills_debug_log_enabled
 from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
@@ -83,6 +88,8 @@ from core.conversation_health import (
 )
 from core.conversation_health_telemetry import log_conversation_health_update
 from core.turn_context import TurnContext, resolve_turn_context
+from core.user_instructions.prompt import prompt_chars, prompt_tokens, resolve_turn_instructions
+from core.user_instructions.types import TurnInstructions
 from core.llm_execution_contract import PrimaryEngineTask
 from core.harmony_stream_parser import HarmonyStreamParser
 from core.gemma_output_strip import (
@@ -135,6 +142,9 @@ from core.output_token_budget import (
 from core.output_validation_sanitize import sanitize_output_for_validation
 from core.output_validation_trace import log_output_validation_trace
 from core.stream_replace_policy import resolve_stream_replacement
+from core.explicit_memory import not_saved_reply, save_explicit_fact
+from core.stated_facts import add_stated_facts, find_stated_facts
+from core.search_requests import is_about_a_text_in_the_chat
 from core.memory_filters import (
     detect_recall_intent,
     should_apply_recall_fusion,
@@ -243,6 +253,7 @@ from core.discourse_state import (
     promote_referent_after_assistant,
     update_discourse_state,
 )
+from core.discourse_subject import asks_about_something_new
 from core.memory_usage_recorder import get_memory_usage_recorder, compute_query_fingerprint
 from core.app_settings import (
     get_discourse_grounding_enabled,
@@ -255,6 +266,9 @@ from core.retrieval_budget import (
     estimate_tokens,
     fit_history_to_token_budget,
     history_token_budget,
+    instructions_fit,
+    message_tokens,
+    own_skills_fit,
     retrieval_char_budget,
 )
 from core.app_settings import (
@@ -264,6 +278,7 @@ from core.app_settings import (
     get_knowledge_answer_type_shadow_enabled,
 )
 from core.query_slots_llm import run_shadow_slot_extraction
+from core.reindex_state import is_reindex_in_progress
 from core.answer_type_llm import run_shadow_answer_type
 from core.dual_query_retrieval import merge_memory_search_results, merge_rag_search_results
 from core.sidecar_query_rewrite import propose_query_expansion
@@ -281,6 +296,16 @@ from core.rag_trigger_routing import (
     matches_custom_rag_trigger,
 )
 from core.assistant_activity import HELP_SEARCH_STATUS, LIBRARY_SEARCH_STATUS
+from core.attached_document import (
+    AttachedText,
+    attached_document_line,
+    is_whole_document_task,
+    reworks_last_reply,
+    skills_not_yet_applied,
+    sources_from_chunks,
+    spread_evenly,
+    without_citations,
+)
 from core.composer_attachments import (
     attachment_summary,
     build_referenced_conversation_context,
@@ -337,19 +362,157 @@ def is_native_empty_visible_output_notice(text: str) -> bool:
     return t == msg or t == msg + msg
 
 
-def _turn_budget_inputs(worker: Any) -> tuple[int, int | None]:
-    """Skills prompt budget and completion budget shared by the S10 and S17 budgets."""
+def _turn_instructions_chars(worker: Any) -> int:
+    """The user's instructions as the prompt carries them, frame included, while the turn's snapshot holds a block
+    (U3b, UD57); else 0."""
+    snapshot = getattr(worker, "_turn_instructions", None)
+    return prompt_chars(snapshot.block) if snapshot is not None and snapshot.active else 0
+
+
+def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = None) -> int:
+    """The user's instructions as the prompt carries them, in tokens (``prompt_tokens``), while the turn's snapshot
+    holds a block; else 0 (U3e, UV101). ``count_tokens`` is the turn's counter (``_turn_token_counter``).
+
+    Counted once a turn: the memo holds the block and how it was counted, never the counter, which holds the engine."""
+    snapshot = getattr(worker, "_turn_instructions", None)
+    if snapshot is None or not snapshot.active:
+        return 0
+    key = (snapshot.block, count_tokens is not None)
+    memo = getattr(worker, "_turn_instructions_tokens_memo", None)
+    if memo is not None and memo[0] == key:
+        return memo[1]
+    tokens = prompt_tokens(snapshot.block, count_tokens)
+    worker._turn_instructions_tokens_memo = (key, tokens)
+    return tokens
+
+
+def _message_behind(history: list, earlier_question: str | None = None) -> str:
+    """The user's message as saved, with its line breaks (U24): this turn's, or the one that asked ``earlier_question``,
+    which a retry ("Try again.") stands for."""
+    texts = [str(m.get("content") or "") for m in reversed(history) if isinstance(m, dict) and m.get("role") == "user"]
+    if earlier_question:
+        texts = [text for text in texts[1:] if one_line(message_lines(text)) == one_line(earlier_question)]
+    return texts[0] if texts else ""
+
+
+def _turn_retrieval_cap_chars(worker: Any) -> int:
+    """Most characters of sources on this turn: the usual limit, or what the attached document's text needs (U25)."""
+    attached = getattr(worker, "_turn_attached_text", None)
+    return max(worker.MAX_TOTAL_RETRIEVAL_CHARS, attached.needs_chars if attached is not None else 0)
+
+
+def _announce_skills_left_out(worker: Any, skill_result: Any, skill_settings: Any) -> None:
+    """Tell the user when a skill they asked for with ``@`` was left out of the turn, and why (U16; UD27, UD85).
+
+    One ``turn_notice`` of kind ``skill_dropped``; a skill Qube forces and auto-detected skills aren't announced.
+    """
+    notice = left_out_notice(
+        skill_result,
+        requested=tuple(getattr(worker, "_turn_enforced_skills", ()) or ()),
+        max_active_skills=skill_settings.max_active_skills,
+    )
+    if notice:
+        worker.turn_notice.emit(worker.session_id or "", notice)
+
+
+def _turn_added_skill_ids(worker: Any) -> tuple[str, ...]:
+    """The skills Qube brings itself: ``scientific_research`` on a turn with scientific-evidence sources, unless the
+    user asked for it too, which makes it one of theirs."""
+    bundle = getattr(worker, "_turn_evidence_bundle", None)
+    if bundle is None or bundle.knowledge_service != "scientific_evidence" or not bundle.sources:
+        return ()
+    asked = getattr(worker, "_turn_enforced_skills", ()) or ()
+    return () if "scientific_research" in asked else ("scientific_research",)
+
+
+def _turn_forced_skill_ids(worker: Any) -> tuple[str, ...]:
+    """Skills the turn brings whatever the settings say: those the user attached with ``@``, and those Qube adds.
+    ``activate_skills`` gets these; the budget reserves room for skills when there are any (U3e, UV96)."""
+    asked = getattr(worker, "_turn_enforced_skills", ()) or ()
+    return (*dict.fromkeys(asked), *_turn_added_skill_ids(worker))
+
+
+def _turn_activation_arguments(worker: Any) -> dict[str, Any]:
+    """What ``activate_skills`` needs to bring the skills the turn's budget counted (U10c)."""
+    return {
+        "forced_skill_ids": _turn_forced_skill_ids(worker),
+        "added_skill_ids": _turn_added_skill_ids(worker),
+        "own_skills": getattr(worker, "_turn_own_skills", ()),
+        "window_left_out": getattr(worker, "_turn_own_skills_left_out", ()),
+    }
+
+
+def _turn_own_skills_in_prompt(worker: Any) -> tuple[UserSkill, ...]:
+    """The user's own skills this turn carries, in the order asked for (U10c)."""
+    own = getattr(worker, "_turn_own_skills", ())
+    if not own:
+        return ()
     try:
-        skills_chars = int(get_skill_settings().total_prompt_char_budget)
+        max_active = int(get_skill_settings().max_active_skills)
     except Exception:
-        skills_chars = 1200
+        max_active = 3
+    left_out = getattr(worker, "_turn_own_skills_left_out", ())
+    coming = own_skills_that_come(
+        own,
+        forced_skill_ids=_turn_forced_skill_ids(worker),
+        added_skill_ids=_turn_added_skill_ids(worker),
+        max_active=max_active,
+    )
+    return tuple(skill for skill in coming if skill.id not in left_out)
+
+
+def _turn_own_skills_tokens(worker: Any, count_tokens: TokenCounter | None = None) -> int:
+    """The user's own skills on this turn, in tokens: ``count_tokens`` or the estimate, never characters / 4 (UV124).
+    Counted once for each text, as ``_turn_instructions_tokens``."""
+    text = own_skills_text(_turn_own_skills_in_prompt(worker))
+    if not text:
+        return 0
+    key = (text, count_tokens is not None)
+    memo = getattr(worker, "_turn_own_skills_tokens_memo", None)
+    if memo is not None and memo[0] == key:
+        return memo[1]
+    tokens = int((count_tokens or estimate_tokens)(text))
+    worker._turn_own_skills_tokens_memo = (key, tokens)
+    return tokens
+
+
+def _turn_skills_reserve_chars(worker: Any) -> int:
+    """Room the budget keeps for Qube's skills: the whole skills budget when auto-detection is on; with it off, what the
+    skills the turn forces can take in the requested approach block, at most the skills budget (U18b, UD13); else none
+    (U3e, UV96). Skills are chosen after the budget, but everything that decides which can come is known before it.
+    Unreadable settings keep the default reserve. The user's own skills count apart (``_turn_own_skills_tokens``)."""
+    try:
+        settings = get_skill_settings()
+        budget = int(settings.total_prompt_char_budget)
+        enabled = bool(settings.enabled)
+    except Exception:
+        return 1200
+    if enabled:
+        return budget
+    found = map(get_skill, _turn_forced_skill_ids(worker))
+    forced = [skill for skill in found if skill is not None and not isinstance(skill, UserSkill)]
+    return min(budget, requested_block_reserve(forced))
+
+
+def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -> tuple[int, int | None, int]:
+    """Skills reserve (``_turn_skills_reserve_chars``), completion budget and the user's instructions in tokens
+    (``_turn_instructions_tokens``), shared by the S10 and S17 budgets and U3b's check."""
+    skills_chars = _turn_skills_reserve_chars(worker)
     try:
         max_output = worker._max_tokens_completion(
             native=getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) == "internal"
         )
     except Exception:
         max_output = None
-    return skills_chars, max_output
+    return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
+
+
+def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
+    """The current question, which can't give way: the last message when it is the user's, else ``worker.prompt``."""
+    messages = [m for m in (history or []) if isinstance(m, dict)]
+    if messages and str(messages[-1].get("role") or "") == "user":
+        return messages[-1]
+    return {"content": str(getattr(worker, "prompt", "") or "")}
 
 
 def _turn_token_counter(worker: Any) -> TokenCounter | None:
@@ -403,7 +566,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -967,6 +1130,8 @@ class LLMWorker(QThread):
     def _reset_turn_enrichment_flags(self) -> None:
         self._turn_enrichment_mode: str = "full"
         self._turn_skip_enrichment_reason: str | None = None
+        # U26a: whether this turn saved what the user asked to remember; None when they didn't ask.
+        self._turn_explicit_remember_saved: bool | None = None
 
     def _mark_skip_enrichment(self, reason: str) -> None:
         """Mark this turn as ``skip`` enrichment, unless an explicit-remember
@@ -987,6 +1152,16 @@ class LLMWorker(QThread):
     def _mark_explicit_remember_mode(self, reason: str = "explicit_remember_write_only") -> None:
         self._turn_enrichment_mode = "explicit_only"
         self._turn_skip_enrichment_reason = reason
+
+    def _reply_without_model(self, text: str) -> str:
+        """Show, speak and store ``text`` as this turn's whole reply."""
+        self._turn_execution_route = "NONE"
+        self._reset_tts_dedupe_state()
+        self.token_streamed.emit(self.session_id or "", text)
+        self._queue_tts_sentence(text)
+        self._persist_assistant_turn(text, [])
+        self._successfully_finished = True
+        return text
 
     def _ensure_router_centroids(self) -> None:
         if not getattr(self, "cognitive_router", None):
@@ -1089,6 +1264,23 @@ class LLMWorker(QThread):
             return fit_source_blocks_to_budget(parts, budget)
         return joined
 
+    def active_context_window(self) -> int | None:
+        """The window the budget uses, for other threads, such as the Settings page's note (U4b; UD73).
+
+        The same rule as ``_active_context_window``: the loaded native window, else the configured limit. It reads
+        the window the engine recorded when its load finished, never llama.cpp, so it is safe while a model unloads.
+        """
+        if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":
+            recorded = getattr(getattr(self, "_native_engine", None), "loaded_window", None)
+            value = recorded() if callable(recorded) else None
+            if value:
+                return int(value)
+        try:
+            value = int(getattr(self, "context_window", 0) or 0)
+        except (TypeError, ValueError):
+            return None
+        return value if value > 0 else None
+
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":
@@ -1107,6 +1299,83 @@ class LLMWorker(QThread):
             return None
         return value if value > 0 else None
 
+    def _attached_document_text(
+        self, history: list, other_sources: list, search: Callable[[], dict]
+    ) -> AttachedText | None:
+        """U25: the attached document's own text for this turn, or None to search it for passages as before.
+
+        A small document goes in whole with every message; a larger one for a task on all of it, whole when the window
+        has room, else as the best passages of ``search`` with others spread over it. The room is what this turn's history and retrieval budgets give
+        sources of that size, so earlier messages keep at least half of it.
+        """
+        name = str(getattr(self, "_turn_source_filter", None) or "")
+        if not name or self._active_context_window() is None or is_reindex_in_progress():
+            return None
+        try:
+            sources = sources_from_chunks(name, self.store.document_chunks(name))
+        except Exception:
+            logger.warning("[LLM Worker] Could not read the attached document's passages", exc_info=True)
+            return None
+        if not sources:
+            return None
+
+        def block(chosen: list[dict]) -> str:
+            rows = [{**row, "id": i} for i, row in enumerate([*other_sources, *chosen], start=1)]
+            return self._format_sources_for_llm_prompt(rows, char_budget=0)
+
+        text = block(sources)
+        task = is_whole_document_task(self.prompt)
+        if len(text) > self.MAX_TOTAL_RETRIEVAL_CHARS and not task:
+            return None
+
+        first = not any(isinstance(m, dict) and m.get("role") == "assistant" for m in history or [])
+        count_tokens = _turn_token_counter(self)
+        count = count_tokens or estimate_tokens
+
+        def attach(chosen: list[dict], *, whole: bool, share: float) -> tuple[AttachedText, str]:
+            line = attached_document_line(name, whole=whole, first_message=first)
+            body = f"{line}\n\n{block(chosen)}"
+            return AttachedText(name, tuple(chosen), "whole" if whole else "spread", share, first, len(body)), body
+
+        def room_for(attached: AttachedText, body: str) -> int:
+            """Characters of a text like ``body`` this turn can hold; 0 when there is no room to speak of."""
+            self._turn_attached_text = attached  # the budgets read its size
+            try:
+                kept = self._fit_history_for_turn(history, has_retrieval=True, count_tokens=count_tokens).messages
+                budget = self._retrieval_budget_for_turn(kept, count_tokens=count_tokens)
+            finally:
+                self._turn_attached_text = None
+            if budget.tokens is None:
+                return 0
+            return min(budget.chars, int(len(body) * budget.tokens / max(1, count(body))))
+
+        whole, body = attach(sources, whole=True, share=1.0)
+        room = room_for(whole, body)
+        if room >= len(body):
+            return whole
+        if not task:
+            return None
+
+        # The passages that match the message, and others spread over the document: the line in front and the turn's other sources take room too.
+        others = len(block([]))
+        beside = len(body) - len(text) + others
+        costs = [len(block([row])) - others + 2 for row in sources]
+        lengths = [len(row["content"]) for row in sources]
+        positions = {row["chunk_id"]: i for i, row in enumerate(sources)}
+        found = [row.get("chunk_id") for row in search().get("sources") or []]
+        best = [positions[number] for number in found if number in positions]
+        for _attempt in range(8):
+            chosen = spread_evenly(costs, room - beside, best)
+            if len(chosen) < 2:
+                return None  # next to nothing fits: the search's best passages are worth more
+            share = sum(lengths[i] for i in chosen) / max(1, sum(lengths))
+            part, body = attach([sources[i] for i in chosen], whole=False, share=share)
+            fits = room_for(part, body)
+            if fits >= len(body):
+                return part
+            room = min(fits, int(room * 0.9))
+        return None
+
     def _fit_history_for_turn(
         self,
         history: list,
@@ -1122,7 +1391,7 @@ class LLMWorker(QThread):
         ``count_tokens`` is the turn's counter (``_turn_token_counter``).
         """
         messages = [m for m in (history or []) if isinstance(m, dict)]
-        skills_chars, max_output = _turn_budget_inputs(self)
+        skills_chars, max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
         n_ctx = self._active_context_window()
         window = fit_history_to_token_budget(
             messages,
@@ -1132,7 +1401,9 @@ class LLMWorker(QThread):
                 skills_chars=skills_chars,
                 max_output_tokens=max_output,
                 reserve_retrieval=has_retrieval,
-                cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
+                cap_chars=_turn_retrieval_cap_chars(self),
+                instructions_tokens=instructions_tokens,
+                skills_tokens=_turn_own_skills_tokens(self, count_tokens),
             ),
             count_tokens=count_tokens,
         )
@@ -1164,7 +1435,7 @@ class LLMWorker(QThread):
         query = ""
         if not messages or str(messages[-1].get("role") or "") != "user":
             query = str(getattr(self, "prompt", "") or "")
-        skills_chars, max_output = _turn_budget_inputs(self)
+        skills_chars, max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
         return retrieval_char_budget(
             n_ctx=self._active_context_window(),
             history=messages,
@@ -1172,8 +1443,103 @@ class LLMWorker(QThread):
             extra_context_chars=extra_context_chars,
             skills_chars=skills_chars,
             max_output_tokens=max_output,
-            cap_chars=self.MAX_TOTAL_RETRIEVAL_CHARS,
+            cap_chars=_turn_retrieval_cap_chars(self),
             count_tokens=count_tokens,
+            instructions_tokens=instructions_tokens,
+            skills_tokens=_turn_own_skills_tokens(self, count_tokens),
+        )
+
+    def _introduce_attached_document(self, body: str) -> str:
+        """U25: put the line that names the attached document in front of its text, and tell the user when it's a part."""
+        attached = self._turn_attached_text
+        # The budget was measured for this text; should it have been cut all the same, never call it whole.
+        whole = attached.mode == "whole" and attached.sources[-1]["content"] in body
+        if not whole:
+            self.turn_notice.emit(
+                self.session_id or "",
+                {"kind": "document_partial", "name": attached.filename, "share": attached.share},
+            )
+        return f"{attached_document_line(attached.filename, whole=whole, first_message=attached.first_message)}\n\n{body}"
+
+    def _fit_turn_skills_to_window(
+        self,
+        history: list,
+        *,
+        has_sources: bool,
+        extra_context_chars: int = 0,
+        count_tokens: TokenCounter | None = None,
+    ) -> None:
+        """U10c (UD104): leave out the user's own skills that this turn's window can't hold, the last one asked for first.
+
+        Earlier messages and the user's instructions give way before a skill does, so neither counts here. Each skill
+        goes in whole or not at all, and the user is told (``_announce_skills_left_out``). Runs before
+        ``_fit_turn_instructions_to_window``, which counts the skills that stay.
+        """
+        while skills := _turn_own_skills_in_prompt(self):
+            skills_tokens = _turn_own_skills_tokens(self, count_tokens)
+            n_ctx = self._active_context_window()
+            if own_skills_fit(
+                n_ctx=n_ctx,
+                skills_tokens=skills_tokens,
+                extra_context_chars=extra_context_chars,
+                skills_chars=_turn_skills_reserve_chars(self),
+                has_sources=has_sources,
+                question_tokens=message_tokens(_turn_question(self, history), count_tokens),
+            ):
+                return
+            self._turn_own_skills_left_out = (*getattr(self, "_turn_own_skills_left_out", ()), skills[-1].id)
+            logger.info(
+                "[LLM] A skill of the user's left out of this turn: the window can't hold it "
+                "(id=%s, %d tokens for %d skills by the %s, n_ctx=%s, sources=%s, attached=%d)",
+                skills[-1].id,
+                skills_tokens,
+                len(skills),
+                "model" if count_tokens else "estimate",
+                n_ctx,
+                has_sources,
+                extra_context_chars,
+            )
+
+    def _fit_turn_instructions_to_window(
+        self,
+        history: list,
+        *,
+        has_sources: bool,
+        extra_context_chars: int = 0,
+        count_tokens: TokenCounter | None = None,
+    ) -> None:
+        """U3b (UD57): leave the user's instructions out of a turn whose window can't hold them.
+
+        Earlier messages give way first; when even none would leave the answer its minimum, the turn goes without the
+        block, never with it cut, and is built exactly as a turn with no profile. The current question can't give way,
+        so it counts: the last message when it is the user's, else ``self.prompt``. Runs before the S17 and S10 budgets.
+        """
+        snapshot = getattr(self, "_turn_instructions", None)
+        if snapshot is None or not snapshot.active:
+            return
+        skills_chars, _max_output, instructions_tokens = _turn_budget_inputs(self, count_tokens)
+        n_ctx = self._active_context_window()
+        if instructions_fit(
+            n_ctx=n_ctx,
+            instructions_tokens=instructions_tokens,
+            extra_context_chars=extra_context_chars,
+            skills_chars=skills_chars,
+            has_sources=has_sources,
+            question_tokens=message_tokens(_turn_question(self, history), count_tokens),
+            skills_tokens=_turn_own_skills_tokens(self, count_tokens),
+        ):
+            return
+        self._turn_instructions = snapshot.left_out("window")
+        logger.info(
+            "[LLM] User instructions left out of this turn: the window can't hold them "
+            "(%d characters, %d tokens by the %s, n_ctx=%s, sources=%s, attached=%d, skills reserve=%d)",
+            prompt_chars(snapshot.block),
+            instructions_tokens,
+            "model" if count_tokens else "estimate",
+            n_ctx,
+            has_sources,
+            extra_context_chars,
+            skills_chars,
         )
 
     def _stamp_discourse_on_decision(
@@ -1496,7 +1862,6 @@ class LLMWorker(QThread):
             )
             if updated is not None:
                 self.routing_debug_record_added.emit(dataclasses.asdict(updated))
-                self._persist_routing_debug_record(updated)
         except Exception:
             logger.debug(
                 "[HistoryDegeneration] failed to merge routing debug record",
@@ -1762,6 +2127,15 @@ class LLMWorker(QThread):
         self._turn_prior_turn_suppressed = False
         self._turn_stored_history_content = ""
         self._turn_context: TurnContext | None = None
+        # U3a: the user's instructions for this turn, read once (docs/user_instructions_plan.md §5.5).
+        self._turn_instructions = TurnInstructions()
+        self._turn_instructions_tokens_memo = None
+        # U10c: the user's own skills asked for on this turn, read once, and the ids its window can't hold.
+        self._turn_own_skills: tuple[UserSkill, ...] = ()
+        self._turn_own_skills_left_out: tuple[str, ...] = ()
+        self._turn_own_skills_tokens_memo = None
+        self._turn_attached_text: AttachedText | None = None  # U25: the attached document's own text
+        self._turn_reworks_reply = False  # U25b: the message only asks for the last reply in another form
         self._turn_conversation_health: ConversationHealthState | None = None
         self._turn_stream_degeneration_cancelled = False
         # How the engine's stream ended ("stop": the model ended the reply itself).
@@ -1872,6 +2246,7 @@ class LLMWorker(QThread):
         has_retrieval_sources: bool,
         history_turn_count: int,
         conversation_health: ConversationHealthState | None = None,
+        governed_dimensions: frozenset = frozenset(),
     ) -> TurnContext:
         turn_ctx = resolve_turn_context(
             execution_route=execution_route,
@@ -1882,6 +2257,7 @@ class LLMWorker(QThread):
             history_turn_count=history_turn_count,
             use_harmony_protocol=self._harmony_model_active(),
             conversation_health=conversation_health,
+            governed_dimensions=governed_dimensions,
         )
         self._turn_context = turn_ctx
         try:
@@ -2496,6 +2872,7 @@ class LLMWorker(QThread):
             execution_policy=self._execution_policy_debug_payload(),
         )
         final_text_out = ""
+        routing_turn_before = int(getattr(self, "_routing_debug_turn_seq", 0) or 0)
         try:
             final_text_out = self._execute_llm_turn()
         except Exception:
@@ -2509,6 +2886,7 @@ class LLMWorker(QThread):
                 self.token_streamed.emit(self.session_id or "", "\n\n*(Pipeline Error)*")
         finally:
             self._close_active_stream()
+            self._persist_turn_routing_debug_record(after_turn_id=routing_turn_before)
             self._last_completed_llm_session_id = self.session_id
             self._server_kv_cleared_for_session_id = None
             # T3.3: cheap belt-and-suspenders — if the final assistant text
@@ -2533,6 +2911,7 @@ class LLMWorker(QThread):
                     "skip_enrichment": mode == "skip",
                     "enrichment_mode": mode,
                     "skip_reason": reason,
+                    "explicit_remember_saved": getattr(self, "_turn_explicit_remember_saved", None),
                     "salvage_message_ids": list(getattr(self, "_pending_salvage_message_ids", []) or []),
                     "salvage_reason": "history_window" if getattr(self, "_pending_salvage_message_ids", None) else None,
                 }
@@ -2624,6 +3003,8 @@ class LLMWorker(QThread):
         self._ensure_cross_session_server_flush()
 
         history = self.db.get_session_history(self.session_id) if self.session_id else []
+        # U26c: read before the history is shortened, so a long chat never counts as a new one.
+        first_message = len(history) == 1 and not getattr(self, "_turn_attachments", None)
         history = self._bound_session_history(history)
         clean_prompt = self.prompt.lower().strip()
 
@@ -2793,8 +3174,9 @@ class LLMWorker(QThread):
         #       RESULTS: Internet search failed..." block, causing the LLM
         #       to loop on the "[W]" token (StreamRepetitionGuard cancelled
         #       the stream, producing the visible "[W][W][W]" stub bug).
-        # The enrichment worker still picks the fact up asynchronously; we
-        # just answer with a brief acknowledgment here.
+        # The fact is saved here, before the reply (U26a), whether or not
+        # memory enrichment is on; the model then acknowledges it briefly.
+        # When it can't be saved, Qube says so itself and no model runs.
         # ============================================================
         explicit_remember_body = detect_explicit_remember(self.prompt)
         explicit_remember_active = bool(explicit_remember_body)
@@ -2802,11 +3184,22 @@ class LLMWorker(QThread):
         # T3.3: an explicit-remember turn is a write turn — we do NOT want to
         # run the normal extractor over the brief acknowledgement the
         # assistant will emit, because that text is easily misread as a
-        # third-party claim. The explicit-remember bypass (synthesised
-        # server-side from the user's own message) still runs on the
-        # enrichment worker side under the ``explicit_only`` mode.
+        # third-party claim. ``explicit_only`` keeps it off; the payload's
+        # ``explicit_remember_saved`` tells the enrichment worker that the
+        # request itself is dealt with.
         if explicit_remember_active:
             self._mark_explicit_remember_mode()
+            save_result = save_explicit_fact(
+                explicit_remember_body,
+                user_text=getattr(self, "_persist_content", None) or self.prompt,
+                embedder=self.embedder,
+                store=self.store,
+                session_id=str(self.session_id or ""),
+                message_id=self._turn_last_user_msg_id,
+            )
+            self._turn_explicit_remember_saved = save_result.saved
+            if not save_result.saved:
+                return self._reply_without_model(not_saved_reply(save_result))
 
         # ============================================================
         # 0.5 EXPLICIT FILE-SEARCH OVERRIDE (Memory v6.1)
@@ -2876,6 +3269,13 @@ class LLMWorker(QThread):
             if attachment_patch.get("attachment_file"):
                 attachment_file_active = True
                 self._turn_source_filter = attachment_patch.get("source_filter")
+                # U25b: "Make this shorter" works on the last reply. The turn stays scoped to the document, so Qube
+                # doesn't pick another search by itself, but gets none of its text.
+                if reworks_last_reply(self.prompt, history, str(self._turn_source_filter or "")):
+                    attachment_patch = {**attachment_patch, "route": "none", "strategy": "attachment_file_last_reply"}
+                    self._turn_reworks_reply = True
+                    self._turn_enforced_skills = skills_not_yet_applied(self._turn_enforced_skills, history)
+                    logger.info("[LLM Worker] The message reworks the last reply; the attached document stays out")
             if attachment_patch.get("attachment_conversation"):
                 attachment_conversation_active = True
                 ref_sid = attachment_patch.get("referenced_session_id")
@@ -2928,7 +3328,8 @@ class LLMWorker(QThread):
                     self._turn_attachment_context = format_turn_diagnostics_context(
                         bundle
                     )
-                    self._turn_diagnostics_system_hint = diagnostics_system_addendum()
+                    # U3f (UV99): with how to read the instructions fields when the explained turn involved a profile.
+                    self._turn_diagnostics_system_hint = diagnostics_system_addendum(bundle)
                 except Exception:
                     logger.exception(
                         "[LLM Worker] Turn diagnostics bundle build failed"
@@ -3138,13 +3539,22 @@ class LLMWorker(QThread):
             and not decision.get("recall_fusion")
             and not attachment_patch
         ):
-            logger.info(
-                "[Discourse] follow-up on subject %r; downgrading route %s -> NONE",
-                discourse_state.continued_subject(),
-                execution_route,
-            )
-            execution_route = "NONE"
-            decision["route_inherited_from_discourse"] = True
+            # Plan S66 (A2n, D155): unless it asks about something the conversation
+            # does not hold ("… about the bed behind the shed?").
+            if asks_about_something_new(self.prompt, history, discourse_state.subject):
+                logger.info(
+                    "[Discourse] follow-up on subject %r asks about something new; keeping route %s",
+                    discourse_state.continued_subject(),
+                    execution_route,
+                )
+            else:
+                logger.info(
+                    "[Discourse] follow-up on subject %r; downgrading route %s -> NONE",
+                    discourse_state.continued_subject(),
+                    execution_route,
+                )
+                execution_route = "NONE"
+                decision["route_inherited_from_discourse"] = True
 
         if (
             not explicit_remember_active
@@ -3188,6 +3598,31 @@ class LLMWorker(QThread):
             execution_route = "NONE"
             if isinstance(decision, dict):
                 decision["short_vague_first_turn_suppressed"] = True
+
+        # U27a, U27b: a clear request for the user's documents, unless the text it means is in this chat.
+        explicit_library_request = query_explicitly_requests_library_search(clean_prompt)
+        about_a_text_in_the_chat = (
+            explicit_library_request
+            and not scoped_library_active
+            and is_about_a_text_in_the_chat(
+                self.prompt,
+                [(str(m.get("role") or ""), str(m.get("content") or "")) for m in history[:-1]],
+                follows_library_answer=str(prior_execution_route).upper() in ("RAG", "HYBRID"),
+            )
+        )
+        explicit_library_request = explicit_library_request and not about_a_text_in_the_chat
+        if (
+            explicit_library_request
+            and self.mcp_rag_enabled
+            and not explicit_remember_active
+            and not scoped_library_active
+            and not narrative_active
+            and not attachment_patch
+            and execution_route in ("NONE", "MEMORY")
+        ):
+            execution_route = {"NONE": "RAG", "MEMORY": "HYBRID"}[execution_route]
+            decision["library_request"] = True
+            logger.info("[LLM Worker] Clear request for the user's documents; routing to %s", execution_route)
 
         force_rag_via_trigger = False
         # Custom NLP triggers: upgrade retrieval without clobbering HYBRID.
@@ -3326,6 +3761,16 @@ class LLMWorker(QThread):
         preference_policy = resolve_preference_policy(
             session_overrides=getattr(self, "_session_preference_overrides", None),
         )
+        # U3a: one snapshot of the user's instructions for the whole turn, second passes included (§5.5).
+        # A profile edited from now on waits for the next turn. @diagnostics explains Qube's own turn (UQ6).
+        self._turn_instructions = resolve_turn_instructions(
+            excluded_reason=(
+                "diagnostics" if getattr(self, "_composer_diagnostics_active", False) else None
+            ),
+        )
+        # U10c: likewise the user's own skills, so the text the budget counts is the text the prompt carries.
+        asked = map(get_skill, dict.fromkeys(getattr(self, "_turn_enforced_skills", ()) or ()))
+        self._turn_own_skills = tuple(skill for skill in asked if isinstance(skill, UserSkill))
         web_vetoed = bool(
             isinstance(decision, dict) and decision.get("web_vetoed_tool_disabled")
         )
@@ -3338,10 +3783,6 @@ class LLMWorker(QThread):
             force_web=force_web,
             web_vetoed=web_vetoed,
             query=clean_prompt,
-            decision=decision if isinstance(decision, dict) else None,
-        )
-        explicit_library_request = query_explicitly_requests_library_search(
-            clean_prompt,
             decision=decision if isinstance(decision, dict) else None,
         )
         rag_capability_blocked = bool(
@@ -3629,8 +4070,25 @@ class LLMWorker(QThread):
                     exclude_presentation_preferences=True,
                     **mem_kwargs,
                 )
-                memory_context = mem_result.get("memory_context", "")
-                all_ui_sources.extend(mem_result.get("memory_sources", []))
+            # U26b: the facts the user asked Qube to remember, when they bear on
+            # the question. They have a gate of their own, so a follow-up keeps
+            # them ("And when does my flight leave?").
+            stated_facts = find_stated_facts(
+                retrieval_query,
+                self.embedding_cache.get_embedding(retrieval_query),
+                self.store,
+                mode_id=getattr(self.embedder, "active_mode_id", None),
+                query_fingerprint=self._memory_query_fingerprint(
+                    retrieval_query,
+                    include_preference=False,
+                    include_knowledge=True,
+                    include_episode=False,
+                    include_context=False,
+                ),
+            )
+            mem_result = add_stated_facts(stated_facts, mem_result)
+            memory_context = mem_result.get("memory_context", "")
+            all_ui_sources.extend(mem_result.get("memory_sources", []))
 
         # ---- RAG ----
         if execution_route in ["RAG", "HYBRID"] and (
@@ -3640,14 +4098,30 @@ class LLMWorker(QThread):
         ):
             self.context_retrieved.emit(True)
             rag_q = decision.get("rag_query") or retrieval_query
-            rag_result = self._rag_search_hybrid(
-                rag_q,
-                query_vector,
-                query_expansion,
-                source_filter=getattr(self, "_turn_source_filter", None),
-                shadow_path=shadow_lm.PATH_LIBRARY_CHAT,
-                relevance_gate=True,  # S35 (D55); a file-scoped search keeps the floors
-            )
+
+            def search_library() -> dict:
+                return self._rag_search_hybrid(
+                    rag_q,
+                    query_vector,
+                    query_expansion,
+                    source_filter=getattr(self, "_turn_source_filter", None),
+                    shadow_path=shadow_lm.PATH_LIBRARY_CHAT,
+                    relevance_gate=True,  # S35 (D55); a file-scoped search keeps the floors
+                )
+
+            # U25: a small attached document, or one the message is a task on, goes in as text, not as search hits.
+            if attachment_file_active:
+                self._turn_attached_text = self._attached_document_text(history, all_ui_sources, search_library)
+            if self._turn_attached_text is not None:
+                rag_result = {"llm_context": "", "sources": [dict(s) for s in self._turn_attached_text.sources]}
+                logger.info(
+                    "[LLM Worker] Attached document in the prompt: %s, %d passages, %.0f%% of its text",
+                    self._turn_attached_text.mode,
+                    len(self._turn_attached_text.sources),
+                    100 * self._turn_attached_text.share,
+                )
+            else:
+                rag_result = search_library()
             # 🔑 Use += to ensure we don't accidentally wipe out other tool data
             tool_context += rag_result.get("llm_context", "")
             rag_sources = rag_result.get("sources", []) or []
@@ -4619,9 +5093,11 @@ class LLMWorker(QThread):
         # and the cross-encoder gate kept none ("not in your documents").
         library_insufficient = bool(
             str((rag_result or {}).get("sufficiency") or "") == "insufficient" and not all_ui_sources
+            and not about_a_text_in_the_chat  # U27b: the chat has it, whatever the library lacks
         )
         memory_insufficient = bool(
             str((mem_result or {}).get("sufficiency") or "") == "insufficient" and not all_ui_sources
+            and not about_a_text_in_the_chat
         )
         if isinstance(decision, dict):
             for _key, _res in (("library_gate", rag_result), ("memory_gate", mem_result)):
@@ -4888,8 +5364,8 @@ class LLMWorker(QThread):
                     retrieval_outcome_snapshot
                 )
                 if updated:
+                    # UV97: routing_debug.log gets the record at the end of the turn, not now.
                     self.routing_debug_record_added.emit(dataclasses.asdict(updated))
-                    self._persist_routing_debug_record(updated)
         except Exception as e:
             logger.warning("[RoutingDebug] failed to merge retrieval outcome: %s", e)
 
@@ -4958,6 +5434,20 @@ class LLMWorker(QThread):
         # retrieval when this turn has sources; then (S10, R5) size the block
         # from what is left.
         turn_count_tokens = _turn_token_counter(self)
+        # U10c (UD104): the user's own skills that the window can't hold are left out, before the instructions' check.
+        self._fit_turn_skills_to_window(
+            history,
+            has_sources=bool(all_ui_sources),
+            extra_context_chars=extra_context_chars,
+            count_tokens=turn_count_tokens,
+        )
+        # U3b (UD57): the user's instructions are a fixed cost; a turn that can't hold them goes without them.
+        self._fit_turn_instructions_to_window(
+            history,
+            has_sources=bool(all_ui_sources),
+            extra_context_chars=extra_context_chars,
+            count_tokens=turn_count_tokens,
+        )
         history_window = self._fit_history_for_turn(
             history,
             has_retrieval=bool(all_ui_sources),
@@ -5003,14 +5493,34 @@ class LLMWorker(QThread):
                 char_budget=max(1, scaled),
             )
         if isinstance(decision, dict):
+            turn_instructions_chars = _turn_instructions_chars(self)
+            turn_instructions_tokens = _turn_instructions_tokens(self, turn_count_tokens)
+            own_skills_tokens = _turn_own_skills_tokens(self, turn_count_tokens)
+            own_skills_trace = {"own_skills_tokens": own_skills_tokens} if own_skills_tokens else {}  # U10c
             decision["retrieval_budget"] = {
                 **retrieval_budget.as_trace(),
                 "used_chars": len(retrieval_prompt_body or ""),
+                "instructions_chars": turn_instructions_chars,
+                "instructions_tokens": turn_instructions_tokens,
+                **own_skills_trace,
             }
             decision["history_window"] = {
                 **history_window.as_trace(),
                 "counter": "model" if turn_count_tokens else "estimate",
+                "instructions_chars": turn_instructions_chars,
+                "instructions_tokens": turn_instructions_tokens,
+                **own_skills_trace,
             }
+            # U3f (UV98): the record's outcome was taken before the budget ran; fill both traces in place.
+            try:
+                updated_budget = self.routing_debug_buffer.merge_budget_into_latest(
+                    retrieval_budget=decision["retrieval_budget"],
+                    history_window=decision["history_window"],
+                )
+                if updated_budget is not None:
+                    self.routing_debug_record_added.emit(dataclasses.asdict(updated_budget))
+            except Exception:
+                logger.debug("[RoutingDebug] failed to merge the budget traces", exc_info=True)
         if retrieval_prompt_body:
             from core.memory_filters import prefix_evidence_notes, retrieval_coverage_note
 
@@ -5027,6 +5537,8 @@ class LLMWorker(QThread):
                     all_ui_sources,
                 ),
             )
+        if self._turn_attached_text is not None and retrieval_prompt_body:
+            retrieval_prompt_body = self._introduce_attached_document(retrieval_prompt_body)
         if attachment_ctx:
             if retrieval_prompt_body:
                 retrieval_prompt_body = (
@@ -5076,10 +5588,14 @@ class LLMWorker(QThread):
                     and prompt_rewrite is not None
                     and prompt_rewrite.applied
                 ):
-                    last["content"] = prompt_rewrite.grounded
+                    last["content"] = restore_lines(
+                        prompt_rewrite.grounded, _message_behind(history, retry_question)
+                    )
                 grounded[-1] = last
             # Persist keeps raw @[tool:…] tokens for UI; strip them for the model.
             prompt_history = strip_composer_tokens_from_history(grounded)
+            if self._turn_reworks_reply:
+                prompt_history = without_citations(prompt_history)
 
         # ============================================================
         # 3. PROMPT BUILD
@@ -5161,6 +5677,7 @@ class LLMWorker(QThread):
             has_retrieval_sources=effective_has_retrieval,
             history_turn_count=len(prompt_history),
             conversation_health=conversation_health,
+            governed_dimensions=self._turn_instructions.governs,
         )
 
         skill_ctx = build_skill_context(
@@ -5173,9 +5690,6 @@ class LLMWorker(QThread):
             file_search_active=file_search_active,
             narrative_active=narrative_active,
             decision=decision if isinstance(decision, dict) else None,
-            query_embedding=(
-                query_vector if query_vector is not None else intent_vector
-            ),
             web_capability_blocked=web_capability_blocked,
             explicit_web_empty_results=explicit_web_empty_results,
             rag_capability_blocked=rag_capability_blocked,
@@ -5190,24 +5704,13 @@ class LLMWorker(QThread):
                 else None
             ),
         )
+        skill_settings = get_skill_settings()
         skill_result = activate_skills(
             skill_ctx,
-            settings=get_skill_settings(),
-            forced_skill_ids=tuple(
-                dict.fromkeys(
-                    (
-                        *(getattr(self, "_turn_enforced_skills", ()) or ()),
-                        *(
-                            ("scientific_research",)
-                            if _evidence_bundle is not None
-                            and _evidence_bundle.knowledge_service == "scientific_evidence"
-                            and _evidence_bundle.sources
-                            else ()
-                        ),
-                    )
-                )
-            ),
+            settings=skill_settings,
+            **_turn_activation_arguments(self),
         )
+        _announce_skills_left_out(self, skill_result, skill_settings)
         if get_skills_debug_log_enabled():
             from core.skills.debug_sink import attach_skills_debug_file_sink, log_skill_activation
 
@@ -5225,7 +5728,6 @@ class LLMWorker(QThread):
             )
             if updated_skills is not None:
                 self.routing_debug_record_added.emit(dataclasses.asdict(updated_skills))
-                self._persist_routing_debug_record(updated_skills)
 
         evidence_has_conflicts = False
         evidence_low_reliability = False
@@ -5241,6 +5743,17 @@ class LLMWorker(QThread):
                 ):
                     evidence_low_reliability = True
 
+        # U3d (UD17): while a profile is active, the prompt's "User prefs" hint carries only what the
+        # user set. Web queries and snippets keep the full policy, inferred units included (UD5). Read
+        # here, after U3b's window check: a turn that goes without the profile keeps the whole hint.
+        prompt_preferences = (
+            resolve_preference_policy(
+                session_overrides=getattr(self, "_session_preference_overrides", None),
+                drop_inferred=True,
+            )
+            if self._turn_instructions.active
+            else preference_policy
+        )
         prompt_blocks = build_prompt_blocks(
             execution_route=execution_route,
             explicit_remember_active=explicit_remember_active,
@@ -5250,6 +5763,7 @@ class LLMWorker(QThread):
             has_retrieval_sources=effective_has_retrieval,
             engine_mode=getattr(self, "engine_mode", DEFAULT_ENGINE_MODE),
             internal_nvidia_family=self._is_internal_nvidia_family(),
+            instructions_stay_in_system=self._harmony_model_active(),
             retrieval_context=retrieval_prompt_body,
             conversation_history=prompt_history,
             composer_conversation_ref=attachment_conversation_active,
@@ -5276,18 +5790,20 @@ class LLMWorker(QThread):
             diagnostics_system_hint=getattr(self, "_turn_diagnostics_system_hint", ""),
             rag_capability_blocked=rag_capability_blocked,
             strict_isolation_enabled=self.mcp_strict_enabled,
-            preference_context=preference_policy.compact_prompt_context(
+            preference_context=prompt_preferences.compact_prompt_context(
                 query=self.prompt,
                 route=execution_route,
             ),
-            apply_preference_suffix=preference_policy.has_presentation_prefs(),
+            apply_preference_suffix=prompt_preferences.has_presentation_prefs(),
             retrieval_wrapper_mode=retrieval_wrapper_mode,
             topic_salience_hint=topic_salience,
             follow_up_active=follow_up.active,
             prior_turn_unreliable_hint=prior_turn_unreliable,
             chat_personality_enabled=get_enable_chat_personality_nudge(),
             reply_shape_hint=turn_ctx.reply_shape.system_reply_hint,
+            reply_shape_parts=turn_ctx.reply_shape.hint_parts,
             skill_guidance=skill_result.prompt_block,
+            requested_approach=skill_result.requested_block,
             retrieval_source_count=len(all_ui_sources),
             web_hit_count=sum(
                 1
@@ -5304,7 +5820,19 @@ class LLMWorker(QThread):
                     or ""
                 )
             ),
+            user_instructions=self._turn_instructions.block,
+            governed_dimensions=self._turn_instructions.governs,
+            first_message=first_message,
         )
+        # U3c (UD9, UD19): whether the user's instructions applied to this turn, and why not; never their text or name.
+        try:
+            updated_instructions = self.routing_debug_buffer.merge_instructions_into_latest(
+                self._turn_instructions.trace_fields(soft_hints_dropped=prompt_blocks.dropped_soft)
+            )
+            if updated_instructions is not None:
+                self.routing_debug_record_added.emit(dataclasses.asdict(updated_instructions))
+        except Exception:
+            logger.debug("[RoutingDebug] failed to merge the instructions fields", exc_info=True)
         if prompt_blocks.no_sources_mode:
             logger.info(
                 "[LLM Worker] No sources survived retrieval filtering; "
@@ -6334,7 +6862,8 @@ class LLMWorker(QThread):
     def _persist_routing_debug_record(self, record) -> None:
         """
         Persist one compact JSONL routing-debug event (single final write per turn).
-        Never raises.
+        Never raises. Called at the end of the turn only, so the line carries the final
+        record (UV97); ``_persist_turn_routing_debug_record`` covers turns that end early.
         """
         if record is None:
             return
@@ -6362,6 +6891,19 @@ class LLMWorker(QThread):
             latest = self.routing_debug_buffer.latest()
         except Exception:
             latest = None
+        self._persist_routing_debug_record(latest)
+
+    def _persist_turn_routing_debug_record(self, *, after_turn_id: int) -> None:
+        """UV97: write this turn's record if the turn ended before its final write (an error, an early return).
+
+        Only a record made during this turn (``turn_id`` above ``after_turn_id``) is written, and once.
+        """
+        try:
+            latest = self.routing_debug_buffer.latest()
+        except Exception:
+            return
+        if latest is None or int(getattr(latest, "turn_id", 0) or 0) <= int(after_turn_id or 0):
+            return
         self._persist_routing_debug_record(latest)
 
     def cancel_generation(self):

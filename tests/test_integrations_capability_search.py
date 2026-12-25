@@ -154,6 +154,45 @@ class TestComposerIntegrationsSection(_TmpRootTestCase):
         self.assertEqual(section_label("integrations"), "Integrations")
 
 
+class TestIntegrationsRankByMatch(_TmpRootTestCase):
+    """UD80: a recently used integration's boost orders its rows, not its section above a better match."""
+
+    def setUp(self):
+        super().setUp()
+        _save_github_mcp_source()
+        self.descs = _descriptors([RawTool("library_lookup", "Look up a record", {"type": "object"})])
+        save_descriptor_cache("mcp", self.descs)
+
+    def test_match_score_leaves_out_the_recent_boost(self):
+        from unittest.mock import patch
+
+        urn = str(self.descs[0].urn)
+        with patch(
+            "core.integrations.search.capability_search._recent_capability_boost",
+            return_value={urn: 200},
+        ):
+            entries = search_integrations_capabilities("library")
+        plain = search_integrations_capabilities("library")  # no recent use
+        self.assertEqual(len(entries), 1)
+        self.assertGreater(entries[0].score, plain[0].score)
+        self.assertEqual(entries[0].match_score, plain[0].score)
+        self.assertEqual(plain[0].match_score, plain[0].score)
+
+    def test_recent_integration_stays_below_an_exact_tool(self):
+        from unittest.mock import patch
+
+        urn = str(self.descs[0].urn)
+        with patch(
+            "core.integrations.search.capability_search._recent_capability_boost",
+            return_value={urn: 200},
+        ):
+            hits = search_composer_mentions("library", db=None, store=None)
+        sections = [h.section for h in hits]
+        self.assertIn("integrations", sections)
+        self.assertEqual(hits[0].section, "tools")
+        self.assertEqual(hits[0].payload.id, "library")
+
+
 class TestP6Guardrail(unittest.TestCase):
     def test_search_module_has_no_mcp_leak(self):
         hits: list[str] = []

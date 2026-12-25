@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import glob
 import json
+import re
 import sys
 import unittest
 from collections import Counter
@@ -26,6 +27,7 @@ if str(ROOT) not in sys.path:
 
 from core.knowledge import quality_eval as qe  # noqa: E402
 from core.knowledge import scientific_adapters as sa  # noqa: E402
+from core.knowledge import scientific_discipline as sd  # noqa: E402
 from core.knowledge.ranking import rerank  # noqa: E402
 from core.knowledge.source_preferences import (  # noqa: E402
     get_effective_enabled_adapters,
@@ -100,12 +102,26 @@ def _routed_fixtures():
                     yield fixture, variant
 
 
+# The medical words the captures were routed with, before plan S67 (D156) let
+# each one match its plural.
+_MEDICAL_HINTS_BEFORE_S67 = re.compile(
+    r"\b(drug|medication|medicine|disease|symptom|treatment|clinical|patient|"
+    r"therapy|diagnosis|fda|vaccine|diabetes|cancer|ozempic|semaglutide|trial|"
+    r"hospital|mortality|efficacy|randomized)\b",
+    re.IGNORECASE,
+)
+
+
 class PolicyArmTests(unittest.TestCase):
     def test_the_old_policy_reproduces_every_recorded_route(self) -> None:
-        # The arm is faithful: with S53's step switched off, today's code routes
-        # each captured question exactly as its capture recorded.
+        # The arm is faithful: with S53's step switched off, and the medical
+        # words as the captures had them (before S67), today's code routes each
+        # captured question exactly as its capture recorded.
         count = 0
-        with patch.object(sa, "_finish_route", lambda route, pool, disc: tuple(route)):
+        with (
+            patch.object(sa, "_finish_route", lambda route, pool, disc: tuple(route)),
+            patch.object(sd, "_MEDICAL_HINTS", _MEDICAL_HINTS_BEFORE_S67),
+        ):
             for fixture, variant in _routed_fixtures():
                 recorded = fixture["routes"][variant]["production"]
                 searched = {a for ids in fixture["routes"][variant].values() for a in ids}
@@ -114,6 +130,24 @@ class PolicyArmTests(unittest.TestCase):
                                      tuple(a for a in recorded if a in searched))
                 count += 1
         self.assertEqual(count, 94)
+
+    def test_plurals_reroute_exactly_two_captured_questions(self) -> None:
+        # Plan S67 (D156): "treatments" and "therapies" now count as medical, so
+        # two long questions take the biomedical route; every other captured
+        # question routes as before.
+        def routes() -> dict[tuple[str, str], tuple[str, ...] | None]:
+            return {(f["id"], v): qe.policy_route(f, v) for f, v in _routed_fixtures()}
+
+        with patch.object(sd, "_MEDICAL_HINTS", _MEDICAL_HINTS_BEFORE_S67):
+            before = routes()
+        after = routes()
+        changed = {key for key in after if after[key] != before[key]}
+        self.assertEqual(changed, {("ev_long_med_lazy_eye_older", "production"),
+                                   ("ev_long_med_migraine_preventive", "production")})
+        for key in changed:
+            self.assertEqual(before[key], ("openalex", "crossref", "arxiv"), key)
+            self.assertEqual(after[key][0], "pubmed", key)
+            self.assertNotIn("crossref", after[key], key)
 
     def test_the_policy_arm_on_a_long_case(self) -> None:
         fixture = qe.load_json("eval/fixtures/knowledge_quality_evidence_long/ev_long_bio_crispr_in_vivo.json")

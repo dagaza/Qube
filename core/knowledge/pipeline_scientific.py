@@ -23,8 +23,7 @@ from core.knowledge.adapters.registry import get_search_function
 from core.app_settings import get_knowledge_source_preferences
 from core.knowledge.bundle_builder import build_empty_bundle, build_scientific_evidence_bundle
 from core.knowledge.conflicts.detect import detect_conflicts
-from core.knowledge.scientific_adapters import is_medical_query
-from core.knowledge.scientific_discipline import detect_scientific_discipline
+from core.knowledge.scientific_discipline import detect_scientific_discipline, needs_medical_note
 from core.knowledge.scientific_query_planner import adapter_query_for, plan_scientific_query
 from core.knowledge.source_preferences import resolve_service_adapters
 from core.knowledge.tiered_scientific_retrieval import (
@@ -322,6 +321,9 @@ def _dropped_for_diag(dropped: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 WARNING_ADAPTER_TIMEOUT = "adapter_timeout"
+# Plan S67 (D156): the bundle warning that gives the answer the "not medical
+# advice" note (``build_scientific_evidence_bundle``; the worker reads it).
+WARNING_MEDICAL_DISCLAIMER = "medical_disclaimer"
 # Plan S8: extra query wordings go only to OpenAlex, the one host that took a
 # second request in the same turn without a 429 in the S8 live runs. arXiv's
 # serialized 3.5 s interval would add a full interval per wording; Europe PMC
@@ -718,6 +720,10 @@ class ScientificEvidencePipeline:
             )
             if adapter_timeouts:
                 empty = _with_warning(empty, WARNING_ADAPTER_TIMEOUT)
+            # Plan S67 (D156): a health question whose sources were all dropped
+            # keeps the note: its answer may come from general knowledge.
+            if needs_medical_note(query):
+                empty = _with_warning(empty, WARNING_MEDICAL_DISCLAIMER)
             return empty, rel_diag_empty, raw_audit
 
         avg_rel = sum(float(r.get("_scientific_relevance") or 0) for r in kept) / len(
@@ -741,7 +747,7 @@ class ScientificEvidencePipeline:
             latency_ms=latency_ms,
             adapter_calls=tuple(adapter_calls),
             stop_reason=stop_reason,
-            medical_query=is_medical_query(query),
+            medical_query=needs_medical_note(query),
             sufficiency=sufficiency.state.value,
             sufficiency_rationale=sufficiency.rationale if ranking.scored else "",
         )

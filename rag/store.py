@@ -316,6 +316,10 @@ class DocumentStore:
         results.sort(key=lambda x: x["chunk_id"])
         return results
 
+    def document_chunks(self, source: str) -> list[dict]:
+        """The document's rows in reading order; ``[]`` when it has none."""
+        return self._fetch_document_chunks(source)
+
     def reconstruct_document(self, source: str) -> str:
         """The document's text joined from its chunks; ``""`` when it has none.
 
