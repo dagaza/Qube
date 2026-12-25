@@ -247,7 +247,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV41 | **LM Studio answers for another model than the one asked for.** With one model loaded, a request naming a model it doesn't know gets a normal 200 from the loaded one. Only the reply's `model` field tells. It also accepts a request with no `model`, and two user messages in a row, on both models tried | LM Studio 0.4.9, live (C1b) | A chosen model that was removed or renamed goes unnoticed, and the model shown for the reply would be wrong | C2a (compare the reply's `model`, log it), C12 (show it) |
 | CV42 | **LM Studio refuses a prompt larger than its window with a bare string:** a 400 with `{"error": "The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 7520>= n_ctx: 4096). …"}`. No code and no `param`; its other errors have OpenAI's shape | LM Studio 0.4.9, live (C1b) | The overflow check must read both shapes, and know these words | C5a (kind and text), C10 (overflow retry) |
 | CV43 | **A short menu in Settings hides part of its last entry.** The height counts 32 px an entry, but the theme draws 44: with two entries, 14 px are cut and a scroll bar shows | `prestige_menu.py`, `_build_prestige_menu`; rendered offscreen (C2b) | Cosmetic, and older than this plan. The Model menu measures its entries instead | Outside this plan; C2b for its own menu |
-| CV44 | **Ollama reports no window until the model is loaded,** so the first message still goes by the Context limit, and so does the first one after a pause: Ollama unloads an unused model after 5 minutes | Reproduced on the fake server: a 150-passage document as the first message is sent whole, about 21,800 tokens for a window of 4,096. The 5 minutes: `expires_at` in C1b's live `/api/ps` | A document attached to a first message is still cut silently, which is a common way to start | C2d, if CD39 is agreed |
+| CV44 | **Ollama reports no window until the model is loaded,** so the first message still goes by the Context limit, and so does the first one after a pause: Ollama unloads an unused model after 5 minutes | Reproduced on the fake server: a 150-passage document as the first message is sent whole, about 21,800 tokens for a window of 4,096. The 5 minutes: `expires_at` in C1b's live `/api/ps` | A document attached to a first message is still cut silently, which is a common way to start | C2d for Ollama. LM Studio with a model it hasn't loaded: C10 |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -257,7 +257,7 @@ From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set an
 
 ### 4.1 Agreed by the owner
 
-CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals PD1–PD12, confirmed with the review's changes. CD18–CD32 come from the review. Those were agreed on 2026-12-14. CD33–CD38 come from Phase 0's kick-off review and were agreed on 2026-12-25.
+CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals PD1–PD12, confirmed with the review's changes. CD18–CD32 come from the review. Those were agreed on 2026-12-14. CD33–CD38 come from Phase 0's kick-off review and were agreed on 2026-12-25, and so was CD39, which comes from building C2c.
 
 | ID | Decision |
 |---|---|
@@ -299,6 +299,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD36 | **Existing external users stay on LM Studio.** With External already on and no saved choice, `builtin:lmstudio` is used, whatever answers. The ports are only looked at when a user switches to External and has no saved choice; the result is then saved. This replaces §5.2's first-run rule and §8's exception *Why:* CV3: Ollama refuses every request today, so nobody can be using it through Qube. Ollama often starts with the computer, so the agreed rule would move LM Studio users to Ollama whenever Qube starts first |
 | CD37 | **A model is chosen for the user only when the server requires one,** and only when exactly one listed model isn't an embedding or reranking model. On LM Studio and llama-server the default stays "Loaded model", with no `model` sent *Why:* CV39. Pinning the only listed model would change what LM Studio's users get after they load another one |
 | CD38 | **"Reset this page" on AI & Models also resets the connection and the chosen models.** Phase 0 has only the built-in connections; C8 decides about the user's own *Why:* The keys are new, so the reset list needs a decision |
+| CD39 | **Before a turn, Ollama is asked to load the chosen model when it hasn't yet** (`/api/generate` without a prompt), so that its window is known from the first message on *Why:* CV44; the reply needs the model anyway. Measured: 0.07 s more in all |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1130,7 +1131,17 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - `max_tokens` still comes from the setting: 4,096 for a window of 4,096. That is C10's clamp (CD21).
   - Help: the FAQ's "context limit quirks" and the generation parameters page; `corpus_version` 1.0.49.
   - `tests/test_external_window.py`; 12 pieces were broken once to see that a test fails. Changed test: `test_ollama_s_only_model_is_chosen` counts the requests for the model list, no longer all page requests, as a turn now makes one more.
-- **Proposed (CD39, not agreed yet): C2d, load Ollama's model first.** When a turn starts and Ollama has not loaded the chosen model, Qube asks it to (`/api/generate` with no prompt), then reads the window (CV44). The model has to load for the reply anyway, so the wait should only move. To check first, with a model: that the window stays the same for the chat request, that the total wait doesn't grow, and that Stop works meanwhile.
+- **Not covered:** the first message, before Ollama has loaded the model (CV44): C2d.
+
+**C2d — Load Ollama's model first** (added 2026-12-25; CV44, CD39). Size S.
+- **Measured first,** with Ollama 0.20.2 and qwen3:0.6b on the processor, four rounds: the first token came after 0.75 s without and 0.82 s with the load in front (medians). The chat request keeps the window of 4,096. Asking for a model that is loaded already takes under 0.1 s. Ollama drops a load whose request goes away.
+- **As built (2026-12-25):** when `/api/ps` doesn't list the chosen model, `refresh_server_window()` calls `discovery.load_model()` from a thread of its own, then reads the window. Ollama's only chat model is chosen before that, so it counts for the first message too.
+  - **Stop** ends the wait within a tenth of a second, and a turn stopped before its request sends nothing. Stop during a request stays with C4a. Deep Research has its own cancel.
+  - A load that fails, or a server that doesn't answer, leaves the turn as in C2c; the request itself then shows the error.
+  - The question is saved before the load starts, so closing Qube meanwhile doesn't lose it.
+  - Without a chosen model, a turn now asks for the model list at its start and again at the request.
+- **Live** (made-up document of 150 passages as the first message, window 4,096): before, a prompt of 19,488 tokens, which Ollama's log shows cut to 4,096; now 2,569, uncut, and a reply after 21.5 s on the processor.
+- `tests/test_external_window.py`, 43 tests with C2c's; ten pieces were broken once to see that a test fails. Help `corpus_version` 1.0.50.
 
 **C3 — Save and apply the provider choice** (was C2).
 
@@ -1910,11 +1921,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C2b is built: the Model selector and its help (CV13).
 - C2a, C3 and C2b passed the owner's check on screen with a real Ollama.
 - C2c is built: the window the server reports bounds the prompt (CV37, CD35).
-- **Next:** the owner decides on CD39 (C2d, the first message; CV44), then C4a.
+- C2d is built: Ollama's model is loaded before the prompt is sized (CV44, CD39).
+- **Next:** C4a.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
-- **Order:** C1a, C1b, C2a, C3, C2b, C2c, C4a, C4b, C5a, C5b, C6.
+- **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV45, CD40 (CD39 is proposed, C2c), Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV45, CD40, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -1934,7 +1946,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C3 | Built | `feb3667` | The provider choice is saved and applied; CV2 fixed |
 | 2026-12-25 | C2b | Built | `130dda1` | The Model selector and its help; CV13 fixed; CV43 added |
 | 2026-12-25 | C2a, C3, C2b on screen | Passed | — | The owner's check with a real Ollama, ten steps |
-| 2026-12-25 | C2c | Built | — | The reported window bounds the prompt; CV37 fixed once the model is loaded; CV44 added, CD39 proposed |
+| 2026-12-25 | C2c | Built | `ba16462` | The reported window bounds the prompt; CV37 fixed once the model is loaded; CV44 added |
+| 2026-12-25 | C2d | Built | — | Ollama loads the model first; CV44 fixed for Ollama; CD39 agreed |
 
 ---
 

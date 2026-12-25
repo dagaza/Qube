@@ -248,7 +248,7 @@ class DeepResearchWorker(QThread):
         refresh = getattr(self._synthesis_llm, "refresh_server_window", None)
         try:
             if callable(refresh):
-                refresh()
+                refresh(lambda: self._is_cancelled(self._active_request_id))
             value = window()
         except Exception:
             return None

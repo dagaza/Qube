@@ -56,7 +56,7 @@ from core.app_settings import (
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import ModelNotChosen, loaded_window, with_model
+from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, loaded_window, with_model
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -1290,16 +1290,47 @@ class LLMWorker(QThread):
                 return int(value)
         return _configured_window(self)
 
-    def refresh_server_window(self) -> None:
+    def refresh_server_window(self, cancelled: Callable[[], bool] | None = None) -> None:
         """Ask the external server which window its loaded model runs with (CD35). Once a turn, so that all its budgets
-        agree. It takes up to half a second when the server is slow: never on the UI thread."""
+        agree.
+
+        Ollama tells only once the model is loaded, so it is asked to load it first (CD39): the reply needs that anyway.
+        Never on the UI thread: a load can take minutes. ``cancelled`` ends the wait, by default when Stop is pressed.
+        """
         if not self._uses_external_http():
             return
-        connection = self.connection
+        try:
+            connection = self._connection_for_request()
+        except (ModelNotChosen, requests.exceptions.RequestException):
+            return  # the request itself will say so
         window = loaded_window(connection)
+        if window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
+            window = loaded_window(connection)
         self._server_window = (connection, window) if window else None
         if window and window < self.context_window:
             logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
+
+    def _wait_for_load(self, connection: InferenceConnection, cancelled: Callable[[], bool]) -> bool:
+        """Whether the server has loaded the model. The request has a thread of its own, so that Stop is noticed."""
+        done = threading.Event()
+        loaded: list[bool] = []
+
+        def load() -> None:
+            try:
+                load_model(connection, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT))
+                loaded.append(True)
+            except requests.exceptions.RequestException as e:
+                logger.warning("[LLM] %s didn't load the model first: %s", connection.label, type(e).__name__)
+            finally:
+                done.set()
+
+        started = time.monotonic()
+        threading.Thread(target=load, name="external-load", daemon=True).start()
+        while not done.wait(0.1):
+            if cancelled():
+                return False
+        logger.info("[LLM] %s: %.1f s to load the model", connection.label, time.monotonic() - started)
+        return bool(loaded)
 
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""
@@ -2889,7 +2920,6 @@ class LLMWorker(QThread):
         )
         final_text_out = ""
         routing_turn_before = int(getattr(self, "_routing_debug_turn_seq", 0) or 0)
-        self.refresh_server_window()
         try:
             final_text_out = self._execute_llm_turn()
         except Exception:
@@ -3018,6 +3048,7 @@ class LLMWorker(QThread):
             )
 
         self._ensure_cross_session_server_flush()
+        self.refresh_server_window()
 
         history = self.db.get_session_history(self.session_id) if self.session_id else []
         # U26c: read before the history is shortened, so a long chat never counts as a new one.
@@ -5933,6 +5964,8 @@ class LLMWorker(QThread):
         self._reset_tts_dedupe_state()
 
         try:
+            if self._cancel_requested:
+                return ""  # Stop, before anything was sent
             connection = self._connection_for_request()
             payload.update(request_fields(connection))
             self._safe_truth_diff_l1_engine_request(payload)

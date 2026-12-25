@@ -182,6 +182,9 @@ class _Handler(BaseHTTPRequestHandler):
             found = self.fake.show.get(body.get("model"))
             self._run(error(404, "model not found") if found is None else lambda h, _b: h.send_json(200, found), body)
             return
+        if callable(self.fake.pages.get(self.path)):
+            self._run(self.fake.pages[self.path], body)
+            return
         refusal = self.fake._refusal(body)
         if refusal is not None:
             self._run(refusal, body)

@@ -43,7 +43,7 @@ This is a common source of confusion:
 
 3. **Qube fits your prompt to the smaller of two sizes:** your **Context limit** setting, and the window LM Studio or Ollama reports for the model it has loaded. Earlier messages and documents that don't fit are left out, and a large attached document goes in as its best passages, with a notice.
 
-   **The server can only tell while the model is loaded.** For the first message after the server starts, or after it has unloaded an unused model, Qube goes by your **Context limit** alone. If your server's window is small, set **Context limit** to the same number.
+   **The server can only tell while the model is loaded.** Qube asks Ollama to load the model first, so this works from the first message. If LM Studio hasn't loaded a model yet, Qube goes by your **Context limit** alone for that message; if its window is small, set **Context limit** to the same number.
 
 4. **Symptoms when host window is smaller than your prompt:**
    - Instructions, earlier messages or the start of a document are ignored: Ollama cuts a prompt that is too long without saying so

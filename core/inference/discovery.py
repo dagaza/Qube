@@ -13,6 +13,7 @@ from core.inference.connections import ConnectionStore, InferenceConnection
 
 _TIMEOUT = (1.0, 3.0)  # connect, read
 _WINDOW_TIMEOUT = (0.2, 0.3)  # a turn waits for this one
+NOT_LOADED = 0
 _DETAILS_BUDGET_S = 2.0  # for asking Ollama about its models one by one
 _NOT_CHAT = re.compile(r"embed|rerank|minilm|\bbge\b|\be5\b|\bgte\b", re.IGNORECASE)  # only when the server doesn't tell
 
@@ -76,13 +77,17 @@ def _needs_choice(connection: InferenceConnection) -> bool:
 def loaded_window(connection: InferenceConnection) -> int | None:
     """The context window, in tokens, that the server runs the connection's model with (CD35).
 
-    None when it doesn't tell: the model isn't loaded, no answer came in half a second, or another type of server.
+    ``NOT_LOADED`` when Ollama says that it hasn't loaded the model. None when a server doesn't tell: no answer came in
+    half a second, LM Studio hasn't loaded the model, or it is another type of server.
     """
     try:
         with requests.Session() as http:
             if connection.server_type == "ollama":
                 rows = _ask(http, f"{connection.server_url}/api/ps", timeout=_WINDOW_TIMEOUT).get("models")
-                return _smallest(rows, "context_length", "name", _ollama_name(connection.model))
+                name = _ollama_name(connection.model)
+                if isinstance(rows, list) and not any(isinstance(r, dict) and _same(r.get("name"), name) for r in rows):
+                    return NOT_LOADED
+                return _smallest(rows, "context_length", "name", name)
             if connection.server_type == "lmstudio":
                 rows = _ask(http, f"{connection.server_url}/api/v0/models", timeout=_WINDOW_TIMEOUT).get("data")
                 listed = isinstance(rows, list) and any(isinstance(r, dict) and r.get("id") == connection.model for r in rows)
@@ -93,17 +98,28 @@ def loaded_window(connection: InferenceConnection) -> int | None:
     return None
 
 
+def load_model(connection: InferenceConnection, *, timeout: tuple[float, float]) -> None:
+    """Have Ollama load the connection's model, without a prompt (CD39). It answers once the model is loaded, or at once
+    when it already was. Raises ``requests.RequestException``."""
+    with requests.Session() as http:
+        _ask(http, f"{connection.server_url}/api/generate", {"model": connection.model, "stream": False}, timeout=timeout)
+
+
 def _smallest(rows: Any, field: str, name: str, model: str | None) -> int | None:
     """The smallest window among the rows for this model, or among all of them. An embedding model's doesn't count."""
     windows = [
         row[field]
         for row in (rows if isinstance(rows, list) else [])
         if isinstance(row, dict)
-        and (row.get(name) == model if model is not None else row.get("type") in ("llm", "vlm"))
+        and (_same(row.get(name), model) if model is not None else row.get("type") in ("llm", "vlm"))
         and type(row.get(field)) is int
         and row[field] > 0
     ]
     return min(windows, default=None)
+
+
+def _same(name: Any, model: str) -> bool:
+    return isinstance(name, str) and name.lower() == model.lower()
 
 
 def _ollama_name(model: str) -> str:

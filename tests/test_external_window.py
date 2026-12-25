@@ -1,15 +1,16 @@
 """The window an external server reports for its loaded model bounds the prompt (external inference plan, C2c; CV37, CD35)."""
 from __future__ import annotations
 
+import threading
 import time
 from types import SimpleNamespace
 
 import pytest
 
 from core.composer_attachments import ComposerAttachment
-from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, InferenceConnection
-from core.inference.discovery import loaded_window
-from tests.external_engine_bench import ExternalBench
+from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, ConnectionStore, InferenceConnection
+from core.inference.discovery import NOT_LOADED, loaded_window
+from tests.external_engine_bench import ExternalBench, worker_log
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error
 from workers.deep_research_worker import DeepResearchWorker
 
@@ -48,7 +49,8 @@ def bench(_bench):
     _bench.worker.context_window = SETTING
     _bench.worker._server_window = None
     _bench.connect("ollama", "qwen3:0.6b", OLLAMA_ID)
-    return _bench
+    yield _bench
+    ConnectionStore().set_model(OLLAMA_ID, "")
 
 
 def _tokens(request) -> int:
@@ -67,11 +69,11 @@ def _summarise(bench):
     ("server_type", "model", "pages", "window"),
     [
         ("ollama", "qwen3:0.6b", _ps(("gemma3:4b", 8192), ("qwen3:0.6b", 4096)), 4096),
+        ("ollama", "Qwen3:0.6B", _ps(("qwen3:0.6b", 4096)), 4096),
         ("ollama", "mine", _ps(("mine:latest", 4096)), 4096),
         ("ollama", "hf.co/a/b", _ps(("hf.co/a/b:latest", 4096)), 4096),
-        ("ollama", "qwen3:0.6b", _ps(("gemma3:4b", 8192)), None),
-        ("ollama", "", _ps(("gemma3:4b", 8192)), None),
-        ("ollama", "a", _ps(), None),
+        ("ollama", "qwen3:0.6b", _ps(("gemma3:4b", 8192)), NOT_LOADED),
+        ("ollama", "a", _ps(), NOT_LOADED),
         ("lmstudio", "", _lms(("a", "llm", None), ("b", "vlm", 8192), ("c", "embeddings", 512)), 8192),
         ("lmstudio", "", _lms(("a", "llm", 4096), ("b", "llm", 8192)), 4096),
         ("lmstudio", "b", _lms(("a", "llm", 4096), ("b", "llm", 8192)), 8192),
@@ -93,7 +95,7 @@ def test_a_strange_window_is_none(window) -> None:
         assert loaded_window(InferenceConnection("x", "X", "ollama", server.base_url, "a")) is None
 
 
-@pytest.mark.parametrize("page", [error(500), [], {"models": "a"}, {"models": [None, 5]}, {"models": None}])
+@pytest.mark.parametrize("page", [error(500), [], {"models": "a"}, {"models": [{"name": "a:latest"}, 5]}, {"models": None}])
 def test_a_strange_answer_is_none(page) -> None:
     with FakeInferenceServer() as server:
         server.pages["/api/ps"] = page
@@ -154,7 +156,7 @@ def test_a_slow_answer_costs_half_a_second_at_most(bench) -> None:
 def test_a_window_that_is_no_longer_reported_stops_counting(bench) -> None:
     bench.server.pages.update(_ps(("qwen3:0.6b", 4096)))
     bench.worker.refresh_server_window()
-    bench.server.pages.update(_ps())  # unloaded: it may come back with another window
+    bench.server.pages["/api/ps"] = error(500)
     bench.worker.refresh_server_window()
     assert bench.worker._active_context_window() == SETTING
 
@@ -181,4 +183,82 @@ def test_the_built_in_engine_asks_nobody_and_ignores_it(bench, monkeypatch) -> N
 
 def test_deep_research_asks_for_itself(bench) -> None:
     bench.server.pages.update(_ps(("qwen3:0.6b", 4096)))
-    assert DeepResearchWorker._synthesis_n_ctx(SimpleNamespace(_synthesis_llm=bench.worker)) == 4096
+    job = SimpleNamespace(_synthesis_llm=bench.worker, _is_cancelled=lambda _id: False, _active_request_id="r")
+    assert DeepResearchWorker._synthesis_n_ctx(job) == 4096
+    job._is_cancelled = lambda _id: True
+    _unloaded(bench, seconds=5)
+    started = time.monotonic()
+    assert DeepResearchWorker._synthesis_n_ctx(job) == SETTING and time.monotonic() - started < 1
+
+
+# ---------------------------------------------------------------- the first message: Ollama loads the model first (CD39)
+
+
+def _unloaded(bench, *, seconds: float = 0.0, reply=None) -> list[dict]:
+    """An Ollama that has loaded nothing yet, and loads what it is asked to. Gives the load requests."""
+    asked: list[dict] = []
+
+    def load(handler, body) -> None:
+        asked.append(body)
+        handler.pause(seconds)
+        if reply is not None:
+            reply(handler, body)
+            return
+        name = body["model"] if ":" in body["model"] else f"{body['model']}:latest"
+        bench.server.pages.update(_ps((name, 4096)))
+        handler.send_json(200, {"model": body["model"], "response": "", "done": True, "done_reason": "load"})
+
+    bench.server.pages.update(_ps())
+    bench.server.pages["/api/generate"] = load
+    return asked
+
+
+def test_the_first_message_fits_too(bench) -> None:
+    asked = _unloaded(bench)
+    request, notices = _summarise(bench)
+    assert asked == [{"model": "qwen3:0.6b", "stream": False}]
+    assert _tokens(request) <= 4096 and "document_partial" in notices
+    _summarise(bench)
+    assert len(asked) == 1, "loaded once"
+
+
+def test_the_only_model_is_chosen_before_it_is_loaded(bench) -> None:
+    bench.connect("ollama", "", OLLAMA_ID)
+    bench.server.show = {"test-model": {"capabilities": ["completion"]}}
+    asked = _unloaded(bench)
+    request, _notices = _summarise(bench)
+    assert [a["model"] for a in asked] == ["test-model"] and _tokens(request) <= 4096
+
+
+def test_no_chosen_model_loads_nothing(bench) -> None:
+    bench.connect("ollama", "", OLLAMA_ID)
+    bench.server.pages["/v1/models"] = {"data": None}
+    asked = _unloaded(bench)
+    assert "has no chat model yet" in bench.ask().shown
+    assert not asked and not bench.server.requests
+
+
+def test_a_load_that_fails_changes_nothing_else(bench) -> None:
+    asked = _unloaded(bench, reply=error(500, "not enough memory"))
+    with worker_log() as log:
+        request, _notices = _summarise(bench)
+    assert any("didn't load the model first: HTTPError" in line for line in log)
+    assert len(asked) == 1 and "Passage-149" in str(request.body)
+
+
+def test_stop_while_the_model_loads(bench) -> None:
+    asked = _unloaded(bench, seconds=5)
+    threading.Timer(0.5, bench.worker.cancel_generation).start()
+    turn = bench.ask()
+    assert turn.seconds < 2.5 and len(asked) == 1
+    assert not bench.server.requests, "nothing is sent after Stop"
+    assert [role for role, _text in turn.saved] == ["user"] and not turn.shown
+
+
+@pytest.mark.parametrize("server_type", ["lmstudio", "llamacpp"])
+def test_only_ollama_is_asked_to_load(bench, server_type) -> None:
+    bench.connect(server_type, "a")
+    asked = _unloaded(bench)
+    bench.server.pages.update(_lms(("a", "llm", None)))
+    bench.ask()
+    assert not asked
