@@ -1,0 +1,48 @@
+: qube-capture {"server": "ollama", "version": "0.20.2", "model": "qwen3-0.6b", "case": "plain", "captured": "2026-12-25", "content_type": "text/event-stream", "request": {"model": "qwen3-0.6b", "stream": true, "temperature": 0, "messages": [{"role": "system", "content": "You answer in one short sentence."}, {"role": "user", "content": "Describe a café in Zürich. Use both of those words."}], "max_tokens": 1500, "stream_options": {"include_usage": true}, "reasoning_effort": "none"}}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"A"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" café"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" in"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" Z"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"ür"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"ich"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" is"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" a"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" cozy"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" spot"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" where"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" people"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" gather"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" to"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" enjoy"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" coffee"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" and"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" share"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":" stories"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":"stop"}]}
+
+data: {"id":"chatcmpl-125","object":"chat.completion.chunk","created":1798191785,"model":"qwen3-0.6b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":42,"completion_tokens":21,"total_tokens":63}}
+
+data: [DONE]
+
