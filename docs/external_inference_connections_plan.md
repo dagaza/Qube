@@ -255,6 +255,8 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV49 | **A message over 14,000 characters is shortened without telling the user,** on both engines and whatever the window (`_bound_session_history`, `CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS`). Only the model reads that it was cut. Older than this plan | Live, 2026-12-25: 63,389 pasted characters became about 14,000, with no notice. Ollama then cut the prompt again, from 5,727 to its 4,096 tokens (CV22), as rows of figures take about 2.5 characters a token, not 4 | A long pasted text is answered from its first part, or from its last part once the server has cut it, and nothing says so | Open; the server's half is C10 |
 | CV50 | **Ollama goes on reading a prompt after the client has hung up.** Stop before the first word is immediate in Qube, but the model works on | Live, 2026-12-25, Ollama 0.20.2, Mistral 7B on the processor: after Stop, all 8 cores stayed busy for the 6 s measured. The same with plain `curl`: the request ended with it, the model read on for the 45 s measured. Stop while thinking or mid-answer does end the work | The next question waits until the old prompt is read | None: it is Ollama's own behaviour, and closing sooner doesn't change it |
 | CV51 | **"Raise Max reply tokens" can be the wrong advice.** When a model spends the whole reply on thinking, the notice says so and names that setting. But a brief question's limit is Qube's own, lower one, and the window can be the real bound | Live, 2026-12-25, Phi-4 mini reasoning on LM Studio: a request with `max_tokens` 1,536, the setting being 4,096 | The user changes a setting that may not help | Open; the reasoning allowance (CD18, C11) removes most cases |
+| CV52 | **Helper jobs always send a system message,** also to a model whose template refuses one. Chat turns fold it into the question for such a model (C6); `generate()` and `_stream_helper_over_http` don't. C6's note that the server's own template sorts it out holds for Ollama, not for LM Studio | Live, 2026-12-25, LM Studio with Mistral 7B v0.3: six of six memory extractions and both deep research calls refused with 400, "Only user and assistant roles are supported!". With a name that doesn't tell the layout, chat turns fail the same way | Memory learns nothing, without a word; deep research has no findings | C6c (proposed) for the helpers; a name that doesn't tell: a retry without the system message, with CD11's in C10 (proposed) |
+| CV53 | **An answer can arrive as reasoning.** When the model answers without thinking first, LM Studio still puts the text in `reasoning_content`. Qube shows it folded under Think and says that there was no answer | Live, 2026-12-25, Nemotron 3 Nano 4B: 6 of 72 messages, all with `finish_reason` "stop" and 100 to 320 characters, each a whole answer. The same request sent five times more was answered normally | The answer is there, and the chat says that it isn't; it isn't saved | Open: words that point to Think, or taking it as the answer |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1355,7 +1357,18 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - 429 and a server that is down gave the right messages. The dropped connection wasn't tested: Phi gave no answer to break.
   - Six messages had no answer; four of them spent the whole limit on thinking. Qube said so each time (CV51), and the chat went on.
   - From message 18 Phi often wrote nonsense, once with a broken `<think s-` in the reply. **Cause not known.** Overflowing the window doesn't explain it: after 148 and after 1,623 tokens too many, sent without Qube, the next replies were good. The settings were the same on good and bad messages.
-- **Still to do:** a complete chat with a thinking model, and Mistral 7B. The script now keeps whole requests, so that a bad reply can be replayed.
+- **Nemotron's chat, below, had no such nonsense** over the same 52 questions, which points to Phi.
+
+**Step 3, Mistral 7B Instruct v0.3 Q4_K_M, whose own template LM Studio enforces.**
+- **The 52-message chat passed:** five faults, five right messages, no message refused, also right after a fault. First piece after 10.7 s (p50) and 14.8 s (p95).
+- **Scenarios: the helper jobs fail** (CV52). The others passed.
+
+**Step 3, Nemotron 3 Nano 4B Q4_K_M, thinking,** in Phi's place for the chat (agreed 2026-12-25).
+- **The 52-message chat:** no reasoning in a reply, and the next message always went through. Four of the five faults gave the right message. The dropped connection didn't fire, as that message had no answer to break; it did pass in the scenarios, while thinking.
+- **Five messages, and one in the scenarios, had their answer in the reasoning** (CV53).
+- **Scenarios:** the rest passed; five of six memory extractions gave facts, and the sixth rightly none. First piece after 7.8 s (p50) and 9.6 s (p95).
+
+**Open for step 3:** C6c and Mistral's helper jobs after it; a connection dropped in the middle of a thinking model's answer. The script now keeps whole requests, and `replay.py` sends one again without Qube.
 
 ### Phase 1 — Any endpoint, reliably (C7–C14)
 
@@ -2027,12 +2040,12 @@ Stop, report, and wait for the owner when any of these happens:
 - CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
 - The Phase 0 help pages and CHANGELOG are written.
 - The Phase 0 gate's steps 1 and 2 (Ollama: two small models, then Mistral 7B) passed.
-- Step 3 (LM Studio without the graphics chip) is begun, not passed.
-- **Next:** finish step 3 (§6), once enough memory is free: ask before the run. The script is `../qube-scratch/inference/gate/run.sh`.
+- Step 3 (LM Studio without the graphics chip): the chats are done with Mistral 7B and Nemotron 3 Nano; Mistral's helper jobs fail (CV52).
+- **Next:** C6c, once the owner agrees, then Mistral's helper jobs again (§6): ask before the run. The script is `../qube-scratch/inference/gate/run.sh`.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV52, CD43, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV54, CD43, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2064,7 +2077,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | Phase 0 docs | Built | `be2cbe4` | Help 1.0.53, CHANGELOG |
 | 2026-12-25 | Phase 0 gate, step 1 | Passed | `dbdbe2f` | Ollama 0.20.2, qwen3 0.6B and qwen2.5 0.5B; CV49 added, Q13 answered; no code |
 | 2026-12-25 | Phase 0 gate, step 2 | Passed | `d8e0547` | Ollama 0.20.2, Mistral 7B v0.3 Q4_K_M; CV50 added; no code |
-| 2026-12-25 | Phase 0 gate, step 3 | Not finished | — | LM Studio, Phi-4 mini reasoning: scenarios done, chat stopped at 31 of 52 for memory; CV51 added; no code |
+| 2026-12-25 | Phase 0 gate, step 3 | Not finished | `fcb2a8b` | LM Studio, Phi-4 mini reasoning: scenarios done, chat stopped at 31 of 52 for memory; CV51 added; no code |
+| 2026-12-25 | Phase 0 gate, step 3 | Not passed | — | LM Studio, Mistral 7B and Nemotron 3 Nano: both chats done; Mistral's helper jobs refused (CV52), answers inside the reasoning (CV53); no code |
 
 ---
 
