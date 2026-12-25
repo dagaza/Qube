@@ -4967,18 +4967,18 @@ Before you stop, even in the middle of a stage:
 
 ### 12.13 Resume point
 
-**Now (2026-12-24, after U24):**
+**Now (2026-12-25, after release 1.5.0):**
 
-- **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. No release since 1.4.9, so users don't have Phase 5 yet.
+- **Phases 0 to 5 are merged.** Phase 5 is PR #137 (`f33c643`); CI on `main` passed, and the owner's on-screen pass is finished. Users have them all since release 1.5.0.
 - **U26a is done** (`d142611`): a request to remember is saved before the reply, or Qube says why not. After U26: **U27**, **U25** and **U24** (§6, "After Phase 5"). The scope and the order are agreed (UD112–UD115). How each is built is not: each starts with a brief and a measurement, for the owner's decision.
 - **U25 is merged:** PR #142 (`e3bb15b`, 2026-12-24). The owner's on-screen check passed for U25.1 to U25.6; U25.7 failed.
 - **U25b is done:** it fixes U25.7, on `fix/rework-last-reply` from `main` at `e3bb15b`. The owner's on-screen check passed (U25.7 to U25.9). Merged as PR #143 (`b34f7e4`, 2026-12-24), CI passed.
 - **U24 is merged:** PR #144 (`eddf3e9`, 2026-12-24), CI passed. The owner's on-screen check passed (U24.1 to U24.7).
 - **Outside this plan:** leaving Qube with unsaved changes is fixed (`ui/open_dialogs.py`; checks Q1 to Q4 in `docs/skills_manual_qa.md`, passed on screen): PR #145 (`ad6ffbb`, 2026-12-24).
-- **Release 1.5.0 is prepared** on `release/1.5.0`: changelog, "What's new" in the help and the README, version files. **The exact next step:** the owner's review and merge, then the tag `v1.5.0`, which publishes it, on the owner's word.
+- **Release 1.5.0 was published on 2026-12-25** (PR #146, `74a980c`), with Phases 0 to 5 and U23 to U27. **The exact next step:** none in this plan. Work goes on in `docs/external_inference_connections_plan.md`, with its Phase 0.
 - **U27 is merged:** PR #141 (`d354709`, 2026-12-24).
 - **U26 is merged:** PR #140 (`d9cba62`, 2026-12-23), CI passed.
-- **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built. **The exact next step:** the owner's on-screen check of all three (`docs/memory_manual_qa.md`, R3.1 to R3.3c) and the PR's CI. Then U27, from the newest `main`.
+- **U26b is done** (`20e4ea8`, `8fa210f`), and **U26c is done** (`dd61871`), so U26 is built.
 - **Not planned:** UV138 (choosing varied search results uses the wrong passage's score after the first pick). Fixing it changes which passages are found, so it needs its own measurement and the owner's go.
 - **Optional:** U12 and U21. **Phase 6** (U22) waits for the external inference plan (A13).
 - **For the owner:** whether to look into UV113; and removing the Pillow exception from CI once 13.1.0 is out (planned for 2027-01-02).

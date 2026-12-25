@@ -11,6 +11,7 @@ QSettings may still run (e.g. first launch before the user file exists).
 import os
 import re
 from pathlib import Path
+from typing import Any
 
 from core.settings_store import get_settings_store
 from core.paths import models_root
@@ -111,6 +112,8 @@ KEY_PROFILE_DISPLAY_NAME = "qube.profile.displayName"
 KEY_PROFILE_VERBOSITY = "qube.profile.verbosity"
 KEY_ENGINE_MODE = "qube.engine.mode"
 DEFAULT_ENGINE_MODE = "internal"
+KEY_INFERENCE_CONNECTIONS = "qube.inference.connections"
+KEY_INFERENCE_ACTIVE_CONNECTION_ID = "qube.inference.activeConnectionId"
 KEY_NATIVE_MODEL_PATH = "qube.native.modelPath"
 KEY_NATIVE_GPU_LAYERS = "qube.native.gpuLayers"
 KEY_NATIVE_CPU_THREADS = "qube.native.cpuThreads"
@@ -1167,6 +1170,25 @@ def set_engine_mode(mode: str) -> None:
     if m not in ("external", "internal"):
         m = DEFAULT_ENGINE_MODE
     _store().set(KEY_ENGINE_MODE, m)
+
+
+def get_inference_connections() -> dict[str, Any]:
+    """What the user changed on each inference connection, by its id. See core.inference.connections."""
+    raw = _store().get(KEY_INFERENCE_CONNECTIONS, {})
+    return dict(raw) if isinstance(raw, dict) else {}
+
+
+def set_inference_connections(connections: dict[str, Any]) -> None:
+    _store().set(KEY_INFERENCE_CONNECTIONS, dict(connections))
+
+
+def get_inference_active_connection_id() -> str:
+    """The chosen inference connection's id; empty without a choice."""
+    return str(_store().get(KEY_INFERENCE_ACTIVE_CONNECTION_ID, "") or "")
+
+
+def set_inference_active_connection_id(connection_id: str) -> None:
+    _store().set(KEY_INFERENCE_ACTIVE_CONNECTION_ID, str(connection_id))
 
 
 def ensure_engine_mode_initialized() -> str:

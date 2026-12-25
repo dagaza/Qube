@@ -23,6 +23,7 @@ from core.execution_policy import (  # noqa: E402
     _policy_thinking_user_off,
     _policy_thinking_user_on,
 )
+from core.inference.connections import InferenceConnection
 from core.knowledge.deep_research import DeepResearchResult  # noqa: E402
 from core.llm_execution_contract import PrimaryEngineTask  # noqa: E402
 from core.prompt_template_router import RenderPromptBundle  # noqa: E402
@@ -343,8 +344,7 @@ def _worker(engine=None, *, mode: str = "internal"):
     w = SimpleNamespace(
         engine_mode=mode,
         _native_engine=engine,
-        _is_local_llm_service=lambda: True,
-        api_url="http://localhost:8080/v1/chat/completions",
+        _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", "http://127.0.0.1:8080/v1"),
     )
     w._stream_helper_over_http = lambda *a, **k: LLMWorker._stream_helper_over_http(w, *a, **k)
     return w

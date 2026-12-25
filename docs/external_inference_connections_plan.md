@@ -1,0 +1,2175 @@
+# Qube External Inference Connections — Design and Implementation Plan
+
+**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. Building starts with C1a.
+**Code reference:** Phase 0's review and briefs (§6) use `main` at `74a980c` (Release 1.5.0). Line numbers in every other section are still from `389c026` (Release 1.4.9); the review has a table of the ones that moved. Re-check them before editing.
+**Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
+**Numbering (local to this document):**
+
+| Prefix | Meaning |
+|---|---|
+| C1+ | Stages. Renumbered in revision 2; see Appendix A |
+| CD1+ | Owner decisions |
+| CV1+ | Verified findings |
+| Q1+ | Questions to verify during the build |
+
+**Last reviewed:** 2026-12-25 (Phase 0's kick-off review: CV31–CV40, CD33–CD38, Q15 settled). Before that: 2026-12-14 (revision 2).
+
+This repository is public. This document holds no customer names, no real conversation text, no keys and no commercial terms. Examples use `example.com`.
+
+---
+
+## Contents
+
+1. Purpose and scope
+2. Starting state
+3. Findings (CV)
+4. Decisions (CD)
+5. Design
+6. Implementation plan
+7. Test strategy
+8. Migration, compatibility and packaging
+9. Documentation and help
+10. Risks
+11. Questions to verify during the build (Q)
+12. Working on this plan (read first)
+13. Progress log
+- Appendix A: Changes in revision 2
+
+---
+
+## 1. Purpose and scope
+
+**Goal.** Let Qube use a chat model that runs wherever the user or their organisation chooses, and give answers as good and as reliable as that model can produce.
+
+The model can run:
+- **on this computer**, as today: LM Studio, Ollama, or a llama.cpp server;
+- **on a company server**: vLLM, SGLang, NVIDIA NIM, TGI, llama.cpp, Ollama, or an internal gateway;
+- **in a cloud tenancy**: Azure OpenAI, OpenAI, a LiteLLM or similar gateway in front of Bedrock or Vertex, or a hosted provider's OpenAI-compatible API.
+
+For organisations, IT can pre-configure the connection and, with a Team licence, lock it down.
+
+Revision 1 treated this as a connectivity problem. The review showed that reaching the server is only half the work. The other half is the **remote model contract**: how Qube shapes requests for a model it doesn't run and reads what comes back. It covers:
+- **reasoning:** how a thinking model's output is handled;
+- **sampling:** which generation settings Qube sends;
+- **history:** keeping the conversation well-formed after a failure;
+- **context:** sizing the prompt to the server's real window;
+- **post-processing:** applying the same safeguards as the native engine.
+
+Both halves are in scope, and the contract comes first (Phases 0–1).
+
+**In scope:**
+
+- The chat model, and the helper jobs that use it today: chat turns, memory extraction, and deep research decomposition and synthesis (§2.2).
+- **The remote model contract:**
+  - reasoning models (§5.10);
+  - sampling policy (§5.5);
+  - history hygiene (§5.5);
+  - context taken from the server (§5.9);
+  - one stream consumer with the safeguards that apply to remote servers (§5.7).
+- Connection profiles and authentication, including a credential helper.
+- Company-network TLS and proxies.
+- Discovery of model, context and capabilities.
+- Error handling.
+- Transparency and consent.
+- Managed configuration through the standard device-management channels.
+- Enforcement, and an egress record.
+- Per-turn telemetry, plus measured experiments on context use and prompt caching (§5.19).
+- Fixing today's External Server bugs for current users, first.
+
+**Out of scope for the first release:**
+
+- Running the sidecar, embeddings, speech-to-text, text-to-speech or wake word remotely (CD5). §5.20 keeps them as later options.
+- A Qube-hosted inference service or proxy (CD2).
+- Vendor SDKs (CD1).
+- Deploying Qube itself as a multi-user server.
+- **Not planned at all (CD27):**
+  - client-side failover or load balancing across endpoints;
+  - response caching;
+  - a remote sidecar.
+
+  Gateways such as LiteLLM already do failover and load balancing.
+
+---
+
+## 2. Starting state (2026-12-14)
+
+### 2.1 How External Server works today
+
+- **The mode.** `qube.engine.mode` is `internal` or `external` (`core/app_settings.py:113`). External means "an OpenAI-compatible server on this computer".
+- **One URL, held in memory only.**
+  - `LLMWorker.api_url = "http://localhost:1234/v1/chat/completions"` (`workers/llm_worker.py:429`).
+  - `set_provider(port)` (`:6122`) rebuilds it with another port.
+  - Nothing can change the host, scheme or path, and nothing is saved.
+- **The provider menu.**
+  - It offers "Ollama (Port 11434)" and "LM Studio (Port 1234)" (`ui/views/settings/handlers/voice.py:598`).
+  - At startup the label is picked with `is_port_open` (`core/network.py`), but `set_provider` is not called (`voice.py:610–613`).
+- **Every request** is a bare `requests.post` with only `{"Connection": "close"}`:
+  - no `Authorization` header and no `model` field;
+  - certificates are checked against certifi's bundle, unless `REQUESTS_CA_BUNDLE` or `CURL_CA_BUNDLE` is set (see CV14);
+  - proxies come from the environment and system settings;
+  - the llama.cpp sampling settings are sent to every server (CV21).
+- **Switching to External.**
+  - It unloads the native model ("one brain at a time", `:6379`).
+  - The toolbar model picker shows "Inactive — External Server" (`ui/main_window.py:3131`).
+  - The Think button is hidden (`ui/views/conversations_view.py:5649–5666`).
+- **Budgets.**
+  - External turns take their context window from the Context limit setting, default 32,000 (`_active_context_window`, `:1092`).
+  - Tokens are estimated at 4 characters per token.
+  - The retrieval block is capped at 8,000 characters whatever the window (`core/retrieval_budget.py:131–171`; decision D12 of the retrieval work).
+  - History is limited to 10 messages by default (`_bound_session_history`, `:1557`).
+
+### 2.2 Call sites
+
+| # | Call | Where | Used by | Streams | Notes |
+|---|---|---|---|---|---|
+| 1 | Main chat turn | `workers/llm_worker.py:5376–5530` | Every chat turn | SSE | `messages`, `temperature`, `max_tokens`, sampling from `_sampling_payload` (`:497`); `cache_prompt: false` on localhost. Inline loop; no tests |
+| 2 | `generate()` | `:2208–2261` | Memory extraction (`workers/enrichment_worker.py:1182`, `max_tokens` 1000); deep research decomposition (`workers/deep_research_worker.py:131`, `max_tokens` **180**) | No | No HTTP status check; returns `None` when `content` is `null` |
+| 3 | `_stream_helper_over_http` | `:2393–2470` | Deep research synthesis, through `generate_with_progress` (`deep_research_worker.py:210`) | SSE | Reads `reasoning_content` for progress only. A new thread per call (`:2325`) |
+| 4 | KV flush hint | `_flush_server_kv_hint` (`:594`); callers `notify_active_session_changed` (`:627`) and `_ensure_cross_session_server_flush` | Switching sessions | No | Localhost only (`_is_local_llm_service`, `:515`) |
+| 5 | Scenario replay and workflow | `core/conversation_replay.py:444`, `core/scenario_workflow.py:47` | Developer tools | No | Already take a URL and send `model` |
+
+### 2.3 What the external server receives, and what stays local
+
+**Sent to the server:**
+- The chat turn as Qube assembles it: the system prompt, the history window, the user's message and attachment text, plus any Library excerpts, memories and web results the router adds.
+- A background memory-extraction request after a turn, when memory enrichment is on (it is off by default).
+- Deep research's decomposition and synthesis prompts, which include web findings.
+- **Since 1.5.0 (added 2026-12-25), in the same chat request:**
+  - the active custom instructions profile, and the user's own skills on a message that asks for them (`docs/adr/006-user-instructions-prompt-only.md`). The help pages for both already say so;
+  - the whole text of an attached document when it fits the window Qube assumes, no longer only passages of it (CV37);
+  - messages with their line breaks and indentation.
+
+**Stays on this computer:**
+- The sidecar's work: titles, contradiction judge, reflection labels, episode summaries, query rewrite, source digest, ingest blurbs and companion lines (`docs/sidecar_tasks.md`).
+- Embeddings, the reranker and the Library index.
+- Speech-to-text, text-to-speech and wake word.
+- All databases and files.
+
+For the consent text: Library *files* never leave the device, but excerpts of them do.
+
+**First run still needs Hugging Face.** The sidecar (1.4 GB) and the search models are locked into the recommended download set (`core/bootstrap_manifest.py`); only the main chat model can be left out.
+
+### 2.4 Native and external paths compared
+
+| Capability | Native (`workers/native_llama_engine.py`) | External (`llm_worker.py:5376–5530`) |
+|---|---|---|
+| Reasoning separated from the answer, Think | Yes | Reasoning field dropped; inline `<think>` not filtered |
+| Thinking off for helper jobs | Yes (`allow_thinking=False`, `:2685`) | No control |
+| Model-specific output filters | Harmony, Gemma, delimiter grammar, thinking tags | Gemma and Mistral artefact strip only |
+| Empty-output recovery | Non-streaming retry (`:2302–2335`) | None: blank reply, nothing saved |
+| Output validation and retry | `run_output_validation_and_retry` (`:2363`) | None |
+| Errors | Notices by kind | One generic message; partial text lost |
+| Token counts | The model's tokenizer (S17) | Estimate |
+| Context window | Loaded `n_ctx` | User setting |
+| Tests | Extensive | Helper stream only (S62/S63 patch `requests.post`) |
+
+Native validation and retry should **not** be ported. It retries with template changes (re-rendered and Alpaca-style prompts), and a remote server owns its own template. External needs only the parts that apply to remote servers (CD22, §5.7).
+
+### 2.5 Building blocks to reuse
+
+| Need | Existing piece |
+|---|---|
+| `/v1/models` URL and readiness poll | `core/scenario_workflow.py:27` (`models_url_from_chat_completions`, `wait_for_external_api`) |
+| HTTP library | `httpx` 0.28.1, already pinned in `requirements.txt:28` and not yet used directly (CD16) |
+| Keyring access | `core/knowledge/secret_store.py`. Only used when `QUBE_KNOWLEDGE_USE_KEYRING` is set; `keyring` is not in the requirements |
+| Credential test and setup UX | `core/knowledge/provider_credential_test.py`, `ui/components/searxng_setup_wizard_dialog.py` |
+| Licence gates | `core/capabilities.py:182` declares `team.policy`, `team.external_server_allowlist`, `team.audit_export`, `enterprise.sso` and `enterprise.policy_server`. The feature ids are at `:269`: `policy.org_profile_enforce`, `policy.external_server_allowlist` and `audit.session_egress_export`. Nothing uses them yet. Follow the `has_feature()` pattern in `core/library_pro_features.py` |
+| Privacy card | "What leaves your device" (`ui/views/settings/sections/knowledge_web_discovery.py:683`) |
+| Turn notices | `LLMWorker.turn_notice` → `main.py:838` (kinds `max_tokens`, `format_retry`) |
+| Reasoning split and UI | `ReasoningChannelSplitter` (`core/reasoning_channel.py:117`, `feed` → `(reasoning, answer)`); `strip_saved_reasoning`; the `reasoning_streamed` and `reasoning_finished` signals; `REASONING_TOKEN_BUDGET` (2,048) and `REASONING_STREAM_EXTRA_S` |
+| Output filters by model name | `is_gemma_model_identity`, `is_reasoning_family_harmony_leak_strip_candidate` (`core/qwen3_thinking_policy.py`), `strip_output_artifacts` |
+| Stream guards | `create_stream_repetition_guard`, `OutputDegenerationStreamObserver`, `probable_max_tokens_truncation` |
+| History fitting | `fit_history_to_token_budget`, `history_token_budget`, `retrieval_char_budget` (`core/retrieval_budget.py`) |
+| Prompt layouts | `core/prompt_layout.py` (`resolve_prompt_layout(model_id=…)`) |
+| Quality evaluation | `core/conversation_replay.py` (external backend), `tools/evaluate_citation_grounding.py`, `tools/evaluate_deep_research.py` |
+| Settings schema | `assets/config/settings.schema.json` |
+
+---
+
+## 3. Findings (verified 2026-12-14, by code reading unless stated)
+
+### 3.1 Revision 1 findings (re-verified by the review)
+
+| ID | Finding | Evidence | Effect | Fixed in |
+|---|---|---|---|---|
+| CV1 | External mode can only reach localhost | `llm_worker.py:429`, `:6122` | No company or cloud endpoint is possible | C7, C8 |
+| CV2 | The provider choice is neither saved nor applied at startup | `voice.py:598–613`; no settings key | After a restart, requests always go to port 1234. A user with only Ollama running sees "Ollama" while requests go to 1234 | C3 |
+| CV3 | No request carries a `model` field | Call sites 1–4 | Ollama rejects every request. Verified live against Ollama 0.20.2: `400 {"error":{"message":"model is required",…}}`. Strict APIs need `model` too | C2 |
+| CV4 | No authentication header, and a new TCP connection for every request (`Connection: close`) | Call sites 1–4 | Endpoints that need a key are impossible, and every remote request pays a TLS handshake | C7, C9 |
+| CV5 | The main-stream parser accepts only `data: ` with a space (`:5426`). It reads `packet["choices"][0]` while catching only `JSONDecodeError` (`:5433`) | Code | A chunk with an empty `choices` list (Azure's content-filter chunk, usage chunks) raises, so the turn shows the generic error and the streamed text is lost. `data:` without a space gives an empty reply. The helper parser (`:2393`) already handles both | C4 |
+| CV6 | `generate()` never checks the HTTP status (`:2253–2261`) | Code | Any error becomes `""`, so memory extraction silently does nothing | C5 |
+| CV7 | External turns take their prompt layout from the internal model (`_resolve_turn_prompt_layout`, `:571`). `_truth_diff_context` logs the URL as the model name (`:1709`) | Code | A remote model gets messages shaped for whichever GGUF was last selected | C6 |
+| CV8 | In external mode the context window is the Context limit setting (`_active_context_window`, `:1092`), and tokens are estimated (`_turn_token_counter`, `:355`) | Code; the help FAQ already explains it | History and retrieval budgets don't match the server. Ollama's small default context cuts prompts short without any error | C10 |
+| CV9 | llama.cpp-specific sampling (`repeat_penalty`, `top_k`, `min_p`) is sent to every server | `_sampling_payload` (`:497`), `:5380` | Strict APIs such as OpenAI and Azure reject unknown parameters with a 400 | C10 |
+| CV10 | One generic error for every failure, and any partial text is dropped | `:5516–5525` | The user can't tell a bad key from a server that is down | C5, C12 |
+| CV11 | The main stream ignores `reasoning_content`, and Think is hidden for external | `:5430–5440`; `conversations_view.py:5649–5666` | A reasoning model shows nothing, no tokens and no progress, for its whole reasoning phase | C4, C17 |
+| CV12 | `cache_prompt` and the KV hint depend on the hostname being localhost | `:515–520` | Fine today; must become server type plus locality | C10 |
+| CV13 | The help FAQ says a provider can point at another PC | `assets/help/en/source/faq/internal-engine-vs-external-server.md` ("Privacy" bullet) | It describes something the UI can't do | C2 (wording), C13 |
+| CV14 | **Corrected in revision 2.** Neither `keyring` nor `truststore` is a dependency. `requests` (2.33.1) trusts certifi, **unless `REQUESTS_CA_BUNDLE` or `CURL_CA_BUNDLE` is set** (`requests/sessions.py:769–774`). `httpx` reads `SSL_CERT_FILE` / `SSL_CERT_DIR` instead | `requirements.txt`; library code | Company CAs aren't trusted by default, and there is no keychain storage. IT can supply a company CA through the environment variable today, but it replaces the whole bundle rather than adding to it | C9, C15 |
+| CV15 | `settings.json` is part of state backups | `core/state_backup/paths.py:27` | Secrets must not be stored in `settings.json` | C9 (CD6) |
+| CV16 | Licence capabilities for policy, allowlist, audit and SSO are declared but unused | `core/capabilities.py:182`, `:269` | Ready to gate C22–C25 | C22–C25 |
+
+### 3.2 Findings added by the review
+
+| ID | Finding | Evidence | Effect | Fixed in |
+|---|---|---|---|---|
+| CV17 | **A failed turn leaves two user messages in a row.** The user message is saved before the request (`:2620`). On failure no assistant row is saved, and nothing merges consecutive same-role messages: `_bound_session_history` only drops a leading assistant message (`:1591`), and `_normalize_history` passes roles through (`core/prompt_renderers.py:76`) | Code. The native path special-cases this; the comment at `:5937` reads "would leave back-to-back user roles … breaks Mistral" | Templates that enforce alternation (Mistral, Gemma, several older Llama-family templates under vLLM, TGI or llama.cpp) answer 400 to every later turn in that chat, until the 10-message window slides past. On a shared server, 429s and 503s make this a routine path. *The server-side effect is to confirm with the fake server's strict mode (C1)* | C5 |
+| CV18 | **Inline reasoning leaks into the answer.** The external loop has no thinking-tag filter (native creates one at `:5634`). `strip_output_artifacts(harmony_active=False)` (`:5478`) strips only Gemma and Mistral artefacts, and the UI sanitizer (`conversations_view.py:3837`) calls the same function | Code | On servers without a reasoning parser (many gateways, TGI, older llama-server), `<think>…</think>` is shown, spoken by TTS, saved, and sent to memory extraction. `strip_saved_reasoning` (`:1581`) only cleans *later* history | C4 |
+| CV19 | **Helper jobs starve on reasoning models.** Native renders helper prompts with thinking off; external has no switch. On vLLM and OpenAI, reasoning counts against `max_tokens`: decomposition has 180, extraction 1000. When `content` is `null`, `generate()` returns `None`, `.strip()` raises inside the enrichment `try`, and the result is `""` with no reason logged | Code; servers' budget semantics [docs] | Deep research falls back to its heuristic decomposition and memory extraction silently does nothing, on the most common company models (Qwen3, R1 distills, gpt-oss) | C5 (logging), C11 |
+| CV20 | **Chat replies can be eaten by reasoning.** The default reply limit, 4096 (`core/app_settings.py:146`), includes reasoning tokens on vLLM and OpenAI | Code; [docs] | Long reasoning leaves a cut or empty answer. Nothing is saved, and CV17 follows | C11 |
+| CV21 | **Local sampling defaults go to remote models.** `top_p 0.95`, `top_k 40`, `min_p 0.05`, `repeat_penalty 1.1` and `temperature 0.8` (`core/app_settings.py:143–152`) override the generation settings the server's operator or model vendor chose. The generation-risk profile can raise `repeat_penalty` further (`core/generation_risk_profile.py:34`). Revision 1's proposal to send `repeat_penalty` to vLLM as `repetition_penalty` would change what it means. llama.cpp penalises the last 64 tokens (`repeat_last_n`); vLLM penalises every token in the prompt and the output, so it would steer the model away from the names and figures in the retrieved sources | Code; vLLM and llama.cpp docs [docs]; the effect on answers is to measure (§7.6) | Lower answer quality on remote models, and 400s on strict APIs. OpenAI reasoning models also reject `max_tokens` and any temperature but the default | C10 |
+| CV22 | **Overflow fails loudly on some servers and silently on others.** With the Context limit setting larger than the server's window, vLLM and OpenAI reject a request whose prompt plus `max_tokens` exceeds the model's maximum. Ollama truncates without telling (CV8) | Code; [docs] | A generic error then CV17, or answers built from a cut prompt | C10 |
+| CV23 | **Budgets only shrink.** Retrieval is capped at 8,000 characters whatever the window (`cap_chars=MAX_TOTAL_RETRIEVAL_CHARS`, `:1135`, `:1175`; `core/retrieval_budget.py:169`). History defaults to 10 messages. Attached files always go through file-scoped retrieval (`_turn_source_filter`, `:2878`), never whole. **2026-12-25:** no longer true for attached files; since 1.5.0 a small one goes in whole, and a larger one does for a task on all of it (CV37). The rest of the row holds | Code; D12 of the retrieval work was decided on local models | A 128k-context company model answers from at most about 2k tokens of evidence, the same as a 4B laptop model. *Whether more evidence helps is to measure (C19)* | C19 |
+| CV24 | **A stalled stream is reported as a connection error.** `requests` wraps a read timeout during streaming as `ConnectionError` (`requests/models.py:827–828`), so `except requests.exceptions.Timeout` (`:5516`) never catches it | Library code | A stall shows "(Connection Error)", and the error classifier must look through the wrapper. `httpx` raises `ReadTimeout` directly (C7) | C5, C7 |
+| CV25 | **Content filtering isn't recognised.** Azure ends a stream with `finish_reason: "content_filter"`, or rejects a prompt with a 400 carrying `code: content_filter` | Code; [docs] | The user sees a cut reply or a generic error instead of "the server's filter blocked this" | C5 |
+| CV26 | **The external path is inline and untested.** About 150 lines inside `_execute_llm_turn` (`:5376–5530`), with none of the native safeguards (§2.4). The only external tests are the S62/S63 helper tests | Code | Every future quality fix must be built twice, or external falls behind | C7 |
+| CV27 | **The first message changes from turn to turn.** The system message is the route's persona plus per-turn suffixes: skills, reply shape, salience, preferences, disclaimers and the date (`compose_system_prompt`, `core/prompt_blocks.py:533`; suffixes `:220–470`). Retrieval sits on the last user message (`core/prompt_renderers.py:233–248`) | Code; *how often it changes is Q14* | Server prefix caches break near the top whenever the route or a hint changes. vLLM (prefix caching on by default in its V1 engine), SGLang, and Azure and OpenAI (prefixes of at least 1,024 tokens, with cheaper cached tokens) then process the whole history again. The cost is latency on shared GPUs and money on Azure or OpenAI | C20 |
+| CV28 | **First run fails on locked-down networks.** It downloads the sidecar and the search models from Hugging Face (`core/bootstrap_download.py`, `core/bootstrap_manifest.py`); both are locked into the recommended set | Code | Behind a TLS-inspecting proxy, setup fails before inference is configured, and so do web search and knowledge adapters. Levers that work today: `REQUESTS_CA_BUNDLE`, `HF_ENDPOINT` (an internal mirror), `HF_HUB_OFFLINE` with pre-placed files | C15 |
+| CV29 | **Ollama details** (live, Ollama 0.20.2, 2026-12-14). `GET /v1/models` returns `"data": null`, not `[]`, when no model is pulled. Errors use the OpenAI shape: `{"error":{"message","type","param","code"}}`, with `404 not_found_error` "model 'x' not found" for an unknown model | Live | Discovery must accept `data: null`. The error classifier can read `type`, `code` and `param` before matching message text | C2, C5 |
+| CV30 | **Helper streams run on a new thread per call** (`threading.Thread(target=self._stream_helper_over_http …)`, `:2325`) | Code | Revision 1's one-session-per-thread design (`threading.local`) would give every helper call a new session that is never reused or closed | C7 (CD9) |
+
+### 3.3 Findings added by Phase 0's kick-off review (2026-12-25, `74a980c`)
+
+"Reproduced" means today's `LLMWorker` was run against a throwaway fake server. No model was used.
+
+| ID | Finding | Evidence | Effect | Fixed in |
+|---|---|---|---|---|
+| CV31 | **Stop doesn't work on an external server** (settles Q15). `cancel_generation` closes the response from another thread. While text flows, the reader then fails with `'NoneType' object has no attribute 'read'`, which counts as a connection error. While the server is silent, between tokens or before the first one, closing doesn't wake the reader at all | Reproduced: Stop in a gap, and Stop before the headers, ended only when the read timeout did (180 s in the app) | The partial reply is lost and "Sorry, my brain encountered an error." is shown for the user's own Stop. In a silence, the worker stays busy for up to 180 s: the server keeps generating, and `generate_response` ignores the next message (`:2547`) | C4a |
+| CV32 | **A reply that was cut short can look finished.** A stream that closes cleanly with neither a `finish_reason` nor `[DONE]` is saved as a complete reply, and so is one that ends with `content_filter`. A dropped connection loses the text instead | Reproduced | The user can't tell a cut answer from a whole one | C5a |
+| CV33 | **`ReasoningChannelSplitter` misses reasoning without an opening tag.** Some templates open `<think>` in the prompt, so the server's text has only the closing tag. The splitter then treats all of it as the answer. `split_saved_reply` does recognise it | Reproduced with the splitter and with a whole turn | C4 as first designed would still show, speak and save that reasoning | C4b |
+| CV34 | **Deep research text is garbled on servers that send no charset.** `requests` reads `text/event-stream` without a charset as ISO-8859-1, and the helper asks it to decode (`iter_lines(decode_unicode=True)`, `:2803`). It also splits lines at U+2028 and U+0085, and drops those chunks. The main stream decodes UTF-8 itself and is correct | Reproduced: "Café" becomes "CafÃ©". Ollama 0.20.2 and llama-server send no charset (source), nor does LM Studio 0.4.9 (recorded, C1b), so this affects today's users | Findings with accents, dashes or non-Latin text are unreadable | C4a |
+| CV35 | **The KV hint blocks.** `notify_active_session_changed` sends it on the UI thread, with timeouts of 5 s and 25 s, whenever the user opens another chat. The first turn in another chat waits for it too, before its own request. Today Ollama refuses it at once for lack of a model; with a `model` it would run, and could load the model just because a chat was opened | Reproduced: a server that took 4 s froze the call for 4 s | The window freezes on a busy server. C2 would make this worse on Ollama | C2a |
+| CV36 | **A turn notice can be invisible.** `turn_notice` becomes a notification, which is dropped when notifications or their category are off, and in do-not-disturb (`core/notification_service.py`, `_deliver`) | Code | With §5.8 as written, a failed turn could end with no message at all | C5a |
+| CV37 | **1.5.0 sends much larger requests to servers whose window Qube doesn't know.** Retrieval was capped at 8,000 characters; an attached document is now sent whole when it fits the Context limit setting. Nothing clamps `max_tokens` to what is left, as the native engine does | Reproduced, estimated tokens of prompt plus `max_tokens` at the default 32,000: 24,279 for a 150-passage document sent whole, 4,244 for a plain question. At a setting of 4,096: up to 6,062, more than the window. Ollama's default window is 4,096 on machines with under 23 GiB of VRAM, and it cuts the prompt silently (source, 0.20.2; **live** in C1b: with a 4,096 window, a prompt of 7,550 tokens and a longer chat both got a normal 200. The first lost the instructions and a fact at the start and answered wrongly; the second lost the turn with the user's name. The only sign was `prompt_tokens`, 4,096 and 1,539) | Qube tells the model it has the document's whole text while the server has cut it. Other servers refuse the request. This makes CV8 and CV22 more urgent, and C2 brings Ollama's users into it | C2c (CD35); the clamp stays in C10 |
+| CV38 | **More than the layout follows the internal model.** `instructions_stay_in_system=self._harmony_model_active()` (`:5766`) is always false on an external server, so gpt-oss there gets the user's instructions before the question, where it follows a contradicting message less often (UD53 of the user instructions plan) | Reproduced for CV7: with Mistral 7B v0.3 picked for the internal engine, an external turn is sent with no system message. Code for gpt-oss | Instructions are followed less well on external gpt-oss | C6 |
+| CV39 | **`/v1/models` lists more than chat models** (part of Q11). Ollama lists every pulled model, embedding models included, with `owned_by` set to the model's namespace and no context. llama-server lists the one loaded model, with `owned_by: "llamacpp"` and a `meta` that can be null and holds the *training* context (`n_ctx_train`), not the running one. LM Studio lists every downloaded model, loaded or not, embedding models included, with `owned_by: "organization_owner"` and nothing else to tell them apart. Its `/api/v0/models` adds `type` (`llm`, `vlm`, `embeddings`), `state` and `max_context_length`; `/api/v1/models` adds `loaded_instances` and, for reasoning models, the options `capabilities.reasoning` allows | Ollama 0.20.2 and llama.cpp source; Ollama's empty list and LM Studio's three lists live, with no model loaded | "Exactly one model" isn't proof that it's a chat model, and `n_ctx_train` must not be used as the window | C2a, C10 |
+| CV40 | **Ollama's reasoning switch is `reasoning_effort`** (answers Q9 and part of Q12, from source): `"none"` turns thinking off, and any value but high, medium, low or none is a 400. Its OpenAI endpoint has no `think`, `top_k`, `min_p`, `repeat_penalty`, `cache_prompt` or `chat_template_kwargs` field, so those are ignored. With no `top_p` it uses 1.0. llama-server also reads `reasoning_effort: "none"` and `chat_template_kwargs`. **LM Studio** takes `reasoning_effort` too (none, minimal, low, medium, high, xhigh; anything else is a 400): `"none"` turned reasoning off on Nemotron 3 Nano 4B, and did nothing, without an error, on Phi-4 mini reasoning, whose `capabilities.reasoning.allowed_options` is only `on`. It ignores `chat_template_kwargs` and unknown fields | Ollama 0.20.2 source; llama.cpp README. Confirmed on a running Ollama with qwen3:0.6b (C1b): `"none"` gives an answer with no reasoning, `chat_template_kwargs` changes nothing, and `minimal`, which LM Studio takes, is a 400 like any other word. LM Studio 0.4.9, live | C11 can use one switch on all three, and read from LM Studio whether a model has it. §5.10's `think: false` for Ollama is wrong | C11 |
+| CV41 | **LM Studio answers for another model than the one asked for.** With one model loaded, a request naming a model it doesn't know gets a normal 200 from the loaded one. Only the reply's `model` field tells. It also accepts a request with no `model`, and two user messages in a row, on both models tried | LM Studio 0.4.9, live (C1b) | A chosen model that was removed or renamed goes unnoticed, and the model shown for the reply would be wrong | C2a (compare the reply's `model`, log it), C12 (show it) |
+| CV42 | **LM Studio refuses a prompt larger than its window with a bare string:** a 400 with `{"error": "The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 7520>= n_ctx: 4096). …"}`. No code and no `param`; its other errors have OpenAI's shape | LM Studio 0.4.9, live (C1b) | The overflow check must read both shapes, and know these words | C5a (kind and text), C10 (overflow retry) |
+| CV43 | **A short menu in Settings hides part of its last entry.** The height counts 32 px an entry, but the theme draws 44: with two entries, 14 px are cut and a scroll bar shows | `prestige_menu.py`, `_build_prestige_menu`; rendered offscreen (C2b) | Cosmetic, and older than this plan. The Model menu measures its entries instead | Outside this plan; C2b for its own menu |
+| CV44 | **Ollama reports no window until the model is loaded,** so the first message still goes by the Context limit, and so does the first one after a pause: Ollama unloads an unused model after 5 minutes | Reproduced on the fake server: a 150-passage document as the first message is sent whole, about 21,800 tokens for a window of 4,096. The 5 minutes: `expires_at` in C1b's live `/api/ps` | A document attached to a first message is still cut silently, which is a common way to start | C2d for Ollama. LM Studio with a model it hasn't loaded: C10 |
+| CV45 | **The filters chosen by a model's name would do harm.** §5.7 wanted the Gemma and the Harmony clean-up of the built-in engine on external replies too | Run on sample replies. Gemma: `<\|channel>thought`, a thought, `<channel\|>` and an answer come out as the thought and the answer together. Harmony, on a gpt-oss reply the server didn't parse: only the word "analysis" is left, and good replies lose a closing "..." | They were made for the built-in engine's own prompts. Servers that know these models send the reasoning in a field; no recording has such markers | — (CD40) |
+| CV46 | **A saved answer that quotes a closing tag on a line of its own loses its start in the next turn's history.** `strip_saved_reasoning` can't tell it from old replies that carry reasoning | `strip_saved_reasoning` on such an answer in a code block | Both engines, rare, and only what the model is told: the chat shows the whole answer | — |
+| CV47 | **A reply whose first sentence is long can freeze Qube.** `extract_referent_from_assistant_answer` (`core/discourse_answer_patterns.py`) runs patterns whose time doubles with every few words like "the" or "and", because `re.I` lets a name match any word | Measured on ordinary words without a full stop: 0.001 s for 200 characters, 0.2 s for 400, no end within 25 s for 800. A loop that Qube itself stopped does the same | Both engines, and older than this plan. The whole window stands still, as Python runs nothing else meanwhile | A fix of its own, off `main` |
+| CV48 | **On LM Studio the model's name is usually unknown,** as "Loaded model" is the default. The layout is then the standard one, and a loaded gpt-oss gets the user's instructions before the question, where it follows a contradicting message less often (UD53) | Test of C6 with an empty name. LM Studio's `/api/v0/models`, which every turn already reads for the window, gives the loaded model's `id` beside `loaded_context_length` | gpt-oss, and models that need another layout, are served less well on LM Studio's default | C6b |
+| CV49 | **A message over 14,000 characters is shortened without telling the user,** on both engines and whatever the window (`_bound_session_history`, `CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS`). Only the model reads that it was cut. Older than this plan | Live, 2026-12-25: 63,389 pasted characters became about 14,000, with no notice. Ollama then cut the prompt again, from 5,727 to its 4,096 tokens (CV22), as rows of figures take about 2.5 characters a token, not 4 | A long pasted text is answered from its first part, or from its last part once the server has cut it, and nothing says so | Open; the server's half is C10 |
+| CV50 | **Ollama goes on reading a prompt after the client has hung up.** Stop before the first word is immediate in Qube, but the model works on | Live, 2026-12-25, Ollama 0.20.2, Mistral 7B on the processor: after Stop, all 8 cores stayed busy for the 6 s measured. The same with plain `curl`: the request ended with it, the model read on for the 45 s measured. Stop while thinking or mid-answer does end the work | The next question waits until the old prompt is read | None: it is Ollama's own behaviour, and closing sooner doesn't change it |
+| CV51 | **"Raise Max reply tokens" can be the wrong advice.** When a model spends the whole reply on thinking, the notice says so and names that setting. But a brief question's limit is Qube's own, lower one, and the window can be the real bound | Live, 2026-12-25, Phi-4 mini reasoning on LM Studio: a request with `max_tokens` 1,536, the setting being 4,096 | The user changes a setting that may not help | Open; the reasoning allowance (CD18, C11) removes most cases |
+| CV52 | **Helper jobs always send a system message,** also to a model whose template refuses one. Chat turns fold it into the question for such a model (C6); `generate()` and `_stream_helper_over_http` don't. C6's note that the server's own template sorts it out holds for Ollama, not for LM Studio | Live, 2026-12-25, LM Studio with Mistral 7B v0.3: six of six memory extractions and both deep research calls refused with 400, "Only user and assistant roles are supported!". With a name that doesn't tell the layout, chat turns fail the same way | Memory learns nothing, without a word; deep research has no findings | **Helpers fixed in C6c (2026-12-25).** A name that doesn't tell: a retry without the system message, with CD11's in C10 (proposed) |
+| CV53 | **An answer can arrive as reasoning.** When the model answers without thinking first, LM Studio still puts the text in `reasoning_content`. Qube shows it folded under Think and says that there was no answer | Live, 2026-12-25, Nemotron 3 Nano 4B: 6 of 72 messages, all with `finish_reason` "stop" and 100 to 320 characters, each a whole answer. The same request sent five times more was answered normally | The answer is there, and the chat says that it isn't; it isn't saved | The line in the chat now points to the thinking (C6c). Taking it as the answer could show real thinking as a reply: measure first, in Phase 1 (proposed) |
+
+From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
+
+---
+
+## 4. Decisions
+
+### 4.1 Agreed by the owner
+
+CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals PD1–PD12, confirmed with the review's changes. CD18–CD32 come from the review. Those were agreed on 2026-12-14. CD33–CD38 come from Phase 0's kick-off review and were agreed on 2026-12-25, and so was CD39, which comes from building C2c.
+
+| ID | Decision |
+|---|---|
+| CD1 | **One wire protocol.** Qube talks to every inference server through the OpenAI-compatible Chat Completions API (`/v1/chat/completions`, `/v1/models`). Per-server differences are handled as capabilities (§5.3). No vendor SDKs. Bedrock, Vertex and similar are reached through a gateway (e.g. LiteLLM) or the provider's own OpenAI-compatible endpoint. Ollama's context size (`num_ctx`), which its OpenAI endpoint can't set, is detected and explained (CD21), not solved with Ollama's native API. |
+| CD2 | **Connecting is never tier-gated; governance is.** Connecting to any endpoint (this computer, a company network or the cloud) is available in every edition. Team gates enforcement: locked engine, allowlist, required TLS, and the egress record. Enterprise gates OIDC SSO and the policy server. Qube never proxies or resells inference: requests go from the desktop straight to the customer's endpoint, with the customer's credentials. |
+| CD3 | **Managed configuration is free; enforcement is Team.** Connections pre-filled from managed configuration work in every edition. Enforcing the policy's restrictions needs Team. |
+| CD4 | **Keychain first.** API keys live in the OS keychain by default, with a fallback when no keychain is available (CD6). |
+| CD5 | **Everything else stays local in the first release.** The sidecar, embeddings, speech-to-text, text-to-speech and wake word keep running on this computer. |
+| CD6 (was PD1) | **Keychain fallback file.** `~/.qube/secrets/inference.json`, mode 0600, kept out of state backups; never `settings.json`. Settings shows "Stored in a file — no system keychain found". For managed fleets, the environment variable is the recommended channel. |
+| CD7 (was PD2) | **Settings keys.** Connections are stored in `settings.json` under `qube.inference.*`, without secrets. Phase 0 creates the keys in their final shape. Learned capabilities are kept **per (connection, model)**, because one gateway serves models with different limits and parameters. |
+| CD8 (was PD3) | **TLS and plain HTTP.** There is no "skip certificate verification" option. Plain `http://` is allowed for this computer and allowed with a warning on private networks. For internet hosts it is refused, unless a policy names the host. Company CAs come from the OS trust store or a CA file. |
+| CD9 (was PD4) | **Connections.** Connections to this computer keep `Connection: close`, today's tested behaviour, and are never proxied. Every other connection uses **one pooled keep-alive `httpx.Client` per connection, shared by all threads** (not one per thread; CV30). |
+| CD10 (was PD5) | **Retries.** Retry only before the first token: connection errors and 429/502/503/504, at most 2 retries, honouring `Retry-After` up to 20 s. The status line shows "Server busy — retrying in N s". Also retry **once on context overflow**, after learning the limit and re-fitting the prompt (CD21). |
+| CD11 (was PD6) | **Parameter self-heal is a fallback, not the main mechanism.** The main mechanisms are a minimal request (CD20) and capabilities learned at Test connection (CD23). When a 400 still names an unsupported parameter or value, Qube reads `error.param` and `error.code` before matching message text. It drops the parameter or value, or switches `max_tokens` to `max_completion_tokens`, then retries once and stores the change for that (connection, model). |
+| CD12 (was PD7) | **Locality from the resolved address.** Loopback is this computer. Private, link-local, ULA and CGNAT addresses (100.64/10, e.g. Tailscale) are the private network. Anything else, or a host that won't resolve, is the internet. The result is cached per network, since split-horizon DNS can change it on and off VPN, and a policy may label hosts. |
+| CD13 (was PD8) | **One-time consent.** Before the first request carrying user data to anything not on this computer, the user confirms once per connection and URL. Test connection, which sends only a fixed prompt, works before consent. A managed connection may pre-acknowledge consent, which turns the dialog into a banner. |
+| CD14 (was PD9) | **Managed configuration channels.** One schema, read from: (1) `QUBE_POLICY_FILE`; (2) Windows `HKLM\SOFTWARE\Policies\dagaza\Qube` (`winreg`); (3) macOS `/Library/Managed Preferences/com.dagaza.Qube.plist` (`plistlib`); (4) the JSON file at a fixed path per OS (§5.16). All are standard library. These are the channels Intune, Group Policy, Jamf and Kandji use. The policy never contains secrets. |
+| CD15 (was PD10) | **Without a Team licence**, a policy's enforcement keys are ignored and logged, and Settings says so. Provisioned connections still appear (CD3). |
+| CD16 (was PD11) | **Dependencies.** The inference client is built on **`httpx`**, already pinned. It gives a per-client `SSLContext` (so `truststore.SSLContext` plugs in directly), client certificates, proxies, separate connect/read/write/pool timeouts and a thread-safe client. New runtime dependencies are `keyring` and `truststore`; the new dev dependency is `trustme`. The rest of Qube stays on `requests`. |
+| CD17 (was PD12) | **Branches.** One branch per phase, `feat/inference-connections-phase<N>` from `main`; one PR per phase, with stages as commits. Ask before every commit and, separately, before every push. The owner merges. |
+| CD18 | **Reasoning models are a Phase 0–1 correctness issue, not a Phase 2 feature.** See §5.10. **Phase 0:** separate reasoning from the answer, whether it arrives in a field or as inline tags; show it in the reasoning block; never speak it or save it as the answer. **Phase 1:** helper jobs ask for reasoning off where the server supports it, and retry once when reasoning used up the budget. A chat turn on a reasoning model gets a reasoning allowance of **4,096 tokens** on top of the answer budget (twice native's 2,048-token Think budget, since remote models aren't stopped at a budget), clamped to the context and tuned from telemetry. **Phase 2:** the Think toggle for external connections. |
+| CD19 | **History hygiene on every external request.** Merge consecutive messages from the same role, and make sure the first message after the system message is from the user (§5.5). This fixes CV17, including in existing chats. |
+| CD20 | **Sampling policy per connection** (§5.5). **Model defaults** is the default for every connection not on this computer: chat turns send no temperature or other sampling fields, so the server applies the model's own generation settings. Helper jobs send their task temperatures (0.1–0.2) where the model accepts temperature. **Qube settings** is the default for connections on this computer, and is today's behaviour, filtered by capabilities. The generation-risk profile's temperature and repeat-penalty adjustments apply only under Qube settings; its `max_tokens` cap applies under both. `repeat_penalty` is **never** sent as `repetition_penalty`. |
+| CD21 | **Context comes from the server** (§5.9). The window is the smaller of the discovered and declared values; the Context limit setting is the fallback and an override. `max_tokens` is clamped so the request fits. On a 400 for overflow, Qube learns the limit, re-fits and retries once. **Silent truncation** is detected when `usage.prompt_tokens` is far below the estimate, and Qube warns and learns the limit. Characters per token are calibrated per (connection, model) from reported usage. `/tokenize` is not planned. |
+| CD22 | **One stream consumer** (§5.7). The external stream loop moves out of `_execute_llm_turn` into a Qt-free `TurnStreamConsumer`. It holds filters, guards, TTS sentence breaks, kept partial text, notices, empty-answer handling and metrics, and is tested with recorded streams. Only the native safeguards that apply to remote servers are carried over; template-level validation and retry is not. Moving the native engine onto the same consumer is a later option, not part of this project. |
+| CD23 | **Capabilities, not brand names** (§5.3). The server type is a hint that seeds defaults. What Test connection learns per (connection, model) decides the request: whether `model` is required, the token parameter, accepted parameters, temperature, `include_usage`, the reasoning field and switch, and the context. Detection starts with `GET /v1/models`; vendor endpoints are called only to find the context. |
+| CD24 | **Credential helper in every edition** (§5.12). A connection can get its bearer token by running a configured command: argv list, no shell, from policy or typed by the user. This covers Entra ID (`az account get-access-token`), gcloud, and secret-manager or identity-provider CLIs. It is a way of connecting, so it is free (CD2). OIDC SSO (C24) stays Enterprise. An optional opaque per-install `user` attribution for gateways is policy-controlled and off by default. |
+| CD25 | **Egress record, not audit** (§5.17). The Team log on the user's machine is presented as an egress record for the privacy report. Compliance audit lives on the customer's gateway. The record is built after enforcement. |
+| CD26 | **Measured experiments before changing budgets or prompt shape** (§5.19). C19 tests a large-context profile for remote models, which re-opens D12 for remote connections only. C20 tests a cache-friendly prompt layout. Each ships only if its decision rule is met. |
+| CD27 | **Not planned.** Client-side failover or load balancing, response caching, a remote sidecar, and vendor SDKs. |
+| CD28 | **Lean installs are supported.** External mode with the sidecar off, and a first run without the main chat model, are tested and supported configurations. Thin clients and virtual desktops are common in B2B. What turning the sidecar off costs in quality is measured before any remote-sidecar work is considered (C15). |
+| CD29 | **Company-network deployment levers are documented and provisionable.** The managed-configuration guide documents `REQUESTS_CA_BUNDLE`, `SSL_CERT_FILE`, `HF_ENDPOINT` and `HF_HUB_OFFLINE`. A policy key names a local folder or share holding the first-run models (C15, C21). |
+| CD30 | **App-wide system certificates: a setting and a policy key, off by default.** When on, every outbound HTTPS connection (downloads, web search, knowledge adapters) uses the OS trust store (`truststore.inject_into_ssl()` at startup). Inference connections use the OS trust store by default from Phase 2, whatever this setting (C15). |
+| CD31 | **Helper model scope.** The optional helper model serves memory extraction and deep research decomposition. Deep research synthesis is user-facing and stays on the main model. No per-connection limit on concurrent helper requests is built; telemetry watches for 429s (C14). |
+| CD32 | **Releases.** Phase 0 ships alone, as a fix release. Phase 1 ships when complete as the connections release; it already serves LAN servers, vLLM and gateways with public certificates. Phase 2 follows. |
+| CD33 | **External streams are read on their own thread, and the consumer polls a queue,** as the native path does. Stop is then noticed within a quarter of a second, whatever the server does. The partial reply is saved as on the built-in engine, and no error is shown. The abandoned reader closes its own connection. The same design carries over to `httpx` in C7; §5.4's "`cancel` is checked on every chunk" is replaced *Why:* CV31: closing a response from another thread doesn't wake a blocked read |
+| CD34 | **A failed external turn is explained in the chat itself,** where the reply would be, not only as a notification. It isn't saved as a reply. Text that had arrived is kept and saved, with the explanation under it, and isn't used for memory extraction. A stream that ends with neither a finish reason nor `[DONE]` gets "The reply may be incomplete." *Why:* CV32, CV36 |
+| CD35 | **Part of C10 moves into Phase 0, as C2c:** when Ollama or LM Studio reports the window of the loaded model, Qube uses the smaller of it and the Context limit setting. Nothing else of C10 moves *Why:* CV37: 1.5.0 and C2 together would give Ollama users silently cut documents |
+| CD36 | **Existing external users stay on LM Studio.** With External already on and no saved choice, `builtin:lmstudio` is used, whatever answers. The ports are only looked at when a user switches to External and has no saved choice; the result is then saved. This replaces §5.2's first-run rule and §8's exception *Why:* CV3: Ollama refuses every request today, so nobody can be using it through Qube. Ollama often starts with the computer, so the agreed rule would move LM Studio users to Ollama whenever Qube starts first |
+| CD37 | **A model is chosen for the user only when the server requires one,** and only when exactly one listed model isn't an embedding or reranking model. On LM Studio and llama-server the default stays "Loaded model", with no `model` sent *Why:* CV39. Pinning the only listed model would change what LM Studio's users get after they load another one |
+| CD38 | **"Reset this page" on AI & Models also resets the connection and the chosen models.** Phase 0 has only the built-in connections; C8 decides about the user's own *Why:* The keys are new, so the reset list needs a decision |
+| CD39 | **Before a turn, Ollama is asked to load the chosen model when it hasn't yet** (`/api/generate` without a prompt), so that its window is known from the first message on *Why:* CV44; the reply needs the model anyway. Measured: 0.07 s more in all |
+| CD40 | *(agreed 2026-12-25)* **No filter is chosen by the model's name on external replies.** What the server marks as reasoning, by field or tags, is taken out; the general clean-up at the end stays. Markers of Gemma and gpt-oss that a server leaves in the text get a rule of their own once a recording shows them. *Why:* CV45 |
+| CD41 | *(agreed 2026-12-25)* **Without a chosen model, LM Studio's loaded model decides the layout,** when exactly one chat model is loaded. The name comes from the answer that gives the window, so nothing more is asked, and it isn't sent with the request. *Why:* CV48 |
+| CD42 | *(agreed 2026-12-25)* **The live check with llama-server moves from Phase 0 to Phase 1.** *Why:* Settings offers only LM Studio and Ollama until Phase 1 |
+
+### 4.2 Proposed, to confirm in review
+
+None open.
+
+---
+
+## 5. Design
+
+### 5.1 Overview
+
+```
+Managed config (JSON · Windows registry · macOS managed prefs) ─► ConnectionStore ─► active connection
+                                                               │  learned capabilities per (connection, model)
+Secrets: env var · keychain · fallback file · token command ───┤
+                                                               ▼
+LLMWorker ─► RequestBuilder ─────────────► InferenceClient (httpx) ─────────────► server
+  turns       · history hygiene (CD19)       TLS · proxy · pooled keep-alive
+  generate()  · sampling policy (CD20)       retries · overflow retry · fallback self-heal
+  helpers     · reasoning control (CD18)     policy guard · egress hook
+              · context clamp (CD21)         SSE parser → Content · Reasoning · Usage · Finish · Error
+                                                          │
+                                                          ▼
+              TurnStreamConsumer (CD22): reasoning split · filters · guards · TTS · partial text ·
+                                         notices · empty answer · metrics → telemetry (§5.15) · persist
+```
+
+New package `core/inference/`. It doesn't import Qt, so it can be tested without a UI.
+
+| Module | Responsibility | Stage |
+|---|---|---|
+| `connections.py` | `InferenceConnection` dataclass and serialisation; built-in connections; `ConnectionStore` (merges settings and managed config, holds the active connection, notifies listeners) | C2, C3, C8 |
+| `capabilities.py` | Server types as hints; `ModelCapabilities` per (connection, model); detection from `/v1/models` | C2, C10 |
+| `request_builder.py` | History hygiene, sampling policy, reasoning control, token parameter, context clamp | C5, C10, C11 |
+| `sse.py` | Tolerant SSE → `StreamEvent` parser, including the reasoning split | C4 |
+| `stream_consumer.py` | `TurnStreamConsumer` (§5.7) | C7 |
+| `errors.py` | `InferenceError` hierarchy; classifies responses and exceptions; user-facing messages | C5 |
+| `client.py` | `InferenceClient`: auth headers, retries, overflow retry, fallback self-heal, `stream_chat()`, `complete()`, cancellation | C7 |
+| `transport.py` | One `httpx.Client` per connection; TLS context, CA file, client certificate, proxy mode | C7, C15 |
+| `discovery.py` | `list_models`, server-type detection, context discovery, Test connection steps, connection report | C2, C10, C12 |
+| `locality.py` | Host classification (CD12) | C13 |
+| `secrets.py` | Environment variable, keychain, fallback file, token command | C9, C16 |
+| `telemetry.py` | Per-turn inference record (§5.15) | C14 |
+| `policy.py` | Loads managed config from every channel, validates, merges and enforces (enforcement gated by licence) | C21, C22 |
+| `egress.py` | Egress record (Team) | C23 |
+
+### 5.2 Connection profile
+
+```python
+@dataclass(frozen=True)
+class InferenceConnection:
+    id: str                      # "builtin:lmstudio", "builtin:ollama", or a uuid
+    label: str                   # "Company GPU server"
+    server_type: ServerType      # auto | llamacpp | lmstudio | ollama | vllm | openai | azure_openai (a hint, §5.3)
+    base_url: str                # "https://llm.example.com/v1" (normalised: /v1 added if missing, except Azure)
+    model: str = ""              # required unless the server serves its loaded model
+    helper_model: str = ""       # optional model for memory extraction and decomposition (C18, CD31)
+    sampling_mode: SamplingMode = "auto"  # auto | model_defaults | qube_settings (auto: by locality, CD20)
+    auth: AuthSpec = AuthSpec()  # type: none | bearer | header(name) | azure_key | token_command ; env_var ; command
+    extra_headers: tuple[tuple[str, str], ...] = ()   # non-secret headers only
+    tls: TlsSpec = TlsSpec()     # ca: system | bundled | file ; ca_file ; client_cert_file ; client_key_file
+    proxy: ProxySpec = ProxySpec()  # mode: system | none | url ; url
+    connect_timeout_s: float = 20
+    stall_timeout_s: float = 180 # longest gap between stream chunks
+    wall_timeout_s: float = 900
+    context_tokens: int | None = None        # declared by the user or the policy
+    learned: LearnedState = LearnedState()   # detected server type and version, locality, checked_at,
+                                             # last error, and models: {model_id: ModelCapabilities}
+    managed: bool = False                    # from managed config: read-only in the UI
+    locality_label: str = ""                 # policy override for the §5.13 label
+```
+
+- **Storage (CD7):**
+  - `qube.inference.connections`: an object keyed by the connection's id, without secrets (C2a: for the built-ins, only what differs from them);
+  - `qube.inference.activeConnectionId`: empty by default, which means `builtin:lmstudio` (CD36);
+  - `qube.inference.consents`: `{connection_id: sha256(base_url)}`.
+
+  Add the keys to `assets/config/settings.schema.json`, and change the `qube.engine.mode` description to say that `external` means an inference connection.
+- **Built-in connections:**
+  - `builtin:lmstudio` at `http://127.0.0.1:1234/v1`, type `lmstudio`;
+  - `builtin:ollama` at `http://127.0.0.1:11434/v1`, type `ollama`.
+
+  The port and model can be edited, but the built-ins can't be deleted. Both resolve to `qube_settings` sampling, today's behaviour. Use `127.0.0.1` rather than `localhost` to avoid IPv6 surprises, as `core/network.py` already does.
+- **No saved choice (CD36):**
+  - External was already on: `builtin:lmstudio`, whatever answers. That is where every working setup sends its requests today (CV3).
+  - The user switches to External: LM Studio if port 1234 answers, else Ollama if 11434 answers, else LM Studio. The result is saved.
+
+  Either way the choice is *applied*, not just shown (CV2).
+- **`LLMWorker` changes:**
+  - `set_provider(port)` becomes `set_active_connection(connection_id)`, and `api_url` goes away.
+  - `_is_local_llm_service()` becomes "the connection's locality is this computer".
+
+### 5.3 Server types and capabilities
+
+The server type seeds defaults. The capabilities learned per (connection, model) decide the request (CD23).
+
+| Server type | Typical servers | Seeds: `model` | Seeds: sampling accepted | Extras | Context discovery |
+|---|---|---|---|---|---|
+| `llamacpp` | llama.cpp `llama-server` | Optional (loaded model) | temperature, top_p, top_k, min_p, repeat_penalty, presence_penalty | `cache_prompt: false` and the KV hint, on this computer only | `GET /props` (Q2) |
+| `lmstudio` | LM Studio | Optional (loaded model; LM Studio may load one on demand) | As `llamacpp` | As `llamacpp` | `GET /api/v0/models` (Q3) |
+| `ollama` | Ollama | **Required** | temperature, top_p, presence_penalty, frequency_penalty, seed | — | `GET /api/ps` for the loaded runtime context; `POST /api/show` for the maximum (Q1) |
+| `vllm` | vLLM, SGLang, NIM | Required | temperature, top_p, top_k, min_p, presence_penalty (**not** `repetition_penalty`, CD20) | `stream_options.include_usage` | `max_model_len` in `/v1/models` |
+| `openai` | OpenAI, LiteLLM and other gateways, TGI, hosted providers | Required | temperature, top_p, presence_penalty, frequency_penalty | `max_completion_tokens` where required; `stream_options.include_usage` | None: a declared `context_tokens`, or learned from an overflow error (TGI: optional `GET /info`, Q6) |
+| `azure_openai` | Azure OpenAI | The deployment name | As `openai` | `api-key` header; the v1 path, or the deployment path plus `api-version` (Q5) | Declared, or learned from an overflow error |
+
+**Detection (`auto`).**
+1. `GET {base}/models` is needed anyway, for auth and the model list.
+2. Its shape identifies most servers (Q11):
+   - entries with `max_model_len` mean `vllm`, or SGLang, which is treated as `vllm`;
+   - `owned_by` and `meta` fields point to llama.cpp, LM Studio or Ollama;
+   - `"data": null` is treated as an empty list (CV29).
+3. Only when that is ambiguous, and only for a local or private connection, probe one vendor endpoint: `/api/version`, then `/props`, then `/api/v0/models`.
+4. Internet and gateway connections that stay ambiguous are `openai`.
+
+This avoids sending a string of vendor-specific paths to a company gateway, where they would show up as 404/401 noise in its security logs.
+
+**`ModelCapabilities`**, stored in `learned.models[model_id]`:
+- `model_required`;
+- `token_param`: `max_tokens` or `max_completion_tokens`;
+- `accepted_params`, `rejected_params`;
+- `accepts_temperature`;
+- `include_usage_ok`;
+- `context_tokens` and `context_source`: discovered, declared, overflow or truncation;
+- `chars_per_token`: calibrated from usage;
+- `reasoning`, made of:
+  - `seen`: field, inline or none;
+  - `switch`: `chat_template_kwargs`, `reasoning_effort`, `think` or none;
+  - `switch_works`;
+- `checked_at`, `server_version`.
+
+Test connection fills the record (§5.14). Chat-time fallbacks update it: self-heal (CD11), overflow learning and truncation detection (CD21).
+
+### 5.4 Inference client
+
+```python
+class InferenceClient:
+    def stream_chat(self, conn, request: ChatRequest, *, task: PrimaryEngineTask,
+                    cancel: threading.Event) -> Iterator[StreamEvent]: ...
+    def complete(self, conn, request: ChatRequest, *, task, timeout_s) -> CompletionResult: ...
+    def list_models(self, conn) -> list[ModelInfo]: ...
+```
+
+- **Transport (CD9, CD16).**
+  - One `httpx.Client` per connection, shared by all threads and rebuilt when the connection changes.
+  - Timeouts: connect `connect_timeout_s`, read `stall_timeout_s`, write 30 s, pool 10 s. The wall clock is enforced by the consumer.
+  - **Connections to this computer:** `trust_env=False`, so they are never proxied, and `Connection: close`.
+  - **Remote connections:** a keep-alive pool. `trust_env` follows the proxy mode, and `verify=` takes the connection's SSL context (§5.12).
+- **Headers.**
+  - Always: `Content-Type` and `User-Agent: Qube/<version>`.
+  - Auth from `secrets.resolve(conn)`.
+  - `extra_headers`.
+- **Request body.** The body comes from `RequestBuilder` (§5.5). The client adds nothing except `stream_options.include_usage` when the capability allows it. Usage is requested from the start, because CD21, TPS and the egress record all need it.
+- **Cancellation.**
+  - The response is read on its own thread, and the consumer polls a queue, checking `cancel` at least every 0.25 s (CD33). Closing a response from another thread doesn't wake a blocked read (CV31).
+  - On cancel the response is closed and its connection discarded, not returned to the pool.
+  - The result is `Stopped`, which is not an error (§5.8).
+  - `LLMWorker._close_active_stream` (`:6278`) closes the client's active response.
+- **Retries and fallbacks.** Retries before the first token (CD10), the one overflow retry (CD21) and fallback self-heal (CD11) live here, so every caller gets them.
+- **Policy guard (Phase 3).** Before any request, `policy.check_url(conn.base_url)` runs. A blocked URL raises `PolicyBlocked` without touching the network.
+- **Egress hook (Phase 3).** After each request, one metadata record is written (§5.17).
+- **Logging.**
+  - Headers are never logged, and query values in logged URLs are masked.
+  - Request bodies are logged only through the existing truth-diff and LLM-debug paths. Their payloads contain no secrets.
+  - `_truth_diff_context` records the connection's label and model instead of the URL (CV7).
+
+**Call-site migration (C7):**
+
+| Today | Becomes |
+|---|---|
+| Main stream (`:5376–5530`) | `client.stream_chat()` events fed into `TurnStreamConsumer` (§5.7) |
+| `generate()` (`:2208`) | `client.complete()`. Errors are logged with their kind. Callers still get `""` on failure (never `None`), but the log now says why |
+| `_stream_helper_over_http` (`:2393`) | An adapter from `stream_chat()` events to the `progress` dict: phase, tokens, text, reasoning. Runs on a worker thread that shares the connection's client |
+| `_flush_server_kv_hint` (`:594`) | `client.complete(max_tokens=1)`, only for `llamacpp` and `lmstudio` on this computer |
+| `conversation_replay.py:444`, `scenario_workflow.py:47` | `client.complete()` and `client.list_models()`, with a temporary connection built from the URL |
+
+### 5.5 Request builder
+
+`RequestBuilder.build(conn, caps, messages, params, *, task)` is used by every external request: chat, helpers, the KV hint and Test connection.
+
+**History hygiene (CD19).** `normalize_roles(messages)`:
+- keeps one leading system message;
+- drops messages with empty content;
+- merges consecutive same-role messages, earlier first, joined by a blank line;
+- drops leading assistant messages, so the first message after the system message is from the user.
+
+It runs on the final message list, after the retrieval wrapper is applied. In the merged turn, the unanswered earlier question comes first and the wrapped current question last. This fixes CV17 for new and existing chats; the plan's partial-text rule (§5.8) covers failures after the first token.
+
+**Sampling policy (CD20).** `sampling_mode: auto` resolves to `qube_settings` for this computer and to `model_defaults` for everything else.
+
+| | `model_defaults` | `qube_settings` |
+|---|---|---|
+| Chat turn | `model`, `messages`, `stream`, token limit; reasoning switch only when §5.10 needs it | As today: temperature (risk-adjusted), top_p, top_k, min_p, repeat_penalty (risk-adjusted), presence_penalty, minus `rejected_params` |
+| Helper job | Adds the task temperature (0.1–0.2) when `accepts_temperature` | Task temperature plus the Qube sampling above |
+| Risk profile | `max_tokens` cap only | Temperature multiplier, repeat-penalty adjust and `max_tokens` cap |
+
+- `repeat_penalty` is sent only to `llamacpp` and `lmstudio`, under its own name.
+- In external mode under `model_defaults`, the Settings sampling controls show "Set by the model — change in the connection's settings".
+
+**Token parameter.** `max_tokens`, or `max_completion_tokens` when `caps.token_param` says so.
+
+**Context clamp (CD21).** The prompt estimate plus the token limit must fit `context_tokens` minus a margin. If it doesn't, the token limit shrinks first, down to the floor (`ABSOLUTE_MIN_OUTPUT_TOKENS`); after that, history is re-fitted (§5.9).
+
+**Reasoning control.** §5.10.
+
+### 5.6 Stream parsing
+
+`sse.parse(lines, *, inline_reasoning: bool) -> Iterator[StreamEvent]` follows these rules:
+
+- **Line handling.**
+  - Bytes are decoded as UTF-8 whatever the headers say, and lines end only at `\n` (CV34).
+  - `data:` is accepted with or without a following space.
+  - `event:`, `id:`, `retry:` and `:` comment lines are ignored.
+  - `[DONE]` ends the stream.
+- **Chunks with no `choices`, or an empty list** (Azure's `prompt_filter_results`, usage chunks), are not errors. A `usage` object becomes a `Usage` event; other empty chunks are skipped.
+- **Content.**
+  - `delta.content` becomes `Content`; `null` counts as empty.
+  - Inline `<think>…</think>` (and the other tag pairs `core/redacted_thinking_filter.py` knows) is split out with `ReasoningChannelSplitter` and becomes `Reasoning` (CD18).
+  - A closing tag on its own line with no opening tag before it turns what came before into reasoning (CV33).
+- **Reasoning field.** `delta.reasoning_content` or `delta.reasoning` becomes `Reasoning`.
+- **Finish.**
+  - `finish_reason` becomes `Finish(reason)`.
+  - `content_filter` is kept as a reason the consumer reports (CV25).
+- **Errors.**
+  - A data line holding `{"error": {...}}` becomes `StreamError(message, code, param)`.
+  - Malformed JSON lines are skipped and counted; more than 20 in a row becomes a `StreamError`.
+
+Discovery parsing treats `"data": null` as an empty list (CV29).
+
+The main stream and the helper both use this parser (C4), which fixes CV5 and CV18.
+
+### 5.7 Stream consumer
+
+`TurnStreamConsumer` (CD22) takes `StreamEvent`s and reports through callbacks, which the worker turns into Qt signals. It replaces the inline loop (`:5420–5530`) in C7. Before C7, Phase 0 changes the inline loop in place to read parser events.
+
+- **Answer text.**
+  - Filters chosen from the model name: Gemma artefacts (`is_gemma_model_identity`), Harmony leftovers for gpt-oss-family names (`is_reasoning_family_harmony_leak_strip_candidate`), `strip_output_artifacts`.
+  - Then the repetition guard and the degeneration observer, as today.
+  - Then the sentence queue for TTS.
+- **Reasoning.**
+  - Goes to `reasoning_streamed`. `reasoning_finished` fires with `{seconds, tokens, cut_short}` when the answer starts or the stream ends.
+  - Never spoken, never part of the answer, never saved as the answer.
+  - Once reasoning is seen, the wall cap is extended by `REASONING_STREAM_EXTRA_S`, as native does.
+- **Partial text.** If text has streamed and the stream then fails or is stopped, the text is kept and saved with the notice (§5.8).
+- **Empty answer.** The stream ended with no answer text:
+  - after reasoning, the result is `EmptyAnswer` (§5.8, §5.10);
+  - otherwise, a `connection_error` notice of kind `EmptyAnswer`;
+  - nothing is saved, and history hygiene keeps the chat valid.
+- **Truncation.** `probable_max_tokens_truncation` with the server's `finish_reason`, as today.
+- **Metrics.** TTFT (first answer token, and first reasoning token separately), TPS from `Usage` when reported, otherwise estimated. Everything goes to telemetry (§5.15).
+
+Not carried over from native: prompt-contract validation and template-level retries (§2.4). The native engine keeps its own loop; moving it onto this consumer is a later option (CD22).
+
+### 5.8 Errors
+
+| Kind | Detected from | Message in the chat notice | Retried |
+|---|---|---|---|
+| `Unreachable` | Connection refused, DNS failure | "Can't reach {label} ({host}). Check the server is running and this computer can reach it." | Before the first token |
+| `TlsUntrusted` | Certificate verify failed | "{host}'s certificate isn't trusted on this computer. Add your organisation's CA in the connection's advanced settings, or ask IT." | No |
+| `AuthRejected` | 401, 403 | "{label} rejected the credentials ({status})." | Once after refreshing a token command's token (CD24) |
+| `ModelMissing` | 404, or a 400 naming the model ("model is required", "not found", "does not exist"; `type: not_found_error`) | "{label} has no model named “{model}”. Pick one in Settings → AI & Models." | No |
+| `ContextOverflow` | 400 with `context_length_exceeded`, "maximum context length", "exceeds" | Shown only if the automatic retry also fails: "This conversation is longer than {model}'s context ({n} tokens). Start a new chat or lower Chat history." | **Once**, after learning the limit and re-fitting (CD21) |
+| `UnsupportedParam` | 400 naming a parameter or an unsupported value (`error.param`, `code: unsupported_parameter` / `unsupported_value`) | Shown only if the retry also fails | Once (CD11) |
+| `RateLimited` | 429 | "{label} is busy. Try again in {s} s." | Before the first token, honouring `Retry-After` |
+| `ServerError` | 5xx | "{label} returned an error ({status})." | 502/503/504, before the first token |
+| `Timeout` | Connect timeout | "{label} didn't answer within {s} s." | Before the first token |
+| `Stall` | Read timeout between chunks (`httpx.ReadTimeout`; with `requests`, a `ConnectionError` wrapping `ReadTimeoutError`, CV24) | "{label} stopped sending for {s} s; the reply may be incomplete." | No |
+| `ContentFiltered` | `finish_reason: content_filter`; 400 with `code: content_filter` | "{label}'s content filter blocked this {request\|reply}." | No |
+| `EmptyAnswer` | Stream ended with no answer text | After reasoning: "{model} used its whole budget thinking and gave no answer. Try again, or raise the reply length limit." Stopped by itself after reasoning: it also says that the answer may be in the thinking (CV53). Otherwise: "{label} returned an empty reply." | Helper jobs: once (§5.10). Chat: no |
+| `Incomplete` | The stream ended with neither a `finish_reason` nor `[DONE]` (CV32) | "The reply may be incomplete." | No |
+| `StreamError` | §5.6 | "{label} stopped the reply: {message}" | No |
+| `PolicyBlocked` | §5.16 | "Your organisation doesn't allow {host}." | No |
+| `Stopped` | User Stop | No notice: the partial reply stays as it is | No |
+
+- **Classification** reads `error.type`, `error.code` and `error.param` first, then the status, then the message text.
+- **How errors reach the user.**
+  - They arrive through `turn_notice` with `kind: "connection_error"` and `{error_kind, status, label, host, detail}`.
+  - `main.py:_on_llm_turn_notice` (`:838`) and the conversations view render the notice (C5; polished in C12). It is shown **in the chat**, where the reply would be, because a notification can be switched off (CD34, CV36). It isn't saved as a reply.
+  - The "(Connection Error)" token and the "Sorry, my brain encountered an error." text go away for external turns.
+- **Partial replies.** If text had already streamed, it is kept and saved, with the notice under it, and isn't used for memory extraction (CD34). Today it is lost.
+- **Other surfaces.**
+  - The status bar shows the same short message.
+  - Settings shows each connection's last error.
+  - The connection report includes the last 10 (§5.14).
+
+### 5.9 Context window and token counting
+
+- **Which context wins.** For external turns, `_active_context_window()` uses:
+  1. the smaller of the discovered context (`caps.context_tokens`) and the declared `context_tokens`, when both exist; Settings shows both;
+  2. else whichever of the two exists;
+  3. else the Context limit setting (today's behaviour).
+
+  **Phase 0 (C2c, CD35)** does part of this: the smaller of the Context limit setting and the window Ollama or LM Studio reports for the loaded model.
+- **The Context limit control** in external mode becomes "Server context: 32,768 tokens (read from server)", with an override.
+- **Clamp.** §5.5.
+- **Overflow retry (CD21).**
+  1. On `ContextOverflow`, parse the limit from the message ("maximum context length is N tokens"), store it with source `overflow`, and re-fit.
+  2. Re-fit with `fit_history_to_token_budget`, then `retrieval_char_budget`, using the new window.
+  3. Retry once, before the first token. A second overflow is shown to the user.
+- **Silent truncation (CD21).**
+  - When a `Usage` event reports `prompt_tokens` below 0.6 × the estimate, and the estimate is above 2,048 tokens, Qube:
+    - logs it;
+    - shows "The server may have cut this prompt to {n} tokens. Set the model's context length on the server, or lower Chat history." (once per connection and model);
+    - stores `context_tokens = prompt_tokens` with source `truncation`.
+  - The 0.6 threshold is a starting value; tune it from telemetry. This is the main defence for Ollama, whose OpenAI endpoint can't set `num_ctx` (CD1, Q1, Q13).
+- **Token counts.**
+  - Still estimates (`estimate_tokens`).
+  - `chars_per_token` per (connection, model) is calibrated from `Usage` as an exponential moving average over the prompt text sent. The estimate then uses the calibrated value instead of 4.0, never going below 3.0.
+- **Budgets for large windows.** CV23 is not changed here; that is C19's experiment (§5.19).
+
+### 5.10 Reasoning models
+
+**Phase 0 (C4), on every external stream:**
+- Reasoning from a field or inline tags becomes `Reasoning` events (§5.6).
+- The consumer sends it to the reasoning block, even though Think is hidden in external mode. A reasoning model then shows progress instead of a blank wait (CV11).
+- Reasoning is never spoken, never part of the answer, never saved as the answer, and never sent to memory extraction.
+
+**Phase 1 (C11):**
+- **The reasoning switch, learned at Test connection (§5.14).** The candidates, by server:
+  - vLLM, SGLang and llama-server: `chat_template_kwargs: {"enable_thinking": false}`;
+  - OpenAI and gpt-oss on any server: `reasoning_effort: "low"` (`"minimal"` where accepted);
+  - Ollama: `reasoning_effort: "none"` (CV40).
+
+  The probe sends the switch and records `switch_works` from whether reasoning still appeared. Whether gateways pass these fields through is Q16.
+- **Helper jobs** (`generate()`, deep research decomposition, memory extraction):
+  - send the switch whenever `switch_works`;
+  - if the result is `EmptyAnswer` after reasoning, retry once: with the switch if it was untested, otherwise with twice the token limit;
+  - log `empty_after_reasoning` with the token counts.
+- **Deep research synthesis** keeps reasoning when the user had Think on and the connection can reason (§5.10 Phase 2); otherwise it is a helper job as above.
+- **Chat turns on a model with `reasoning.seen != none`:**
+  - the token limit is the answer budget plus a 4,096-token reasoning allowance, clamped to the context (§5.5);
+  - `completion_tokens_details.reasoning_tokens`, when reported, feeds telemetry to tune the allowance;
+  - `EmptyAnswer` after reasoning is shown, not retried, because the user has already watched the reasoning.
+
+**Phase 2 (C17), the Think toggle for external connections:**
+- It appears when `reasoning.switch_works` for the connection's model.
+- On, it sends the switch "on" (`enable_thinking: true`, `reasoning_effort: "medium"`, `think: true`). Off, it sends the switch "off".
+- Where the dialect supports it, `generate_with_progress(think=True)` stops returning `reasoning_skipped="external"`.
+
+### 5.11 Prompt layout
+
+External turns take their layout from the connection's model name:
+
+```python
+resolve_prompt_layout(model_id=conn.model, model_display_name=conn.model,
+                      model_path="", settings_override=None)
+```
+
+Servers apply their own chat templates, so the default `system_ok` holds unless the model-name rules say otherwise. Internal turns are unchanged (C6, CV7). C20 may add a cache-friendly layout for remote connections (§5.19).
+
+### 5.12 Network, security and credentials
+
+- **TLS.** Each connection has its own `ssl.SSLContext`, passed to its `httpx.Client` as `verify=`:
+  - `system` (default from Phase 2): `truststore.SSLContext`, so the OS trust store is used, including any company CA that IT installed;
+  - `bundled`: certifi, today's behaviour, and the only mode until C15;
+  - `file`: certifi plus a PEM file.
+
+  A client certificate (mTLS) is loaded with `load_cert_chain`.
+- **App-wide system certificates (CD30).** A setting under Advanced and a policy key, `network.use_system_certificates`, off by default. When on, `truststore.inject_into_ssl()` runs at startup, so downloads, web search and knowledge adapters also use the OS trust store.
+- **Plain HTTP (CD8).**
+  - Allowed for this computer.
+  - Allowed with a warning on private networks.
+  - Refused for internet hosts unless a policy names the host.
+  - A Team policy may require HTTPS for everything except this computer.
+- **Proxy.** Three modes:
+  - `system`: environment variables and the OS proxy settings. `httpx` reads them through `urllib.request.getproxies()`, as `requests` does.
+  - `none`.
+  - an explicit URL.
+
+  Loopback is never proxied (`trust_env=False`; Q8). PAC files aren't supported, and the help says so.
+- **Secrets (CD4, CD6).** Qube looks for a credential in this order:
+  1. the connection's `env_var`, which device-management tools can set;
+  2. the keychain (`keyring`, service `Qube.Inference`, user = connection id);
+  3. the fallback file, mode 0600, kept out of backups, with a visible note;
+  4. **the token command (CD24)**, for `auth.type = token_command`.
+
+  Keys never enter `settings.json`, logs, traces, backups or the policy file. Removing a connection deletes its key.
+- **Token command (CD24).**
+  - `auth.command` is an argv list, run without a shell, with a 30 s timeout.
+  - Its stdout is either the token, or JSON `{"token": "...", "expires_at": "<ISO-8601>"}`.
+  - The token is cached in memory until 60 s before `expires_at`, or for 50 minutes when no expiry is given, and refreshed once on a 401.
+  - stderr is logged with tokens masked.
+  - The command comes from managed config or is typed by the user, and Settings shows it.
+
+  Examples: `["az", "account", "get-access-token", "--resource", "https://cognitiveservices.azure.com", "--query", "accessToken", "-o", "tsv"]`; `["gcloud", "auth", "print-access-token"]`.
+- **Gateway attribution (CD24).** A policy key, `inference.attribution`, off by default. When on, requests carry the OpenAI `user` field with an opaque per-install id (a random UUID stored in settings, never the OS user name), so a gateway can rate-limit and attribute per seat.
+- **What Qube sends.** Only what §2.3 lists. Test connection sends fixed test prompts, never user data. Qube sends no telemetry to the endpoint beyond the requests themselves.
+
+### 5.13 Locality, consent and transparency
+
+- **Locality.** `locality.classify(host)` (CD12) runs at Test connection and on first use in each session, and the result is cached per network. The labels are:
+  - "This computer";
+  - "Private network", or "Company network" for a managed connection, or the policy's `locality_label`;
+  - "Internet".
+- **Consent (CD13).** Before the first request carrying user data to a connection not on this computer, and again if its URL changes, a dialog:
+  - names the host;
+  - lists what is sent: messages and history, attachment text, Library excerpts, memories, web results, background memory extraction and deep research;
+  - lists what isn't: Library files, voice audio, embeddings, the sidecar's work.
+
+  The choices are "Use this connection" and "Cancel". Answers are stored in `qube.inference.consents`. Nothing carrying user data is sent before consent, including background memory extraction. Test connection's fixed prompts are allowed.
+- **Toolbar.** In external mode the native model selector shows "{label} · {model}", with the locality as an icon and tooltip. Its menu lists the server's models and "Manage connections…". Eject stays disabled.
+- **Status text.** "Engine: {label} ({locality})" replaces "Engine: External (localhost)".
+- **"What leaves your device"** gains an "AI model" row naming the active connection, its host and its locality.
+
+### 5.14 Settings UI, Test connection and the connection report
+
+**Engine & routing card** (`ui/views/settings/sections/ai_models.py:86–106`):
+
+- **AI Engine:** "Internal engine (this computer)" or "External connection".
+- **Connection:** the connections, each with its locality tag, plus "Manage connections…".
+- **Model:** filled from the server, with a refresh button. Free text where the server has no list. A model is chosen for the user only when the server requires one and lists exactly one chat model; otherwise LM Studio and llama-server keep "Loaded model" (CD37).
+- **Status line:** e.g. "Connected · llama-3.3-70b · 32k context · reasons · Private network", or the last error.
+
+**Connection editor** (new `ui/components/inference_connection_dialog.py`, modelled on the SearXNG wizard):
+
+- **Basic:**
+  - Name.
+  - Server type: Auto-detect, LM Studio, Ollama, llama.cpp server, vLLM / SGLang / NIM, OpenAI-compatible, or Azure OpenAI.
+  - Base URL.
+  - Authentication: None, API key, API key in a custom header, Azure key, or Token command. The key field is masked, and "Read from environment variable" is an alternative.
+  - Model.
+  - Context window: Auto or a number.
+- **Advanced** (collapsed):
+  - Sampling: Auto, Model defaults or Qube settings;
+  - certificate authority: System, Qube's bundle or File…;
+  - client certificate and key;
+  - proxy: System, None or URL;
+  - timeouts;
+  - extra headers;
+  - helper model.
+- **Test connection** runs the steps below and shows ✓ or ✗ with a fix hint for each. Save works even after a failed test, since a server may simply be down, but shows a warning.
+
+**Test connection steps** (`discovery.run_connection_test`), each with its own timeout:
+
+1. The URL parses, and the policy allows it (Phase 3).
+2. DNS lookup, giving the locality.
+3. TCP and TLS, with certificate errors explained.
+4. `GET /models`: checks auth (401/403) and fetches the model list (`data: null` → empty).
+5. Server-type detection, when Auto is chosen (§5.3).
+6. The model exists, or the server serves its loaded model.
+7. Context discovery.
+8. **A one-token streamed completion with Qube's full parameter set.** Rejected parameters or values are learned (CD11), along with the token parameter and `include_usage`. It also measures time to first token and notes whether reasoning appeared.
+9. **Reasoning probe** (only when step 8 saw reasoning, or the model name matches a family `core/qwen3_thinking_policy.py` knows): a short fixed prompt with the reasoning switch off. Records `switch` and `switch_works`.
+
+The results are saved to `ModelCapabilities` (§5.3). Steps 8 and 9 send fixed text, never user data.
+
+**Connection report** (R10 of the review). "Copy report" on the connection editor and in Settings produces a redacted text report:
+- the app version;
+- server type and version, base URL host, locality;
+- model and capabilities;
+- context and its source;
+- the Test connection results;
+- TTFT;
+- the last 10 errors with their kinds;
+- telemetry summaries (§5.15).
+
+It never contains keys, tokens, header values or user data. This is the first thing B2B support needs.
+
+**Managed connections** show a lock and "Set by your organisation", and their fields are read-only. Test connection and the report still work.
+
+### 5.15 Telemetry
+
+Every external turn adds an `inference` block to the routing-debug record that is already persisted per turn. It holds:
+
+- connection id, server type, model and locality;
+- sampling mode;
+- TTFT for answer and reasoning;
+- prompt, completion, reasoning and cached token counts (`usage.prompt_tokens_details.cached_tokens`), when reported;
+- the estimate, and the truncation flag;
+- finish reason and error kind;
+- retries, overflow retry and self-heal actions;
+- reasoning seen;
+- guard trips (repetition, degeneration);
+- whether the answer was empty.
+
+Helper jobs log one line with task, model, status, tokens and `empty_after_reasoning`.
+
+A rolling per-connection summary over the last 100 turns feeds the status line and the report:
+- success rate;
+- TTFT p50 and p95;
+- errors by kind;
+- cached-token share;
+- empty-answer rate.
+
+No content is recorded. These are the measurements §7.7 and C19–C20 depend on.
+
+### 5.16 Managed configuration (Phase 3)
+
+**Where Qube looks (CD14).** The first source found wins; Qube never merges across sources:
+
+1. `QUBE_POLICY_FILE`;
+2. Windows: `HKLM\SOFTWARE\Policies\dagaza\Qube`. The value `Policy` (REG_SZ) holds the JSON document; individual values may override top-level keys;
+3. macOS: `/Library/Managed Preferences/com.dagaza.Qube.plist` (configuration profile), with the same keys as the JSON;
+4. a JSON file:
+   - Windows `%ProgramData%\Qube\policy.json`;
+   - macOS `/Library/Application Support/Qube/policy.json`;
+   - Linux `/etc/qube/policy.json` (Flatpak: Q10).
+
+On Linux and macOS, a file the current non-root user can write is treated as unmanaged, and Settings says so.
+
+```json
+{
+  "schema": "qube.policy/1",
+  "organisation": "Example Ltd",
+  "inference": {
+    "connections": [
+      {
+        "id": "example-gpu",
+        "label": "Example GPU cluster",
+        "server_type": "vllm",
+        "base_url": "https://llm.example.com/v1",
+        "model": "llama-3.3-70b-instruct",
+        "helper_model": "llama-3.1-8b-instruct",
+        "auth": {"type": "bearer", "env_var": "EXAMPLE_LLM_KEY"},
+        "tls": {"ca": "system"},
+        "locality_label": "Example Ltd network",
+        "consent": "preacknowledged"
+      }
+    ],
+    "default_connection": "example-gpu",
+    "attribution": false,
+
+    "lock_engine": true,
+    "allow_internal_engine": false,
+    "allow_user_connections": false,
+    "allowed_base_urls": ["https://llm.example.com/*", "http://127.0.0.1:*"],
+    "allow_http_hosts": [],
+    "require_tls": true,
+    "egress_record": true
+  },
+  "network": {
+    "use_system_certificates": true
+  },
+  "bootstrap": {
+    "model_source_dir": "\\\\fileserver.example.com\\qube-models"
+  }
+}
+```
+
+A token-command connection uses `"auth": {"type": "token_command", "command": ["az", "account", "get-access-token", "..."]}`.
+
+**Which keys need which edition:**
+
+- **Free (CD3):**
+  - `connections`, including token commands;
+  - `locality_label` and `consent: "preacknowledged"` (CD13);
+  - `default_connection`, applied at first start and whenever the user hasn't made a choice of their own;
+  - `attribution`;
+  - `network.use_system_certificates`;
+  - `bootstrap.model_source_dir`.
+- **Team, through `has_feature("policy.org_profile_enforce")`:** `lock_engine`, `allow_internal_engine`, `allow_user_connections`, `allow_http_hosts`, `require_tls`, `egress_record`.
+- **Team, through `has_feature("policy.external_server_allowlist")`:** `allowed_base_urls`.
+  - Patterns cover the scheme, the host (leading `*.` only), the port (`*` allowed) and a path prefix.
+  - They are enforced in the client on every request (§5.4) as well as in the UI, so editing `settings.json` doesn't get around them. This guards against mistakes, not against a user with admin rights; network egress rules are the real control.
+
+**Edge cases:**
+
+- **Without the licence (CD15):** enforcement keys are ignored and a warning is logged. Settings shows "Your organisation's restrictions need a Qube Team licence; they are not enforced on this device."
+- **An invalid policy** is ignored as a whole. The validation error appears in Settings, in the log and in the connection report.
+
+### 5.17 Egress record (Phase 3, Team)
+
+`~/.qube/logs/inference_egress.jsonl`, rotated like the other logs. One line per request, with no content:
+
+```
+ts, connection_id, host, locality, model,
+task (chat | memory_extraction | deep_research_decompose | deep_research_synthesis | kv_hint | test),
+request_bytes, response_bytes, prompt_tokens, completion_tokens, cached_tokens (when reported),
+status, error_kind, duration_ms, ttft_ms
+```
+
+- **When it is written:** when the policy sets `egress_record` and a Team licence is present.
+- **What it is:** the inference half of the planned session egress export (`audit.session_egress_export`, capability `team.audit_export`).
+- **How it is presented (CD25):** as an egress record for the privacy report. The file is on the user's own machine and the user can edit it, so compliance audit stays on the customer's gateway. The deployment guide says so.
+
+### 5.18 Enterprise (Phase 4, outline)
+
+- **OIDC SSO** (`enterprise.sso`).
+  - `AuthSpec.type = "oidc"` with a `TokenProvider`, using authorisation code with PKCE in the system browser, or device code.
+  - Tokens and refresh tokens are kept in the keychain, refreshed before they expire, and refreshed once on a 401.
+  - This is for gateways that accept the user's identity-provider token when the token command (CD24) isn't enough: no suitable CLI on the machine, or a sign-in the CLI can't do.
+- **Policy server** (`enterprise.policy_server`). It fetches the §5.16 document from an HTTPS URL and verifies its signature, with the licence signing in `core/licensing/sign.py` as the model. It needs its own decision on hosting and key management before any build.
+
+### 5.19 Measured experiments (Phase 2)
+
+Both experiments run on the quality harness (§7.6) against at least one remote model of 30B+ parameters with a 32k+ context. Their results go in §13 with the data.
+
+**C19: large-context profile (CD26; CV23).** For connections with a known context of at least 32k, compare today's settings with:
+- a retrieval cap of 16,000 and 24,000 characters, with the retrieval depth raised so the extra room fills (more sources, not just longer ones);
+- sending an attached file whole when it fits in 30% of the window, instead of file-scoped retrieval;
+- history fitted by tokens, with the 10-message default raised to the token budget for these connections.
+
+*Decision rule:* a variant ships, for remote connections with ≥ 32k context only, if:
+- the grounded-claim rate does not fall;
+- labelled completeness improves on the long-document and multi-source items;
+- TTFT p95 stays within 1.5× of today's on the test server.
+
+Otherwise D12 stands for remote models too.
+
+**C20: cache-friendly layout (CD26; CV27).**
+1. First, measure how often the system message changes between turns, from routing-debug records (Q14).
+2. If it changes on more than about 20% of follow-up turns, try a `system_stable` layout for remote connections. The persona and the stable suffixes stay in the system message; per-turn suffixes move into the final user message, beside the retrieval block.
+
+*Decision rule:* it ships if:
+- the cached-token share rises;
+- TTFT p50 falls on a server with prefix caching;
+- the replay set shows no instruction-following regressions (citations, reply shape, disclaimers).
+
+### 5.20 Not in the first release, and not planned
+
+**Later options (CD5):**
+
+- **Remote embeddings** (`/v1/embeddings`).
+  - Costs: they change the vector dimensions, which means a full reindex; they send Library chunks off the device during ingest; and they need the same consent.
+  - Benefit: worth it for organisations that share one embedding service.
+- **Remote sidecar.**
+  - Costs: the sidecar's foreground budget (1,500 ms) is tight over a network, and ADR 001's constraints still apply.
+  - Alternatives: the helper model (C18) covers most of the value for memory extraction and decomposition. A lean install without the sidecar is supported (CD28).
+
+**Not planned (CD27):** client-side failover or load balancing, response caching, vendor SDKs. Gateways already provide failover and load balancing.
+
+---
+
+## 6. Implementation plan
+
+Sizes: S ≤ 1 day, M 2–4 days, L 5+ days of focused work, including tests and docs.
+
+| Phase | Theme | Stages | Edition | Size | Ships as (CD32) |
+|---|---|---|---|---|---|
+| 0 | Fix External Server for today's users | C1–C6 | All | M–L | A fix release, on its own |
+| 1 | Any endpoint, reliably | C7–C14 | All | L | The connections release |
+| 2 | Company networks, Think, measured quality | C15–C20 | All | L | A following release |
+| 3 | Managed configuration and governance | C21–C23 | Provisioning: all; enforcement: Team | M–L | |
+| 4 | Enterprise | C24–C25 | Enterprise | L each; each needs a decision first | |
+
+### Phase 0 — Fix External Server (C1–C6)
+
+#### Phase 0 kick-off review (2026-12-25, code reference `74a980c`)
+
+**Result.** Phase 0 is still right, and every bug it fixes is still there. Checked by running today's worker against a throwaway fake server, without a model. Ten findings are new (CV31–CV40); they change C2, C4 and C5, and led to six decisions (CD33–CD38, §4.1), agreed by the owner on 2026-12-25.
+
+**The findings Phase 0 fixes:**
+
+| Row | Today | How it was checked |
+|---|---|---|
+| CV2 | Holds | Code: `voice.py:598–613` picks a label only; no settings key |
+| CV3 | Holds | None of the four requests carries `model` |
+| CV5 | Holds | `data:` without a space gives an empty reply. An empty `choices` list, first or last, gives the error text, and what had streamed isn't saved |
+| CV6, CV19 | Hold | `generate()` returns `""` on a 500, and `None` when `content` is null |
+| CV7 | Holds, and is wider | See CV38 |
+| CV10 | Holds | 401, 400, 503 and a mid-stream `error` all give the same text |
+| CV11, CV18 | Hold | A reasoning field is dropped; inline `<think>` is shown, spoken and saved |
+| CV13 | Holds | The FAQ's "Privacy" bullet |
+| CV17 | Holds | After one 503, a server that enforces alternation refused the next three questions in that chat |
+| CV24, CV25 | Hold | A stall shows "(Connection Error)"; `content_filter` is saved as a normal reply |
+
+**What 1.5.0 added, checked for Phase 0:**
+- **Custom instructions and the user's own skills** reach the server inside the system message or the last user message. Merging same-role messages (C5b) keeps them in front of the current question, because the earlier, unanswered question goes first. After a failed first turn the instructions stay in the system message, since the chat has no reply yet.
+- **Whole documents** make an unknown window much more costly (CV37, CD35).
+- **Line breaks** are kept in what is sent. Messages are merged with a blank line, so nothing is flattened.
+- **`_message_behind`** (`:389`) reads the saved history before the prompt is rendered. History hygiene runs on the rendered list, after it, so the two don't touch.
+
+**Moved lines in `workers/llm_worker.py`:**
+
+| What | `389c026` | `74a980c` |
+|---|---|---|
+| `api_url` | 429 | 592 |
+| `_sampling_payload`, `_is_local_llm_service` | 497, 515 | 660, 678 |
+| `_resolve_turn_prompt_layout` | 571 | 729 |
+| `_flush_server_kv_hint`, `notify_active_session_changed`, `_ensure_cross_session_server_flush` | 594, 627, — | 757, 790, 810 |
+| `_active_context_window` | 1092 | 1284 |
+| `_bound_session_history` | 1557 | 1922 |
+| `_truth_diff_context` | 1709 | 2068 |
+| `generate`, `generate_with_progress`, `_stream_helper_over_http` | 2208, —, 2393 | 2584, 2639, 2769 |
+| The user message is saved | 2620 | 2999 |
+| Main stream | 5376–5530 | 5890–6058 |
+| `set_provider`, `_close_active_stream` | 6122, 6278 | 6650, 6806 |
+
+Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` in `ui/views/conversations_view.py` at 5660.
+
+**Stages.** C1, C2, C4 and C5 are split, so that each part can be reviewed and reverted on its own. Order: **C1a, C1b, C2a, C3, C2b, C2c, C4a, C4b, C5a, C5b, C6.** C5b needs only C1a and C6 only C2a, so either can move forward. C1b needs a model run; if it has to wait, C2a and C3 go ahead without it, but C4a should not.
+
+**Interfaces fixed by this review:**
+
+| Interface | Made in | Used by |
+|---|---|---|
+| `InferenceConnection`, `ConnectionStore.active()`, `.set_active(id)`, `.set_model(id, model)` | C2a | C3, C2b, C2c, C6, C8 |
+| Settings `qube.inference.connections`, `qube.inference.activeConnectionId` | C2a | All |
+| `capabilities.defaults_for(server_type)` with `model_required` | C2a | C2b, C10 |
+| `discovery.list_models(conn)`, `discovery.loaded_window(conn, model)` | C2a, C2c | C2b, C10, C12 |
+| `StreamEvent`: `Content`, `Reasoning`, `Usage`, `Finish`, `StreamError` | C4a | C4b, C5a, C7 |
+| `read_stream(open_response, cancelled) -> Iterator[StreamEvent]` | C4a | C5a, C7 |
+| `InferenceError(kind, status, detail)` and `user_message(error, conn)` | C5a | C7, C12 |
+| `turn_notice` of kind `connection_error`: `{error_kind, status, label, host, detail, partial}` | C5a | C12 |
+| `normalize_roles(messages)` | C5b | C7, C10 |
+
+**Common to every brief below:**
+- **Leaves alone:** the native engine's path and requests, the sidecar, sampling values, and `core/prompt_renderers.py`. The 128 prompt goldens stay identical.
+- **Regression checks:** the whole suite against the baseline (§12.9); `core/inference/` imports no Qt. New modules are plain Python, so PyInstaller finds them through their imports.
+- **Rollback:** revert the stage's commit. Older builds ignore the new settings keys and go back to port 1234.
+
+**C1 — Test infrastructure.**
+
+- `tests/fixtures/fake_inference_server.py`: a `ThreadingHTTPServer` on a random port, in a thread. Each test scripts what it needs, and every request is captured for assertions. Scripts cover:
+  - required auth and a required model;
+  - `/v1/models` variants, including `data: null`;
+  - the §5.6 stream variants;
+  - status codes with OpenAI-, vLLM- and Ollama-shaped error bodies;
+  - `Retry-After`;
+  - a slow first token, stalls, and a disconnect mid-stream;
+  - **a strict-alternation mode that answers 400 to consecutive same-role messages**;
+  - an overflow error naming the limit;
+  - under-reported `usage`;
+  - a rejected parameter or value named in `error.param`;
+  - reasoning in a field and inline;
+  - `finish_reason: content_filter`.
+- `tools/capture_inference_stream.py`: records the raw SSE bytes of fixed synthetic prompts from a running server into `tests/fixtures/inference_streams/<server>-<version>-<model>.sse`, with a metadata header. Start with what runs locally: Ollama, LM Studio, llama-server. Add more as the §7.5 matrix grows. No user data, ever.
+- **Characterisation tests.** Drive today's external chat turn, `generate()` and the helper stream against the fake server, marked `xfail(strict=True)` with the CV each one shows: CV3, CV5, CV6, CV17, CV18, CV19, CV24. Later stages remove the markers; with `strict=True`, a fix fails the test until its marker goes (§12.5).
+- **Acceptance:** the fixture's self-tests pass, and the characterisation tests run in CI (HTTP only; HTTPS comes with C15).
+
+**Brief (2026-12-25): C1a — the fake server and the characterisation tests.** Size M.
+- **Change and why:** the fixture above, and a strict `xfail` for each bug, so that no later fix is silent. Real servers send chunked replies; the fixture must too, because `requests` holds back unchunked text and that looks like a Qube bug.
+- **Touches:** new `tests/fixtures/fake_inference_server.py`, `tests/test_fake_inference_server.py`, `tests/test_external_engine_characterisation.py`. Whole turns run on a real `LLMWorker` built as in `tools/eval_instructions/runner.py:Bench`, in external mode. No product code.
+- **Depends on / unblocks:** nothing / every other stage.
+- **Assumptions to check first:** a turn runs in the test's own thread (`worker.start = worker.run`), except the Stop tests, which need a real thread.
+- **Risks:** slow or flaky tests. Timeouts are set to under a second on the worker, and no test waits for a real one.
+- **Tests:** `xfail(strict=True)` for CV3, CV5, CV6, CV17, CV18, CV19 and CV24, plus CV31 to CV35. The KV hint's test has a slow server and measures the caller's wait.
+- **Acceptance:** every `xfail` fails for its own reason, checked once by hand; the new files add under 60 s to the suite.
+- **As built (2026-12-25):** 20 tests of the fake server, and 33 of whole requests on a real `LLMWorker`: 9 hold today and must go on holding (among them the exact set of keys each kind of request sends), 24 are strict `xfail`s for CV3, CV5, CV6, CV10, CV17, CV18, CV19, CV24, CV31, CV32, CV33, CV34 and CV35. Each was checked by hand to fail for its own reason. Both files take about 9 s together.
+  - Departures: every turn runs on the worker's own thread, as in the app, not only the Stop tests. The shared bench is a file of its own, `tests/external_engine_bench.py`. The Stop tests use a 1.5 s read timeout, so that today's wait can be told from the 0.25 s of CD33.
+  - The `xfail`s accept only an `AssertionError`, so a broken test can't pass for a finding.
+  - For C5a: `test_a_cut_reply_is_announced` expects the notice kind `connection_error`. If C5a names it otherwise, that expectation changes with it.
+  - No existing test changed, and no product code.
+
+**Brief (2026-12-25): C1b — recorded streams from local servers.** Size S. **Needs the owner's OK for each model run.**
+- **Change and why:** `tools/capture_inference_stream.py` and the first captures. Hand-written streams only contain the quirks we already know. The captures also confirm CV39 and CV40.
+- **Touches:** the new tool; `tests/fixtures/inference_streams/`; `tests/test_inference_stream_corpus.py`.
+- **Depends on / unblocks:** C1a / C4a, C4b.
+- **Runs, one at a time, smallest first:** Phi-4 mini, then Phi-4 mini reasoning, on LM Studio and then on Ollama. Importing them into Ollama copies several GB into its store. llama-server isn't installed, so it waits for the owner's word.
+- **Risks:** personal data in a capture. Prompts are fixed and made up, and the scan of §12.2 runs on the files. Paths in a model's id are replaced.
+- **Tests:** each capture parses, and its header names the server, version and model.
+- **Acceptance:** an ordinary and a reasoning capture from each of the two servers, with the charset header recorded (CV34).
+- **As built (2026-12-25), LM Studio's part:** the tool, its tests, and six captures from LM Studio 0.4.9: Phi-4 mini reasoning (`plain`, `sum`, `cut`) and Nemotron 3 Nano 4B with `reasoning_effort: "none"` (the same three).
+  - Each capture is one file: a first line, an SSE comment, with what was asked, then the reply's bytes. A `.gitattributes` beside them keeps git from changing their line ends on Windows.
+  - Departures: Nemotron instead of Phi-4 mini, which LM Studio doesn't have here. `<case>` and a tag are added to the file names.
+  - What they show: no charset (CV34); reasoning in `reasoning_content`, never inline; an empty `delta` with the finish reason; and, when usage is asked for, a last chunk with empty `choices`, which today's parser fails on (CV5). A reply cut while reasoning has an empty text (CV19). New: CV41, CV42; Q3 answered.
+  - How they were run: on the processor only. `--gpu off` alone isn't enough, because LM Studio keeps the Vulkan engine; its service was started with `VK_DRIVER_FILES=/dev/null`. `lms server start` also turns on LM Studio's "start on launch" and must be undone afterwards.
+- **As built (2026-12-25), Ollama's part:** five captures from Ollama 0.20.2 with `qwen3:0.6b`: `plain`, `sum` and `cut` with its usual reasoning, `plain` and `sum` with `reasoning_effort: "none"`. A `cut` without reasoning was dropped: the model stopped by itself before the limit.
+  - Departure: one small model pulled into a temporary Ollama of its own (own port, own store, processor only) instead of importing Phi-4, so the owner's store stayed as it was. The model from Ollama's library has the template that makes reasoning switchable; an imported file might not.
+  - What they show: no charset (CV34); reasoning in a field named `reasoning`, not `reasoning_content`; a `content` of `""` beside it. Confirmed: CV37, CV40, and `context_length` in `/api/ps`. An unknown model is a 404, a missing one a 400.
+
+**C2 — Send a model, picked from the server's list** (was C1).
+
+- Minimal `core/inference/capabilities.py`: the `llamacpp`, `lmstudio` and `ollama` server types, and `model_required`.
+- Minimal `core/inference/connections.py`: the built-ins only, plus the `qube.inference.*` settings keys (CD7).
+- `discovery.list_models()`: `GET /v1/models` (with `data: null` → empty), falling back to Ollama's `/api/tags`.
+- A **Model** selector in the Engine & routing card, filled when a provider is chosen and on refresh. When a model is chosen for the user: CD37.
+- Every request carries `model` when one is set. For Ollama with no model chosen, Qube asks the user to pick one instead of sending.
+- Help: correct the FAQ's "another PC" bullet (CV13) and describe the Model selector.
+- **Acceptance:**
+  - With Ollama running and a model pulled, a chat turn streams a reply, and memory extraction and deep research reach Ollama.
+  - LM Studio with no model chosen behaves as today.
+  - Unit tests assert that every call site's payload includes `model`.
+  - The CV3 `xfail` marker is removed.
+
+**Brief (2026-12-25): C2a — connections, and a `model` in every request.** Size M.
+- **Change and why:** fixes CV3 and CV35; implements CD7, CD37 and CD38. The worker gets its URL, model and server type from the active connection. The KV hint moves off the UI thread and isn't sent to Ollama. A turn no longer waits for the hint.
+- **Touches:**
+  - new `core/inference/{__init__,connections,capabilities,discovery}.py`;
+  - `workers/llm_worker.py`: the four requests (776, 2629, 2795, 5923), `api_url` (592), `set_provider` (6650), and the hint (757–825);
+  - `core/app_settings.py`, `assets/config/settings.schema.json`, `core/settings_section_reset.py`.
+- **Leaves alone:** the saved provider (C3), the UI (C2b).
+- **Depends on / unblocks:** C1a / C3, C2b, C2c, C6.
+- **Assumptions to check first:** LM Studio accepts a request with no `model` when one is loaded, as today (confirmed, C1b). With none loaded and no `model`, it may load one by itself or refuse; not tried in C1b, because it could have picked a model of 17 GB. The settings schema has no list type yet, so `qube.inference.connections` needs one, or an object keyed by id.
+- **Risks:**
+  - LM Studio's users: with no model chosen, the body must be identical to today's. A test compares them.
+  - `localhost` becomes `127.0.0.1`. A server that listens only on `::1` would stop being found; say so in the changelog.
+  - Dropping the wait for the hint could let the hint and the turn overlap on LM Studio. The hint is skipped once a turn has started.
+- **Tests:** `tests/test_inference_connections.py`, `tests/test_inference_discovery.py` (`data: null`, embedding models, `/api/tags`); each request's body with and without a model; Ollama with no model sends nothing and says why. The CV3 and CV35 markers go.
+- **Acceptance:** every request carries the chosen model; without one, LM Studio's bodies are byte-identical; opening a chat returns in under 50 ms on a server that takes 4 s.
+- **As built (2026-12-25):** `core/inference/` with `connections.py`, `capabilities.py` and `discovery.py`, no Qt; the two settings keys, their reset (CD38); the worker's four requests go to `worker.connection` and carry its model. `api_url` and `_is_local_llm_service` are gone.
+  - **LM Studio's users:** the raw bytes and headers of six kinds of request (three chat turns in two chats, `generate()`, the helper stream, the hint) are identical to the version before, compared with both versions side by side. Only the address differs: `127.0.0.1` for `localhost`.
+  - **Ollama:** its only chat model is chosen and saved (CD37). With none, or several, nothing is sent and the chat says what to do. `/api/show` tells which models are for chat; LM Studio's `/api/v0/models` does the same for C2b; names decide only where neither answers.
+  - **The hint** goes out from a thread of its own, for a chat that is opened and for a turn in another chat. It is never sent to Ollama.
+  - **CV41:** a reply by another model than the chosen one is logged. Showing it stays with C12.
+  - Departures: `qube.inference.connections` is an object keyed by id, not a list (§5.2), so an entry can't be there twice and the schema needs no new type. The settings store turned every object's values into numbers and dropped the rest, so the key has a case of its own there. The hint of a turn in another chat is still sent, only without waiting, instead of being skipped: it leaves before the turn's request, as today. `set_provider(port)` stays until C3 rewires the menu.
+  - Changed tests: the CV3 and CV35 markers are gone, and the CV3 test names a model, as a user of such a server now has one. The stand-in workers of `test_s62_synthesis_wait.py` and `test_s63_synthesis_reasoning.py` have a connection instead of `api_url`; what they check is the same.
+  - Left for C5a: `generate()` still fails without a log line (CV6), also when no model is chosen.
+
+**Brief (2026-12-25): C2b — the Model selector and its help.** Size S.
+- **Change and why:** the user picks the model from the server's list, or types a name when there is none (§5.14).
+- **Touches:** `ui/views/settings/sections/ai_models.py:97–112`, `ui/views/settings/handlers/voice.py:575–619`, `ai_models.py:150–160`, `persistence.py:345`; the FAQ and AI & Models help pages; the settings tour if its steps move.
+- **Depends on / unblocks:** C2a, C3 / C2c.
+- **Assumptions to check first:** the list is fetched off the UI thread; Settings can close while it loads.
+- **Risks:** a dead server must not slow Settings down. The two copies of the engine labels must stay the same.
+- **Tests:** the list, an empty list, a refused connection, LM Studio's `type` from `/api/v0/models` where it answers, one chat model beside an embedding model; a saved model that is no longer listed stays selected and is marked. The five help checks.
+- **Acceptance:** checked on screen in both themes with Ollama's empty list and with LM Studio's; the FAQ no longer mentions another PC.
+
+- **As built (2026-12-25):** `ui/views/settings/external_model_row.py`, a row under External Provider with the menu, **Refresh** and one line of notice. It asks the server from a thread of its own each time it comes into view, when the engine or the provider changes, and on Refresh. An answer for an earlier question is dropped, and so is one that arrives after the page is gone. With the built-in engine, nobody is asked and the row is off.
+  - **The menu:** "Loaded model" where the server doesn't require a name; the chat models; a saved model the server no longer lists, which stays chosen, with a notice; and "Type a name…", always. Embedding models are left out, and a typed name reaches one whose name misled Qube.
+  - **CD37** has one rule for the page and for a turn, `discovery.only_choice()`: opening the page with Ollama's only chat model chooses and saves it.
+  - **Notices:** the server didn't answer; it has no chat model; it needs to know which one; it doesn't list the saved one.
+  - Help: the FAQ has a section "which model answers" and no longer mentions another PC (CV13); the AI & Models page; `corpus_version` 1.0.48. The settings tour's step on the provider names the model too. The five help checks pass.
+  - Found on the way: CV43. A long model name gives way in a narrow window instead of widening the page.
+  - `tests/test_external_model_row.py`, 21 tests; 12 pieces were broken once to see that a test fails. Rendered offscreen in both themes at two widths, with made-up answers.
+  - On screen (2026-12-25, the owner, with a real Ollama holding two models): the ten steps for C2a, C3 and C2b passed.
+
+**Brief (2026-12-25): C2c — use the window the server reports.** Size S.
+- **Change and why:** CV37. `_active_context_window` and `active_context_window` (1262–1300) use the smaller of the Context limit and what the server reports for the loaded model.
+- **Touches:** `core/inference/discovery.py:loaded_window`, the two functions above, the FAQ's "context limit quirks".
+- **Leaves alone:** the Context limit setting itself, the clamp, overflow retries, calibration and truncation warnings (C10).
+- **Depends on / unblocks:** C2a / C10.
+- **Assumptions to check first:** Ollama's `/api/ps` gives `context_length` for the loaded model (confirmed live, C1b). LM Studio reports the loaded window as `loaded_context_length` in `/api/v0/models` (Q3, confirmed). Before the first message the model isn't loaded, so the window is unknown: that turn uses the setting, as today.
+- **Risks:** smaller budgets for users whose server really has a small window. That is the point, but earlier messages and documents get less room, so the changelog says so. A slow or missing answer must cost at most 0.5 s and fall back to the setting.
+- **Tests:** smaller, larger, absent, malformed and slow answers; an attached document on a 4,096 window goes in as passages with the existing notice.
+- **Acceptance:** with a reported 4,096, no prompt is estimated above it; with none reported, requests are identical to C2a's.
+
+- **As built (2026-12-25):** `discovery.loaded_window()` reads Ollama's `/api/ps` and LM Studio's `/api/v0/models`. `LLMWorker.refresh_server_window()` asks once at the start of a turn, and before a Deep Research synthesis, so that all budgets of a turn agree. The answer belongs to one server and model. The two window functions share `_configured_window()`; the Settings page's note reads the last answer and never asks.
+  - LM Studio without a chosen model, or with one it doesn't list, answers with a loaded model (CV41): with several loaded, the smallest window counts. A loaded embedding model's window doesn't.
+  - **Measured** on the fake server, Context limit 32,000 (prompt tokens, estimated):
+
+    | Reported window | 150-passage document | Long chat |
+    |---|---|---|
+    | none | 21,799 | 7,332 |
+    | 16,384 | 11,574 | 7,332 |
+    | 8,192 | 4,994 | 4,877 |
+    | 4,096 | 2,194 | 1,838 |
+
+    Each is what the same number as the Context limit gives. With nothing reported, or more than the setting, the requests are C2a's.
+  - `max_tokens` still comes from the setting: 4,096 for a window of 4,096. That is C10's clamp (CD21).
+  - Help: the FAQ's "context limit quirks" and the generation parameters page; `corpus_version` 1.0.49.
+  - `tests/test_external_window.py`; 12 pieces were broken once to see that a test fails. Changed test: `test_ollama_s_only_model_is_chosen` counts the requests for the model list, no longer all page requests, as a turn now makes one more.
+- **Not covered:** the first message, before Ollama has loaded the model (CV44): C2d.
+
+**C2d — Load Ollama's model first** (added 2026-12-25; CV44, CD39). Size S.
+- **Measured first,** with Ollama 0.20.2 and qwen3:0.6b on the processor, four rounds: the first token came after 0.75 s without and 0.82 s with the load in front (medians). The chat request keeps the window of 4,096. Asking for a model that is loaded already takes under 0.1 s. Ollama drops a load whose request goes away.
+- **As built (2026-12-25):** when `/api/ps` doesn't list the chosen model, `refresh_server_window()` calls `discovery.load_model()` from a thread of its own, then reads the window. Ollama's only chat model is chosen before that, so it counts for the first message too.
+  - **Stop** ends the wait within a tenth of a second, and a turn stopped before its request sends nothing. Stop during a request stays with C4a. Deep Research has its own cancel.
+  - A load that fails, or a server that doesn't answer, leaves the turn as in C2c; the request itself then shows the error.
+  - The question is saved before the load starts, so closing Qube meanwhile doesn't lose it.
+  - Without a chosen model, a turn now asks for the model list at its start and again at the request.
+- **Live** (made-up document of 150 passages as the first message, window 4,096): before, a prompt of 19,488 tokens, which Ollama's log shows cut to 4,096; now 2,569, uncut, and a reply after 21.5 s on the processor.
+- `tests/test_external_window.py`, 43 tests with C2c's; ten pieces were broken once to see that a test fails. Help `corpus_version` 1.0.50.
+
+**C3 — Save and apply the provider choice** (was C2).
+
+- `activeConnectionId` is saved when the user selects a provider. It is applied when the worker starts (`LLMWorker.__init__`) and whenever the setting changes (the settings-changed path in `main.py`).
+- With no saved choice, CD36's rule applies (§5.2), and the choice is applied, not just displayed.
+- **Acceptance:** choose Ollama and restart, and requests go to 11434 (tested with a fake server on a random port). The label and the target never disagree.
+
+**Brief (2026-12-25): C3 — save and apply the provider.** Size S.
+- **Change and why:** fixes CV2, with CD36's rule (§5.2).
+- **Touches:** `workers/llm_worker.py:592, 6650, 6921`; `voice.py:598–613`; `persistence.py:345–360`; `main.py:1421` and `_on_external_settings_reloaded` (1433).
+- **Leaves alone:** the engine switch itself, and unloading the native model.
+- **Depends on / unblocks:** C2a / C2b.
+- **Assumptions to check first:** every path that changes the engine emits `engine_mode_changed`.
+- **Risks:** the label is filled only when Settings opens, so it must read the saved choice and never the ports. A change during a reply applies to the next turn.
+- **Tests:** choose, restart, and the request goes to the saved server; an existing external user with only Ollama running stays on LM Studio; a first switch to External saves what it found; an edit of `settings.json` and a page reset are applied.
+- **Acceptance:** label and target agree in every one of those cases. The CV2 test is new, since C1's list had none.
+- **As built (2026-12-25):** `set_active_connection(id)` saves the choice and uses it from the next request on; the worker starts with the saved one; `reload_connection()` follows an edit of `settings.json` or a reset of the page. The label shows the saved connection, never the ports.
+  - The first switch from the built-in engine to External looks at 1234, then 11434, saves what answers (LM Studio when neither does) and never looks again (CD36). It's the worker that notices the switch, so it also holds for an edit of `settings.json`. Who already used External stays on LM Studio.
+  - `tests/test_inference_provider_choice.py` clicks through the real settings page and `main.py`'s own handlers. Each of the seven pieces was broken once to see that a test fails.
+  - Changed test: `test_the_external_engine_gets_the_same_block` (user instructions) switches to External, which now looks at the ports, so its result hung on whether an Ollama ran on the computer. It no longer looks at real ports; what it checks is the same.
+  - Small differences: the menu now lists LM Studio before Ollama. The status line names the server as well as the port.
+  - On screen: passed together with C2b.
+
+**C4 — One tolerant stream parser, with the reasoning split** (was C3, plus CD18 Phase 0).
+
+- `core/inference/sse.py` (§5.6), with inline-tag splitting through `ReasoningChannelSplitter`.
+- Used by the main stream (`:5420–5470`, changed in place until C7) and by `_stream_helper_over_http`.
+- In the main stream:
+  - `Reasoning` events drive `reasoning_streamed` and `reasoning_finished`;
+  - reasoning is never added to the answer, the TTS queue or the saved reply;
+  - the wall cap is extended once reasoning is seen;
+  - model-name filters are chosen from the connection's model (§5.7).
+- Check that the conversations view shows the reasoning block while the Think button is hidden. Fix it if it doesn't.
+- **Acceptance:**
+  - Fixture streams each produce the right text, reasoning or error: `data:` without a space, an empty-`choices` first chunk, a usage-only last chunk, `null` content, inline `<think>`, `reasoning_content`, and a mid-stream `error`.
+  - Inline reasoning never reaches the answer, TTS or the database.
+  - The existing S62/S63 helper tests pass.
+  - The CV5 and CV18 `xfail` markers are removed.
+
+**Brief (2026-12-25): C4a — one parser, and a Stop that works.** Size M.
+- **Change and why:** fixes CV5, CV31 and CV34; implements CD33. Checking `cancel` on each chunk can't work while the server is silent. Shutting the socket down would, but only once a response exists, and it reaches into `requests`' internals.
+- **Touches:** new `core/inference/sse.py` and `core/inference/stream_reader.py`; the main loop (5923–6000), `_stream_helper_over_http` (2769) and `cancel_generation` (6909).
+- **Leaves alone:** filters, guards, TTS sentence breaks and the wall limit keep today's behaviour. The helper keeps its progress phases and its 300 s and 900 s waits.
+- **Depends on / unblocks:** C1a, C1b / C4b, C5a.
+- **Assumptions to check first:** what the chat view does with a reply that finishes after Stop: `on_llm_response_finished` starts a new bubble when the old one was let go. Compare with the built-in engine, and match it.
+- **Risks:**
+  - the reader outlives a stopped turn until its read ends. It holds no lock and can't send events to the next turn.
+  - closing Qube must not wait for it, so it is a daemon thread.
+  - speed: the queue must not delay tokens. Time to first token and throughput are compared before and after on the fake server.
+- **Tests:** every §5.6 variant; bytes decoded as UTF-8 whatever the headers say, and lines split only at `\n`; Stop while text flows, in a gap, and before the headers; a second message right after Stop. The S62 and S63 tests that patch `requests.post` stay as they are. The CV5, CV31 and CV34 markers go.
+- **Acceptance:** in all three cases Stop ends the turn within 0.5 s, keeps the text, and shows no error; "Café" arrives as "Café" in deep research.
+
+- **As built (2026-12-25):** `core/inference/sse.py`, a parser that gives `Content`, `Reasoning`, `Finish`, `Usage`, `AnsweredBy` (the model's name, for CV41) and `StreamError`; and `core/inference/stream_reader.py`, which reads on a daemon thread and hands the events over in a queue that is polled every 0.1 s. The main stream uses both. The helper has a thread of its own already, and uses the parser.
+  - **Stop** ends the turn within 0.5 s while text flows, in a silence, and before the first token. The text so far is saved, as on the built-in engine, and no error is shown.
+  - **The chat view,** checked with the real one: a reply that ends after Stop adds no second bubble. It is the path the built-in engine takes.
+  - **What an abandoned reader does:** while text flows, it closes its connection with the next piece, so the server can stop writing. In a silence it waits for the server or its timeout, as before; the next message is answered meanwhile, on a server that answers more than one request at a time.
+  - **Speed** on the fake server, old and new: first token 1.4 and 2.0 ms; 4,400 and 4,270 tokens a second; no difference at a token every 10 ms.
+  - Departures: lines are split by `requests` as bytes, so also at a lone `\r`, which JSON never holds bare. A chunk that carries nothing becomes an empty `Content`, as the helper counts it as a sign of life. An error in the middle of a Deep Research stream now fails the job; before, half a report passed for a whole one.
+  - Left as they were: an error in a chat's stream still loses the text and shows the generic message (CV10, C5a), and reasoning in a field is dropped (C4b).
+  - `tests/test_inference_sse.py`, 39 tests, with the recordings of C1b among them. Sixteen pieces were broken once; two of them needed a test more. The CV5, CV31 and CV34 markers are gone.
+  - On screen (2026-12-25, the owner, with a real Ollama): the six steps for C2c, C2d and C4a passed.
+
+**Brief (2026-12-25): C4b — reasoning apart from the answer.** Size M.
+- **Change and why:** fixes CV18, CV33 and the first half of CV11 (CD18, Phase 0).
+- **Touches:** `sse.py` (inline tags through `ReasoningChannelSplitter`); the main loop; model-name filters (`is_gemma_model_identity`, and the Harmony leftovers for gpt-oss names: `is_reasoning_family_harmony_leak_strip_candidate` covers Qwen3 and Nemotron only, so §5.7's use of it for gpt-oss needs `is_harmony_model_name` in `core/harmony_protocol.py`).
+- **The lone closing tag:** when one arrives on its own line in text that never opened a block, what came before it becomes reasoning. The answer in the chat is replaced through `stream_replaced`, and speech through `tts_turn_superseded`. Sentences already spoken can't be taken back.
+- **Depends on / unblocks:** C4a, and C2a for the model's name / C11, C17.
+- **Assumptions to check first:** the chat view shows the reasoning block while Think is hidden (from the code it doesn't depend on the button); how the captures of C1b mark reasoning.
+- **Risks:** an answer *about* `<think>` tags must not be cut: tags inside a line stay text, as today. Reasoning isn't in history, as on the built-in engine.
+- **Tests:** a field, inline tags, tags split across chunks, a lone closing tag, a tag quoted in an answer, reasoning and no answer. For each: shown, spoken, saved, and what memory extraction gets. The CV18 and CV33 markers go.
+- **Acceptance:** no reasoning in the saved reply in any of them, and none spoken except before a lone closing tag; the block closes when the answer starts, or at Stop.
+
+- **As built (2026-12-25):** `core/inference/reasoning.py`. `separate()` sits between the parser and whoever reads the events. It turns tagged text into `Reasoning`, and gives `WasReasoning` when a closing tag without an opening one shows that all the text so far was reasoning. The chat and Deep Research both use it.
+  - **In the chat,** reasoning goes to the block the built-in engine uses, which doesn't need the Think button. It is saved with the reply, apart from it. It isn't spoken, isn't in the next turn's history, and isn't in the text memory extraction reads. The block closes when the answer starts, at the end, at Stop and on an error.
+  - **A lone closing tag** counts when it begins or ends its line, no opening tag came before it, and it isn't in a code block. The reasoning then moves to the block, speech that waits is dropped, and the answer takes the text's place with its first words. If the chat isn't the open one at that moment, it is put right when the reply ends.
+  - **The turn's time limit** grows by 5 minutes once a model reasons, as on the built-in engine. There is no limit on the reasoning itself (CD18).
+  - **Speed** on the fake server is that of C4a.
+  - **Departures:** no filter by the model's name (CV45, CD40). Deep Research was not in the brief; its reports carried inline reasoning too.
+  - **Not in this stage:** `generate()` doesn't use a stream, and still returns inline reasoning; C5a takes it in. Reasoning without an answer shows the block and nothing else until C5a.
+  - `tests/test_inference_reasoning.py`, 94 tests, some with the real chat view. Twenty-two pieces were broken once; six of them needed a test more, and one line proved needless and went. The CV18 and CV33 markers are gone.
+  - On screen (2026-12-25, the owner, qwen3:0.6b on a real Ollama): the five steps passed.
+
+**C5 — Real errors, and history hygiene** (was C4, plus CD19).
+
+- `core/inference/errors.py` with the §5.8 classification, structured fields first. It includes `Stall` (CV24), `ContentFiltered` (CV25), `EmptyAnswer` and `Stopped`.
+- `generate()` checks the HTTP status, never returns `None`, and logs why it returns `""` (CV6, CV19).
+- The main stream keeps partial text on failure and on Stop.
+- A `connection_error` turn notice replaces "Sorry, my brain encountered an error." for external turns (`main.py:838` and the conversations view).
+- `core/inference/request_builder.py` with `normalize_roles` (§5.5), applied to every external request.
+- **Acceptance:**
+  - Fake-server cases each show their own message: refused, 401, 400 "model is required", 404, 429, 500, connect timeout, stall, content filter, empty answer.
+  - Partial text survives a mid-stream failure and a Stop (Q15).
+  - **In strict-alternation mode, a failed turn followed by a new question succeeds.**
+  - The CV6, CV17 and CV24 `xfail` markers are removed.
+
+**Brief (2026-12-25): C5a — errors that say what happened.** Size M.
+- **Change and why:** fixes CV6, CV10, CV24, CV25, CV32 and CV36, and logs CV19; implements CD34. A notification alone can be suppressed, so the message goes in the chat.
+- **Touches:** new `core/inference/errors.py`; the main stream's error handling (6044–6058); `generate()` (2584), which also leaves out inline reasoning (`separate()`, C4b); `main.py:840`; `ui/views/conversations_view.py` (a line under the reply, in the theme's colours); `docs/` and the FAQ.
+- **`ContextOverflow` in Phase 0:** there is no retry until C10, so its message is shown at once and names what the user can do: a longer context on the server, a lower Context limit, or a new chat.
+- **Leaves alone:** the built-in engine's error texts, and retries (CD10, C7).
+- **Depends on / unblocks:** C4a / C7, C12.
+- **Assumptions to check first:** what reads the old error texts: `is_assistant_failure_message` (`core/memory_filters.py:45`) skips memory extraction through them, so the turn must now mark itself. Chat titles need a saved reply, so a partial one could become a title; check that this is acceptable or skip it.
+- **Risks:** a server that never sends a finish reason or `[DONE]` would show "may be incomplete" on every reply. The captures show whether LM Studio or Ollama does.
+- **Tests:** each kind in the acceptance list above, plus overflow and an unfinished stream; partial text is saved, and nothing is saved when there is none; the message shows with notifications off; `generate()` returns `""`, never `None`, and logs the kind. The CV6, CV19 and CV24 markers go.
+- **Acceptance:** each case shows its own message in the chat; no key or full URL reaches the log.
+
+- **As built (2026-12-25):** `core/inference/errors.py` names each failure and words it. The worker ends every external turn in one place: it keeps what arrived, saves it, marks the turn so that memory extraction skips it, and sends one `connection_error` notice.
+  - **In the chat,** the explanation is a line of its own (`TurnErrorLabel`), under the reply or in its place, with notifications on or off. It isn't saved. It comes back after a visit to another chat, until the chat goes on or Qube closes.
+  - **Notifications:** with the window hidden, "The reply failed" and the reason replace "Reply ready".
+  - **`generate()`** checks the status, never returns `None`, leaves out inline reasoning, and logs why it returns nothing. Deep Research logs the same kinds.
+  - **No key and no address in the log:** the text of a 401 or 403 is never used, and addresses are cut from what a server says.
+  - **The end of a stream:** `[DONE]` without a finish reason gives `Finish("")`. Every recording has both, so "may be incomplete" doesn't appear on whole replies.
+  - **A reply that Qube cut itself,** at its time limit of 15 minutes, now says that it may be incomplete. One that it stopped for looping, or that the user stopped, says nothing, as before.
+  - **Departures:** a 404 means `ModelMissing` only when the server's words say so; otherwise another program on the port would be blamed on the model. A 400 of no known kind is `Refused` and shows what the server said; `UnsupportedParam` comes with its retry (C10). `Timeout` names no seconds, as listing models and the reply wait for different times. `TlsUntrusted` and `PolicyBlocked` wait for the stages that make them possible. The missing choice of a model (C2a) uses the same line now.
+  - **Titles** need nothing: a chat is titled from a saved question and its reply. A failed reply gives no title, and half a reply still comes with its question.
+  - `tests/test_inference_errors.py`, 49 tests. Thirty-six pieces were broken once: three of them needed a stricter test, one line proved needless and went, and two change nothing, as something later covers them. The CV6, CV10, CV19, CV24 and CV32 markers are gone.
+  - On screen (2026-12-25, the owner): the five steps passed.
+
+**Brief (2026-12-25): C5b — history hygiene.** Size S.
+- **Change and why:** fixes CV17 (CD19).
+- **Touches:** new `core/inference/request_builder.py:normalize_roles`; called on `messages` just before the external payload is built (after 5876), and in `generate()` and the helper.
+- **Leaves alone:** `core/prompt_renderers.py`, `_bound_session_history` and the saved chat. The built-in engine never sees it.
+- **Depends on / unblocks:** C1a / C10.
+- **Assumptions to check first:** the token budget can leave a reply as the oldest message (`fit_history_to_token_budget`); if so, that is a second way to break alternation, and the same function mends it.
+- **Risks:**
+  - the last user message is never dropped, even if it is empty;
+  - two merged questions can get two answers. That is CD19's agreed trade-off;
+  - with the flattened layout there is no system message, and the first message is still the user's.
+- **Tests:** one, two and three failed turns; a leading reply; empty messages; each layout with custom instructions, a skill, sources and an attached document, checking that the current question stays last; line breaks kept; an already valid history returned unchanged. The CV17 marker goes.
+- **Acceptance:** in strict mode the question after a failed turn succeeds, in new and existing chats; for chats without failures, requests are identical to before.
+
+- **As built (2026-12-25):** `core/inference/request_builder.py` has `normalize_roles`. It runs on the finished message list of a chat turn, and on those of `generate()` and Deep Research. The built-in engine's path branches off before it.
+  - **Both assumptions hold.** Every layout puts the current question, with all that Qube places around it, in the last message. The token budget already drops a leading reply; the function would mend it too.
+  - **A chat without failures** sends the same messages as before, in every layout and with each kind of extra content.
+  - **Departure:** a question sent again after a failure is asked once, not twice.
+  - The saved chat is untouched, so chats with old failures work again too.
+  - `tests/test_inference_request_builder.py`, 40 tests. It tries every chat of up to six messages, and one to three failed turns on a strict server. Thirteen pieces were broken once, and each break was caught. The CV17 marker is gone, and with it the last one.
+
+**C6 — Prompt layout from the external model** (was C5).
+
+- `_resolve_turn_prompt_layout()` and `_truth_diff_context()` branch on the engine mode (§5.11).
+- **Acceptance:** with a Gemma GGUF selected for the internal engine and External active on a Llama model, the turn logs `layout=system_ok`, with a source based on the model id.
+
+**Brief (2026-12-25): C6 — the external model decides its own layout.** Size S.
+- **Change and why:** fixes CV7 and CV38 (§5.11).
+- **Touches:** `_resolve_turn_prompt_layout` (729), `_truth_diff_context` (2068), and `instructions_stay_in_system` (5766), which on an external server follows the model's name through `is_harmony_model_name` (`core/harmony_protocol.py:67`).
+- **Leaves alone:** the layout rules in `core/prompt_layout.py`, and the rest of `_harmony_model_active`, which drives output parsing for the built-in engine.
+- **Depends on / unblocks:** C2a / C20.
+- **Assumptions to check first:** the names servers use. `mistral:7b-instruct` gets the flattened layout but `mistral:7b`, the same model on Ollama, gets the standard one. Both work, since the server applies its own template; record it, and don't add rules without measuring.
+- **Risks:** with no model chosen on LM Studio the name is empty, and the layout must then be the standard one, not the internal model's. For a user whose internal pick was a Mistral 7B, external prompts change; that is the fix. The internal layout override no longer applies to external turns.
+- **Tests:** a Gemma or Mistral file picked for the internal engine with an external Llama; an empty name; gpt-oss names from LM Studio and Ollama with custom instructions. The trace shows the connection's label and model, not its URL.
+- **Acceptance:** the turn logs `layout=system_ok` with a source based on the external model, and external gpt-oss keeps the instructions in the system message.
+
+- **As built (2026-12-25):** three places in `workers/llm_worker.py`. `_resolve_turn_prompt_layout` goes by the connection's model on an external server, `instructions_stay_in_system` by its name through `is_harmony_model_name`, and the trace names the connection's label and model, not its URL.
+  - The built-in engine's layout override no longer reaches an external turn. An empty name gives the standard layout.
+  - `mistral:7b-instruct` gets the flattened layout and `mistral:7b` the standard one, as the brief expected. No rule was added.
+  - `tests/test_external_prompt_layout.py`, 26 tests; 18 of them failed before the change.
+  - Found on the way: CV48, which led to CD41 and C6b.
+  - On screen (2026-12-25, the owner): the four steps for C5b and C6 passed.
+
+**C6b — LM Studio's loaded model decides the layout** (CV48, CD41). Size S.
+
+- **As built (2026-12-25):** `loaded_window` in `core/inference/discovery.py` is now `what_is_loaded`, which returns the window and the name of LM Studio's loaded chat model, from the same answer. `_external_model_name` in the worker takes the chosen model, else that name, for the layout, for the place of the user's instructions and for the trace.
+  - With two chat models loaded, none, or no answer, the layout is the standard one, as in C6. So the first message, sent while LM Studio still has to load a model, gets the standard layout too.
+  - The name is never sent with a request, and each turn still asks once.
+  - `tests/test_external_prompt_layout.py` has 38 tests now; four of the new ones failed before the change. Twelve pieces were broken once: eleven breaks were caught, and the twelfth showed a needless condition, which went.
+  - Not checked yet: with a real LM Studio and gpt-oss.
+
+**C6c — Helper jobs follow the external model's layout** (CV52), and the line for CV53. Size S.
+
+- **As built (2026-12-25):** `_helper_messages` in `workers/llm_worker.py` is used by both helper paths, `generate` and `_stream_helper_over_http`. For a model with the flattened layout, the system text leads the user's message, with an empty line between them. Every other model's request is unchanged.
+  - With LM Studio's "Loaded model", each helper job asks which model is loaded, half a second at most. It doesn't use the name a chat turn was told: deep research can come before any chat, and it leaves that name alone, as a turn may be running.
+  - `short_system` keeps the system message, as in chat.
+  - CV53: a reply that stops after thinking, with no text, now says that the answer may be in the thinking above. A reply that thought up to its limit keeps its own words.
+  - Help 1.0.54, CHANGELOG. 16 new tests in `tests/test_external_prompt_layout.py`; six failed before the change, and so did the one for the line. Four pieces were broken once, and all four breaks were caught.
+  - Suite: 25,428 tests, only the two known `test_type_to_search` failures. Prompt check: 128 cases, 0 changed.
+  - **Live, LM Studio with Mistral 7B:** six of six memory jobs and deep research work with the model named; two of two and deep research with "Loaded model", with no chat turn before.
+  - **Limit:** a model that refuses system messages but whose name doesn't tell still fails, in chat and in helper jobs (CV52, C10).
+
+**Phase 0 docs:**
+- the help FAQ: CV13, the Model selector, provider persistence, and how reasoning models show their thinking;
+- the CHANGELOG.
+- **As built (2026-12-25):** each stage wrote its own help, so what was left was a section on models that think first, remembering the server, and the Think button on an external server (help 1.0.53, two search questions). The CHANGELOG has Phase 0's changes under Unreleased.
+
+**Phase 0 gate (§7.8).** In three steps, each with the owner's OK:
+1. Ollama with qwen3 0.6B (thinks first) and qwen2.5 0.5B: **passed 2026-12-25.**
+2. Ollama with Mistral 7B, the strict-template model: **passed 2026-12-25.**
+3. LM Studio with Mistral 7B and a thinking model (Nemotron 3 Nano 4B, in place of Phi-4 mini reasoning), without the graphics chip: **passed 2026-12-25,** after C6c.
+
+**Step 1, as run (Ollama 0.20.2, processor only).** A relay between Qube's real worker and Ollama broke the chosen replies and recorded what the server sent.
+- **A chat of 52 messages per model,** with a fault at every tenth: 429, a connection cut mid-reply, a server that is down, an error inside the stream, and a silence (with an 8 s limit in place of 180 s). All ten gave the expected error kind and message, and the next message always worked.
+- **Reasoning:** no tags in what was shown, spoken, saved or sent back as history. On every reply without a fault, the answer and the reasoning matched what the server had sent (source numbers aside, which Qube removes when there are no sources).
+- **Roles** alternated in every request.
+- **Scenarios:** an attached file, a Library question, Stop (before the first word, while thinking, mid-answer), a restart mid-reply, a 500, a model that is gone, memory extraction and deep research (made-up sources, no web search) all passed.
+- **Not a failure of Phase 0, but seen:**
+  - deep research's planning call (180 tokens) went entirely on qwen3's thinking, so the simple plan was used (CV19, C11);
+  - a pasted text far over the window is cut without a word (CV22, CV49).
+- **The first piece came after** 0.94 s (p50) and 1.89 s (p95) on qwen2.5, 0.90 s and 1.55 s on qwen3, 47 messages each.
+- **Limits:** the restarts were simulated by the relay. qwen2.5's memory extraction replies weren't JSON, so nothing could be stored from them.
+
+**Step 2, as run (Ollama 0.20.2, Mistral 7B Instruct v0.3 Q4_K_M, processor only).** The same script, with a silence limit of 60 s for the injected stall, as this model needs up to 30 s for its first word.
+- **The 52-message chat:** all five faults gave the expected kind and message, the next message always worked, and roles alternated in every request.
+- **Scenarios:** all passed. All six memory extractions returned valid JSON, one fact each. Deep research planned three sub-questions with the model.
+- **Stop before the first word** is immediate in Qube; Ollama itself reads the prompt to its end (CV50).
+- **The first piece came after** 17.9 s (p50) and 28.8 s (p95), 47 messages. The wait grows with the prompt, about 3,000 characters in 18 s, so most of the prompt seems to be read anew each time: a case for C20.
+- **Limit:** the format Ollama gives the imported file doesn't reject roles out of order, so the relay's check stands in for it. LM Studio may enforce the model's own template (step 3).
+
+**Step 3, so far (LM Studio, Phi-4 mini reasoning Q4_K_M, window 4,096, processor only): not finished, not passed.**
+- **Scenarios:** no fault of Qube's found. An overflow is an error on LM Studio, and Qube names it. Two of six memory extractions came back empty, as Phi spent all 1,000 tokens on thinking (CV19).
+- **Stop before the first word:** LM Studio was idle about 4 s after the client left (compare CV50).
+- **The chat stopped at message 31 of 52,** as the computer ran short of memory: another large job ran beside it, and LM Studio's prompt cache had grown.
+  - 429 and a server that is down gave the right messages. The dropped connection wasn't tested: Phi gave no answer to break.
+  - Six messages had no answer; four of them spent the whole limit on thinking. Qube said so each time (CV51), and the chat went on.
+  - From message 18 Phi often wrote nonsense, once with a broken `<think s-` in the reply. **Cause not known.** Overflowing the window doesn't explain it: after 148 and after 1,623 tokens too many, sent without Qube, the next replies were good. The settings were the same on good and bad messages.
+- **Nemotron's chat, below, had no such nonsense** over the same 52 questions, which points to Phi.
+
+**Step 3, Mistral 7B Instruct v0.3 Q4_K_M, whose own template LM Studio enforces.**
+- **The 52-message chat passed:** five faults, five right messages, no message refused, also right after a fault. First piece after 10.7 s (p50) and 14.8 s (p95).
+- **Scenarios: the helper jobs fail** (CV52). The others passed.
+
+**Step 3, Nemotron 3 Nano 4B Q4_K_M, thinking,** in Phi's place for the chat (agreed 2026-12-25).
+- **The 52-message chat:** no reasoning in a reply, and the next message always went through. Four of the five faults gave the right message. The dropped connection didn't fire, as that message had no answer to break; it did pass in the scenarios, while thinking.
+- **Five messages, and one in the scenarios, had their answer in the reasoning** (CV53).
+- **Scenarios:** the rest passed; five of six memory extractions gave facts, and the sixth rightly none. First piece after 7.8 s (p50) and 9.6 s (p95).
+
+**Step 3, repeated after C6c (2026-12-25).**
+- **Mistral's helper jobs** work (C6c above).
+- **Nemotron, connection cut in the middle of the answer, after its thinking:** two of two gave the right message, kept the part that had arrived, and answered the next question. These were short chats, not the long one.
+- The script now keeps whole requests, and `replay.py` sends one again without Qube.
+
+### Phase 1 — Any endpoint, reliably (C7–C14)
+
+**C7 — Inference client and stream consumer** (was C6, plus CD16 and CD22).
+
+- `client.py` and `transport.py` on `httpx` (§5.4):
+  - one client per connection, shared across threads (CD9);
+  - retries (CD10);
+  - `include_usage` with a fallback.
+- TLS stays `bundled` until C15.
+- `stream_consumer.py` (§5.7). It replaces the inline main-stream loop. The repetition and degeneration guards, the TTS sentence queue, the TTFT/TPS metrics and the truncation notice move into it unchanged.
+- Migrate every call site in the §5.4 table, including the developer tools, then delete `api_url` and `set_provider`.
+- Move the tests that patch `workers.llm_worker.requests.post` (`tests/test_s62_synthesis_wait.py:416`, `:425`; `tests/test_s63_synthesis_reasoning.py:411`, `:432`) to the client or the fake server.
+- **Acceptance:**
+  - No `requests.post` is left in `workers/llm_worker.py`.
+  - The consumer's unit tests run over the whole recorded-stream corpus.
+  - LM Studio and Ollama behave as before in manual checks.
+  - The full suite matches the `main` baseline.
+
+**C8 — Connection profiles** (was C7).
+
+- The full `InferenceConnection` (§5.2), with `sampling_mode` and `learned.models`.
+- `ConnectionStore`, and adding, editing and removing connections.
+- `AuthSpec` types none, bearer and custom header. Keys are stored through C9.
+- **Acceptance:**
+  - A connection to the fake server with a bearer key streams a turn.
+  - No key appears in `settings.json`.
+  - Capabilities stored for one model don't apply to another on the same connection.
+
+**C9 — Secrets** (was C10).
+
+- `secrets.py` (CD4, CD6) and the `keyring` dependency (CD16).
+- The fallback file is kept out of `core/state_backup`.
+- Keys are redacted in logs and traces.
+- **Acceptance:**
+  - Keys round-trip through a fake keyring backend.
+  - The fallback file has mode 0600.
+  - A backup taken with a stored key contains no key.
+  - A grep of the logs after a session with a key finds no key.
+
+**C10 — Capabilities, sampling and context** (was C9, plus CD20, CD21 and CD23, and the usage part of the old C15).
+
+- **Server types and detection.** All the §5.3 server types; detection from `/v1/models` first.
+- **Capabilities.** `ModelCapabilities` per (connection, model). Test connection steps 7–8 fill them.
+- **Request building.**
+  - Sampling policy (§5.5), with no `repetition_penalty` mapping.
+  - Token parameter.
+  - Context clamp.
+- **Context.**
+  - Context discovery, and `_active_context_window()` as in §5.9.
+  - The overflow retry, silent-truncation detection and `chars_per_token` calibration.
+- **Fallbacks.** Fallback self-heal (CD11).
+- **Local-only extras.** `cache_prompt` and the KV hint decided by server type and locality (CV12).
+- **Acceptance:**
+  - Contract tests on the fake server:
+    - under `model_defaults`, chat sends no sampling fields and helpers send only the task temperature;
+    - under `qube_settings`, the accepted parameters are sent;
+    - `repetition_penalty` is never sent;
+    - a 400 with `param: top_k` self-heals once and is remembered per model;
+    - a 400 for an unsupported temperature value self-heals;
+    - `max_tokens` is clamped to the discovered context;
+    - an overflow 400 naming 8,192 is learned, re-fitted and retried once, and the retry succeeds;
+    - an under-reported `usage` triggers the truncation notice once and stores the limit.
+  - History fitting uses the discovered context.
+
+**C11 — Reasoning models: helper jobs and budgets** (CD18 Phase 1).
+
+- The reasoning probe (Test connection step 9).
+- The helper-job switch, and the retry once on `EmptyAnswer` after reasoning.
+- The reasoning allowance for chat (§5.10).
+- `empty_after_reasoning` logging.
+- **Acceptance:**
+  - Against a fake reasoning model that uses its whole budget unless the switch is sent, deep research decomposition and memory extraction return non-empty results.
+  - A chat turn that runs out shows the `EmptyAnswer` notice, and the next turn works.
+  - The CV19 `xfail` marker is removed.
+
+**C12 — Settings UI, Test connection and the connection report** (was C8, plus R10).
+
+- The §5.14 card, editor, Test connection steps and connection report.
+- The toolbar selector, the status line, and polished error notices.
+- **Acceptance:**
+  - Against a scripted fake server, each Test connection step fails with its own hint.
+  - The report contains no secret (a test greps it for the key and token).
+  - The dialog works in light and dark themes.
+
+**C13 — Locality, consent, transparency, help** (was C11).
+
+- `locality.py`, the consent dialog, the "What leaves your device" row, the status texts, and the help and README updates (§9).
+- **Acceptance:**
+  - Unit tests classify loopback, 10/8, 172.16/12, 192.168/16, 100.64/10, fc00::/7, fe80::/10, a public address and an unresolvable host correctly.
+  - The consent dialog appears once per connection and URL, and again after the URL changes.
+  - No request carrying user data is sent before consent, and Test connection works before it.
+
+**C14 — Per-turn telemetry** (R11 of the review; can be built alongside C7).
+
+- The §5.15 `inference` block in the routing-debug record, the helper log line, and the rolling summary.
+- **Acceptance:**
+  - Each field is filled on fake-server turns: success, error, overflow retry, self-heal, reasoning, cached tokens.
+  - No message content appears in the block.
+
+**Phase 1 docs:**
+- `faq/connect-to-a-company-or-cloud-model.md`;
+- the rewritten external-server FAQ;
+- `features/settings/ai-models.md`;
+- the README wording;
+- the CHANGELOG.
+
+**Phase 1 gate (§7.8).**
+
+### Phase 2 — Company networks, Think, measured quality (C15–C20)
+
+**C15 — Company networks and lean installs** (was C12, plus CD28–CD30).
+
+- **TLS.** `truststore` (CD16) as the `system` CA mode, now the default for new remote connections. Also CA files and client certificates.
+- **Proxies.** The proxy modes. Loopback is never proxied (Q8).
+- **Plain HTTP.** CD8's HTTP rule, including `allow_http_hosts`.
+- **System certificates.** The app-wide setting (CD30).
+- **First-run models.** `bootstrap.model_source_dir`: first-run downloads copy from a folder or share when it is set (CD29).
+- **Lean installs.** Test and fix two setups: external mode with the sidecar off, and a first run without a main model (CD28). Measure what turning the sidecar off costs, using the §7.6 harness on retrieval-heavy items.
+- **Acceptance:**
+  - With `trustme` CAs, a server signed by a test CA fails as `TlsUntrusted` until its CA file is set.
+  - An mTLS server accepts the client certificate.
+  - Each proxy mode is checked with a local proxy fixture.
+  - First run with `model_source_dir` downloads nothing from the internet.
+  - External mode with the sidecar off completes the §7.5 scenarios.
+
+**C16 — More authentication** (was C13, plus CD24).
+
+- Custom header names.
+- Azure OpenAI: the key header, plus both the v1 and deployment paths (Q5).
+- The token command (§5.12).
+- Gateway attribution (`user` field, policy-controlled).
+- **Acceptance:**
+  - Contract tests on the fake server.
+  - A token command that prints JSON with an expiry is cached, and re-run once on a 401.
+  - A command that fails gives `AuthRejected` with its stderr, with the token masked.
+  - One manual check against a real Azure resource when one is available.
+
+**C17 — The Think toggle for external connections** (rest of the old C14).
+
+- As designed in §5.10, Phase 2.
+- **Acceptance:**
+  - Think appears only for connections whose model's switch works.
+  - On and off change the request, and are reflected in whether reasoning appears.
+  - Deep research synthesis honours Think on external.
+
+**C18 — Helper model** (was C16).
+
+- `helper_model` is used for memory extraction and deep research decomposition. Synthesis stays on the main model (CD31).
+- **Acceptance:** each task's requests carry the right model.
+
+**C19 — Experiment: large-context profile** (CD26).
+
+- As designed in §5.19; ship only on the decision rule.
+- **Acceptance:** results recorded in §13 with the data; the owner decides from them.
+
+**C20 — Experiment: cache-friendly layout** (CD26).
+
+- As designed in §5.19; Q14's measurement first.
+- **Acceptance:** results recorded in §13 with the data; the owner decides from them.
+
+### Phase 3 — Managed configuration and governance (C21–C23)
+
+**C21 — Managed configuration and provisioning (free)** (was C17, plus CD14).
+
+- `policy.py`: loading from every channel in §5.16, validation and merging.
+- Managed connections are read-only.
+- Also covers:
+  - `default_connection`, `locality_label` and pre-acknowledged consent;
+  - token commands;
+  - `attribution`;
+  - `network.use_system_certificates`;
+  - `bootstrap.model_source_dir`.
+- Invalid policies are handled as in §5.16, and a policy file the user can write is treated as unmanaged.
+- **Acceptance:**
+  - Fixture policies cover every key and every channel: registry through a `winreg` fake, managed prefs through a plist fixture.
+  - Qube never writes any policy source.
+
+**C22 — Enforcement (Team)** (was C18).
+
+- `lock_engine`, `allow_internal_engine`, `allow_user_connections`, `allow_http_hosts`, `require_tls` and `allowed_base_urls`, enforced in the client and in the UI, gated by `has_feature` (CD15).
+- **Acceptance:**
+  - With a Team licence fixture, a URL that isn't allowed is refused in the UI and in the client, even when injected into `settings.json`.
+  - Without the licence, the warning appears and nothing is enforced.
+
+**C23 — Egress record (Team) and the deployment guide** (was C19, reduced per CD25).
+
+- As designed in §5.17.
+- A deployment guide for device-management tools:
+  - policy examples for the JSON file, the registry and configuration profiles;
+  - how to inject keys through environment variables or a token command;
+  - the CD29 network levers;
+  - the egress record's scope.
+- **Acceptance:** one line per request for each task kind, and the file contains no content and no secrets.
+
+### Phase 4 — Enterprise (C24–C25)
+
+- **C24 — OIDC SSO** (§5.18). Build it only if the token command (C16) falls short for a customer, and only after a decision on supported identity providers and flows.
+- **C25 — Policy server** (§5.18). Needs a decision on hosting and signing first.
+
+---
+
+## 7. Test strategy
+
+### 7.1 Unit tests
+
+The parser, error classification, request building (history hygiene, sampling policy, token parameter, clamp), capability learning, self-heal, overflow parsing, truncation detection, calibration, locality, secrets (with a fake keyring backend), the token command (with a fake executable), policy validation and URL matching (every channel), and context resolution.
+
+### 7.2 Fake-server contract tests
+
+C1's fixture. Every §5.8 error kind, every §5.6 stream variant and every §5.5 request rule has a contract test. The strict-alternation, overflow, truncation and reasoning-budget modes cover the failure chains that unit tests can't (CV17, CV19, CV20, CV22).
+
+### 7.3 Recorded-stream corpus
+
+Real SSE captures (`tests/fixtures/inference_streams/`) of fixed synthetic prompts. The parser and the consumer must turn each one into the expected events. Add a capture whenever a new server or version enters the §7.5 matrix. This catches the quirks hand-written fixtures miss.
+
+### 7.4 Worker tests
+
+- `LLMWorker` in external mode against the fake server: chat turns, `generate()`, the helper stream, Stop, and consent gating.
+- No `QApplication` at module level, per the project's test rule.
+
+### 7.5 Live matrix
+
+Run manually, and nightly where an endpoint exists. It grows by phase:
+
+- **Servers:**
+  - Phase 0: LM Studio and Ollama on this computer. llama-server moved to Phase 1 (CD42).
+  - Phase 1: llama-server on this computer and on another LAN machine; vLLM or SGLang; a LiteLLM gateway (Docker or a rented GPU). The owner's LAN test machine covers the first two, and the gateway in front of them (§12.9).
+  - Phase 2: OpenAI or Azure OpenAI when keys are available; an HTTPS endpoint signed by a company-style CA; a proxy.
+- **Models on each server:**
+  - an ordinary instruct model;
+  - a reasoning model (Qwen3, an R1 distill or gpt-oss);
+  - a strict-template model (Mistral or Gemma).
+- **Scenarios:**
+  - plain chat;
+  - a Library question;
+  - an attached file;
+  - deep research;
+  - memory extraction;
+  - Stop mid-reply;
+  - server restart mid-turn;
+  - a forced 429;
+  - a context overflow.
+
+Each run records the server and its version, the model and the results in §13.
+
+### 7.6 Answer quality
+
+- **Method.** A fixed scenario set is replayed through `core/conversation_replay.py` (external backend). It is scored with:
+  - `tools/evaluate_citation_grounding.py` (grounded-claim rate, citation precision);
+  - labelled completeness;
+  - the empty and refusal rates.
+- **Content of the set.** Synthetic or public documents only, never real chats: short factual items, multi-source items, long-document items and follow-ups.
+- **Comparisons:**
+  - native 4–9B vs a remote 30B+ model;
+  - `qube_settings` vs `model_defaults` (CD20);
+  - vLLM `repetition_penalty` 1.1 vs none (CV21);
+  - C19's variants;
+  - C20's layout.
+
+### 7.7 Reliability metrics
+
+Read from telemetry (§5.15), per connection, with targets:
+
+| Metric | Target |
+|---|---|
+| Turn success rate, excluding injected faults and server downtime | ≥ 99.5% |
+| Turns whose answer contains reasoning tags | 0 |
+| Conversations left unusable after a failed turn | 0 |
+| Helper jobs with a non-empty result, on a model whose switch works | ≥ 99% |
+| Error-kind accuracy on the fake server | 100% |
+| TTFT p50 and p95 | Recorded per server; no target |
+| Cached-token share | Recorded; C20 decides |
+| Retries per 100 turns | Recorded |
+| Guard trips on large models | Recorded; investigate any |
+
+### 7.8 Regression and phase gates
+
+- **Regression.** The full suite after every stage, compared against a `main` worktree because of the known local failures (§12.9).
+- **Phase 0 gate:**
+  - every contract test and the corpus tests pass;
+  - LM Studio and Ollama pass the Phase 0 matrix;
+  - a 50-turn session per server, with a reasoning model and a strict-template model and a fault injected every tenth turn, ends with no leaked reasoning, no unusable conversation, and a specific notice for every fault.
+- **Phase 1 gate:**
+  - the Phase 1 matrix passes;
+  - the §7.7 targets are met on the fake server and on one real remote server;
+  - the connection report is reviewed for secrets.
+- **Phase 2 gate:**
+  - the TLS, proxy and auth fixtures pass;
+  - C19 and C20 have their decisions recorded.
+
+---
+
+## 8. Migration, compatibility and packaging
+
+- **Existing users.**
+  - `engine.mode = external` with no `qube.inference.*` keys makes `builtin:lmstudio` active, which is today's real target. That holds whatever answers (CD36).
+  - The built-ins use `qube_settings` sampling, so local users' requests change only by gaining `model`, history hygiene and the reasoning split.
+  - Internal-engine users see no change.
+- **Downgrade.** Older builds ignore the new keys and go back to `localhost:1234`.
+- **Dependencies (CD16).**
+  - `httpx` is already pinned. It is pure Python; check that PyInstaller collects `httpx`, `httpcore` and `h11` in each platform build.
+  - `keyring` (MIT) and `truststore` (MIT) are new.
+  - `keyring` uses Windows Credential Manager, the macOS Keychain, or the Secret Service over D-Bus on Linux. PyInstaller needs hidden imports for the keyring backends (`qube.spec`).
+  - Flatpak needs `--talk-name=org.freedesktop.secrets` (Q10). AppImage relies on the host's Secret Service, else the fallback file.
+  - Add them to `requirements.txt`, `pyproject.toml` and `uv.lock`, and check CI's security audit.
+- **Token command.** Runs installed CLIs (`az`, `gcloud`); Qube bundles none of them. A failing command is reported as `AuthRejected` with its stderr.
+- **Settings reset.** "Reset this page" on AI & Models also resets the active connection and the chosen models (CD38). From C8 on, `core/settings_section_reset.py` must not delete managed connections, or the keys of connections that remain.
+
+---
+
+## 9. Documentation and help
+
+- **Help sources** live under `assets/help/en/source/`. After changing them, run `scripts/compose_help_corpus.py` and `scripts/validate_help_manifest.py`.
+  - Rewrite `faq/internal-engine-vs-external-server.md`: connections, locality, context discovery, consent, reasoning models, sampling modes.
+  - Rewrite `features/settings/ai-models.md`.
+  - Add `faq/connect-to-a-company-or-cloud-model.md` (Phase 1), and `faq/managed-configuration.md` (Phase 3).
+- **The deployment guide** (C23): every §5.16 channel, keys through environment variables or a token command, the CD29 network levers, lean installs (CD28), and the egress record's scope (CD25).
+- **`README.md`**, lines 52, 167 and 253: "LM Studio or Ollama" becomes "any OpenAI-compatible server".
+- **`docs/privacy-policy.md`:** "Third-party inference endpoints" already covers remote endpoints; add the locality labels, consent and attribution.
+- **`docs/architecture/stack.md`:** an "External connections" line pointing to this document.
+- **CHANGELOG**, every release.
+
+---
+
+## 10. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Users send private data to the cloud without realising | Locality labels, consent before the first send, "What leaves your device", managed labels (§5.13) |
+| Secrets leak through settings, backups, logs or the connection report | Keychain first, a fallback kept out of backups, redaction, and tests that grep backups, logs and the report (C9, C12) |
+| Regressions for today's LM Studio and Ollama users | Phase 0 first; CD9; built-ins keep `qube_settings` sampling; characterisation and contract tests |
+| A server's "OpenAI compatibility" differs from the API | Capabilities learned per model, a tolerant parser, fallback self-heal, the recorded-stream corpus, the live matrix |
+| Reasoning models leak reasoning or starve helper jobs | Phase 0 reasoning split; Phase 1 reasoning switch, retry and allowance (CD18) |
+| One failure leaves a conversation unusable | History hygiene on every request (CD19); strict-alternation contract test |
+| Model defaults sampling gives worse answers than Qube settings for some model | Per-connection override; §7.6 comparison before Phase 1 ships |
+| Company TLS and proxy setups vary | OS trust store, CA files, mTLS, proxy modes, the app-wide switch, clear TLS error hints |
+| Rate limits or queueing on shared servers | Retries before the first token, 429 messages, the helper model, telemetry on 429s (CD31) |
+| The token command becomes a way to run arbitrary programs | Only from managed config or typed by the user; argv without a shell; shown in Settings; never taken from imported or synced files |
+| A second HTTP library (`httpx` beside `requests`) | Limited to `core/inference/`; already a dependency |
+| No keychain on some Linux setups | The fallback file, with a visible note |
+| Larger contexts or a new layout hurt answers | Only through C19 and C20, with decision rules; nothing ships on assumption |
+| Someone tampers with the policy | Admin-only locations, the user-writable check, enforcement inside the client; network egress rules remain the real control |
+
+---
+
+## 11. Questions to verify during the build
+
+Each answer becomes a CV row once verified.
+
+| ID | Question | Matters for |
+|---|---|---|
+| Q1 | How to read Ollama's *runtime* context through its API: `/api/show`'s maximum vs `OLLAMA_CONTEXT_LENGTH` and `num_ctx`, and the `/api/ps` field. Whether its OpenAI endpoint accepts any context option | C10 |
+| Q2 | The exact `/props` field for the context in current llama.cpp builds | C10 |
+| Q3 | LM Studio's context fields (`/api/v0/models` or newer REST endpoints), and loaded vs maximum context **2026-12-25:** `max_context_length` is the model's maximum (CV39). **Answered** (C1b, 0.4.9): the running window is `loaded_context_length` in `/api/v0/models`, there only while `state` is `loaded`, and `loaded_instances[].config.context_length` in `/api/v1/models` | C10 |
+| Q4 | `truststore.SSLContext` passed as `httpx`'s `verify=` on Windows, macOS and Linux (a smoke test per OS) | C15 |
+| Q5 | Azure OpenAI's v1 path vs the deployment path plus `api-version`; which to default to | C16 |
+| Q6 | Whether vLLM, SGLang, NIM and TGI require `model`, and which sampling fields each accepts; TGI's `/info` | C10 |
+| Q7 | *Withdrawn in revision 2:* `/tokenize` is not planned (CD21) | — |
+| Q8 | Whether loopback requests go through `HTTP_PROXY` on each OS today, and that `trust_env=False` prevents it | C15 |
+| Q9 | The reasoning switch on Ollama's OpenAI endpoint (`think` or `reasoning_effort`) **2026-12-25:** `reasoning_effort: "none"` (CV40), from the source, and live in C1b. | C11 |
+| Q10 | Flatpak access to `/etc/qube/policy.json` (through `/run/host/etc`?) and to the Secret Service | C9, C21 |
+| Q11 | What `/v1/models` returns on each server type (fields, `owned_by`, `meta`, `max_model_len`), to confirm §5.3 detection **2026-12-25:** answered for Ollama and llama-server (CV39). answered for LM Studio too, live (CV39). vLLM waits for Phase 1. | C10 |
+| Q12 | Which reasoning switch each server honours, per model family, and what each server does with an unknown switch field **2026-12-25:** answered from source for Ollama and llama-server (CV40). **Answered** for LM Studio 0.4.9 and Ollama 0.20.2, both live (CV40). | C11 |
+| Q13 | Whether Ollama reports `usage.prompt_tokens` after it truncates, so CD21's detection works. **Answered for Ollama 0.20.2 (2026-12-25): yes.** For a prompt of 11,819 tokens and a window of 4,096 it reports 4,096 | C10 |
+| Q14 | How often the system message changes between consecutive turns of a session (offline, from routing-debug records) | C20 |
+| Q15 | What Stop does to today's external stream: is the partial text kept, or replaced by the error text? **2026-12-25:** **settled: neither.** The text is replaced by an error, and in a silence Stop does nothing until the read times out (CV31). | C5 |
+| Q16 | Whether common gateways (LiteLLM, Azure API Management) pass `chat_template_kwargs`, `reasoning_effort` and `stream_options` through | C10, C11 |
+
+---
+
+## 12. Working on this plan (read first)
+
+A new session has no memory of earlier ones. This section tells an agent how to work on the plan efficiently, effectively and reliably, in every session and every phase. Read it all, then start at §12.1.
+
+### 12.1 First steps in every session
+
+1. **Check the tree.** Run `git status -sb` and `git log --oneline -5`.
+   - You should be on the open phase's branch.
+   - The tree should hold no changes you didn't make. The owner sometimes works in this clone from another terminal.
+   - Run `git fetch` and compare `origin/main` with the code reference in the header.
+2. **Read**, in this order:
+   - the header and this section;
+   - the resume point (§12.10) and §13;
+   - the open phase in §6, with its kick-off review and stage briefs;
+   - the CV, CD and Q rows those cite;
+   - the parts of §5 the stage touches.
+3. **Review first.** If the open phase has no kick-off review yet, that review is the first task (§12.3). No code is written for a phase before its review is approved.
+4. **Tell the owner** what you are about to do, and start only on their go.
+
+### 12.2 The owner's standing instructions
+
+These hold in every session.
+
+- **Commits and PRs.** Ask before every commit and, separately, before every push. Never merge a PR. Open a PR only when the owner asks; CD17 says what it covers (one per phase).
+- **Pace.** Do one stage at a time, and measure before you change anything. A finding that contradicts the plan becomes a CV-row, and you stop and ask.
+- **Every behaviour default is the owner's decision.**
+  - The defaults in §4 are decided.
+  - Any new default, or any change to one, goes to the owner. That includes the starting values the plan says to tune: the 4,096-token reasoning allowance, the 0.6 truncation threshold, timeouts and retry counts.
+  - Present measured options with a recommendation, and record the answer as a CD-row.
+- **Optimise for every user, not the test bed.**
+  - The owner's laptop, and the servers on it, are one test bed.
+  - Changes aim at better answers, outcomes and UX for any model size, any hardware and any server type. This machine's latency is one data point.
+  - A result that depends on the model, the server or the hardware's speed says so, and so does a fix verified only on one server.
+- **Privacy.**
+  - No real conversation text, keys, tokens, real hostnames, company names, local paths or e-mail addresses go into the repo, an artifact or anything online.
+  - Fixtures, recorded streams and the §7.6 scenario set use `example.com` and generated or public text.
+  - Real-use logs (`~/.qube/logs`) and routing-debug records are read for counts and hashes only. For example, Q14 compares hashes of system messages, never their text.
+  - No text from logs goes into the repo; this project has no exception to that.
+  - The owner keeps the independent review's full text privately. It isn't needed to build: everything it decided is in this document.
+- **Python.** Use `.venv/bin/python` for everything. A `venv/` folder also exists; don't use it.
+- **Shared clone.** Check the branch and the tree (`git status -sb`) before every long run. Never switch branches, stash or reset while a job reads the tree.
+- **The owner's data.**
+  - Never write to the owner's real `~/.qube`; use a scratch `HOME` (§12.9).
+  - Ask before pulling or importing a model into Ollama or LM Studio: it writes to the owner's own model stores and can download gigabytes.
+  - Ask before installing any server or tool.
+- **Scratch.** Scratch scripts and run outputs stay outside the repo, in `../qube-scratch/inference/`.
+- **Commit order.** Commit code first, then the docs that cite its hash.
+- **Scan before committing.** Check new fixtures, recorded streams and baselines for personal data, and remove or explain every hit (`example.com` addresses are fine):
+
+  ```
+  git diff --cached -U0 | grep -nE '/home/|/Users/|[A-Za-z]:\\+Users|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|sk-[A-Za-z0-9_-]{20,}|Bearer [A-Za-z0-9._~+/-]{20,}'
+  ```
+
+### 12.3 Phase kick-off review (before any phase's code)
+
+Before the first line of a phase's code, do one last implementation-planning review of that phase. Write it into §6, under the phase. The plan was written against `389c026`; this review makes it hold for the code as it is now.
+
+1. **Update the references.**
+   - If `main` has moved past the code reference, run `git diff <reference> origin/main -- <the phase's files>`.
+   - Update the phase's line numbers and the header's code reference.
+2. **Re-check the findings.** Check each CV-row the phase fixes against the current code.
+   - A row that no longer holds gets a dated note.
+   - A new problem gets a new CV-row.
+3. **Settle the questions.** For each Q-row the phase depends on (§12.8):
+   - answer it now where you can (offline, from library source, or on a local server), and record the answer as a CV-row;
+   - for the rest, write down how and when each will be answered.
+
+   A question that decides a design choice is answered before the code that depends on it.
+4. **Split the work small.**
+   - Each stage must be logically independent, testable on its own and revertible on its own: about one reviewable code commit plus its tests, and no larger than M.
+   - Split larger stages with letters (C7a, C7b); never renumber stages again.
+   - Mark which stages can run in parallel.
+5. **Fix the interfaces.**
+   - Name the interfaces the phase creates or changes that other stages use: dataclasses, function signatures, `StreamEvent` types, Qt signals, turn-notice kinds and settings keys.
+   - Later stages rely on them. If a stage must change one that an earlier stage built, report it.
+6. **Write a brief for each stage** (§12.4), under the stage's entry in §6.
+7. **Present the review to the owner:**
+   - the briefs;
+   - the open questions, each with a recommendation.
+
+   With the owner's OK, commit the review as a docs-only commit. Start the first stage on the owner's go.
+
+### 12.4 Stage brief (template)
+
+Copy this under the stage's entry in §6 as "**Brief (date)**", and fill in every field. If a field doesn't apply, say why.
+
+- **Change and why:**
+  - what changes;
+  - the CV-rows it fixes and the CD-rows it implements;
+  - why this approach rather than the alternatives considered.
+- **Touches:**
+  - files, with the functions, classes and line numbers at the code reference;
+  - new files;
+  - signals, turn-notice kinds and settings keys;
+  - interfaces added or changed.
+- **Leaves alone:** what it explicitly doesn't change. Typical entries: the native engine's path, internal-engine users' requests, the built-in connections' sampling.
+- **Depends on / unblocks:** stages, Q-rows and interfaces.
+- **Assumptions to check first:** each with its check (fake server, recorded stream, local server, library source). The check is done before the code that relies on it.
+- **Regression and compatibility risks**, and how each is guarded:
+  - internal-engine users;
+  - today's LM Studio and Ollama users;
+  - each OS, and the packaged builds (PyInstaller hidden imports);
+  - saved settings, migration and downgrade;
+  - existing tests;
+  - speed: TTFT and throughput on the built-in connections.
+- **Tests:**
+  - new tests, by file and name;
+  - changed tests, each with its reason;
+  - fixtures and recorded streams;
+  - the §7.5 manual checks.
+- **Acceptance:** measurable criteria. Start from the stage's entry in §6 and make them concrete: numbers and named tests.
+- **Rollback:**
+  - how to revert the stage on its own;
+  - anything that makes a revert unsafe, such as settings already written or stored capabilities.
+- **Size:** S or M. A stage that would be L is split instead (§12.3).
+
+### 12.5 Working rules for a stage
+
+- **Work in small steps, not a rewrite.**
+  - One stage, one concern. Small commits, each of which builds and passes.
+  - Phase 0 changes the inline external path in place; it moves into the client and the consumer only in C7.
+  - C7 first moves the code with its behaviour unchanged, and improves it only after that.
+- **Reproduce first.** Show the problem before you fix it, with a failing test or a characterisation `xfail`.
+- **Check as you go.** Run the stage's tests after each change. Before asking to commit:
+  - run the full suite against the baseline (§12.9);
+  - read the whole diff;
+  - check that existing behaviour is intact: the internal engine, the built-in connections, and any path the stage didn't mean to change.
+- **Integrity.**
+  - To make a test pass, never weaken, skip or delete a test; never loosen an assertion or widen an exception handler; never add a placeholder, stub, `TODO` path or hard-coded result.
+  - Characterisation tests use `pytest.mark.xfail(strict=True, reason="CVn: …")`. Once a fix lands, the test fails until its marker is removed, so a fix is never silent.
+  - Every changed test expectation is listed, with its reason, in the stage's As built note.
+  - If a stage can't be finished properly, stop and report what is missing.
+- **No silent loss.** Removing a feature, or changing behaviour beyond the stage's brief, is a finding to report and decide on, never a side effect.
+- **Check assumptions.** Before code relies on a claim marked [docs] in §3 or on a Q-row, check it on the fake server, a recorded stream, a local server or the library's source. The answer becomes a CV-row.
+- **The goal comes before the design.**
+  - The goal is a reliable, fast external pipeline that gives the best answers the model can, not this design exactly as written.
+  - You stay responsible for judging the design critically while you build.
+  - If the work shows a better approach, or shows a choice here is wrong, write a proposal: what, why, evidence, cost and risk. Then stop and ask. Once agreed, record it as a CD-row and update §5.
+  - Never depart from the plan silently, and never follow a design shown to be wrong.
+- **Measure speed; don't assume it.** A slower TTFT or lower throughput on the native engine or the built-in connections is a regression, even when every test passes.
+
+### 12.6 Definition of done for a stage
+
+- **Code and tests** are committed, on the owner's OK.
+- **Tests:**
+  - the stage's `xfail` markers are removed, and no new skips are added;
+  - the full suite shows no new failures against the baseline (§12.9);
+  - every changed test is listed in the As built note.
+- **Review:** the whole diff has been read: no debug leftovers, no secrets, no unrelated changes. UI changes are checked in both the light and dark themes.
+- **Manual checks:** the phase's §7.5 checks that apply to the stage are done and recorded, with the server and its version, the model and the result.
+- **Acceptance:** every criterion is met, each with its evidence: a test name, a number or a log line.
+- **This document is updated:**
+  - an "As built (date)" note under the stage: what was built, any departures from the brief with their reasons, changed tests, and commit hashes;
+  - a §13 row;
+  - new CV, CD and Q rows;
+  - the resume point (§12.10), the header's status line, and "Last reviewed".
+- **User-facing docs:** help, CHANGELOG and README are updated wherever users see a change (§9).
+
+### 12.7 Stop and ask
+
+Stop, report, and wait for the owner when any of these happens:
+
+- a finding contradicts this plan, a CV-row or an agreed CD;
+- a better approach than the plan's turns up;
+- a change would alter behaviour for internal-engine users, or set or change a default that no CD covers;
+- a test can pass only by weakening it, or a stage can't be finished properly;
+- a check needs a download, a model pull, a newly installed tool, a paid API key or a real company endpoint;
+- the tree holds changes you didn't make, or the branch moved while you worked;
+- the work grows beyond the stage's brief.
+
+### 12.8 Stage dependencies
+
+| Stage | Needs | Answer first | Notes |
+|---|---|---|---|
+| C1 | — | — | Every later stage tests against it. Split into C1a and C1b (§6) |
+| C2 | C1 | Q11 (local servers) | Split into C2a, C2b and C2c (§6). Creates `core/inference/` and the `qube.inference.*` keys |
+| C3 | C2 | — | |
+| C4 | C1, C2 | Q12 (local servers, from C1's captures) | Split into C4a and C4b (§6). Needs C2's model name to choose filters. Changes the inline loop in place |
+| C5 | C1, C4 | Q15 (settled) | Split into C5a and C5b (§6); C5b needs only C1. History hygiene applies to every external request |
+| C6 | C2 | — | |
+| C7 | C2–C6 | — | The largest stage; likely split into client and transport, consumer, and call-site migration |
+| C8 | C3, C7 | — | Makes remote endpoints reachable (see below) |
+| C9 | C8 | Q10 | |
+| C10 | C7, C8 | Q1, Q2, Q3, Q6, Q11, Q13, Q16 | |
+| C11 | C4, C10 | Q9, Q12, Q16 | |
+| C12 | C8–C11 | — | Test connection fills what C10 and C11 learn |
+| C13 | C12 | — | Must be done before Phase 1 ships |
+| C14 | C7's consumer interface | — | Can be built alongside C7–C13 once that interface is fixed |
+| C15 | C7 | Q4, Q8 | |
+| C16 | C8, C9 | Q5 | |
+| C17 | C11, C12 | Q12 | |
+| C18 | C8, C11 | — | |
+| C19 | C10, C14 | — | Needs the §7.6 harness and a remote model of 30B+ |
+| C20 | C14 | Q14 | |
+| C21 | C8, C15, C16 | Q10 | |
+| C22 | C21 | — | |
+| C23 | C14, C22 | — | |
+| C24 | C16 | — | Only after its decision (§5.18) |
+| C25 | C21 | — | Only after its decision (§5.18) |
+
+**Release blockers:**
+
+- Phase 0 ships alone (CD32). Its stages use nothing from Phase 1, and they change nothing for internal-engine users.
+- C8 makes remote endpoints reachable, so Phase 1 must not ship before C9 (secrets) and C13 (consent) are done.
+
+### 12.9 Test bed (as of 2026-12-25)
+
+- **The suite.**
+  - CI's command (`.github/workflows/ci.yml`): `.venv/bin/python -m pytest tests/ -v --tb=short -m "not packaging"`. CI is one Windows job of 30 to 40 minutes; the owner reports its result.
+  - Locally, the same tests in parallel parts, 3 to 6 minutes: `bash ../qube-scratch/instructions/tray/suite.sh`. Run it in the background, and don't change the tree meanwhile. "INCOMPLETE RUN" means a part crashed and the result doesn't count.
+  - For 1.5.0 it gave 24,944 JUnit tests in 11,154 cases.
+  - `tests/conftest.py` gives every test a temporary `HOME`.
+  - Never create a `QApplication`, or set `QT_QPA_PLATFORM`, at module level in a test. Use the `_qube_app` fixture or `setUpClass`.
+- **Known local failures on the owner's Linux machine** (1.5.0): `test_linux_ggml_release_verify` ×2 and `test_type_to_search` ×2. `test_single_instance` can also fail while Qube is running.
+- **Prompts for the built-in engine must not change:** `.venv/bin/python -m tools.regen_prompt_goldens` reports 128 cases and 0 changed. `--write` needs the owner's approval.
+- **Help pages:** edit `assets/help/en/source/`, never the composed pages, then run the five help checks in §12.11 of `docs/user_instructions_plan.md`.
+- **Baseline.** Confirm any other failure on a detached `main` worktree in a temporary folder (`git worktree add --detach <tmp>/qube-main origin/main`), run with this repo's `.venv/bin/python`. Remove the worktree afterwards.
+- **Local servers:**
+  - Ollama 0.20.2 at `127.0.0.1:11434`, with no model pulled.
+  - LM Studio, with its `lms` CLI. Its server is off until started (`lms server start`, port 1234).
+  - No `llama-server` binary and no llama-cpp-python server extra. The matrix's llama-server rows need one installed; ask first, and never install it into `.venv`.
+- **Models on disk for live checks.** Read them only; loading one into a server is a step to ask about.
+  - In `../qube-scratch/models`: Gemma 4 E4B and 12B, Mistral 7B Instruct v0.3, Phi-4 mini.
+  - In the owner's LM Studio folders: gpt-oss-20b, Phi-4 mini reasoning, Nemotron 3 Nano 4B, Gemma 4 26B-A4B.
+  - For the Phase 0 matrix, start small:
+    - an instruct model: Phi-4 mini;
+    - a strict-template model: Mistral 7B v0.3;
+    - a reasoning model: gpt-oss-20b or Phi-4 mini reasoning. Check which reasoning format each server sends.
+- **The machine.** A laptop APU whose integrated GPU shares about 27 GiB of RAM.
+  - Run one GPU job at a time.
+  - Large models can freeze it; a 16.8 GB model did on 2026-12-12, and it froze twice on 2026-12-24 after graphics resets during model runs. Ask the owner before every run that loads a model, check free memory first, and stay with those runs.
+  - The fake server and the contract tests need no model.
+- **Scratch.**
+  - `../qube-scratch/home` is the `HOME` for runs that would write to `~/.qube`. Set `HF_HUB_OFFLINE=1` unless a download is the point.
+  - `../qube-scratch/inference/` holds this project's scripts and outputs.
+- **Live web search** (the deep research scenarios; `docs/knowledge_retrieval_followups.md` §7):
+  - DuckDuckGo: at least 600 s between searches, and stop at the first block;
+  - OpenAlex's keyless quota is about 100 searches per UTC day.
+- **LAN test machine (the remote server for Phase 1 and later).** The owner's second computer: Windows 11 (Atlas OS), an NVIDIA RTX 5070 Ti (16 GB, Blackwell), 64 GB RAM.
+  - **Who sets it up.** The owner sets it up. An agent on this computer only sends requests to it over the LAN. The owner provides its address and key at run time; neither goes into the repo.
+  - **When.** It must be running before Phase 1's kick-off review (§12.3). The review probes it to answer Q6, Q11, Q12, Q13 and Q16 for vLLM, before any Phase 1 code.
+  - **Optional earlier use.** During Phase 0, recorded vLLM streams can be added to C1's corpus.
+  - **Native Windows servers, the reliable first step:**
+    - llama.cpp's own `llama-server` (the official Windows CUDA release, port 8080) for the matrix's "llama-server on another LAN machine" row;
+    - optionally Ollama or LM Studio for Windows.
+
+    Each needs a Windows Firewall inbound rule for its port, on the Private profile only.
+  - **vLLM.** vLLM has no native Windows support, so it runs in WSL2 (Ubuntu 24.04). These points are unverified as of 2026-12-14; check each in this order:
+    1. **WSL2 on Atlas OS.** Check that WSL2 installs and runs (`wsl --install -d Ubuntu-24.04`). Atlas OS's own test checklist lists WSL and Hyper-V; whether they work by default isn't confirmed.
+    2. **The GPU inside WSL.** `nvidia-smi` inside WSL must show the GPU. WSL gets CUDA from the Windows driver: install no Linux driver.
+    3. **vLLM on Blackwell (sm_120).** Community reports in late 2025 and early 2026 say a current vLLM release works under WSL2, with gaps:
+       - AWQ models ran with `--quantization awq_marlin`, sometimes with the Triton attention backend;
+       - some FP8 and NVFP4 kernels were missing.
+    4. **Reaching it from the LAN.** WSL2's default NAT network isn't reachable from the LAN. Use one of:
+       - mirrored networking (`networkingMode=mirrored` in `.wslconfig`), with a Hyper-V firewall rule and a Windows firewall rule for the port;
+       - a `netsh interface portproxy` rule.
+
+    If WSL2 or vLLM won't run, the native servers still cover the network part, and vLLM's behaviour waits for a Linux machine or a rented GPU.
+  - **Models.** Use one model at a time: vLLM reserves most of the GPU's memory up front.
+    - **vLLM:** Qwen3-8B AWQ, a reasoning model with the `enable_thinking` switch and vLLM's `qwen3` reasoning parser. If quantised kernels misbehave on Blackwell, fall back to Qwen3-4B unquantised.
+    - **A strict-template model:** Mistral 7B Instruct v0.3 on llama-server.
+    - **For C19's large-context experiment:** a 30B-class mixture-of-experts model, for example Qwen3-30B-A3B in a 4-bit GGUF. It runs on llama-server, partly on the CPU from the 64 GB of RAM.
+  - **vLLM command, as a starting point** (flags to check against the installed version):
+
+    ```
+    vllm serve Qwen/Qwen3-8B-AWQ --max-model-len 16384 --gpu-memory-utilization 0.85 --reasoning-parser qwen3 --api-key <key> --host 0.0.0.0 --port 8000
+    ```
+
+    The context is deliberately small, so the overflow cases are easy to trigger.
+  - **Security.** Keep it on the home LAN only: set an API key, open the firewall on the Private profile only, and forward no router port.
+  - **Later layers on the same machine:**
+    - Phase 1: a LiteLLM gateway in front of vLLM, for gateway behaviour (Q16) and keys;
+    - Phase 2: a reverse proxy with HTTPS from a private CA, for C15.
+- **Paid and company endpoints** (OpenAI, Azure, a gateway):
+  - only with keys the owner provides for the purpose;
+  - keys are passed in environment variables, never written to a file in the repo or to scratch logs.
+
+### 12.10 Resume point
+
+**2026-12-25.**
+- Phase 0's kick-off review is written (§6), on `feat/inference-connections-phase0`, with `main` at `74a980c` (1.5.0) merged in.
+- The owner agreed to the review and to CD33–CD38; §5 matches them. LM Studio's lists were read live (CV39).
+- C1a is built: the fake server and the characterisation tests. No product code.
+- C1b is built: the recording tool, six captures from LM Studio and five from Ollama.
+- C2a is built: connections, and a model in every request.
+- C3 is built: the provider choice is saved, applied and shown (CV2).
+- C2b is built: the Model selector and its help (CV13).
+- C2a, C3 and C2b passed the owner's check on screen with a real Ollama.
+- C2c is built: the window the server reports bounds the prompt (CV37, CD35).
+- C2d is built: Ollama's model is loaded before the prompt is sized (CV44, CD39).
+- C4a is built: one parser, and a Stop that works (CV5, CV31, CV34).
+- C2c, C2d and C4a passed the owner's check on screen.
+- C4b is built: reasoning apart from the answer (CV18, CV33, the first half of CV11), and passed the owner's check on screen. CD40 is agreed.
+- C5a is built: a failed reply says what happened, and what arrived is kept (CV6, CV10, CV19, CV24, CV25, CV32, CV36), and passed the owner's check on screen.
+- C5b is built: a failed turn no longer breaks the next one (CV17).
+- C6 is built: the external model decides its own layout (CV7, CV38). C5b and C6 passed the owner's check on screen.
+- C6b is built: on LM Studio's "Loaded model", the loaded model decides (CV48, CD41).
+- CV47 is fixed on `fix/long-first-sentence-freeze` (PR #148, merged as `989b677`).
+- The Phase 0 help pages and CHANGELOG are written.
+- The Phase 0 gate's steps 1 and 2 (Ollama: two small models, then Mistral 7B) passed.
+- Step 3 (LM Studio without the graphics chip): the chats are done with Mistral 7B and Nemotron 3 Nano; Mistral's helper jobs failed (CV52).
+- C6c is built: helper jobs follow the external model's layout. Step 3 passed after it, and with it the Phase 0 gate.
+- Phase 0's PR is #147, open; the owner merges it.
+- **Next:** Phase 1's kick-off review, which decides on CV49, CV51, CV53 and the retry without a system message (CV52). The gate's script is `../qube-scratch/inference/gate/run.sh`.
+- Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
+- **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6, C6b, C6c.
+- **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
+- **Next free IDs:** CV54, CD43, Q17. New stages are letter splits of existing ones (§12.3).
+
+Update this paragraph at the end of every session.
+
+---
+
+## 13. Progress log
+
+| Date | Stage | Result | Commit / PR | Notes |
+|---|---|---|---|---|
+| 2026-12-14 | Plan rev. 1 | Written for review | `0cebd6b` | CD1–CD5 agreed; PD1–PD12 proposed; no code |
+| 2026-12-14 | Plan rev. 2 | Independent review folded in; all decisions agreed | — | PD1–PD12 → CD6–CD17 with changes; CD18–CD32 added; CV14 corrected; CV17–CV30 added; Q7 withdrawn, Q11–Q16 added; stages renumbered C1–C25 (Appendix A); §12 expanded into a working guide; no code |
+| 2026-12-25 | Phase 0 kick-off review | Approved by the owner | `f04afe6` | Code reference `74a980c`. All of Phase 0's CV-rows still hold; CV31–CV40 added; Q15 settled, Q9, Q11 and Q12 answered in part; CD33–CD38 agreed; briefs for C1a–C6; no code |
+| 2026-12-25 | C1a | Built | `e1e7a89` | Fake inference server, worker bench, 53 tests (24 strict `xfail`s); tests only |
+| 2026-12-25 | C1b, LM Studio | Built | `8a48904` | `tools/capture_inference_stream.py`, six captures, 12 tests; CV41 and CV42 added, Q3 answered |
+| 2026-12-25 | C1b, Ollama | Built | `517aeec` | Five captures; CV37 and CV40 confirmed live, Q9 and Q12 answered |
+| 2026-12-25 | C2a | Built | `7bd3d70` | `core/inference/`; CV3 and CV35 fixed; LM Studio's requests byte-identical |
+| 2026-12-25 | C3 | Built | `feb3667` | The provider choice is saved and applied; CV2 fixed |
+| 2026-12-25 | C2b | Built | `130dda1` | The Model selector and its help; CV13 fixed; CV43 added |
+| 2026-12-25 | C2a, C3, C2b on screen | Passed | — | The owner's check with a real Ollama, ten steps |
+| 2026-12-25 | C2c | Built | `ba16462` | The reported window bounds the prompt; CV37 fixed once the model is loaded; CV44 added |
+| 2026-12-25 | C2d | Built | `d3062a2` | Ollama loads the model first; CV44 fixed for Ollama; CD39 agreed |
+| 2026-12-25 | C4a | Built | `62c71cc` | `sse.py`, `stream_reader.py`; CV5, CV31 and CV34 fixed |
+| 2026-12-25 | C2c, C2d, C4a on screen | Passed | — | The owner's check with a real Ollama, six steps |
+| 2026-12-25 | C4b | Built | `74529e7` | `reasoning.py`; CV18 and CV33 fixed, CV11 in part; CV45, CV46 added; CD40 agreed; on screen passed |
+| 2026-12-25 | C5a | Built | `2c6ffae` | `errors.py`, a line in the chat; CV6, CV10, CV19, CV24, CV25, CV32 and CV36 fixed; CV47 added |
+| 2026-12-25 | C5b | Built | `62661d1` | `normalize_roles`; CV17 fixed |
+| 2026-12-25 | C6 | Built | `c007029` | CV7 and CV38 fixed; CV48 added; CD41 agreed; on screen passed |
+| 2026-12-25 | C6b | Built | `bc9cd0e` | CV48 fixed (CD41) |
+| 2026-12-25 | Phase 0 docs | Built | `be2cbe4` | Help 1.0.53, CHANGELOG |
+| 2026-12-25 | Phase 0 gate, step 1 | Passed | `dbdbe2f` | Ollama 0.20.2, qwen3 0.6B and qwen2.5 0.5B; CV49 added, Q13 answered; no code |
+| 2026-12-25 | Phase 0 gate, step 2 | Passed | `d8e0547` | Ollama 0.20.2, Mistral 7B v0.3 Q4_K_M; CV50 added; no code |
+| 2026-12-25 | Phase 0 gate, step 3 | Not finished | `fcb2a8b` | LM Studio, Phi-4 mini reasoning: scenarios done, chat stopped at 31 of 52 for memory; CV51 added; no code |
+| 2026-12-25 | Phase 0 gate, step 3 | Not passed | `be595ea` | LM Studio, Mistral 7B and Nemotron 3 Nano: both chats done; Mistral's helper jobs refused (CV52), answers inside the reasoning (CV53); no code |
+| 2026-12-25 | C6c | Built | `2e06b33` | CV52 fixed for helper jobs; the line for CV53 |
+| 2026-12-25 | Phase 0 gate, step 3 | Passed | `2e06b33` | LM Studio: Mistral's helper jobs, and Nemotron with the connection cut mid-answer |
+
+---
+
+## Appendix A: Changes in revision 2
+
+**Why.** An independent review found that revision 1 covered connectivity and governance well, but did not cover the factors that decide answer quality and reliability on a remote model. Those are reasoning models (CV18–CV20), history broken by a failure (CV17), local sampling sent to remote servers (CV21), shrink-only budgets (CV22–CV23), the external path's missing safeguards (CV26) and prompt-cache instability (CV27). It also found several mechanisms heavier than needed. The owner accepted the review on 2026-12-14.
+
+**Decisions.**
+- PD1–PD12 became CD6–CD17, with these changes:
+  - CD7: capabilities per model;
+  - CD8: `allow_http_hosts`;
+  - CD9: one shared `httpx` client per connection;
+  - CD10: overflow retry;
+  - CD11: self-heal demoted to a fallback;
+  - CD12: locality cached per network;
+  - CD13: Test connection allowed before consent;
+  - CD14: registry and managed preferences;
+  - CD16: `httpx`.
+- New: CD18–CD32.
+
+**Design.**
+- Dialects became server types plus capabilities (§5.3).
+- New sections:
+  - §5.5 request builder;
+  - §5.7 stream consumer;
+  - §5.10 reasoning models;
+  - §5.15 telemetry;
+  - §5.19 experiments.
+- Revised sections:
+  - §5.8 errors (Stall, ContentFiltered, EmptyAnswer, Stopped);
+  - §5.9 context (overflow retry, truncation detection, calibration);
+  - §5.12 network, security and credentials (app-wide certificates, token command, attribution);
+  - §5.16 managed configuration (channels, new keys);
+  - §5.17 audit log, now an egress record;
+  - §5.18 enterprise.
+
+**Working guide.** §12 is now a guide for any agent that picks up the work:
+- the owner's standing instructions;
+- a kick-off review before each phase, with a brief template for each stage;
+- working and integrity rules;
+- a definition of done;
+- when to stop and ask;
+- stage dependencies;
+- the test bed;
+- a resume point.
+
+**Stage numbering:**
+
+| Revision 1 | Revision 2 |
+|---|---|
+| — (new) | C1 Test infrastructure |
+| C1 Send a model | C2 |
+| C2 Save and apply the provider choice | C3 |
+| C3 Tolerant stream parser | C4 (now with the reasoning split) |
+| C4 Real errors | C5 (now with history hygiene) |
+| C5 Prompt layout | C6 |
+| C6 Inference client | C7 (now on `httpx`, with the stream consumer) |
+| C7 Connection profiles | C8 |
+| C10 Secrets | C9 |
+| C9 Dialects, discovery, context | C10 (capabilities, sampling and context; includes the old C15's usage) |
+| — (new) | C11 Reasoning models: helper jobs and budgets |
+| C8 Settings UI and Test connection | C12 (now with the connection report) |
+| C11 Locality, consent, transparency, help | C13 |
+| C15 Usage and token counts | C10 (usage, calibration) and C14 (telemetry); `/tokenize` withdrawn |
+| — (new) | C14 Per-turn telemetry |
+| C12 TLS and proxies | C15 (now company networks and lean installs) |
+| C13 More authentication | C16 (now with the token command and attribution) |
+| C14 Reasoning on external servers | C4 (split), C11 (helpers, budgets), C17 (Think toggle) |
+| C16 Helper model | C18 |
+| — (new) | C19 Experiment: large-context profile |
+| — (new) | C20 Experiment: cache-friendly layout |
+| C17 Policy loader and provisioning | C21 (now every channel) |
+| C18 Enforcement | C22 |
+| C19 Audit log | C23 (egress record and deployment guide) |
+| C20 SSO token provider | C24 (only if the token command falls short) |
+| C21 Policy server | C25 |

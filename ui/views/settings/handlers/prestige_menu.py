@@ -153,6 +153,7 @@ class PrestigeMenuMixin:
     """Behavior extracted from SettingsView."""
 
     def _build_prestige_menu(self, button, items, callback):
+        """``items`` are (label, data) pairs, or a function that gives them each time the menu opens."""
         from PyQt6.QtWidgets import QMenu, QWidgetAction, QListWidget
         from PyQt6.QtCore import Qt
 
@@ -168,13 +169,25 @@ class PrestigeMenuMixin:
         list_widget.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
         list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
-        for label, data in items:
-            list_widget.addItem(label)
-            
-        required_height = len(items) * 32 + 10 
-        main_win = self.window()
-        max_height = int(main_win.height() * 0.5) if main_win else 400
-        list_widget.setFixedHeight(min(required_height, max_height))
+        rows = []
+
+        def fill():
+            rows[:] = items() if callable(items) else items
+            list_widget.clear()
+            for label, _data in rows:
+                list_widget.addItem(label)
+            row_height = 32
+            if callable(items):
+                list_widget.ensurePolished()  # the theme's padding counts
+                row_height = max(row_height, list_widget.sizeHintForRow(0))
+            required_height = len(rows) * row_height + 10
+            main_win = self.window()
+            max_height = int(main_win.height() * 0.5) if main_win else 400
+            list_widget.setFixedHeight(min(required_height, max_height))
+
+        fill()
+        if callable(items):
+            menu.aboutToShow.connect(fill)
 
         def sync_dropdown_width():
             content_w = list_widget.sizeHintForColumn(0) + 40
@@ -184,7 +197,7 @@ class PrestigeMenuMixin:
 
         def on_item_clicked(item):
             selected_label = item.text()
-            matched_data = next((d for l, d in items if l == selected_label), selected_label)
+            matched_data = next((d for l, d in rows if l == selected_label), selected_label)
             self._handle_selection(button, selected_label, matched_data, callback)
             menu.hide()
 

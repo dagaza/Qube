@@ -21,7 +21,7 @@ from PyQt6.QtCore import Qt, QSize, pyqtSignal, QTimer, QFileSystemWatcher, QPro
 from PyQt6.QtGui import QFontMetrics, QResizeEvent, QShowEvent
 from core.audio_utils import get_input_devices, get_output_devices, build_audio_device_menu_rows
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
-from core.network import is_port_open
+from core.inference.connections import BUILTINS
 from core.settings_store import (
     default_user_settings_path,
     get_settings_store,
@@ -133,6 +133,7 @@ from core.auxiliary_cognition import (
 )
 from core.cpu_threads import max_cpu_threads_for_ui
 from core.gpu_layers_cap import max_safe_n_gpu_layers
+from ui.views.settings.handlers.ai_models import provider_label
 from ui.components.brand_buttons import (
     apply_brand_primary,
     apply_brand_danger,
@@ -596,21 +597,18 @@ class VoiceHandlersMixin:
         self.engine_selector.setText(engine_label)
 
         if hasattr(self, "provider_selector"):
-            providers = [("Ollama (Port 11434)", 11434), ("LM Studio (Port 1234)", 1234)]
+            providers = [(provider_label(c), c.id) for c in BUILTINS.values()]
             register_settings_selector_width(
                 self.provider_selector,
-                *(label for label, _port in providers),
+                *(label for label, _connection_id in providers),
             )
             self._build_prestige_menu(
                 self.provider_selector,
                 providers,
-                lambda port: self.llm_worker.set_provider(port) if self.llm_worker else None,
+                self._on_provider_selected,
             )
-
-            if is_port_open(1234):
-                self.provider_selector.setText("LM Studio (Port 1234)")
-            elif is_port_open(11434):
-                self.provider_selector.setText("Ollama (Port 11434)")
+            self.external_model_row.build_menu()
+            self._sync_provider_label()
 
         refit_settings_selector_width(self.engine_selector)
         refit_settings_selector_width(self.provider_selector)

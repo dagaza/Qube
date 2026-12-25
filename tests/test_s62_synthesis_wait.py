@@ -18,6 +18,7 @@ if _WS_ROOT not in sys.path:
 import workers.native_llama_engine as ne  # noqa: E402
 from core import helper_progress_wait as hpw  # noqa: E402
 from core.execution_policy import _policy_thinking_user_off  # noqa: E402
+from core.inference.connections import InferenceConnection
 from core.knowledge.deep_research_synthesis import (  # noqa: E402
     compose_deep_research_report,
     synthesis_note,
@@ -337,8 +338,7 @@ def _worker(engine=None, *, mode: str = "internal"):
     return SimpleNamespace(
         engine_mode=mode,
         _native_engine=engine,
-        _is_local_llm_service=lambda: True,
-        api_url="http://localhost:8080/v1/chat/completions",
+        _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", "http://127.0.0.1:8080/v1"),
     )
 
 

@@ -94,7 +94,7 @@ class SettingsTextValidation:
 
 
 # Objects that hold a record for each id. The other objects hold a number for each.
-_RECORD_SETTINGS = frozenset({"qube.knowledge.provider_credentials"})
+_RECORD_SETTINGS = frozenset({"qube.inference.connections", "qube.knowledge.provider_credentials"})
 
 
 class SettingsStore:

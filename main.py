@@ -54,6 +54,8 @@ from core.app_settings import (
     KEY_AUDIO_INPUT_DEVICE,
     KEY_AUDIO_OUTPUT_DEVICE,
     KEY_ENGINE_MODE,
+    KEY_INFERENCE_ACTIVE_CONNECTION_ID,
+    KEY_INFERENCE_CONNECTIONS,
     KEY_MEMORY_ENRICHMENT,
     KEY_NATIVE_CHAT_FORMAT,
     KEY_NATIVE_CPU_THREADS,
@@ -74,6 +76,7 @@ from core.notification_types import (
     skill_dropped_event,
     stt_failed_event,
     turn_complete_event,
+    turn_failed_event,
 )
 from workers.enrichment_worker import EnrichmentWorker
 from workers.deep_research_worker import DeepResearchWorker
@@ -339,11 +342,14 @@ class Qube:
             enrichment_complete_event(session_id=session_id, facts_stored=facts_stored)
         )
 
-    def _notify_turn_complete_if_hidden(self, session_id: str, final_text: str) -> None:
+    def _notify_turn_complete_if_hidden(self, session_id: str, final_text: str, failure: str = "") -> None:
         preview = ""
         if get_notifications_show_preview() and final_text:
             preview = final_text.strip()[:120]
-        event = turn_complete_event(session_id=session_id, preview=preview)
+        if failure:
+            event = turn_failed_event(session_id=session_id, reason=failure if get_notifications_show_preview() else "")
+        else:
+            event = turn_complete_event(session_id=session_id, preview=preview)
         tts_enabled = bool(
             getattr(self.tts_worker, "is_muted", False) is False
             and getattr(self.window, "voice_bypass_toggle", None)
@@ -857,6 +863,10 @@ class Qube:
                     limit=int((payload or {}).get("limit") or 3),
                 )
             )
+        elif kind == "connection_error":
+            message = str((payload or {}).get("message") or "")
+            self._failed_turn = (sid, message)
+            self.window.conversations_view.show_turn_error(sid, message)
         elif kind == "document_partial":
             self.window.emit_notification(
                 document_partial_event(
@@ -876,6 +886,8 @@ class Qube:
         if hasattr(self, "window") and hasattr(self.window, "conversations_view"):
             self.window.conversations_view.on_llm_response_finished(session_id, text or "")
         self._pending_turn_session_id = session_id
+        failed_session, failure = getattr(self, "_failed_turn", ("", ""))
+        self._failed_turn = ("", "")
         if hasattr(self, 'enrichment_worker') and get_enable_memory_enrichment():
             ctx = getattr(self, "_pending_enrichment_context", None) or {}
             if ctx:
@@ -903,7 +915,7 @@ class Qube:
             and self.window.voice_bypass_toggle.isChecked()
         )
         if not tts_will_play:
-            self._notify_turn_complete_if_hidden(session_id, text or "")
+            self._notify_turn_complete_if_hidden(session_id, text or "", failure if failed_session == session_id else "")
             self.window.update_status("Idle", force=True)
         if hasattr(self, 'tts_worker'):
             self.tts_worker.enqueue_turn_complete(session_id)
@@ -1428,6 +1440,9 @@ class Qube:
                 and bool(get_internal_model_path())
             ):
                 self.llm_worker.refresh_native_model_from_settings()
+        settings = self.window.peek_settings_view()
+        if settings is not None:
+            settings._sync_provider_label()  # a first switch to External has just picked a server
         self._refresh_conversations_think_toggle()
 
     def _on_external_settings_reloaded(self, changed: set) -> None:
@@ -1438,6 +1453,8 @@ class Qube:
                 self.enrichment_worker.set_enabled(enabled)
             if hasattr(self, "memory_reflection_worker"):
                 self.memory_reflection_worker.set_enabled(enabled)
+        if {KEY_INFERENCE_ACTIVE_CONNECTION_ID, KEY_INFERENCE_CONNECTIONS} & changed and hasattr(self, "llm_worker"):
+            self.llm_worker.reload_connection()
         if KEY_ENGINE_MODE in changed:
             self._on_engine_mode_changed(get_engine_mode())
             return

@@ -15,6 +15,7 @@ from core.knowledge.credentials import CredentialMode, clear_provider_api_key, r
 from core.settings_store import SettingsStore, bundled_settings_schema_path
 
 SAMPLES = {
+    "qube.inference.connections": {"builtin:ollama": {"model": "qwen3:0.6b"}},
     "qube.knowledge.source_preferences": {"scientific_evidence": ["pubmed"]},
     "qube.knowledge.provider_credentials": {"openalex": {"api_key": "made-up"}},
     "qube.wakeword.thresholds": {"hey_qube": 0.4},

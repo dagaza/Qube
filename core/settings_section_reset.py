@@ -18,6 +18,8 @@ SECTION_SETTING_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "ai.models": (
         app.KEY_ENGINE_MODE,
+        app.KEY_INFERENCE_ACTIVE_CONNECTION_ID,
+        app.KEY_INFERENCE_CONNECTIONS,
         app.KEY_NATIVE_MODEL_PATH,
         app.KEY_NATIVE_GPU_LAYERS,
         app.KEY_NATIVE_CPU_THREADS,

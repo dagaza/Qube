@@ -3,7 +3,17 @@
     "type": "string",
     "enum": ["internal", "external"],
     "default": "internal",
-    "description": "Inference backend: in-process GGUF (internal) or OpenAI-compatible localhost server (external)."
+    "description": "Inference backend: in-process GGUF (internal) or an inference connection to an OpenAI-compatible server (external)."
+  },
+  "qube.inference.connections": {
+    "type": "object",
+    "default": {},
+    "description": "What you changed on each inference connection, by its id: { \"builtin:ollama\": { \"model\": \"name\" } }. Built-in ids: builtin:lmstudio, builtin:ollama."
+  },
+  "qube.inference.activeConnectionId": {
+    "type": "string",
+    "default": "",
+    "description": "The inference connection used by the external engine: builtin:lmstudio or builtin:ollama. Empty means LM Studio."
   },
   "qube.ui.language": {
     "type": "string",

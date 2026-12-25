@@ -47,6 +47,7 @@ from ui.components.instructions_editor import NoticeLabel
 from ui.components.selector_button import SelectorButton
 from ui.components.toggle import PrestigeToggle
 from ui.views.settings.handlers.bootstrap_downloads import make_bootstrap_download_row
+from ui.views.settings.external_model_row import ExternalModelRow
 from ui.views.settings.controls import (
     NoScrollDoubleSpinBox,
     NoScrollSlider,
@@ -109,6 +110,8 @@ def build_section(host, *, is_dark: bool) -> QWidget:
 
     add_settings_field_row(engine_form, "AI Engine", host.engine_selector)
     add_settings_field_row(engine_form, "External Provider", host.provider_selector)
+    host.external_model_row = ExternalModelRow(host, is_dark=is_dark)
+    add_settings_field_row(engine_form, "Model", host.external_model_row)
     add_settings_full_width_row(engine_form, make_external_engine_hint(host))
     engine_card_layout.addWidget(engine_form_host)
     section_layout.addWidget(engine_card)

@@ -42,6 +42,8 @@ def _apply_settings_control_tooltip(widget: QWidget, tooltip: str) -> None:
     widget.setAttribute(Qt.WidgetAttribute.WA_Hover, True)
 SETTINGS_SELECTOR_LABELS_PROP = "settings_selector_labels"
 SETTINGS_SELECTOR_MIN_WIDTH_PROP = "settings_selector_min_width"
+SETTINGS_SELECTOR_MAX_WIDTH_PROP = "settings_selector_max_width"  # and it gives way in a narrow window
+SETTINGS_SELECTOR_SHRINKS_TO = 140
 
 
 def fit_settings_selector_width(selector: SelectorButton, *labels: str) -> None:
@@ -76,9 +78,16 @@ def fit_settings_selector_width(selector: SelectorButton, *labels: str) -> None:
     min_width = selector.property(SETTINGS_SELECTOR_MIN_WIDTH_PROP)
     if isinstance(min_width, int) and min_width > 0:
         width = max(width, min_width)
-    selector.setFixedWidth(width)
+    max_width = selector.property(SETTINGS_SELECTOR_MAX_WIDTH_PROP)
     policy = selector.sizePolicy()
-    policy.setHorizontalPolicy(QSizePolicy.Policy.Fixed)
+    if isinstance(max_width, int) and max_width > 0:
+        width = min(width, max_width)
+        selector.setMinimumWidth(min(width, SETTINGS_SELECTOR_SHRINKS_TO))
+        selector.setMaximumWidth(width)
+        policy.setHorizontalPolicy(QSizePolicy.Policy.Expanding)
+    else:
+        selector.setFixedWidth(width)
+        policy.setHorizontalPolicy(QSizePolicy.Policy.Fixed)
     selector.setSizePolicy(policy)
 
 

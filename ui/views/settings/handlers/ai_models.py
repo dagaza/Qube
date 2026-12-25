@@ -18,7 +18,7 @@ from PyQt6.QtCore import Qt, QSize, pyqtSignal, QTimer, QFileSystemWatcher, QPro
 from PyQt6.QtGui import QFontMetrics, QResizeEvent, QShowEvent
 from core.audio_utils import get_input_devices, get_output_devices
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
-from core.network import is_port_open
+from core.inference.connections import ConnectionStore, InferenceConnection
 from core.settings_store import (
     default_user_settings_path,
     get_settings_store,
@@ -147,8 +147,23 @@ _SECTION_BUILDERS = {
 }
 
 
+def provider_label(connection: InferenceConnection) -> str:
+    return f"{connection.label} (Port {connection.port})"
+
+
 class AiModelsHandlersMixin:
     """Behavior extracted from SettingsView."""
+
+    def _sync_provider_label(self) -> None:
+        """Show the server that requests go to, and its model: the saved ones, whichever servers answer."""
+        if hasattr(self, "provider_selector"):
+            self.provider_selector.setText(provider_label(ConnectionStore().active()))
+            self.external_model_row.sync()
+
+    def _on_provider_selected(self, connection_id: str) -> None:
+        if self.llm_worker:
+            self.llm_worker.set_active_connection(connection_id)
+        self._sync_provider_label()
 
     def _sync_ai_provider_enabled_for_inference(self, mode: str) -> None:
         """LM Studio / Ollama only applies when routing to an external OpenAI-compatible server."""

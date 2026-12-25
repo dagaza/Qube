@@ -11,7 +11,6 @@ import os
 import queue
 import threading
 from typing import Any, Callable
-from urllib.parse import urlparse
 
 from core.app_settings import (
     DEFAULT_ENGINE_MODE,
@@ -55,6 +54,14 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
+from core.inference.capabilities import request_fields, uses_prompt_cache
+from core.inference.connections import ConnectionStore, InferenceConnection
+from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, what_is_loaded, with_model
+from core.inference.errors import Failure, from_end, from_exception, from_stream, raise_if_refused
+from core.inference.reasoning import WasReasoning, separate
+from core.inference.request_builder import normalize_roles
+from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
+from core.inference.stream_reader import Opened, StreamReader
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -77,7 +84,7 @@ from core.harmony_degeneration import (
     harmony_tail_degenerate,
     is_harmony_orphan_stream_fragment,
 )
-from core.harmony_protocol import harmony_stream_parser_enabled, is_harmony_contract
+from core.harmony_protocol import harmony_stream_parser_enabled, is_harmony_contract, is_harmony_model_name
 from core.llm_structured_log import structured_llm_log
 from core.conversation_health import (
     ConversationHealthState,
@@ -507,6 +514,18 @@ def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -
     return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
 
 
+def _configured_window(worker: Any) -> int | None:
+    """The Context limit setting, or the external server's window when that is smaller (CD35)."""
+    try:
+        value = int(getattr(worker, "context_window", 0) or 0)
+    except (TypeError, ValueError):
+        return None
+    reported = getattr(worker, "_server_window", None)
+    if value > 0 and reported and worker.engine_mode != "internal" and reported[0] == worker.connection:
+        value = min(value, reported[1])
+    return value if value > 0 else None
+
+
 def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
     """The current question, which can't give way: the last message when it is the user's, else ``worker.prompt``."""
     messages = [m for m in (history or []) if isinstance(m, dict)]
@@ -540,6 +559,18 @@ def _turn_token_counter(worker: Any) -> TokenCounter | None:
         return estimate_tokens(text) if n is None else int(n)
 
     return _count
+
+
+def _helper_messages(connection: InferenceConnection, messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """A helper job's messages. For a model whose template refuses a system message, its text leads the user's (CV52).
+
+    The server is asked anew which model it has loaded: a job can come before the first chat turn, and what a turn
+    was told stays as it is, since one may be running.
+    """
+    name = connection.model or what_is_loaded(connection).model
+    if resolve_prompt_layout(model_id=name, model_display_name=name).layout == "flatten_user":
+        messages = [{**m, "role": "user"} for m in messages]
+    return normalize_roles(messages)
 
 
 class LLMWorker(QThread):
@@ -589,7 +620,7 @@ class LLMWorker(QThread):
 
         self.prompt = ""
         self.session_id = None
-        self.api_url = "http://localhost:1234/v1/chat/completions"
+        self.connection: InferenceConnection = ConnectionStore().active()  # used by the external engine
 
         self.embedder = embedder
         self.store = store
@@ -632,6 +663,8 @@ class LLMWorker(QThread):
         self.mcp_auto_enabled = get_mcp_rag_auto_activator_enabled()
         self.temperature = get_llm_temperature()
         self.context_window = get_llm_context_limit()
+        self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
+        self._server_model: tuple[InferenceConnection, str] | None = None  # likewise, its loaded model
         self.output_token_limit_enabled = get_llm_output_token_limit_enabled()
         self.output_token_limit = get_llm_output_token_limit()
         # Sliding window: max DB messages to include in the chat completion (user-controlled).
@@ -675,13 +708,13 @@ class LLMWorker(QThread):
             return
         engine.set_sampling_overrides(**self._sampling_payload())
 
-    def _is_local_llm_service(self) -> bool:
-        """Only localhost inference gets cache_prompt / flush hints (OpenAI cloud may 400 on extras)."""
-        try:
-            host = (urlparse(self.api_url).hostname or "").lower()
-            return host in ("localhost", "127.0.0.1", "::1")
-        except Exception:
-            return False
+    def _connection_for_request(self) -> InferenceConnection:
+        """The external server to ask, with a model when it needs one. May raise ``ModelNotChosen``."""
+        chosen = self.connection
+        ready = with_model(chosen, ConnectionStore())
+        if self.connection is chosen:  # the user may have picked another meanwhile
+            self.connection = ready
+        return ready
 
     def _uses_external_http(self) -> bool:
         return getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal"
@@ -726,11 +759,23 @@ class LLMWorker(QThread):
         except Exception:
             return False
 
+    def _external_model_name(self) -> str:
+        """The model that answers on the external server: the chosen one, else the one the server has loaded, if it told
+        (CD41). Only for Qube's own decisions; a request never names a model that the user didn't choose."""
+        connection = self.connection
+        if connection.model or not self._server_model or self._server_model[0] != connection:
+            return connection.model
+        return self._server_model[1]
+
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
         """
         Resolved layout for this turn (PR1: observability only; messages unchanged).
         Internal engine uses load-time resolution from native telemetry when available.
+        An external server's model decides by its own name (CV7); without one the layout is the standard one.
         """
+        if self._uses_external_http():
+            name = self._external_model_name()
+            return resolve_prompt_layout(model_id=name, model_display_name=name)
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine:
             try:
                 snap = self._native_engine.get_model_reasoning_telemetry() or {}
@@ -758,43 +803,43 @@ class LLMWorker(QThread):
         """
         Tiny non-streaming completion so llama.cpp/LM Studio advance/rotate prompt cache
         away from the previous conversation. Unique user text avoids prefix-cache hits.
+        It is sent from a thread of its own: neither the window nor a turn waits for a busy server.
         """
-        if not self._uses_external_http():
-            return
-        if not self._is_local_llm_service():
-            return
+        connection = self.connection
         token = uuid.uuid4().hex[:10]
         body = {
             "messages": [{"role": "user", "content": f"[qube:ctx:{token}]"}],
             "max_tokens": 1,
             "temperature": 0,
             "stream": False,
-            "cache_prompt": False,
+            **request_fields(connection),
         }
-        try:
-            logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
-            r = requests.post(
-                self.api_url,
-                json=body,
-                timeout=(5, 25),
-                headers={"Connection": "close"},
-            )
+
+        def _send() -> None:
             try:
-                r.raise_for_status()
-            except Exception:
-                logger.debug("[LLM] KV hint HTTP status: %s", getattr(r, "status_code", "?"))
-            r.close()
-        except Exception as e:
-            logger.debug("[LLM] KV hint failed (safe to ignore): %s", e)
+                logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
+                r = requests.post(
+                    connection.chat_url,
+                    json=body,
+                    timeout=(5, 25),
+                    headers={"Connection": "close"},
+                )
+                try:
+                    r.raise_for_status()
+                except Exception:
+                    logger.debug("[LLM] KV hint HTTP status: %s", getattr(r, "status_code", "?"))
+                r.close()
+            except Exception as e:
+                logger.debug("[LLM] KV hint failed (safe to ignore): %s", e)
+
+        threading.Thread(target=_send, name="llm-kv-hint", daemon=True).start()
 
     def notify_active_session_changed(self, session_id) -> None:
         """
         UI focused a different chat thread while idle: hint the local server to drop reuse
         of the previous thread's prompt/KV state before the user sends another message.
         """
-        if not self._uses_external_http():
-            return
-        if not self._is_local_llm_service():
+        if not self._uses_external_http() or not uses_prompt_cache(self.connection):
             return
         if self.isRunning():
             return
@@ -809,9 +854,7 @@ class LLMWorker(QThread):
 
     def _ensure_cross_session_server_flush(self) -> None:
         """Before building the next completion, flush if this turn targets a different DB session."""
-        if not self._uses_external_http():
-            return
-        if not self._is_local_llm_service():
+        if not self._uses_external_http() or not uses_prompt_cache(self.connection):
             return
         sid = self.session_id
         last = self._last_completed_llm_session_id
@@ -1275,11 +1318,51 @@ class LLMWorker(QThread):
             value = recorded() if callable(recorded) else None
             if value:
                 return int(value)
+        return _configured_window(self)
+
+    def refresh_server_window(self, cancelled: Callable[[], bool] | None = None) -> None:
+        """Ask the external server which window its loaded model runs with (CD35). Once a turn, so that all its budgets
+        agree.
+
+        Ollama tells only once the model is loaded, so it is asked to load it first (CD39): the reply needs that anyway.
+        Never on the UI thread: a load can take minutes. ``cancelled`` ends the wait, by default when Stop is pressed.
+        """
+        if not self._uses_external_http():
+            return
         try:
-            value = int(getattr(self, "context_window", 0) or 0)
-        except (TypeError, ValueError):
-            return None
-        return value if value > 0 else None
+            connection = self._connection_for_request()
+        except (ModelNotChosen, requests.exceptions.RequestException):
+            return  # the request itself will say so
+        loaded = what_is_loaded(connection)
+        if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
+            loaded = what_is_loaded(connection)
+        window = loaded.window
+        self._server_model = (connection, loaded.model)
+        self._server_window = (connection, window) if window else None
+        if window and window < self.context_window:
+            logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
+
+    def _wait_for_load(self, connection: InferenceConnection, cancelled: Callable[[], bool]) -> bool:
+        """Whether the server has loaded the model. The request has a thread of its own, so that Stop is noticed."""
+        done = threading.Event()
+        loaded: list[bool] = []
+
+        def load() -> None:
+            try:
+                load_model(connection, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT))
+                loaded.append(True)
+            except requests.exceptions.RequestException as e:
+                logger.warning("[LLM] %s didn't load the model first: %s", connection.label, type(e).__name__)
+            finally:
+                done.set()
+
+        started = time.monotonic()
+        threading.Thread(target=load, name="external-load", daemon=True).start()
+        while not done.wait(0.1):
+            if cancelled():
+                return False
+        logger.info("[LLM] %s: %.1f s to load the model", connection.label, time.monotonic() - started)
+        return bool(loaded)
 
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""
@@ -1293,11 +1376,7 @@ class LLMWorker(QThread):
                     value = None
                 if value:
                     return int(value)
-        try:
-            value = int(getattr(self, "context_window", 0) or 0)
-        except (TypeError, ValueError):
-            return None
-        return value if value > 0 else None
+        return _configured_window(self)
 
     def _attached_document_text(
         self, history: list, other_sources: list, search: Callable[[], dict]
@@ -2071,7 +2150,7 @@ class LLMWorker(QThread):
             path = resolve_internal_model_path(get_internal_model_path() or "")
             model_name = os.path.basename(path) if path else ""
         else:
-            model_name = str(getattr(self, "api_url", "") or "external")
+            model_name = f"{self.connection.label}: {self._external_model_name() or 'its loaded model'}"
         exchange_id = getattr(self, "_debug_exchange_id", None)
         return {
             "request_id": exchange_id,
@@ -2622,19 +2701,32 @@ class LLMWorker(QThread):
             "max_tokens": max_tokens,
             "stream": False,
         }
-        if self._is_local_llm_service():
-            payload["cache_prompt"] = False
 
+        connection = self.connection
         try:
+            connection = self._connection_for_request()
+            payload["messages"] = _helper_messages(connection, messages)
+            payload.update(request_fields(connection))
             r = requests.post(
-                self.api_url,
+                connection.chat_url,
                 json=payload,
                 timeout=120,
                 headers={"Connection": "close"},
             )
-            return r.json()["choices"][0]["message"]["content"]
-        except Exception:
+            r.raise_for_status()
+            choice = r.json()["choices"][0]
+            finish = str(choice.get("finish_reason") or "")
+            content = str(choice["message"].get("content") or "")
+        except (LookupError, TypeError, ValueError, AttributeError):  # first: a body that isn't JSON raises both kinds
+            logger.warning("[LLM] helper request failed (%s): %s sent a reply that can't be read", debug_caller, connection.label)
             return ""
+        except (ModelNotChosen, requests.exceptions.RequestException) as e:
+            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, from_exception(e, connection).for_log(connection))
+            return ""
+        text = "".join(e.text for e in separate([Content(content), Finish(finish)]) if isinstance(e, Content))
+        if not text.strip():
+            logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, finish or "none")
+        return text
 
     def generate_with_progress(
         self,
@@ -2785,70 +2877,67 @@ class LLMWorker(QThread):
             "max_tokens": max_tokens,
             "stream": True,
         }
-        if self._is_local_llm_service():
-            payload["cache_prompt"] = False
         text = ""
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
+        connection: InferenceConnection | None = None
         try:
+            connection = self._connection_for_request()
+            payload["messages"] = _helper_messages(connection, messages)
+            payload.update(request_fields(connection))
             with requests.post(
-                self.api_url,
+                connection.chat_url,
                 json=payload,
                 stream=True,
                 timeout=(30, read_timeout_s),
                 headers={"Connection": "close"},
             ) as r:
-                r.raise_for_status()
-                for raw in r.iter_lines(decode_unicode=True):
+                raise_if_refused(r)
+                for event in separate(parse(r.iter_lines())):
                     if job_cancel.is_set():
                         progress["cancelled"] = True
                         text = ""
                         break
-                    line = (raw or "").strip()
-                    if not line.startswith("data:"):
-                        continue
-                    data = line[5:].strip()
-                    if data == "[DONE]":
+                    if isinstance(event, StreamError):
+                        raise RuntimeError(from_stream(event, connection).for_log(connection))
+                    if isinstance(event, Finish) and event.reason in ("stop", "length"):
                         break
-                    try:
-                        ch0 = (json.loads(data).get("choices") or [{}])[0]
-                    except Exception:
+                    if isinstance(event, WasReasoning):
+                        text = progress["text"] = ""
                         continue
-                    delta_obj = ch0.get("delta") or {}
-                    delta = str(delta_obj.get("content") or "")
-                    # S63 (V235): a server may stream the model's reasoning in a field of its own.
-                    reasoning_piece = str(
-                        delta_obj.get("reasoning_content") or delta_obj.get("reasoning") or ""
-                    )
-                    finish = ch0.get("finish_reason")
-                    if delta or not finish:
-                        t = time.monotonic()
-                        n_tokens += 1
-                        # Timestamps before the phase: the waiting side reads key by key.
-                        progress.update(tokens=n_tokens, last_token_at=t)
-                        if n_tokens == 1:
-                            progress.update(first_token_at=t)
-                        # A chunk with neither (a server's opening role chunk) keeps the phase.
-                        phase = "writing" if delta else ("thinking" if reasoning_piece else None)
-                        if phase and progress.get("phase") != phase:
-                            progress.update(phase_at=t, phase=phase)
-                    if delta:
-                        text += delta
+                    if not isinstance(event, (Content, Reasoning)):
+                        continue
+                    t = time.monotonic()
+                    n_tokens += 1
+                    # Timestamps before the phase: the waiting side reads key by key.
+                    progress.update(tokens=n_tokens, last_token_at=t)
+                    if n_tokens == 1:
+                        progress.update(first_token_at=t)
+                    # S63 (V235): a server may stream the model's reasoning in a field of its own. A chunk with
+                    # neither (a server's opening role chunk) keeps the phase.
+                    phase = "thinking" if isinstance(event, Reasoning) else ("writing" if event.text else None)
+                    if phase and progress.get("phase") != phase:
+                        progress.update(phase_at=t, phase=phase)
+                    if isinstance(event, Content) and event.text:
+                        text += event.text
                         progress["text"] = text
-                    if finish in ("stop", "length"):
-                        break
         except Exception as exc:
-            logger.warning("[LLM] external helper stream failed: %s", exc)
             progress["failed"] = True
             text = ""
-        out.append(text)
-        done.set()
+            why: Any = exc
+            if isinstance(exc, (ModelNotChosen, requests.exceptions.RequestException)):
+                asked = connection or self.connection
+                why = from_exception(exc, asked, opened=n_tokens > 0, silence_s=read_timeout_s).for_log(asked)
+            logger.warning("[LLM] external helper stream failed: %s", why)
+        finally:  # whatever happens, or the job waits for its longest limit
+            out.append(text)
+            done.set()
 
     # ============================================================
     def run(self):
         self._cancel_requested = False
-        self._active_stream_response = None
+        self._active_stream = None
         self._successfully_finished = False
         self.tps_metric.emit(0.0)
         # T3.3: reset skip/mode flags before the turn begins; _execute_llm_turn
@@ -3001,6 +3090,7 @@ class LLMWorker(QThread):
             )
 
         self._ensure_cross_session_server_flush()
+        self.refresh_server_window()
 
         history = self.db.get_session_history(self.session_id) if self.session_id else []
         # U26c: read before the history is shortened, so a long chat never counts as a new one.
@@ -5763,7 +5853,9 @@ class LLMWorker(QThread):
             has_retrieval_sources=effective_has_retrieval,
             engine_mode=getattr(self, "engine_mode", DEFAULT_ENGINE_MODE),
             internal_nvidia_family=self._is_internal_nvidia_family(),
-            instructions_stay_in_system=self._harmony_model_active(),
+            instructions_stay_in_system=(
+                is_harmony_model_name(self._external_model_name()) if self._uses_external_http() else self._harmony_model_active()
+            ),
             retrieval_context=retrieval_prompt_body,
             conversation_history=prompt_history,
             composer_conversation_ref=attachment_conversation_active,
@@ -5885,6 +5977,7 @@ class LLMWorker(QThread):
             )
             return final_text
 
+        messages = normalize_roles(messages)
         chat_format_mode = turn_ctx.chat_format_mode
         self._safe_truth_diff_l2_prompt(
             json.dumps(messages, ensure_ascii=False),
@@ -5904,156 +5997,193 @@ class LLMWorker(QThread):
             "stream": True,
             **gen_params["sampling_overrides"],
         }
-        if self._uses_external_http() and self._is_local_llm_service():
-            # llama.cpp server: avoid unbounded prompt-prefix / KV reuse across unrelated requests
-            payload["cache_prompt"] = False
-
-        self._safe_truth_diff_l1_engine_request(payload)
 
         current_sentence = ""
         final_text = ""
-        external_finish_reason = ""
+        external_finish_reason: str | None = None  # None until the server says that the reply has ended
+        opened = False
+        failure: Failure | None = None
+        connection = self.connection
         start = time.time()
         first_token = False
         first_token_ts: float | None = None
         output_token_count = 0
+        reasoning_since: float | None = None
+        reasoning_tokens = 0
+        replace_shown = False  # what the chat shows turned out to be reasoning
+        stream_wall_cap_s = float(self._MAX_STREAM_WALL_SECONDS)
         self._reset_tts_dedupe_state()
 
+        def _reasoning(piece: str, since: float) -> None:
+            """As on the built-in engine: shown in its own block; never spoken, checked or saved as the answer."""
+            nonlocal reasoning_since, reasoning_tokens, stream_wall_cap_s
+            if reasoning_since is None:
+                reasoning_since = since
+                stream_wall_cap_s += REASONING_STREAM_EXTRA_S
+            reasoning_tokens += self._estimate_output_tokens(piece)
+            self._turn_reasoning_text += piece
+            self.reasoning_streamed.emit(self.session_id or "", piece)
+
+        def _end_reasoning() -> None:
+            if reasoning_since is None or self._turn_reasoning_info:
+                return
+            self._turn_reasoning_info = {
+                "seconds": round(max(0.0, time.time() - reasoning_since), 1),
+                "tokens": reasoning_tokens,
+                "cut_short": "",
+            }
+            self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
+
+        def _new_guards() -> tuple[Any, OutputDegenerationStreamObserver]:
+            health = turn_ctx.conversation_health
+            return create_stream_repetition_guard(turn_ctx.generation_risk), OutputDegenerationStreamObserver(
+                rescore_every=health.degeneration_rescore_every if health is not None else 120
+            )
+
         try:
-            self._active_stream_response = requests.post(
-                self.api_url,
-                json=payload,
-                stream=True,
-                timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT),
-                headers={"Connection": "close"},
+            if self._cancel_requested:
+                return ""  # Stop, before anything was sent
+            connection = self._connection_for_request()
+            payload.update(request_fields(connection))
+            self._safe_truth_diff_l1_engine_request(payload)
+            reader = self._active_stream = StreamReader(
+                connection.chat_url, payload, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
             )
-            r = self._active_stream_response
-            r.raise_for_status()
-
             stream_wall_start = time.time()
-            repetition_guard = create_stream_repetition_guard(turn_ctx.generation_risk)
-            _health = turn_ctx.conversation_health
-            degeneration_observer = OutputDegenerationStreamObserver(
-                rescore_every=(
-                    _health.degeneration_rescore_every if _health is not None else 120
-                )
-            )
+            repetition_guard, degeneration_observer = _new_guards()
 
-            for line in r.iter_lines(decode_unicode=False):
-                if time.time() - stream_wall_start > self._MAX_STREAM_WALL_SECONDS:
+            for event in separate(reader.events(lambda: self._cancel_requested)):
+                if isinstance(event, Opened):
+                    opened = True
+                    stream_wall_start = time.time()
+                    continue
+                if time.time() - stream_wall_start > stream_wall_cap_s:
                     logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
                     break
-                if getattr(self, "_cancel_requested", False):
+                if isinstance(event, AnsweredBy):
+                    if connection.model and event.model != connection.model:  # LM Studio, for a name it doesn't know (CV41)
+                        logger.warning(
+                            "[LLM] %s answers with the model %s, not the chosen %s",
+                            connection.label, event.model, connection.model,
+                        )
+                elif isinstance(event, Finish):
+                    external_finish_reason = event.reason
+                elif isinstance(event, StreamError):
+                    failure = from_stream(event, connection)
                     break
+                elif isinstance(event, Reasoning):
+                    _reasoning(event.text, time.time())
+                elif isinstance(event, WasReasoning):
+                    if event.text:
+                        _reasoning(event.text, first_token_ts or time.time())
+                        _end_reasoning()
+                    current_sentence = final_text = ""
+                    replace_shown = first_token
+                    repetition_guard, degeneration_observer = _new_guards()
+                    self._reset_tts_dedupe_state()
+                    self.tts_turn_superseded.emit(self.session_id or "")
+                elif isinstance(event, Content) and event.text:
+                    delta = event.text
+                    _end_reasoning()
+                    if not first_token:
+                        self.ttft_latency.emit((time.time() - start) * 1000)
+                        first_token = True
+                        first_token_ts = time.time()
 
-                if not line:
-                    continue
+                    current_sentence += delta
+                    final_text += delta
+                    output_token_count += self._estimate_output_tokens(delta)
+                    if replace_shown:
+                        replace_shown = False
+                        self.stream_replaced.emit(self.session_id or "", final_text)
+                    else:
+                        self.token_streamed.emit(self.session_id or "", delta)
 
-                data = line.decode("utf-8")
+                    if any(p in delta for p in ".!?"):
+                        self._queue_tts_sentence(current_sentence)
+                        current_sentence = ""
 
-                if data.startswith("data: "):
-                    chunk = data[6:]
-                    if chunk.strip() == "[DONE]":
+                    if repetition_guard.observe(delta):
+                        logger.error(
+                            "[LLM] SSE stream degeneration detected (%s); cancelling.",
+                            repetition_guard.trip_reason,
+                        )
+                        self._mark_stream_degeneration_cancelled()
+                        self._mark_skip_enrichment("stream_repetition_cancelled")
                         break
 
-                    try:
-                        packet = json.loads(chunk)
-                        choice0 = packet["choices"][0]
-                        delta = choice0.get("delta", {}).get("content", "")
-                        finish = choice0.get("finish_reason")
-                        if finish:
-                            external_finish_reason = str(finish)
+                    if degeneration_observer.observe(delta):
+                        logger.error(
+                            "[LLM] Output degeneration HIGH during stream (%s); cancelling.",
+                            degeneration_observer.trip_reason,
+                        )
+                        self._mark_stream_degeneration_cancelled()
+                        self._mark_skip_enrichment("output_degeneration_stream_cancelled")
+                        break
 
-                        if delta:
-                            if not first_token:
-                                self.ttft_latency.emit((time.time() - start) * 1000)
-                                first_token = True
-                                first_token_ts = time.time()
-
-                            current_sentence += delta
-                            final_text += delta
-                            output_token_count += self._estimate_output_tokens(delta)
-                            self.token_streamed.emit(self.session_id or "", delta)
-
-                            if any(p in delta for p in ".!?"):
-                                self._queue_tts_sentence(current_sentence)
-                                current_sentence = ""
-
-                            if repetition_guard.observe(delta):
-                                logger.error(
-                                    "[LLM] SSE stream degeneration detected (%s); cancelling.",
-                                    repetition_guard.trip_reason,
-                                )
-                                self._mark_stream_degeneration_cancelled()
-                                self._mark_skip_enrichment("stream_repetition_cancelled")
-                                break
-
-                            if degeneration_observer.observe(delta):
-                                logger.error(
-                                    "[LLM] Output degeneration HIGH during stream (%s); cancelling.",
-                                    degeneration_observer.trip_reason,
-                                )
-                                self._mark_stream_degeneration_cancelled()
-                                self._mark_skip_enrichment("output_degeneration_stream_cancelled")
-                                break
-
-                    except json.JSONDecodeError:
-                        continue
-
-            raw_external_text = final_text
-            self._turn_model_finish = str(external_finish_reason or "")
-            if final_text:
-                final_text = strip_output_artifacts(final_text, harmony_active=False)
-
-            if final_text.strip():
-                trunc_reason = probable_max_tokens_truncation(
-                    final_text,
-                    stream_finish_reason=str(external_finish_reason or ""),
-                    max_tokens=int(gen_params.get("max_tokens", 0) or 0),
-                    limit_enabled=bool(
-                        getattr(self, "output_token_limit_enabled", True)
-                    ),
-                    completion_token_count=output_token_count or None,
-                )
-                if trunc_reason:
-                    self.turn_notice.emit(
-                        self.session_id or "",
-                        {"kind": "max_tokens", "reason": trunc_reason},
-                    )
-
-            if current_sentence.strip():
-                self._queue_tts_sentence(current_sentence)
-
-            self._completion_output_snapshot = CompletionOutputSnapshot(
-                engine_mode="external",
-                raw_text=raw_external_text or "",
-                after_worker_filters=final_text or "",
-                worker_return_text=final_text or "",
-            )
-
-            if self.session_id and final_text.strip():
-                final_text = self._append_help_canonical_action_if_needed(final_text)
-                final_text, all_ui_sources, _ = self._finalize_turn_citations(
-                    final_text,
-                    all_ui_sources,
-                )
-                self._persist_assistant_turn(final_text, all_ui_sources)
-
-            self._successfully_finished = True
-
-        except requests.exceptions.Timeout:
-            logger.error("LLM Connection Error: Request timed out.")
-            final_text = "Sorry, my brain disconnected (Timeout)."
-            self.token_streamed.emit(self.session_id or "", "\n\n*(Connection Timeout)*")
-
-        except Exception as e:
-            logger.error(f"LLM Connection Error: {e}")
-            final_text = "Sorry, my brain encountered an error."
-            self.token_streamed.emit(self.session_id or "", "\n\n*(Connection Error)*")
+        except (ModelNotChosen, requests.exceptions.RequestException) as e:
+            failure = from_exception(e, connection, opened=opened, silence_s=self._STREAM_READ_TIMEOUT)
 
         finally:
+            _end_reasoning()
             self._close_active_stream()
             self._emit_output_tps(output_token_count, first_token_ts)
+
+        raw_external_text = final_text
+        self._turn_model_finish = external_finish_reason or ""
+        if final_text:
+            final_text = strip_output_artifacts(final_text, harmony_active=False)
+
+        if self._cancel_requested:
+            failure = None  # the user ended it
+        elif failure is None and not self._turn_stream_degeneration_cancelled:
+            failure = from_end(
+                connection, text=final_text, reasoned=reasoning_since is not None, finish=external_finish_reason
+            )
+
+        if final_text.strip() and failure is None:
+            trunc_reason = probable_max_tokens_truncation(
+                final_text,
+                stream_finish_reason=external_finish_reason or "",
+                max_tokens=int(gen_params.get("max_tokens", 0) or 0),
+                limit_enabled=bool(
+                    getattr(self, "output_token_limit_enabled", True)
+                ),
+                completion_token_count=output_token_count or None,
+            )
+            if trunc_reason:
+                self.turn_notice.emit(
+                    self.session_id or "",
+                    {"kind": "max_tokens", "reason": trunc_reason},
+                )
+
+        if current_sentence.strip():
+            self._queue_tts_sentence(current_sentence)
+
+        self._completion_output_snapshot = CompletionOutputSnapshot(
+            engine_mode="external",
+            raw_text=raw_external_text or "",
+            after_worker_filters=final_text or "",
+            worker_return_text=final_text or "",
+        )
+
+        if failure is not None:
+            logger.error("[LLM] The reply failed: %s", failure.for_log(connection))
+            self._mark_skip_enrichment("connection_error")  # half a reply teaches the memory nothing (CD34)
+
+        if self.session_id and final_text.strip():
+            if failure is None:
+                final_text = self._append_help_canonical_action_if_needed(final_text)
+            final_text, all_ui_sources, _ = self._finalize_turn_citations(
+                final_text,
+                all_ui_sources,
+            )
+            self._persist_assistant_turn(final_text, all_ui_sources)
+
+        if failure is None:
+            self._successfully_finished = True
+        else:  # after the reply is saved, so that the chat can tell which messages it belongs to
+            self.turn_notice.emit(self.session_id or "", failure.notice(connection))
 
         self._persist_latest_routing_debug_record()
         return final_text
@@ -6647,10 +6777,16 @@ class LLMWorker(QThread):
         return final_text
 
     # --- SETTERS FOR THE UI BLUEPRINT ---
-    def set_provider(self, port: int):
-        self.api_url = f"http://localhost:{port}/v1/chat/completions"
-        self.status_update.emit(f"Switched LLM Provider (Port: {port})")
-        logger.info(f"LLM Provider API URL updated to: {self.api_url}")
+    def set_active_connection(self, connection_id: str) -> None:
+        """Save the server for the external engine, and use it from the next request on."""
+        ConnectionStore().set_active(connection_id)
+        self.reload_connection()
+        self.status_update.emit(f"Switched LLM Provider: {self.connection.label} (Port: {self.connection.port})")
+
+    def reload_connection(self) -> None:
+        """Use the connection and the model the settings name now."""
+        self.connection = ConnectionStore().active()
+        logger.info("[LLM] External requests go to %s", self.connection.chat_url)
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))
@@ -6804,13 +6940,10 @@ class LLMWorker(QThread):
         return force_web
 
     def _close_active_stream(self):
-        r = getattr(self, "_active_stream_response", None)
-        if r is not None:
-            try:
-                r.close()
-            except Exception:
-                pass
-            self._active_stream_response = None
+        reader = getattr(self, "_active_stream", None)
+        if reader is not None:
+            reader.close()
+            self._active_stream = None
 
     def _emit_web_search_audit(
         self,
@@ -6907,7 +7040,7 @@ class LLMWorker(QThread):
         self._persist_routing_debug_record(latest)
 
     def cancel_generation(self):
-        """Best-effort cancel: unblocks streaming reads; run() still finishes via finally."""
+        """Stop: a turn notices within a fraction of a second, whatever the server does; run() still finishes via finally."""
         logger.info(
             "[LLM] Cancel requested (engine_mode=%s, thread_running=%s).",
             getattr(self, "engine_mode", "unknown"),
@@ -6922,6 +7055,9 @@ class LLMWorker(QThread):
         """Switch between external OpenAI-compatible server and in-process llama.cpp."""
         m = "internal" if str(mode).lower().strip() == "internal" else "external"
         persist_engine_mode(m)
+        if m == "external" and self.engine_mode != "external":
+            ConnectionStore().choose_if_none()
+            self.reload_connection()
         self.engine_mode = m
         if self.isRunning():
             self.cancel_generation()

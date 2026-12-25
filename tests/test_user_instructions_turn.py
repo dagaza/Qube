@@ -318,7 +318,8 @@ def test_the_external_engine_gets_the_same_block(bench_for, tmp_path: Path) -> N
         raise llm_worker.requests.exceptions.ConnectionError("no server in this test")
 
     session = bench.db.create_session(title="u3a external")
-    bench.worker.set_engine_mode("external")
+    with patch("core.inference.connections.is_port_open", return_value=False):  # not this computer's own servers
+        bench.worker.set_engine_mode("external")
     try:
         with patch.object(store_module, "_store", store), patch.object(llm_worker.requests, "post", post):
             bench.worker.generate_response(QUESTION, session)
