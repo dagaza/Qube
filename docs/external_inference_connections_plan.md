@@ -250,6 +250,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV44 | **Ollama reports no window until the model is loaded,** so the first message still goes by the Context limit, and so does the first one after a pause: Ollama unloads an unused model after 5 minutes | Reproduced on the fake server: a 150-passage document as the first message is sent whole, about 21,800 tokens for a window of 4,096. The 5 minutes: `expires_at` in C1b's live `/api/ps` | A document attached to a first message is still cut silently, which is a common way to start | C2d for Ollama. LM Studio with a model it hasn't loaded: C10 |
 | CV45 | **The filters chosen by a model's name would do harm.** §5.7 wanted the Gemma and the Harmony clean-up of the built-in engine on external replies too | Run on sample replies. Gemma: `<\|channel>thought`, a thought, `<channel\|>` and an answer come out as the thought and the answer together. Harmony, on a gpt-oss reply the server didn't parse: only the word "analysis" is left, and good replies lose a closing "..." | They were made for the built-in engine's own prompts. Servers that know these models send the reasoning in a field; no recording has such markers | — (CD40) |
 | CV46 | **A saved answer that quotes a closing tag on a line of its own loses its start in the next turn's history.** `strip_saved_reasoning` can't tell it from old replies that carry reasoning | `strip_saved_reasoning` on such an answer in a code block | Both engines, rare, and only what the model is told: the chat shows the whole answer | — |
+| CV47 | **A reply whose first sentence is long can freeze Qube.** `extract_referent_from_assistant_answer` (`core/discourse_answer_patterns.py`) runs patterns whose time doubles with every few words like "the" or "and", because `re.I` lets a name match any word | Measured on ordinary words without a full stop: 0.001 s for 200 characters, 0.2 s for 400, no end within 25 s for 800. A loop that Qube itself stopped does the same | Both engines, and older than this plan. The whole window stands still, as Python runs nothing else meanwhile | A fix of its own, off `main` |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1251,6 +1252,18 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Tests:** each kind in the acceptance list above, plus overflow and an unfinished stream; partial text is saved, and nothing is saved when there is none; the message shows with notifications off; `generate()` returns `""`, never `None`, and logs the kind. The CV6, CV19 and CV24 markers go.
 - **Acceptance:** each case shows its own message in the chat; no key or full URL reaches the log.
 
+- **As built (2026-12-25):** `core/inference/errors.py` names each failure and words it. The worker ends every external turn in one place: it keeps what arrived, saves it, marks the turn so that memory extraction skips it, and sends one `connection_error` notice.
+  - **In the chat,** the explanation is a line of its own (`TurnErrorLabel`), under the reply or in its place, with notifications on or off. It isn't saved. It comes back after a visit to another chat, until the chat goes on or Qube closes.
+  - **Notifications:** with the window hidden, "The reply failed" and the reason replace "Reply ready".
+  - **`generate()`** checks the status, never returns `None`, leaves out inline reasoning, and logs why it returns nothing. Deep Research logs the same kinds.
+  - **No key and no address in the log:** the text of a 401 or 403 is never used, and addresses are cut from what a server says.
+  - **The end of a stream:** `[DONE]` without a finish reason gives `Finish("")`. Every recording has both, so "may be incomplete" doesn't appear on whole replies.
+  - **A reply that Qube cut itself,** at its time limit of 15 minutes, now says that it may be incomplete. One that it stopped for looping, or that the user stopped, says nothing, as before.
+  - **Departures:** a 404 means `ModelMissing` only when the server's words say so; otherwise another program on the port would be blamed on the model. A 400 of no known kind is `Refused` and shows what the server said; `UnsupportedParam` comes with its retry (C10). `Timeout` names no seconds, as listing models and the reply wait for different times. `TlsUntrusted` and `PolicyBlocked` wait for the stages that make them possible. The missing choice of a model (C2a) uses the same line now.
+  - **Titles** need nothing: a chat is titled from a saved question and its reply. A failed reply gives no title, and half a reply still comes with its question.
+  - `tests/test_inference_errors.py`, 49 tests. Thirty-six pieces were broken once: three of them needed a stricter test, one line proved needless and went, and two change nothing, as something later covers them. The CV6, CV10, CV19, CV24 and CV32 markers are gone.
+  - Not checked yet: on screen.
+
 **Brief (2026-12-25): C5b — history hygiene.** Size S.
 - **Change and why:** fixes CV17 (CD19).
 - **Touches:** new `core/inference/request_builder.py:normalize_roles`; called on `messages` just before the external payload is built (after 5876), and in `generate()` and the helper.
@@ -1948,11 +1961,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C4a is built: one parser, and a Stop that works (CV5, CV31, CV34).
 - C2c, C2d and C4a passed the owner's check on screen.
 - C4b is built: reasoning apart from the answer (CV18, CV33, the first half of CV11), and passed the owner's check on screen. CD40 is agreed.
-- **Next:** C5a.
+- C5a is built: a failed reply says what happened, and what arrived is kept (CV6, CV10, CV19, CV24, CV25, CV32, CV36).
+- **Next:** a check on screen of C5a, then C5b. CV47 needs a fix of its own.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV47, CD41, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV48, CD41, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -1976,7 +1990,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C2d | Built | `d3062a2` | Ollama loads the model first; CV44 fixed for Ollama; CD39 agreed |
 | 2026-12-25 | C4a | Built | `62c71cc` | `sse.py`, `stream_reader.py`; CV5, CV31 and CV34 fixed |
 | 2026-12-25 | C2c, C2d, C4a on screen | Passed | — | The owner's check with a real Ollama, six steps |
-| 2026-12-25 | C4b | Built | — | `reasoning.py`; CV18 and CV33 fixed, CV11 in part; CV45, CV46 added; CD40 agreed; on screen passed |
+| 2026-12-25 | C4b | Built | `74529e7` | `reasoning.py`; CV18 and CV33 fixed, CV11 in part; CV45, CV46 added; CD40 agreed; on screen passed |
+| 2026-12-25 | C5a | Built | — | `errors.py`, a line in the chat; CV6, CV10, CV19, CV24, CV25, CV32 and CV36 fixed; CV47 added |
 
 ---
 

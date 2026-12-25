@@ -35,7 +35,8 @@ def _chunk(finish_reason=None, **delta) -> dict:
     [
         ([b'data:{"choices":[{"delta":{"content":"a"}}]}'], [Content("a")]),
         ([b": ping", b"event: message", b"id: 5", b"retry: 10", b"", _chunk(content="a")], [Content("a")]),
-        ([_chunk(content="a"), b"data: [DONE]", _chunk(content="b")], [Content("a")]),
+        ([_chunk(content="a"), b"data: [DONE]", _chunk(content="b")], [Content("a"), Finish("")]),
+        ([_chunk("stop"), b"data: [DONE]"], [Finish("stop")]),
         ([{"choices": [], "prompt_filter_results": []}, {"choices": None}, {}, _chunk(content="a")], [Content("a")]),
         ([_chunk(role="assistant"), _chunk(content=None), {"choices": [{"delta": None}]}], [Content("")] * 3),
         ([_chunk("stop", content="a")], [Content("a"), Finish("stop")]),

@@ -12,6 +12,7 @@ from typing import Any
 
 import requests
 
+from core.inference.errors import raise_if_refused
 from core.inference.sse import StreamEvent, parse
 
 _POLL_S = 0.1
@@ -48,7 +49,7 @@ class StreamReader:
         url, payload, timeout = self._request
         try:
             with requests.post(url, json=payload, stream=True, timeout=timeout, headers={"Connection": "close"}) as reply:
-                reply.raise_for_status()
+                raise_if_refused(reply)
                 self._items.put(Opened())
                 for event in parse(reply.iter_lines()):
                     if self._left.is_set():

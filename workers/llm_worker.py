@@ -57,6 +57,7 @@ from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mo
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, loaded_window, with_model
+from core.inference.errors import Failure, from_end, from_exception, from_stream, raise_if_refused
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
 from core.inference.stream_reader import Opened, StreamReader
@@ -2673,6 +2674,7 @@ class LLMWorker(QThread):
             "stream": False,
         }
 
+        connection = self.connection
         try:
             connection = self._connection_for_request()
             payload.update(request_fields(connection))
@@ -2682,9 +2684,20 @@ class LLMWorker(QThread):
                 timeout=120,
                 headers={"Connection": "close"},
             )
-            return r.json()["choices"][0]["message"]["content"]
-        except Exception:
+            r.raise_for_status()
+            choice = r.json()["choices"][0]
+            finish = str(choice.get("finish_reason") or "")
+            content = str(choice["message"].get("content") or "")
+        except (LookupError, TypeError, ValueError, AttributeError):  # first: a body that isn't JSON raises both kinds
+            logger.warning("[LLM] helper request failed (%s): %s sent a reply that can't be read", debug_caller, connection.label)
             return ""
+        except (ModelNotChosen, requests.exceptions.RequestException) as e:
+            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, from_exception(e, connection).for_log(connection))
+            return ""
+        text = "".join(e.text for e in separate([Content(content), Finish(finish)]) if isinstance(e, Content))
+        if not text.strip():
+            logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, finish or "none")
+        return text
 
     def generate_with_progress(
         self,
@@ -2839,6 +2852,7 @@ class LLMWorker(QThread):
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
+        connection: InferenceConnection | None = None
         try:
             connection = self._connection_for_request()
             payload.update(request_fields(connection))
@@ -2849,14 +2863,14 @@ class LLMWorker(QThread):
                 timeout=(30, read_timeout_s),
                 headers={"Connection": "close"},
             ) as r:
-                r.raise_for_status()
+                raise_if_refused(r)
                 for event in separate(parse(r.iter_lines())):
                     if job_cancel.is_set():
                         progress["cancelled"] = True
                         text = ""
                         break
                     if isinstance(event, StreamError):
-                        raise RuntimeError(event.message)
+                        raise RuntimeError(from_stream(event, connection).for_log(connection))
                     if isinstance(event, Finish) and event.reason in ("stop", "length"):
                         break
                     if isinstance(event, WasReasoning):
@@ -2879,11 +2893,16 @@ class LLMWorker(QThread):
                         text += event.text
                         progress["text"] = text
         except Exception as exc:
-            logger.warning("[LLM] external helper stream failed: %s", exc)
             progress["failed"] = True
             text = ""
-        out.append(text)
-        done.set()
+            why: Any = exc
+            if isinstance(exc, (ModelNotChosen, requests.exceptions.RequestException)):
+                asked = connection or self.connection
+                why = from_exception(exc, asked, opened=n_tokens > 0, silence_s=read_timeout_s).for_log(asked)
+            logger.warning("[LLM] external helper stream failed: %s", why)
+        finally:  # whatever happens, or the job waits for its longest limit
+            out.append(text)
+            done.set()
 
     # ============================================================
     def run(self):
@@ -5948,7 +5967,10 @@ class LLMWorker(QThread):
 
         current_sentence = ""
         final_text = ""
-        external_finish_reason = ""
+        external_finish_reason: str | None = None  # None until the server says that the reply has ended
+        opened = False
+        failure: Failure | None = None
+        connection = self.connection
         start = time.time()
         first_token = False
         first_token_ts: float | None = None
@@ -5999,6 +6021,7 @@ class LLMWorker(QThread):
 
             for event in separate(reader.events(lambda: self._cancel_requested)):
                 if isinstance(event, Opened):
+                    opened = True
                     stream_wall_start = time.time()
                     continue
                 if time.time() - stream_wall_start > stream_wall_cap_s:
@@ -6013,7 +6036,8 @@ class LLMWorker(QThread):
                 elif isinstance(event, Finish):
                     external_finish_reason = event.reason
                 elif isinstance(event, StreamError):
-                    raise RuntimeError(event.message)
+                    failure = from_stream(event, connection)
+                    break
                 elif isinstance(event, Reasoning):
                     _reasoning(event.text, time.time())
                 elif isinstance(event, WasReasoning):
@@ -6064,67 +6088,69 @@ class LLMWorker(QThread):
                         self._mark_skip_enrichment("output_degeneration_stream_cancelled")
                         break
 
-            raw_external_text = final_text
-            self._turn_model_finish = str(external_finish_reason or "")
-            if final_text:
-                final_text = strip_output_artifacts(final_text, harmony_active=False)
-
-            if final_text.strip():
-                trunc_reason = probable_max_tokens_truncation(
-                    final_text,
-                    stream_finish_reason=str(external_finish_reason or ""),
-                    max_tokens=int(gen_params.get("max_tokens", 0) or 0),
-                    limit_enabled=bool(
-                        getattr(self, "output_token_limit_enabled", True)
-                    ),
-                    completion_token_count=output_token_count or None,
-                )
-                if trunc_reason:
-                    self.turn_notice.emit(
-                        self.session_id or "",
-                        {"kind": "max_tokens", "reason": trunc_reason},
-                    )
-
-            if current_sentence.strip():
-                self._queue_tts_sentence(current_sentence)
-
-            self._completion_output_snapshot = CompletionOutputSnapshot(
-                engine_mode="external",
-                raw_text=raw_external_text or "",
-                after_worker_filters=final_text or "",
-                worker_return_text=final_text or "",
-            )
-
-            if self.session_id and final_text.strip():
-                final_text = self._append_help_canonical_action_if_needed(final_text)
-                final_text, all_ui_sources, _ = self._finalize_turn_citations(
-                    final_text,
-                    all_ui_sources,
-                )
-                self._persist_assistant_turn(final_text, all_ui_sources)
-
-            self._successfully_finished = True
-
-        except ModelNotChosen as e:
-            logger.warning("[LLM] Nothing sent: %s", e)
-            self._mark_skip_enrichment("no_model")
-            final_text = str(e)
-            self.token_streamed.emit(self.session_id or "", final_text)
-
-        except requests.exceptions.Timeout:
-            logger.error("LLM Connection Error: Request timed out.")
-            final_text = "Sorry, my brain disconnected (Timeout)."
-            self.token_streamed.emit(self.session_id or "", "\n\n*(Connection Timeout)*")
-
-        except Exception as e:
-            logger.error(f"LLM Connection Error: {e}")
-            final_text = "Sorry, my brain encountered an error."
-            self.token_streamed.emit(self.session_id or "", "\n\n*(Connection Error)*")
+        except (ModelNotChosen, requests.exceptions.RequestException) as e:
+            failure = from_exception(e, connection, opened=opened, silence_s=self._STREAM_READ_TIMEOUT)
 
         finally:
             _end_reasoning()
             self._close_active_stream()
             self._emit_output_tps(output_token_count, first_token_ts)
+
+        raw_external_text = final_text
+        self._turn_model_finish = external_finish_reason or ""
+        if final_text:
+            final_text = strip_output_artifacts(final_text, harmony_active=False)
+
+        if self._cancel_requested:
+            failure = None  # the user ended it
+        elif failure is None and not self._turn_stream_degeneration_cancelled:
+            failure = from_end(
+                connection, text=final_text, reasoned=reasoning_since is not None, finish=external_finish_reason
+            )
+
+        if final_text.strip() and failure is None:
+            trunc_reason = probable_max_tokens_truncation(
+                final_text,
+                stream_finish_reason=external_finish_reason or "",
+                max_tokens=int(gen_params.get("max_tokens", 0) or 0),
+                limit_enabled=bool(
+                    getattr(self, "output_token_limit_enabled", True)
+                ),
+                completion_token_count=output_token_count or None,
+            )
+            if trunc_reason:
+                self.turn_notice.emit(
+                    self.session_id or "",
+                    {"kind": "max_tokens", "reason": trunc_reason},
+                )
+
+        if current_sentence.strip():
+            self._queue_tts_sentence(current_sentence)
+
+        self._completion_output_snapshot = CompletionOutputSnapshot(
+            engine_mode="external",
+            raw_text=raw_external_text or "",
+            after_worker_filters=final_text or "",
+            worker_return_text=final_text or "",
+        )
+
+        if failure is not None:
+            logger.error("[LLM] The reply failed: %s", failure.for_log(connection))
+            self._mark_skip_enrichment("connection_error")  # half a reply teaches the memory nothing (CD34)
+
+        if self.session_id and final_text.strip():
+            if failure is None:
+                final_text = self._append_help_canonical_action_if_needed(final_text)
+            final_text, all_ui_sources, _ = self._finalize_turn_citations(
+                final_text,
+                all_ui_sources,
+            )
+            self._persist_assistant_turn(final_text, all_ui_sources)
+
+        if failure is None:
+            self._successfully_finished = True
+        else:  # after the reply is saved, so that the chat can tell which messages it belongs to
+            self.turn_notice.emit(self.session_id or "", failure.notice(connection))
 
         self._persist_latest_routing_debug_record()
         return final_text

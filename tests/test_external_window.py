@@ -234,7 +234,7 @@ def test_no_chosen_model_loads_nothing(bench) -> None:
     bench.connect("ollama", "", OLLAMA_ID)
     bench.server.pages["/v1/models"] = {"data": None}
     asked = _unloaded(bench)
-    assert "has no chat model yet" in bench.ask().shown
+    assert "has no chat model yet" in bench.ask().explained
     assert not asked and not bench.server.requests
 
 

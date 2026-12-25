@@ -25,6 +25,8 @@ class Reasoning:
 
 @dataclass(frozen=True)
 class Finish:
+    """The reply has ended. Without a reason when the server only sent ``[DONE]``."""
+
     reason: str
 
 
@@ -56,7 +58,7 @@ def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
 
     Lines come as bytes and are UTF-8, whatever the headers say (CV34): let ``requests`` split them, never decode them.
     """
-    named = False
+    named = finished = False
     broken = 0
     for raw in lines:
         line = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
@@ -64,6 +66,8 @@ def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
             continue  # a blank line, a comment, or an event's name
         data = line[5:].strip()
         if data == "[DONE]":
+            if not finished:
+                yield Finish("")
             return
         try:
             packet = json.loads(data)
@@ -77,12 +81,14 @@ def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
             continue
         broken = 0
         if packet.get("error"):
-            yield _error(packet["error"])
+            yield error_of(packet["error"])
             return
         if not named and isinstance(packet.get("model"), str) and packet["model"]:
             named = True
             yield AnsweredBy(packet["model"])
-        yield from _choice(packet.get("choices"))
+        for event in _choice(packet.get("choices")):
+            finished = finished or isinstance(event, Finish)
+            yield event
         if isinstance(packet.get("usage"), dict):
             yield Usage(_count(packet["usage"], "prompt_tokens"), _count(packet["usage"], "completion_tokens"))
 
@@ -113,7 +119,7 @@ def _count(usage: dict[str, Any], field: str) -> int | None:
     return usage[field] if isinstance(usage.get(field), int) else None
 
 
-def _error(error: Any) -> StreamError:
+def error_of(error: Any) -> StreamError:
     """OpenAI's servers send an object, LM Studio sometimes a bare string (CV42)."""
     if not isinstance(error, dict):
         return StreamError(str(error))

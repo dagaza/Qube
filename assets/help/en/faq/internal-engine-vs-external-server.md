@@ -64,6 +64,19 @@ See [Generation parameters FAQ](generation-parameters.md) for how prompt pieces 
 - **Type a name…** at the end of the list takes the name of a model the server doesn't list.
 - Qube remembers the model for each server, and uses it again after a restart.
 
+## External Server: when a reply fails
+
+A line in the chat says what happened, under the reply or in its place. Text that had already arrived stays.
+
+| What the line says | What to do |
+|---|---|
+| **Can't reach** the server | Start LM Studio's server or Ollama, then ask again |
+| **No model loaded**, or no model with that name | Load it on the server, or pick one under **Model** in **Settings → AI & Models** |
+| **Longer than the model's context window** | Give the model a longer context on the server, lower **Context limit**, or start a new chat |
+| **Didn't answer in time**, or **stopped sending** | The server may be busy or still loading the model; try again |
+| **Spent the whole reply on thinking** | Try again, or raise **Max reply tokens** |
+| **Refused the request**, or **returned an error** | The line quotes the server; its own log says more |
+
 ## External Server: other Qube-specific behaviour
 
 - **One brain at a time** — switching **AI Engine** to External **unloads** Qube’s native `.gguf` to free VRAM (`Engine: External — native model unloaded`).

@@ -1,0 +1,145 @@
+"""What went wrong with a request to an external server, in words for the user (external inference plan, §5.8, C5a).
+
+The server's own fields decide first, then the status, then the words of its message.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+from urllib.parse import urlsplit
+
+import requests
+from urllib3.exceptions import ReadTimeoutError
+
+from core.inference.connections import InferenceConnection
+from core.inference.discovery import ModelNotChosen
+from core.inference.sse import StreamError, error_of
+
+_LONGEST_DETAIL = 300
+_PICK = "Settings → AI & Models"
+_TOO_LONG = re.compile(r"context.{0,20}(length|window|size)|n_ctx|prompt is too long|too many tokens", re.IGNORECASE)
+_NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found",
+                       re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class Failure:
+    kind: str
+    message: str  # for the user
+    status: int | None = None
+    detail: str = ""  # what the server said
+
+    def notice(self, connection: InferenceConnection) -> dict[str, Any]:
+        """The ``turn_notice`` payload."""
+        return {"kind": "connection_error", "error_kind": self.kind, "status": self.status, "label": connection.label,
+                "host": _host(connection), "detail": self.detail, "message": self.message}
+
+    def for_log(self, connection: InferenceConnection) -> str:
+        """No URL and no key: neither belongs in a log."""
+        status = f" ({self.status})" if self.status else ""
+        return f"{connection.label}: {self.kind}{status}{': ' if self.detail else ''}{self.detail}"
+
+
+def raise_if_refused(response: requests.Response) -> None:
+    """``raise_for_status`` for a stream: what the server says is read first, as the connection closes with the error."""
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        response.content  # keeps it
+        raise
+
+
+def from_exception(exc: Exception, connection: InferenceConnection, *, opened: bool = False, silence_s: float = 0) -> Failure:
+    """Why a request failed. ``opened``: the server had accepted it. ``silence_s``: how long Qube waits between two pieces."""
+    label = connection.label
+    if isinstance(exc, ModelNotChosen):
+        return Failure("ModelNotChosen", str(exc))
+    if isinstance(exc, requests.HTTPError) and exc.response is not None:
+        return _from_response(exc.response, connection)
+    timed_out = isinstance(exc, requests.Timeout) or any(isinstance(a, ReadTimeoutError) for a in exc.args)  # CV24
+    if opened and timed_out:
+        return Failure("Stall", f"{label} stopped sending for {silence_s:.0f} s; the reply may be incomplete.")
+    if opened:
+        return Failure("Incomplete", f"The connection to {label} broke; the reply may be incomplete.", detail=type(exc).__name__)
+    if timed_out:
+        return Failure("Timeout", f"{label} didn't answer in time. It may be busy, or still loading its model.")
+    return Failure("Unreachable", f"Can't reach {label} ({_host(connection)}). Check that it is running.", detail=type(exc).__name__)
+
+
+def from_stream(error: StreamError, connection: InferenceConnection) -> Failure:
+    """An error the server sent in place of the rest of the reply."""
+    detail = _tidy(error.message)
+    return _known(error, None, connection) or Failure("StreamError", f"{connection.label} stopped the reply: {detail}", detail=detail)
+
+
+def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, finish: str | None) -> Failure | None:
+    """What is wrong with a reply that ended by itself, if anything. ``finish``: the server's reason, None without an end."""
+    if finish == "content_filter":
+        return Failure("ContentFiltered", f"{connection.label}'s content filter stopped this reply.")
+    if not text.strip():
+        model = connection.model or "The model"
+        if reasoned and finish == "length":
+            return Failure("EmptyAnswer", f"{model} spent the whole reply on thinking and gave no answer. Try again, or raise "
+                                          f"Max reply tokens in {_PICK}.")
+        if reasoned:
+            return Failure("EmptyAnswer", f"{model} stopped after thinking and gave no answer. Try again.")
+        return Failure("EmptyAnswer", f"{connection.label} returned an empty reply. Try again.")
+    if finish is None:  # neither a finish reason nor [DONE] (CV32)
+        return Failure("Incomplete", "The reply may be incomplete.")
+    return None
+
+
+def _from_response(response: requests.Response, connection: InferenceConnection) -> Failure:
+    label, status = connection.label, response.status_code
+    error = _body_error(response)
+    detail = _tidy(error.message)
+    if status in (401, 403):  # its text can quote a part of the key
+        return Failure("AuthRejected", f"{label} rejected the credentials ({status}).", status)
+    if status == 429:
+        wait = str(response.headers.get("Retry-After") or "")
+        when = f"in {wait} s" if wait.isdigit() else "in a moment"
+        return Failure("RateLimited", f"{label} is busy. Try again {when}.", status, detail)
+    known = _known(error, status, connection)
+    if known:
+        return known
+    said = f": {detail}" if detail else "."
+    if status >= 500:
+        return Failure("ServerError", f"{label} returned an error ({status}){said}", status, detail)
+    return Failure("Refused", f"{label} refused the request ({status}){said}", status, detail)
+
+
+def _known(error: StreamError, status: int | None, connection: InferenceConnection) -> Failure | None:
+    label, detail = connection.label, _tidy(error.message)
+    said = f"{error.code} {error.message}"
+    if error.code == "content_filter":
+        return Failure("ContentFiltered", f"{label}'s content filter blocked this request.", status, detail)
+    if _TOO_LONG.search(said):
+        return Failure("ContextOverflow", "This is longer than the model's context window. Give the model a larger one in "
+                                          f"{label}, lower Context limit in {_PICK}, or start a new chat.", status, detail)
+    if _NO_MODEL.search(said):
+        what = f"no model named “{connection.model}”. Pick another" if connection.model else "no model loaded. Load one there, or pick one"
+        return Failure("ModelMissing", f"{label} has {what} in {_PICK}.", status, detail)
+    return None
+
+
+def _body_error(response: requests.Response) -> StreamError:
+    """OpenAI's shape, vLLM's flat one, or a bare string. A page of a proxy says nothing worth showing."""
+    try:
+        body = response.json()
+    except ValueError:
+        return StreamError("")
+    if not isinstance(body, dict):
+        return StreamError("")
+    error = body.get("error") or body
+    return error_of(error) if isinstance(error, str) or "message" in error else StreamError(str(body.get("detail") or ""))
+
+
+def _tidy(message: str) -> str:
+    """One line, not too long, with no web address in it."""
+    line = re.sub(r"https?://\S+", "…", " ".join(message.split()))
+    return line if len(line) <= _LONGEST_DETAIL else line[:_LONGEST_DETAIL].rstrip() + "…"
+
+
+def _host(connection: InferenceConnection) -> str:
+    return urlsplit(connection.base_url).netloc.rpartition("@")[2]

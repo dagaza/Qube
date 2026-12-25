@@ -211,7 +211,6 @@ def test_inline_reasoning_is_not_shown_or_spoken(bench, server) -> None:
 # ---------------------------------------------------------------- C5a
 
 
-@shows("CV6", "a failed helper request leaves no trace")
 def test_a_failed_helper_request_is_logged(bench, server) -> None:
     server.reply = error(500, "out of memory")
     with worker_log() as messages:
@@ -219,7 +218,6 @@ def test_a_failed_helper_request_is_logged(bench, server) -> None:
     assert any("500" in m for m in messages), messages
 
 
-@shows("CV19", "a reasoning model that ran out of budget gives None, and nothing is logged")
 def test_a_helper_reply_with_no_text(bench, server) -> None:
     server.reply = completion(None, finish_reason="length", reasoning_content=THOUGHT)
     with worker_log() as messages:
@@ -227,7 +225,6 @@ def test_a_helper_reply_with_no_text(bench, server) -> None:
     assert messages
 
 
-@shows("CV24", "a stall is reported as a connection error, and the text is lost")
 def test_a_stall_keeps_the_text(bench, server) -> None:
     server.reply = stream(text(HELLO), Pause(30))
     bench.worker._STREAM_READ_TIMEOUT = 0.3
@@ -235,7 +232,6 @@ def test_a_stall_keeps_the_text(bench, server) -> None:
     assert "Connection Error" not in turn.shown and turn.saved_reply == HELLO
 
 
-@shows("CV32", "a reply that was cut short looks finished")
 @pytest.mark.parametrize(
     "reply",
     [stream(text(HELLO), end="clean"), stream(text(HELLO), finish("content_filter"))],
@@ -248,7 +244,6 @@ def test_a_cut_reply_is_announced(bench, server, reply) -> None:
     assert [n["kind"] for n in turn.notices] == ["connection_error"]
 
 
-@shows("CV10", "every failure gives the same text, and what had arrived is lost")
 @pytest.mark.parametrize(
     "reply",
     [stream(text(HELLO), error_event("out of memory", 500)), stream(text(HELLO), end="dropped")],

@@ -53,6 +53,11 @@ class Turn:
     seconds: float = 0.0  # of the turn, or from Stop to its end
 
     @property
+    def explained(self) -> str:
+        """What the chat says went wrong."""
+        return " | ".join(n["message"] for n in self.notices if n["kind"] == "connection_error")
+
+    @property
     def saved_reply(self) -> str | None:
         return self.saved[-1][1] if self.saved and self.saved[-1][0] == "assistant" else None
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
@@ -93,6 +93,16 @@ def turn_complete_event(*, session_id: str, preview: str = "") -> NotificationEv
         dedupe_key=f"turn_complete:{session_id}",
         rate_limit_key="turn_complete",
         rate_limit_sec=0.0,
+    )
+
+
+def turn_failed_event(*, session_id: str, reason: str = "") -> NotificationEvent:
+    """In place of "Reply ready" when the reply failed; the chat itself says why."""
+    return replace(
+        turn_complete_event(session_id=session_id, preview=reason or "Open the chat to see what happened."),
+        title="The reply failed",
+        severity=NotificationSeverity.WARNING,
+        auto_dismiss_ms=10_000,
     )
 
 

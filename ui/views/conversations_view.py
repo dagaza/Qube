@@ -1231,6 +1231,24 @@ class ReasoningBlock(QFrame):
         self._toggle.setText(title)
 
 
+class TurnErrorLabel(QLabel):
+    """Why a reply failed, in the chat under what arrived of it. It isn't part of the reply, and isn't saved."""
+
+    def __init__(self, message: str, parent=None):
+        super().__init__(message, parent)
+        self.setObjectName("TurnErrorLabel")
+        self.setTextFormat(Qt.TextFormat.PlainText)  # it can quote a server
+        self.setWordWrap(True)
+        self.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+    def apply_style(self, *, text: str, rule: str, font_pt: float) -> None:
+        self.setStyleSheet(
+            f"QLabel {{ color: {text}; background: transparent; border-left: 3px solid {rule}; "
+            f"padding: 4px 0px 4px 10px; font-size: {max(7.0, float(font_pt) * 0.9):.1f}pt; }}"
+        )
+
+
 class AgentMessageContainer(QFrame):
     """Assistant turn body: markdown bubble + per-message actions share one width."""
 
@@ -1984,6 +2002,8 @@ class ConversationsView(QWidget):
         self._pending_citation_sources = None
         self._pending_evidence_transparency = None
         self._pending_stream_tokens_by_session: dict[str, str] = {}
+        # A chat's failed last reply: the explanation, and how many messages the chat had then.
+        self._turn_errors_by_session: dict[str, tuple[str, int]] = {}
         # Think: reasoning (and its end) that arrived while the chat was off-screen.
         self._pending_stream_reasoning_by_session: dict[str, str] = {}
         self._pending_stream_reasoning_end_by_session: dict[str, dict] = {}
@@ -2908,6 +2928,8 @@ class ConversationsView(QWidget):
                 w.setStyleSheet(
                     f"color: {qube_hdr}; font-weight: bold; font-size: {pt:.1f}pt; margin-top: 15px; background: transparent;"
                 )
+            elif isinstance(w, MessageWrapper) and isinstance(w.bubble, TurnErrorLabel):
+                self._style_turn_error(w.bubble)
         pl = getattr(self, "placeholder_lbl", None)
         if pl is not None:
             self._style_transcript_placeholder_label(pl)
@@ -3974,6 +3996,35 @@ class ConversationsView(QWidget):
             self._style_reasoning_block(block)
             container.attach_reasoning(block)
         return block
+
+    def show_turn_error(self, session_id: str, message: str) -> None:
+        """Explain a failed reply in its chat (CD34). It stays until the chat goes on, or Qube closes."""
+        sid = str(session_id or "")
+        message = str(message or "").strip()
+        if not sid or not message:
+            return
+        self._turn_errors_by_session[sid] = (message, len(self.db.get_session_history(sid) or []))
+        if sid == str(getattr(self, "active_session_id", "") or ""):
+            self._add_turn_error_row(message)
+            self._scroll_to_bottom()
+
+    def _restore_turn_error(self, session_id: str, message_count: int) -> None:
+        message, count = self._turn_errors_by_session.get(session_id, ("", 0))
+        if message and count == message_count:
+            self._add_turn_error_row(message)
+
+    def _add_turn_error_row(self, message: str) -> None:
+        self._hide_agent_typing_row()
+        self._clear_placeholders()
+        label = TurnErrorLabel(message)
+        self._style_turn_error(label)
+        wrapper = MessageWrapper(label, is_user=False)
+        self._register_reader_focus_tracking(wrapper)
+        self.transcript_layout.addWidget(wrapper)
+
+    def _style_turn_error(self, label: TurnErrorLabel) -> None:
+        theme = self._theme(getattr(self.window(), "_is_dark_theme", True))
+        label.apply_style(text=str(theme.text_secondary), rule=str(theme.warning), font_pt=self._scaled_chat_font_pt())
 
     def _style_reasoning_block(self, block: "ReasoningBlock") -> None:
         theme = self._theme(getattr(self.window(), "_is_dark_theme", True))
@@ -5522,6 +5573,7 @@ class ConversationsView(QWidget):
         # Reconcile stream chunks received while this session was not visible.
         self._flush_pending_stream_for_active_session()
         self._flush_agent_markdown_coalesce_immediate(finalize=True)
+        self._restore_turn_error(session_id, len(history))
 
         self._refresh_all_readability()
         self._scroll_to_bottom()

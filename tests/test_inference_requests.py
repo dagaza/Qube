@@ -79,7 +79,7 @@ def test_ollama_s_only_model_is_chosen(bench, server) -> None:
 def test_without_a_model_nothing_is_sent_and_the_user_is_told(bench, server, models, words) -> None:
     _ollama(bench, **models)
     turn = bench.ask()
-    assert server.requests == [] and turn.shown == turn.final and turn.shown.startswith(words)
+    assert server.requests == [] and turn.shown == turn.final == "" and turn.explained.startswith(words)
     assert turn.saved == [("user", QUESTION)] and turn.spoken == []
     assert bench.worker.generate(task=PrimaryEngineTask.memory_extraction, system="s", user="u") == ""
     result = bench.worker.generate_with_progress(task=PrimaryEngineTask.deep_research_synthesis, system="s", user="u")
