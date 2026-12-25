@@ -1,5 +1,23 @@
 ## [Unreleased]
 
+### Added
+- **External Server:** Choose which model answers with **Model** in **Settings → AI & Models**. The list comes from LM Studio or Ollama, and Qube remembers your choice for each. With **Loaded model**, LM Studio answers with the model it has loaded, as before.
+- **External Server:** When a model thinks before it answers, its thinking now appears in a folded block above the reply, as with the Internal Engine.
+
+### Changed
+- **External Server:** Qube now fits what it sends to the context window LM Studio or Ollama reports, when that is smaller than your **Context limit**. Ollama used to cut long prompts without saying so, and Qube's instructions or the start of a document could be lost.
+- **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
+
+### Fixed
+- **External Server:** Ollama now works. Qube didn't name a model, so Ollama refused every message.
+- **External Server:** Your choice of **External Provider** is now used and remembered. Messages always went to LM Studio after a restart. If you use Ollama, please choose it once more.
+- **External Server:** **Stop** now ends a reply at once and keeps the text so far. It could show an error and lose the text, or go on for up to three minutes.
+- **External Server:** After a failed reply, the next question in the same chat works again. Some models, such as Mistral, refused every later message.
+- **External Server:** A model's thinking no longer ends up in the reply, in what is read aloud or in memories. If a model only shows at the end that it was thinking, the first sentences may still be read aloud.
+- **External Server:** The model you last picked for the Internal Engine no longer changes how messages to LM Studio or Ollama are laid out, and gpt-oss there follows your custom instructions more closely.
+- **External Server:** Opening another chat no longer freezes the window while the server is busy.
+- **Deep research:** With an External Server, accents, dashes and non-Latin text in the findings are no longer garbled.
+
 ## [1.5.0] - 2026-12-24
 
 **In short:** tell Qube how to answer with **custom instructions**, write **your own skills**, and get answers from the whole of an attached document instead of a few passages. "Remember that …" now saves what you ask, and pasted text keeps its line breaks.

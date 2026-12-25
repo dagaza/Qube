@@ -306,6 +306,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD39 | **Before a turn, Ollama is asked to load the chosen model when it hasn't yet** (`/api/generate` without a prompt), so that its window is known from the first message on *Why:* CV44; the reply needs the model anyway. Measured: 0.07 s more in all |
 | CD40 | *(agreed 2026-12-25)* **No filter is chosen by the model's name on external replies.** What the server marks as reasoning, by field or tags, is taken out; the general clean-up at the end stays. Markers of Gemma and gpt-oss that a server leaves in the text get a rule of their own once a recording shows them. *Why:* CV45 |
 | CD41 | *(agreed 2026-12-25)* **Without a chosen model, LM Studio's loaded model decides the layout,** when exactly one chat model is loaded. The name comes from the answer that gives the window, so nothing more is asked, and it isn't sent with the request. *Why:* CV48 |
+| CD42 | *(agreed 2026-12-25)* **The live check with llama-server moves from Phase 0 to Phase 1.** *Why:* Settings offers only LM Studio and Ollama until Phase 1 |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1319,6 +1320,7 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 **Phase 0 docs:**
 - the help FAQ: CV13, the Model selector, provider persistence, and how reasoning models show their thinking;
 - the CHANGELOG.
+- **As built (2026-12-25):** each stage wrote its own help, so what was left was a section on models that think first, remembering the server, and the Think button on an external server (help 1.0.53, two search questions). The CHANGELOG has Phase 0's changes under Unreleased.
 
 **Phase 0 gate (§7.8).**
 
@@ -1547,8 +1549,8 @@ Real SSE captures (`tests/fixtures/inference_streams/`) of fixed synthetic promp
 Run manually, and nightly where an endpoint exists. It grows by phase:
 
 - **Servers:**
-  - Phase 0: LM Studio, Ollama and llama-server on this computer.
-  - Phase 1: llama-server on another LAN machine; vLLM or SGLang; a LiteLLM gateway (Docker or a rented GPU). The owner's LAN test machine covers the first two, and the gateway in front of them (§12.9).
+  - Phase 0: LM Studio and Ollama on this computer. llama-server moved to Phase 1 (CD42).
+  - Phase 1: llama-server on this computer and on another LAN machine; vLLM or SGLang; a LiteLLM gateway (Docker or a rented GPU). The owner's LAN test machine covers the first two, and the gateway in front of them (§12.9).
   - Phase 2: OpenAI or Azure OpenAI when keys are available; an HTTPS endpoint signed by a company-style CA; a proxy.
 - **Models on each server:**
   - an ordinary instruct model;
@@ -1990,11 +1992,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C6 is built: the external model decides its own layout (CV7, CV38). C5b and C6 passed the owner's check on screen.
 - C6b is built: on LM Studio's "Loaded model", the loaded model decides (CV48, CD41).
 - CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
-- **Next:** the Phase 0 docs and gate.
+- The Phase 0 help pages and CHANGELOG are written.
+- **Next:** the Phase 0 gate (§7.8), with real models: ask before each run.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV49, CD42, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV49, CD43, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2022,7 +2025,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C5a | Built | `2c6ffae` | `errors.py`, a line in the chat; CV6, CV10, CV19, CV24, CV25, CV32 and CV36 fixed; CV47 added |
 | 2026-12-25 | C5b | Built | `62661d1` | `normalize_roles`; CV17 fixed |
 | 2026-12-25 | C6 | Built | `c007029` | CV7 and CV38 fixed; CV48 added; CD41 agreed; on screen passed |
-| 2026-12-25 | C6b | Built | — | CV48 fixed (CD41) |
+| 2026-12-25 | C6b | Built | `bc9cd0e` | CV48 fixed (CD41) |
+| 2026-12-25 | Phase 0 docs | Built | — | Help 1.0.53, CHANGELOG |
 
 ---
 

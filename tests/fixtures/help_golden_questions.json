@@ -419,6 +419,29 @@
   },
   {
     "category": "faq",
+    "question": "Where does an external server model's thinking appear?",
+    "expected_doc_ids": [
+      "faq.internal_vs_external",
+      "features.settings.ai_models"
+    ],
+    "must_mention": [
+      "folded block",
+      "External"
+    ]
+  },
+  {
+    "category": "faq",
+    "question": "Which model answers when I use Ollama?",
+    "expected_doc_ids": [
+      "faq.internal_vs_external"
+    ],
+    "must_mention": [
+      "Ollama",
+      "Model"
+    ]
+  },
+  {
+    "category": "faq",
     "question": "What does LLM TTFT mean in Telemetry",
     "expected_doc_ids": ["faq.advanced_telemetry_interpreting"],
     "must_mention": ["TTFT", "first token"]

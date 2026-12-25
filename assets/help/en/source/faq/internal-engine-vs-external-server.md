@@ -8,6 +8,7 @@
 - Why doesn’t Qube’s **Context limit** match my LM Studio window?
 - Do **GPU offload layers** apply on External Server?
 - Which model answers when I use LM Studio or Ollama?
+- Where does an External Server model’s thinking appear, and can I turn it off?
 
 ## What it is
 
@@ -31,6 +32,7 @@ Switch engines in **Settings → AI & Models → Engine & routing** with **AI En
 | **Chat template (internal)** | Qube applies template when building messages | Host applies its own template |
 | **Temperature**, **Max reply tokens**, sampling | Qube sends on every chat request | Qube sends on every chat request |
 | **Chat history** window | Qube trims messages before the request | Qube trims messages before the request |
+| **Think** button | Shown for models that can reason | Not shown; the thinking still appears (see below) |
 | VRAM while chatting | Qube holds the loaded `.gguf` | Qube **unloads** native model when you switch to External |
 
 ## External Server: context limit quirks
@@ -62,7 +64,17 @@ See [Generation parameters FAQ](generation-parameters.md) for how prompt pieces 
 - **Ollama** needs a model's name with every request. If it has exactly one chat model, Qube chooses it for you. If it has several, pick one under **Model**.
 - **Refresh** asks the server for its list again, for example after you download a model. Models that only do embeddings or reranking are left out.
 - **Type a name…** at the end of the list takes the name of a model the server doesn't list.
-- Qube remembers the model for each server, and uses it again after a restart.
+- Qube remembers the server, and the model for each server, and uses them again after a restart.
+- The first time you switch to **External Server**, Qube looks for LM Studio and then for Ollama, and picks the first one that answers. After that it only changes when you change **External Provider**.
+
+## External Server: when a model thinks first
+
+Reasoning models such as Qwen3 or gpt-oss think before they answer.
+
+- **On screen:** the thinking goes in a folded block above the reply. It says **Thinking…** with the seconds, then **Thought for** and the time. Click it to read the thinking.
+- **Apart from the answer:** the thinking isn't copied with the reply, sent back to the model with your next message, or used for memories. It isn't read aloud either. Some models only show at the end that a text was thinking; Qube then moves it to the block, but may already have read a few sentences aloud.
+- **Turning it off:** the **Think** button is for the Internal Engine. For an External Server, look for a setting in LM Studio or Ollama, or choose a model that doesn't reason.
+- **No answer after the thinking:** see **Spent the whole reply on thinking** in the next section.
 
 ## External Server: when a reply fails
 
