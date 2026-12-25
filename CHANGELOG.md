@@ -1,6 +1,8 @@
 ## [Unreleased]
 
 ### Fixed
+- **Knowledge:** API keys for live sources are now kept. A key typed in **Settings → Knowledge** was lost at once, so sources that need one never worked and the others stayed on their lower anonymous limits. If you entered a key before, please enter it again. Keys set as environment variables always worked.
+- **Knowledge:** custom sources that need a key no longer fail while looking it up.
 - **Conversations:** Qube no longer freezes after a reply that starts with a very long sentence, or with a long stretch of text without a full stop or a line break.
 
 ## [1.5.0] - 2026-12-24
