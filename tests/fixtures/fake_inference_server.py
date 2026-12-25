@@ -178,6 +178,10 @@ class _Handler(BaseHTTPRequestHandler):
         self.fake._record(request)
         if not self._authorised():
             return
+        if self.path == "/api/show":
+            found = self.fake.show.get(body.get("model"))
+            self._run(error(404, "model not found") if found is None else lambda h, _b: h.send_json(200, found), body)
+            return
         refusal = self.fake._refusal(body)
         if refusal is not None:
             self._run(refusal, body)
@@ -211,6 +215,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "text/html" if html else "application/json")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Connection", "close")  # told, or a client reuses a dying connection
         for name, value in (headers or {}).items():
             self.send_header(name, value)
         self.end_headers()
@@ -220,6 +225,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Transfer-Encoding", "chunked")
+        self.send_header("Connection", "close")
         self.end_headers()
         self.wfile.flush()
 
@@ -252,6 +258,7 @@ class FakeInferenceServer:
         self.reply: Reply = stream(text("Hello there."), finish())
         self.replies: deque[Reply] = deque()
         self.pages: dict[str, Any] = {"/v1/models": model_list("test-model")}  # path -> JSON, or a reply
+        self.show: dict[Any, Any] = {}  # model -> what Ollama's /api/show says about it
         self.api_key: str | None = None
         self.model_required = False
         self.strict_alternation = False
@@ -277,12 +284,18 @@ class FakeInferenceServer:
     def requests(self) -> list[Request]:
         """The chat requests so far, without Qube's cache hints."""
         with self._lock:
-            return [r for r in self._requests if r.method == "POST" and not r.is_hint]
+            return [r for r in self._requests if r.path.endswith("/chat/completions") and not r.is_hint]
 
     @property
     def hints(self) -> list[Request]:
         with self._lock:
             return [r for r in self._requests if r.is_hint]
+
+    @property
+    def shown(self) -> list[Any]:
+        """The models that Ollama's /api/show was asked about."""
+        with self._lock:
+            return [r.body.get("model") for r in self._requests if r.path == "/api/show"]
 
     @property
     def page_requests(self) -> list[Request]:

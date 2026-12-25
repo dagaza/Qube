@@ -11,7 +11,6 @@ import os
 import queue
 import threading
 from typing import Any, Callable
-from urllib.parse import urlparse
 
 from core.app_settings import (
     DEFAULT_ENGINE_MODE,
@@ -55,6 +54,9 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
+from core.inference.capabilities import request_fields, uses_prompt_cache
+from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, ConnectionStore, InferenceConnection
+from core.inference.discovery import ModelNotChosen, with_model
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -589,7 +591,7 @@ class LLMWorker(QThread):
 
         self.prompt = ""
         self.session_id = None
-        self.api_url = "http://localhost:1234/v1/chat/completions"
+        self.connection: InferenceConnection = ConnectionStore().active()  # used by the external engine
 
         self.embedder = embedder
         self.store = store
@@ -675,13 +677,13 @@ class LLMWorker(QThread):
             return
         engine.set_sampling_overrides(**self._sampling_payload())
 
-    def _is_local_llm_service(self) -> bool:
-        """Only localhost inference gets cache_prompt / flush hints (OpenAI cloud may 400 on extras)."""
-        try:
-            host = (urlparse(self.api_url).hostname or "").lower()
-            return host in ("localhost", "127.0.0.1", "::1")
-        except Exception:
-            return False
+    def _connection_for_request(self) -> InferenceConnection:
+        """The external server to ask, with a model when it needs one. May raise ``ModelNotChosen``."""
+        chosen = self.connection
+        ready = with_model(chosen, ConnectionStore())
+        if self.connection is chosen:  # the user may have picked another meanwhile
+            self.connection = ready
+        return ready
 
     def _uses_external_http(self) -> bool:
         return getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal"
@@ -758,43 +760,43 @@ class LLMWorker(QThread):
         """
         Tiny non-streaming completion so llama.cpp/LM Studio advance/rotate prompt cache
         away from the previous conversation. Unique user text avoids prefix-cache hits.
+        It is sent from a thread of its own: neither the window nor a turn waits for a busy server.
         """
-        if not self._uses_external_http():
-            return
-        if not self._is_local_llm_service():
-            return
+        connection = self.connection
         token = uuid.uuid4().hex[:10]
         body = {
             "messages": [{"role": "user", "content": f"[qube:ctx:{token}]"}],
             "max_tokens": 1,
             "temperature": 0,
             "stream": False,
-            "cache_prompt": False,
+            **request_fields(connection),
         }
-        try:
-            logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
-            r = requests.post(
-                self.api_url,
-                json=body,
-                timeout=(5, 25),
-                headers={"Connection": "close"},
-            )
+
+        def _send() -> None:
             try:
-                r.raise_for_status()
-            except Exception:
-                logger.debug("[LLM] KV hint HTTP status: %s", getattr(r, "status_code", "?"))
-            r.close()
-        except Exception as e:
-            logger.debug("[LLM] KV hint failed (safe to ignore): %s", e)
+                logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
+                r = requests.post(
+                    connection.chat_url,
+                    json=body,
+                    timeout=(5, 25),
+                    headers={"Connection": "close"},
+                )
+                try:
+                    r.raise_for_status()
+                except Exception:
+                    logger.debug("[LLM] KV hint HTTP status: %s", getattr(r, "status_code", "?"))
+                r.close()
+            except Exception as e:
+                logger.debug("[LLM] KV hint failed (safe to ignore): %s", e)
+
+        threading.Thread(target=_send, name="llm-kv-hint", daemon=True).start()
 
     def notify_active_session_changed(self, session_id) -> None:
         """
         UI focused a different chat thread while idle: hint the local server to drop reuse
         of the previous thread's prompt/KV state before the user sends another message.
         """
-        if not self._uses_external_http():
-            return
-        if not self._is_local_llm_service():
+        if not self._uses_external_http() or not uses_prompt_cache(self.connection):
             return
         if self.isRunning():
             return
@@ -809,9 +811,7 @@ class LLMWorker(QThread):
 
     def _ensure_cross_session_server_flush(self) -> None:
         """Before building the next completion, flush if this turn targets a different DB session."""
-        if not self._uses_external_http():
-            return
-        if not self._is_local_llm_service():
+        if not self._uses_external_http() or not uses_prompt_cache(self.connection):
             return
         sid = self.session_id
         last = self._last_completed_llm_session_id
@@ -2071,7 +2071,7 @@ class LLMWorker(QThread):
             path = resolve_internal_model_path(get_internal_model_path() or "")
             model_name = os.path.basename(path) if path else ""
         else:
-            model_name = str(getattr(self, "api_url", "") or "external")
+            model_name = self.connection.model or self.connection.chat_url
         exchange_id = getattr(self, "_debug_exchange_id", None)
         return {
             "request_id": exchange_id,
@@ -2622,12 +2622,12 @@ class LLMWorker(QThread):
             "max_tokens": max_tokens,
             "stream": False,
         }
-        if self._is_local_llm_service():
-            payload["cache_prompt"] = False
 
         try:
+            connection = self._connection_for_request()
+            payload.update(request_fields(connection))
             r = requests.post(
-                self.api_url,
+                connection.chat_url,
                 json=payload,
                 timeout=120,
                 headers={"Connection": "close"},
@@ -2785,15 +2785,15 @@ class LLMWorker(QThread):
             "max_tokens": max_tokens,
             "stream": True,
         }
-        if self._is_local_llm_service():
-            payload["cache_prompt"] = False
         text = ""
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
         try:
+            connection = self._connection_for_request()
+            payload.update(request_fields(connection))
             with requests.post(
-                self.api_url,
+                connection.chat_url,
                 json=payload,
                 stream=True,
                 timeout=(30, read_timeout_s),
@@ -5904,15 +5904,11 @@ class LLMWorker(QThread):
             "stream": True,
             **gen_params["sampling_overrides"],
         }
-        if self._uses_external_http() and self._is_local_llm_service():
-            # llama.cpp server: avoid unbounded prompt-prefix / KV reuse across unrelated requests
-            payload["cache_prompt"] = False
-
-        self._safe_truth_diff_l1_engine_request(payload)
 
         current_sentence = ""
         final_text = ""
         external_finish_reason = ""
+        answered_by = ""
         start = time.time()
         first_token = False
         first_token_ts: float | None = None
@@ -5920,8 +5916,11 @@ class LLMWorker(QThread):
         self._reset_tts_dedupe_state()
 
         try:
+            connection = self._connection_for_request()
+            payload.update(request_fields(connection))
+            self._safe_truth_diff_l1_engine_request(payload)
             self._active_stream_response = requests.post(
-                self.api_url,
+                connection.chat_url,
                 json=payload,
                 stream=True,
                 timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT),
@@ -5958,6 +5957,13 @@ class LLMWorker(QThread):
 
                     try:
                         packet = json.loads(chunk)
+                        if connection.model and not answered_by:
+                            answered_by = str(packet.get("model") or connection.model)
+                            if answered_by != connection.model:  # LM Studio, for a name it doesn't know (CV41)
+                                logger.warning(
+                                    "[LLM] %s answers with the model %s, not the chosen %s",
+                                    connection.label, answered_by, connection.model,
+                                )
                         choice0 = packet["choices"][0]
                         delta = choice0.get("delta", {}).get("content", "")
                         finish = choice0.get("finish_reason")
@@ -6040,6 +6046,12 @@ class LLMWorker(QThread):
                 self._persist_assistant_turn(final_text, all_ui_sources)
 
             self._successfully_finished = True
+
+        except ModelNotChosen as e:
+            logger.warning("[LLM] Nothing sent: %s", e)
+            self._mark_skip_enrichment("no_model")
+            final_text = str(e)
+            self.token_streamed.emit(self.session_id or "", final_text)
 
         except requests.exceptions.Timeout:
             logger.error("LLM Connection Error: Request timed out.")
@@ -6648,9 +6660,9 @@ class LLMWorker(QThread):
 
     # --- SETTERS FOR THE UI BLUEPRINT ---
     def set_provider(self, port: int):
-        self.api_url = f"http://localhost:{port}/v1/chat/completions"
+        self.connection = ConnectionStore().get(OLLAMA_ID if port == 11434 else LMSTUDIO_ID)
         self.status_update.emit(f"Switched LLM Provider (Port: {port})")
-        logger.info(f"LLM Provider API URL updated to: {self.api_url}")
+        logger.info(f"LLM Provider API URL updated to: {self.connection.chat_url}")
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))

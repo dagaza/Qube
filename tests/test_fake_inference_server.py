@@ -111,6 +111,12 @@ def test_error_shapes(server, shape, where) -> None:
     assert (response.status, response.headers["Retry-After"], where(json.loads(response.read()))) == (429, "3", "Busy.")
 
 
+def test_the_end_of_a_connection_is_told(server) -> None:
+    for reply in (stream(text("Hi")), completion("Hi"), error(500)):
+        server.reply = reply
+        assert _send(server).headers["Connection"] == "close"
+
+
 def test_a_proxy_s_error_is_html(server) -> None:
     server.reply = error(502, "Bad gateway", shape="html")
     response = _send(server)
@@ -163,6 +169,13 @@ def test_pages(server) -> None:
     assert _send(server, "GET", "/api/tags").status == 500 and _send(server, "GET", "/props").status == 404
     assert [r.path for r in server.page_requests] == ["/v1/models", "/api/tags", "/props"] and server.requests == []
     assert model_list("a", owned_by="library")["data"] == [{"id": "a", "object": "model", "owned_by": "library"}]
+
+
+def test_ollama_s_model_details(server) -> None:
+    server.show = {"m": {"capabilities": ["completion"]}}
+    assert json.loads(_send(server, path="/api/show", body={"model": "m"}).read()) == {"capabilities": ["completion"]}
+    assert _send(server, path="/api/show", body={"model": "x"}).status == 404
+    assert server.shown == ["m", "x"] and server.requests == []
 
 
 def test_qube_s_cache_hints_are_kept_apart(server) -> None:

@@ -16,6 +16,7 @@ from PyQt6.QtCore import Qt
 
 import workers.llm_worker as llm_worker
 from core.database import DatabaseManager
+from core.inference.connections import LMSTUDIO_ID, InferenceConnection
 from rag.store import DocumentStore
 from tests.fixtures.fake_inference_server import FakeInferenceServer
 
@@ -61,7 +62,6 @@ class ExternalBench:
         store = DocumentStore(folder / "lance", expected_vector_dim=_DIM, quiet=True)
         self.worker = llm_worker.LLMWorker(_Embedder(), store, self.db, native_engine=None, sidecar_client=None)
         self.worker.engine_mode = "external"
-        self.worker.api_url = server.chat_url
         self.worker.USE_COGNITIVE_ROUTER = False  # plain chat, and no search
         self.worker._STREAM_CONNECT_TIMEOUT = 2
         self._turn = Turn("")
@@ -83,9 +83,13 @@ class ExternalBench:
 
     def reset(self) -> None:
         self.server.reset()
+        self.connect()
         self.worker._STREAM_READ_TIMEOUT = 5
         self.worker._last_completed_llm_session_id = None  # no cache hint before the first turn
         self.worker._server_kv_cleared_for_session_id = None
+
+    def connect(self, server_type: str = "lmstudio", model: str = "", connection_id: str = LMSTUDIO_ID) -> None:
+        self.worker.connection = InferenceConnection(connection_id, "The server", server_type, self.server.base_url, model)
 
     def new_session(self) -> str:
         return self.db.create_session(title="external")

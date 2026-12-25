@@ -123,10 +123,10 @@ def test_accents_in_the_chat(bench, server) -> None:
 # ---------------------------------------------------------------- C2a
 
 
-@shows("CV3", "no request carries a model")
 @pytest.mark.parametrize("job", ["chat", "generate", "helper"])
 def test_a_server_that_requires_a_model(bench, server, job) -> None:
     server.model_required = True
+    bench.connect("ollama", "test-model")
     if job == "chat":
         assert bench.ask().saved_reply == HELLO
     elif job == "generate":
@@ -136,7 +136,6 @@ def test_a_server_that_requires_a_model(bench, server, job) -> None:
         assert _helper(bench).text == HELLO
 
 
-@shows("CV35", "opening another chat waits for the server")
 def test_opening_another_chat_does_not_wait(bench, server) -> None:
     server.hint_delay = 1.0
     bench.worker._last_completed_llm_session_id = "another chat"

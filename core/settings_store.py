@@ -424,6 +424,8 @@ class SettingsStore:
                 return self._coerce_knowledge_source_preferences(value)
             if not isinstance(value, dict):
                 return _SKIP
+            if key == "qube.inference.connections":  # each connection's fields, not numbers
+                return {str(k): dict(v) for k, v in value.items() if isinstance(v, dict)}
             out: dict[str, float] = {}
             for k, v in value.items():
                 try:
