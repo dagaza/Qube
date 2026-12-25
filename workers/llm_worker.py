@@ -57,6 +57,7 @@ from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mo
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, loaded_window, with_model
+from core.inference.reasoning import WasReasoning, separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
 from core.inference.stream_reader import Opened, StreamReader
 from core.message_lines import message_lines, one_line, restore_lines
@@ -2849,7 +2850,7 @@ class LLMWorker(QThread):
                 headers={"Connection": "close"},
             ) as r:
                 r.raise_for_status()
-                for event in parse(r.iter_lines()):
+                for event in separate(parse(r.iter_lines())):
                     if job_cancel.is_set():
                         progress["cancelled"] = True
                         text = ""
@@ -2858,6 +2859,9 @@ class LLMWorker(QThread):
                         raise RuntimeError(event.message)
                     if isinstance(event, Finish) and event.reason in ("stop", "length"):
                         break
+                    if isinstance(event, WasReasoning):
+                        text = progress["text"] = ""
+                        continue
                     if not isinstance(event, (Content, Reasoning)):
                         continue
                     t = time.monotonic()
@@ -5949,7 +5953,37 @@ class LLMWorker(QThread):
         first_token = False
         first_token_ts: float | None = None
         output_token_count = 0
+        reasoning_since: float | None = None
+        reasoning_tokens = 0
+        replace_shown = False  # what the chat shows turned out to be reasoning
+        stream_wall_cap_s = float(self._MAX_STREAM_WALL_SECONDS)
         self._reset_tts_dedupe_state()
+
+        def _reasoning(piece: str, since: float) -> None:
+            """As on the built-in engine: shown in its own block; never spoken, checked or saved as the answer."""
+            nonlocal reasoning_since, reasoning_tokens, stream_wall_cap_s
+            if reasoning_since is None:
+                reasoning_since = since
+                stream_wall_cap_s += REASONING_STREAM_EXTRA_S
+            reasoning_tokens += self._estimate_output_tokens(piece)
+            self._turn_reasoning_text += piece
+            self.reasoning_streamed.emit(self.session_id or "", piece)
+
+        def _end_reasoning() -> None:
+            if reasoning_since is None or self._turn_reasoning_info:
+                return
+            self._turn_reasoning_info = {
+                "seconds": round(max(0.0, time.time() - reasoning_since), 1),
+                "tokens": reasoning_tokens,
+                "cut_short": "",
+            }
+            self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
+
+        def _new_guards() -> tuple[Any, OutputDegenerationStreamObserver]:
+            health = turn_ctx.conversation_health
+            return create_stream_repetition_guard(turn_ctx.generation_risk), OutputDegenerationStreamObserver(
+                rescore_every=health.degeneration_rescore_every if health is not None else 120
+            )
 
         try:
             if self._cancel_requested:
@@ -5961,19 +5995,13 @@ class LLMWorker(QThread):
                 connection.chat_url, payload, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
             )
             stream_wall_start = time.time()
-            repetition_guard = create_stream_repetition_guard(turn_ctx.generation_risk)
-            _health = turn_ctx.conversation_health
-            degeneration_observer = OutputDegenerationStreamObserver(
-                rescore_every=(
-                    _health.degeneration_rescore_every if _health is not None else 120
-                )
-            )
+            repetition_guard, degeneration_observer = _new_guards()
 
-            for event in reader.events(lambda: self._cancel_requested):
+            for event in separate(reader.events(lambda: self._cancel_requested)):
                 if isinstance(event, Opened):
                     stream_wall_start = time.time()
                     continue
-                if time.time() - stream_wall_start > self._MAX_STREAM_WALL_SECONDS:
+                if time.time() - stream_wall_start > stream_wall_cap_s:
                     logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
                     break
                 if isinstance(event, AnsweredBy):
@@ -5986,8 +6014,20 @@ class LLMWorker(QThread):
                     external_finish_reason = event.reason
                 elif isinstance(event, StreamError):
                     raise RuntimeError(event.message)
+                elif isinstance(event, Reasoning):
+                    _reasoning(event.text, time.time())
+                elif isinstance(event, WasReasoning):
+                    if event.text:
+                        _reasoning(event.text, first_token_ts or time.time())
+                        _end_reasoning()
+                    current_sentence = final_text = ""
+                    replace_shown = first_token
+                    repetition_guard, degeneration_observer = _new_guards()
+                    self._reset_tts_dedupe_state()
+                    self.tts_turn_superseded.emit(self.session_id or "")
                 elif isinstance(event, Content) and event.text:
                     delta = event.text
+                    _end_reasoning()
                     if not first_token:
                         self.ttft_latency.emit((time.time() - start) * 1000)
                         first_token = True
@@ -5996,7 +6036,11 @@ class LLMWorker(QThread):
                     current_sentence += delta
                     final_text += delta
                     output_token_count += self._estimate_output_tokens(delta)
-                    self.token_streamed.emit(self.session_id or "", delta)
+                    if replace_shown:
+                        replace_shown = False
+                        self.stream_replaced.emit(self.session_id or "", final_text)
+                    else:
+                        self.token_streamed.emit(self.session_id or "", delta)
 
                     if any(p in delta for p in ".!?"):
                         self._queue_tts_sentence(current_sentence)
@@ -6078,6 +6122,7 @@ class LLMWorker(QThread):
             self.token_streamed.emit(self.session_id or "", "\n\n*(Connection Error)*")
 
         finally:
+            _end_reasoning()
             self._close_active_stream()
             self._emit_output_tps(output_token_count, first_token_ts)
 

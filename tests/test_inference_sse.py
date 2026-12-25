@@ -9,6 +9,7 @@ import pytest
 import requests
 
 from core import helper_progress_wait as hpw
+from core.inference.reasoning import separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, Usage, parse
 from core.inference.stream_reader import Opened, StreamReader
 from core.llm_execution_contract import PrimaryEngineTask
@@ -152,3 +153,14 @@ def test_deep_research_never_takes_half_a_report_for_a_whole_one(bench) -> None:
     bench.server.reply = stream(text("Half a report"), error_event("out of memory", 500))
     result = bench.worker.generate_with_progress(task=PrimaryEngineTask.deep_research_synthesis, system="s", user="u")
     assert (result.status, result.text) == (hpw.STATUS_FAILED, "")
+
+
+@pytest.mark.parametrize("capture", CAPTURES, ids=lambda p: p.stem)
+def test_separating_changes_no_recorded_reply(capture) -> None:
+    def joined(events, kind) -> str:
+        return "".join(e.text for e in events if isinstance(e, kind))
+
+    events = _events(*capture.read_bytes().split(b"\n"))
+    after = list(separate(events))
+    assert joined(after, Reasoning) == joined(events, Reasoning)
+    assert joined(after, Content) == joined(events, Content).lstrip() and len(after) == len(events)

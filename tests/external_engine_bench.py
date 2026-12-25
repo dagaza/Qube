@@ -45,6 +45,8 @@ class Turn:
     shown: str = ""
     spoken: list[str] = field(default_factory=list)
     reasoning: str = ""
+    reasoning_ends: list[dict[str, Any]] = field(default_factory=list)
+    log: list[str] = field(default_factory=list)  # what the chat view and the voice were told, in order
     notices: list[dict[str, Any]] = field(default_factory=list)
     final: str = ""
     saved: list[tuple[str, str]] = field(default_factory=list)  # the whole chat, (role, text)
@@ -74,14 +76,30 @@ class ExternalBench:
         self.worker.token_streamed.connect(self._on_token, direct)
         self.worker.sentence_ready.connect(lambda t, _s: self._turn.spoken.append(t), direct)
         self.worker.reasoning_streamed.connect(self._on_reasoning, direct)
+        self.worker.reasoning_finished.connect(self._on_reasoning_end, direct)
+        self.worker.stream_replaced.connect(self._on_replaced, direct)
+        self.worker.tts_turn_superseded.connect(self._on_superseded, direct)
         self.worker.turn_notice.connect(lambda _s, n: self._turn.notices.append(dict(n)), direct)
         self.worker.response_finished.connect(self._on_finished, direct)
 
     def _on_token(self, _session: str, token: str) -> None:
         self._turn.shown += token
+        self._turn.log.append("text")
 
     def _on_reasoning(self, _session: str, piece: str) -> None:
         self._turn.reasoning += piece
+        self._turn.log.append("reasoning")
+
+    def _on_reasoning_end(self, _session: str, info: dict[str, Any]) -> None:
+        self._turn.reasoning_ends.append(info)
+        self._turn.log.append("reasoning ends")
+
+    def _on_replaced(self, _session: str, text: str) -> None:
+        self._turn.shown = text
+        self._turn.log.append("replaced")
+
+    def _on_superseded(self, _session: str) -> None:
+        self._turn.log.append("speech dropped")
 
     def _on_finished(self, _session: str, final: str) -> None:
         self._turn.final = final

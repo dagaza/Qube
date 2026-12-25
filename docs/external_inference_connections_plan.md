@@ -248,6 +248,8 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV42 | **LM Studio refuses a prompt larger than its window with a bare string:** a 400 with `{"error": "The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 7520>= n_ctx: 4096). …"}`. No code and no `param`; its other errors have OpenAI's shape | LM Studio 0.4.9, live (C1b) | The overflow check must read both shapes, and know these words | C5a (kind and text), C10 (overflow retry) |
 | CV43 | **A short menu in Settings hides part of its last entry.** The height counts 32 px an entry, but the theme draws 44: with two entries, 14 px are cut and a scroll bar shows | `prestige_menu.py`, `_build_prestige_menu`; rendered offscreen (C2b) | Cosmetic, and older than this plan. The Model menu measures its entries instead | Outside this plan; C2b for its own menu |
 | CV44 | **Ollama reports no window until the model is loaded,** so the first message still goes by the Context limit, and so does the first one after a pause: Ollama unloads an unused model after 5 minutes | Reproduced on the fake server: a 150-passage document as the first message is sent whole, about 21,800 tokens for a window of 4,096. The 5 minutes: `expires_at` in C1b's live `/api/ps` | A document attached to a first message is still cut silently, which is a common way to start | C2d for Ollama. LM Studio with a model it hasn't loaded: C10 |
+| CV45 | **The filters chosen by a model's name would do harm.** §5.7 wanted the Gemma and the Harmony clean-up of the built-in engine on external replies too | Run on sample replies. Gemma: `<\|channel>thought`, a thought, `<channel\|>` and an answer come out as the thought and the answer together. Harmony, on a gpt-oss reply the server didn't parse: only the word "analysis" is left, and good replies lose a closing "..." | They were made for the built-in engine's own prompts. Servers that know these models send the reasoning in a field; no recording has such markers | — (CD40) |
+| CV46 | **A saved answer that quotes a closing tag on a line of its own loses its start in the next turn's history.** `strip_saved_reasoning` can't tell it from old replies that carry reasoning | `strip_saved_reasoning` on such an answer in a code block | Both engines, rare, and only what the model is told: the chat shows the whole answer | — |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -300,6 +302,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD37 | **A model is chosen for the user only when the server requires one,** and only when exactly one listed model isn't an embedding or reranking model. On LM Studio and llama-server the default stays "Loaded model", with no `model` sent *Why:* CV39. Pinning the only listed model would change what LM Studio's users get after they load another one |
 | CD38 | **"Reset this page" on AI & Models also resets the connection and the chosen models.** Phase 0 has only the built-in connections; C8 decides about the user's own *Why:* The keys are new, so the reset list needs a decision |
 | CD39 | **Before a turn, Ollama is asked to load the chosen model when it hasn't yet** (`/api/generate` without a prompt), so that its window is known from the first message on *Why:* CV44; the reply needs the model anyway. Measured: 0.07 s more in all |
+| CD40 | *(agreed 2026-12-25)* **No filter is chosen by the model's name on external replies.** What the server marks as reasoning, by field or tags, is taken out; the general clean-up at the end stays. Markers of Gemma and gpt-oss that a server leaves in the text get a rule of their own once a recording shows them. *Why:* CV45 |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1214,6 +1217,16 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Tests:** a field, inline tags, tags split across chunks, a lone closing tag, a tag quoted in an answer, reasoning and no answer. For each: shown, spoken, saved, and what memory extraction gets. The CV18 and CV33 markers go.
 - **Acceptance:** no reasoning in the saved reply in any of them, and none spoken except before a lone closing tag; the block closes when the answer starts, or at Stop.
 
+- **As built (2026-12-25):** `core/inference/reasoning.py`. `separate()` sits between the parser and whoever reads the events. It turns tagged text into `Reasoning`, and gives `WasReasoning` when a closing tag without an opening one shows that all the text so far was reasoning. The chat and Deep Research both use it.
+  - **In the chat,** reasoning goes to the block the built-in engine uses, which doesn't need the Think button. It is saved with the reply, apart from it. It isn't spoken, isn't in the next turn's history, and isn't in the text memory extraction reads. The block closes when the answer starts, at the end, at Stop and on an error.
+  - **A lone closing tag** counts when it begins or ends its line, no opening tag came before it, and it isn't in a code block. The reasoning then moves to the block, speech that waits is dropped, and the answer takes the text's place with its first words. If the chat isn't the open one at that moment, it is put right when the reply ends.
+  - **The turn's time limit** grows by 5 minutes once a model reasons, as on the built-in engine. There is no limit on the reasoning itself (CD18).
+  - **Speed** on the fake server is that of C4a.
+  - **Departures:** no filter by the model's name (CV45, CD40). Deep Research was not in the brief; its reports carried inline reasoning too.
+  - **Not in this stage:** `generate()` doesn't use a stream, and still returns inline reasoning; C5a takes it in. Reasoning without an answer shows the block and nothing else until C5a.
+  - `tests/test_inference_reasoning.py`, 94 tests, some with the real chat view. Twenty-two pieces were broken once; six of them needed a test more, and one line proved needless and went. The CV18 and CV33 markers are gone.
+  - On screen (2026-12-25, the owner, qwen3:0.6b on a real Ollama): the five steps passed.
+
 **C5 — Real errors, and history hygiene** (was C4, plus CD19).
 
 - `core/inference/errors.py` with the §5.8 classification, structured fields first. It includes `Stall` (CV24), `ContentFiltered` (CV25), `EmptyAnswer` and `Stopped`.
@@ -1229,7 +1242,7 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 
 **Brief (2026-12-25): C5a — errors that say what happened.** Size M.
 - **Change and why:** fixes CV6, CV10, CV24, CV25, CV32 and CV36, and logs CV19; implements CD34. A notification alone can be suppressed, so the message goes in the chat.
-- **Touches:** new `core/inference/errors.py`; the main stream's error handling (6044–6058); `generate()` (2584); `main.py:840`; `ui/views/conversations_view.py` (a line under the reply, in the theme's colours); `docs/` and the FAQ.
+- **Touches:** new `core/inference/errors.py`; the main stream's error handling (6044–6058); `generate()` (2584), which also leaves out inline reasoning (`separate()`, C4b); `main.py:840`; `ui/views/conversations_view.py` (a line under the reply, in the theme's colours); `docs/` and the FAQ.
 - **`ContextOverflow` in Phase 0:** there is no retry until C10, so its message is shown at once and names what the user can do: a longer context on the server, a lower Context limit, or a new chat.
 - **Leaves alone:** the built-in engine's error texts, and retries (CD10, C7).
 - **Depends on / unblocks:** C4a / C7, C12.
@@ -1934,11 +1947,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C2d is built: Ollama's model is loaded before the prompt is sized (CV44, CD39).
 - C4a is built: one parser, and a Stop that works (CV5, CV31, CV34).
 - C2c, C2d and C4a passed the owner's check on screen.
-- **Next:** C4b.
+- C4b is built: reasoning apart from the answer (CV18, CV33, the first half of CV11), and passed the owner's check on screen. CD40 is agreed.
+- **Next:** C5a.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV45, CD40, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV47, CD41, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -1960,8 +1974,9 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C2a, C3, C2b on screen | Passed | — | The owner's check with a real Ollama, ten steps |
 | 2026-12-25 | C2c | Built | `ba16462` | The reported window bounds the prompt; CV37 fixed once the model is loaded; CV44 added |
 | 2026-12-25 | C2d | Built | `d3062a2` | Ollama loads the model first; CV44 fixed for Ollama; CD39 agreed |
-| 2026-12-25 | C4a | Built | — | `sse.py`, `stream_reader.py`; CV5, CV31 and CV34 fixed |
+| 2026-12-25 | C4a | Built | `62c71cc` | `sse.py`, `stream_reader.py`; CV5, CV31 and CV34 fixed |
 | 2026-12-25 | C2c, C2d, C4a on screen | Passed | — | The owner's check with a real Ollama, six steps |
+| 2026-12-25 | C4b | Built | — | `reasoning.py`; CV18 and CV33 fixed, CV11 in part; CV45, CV46 added; CD40 agreed; on screen passed |
 
 ---
 

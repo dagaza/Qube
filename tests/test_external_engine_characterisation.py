@@ -192,10 +192,8 @@ def test_deep_research_text(bench, server, words) -> None:
 @pytest.mark.parametrize(
     "pieces",
     [
-        pytest.param(("<think>\n", THOUGHT, "\n</think>\n\n", ANSWER), id="tags",
-                     marks=shows("CV18", "inline reasoning is part of the answer")),
-        pytest.param((THOUGHT, "\n</think>\n\n", ANSWER), id="only the closing tag",
-                     marks=shows("CV33", "reasoning whose opening tag was in the prompt is part of the answer")),
+        pytest.param(("<think>\n", THOUGHT, "\n</think>\n\n", ANSWER), id="tags"),
+        pytest.param((THOUGHT, "\n</think>\n\n", ANSWER), id="only the closing tag"),
     ],
 )
 def test_inline_reasoning_is_not_saved(bench, server, pieces) -> None:
@@ -204,7 +202,6 @@ def test_inline_reasoning_is_not_saved(bench, server, pieces) -> None:
     assert turn.saved_reply == turn.final == ANSWER and THOUGHT in turn.reasoning
 
 
-@shows("CV18", "inline reasoning is shown and spoken")
 def test_inline_reasoning_is_not_shown_or_spoken(bench, server) -> None:
     server.reply = stream(*map(text, ("<think>\n", THOUGHT, "\n</think>\n\n", ANSWER)), finish())
     turn = bench.ask()
