@@ -254,6 +254,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV48 | **On LM Studio the model's name is usually unknown,** as "Loaded model" is the default. The layout is then the standard one, and a loaded gpt-oss gets the user's instructions before the question, where it follows a contradicting message less often (UD53) | Test of C6 with an empty name. LM Studio's `/api/v0/models`, which every turn already reads for the window, gives the loaded model's `id` beside `loaded_context_length` | gpt-oss, and models that need another layout, are served less well on LM Studio's default | C6b |
 | CV49 | **A message over 14,000 characters is shortened without telling the user,** on both engines and whatever the window (`_bound_session_history`, `CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS`). Only the model reads that it was cut. Older than this plan | Live, 2026-12-25: 63,389 pasted characters became about 14,000, with no notice. Ollama then cut the prompt again, from 5,727 to its 4,096 tokens (CV22), as rows of figures take about 2.5 characters a token, not 4 | A long pasted text is answered from its first part, or from its last part once the server has cut it, and nothing says so | Open; the server's half is C10 |
 | CV50 | **Ollama goes on reading a prompt after the client has hung up.** Stop before the first word is immediate in Qube, but the model works on | Live, 2026-12-25, Ollama 0.20.2, Mistral 7B on the processor: after Stop, all 8 cores stayed busy for the 6 s measured. The same with plain `curl`: the request ended with it, the model read on for the 45 s measured. Stop while thinking or mid-answer does end the work | The next question waits until the old prompt is read | None: it is Ollama's own behaviour, and closing sooner doesn't change it |
+| CV51 | **"Raise Max reply tokens" can be the wrong advice.** When a model spends the whole reply on thinking, the notice says so and names that setting. But a brief question's limit is Qube's own, lower one, and the window can be the real bound | Live, 2026-12-25, Phi-4 mini reasoning on LM Studio: a request with `max_tokens` 1,536, the setting being 4,096 | The user changes a setting that may not help | Open; the reasoning allowance (CD18, C11) removes most cases |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1347,6 +1348,15 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **The first piece came after** 17.9 s (p50) and 28.8 s (p95), 47 messages. The wait grows with the prompt, about 3,000 characters in 18 s, so most of the prompt seems to be read anew each time: a case for C20.
 - **Limit:** the format Ollama gives the imported file doesn't reject roles out of order, so the relay's check stands in for it. LM Studio may enforce the model's own template (step 3).
 
+**Step 3, so far (LM Studio, Phi-4 mini reasoning Q4_K_M, window 4,096, processor only): not finished, not passed.**
+- **Scenarios:** no fault of Qube's found. An overflow is an error on LM Studio, and Qube names it. Two of six memory extractions came back empty, as Phi spent all 1,000 tokens on thinking (CV19).
+- **Stop before the first word:** LM Studio was idle about 4 s after the client left (compare CV50).
+- **The chat stopped at message 31 of 52,** as the computer ran short of memory: another large job ran beside it, and LM Studio's prompt cache had grown.
+  - 429 and a server that is down gave the right messages. The dropped connection wasn't tested: Phi gave no answer to break.
+  - Six messages had no answer; four of them spent the whole limit on thinking. Qube said so each time (CV51), and the chat went on.
+  - From message 18 Phi often wrote nonsense, once with a broken `<think s-` in the reply. **Cause not known.** Overflowing the window doesn't explain it: after 148 and after 1,623 tokens too many, sent without Qube, the next replies were good. The settings were the same on good and bad messages.
+- **Still to do:** a complete chat with a thinking model, and Mistral 7B. The script now keeps whole requests, so that a bad reply can be replayed.
+
 ### Phase 1 — Any endpoint, reliably (C7–C14)
 
 **C7 — Inference client and stream consumer** (was C6, plus CD16 and CD22).
@@ -2017,11 +2027,12 @@ Stop, report, and wait for the owner when any of these happens:
 - CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
 - The Phase 0 help pages and CHANGELOG are written.
 - The Phase 0 gate's steps 1 and 2 (Ollama: two small models, then Mistral 7B) passed.
-- **Next:** step 3 of the Phase 0 gate (§6), LM Studio without the graphics chip: ask before the run. The script is `../qube-scratch/inference/gate/run.sh`.
+- Step 3 (LM Studio without the graphics chip) is begun, not passed.
+- **Next:** finish step 3 (§6), once enough memory is free: ask before the run. The script is `../qube-scratch/inference/gate/run.sh`.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV51, CD43, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV52, CD43, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2052,7 +2063,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C6b | Built | `bc9cd0e` | CV48 fixed (CD41) |
 | 2026-12-25 | Phase 0 docs | Built | `be2cbe4` | Help 1.0.53, CHANGELOG |
 | 2026-12-25 | Phase 0 gate, step 1 | Passed | `dbdbe2f` | Ollama 0.20.2, qwen3 0.6B and qwen2.5 0.5B; CV49 added, Q13 answered; no code |
-| 2026-12-25 | Phase 0 gate, step 2 | Passed | — | Ollama 0.20.2, Mistral 7B v0.3 Q4_K_M; CV50 added; no code |
+| 2026-12-25 | Phase 0 gate, step 2 | Passed | `d8e0547` | Ollama 0.20.2, Mistral 7B v0.3 Q4_K_M; CV50 added; no code |
+| 2026-12-25 | Phase 0 gate, step 3 | Not finished | — | LM Studio, Phi-4 mini reasoning: scenarios done, chat stopped at 31 of 52 for memory; CV51 added; no code |
 
 ---
 
