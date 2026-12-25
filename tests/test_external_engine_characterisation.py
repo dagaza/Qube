@@ -1,8 +1,6 @@
 """What an external server gets, and what the user gets when it misbehaves (external inference plan, C1a).
 
-Each ``xfail`` shows one finding of the plan's §3. They are strict: the stage that fixes a finding makes its test pass,
-which fails the suite until the marker goes, so no fix is silent. The tests without a marker hold today and must go on
-holding.
+Each finding of the plan's §3 that Phase 0 fixes had a strict ``xfail`` here until its stage was built. All of them hold now.
 """
 from __future__ import annotations
 
@@ -31,10 +29,6 @@ ANSWER = "Tomatoes like sun."
 CHAT_KEYS = {"messages", "temperature", "max_tokens", "stream", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty",
              "cache_prompt"}
 HELPER_KEYS = {"messages", "temperature", "max_tokens", "stream", "cache_prompt"}
-
-
-def shows(finding: str, why: str):
-    return pytest.mark.xfail(strict=True, raises=AssertionError, reason=f"{finding}: {why}")
 
 
 @pytest.fixture(scope="module")
@@ -257,7 +251,6 @@ def test_a_failure_keeps_the_text(bench, server, reply) -> None:
 # ---------------------------------------------------------------- C5b
 
 
-@shows("CV17", "a failed turn leaves two user messages in a row")
 def test_the_question_after_a_failed_turn(bench, server) -> None:
     server.strict_alternation = True
     first = bench.ask()

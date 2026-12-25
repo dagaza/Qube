@@ -1262,7 +1262,7 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - **Departures:** a 404 means `ModelMissing` only when the server's words say so; otherwise another program on the port would be blamed on the model. A 400 of no known kind is `Refused` and shows what the server said; `UnsupportedParam` comes with its retry (C10). `Timeout` names no seconds, as listing models and the reply wait for different times. `TlsUntrusted` and `PolicyBlocked` wait for the stages that make them possible. The missing choice of a model (C2a) uses the same line now.
   - **Titles** need nothing: a chat is titled from a saved question and its reply. A failed reply gives no title, and half a reply still comes with its question.
   - `tests/test_inference_errors.py`, 49 tests. Thirty-six pieces were broken once: three of them needed a stricter test, one line proved needless and went, and two change nothing, as something later covers them. The CV6, CV10, CV19, CV24 and CV32 markers are gone.
-  - Not checked yet: on screen.
+  - On screen (2026-12-25, the owner): the five steps passed.
 
 **Brief (2026-12-25): C5b — history hygiene.** Size S.
 - **Change and why:** fixes CV17 (CD19).
@@ -1276,6 +1276,13 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - with the flattened layout there is no system message, and the first message is still the user's.
 - **Tests:** one, two and three failed turns; a leading reply; empty messages; each layout with custom instructions, a skill, sources and an attached document, checking that the current question stays last; line breaks kept; an already valid history returned unchanged. The CV17 marker goes.
 - **Acceptance:** in strict mode the question after a failed turn succeeds, in new and existing chats; for chats without failures, requests are identical to before.
+
+- **As built (2026-12-25):** `core/inference/request_builder.py` has `normalize_roles`. It runs on the finished message list of a chat turn, and on those of `generate()` and Deep Research. The built-in engine's path branches off before it.
+  - **Both assumptions hold.** Every layout puts the current question, with all that Qube places around it, in the last message. The token budget already drops a leading reply; the function would mend it too.
+  - **A chat without failures** sends the same messages as before, in every layout and with each kind of extra content.
+  - **Departure:** a question sent again after a failure is asked once, not twice.
+  - The saved chat is untouched, so chats with old failures work again too.
+  - `tests/test_inference_request_builder.py`, 40 tests. It tries every chat of up to six messages, and one to three failed turns on a strict server. Thirteen pieces were broken once, and each break was caught. The CV17 marker is gone, and with it the last one.
 
 **C6 — Prompt layout from the external model** (was C5).
 
@@ -1961,8 +1968,10 @@ Stop, report, and wait for the owner when any of these happens:
 - C4a is built: one parser, and a Stop that works (CV5, CV31, CV34).
 - C2c, C2d and C4a passed the owner's check on screen.
 - C4b is built: reasoning apart from the answer (CV18, CV33, the first half of CV11), and passed the owner's check on screen. CD40 is agreed.
-- C5a is built: a failed reply says what happened, and what arrived is kept (CV6, CV10, CV19, CV24, CV25, CV32, CV36).
-- **Next:** a check on screen of C5a, then C5b. CV47 needs a fix of its own.
+- C5a is built: a failed reply says what happened, and what arrived is kept (CV6, CV10, CV19, CV24, CV25, CV32, CV36), and passed the owner's check on screen.
+- C5b is built: a failed turn no longer breaks the next one (CV17).
+- CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
+- **Next:** C6.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
@@ -1991,7 +2000,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C4a | Built | `62c71cc` | `sse.py`, `stream_reader.py`; CV5, CV31 and CV34 fixed |
 | 2026-12-25 | C2c, C2d, C4a on screen | Passed | — | The owner's check with a real Ollama, six steps |
 | 2026-12-25 | C4b | Built | `74529e7` | `reasoning.py`; CV18 and CV33 fixed, CV11 in part; CV45, CV46 added; CD40 agreed; on screen passed |
-| 2026-12-25 | C5a | Built | — | `errors.py`, a line in the chat; CV6, CV10, CV19, CV24, CV25, CV32 and CV36 fixed; CV47 added |
+| 2026-12-25 | C5a | Built | `2c6ffae` | `errors.py`, a line in the chat; CV6, CV10, CV19, CV24, CV25, CV32 and CV36 fixed; CV47 added |
+| 2026-12-25 | C5b | Built | — | `normalize_roles`; CV17 fixed |
 
 ---
 

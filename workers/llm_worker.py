@@ -59,6 +59,7 @@ from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, loaded_window, with_model
 from core.inference.errors import Failure, from_end, from_exception, from_stream, raise_if_refused
 from core.inference.reasoning import WasReasoning, separate
+from core.inference.request_builder import normalize_roles
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
 from core.inference.stream_reader import Opened, StreamReader
 from core.message_lines import message_lines, one_line, restore_lines
@@ -2668,7 +2669,7 @@ class LLMWorker(QThread):
             return result
 
         payload = {
-            "messages": messages,
+            "messages": normalize_roles(messages),
             "temperature": temperature,
             "max_tokens": max_tokens,
             "stream": False,
@@ -2843,7 +2844,7 @@ class LLMWorker(QThread):
     ) -> None:
         """External engine: stream one helper reply, filling ``progress`` like the native engine."""
         payload: dict[str, Any] = {
-            "messages": messages,
+            "messages": normalize_roles(messages),
             "temperature": temperature,
             "max_tokens": max_tokens,
             "stream": True,
@@ -5945,6 +5946,7 @@ class LLMWorker(QThread):
             )
             return final_text
 
+        messages = normalize_roles(messages)
         chat_format_mode = turn_ctx.chat_format_mode
         self._safe_truth_diff_l2_prompt(
             json.dumps(messages, ensure_ascii=False),
