@@ -2051,13 +2051,14 @@ Stop, report, and wait for the owner when any of these happens:
 - C5b is built: a failed turn no longer breaks the next one (CV17).
 - C6 is built: the external model decides its own layout (CV7, CV38). C5b and C6 passed the owner's check on screen.
 - C6b is built: on LM Studio's "Loaded model", the loaded model decides (CV48, CD41).
-- CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
+- CV47 is fixed on `fix/long-first-sentence-freeze` (PR #148, merged as `989b677`).
 - The Phase 0 help pages and CHANGELOG are written.
 - The Phase 0 gate's steps 1 and 2 (Ollama: two small models, then Mistral 7B) passed.
 - Step 3 (LM Studio without the graphics chip): the chats are done with Mistral 7B and Nemotron 3 Nano; Mistral's helper jobs failed (CV52).
 - C6c is built: helper jobs follow the external model's layout. Step 3 passed after it, and with it the Phase 0 gate.
-- **Next:** the owner's word on pushing the branch and on Phase 0's PR. Then Phase 1's kick-off review, which decides on CV49, CV51, CV53 and the retry without a system message (CV52). The gate's script is `../qube-scratch/inference/gate/run.sh`.
-- Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
+- Phase 0's PR is #147, open; the owner merges it.
+- **Next:** Phase 1's kick-off review, which decides on CV49, CV51, CV53 and the retry without a system message (CV52). The gate's script is `../qube-scratch/inference/gate/run.sh`.
+- Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6, C6b, C6c.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
 - **Next free IDs:** CV54, CD43, Q17. New stages are letter splits of existing ones (§12.3).
@@ -2094,8 +2095,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | Phase 0 gate, step 2 | Passed | `d8e0547` | Ollama 0.20.2, Mistral 7B v0.3 Q4_K_M; CV50 added; no code |
 | 2026-12-25 | Phase 0 gate, step 3 | Not finished | `fcb2a8b` | LM Studio, Phi-4 mini reasoning: scenarios done, chat stopped at 31 of 52 for memory; CV51 added; no code |
 | 2026-12-25 | Phase 0 gate, step 3 | Not passed | `be595ea` | LM Studio, Mistral 7B and Nemotron 3 Nano: both chats done; Mistral's helper jobs refused (CV52), answers inside the reasoning (CV53); no code |
-| 2026-12-25 | C6c | Built | — | CV52 fixed for helper jobs; the line for CV53 |
-| 2026-12-25 | Phase 0 gate, step 3 | Passed | — | LM Studio: Mistral's helper jobs, and Nemotron with the connection cut mid-answer |
+| 2026-12-25 | C6c | Built | `2e06b33` | CV52 fixed for helper jobs; the line for CV53 |
+| 2026-12-25 | Phase 0 gate, step 3 | Passed | `2e06b33` | LM Studio: Mistral's helper jobs, and Nemotron with the connection cut mid-answer |
 
 ---
 
