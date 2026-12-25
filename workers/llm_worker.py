@@ -84,7 +84,7 @@ from core.harmony_degeneration import (
     harmony_tail_degenerate,
     is_harmony_orphan_stream_fragment,
 )
-from core.harmony_protocol import harmony_stream_parser_enabled, is_harmony_contract
+from core.harmony_protocol import harmony_stream_parser_enabled, is_harmony_contract, is_harmony_model_name
 from core.llm_structured_log import structured_llm_log
 from core.conversation_health import (
     ConversationHealthState,
@@ -750,7 +750,10 @@ class LLMWorker(QThread):
         """
         Resolved layout for this turn (PR1: observability only; messages unchanged).
         Internal engine uses load-time resolution from native telemetry when available.
+        An external server's model decides by its own name (CV7); without one the layout is the standard one.
         """
+        if self._uses_external_http():
+            return resolve_prompt_layout(model_id=self.connection.model, model_display_name=self.connection.model)
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine:
             try:
                 snap = self._native_engine.get_model_reasoning_telemetry() or {}
@@ -2123,7 +2126,7 @@ class LLMWorker(QThread):
             path = resolve_internal_model_path(get_internal_model_path() or "")
             model_name = os.path.basename(path) if path else ""
         else:
-            model_name = self.connection.model or self.connection.chat_url
+            model_name = f"{self.connection.label}: {self.connection.model or 'its loaded model'}"
         exchange_id = getattr(self, "_debug_exchange_id", None)
         return {
             "request_id": exchange_id,
@@ -5824,7 +5827,9 @@ class LLMWorker(QThread):
             has_retrieval_sources=effective_has_retrieval,
             engine_mode=getattr(self, "engine_mode", DEFAULT_ENGINE_MODE),
             internal_nvidia_family=self._is_internal_nvidia_family(),
-            instructions_stay_in_system=self._harmony_model_active(),
+            instructions_stay_in_system=(
+                is_harmony_model_name(self.connection.model) if self._uses_external_http() else self._harmony_model_active()
+            ),
             retrieval_context=retrieval_prompt_body,
             conversation_history=prompt_history,
             composer_conversation_ref=attachment_conversation_active,

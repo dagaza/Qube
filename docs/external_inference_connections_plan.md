@@ -251,6 +251,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV45 | **The filters chosen by a model's name would do harm.** §5.7 wanted the Gemma and the Harmony clean-up of the built-in engine on external replies too | Run on sample replies. Gemma: `<\|channel>thought`, a thought, `<channel\|>` and an answer come out as the thought and the answer together. Harmony, on a gpt-oss reply the server didn't parse: only the word "analysis" is left, and good replies lose a closing "..." | They were made for the built-in engine's own prompts. Servers that know these models send the reasoning in a field; no recording has such markers | — (CD40) |
 | CV46 | **A saved answer that quotes a closing tag on a line of its own loses its start in the next turn's history.** `strip_saved_reasoning` can't tell it from old replies that carry reasoning | `strip_saved_reasoning` on such an answer in a code block | Both engines, rare, and only what the model is told: the chat shows the whole answer | — |
 | CV47 | **A reply whose first sentence is long can freeze Qube.** `extract_referent_from_assistant_answer` (`core/discourse_answer_patterns.py`) runs patterns whose time doubles with every few words like "the" or "and", because `re.I` lets a name match any word | Measured on ordinary words without a full stop: 0.001 s for 200 characters, 0.2 s for 400, no end within 25 s for 800. A loop that Qube itself stopped does the same | Both engines, and older than this plan. The whole window stands still, as Python runs nothing else meanwhile | A fix of its own, off `main` |
+| CV48 | **On LM Studio the model's name is usually unknown,** as "Loaded model" is the default. The layout is then the standard one, and a loaded gpt-oss gets the user's instructions before the question, where it follows a contradicting message less often (UD53) | Test of C6 with an empty name. LM Studio's `/api/v0/models`, which every turn already reads for the window, gives the loaded model's `id` beside `loaded_context_length` | gpt-oss, and models that need another layout, are served less well on LM Studio's default | C6b, if CD41 is agreed |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -304,6 +305,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD38 | **"Reset this page" on AI & Models also resets the connection and the chosen models.** Phase 0 has only the built-in connections; C8 decides about the user's own *Why:* The keys are new, so the reset list needs a decision |
 | CD39 | **Before a turn, Ollama is asked to load the chosen model when it hasn't yet** (`/api/generate` without a prompt), so that its window is known from the first message on *Why:* CV44; the reply needs the model anyway. Measured: 0.07 s more in all |
 | CD40 | *(agreed 2026-12-25)* **No filter is chosen by the model's name on external replies.** What the server marks as reasoning, by field or tags, is taken out; the general clean-up at the end stays. Markers of Gemma and gpt-oss that a server leaves in the text get a rule of their own once a recording shows them. *Why:* CV45 |
+| CD41 | *(proposed 2026-12-25)* **Without a chosen model, LM Studio's loaded model decides the layout,** when exactly one chat model is loaded. The name comes from the answer that gives the window, so nothing more is asked, and it isn't sent with the request. *Why:* CV48 |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1299,6 +1301,13 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Tests:** a Gemma or Mistral file picked for the internal engine with an external Llama; an empty name; gpt-oss names from LM Studio and Ollama with custom instructions. The trace shows the connection's label and model, not its URL.
 - **Acceptance:** the turn logs `layout=system_ok` with a source based on the external model, and external gpt-oss keeps the instructions in the system message.
 
+- **As built (2026-12-25):** three places in `workers/llm_worker.py`. `_resolve_turn_prompt_layout` goes by the connection's model on an external server, `instructions_stay_in_system` by its name through `is_harmony_model_name`, and the trace names the connection's label and model, not its URL.
+  - The built-in engine's layout override no longer reaches an external turn. An empty name gives the standard layout.
+  - `mistral:7b-instruct` gets the flattened layout and `mistral:7b` the standard one, as the brief expected. No rule was added.
+  - `tests/test_external_prompt_layout.py`, 26 tests; 18 of them failed before the change.
+  - Found on the way: CV48, with a proposal (CD41).
+  - Not checked yet: on screen, together with C5b.
+
 **Phase 0 docs:**
 - the help FAQ: CV13, the Model selector, provider persistence, and how reasoning models show their thinking;
 - the CHANGELOG.
@@ -1970,12 +1979,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C4b is built: reasoning apart from the answer (CV18, CV33, the first half of CV11), and passed the owner's check on screen. CD40 is agreed.
 - C5a is built: a failed reply says what happened, and what arrived is kept (CV6, CV10, CV19, CV24, CV25, CV32, CV36), and passed the owner's check on screen.
 - C5b is built: a failed turn no longer breaks the next one (CV17).
+- C6 is built: the external model decides its own layout (CV7, CV38). CD41 is proposed.
 - CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
-- **Next:** C6.
+- **Next:** a check on screen of C5b and C6, CD41 (C6b), then the Phase 0 docs and gate.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV48, CD41, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV49, CD42, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2001,7 +2011,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C2c, C2d, C4a on screen | Passed | — | The owner's check with a real Ollama, six steps |
 | 2026-12-25 | C4b | Built | `74529e7` | `reasoning.py`; CV18 and CV33 fixed, CV11 in part; CV45, CV46 added; CD40 agreed; on screen passed |
 | 2026-12-25 | C5a | Built | `2c6ffae` | `errors.py`, a line in the chat; CV6, CV10, CV19, CV24, CV25, CV32 and CV36 fixed; CV47 added |
-| 2026-12-25 | C5b | Built | — | `normalize_roles`; CV17 fixed |
+| 2026-12-25 | C5b | Built | `62661d1` | `normalize_roles`; CV17 fixed |
+| 2026-12-25 | C6 | Built | — | CV7 and CV38 fixed; CV48 added; CD41 proposed |
 
 ---
 
