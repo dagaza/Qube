@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 import unittest
 
 _WS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +58,26 @@ class TestDiscourseAnswerPatterns(unittest.TestCase):
         self.assertIsNone(
             extract_referent_from_assistant_answer("I don't have that information.")
         )
+
+    def test_names_with_small_words(self) -> None:
+        for text, referent, pattern_id in (
+            ("The University of Oxford is the oldest and largest.", None, None),
+            ("Isle of Man is in the Irish Sea.", "Isle of Man", "located_in"),
+            ("Trinidad and Tobago is in the Caribbean.", "Trinidad and Tobago", "located_in"),
+            ("Once upon a Time in the West is the longest of them.", "Once upon a Time in the West", "superlative"),
+        ):
+            match = extract_referent_from_assistant_answer(text)
+            self.assertEqual((match.referent, match.pattern_id) if match else (None, None), (referent, pattern_id))
+
+    def test_a_long_first_sentence_takes_no_time(self) -> None:
+        """The time doubled with every few words: a reply without a full stop froze the window."""
+        prose = "the garden was quiet and the old gate stood open while she carried water to the tomato plants "
+        for words in (prose, "again and again "):
+            for length in (450, 20_000):  # the short one first: with the old pattern, the long one never ends
+                text = (words * (length // len(words) + 1))[:length]
+                started = time.perf_counter()
+                self.assertIsNone(extract_referent_from_assistant_answer(text))
+                self.assertLess(time.perf_counter() - started, 0.25, f"{length} characters")
 
 
 if __name__ == "__main__":

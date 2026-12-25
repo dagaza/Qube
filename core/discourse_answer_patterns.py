@@ -23,7 +23,10 @@ PatternId = Literal[
     "born_in",
 ]
 
-_NAME = r"([A-Z][a-zA-Z''\u2019-]+(?:\s+(?:the|of|and|a|in)\s+[A-Za-z][a-zA-Z''\u2019-]+|\s+[A-Z][a-zA-Z''\u2019-]+)*)"
+# Every pattern ignores case, so a "name" is a run of words of two letters or more; "a" may stand before one of them.
+# One way to match each word only: with a second one, the time doubles with every few words.
+_WORD = r"[A-Z][a-zA-Z''\u2019-]+"
+_NAME = rf"({_WORD}(?:\s+(?:a\s+)?{_WORD})*)"
 _PERSON = r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)"
 _ORG = _NAME
 

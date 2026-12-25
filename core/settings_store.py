@@ -93,6 +93,10 @@ class SettingsTextValidation:
     overrides: dict[str, Any] = field(default_factory=dict)
 
 
+# Objects that hold a record for each id. The other objects hold a number for each.
+_RECORD_SETTINGS = frozenset({"qube.inference.connections", "qube.knowledge.provider_credentials"})
+
+
 class SettingsStore:
     """Load, validate, and persist user setting overrides."""
 
@@ -424,7 +428,7 @@ class SettingsStore:
                 return self._coerce_knowledge_source_preferences(value)
             if not isinstance(value, dict):
                 return _SKIP
-            if key == "qube.inference.connections":  # each connection's fields, not numbers
+            if key in _RECORD_SETTINGS:
                 return {str(k): dict(v) for k, v in value.items() if isinstance(v, dict)}
             out: dict[str, float] = {}
             for k, v in value.items():

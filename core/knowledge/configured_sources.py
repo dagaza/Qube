@@ -14,6 +14,7 @@ from pathlib import Path
 
 from core.knowledge.connectors.base import get_connector
 from core.knowledge.egress_policy import EgressPolicy
+from core.knowledge.secret_store import resolve_secret
 from core.knowledge.types import (
     SERVICE_FINANCE_KNOWLEDGE,
     SERVICE_LEGAL_KNOWLEDGE,
