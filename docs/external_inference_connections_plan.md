@@ -1194,6 +1194,16 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Tests:** every §5.6 variant; bytes decoded as UTF-8 whatever the headers say, and lines split only at `\n`; Stop while text flows, in a gap, and before the headers; a second message right after Stop. The S62 and S63 tests that patch `requests.post` stay as they are. The CV5, CV31 and CV34 markers go.
 - **Acceptance:** in all three cases Stop ends the turn within 0.5 s, keeps the text, and shows no error; "Café" arrives as "Café" in deep research.
 
+- **As built (2026-12-25):** `core/inference/sse.py`, a parser that gives `Content`, `Reasoning`, `Finish`, `Usage`, `AnsweredBy` (the model's name, for CV41) and `StreamError`; and `core/inference/stream_reader.py`, which reads on a daemon thread and hands the events over in a queue that is polled every 0.1 s. The main stream uses both. The helper has a thread of its own already, and uses the parser.
+  - **Stop** ends the turn within 0.5 s while text flows, in a silence, and before the first token. The text so far is saved, as on the built-in engine, and no error is shown.
+  - **The chat view,** checked with the real one: a reply that ends after Stop adds no second bubble. It is the path the built-in engine takes.
+  - **What an abandoned reader does:** while text flows, it closes its connection with the next piece, so the server can stop writing. In a silence it waits for the server or its timeout, as before; the next message is answered meanwhile, on a server that answers more than one request at a time.
+  - **Speed** on the fake server, old and new: first token 1.4 and 2.0 ms; 4,400 and 4,270 tokens a second; no difference at a token every 10 ms.
+  - Departures: lines are split by `requests` as bytes, so also at a lone `\r`, which JSON never holds bare. A chunk that carries nothing becomes an empty `Content`, as the helper counts it as a sign of life. An error in the middle of a Deep Research stream now fails the job; before, half a report passed for a whole one.
+  - Left as they were: an error in a chat's stream still loses the text and shows the generic message (CV10, C5a), and reasoning in a field is dropped (C4b).
+  - `tests/test_inference_sse.py`, 39 tests, with the recordings of C1b among them. Sixteen pieces were broken once; two of them needed a test more. The CV5, CV31 and CV34 markers are gone.
+  - On screen (2026-12-25, the owner, with a real Ollama): the six steps for C2c, C2d and C4a passed.
+
 **Brief (2026-12-25): C4b — reasoning apart from the answer.** Size M.
 - **Change and why:** fixes CV18, CV33 and the first half of CV11 (CD18, Phase 0).
 - **Touches:** `sse.py` (inline tags through `ReasoningChannelSplitter`); the main loop; model-name filters (`is_gemma_model_identity`, and the Harmony leftovers for gpt-oss names: `is_reasoning_family_harmony_leak_strip_candidate` covers Qwen3 and Nemotron only, so §5.7's use of it for gpt-oss needs `is_harmony_model_name` in `core/harmony_protocol.py`).
@@ -1922,7 +1932,9 @@ Stop, report, and wait for the owner when any of these happens:
 - C2a, C3 and C2b passed the owner's check on screen with a real Ollama.
 - C2c is built: the window the server reports bounds the prompt (CV37, CD35).
 - C2d is built: Ollama's model is loaded before the prompt is sized (CV44, CD39).
-- **Next:** C4a.
+- C4a is built: one parser, and a Stop that works (CV5, CV31, CV34).
+- C2c, C2d and C4a passed the owner's check on screen.
+- **Next:** C4b.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
@@ -1947,7 +1959,9 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C2b | Built | `130dda1` | The Model selector and its help; CV13 fixed; CV43 added |
 | 2026-12-25 | C2a, C3, C2b on screen | Passed | — | The owner's check with a real Ollama, ten steps |
 | 2026-12-25 | C2c | Built | `ba16462` | The reported window bounds the prompt; CV37 fixed once the model is loaded; CV44 added |
-| 2026-12-25 | C2d | Built | — | Ollama loads the model first; CV44 fixed for Ollama; CD39 agreed |
+| 2026-12-25 | C2d | Built | `d3062a2` | Ollama loads the model first; CV44 fixed for Ollama; CD39 agreed |
+| 2026-12-25 | C4a | Built | — | `sse.py`, `stream_reader.py`; CV5, CV31 and CV34 fixed |
+| 2026-12-25 | C2c, C2d, C4a on screen | Passed | — | The owner's check with a real Ollama, six steps |
 
 ---
 

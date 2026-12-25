@@ -147,7 +147,6 @@ def test_opening_another_chat_does_not_wait(bench, server) -> None:
 # ---------------------------------------------------------------- C4a
 
 
-@shows("CV5", "the main stream's parser is too strict")
 @pytest.mark.parametrize(
     "reply",
     [
@@ -163,7 +162,6 @@ def test_streams_from_other_servers(bench, server, reply) -> None:
     assert (turn.shown, turn.saved_reply) == (HELLO, HELLO)
 
 
-@shows("CV31", "Stop loses the reply, or does nothing until the read times out")
 @pytest.mark.parametrize(
     ("reply", "kept"),
     [
@@ -182,7 +180,6 @@ def test_stop(bench, server, reply, kept) -> None:
     assert turn.saved_reply is None if kept is None else str(turn.saved_reply).startswith(kept)
 
 
-@shows("CV34", "deep research decodes the stream by its headers, and splits lines at more than line breaks")
 @pytest.mark.parametrize("words", ["Café in Zürich – 東京", "One\u2028line", "One\u0085line"], ids=["accents", "U+2028", "U+0085"])
 def test_deep_research_text(bench, server, words) -> None:
     server.reply = stream(text(words), finish())

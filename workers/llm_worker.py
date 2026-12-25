@@ -57,6 +57,8 @@ from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mo
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, loaded_window, with_model
+from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
+from core.inference.stream_reader import Opened, StreamReader
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -2847,44 +2849,31 @@ class LLMWorker(QThread):
                 headers={"Connection": "close"},
             ) as r:
                 r.raise_for_status()
-                for raw in r.iter_lines(decode_unicode=True):
+                for event in parse(r.iter_lines()):
                     if job_cancel.is_set():
                         progress["cancelled"] = True
                         text = ""
                         break
-                    line = (raw or "").strip()
-                    if not line.startswith("data:"):
-                        continue
-                    data = line[5:].strip()
-                    if data == "[DONE]":
+                    if isinstance(event, StreamError):
+                        raise RuntimeError(event.message)
+                    if isinstance(event, Finish) and event.reason in ("stop", "length"):
                         break
-                    try:
-                        ch0 = (json.loads(data).get("choices") or [{}])[0]
-                    except Exception:
+                    if not isinstance(event, (Content, Reasoning)):
                         continue
-                    delta_obj = ch0.get("delta") or {}
-                    delta = str(delta_obj.get("content") or "")
-                    # S63 (V235): a server may stream the model's reasoning in a field of its own.
-                    reasoning_piece = str(
-                        delta_obj.get("reasoning_content") or delta_obj.get("reasoning") or ""
-                    )
-                    finish = ch0.get("finish_reason")
-                    if delta or not finish:
-                        t = time.monotonic()
-                        n_tokens += 1
-                        # Timestamps before the phase: the waiting side reads key by key.
-                        progress.update(tokens=n_tokens, last_token_at=t)
-                        if n_tokens == 1:
-                            progress.update(first_token_at=t)
-                        # A chunk with neither (a server's opening role chunk) keeps the phase.
-                        phase = "writing" if delta else ("thinking" if reasoning_piece else None)
-                        if phase and progress.get("phase") != phase:
-                            progress.update(phase_at=t, phase=phase)
-                    if delta:
-                        text += delta
+                    t = time.monotonic()
+                    n_tokens += 1
+                    # Timestamps before the phase: the waiting side reads key by key.
+                    progress.update(tokens=n_tokens, last_token_at=t)
+                    if n_tokens == 1:
+                        progress.update(first_token_at=t)
+                    # S63 (V235): a server may stream the model's reasoning in a field of its own. A chunk with
+                    # neither (a server's opening role chunk) keeps the phase.
+                    phase = "thinking" if isinstance(event, Reasoning) else ("writing" if event.text else None)
+                    if phase and progress.get("phase") != phase:
+                        progress.update(phase_at=t, phase=phase)
+                    if isinstance(event, Content) and event.text:
+                        text += event.text
                         progress["text"] = text
-                    if finish in ("stop", "length"):
-                        break
         except Exception as exc:
             logger.warning("[LLM] external helper stream failed: %s", exc)
             progress["failed"] = True
@@ -2895,7 +2884,7 @@ class LLMWorker(QThread):
     # ============================================================
     def run(self):
         self._cancel_requested = False
-        self._active_stream_response = None
+        self._active_stream = None
         self._successfully_finished = False
         self.tps_metric.emit(0.0)
         # T3.3: reset skip/mode flags before the turn begins; _execute_llm_turn
@@ -5956,7 +5945,6 @@ class LLMWorker(QThread):
         current_sentence = ""
         final_text = ""
         external_finish_reason = ""
-        answered_by = ""
         start = time.time()
         first_token = False
         first_token_ts: float | None = None
@@ -5969,16 +5957,9 @@ class LLMWorker(QThread):
             connection = self._connection_for_request()
             payload.update(request_fields(connection))
             self._safe_truth_diff_l1_engine_request(payload)
-            self._active_stream_response = requests.post(
-                connection.chat_url,
-                json=payload,
-                stream=True,
-                timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT),
-                headers={"Connection": "close"},
+            reader = self._active_stream = StreamReader(
+                connection.chat_url, payload, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
             )
-            r = self._active_stream_response
-            r.raise_for_status()
-
             stream_wall_start = time.time()
             repetition_guard = create_stream_repetition_guard(turn_ctx.generation_risk)
             _health = turn_ctx.conversation_health
@@ -5988,73 +5969,56 @@ class LLMWorker(QThread):
                 )
             )
 
-            for line in r.iter_lines(decode_unicode=False):
+            for event in reader.events(lambda: self._cancel_requested):
+                if isinstance(event, Opened):
+                    stream_wall_start = time.time()
+                    continue
                 if time.time() - stream_wall_start > self._MAX_STREAM_WALL_SECONDS:
                     logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
                     break
-                if getattr(self, "_cancel_requested", False):
-                    break
+                if isinstance(event, AnsweredBy):
+                    if connection.model and event.model != connection.model:  # LM Studio, for a name it doesn't know (CV41)
+                        logger.warning(
+                            "[LLM] %s answers with the model %s, not the chosen %s",
+                            connection.label, event.model, connection.model,
+                        )
+                elif isinstance(event, Finish):
+                    external_finish_reason = event.reason
+                elif isinstance(event, StreamError):
+                    raise RuntimeError(event.message)
+                elif isinstance(event, Content) and event.text:
+                    delta = event.text
+                    if not first_token:
+                        self.ttft_latency.emit((time.time() - start) * 1000)
+                        first_token = True
+                        first_token_ts = time.time()
 
-                if not line:
-                    continue
+                    current_sentence += delta
+                    final_text += delta
+                    output_token_count += self._estimate_output_tokens(delta)
+                    self.token_streamed.emit(self.session_id or "", delta)
 
-                data = line.decode("utf-8")
+                    if any(p in delta for p in ".!?"):
+                        self._queue_tts_sentence(current_sentence)
+                        current_sentence = ""
 
-                if data.startswith("data: "):
-                    chunk = data[6:]
-                    if chunk.strip() == "[DONE]":
+                    if repetition_guard.observe(delta):
+                        logger.error(
+                            "[LLM] SSE stream degeneration detected (%s); cancelling.",
+                            repetition_guard.trip_reason,
+                        )
+                        self._mark_stream_degeneration_cancelled()
+                        self._mark_skip_enrichment("stream_repetition_cancelled")
                         break
 
-                    try:
-                        packet = json.loads(chunk)
-                        if connection.model and not answered_by:
-                            answered_by = str(packet.get("model") or connection.model)
-                            if answered_by != connection.model:  # LM Studio, for a name it doesn't know (CV41)
-                                logger.warning(
-                                    "[LLM] %s answers with the model %s, not the chosen %s",
-                                    connection.label, answered_by, connection.model,
-                                )
-                        choice0 = packet["choices"][0]
-                        delta = choice0.get("delta", {}).get("content", "")
-                        finish = choice0.get("finish_reason")
-                        if finish:
-                            external_finish_reason = str(finish)
-
-                        if delta:
-                            if not first_token:
-                                self.ttft_latency.emit((time.time() - start) * 1000)
-                                first_token = True
-                                first_token_ts = time.time()
-
-                            current_sentence += delta
-                            final_text += delta
-                            output_token_count += self._estimate_output_tokens(delta)
-                            self.token_streamed.emit(self.session_id or "", delta)
-
-                            if any(p in delta for p in ".!?"):
-                                self._queue_tts_sentence(current_sentence)
-                                current_sentence = ""
-
-                            if repetition_guard.observe(delta):
-                                logger.error(
-                                    "[LLM] SSE stream degeneration detected (%s); cancelling.",
-                                    repetition_guard.trip_reason,
-                                )
-                                self._mark_stream_degeneration_cancelled()
-                                self._mark_skip_enrichment("stream_repetition_cancelled")
-                                break
-
-                            if degeneration_observer.observe(delta):
-                                logger.error(
-                                    "[LLM] Output degeneration HIGH during stream (%s); cancelling.",
-                                    degeneration_observer.trip_reason,
-                                )
-                                self._mark_stream_degeneration_cancelled()
-                                self._mark_skip_enrichment("output_degeneration_stream_cancelled")
-                                break
-
-                    except json.JSONDecodeError:
-                        continue
+                    if degeneration_observer.observe(delta):
+                        logger.error(
+                            "[LLM] Output degeneration HIGH during stream (%s); cancelling.",
+                            degeneration_observer.trip_reason,
+                        )
+                        self._mark_stream_degeneration_cancelled()
+                        self._mark_skip_enrichment("output_degeneration_stream_cancelled")
+                        break
 
             raw_external_text = final_text
             self._turn_model_finish = str(external_finish_reason or "")
@@ -6872,13 +6836,10 @@ class LLMWorker(QThread):
         return force_web
 
     def _close_active_stream(self):
-        r = getattr(self, "_active_stream_response", None)
-        if r is not None:
-            try:
-                r.close()
-            except Exception:
-                pass
-            self._active_stream_response = None
+        reader = getattr(self, "_active_stream", None)
+        if reader is not None:
+            reader.close()
+            self._active_stream = None
 
     def _emit_web_search_audit(
         self,
@@ -6975,7 +6936,7 @@ class LLMWorker(QThread):
         self._persist_routing_debug_record(latest)
 
     def cancel_generation(self):
-        """Best-effort cancel: unblocks streaming reads; run() still finishes via finally."""
+        """Stop: a turn notices within a fraction of a second, whatever the server does; run() still finishes via finally."""
         logger.info(
             "[LLM] Cancel requested (engine_mode=%s, thread_running=%s).",
             getattr(self, "engine_mode", "unknown"),
