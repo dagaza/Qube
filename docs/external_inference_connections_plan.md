@@ -252,6 +252,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV46 | **A saved answer that quotes a closing tag on a line of its own loses its start in the next turn's history.** `strip_saved_reasoning` can't tell it from old replies that carry reasoning | `strip_saved_reasoning` on such an answer in a code block | Both engines, rare, and only what the model is told: the chat shows the whole answer | — |
 | CV47 | **A reply whose first sentence is long can freeze Qube.** `extract_referent_from_assistant_answer` (`core/discourse_answer_patterns.py`) runs patterns whose time doubles with every few words like "the" or "and", because `re.I` lets a name match any word | Measured on ordinary words without a full stop: 0.001 s for 200 characters, 0.2 s for 400, no end within 25 s for 800. A loop that Qube itself stopped does the same | Both engines, and older than this plan. The whole window stands still, as Python runs nothing else meanwhile | A fix of its own, off `main` |
 | CV48 | **On LM Studio the model's name is usually unknown,** as "Loaded model" is the default. The layout is then the standard one, and a loaded gpt-oss gets the user's instructions before the question, where it follows a contradicting message less often (UD53) | Test of C6 with an empty name. LM Studio's `/api/v0/models`, which every turn already reads for the window, gives the loaded model's `id` beside `loaded_context_length` | gpt-oss, and models that need another layout, are served less well on LM Studio's default | C6b |
+| CV49 | **A message over 14,000 characters is shortened without telling the user,** on both engines and whatever the window (`_bound_session_history`, `CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS`). Only the model reads that it was cut. Older than this plan | Live, 2026-12-25: 63,389 pasted characters became about 14,000, with no notice. Ollama then cut the prompt again, from 5,727 to its 4,096 tokens (CV22), as rows of figures take about 2.5 characters a token, not 4 | A long pasted text is answered from its first part, or from its last part once the server has cut it, and nothing says so | Open; the server's half is C10 |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1322,7 +1323,21 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - the CHANGELOG.
 - **As built (2026-12-25):** each stage wrote its own help, so what was left was a section on models that think first, remembering the server, and the Think button on an external server (help 1.0.53, two search questions). The CHANGELOG has Phase 0's changes under Unreleased.
 
-**Phase 0 gate (§7.8).**
+**Phase 0 gate (§7.8).** In three steps, each with the owner's OK:
+1. Ollama with qwen3 0.6B (thinks first) and qwen2.5 0.5B: **passed 2026-12-25.**
+2. Ollama with Mistral 7B, the strict-template model.
+3. LM Studio with Phi-4 mini reasoning and Mistral 7B, without the graphics chip.
+
+**Step 1, as run (Ollama 0.20.2, processor only).** A relay between Qube's real worker and Ollama broke the chosen replies and recorded what the server sent.
+- **A chat of 52 messages per model,** with a fault at every tenth: 429, a connection cut mid-reply, a server that is down, an error inside the stream, and a silence (with an 8 s limit in place of 180 s). All ten gave the expected error kind and message, and the next message always worked.
+- **Reasoning:** no tags in what was shown, spoken, saved or sent back as history. On every reply without a fault, the answer and the reasoning matched what the server had sent (source numbers aside, which Qube removes when there are no sources).
+- **Roles** alternated in every request.
+- **Scenarios:** an attached file, a Library question, Stop (before the first word, while thinking, mid-answer), a restart mid-reply, a 500, a model that is gone, memory extraction and deep research (made-up sources, no web search) all passed.
+- **Not a failure of Phase 0, but seen:**
+  - deep research's planning call (180 tokens) went entirely on qwen3's thinking, so the simple plan was used (CV19, C11);
+  - a pasted text far over the window is cut without a word (CV22, CV49).
+- **The first piece came after** 0.94 s (p50) and 1.89 s (p95) on qwen2.5, 0.90 s and 1.55 s on qwen3, 47 messages each.
+- **Limits:** the restarts were simulated by the relay. qwen2.5's memory extraction replies weren't JSON, so nothing could be stored from them.
 
 ### Phase 1 — Any endpoint, reliably (C7–C14)
 
@@ -1687,7 +1702,7 @@ Each answer becomes a CV row once verified.
 | Q10 | Flatpak access to `/etc/qube/policy.json` (through `/run/host/etc`?) and to the Secret Service | C9, C21 |
 | Q11 | What `/v1/models` returns on each server type (fields, `owned_by`, `meta`, `max_model_len`), to confirm §5.3 detection **2026-12-25:** answered for Ollama and llama-server (CV39). answered for LM Studio too, live (CV39). vLLM waits for Phase 1. | C10 |
 | Q12 | Which reasoning switch each server honours, per model family, and what each server does with an unknown switch field **2026-12-25:** answered from source for Ollama and llama-server (CV40). **Answered** for LM Studio 0.4.9 and Ollama 0.20.2, both live (CV40). | C11 |
-| Q13 | Whether Ollama reports `usage.prompt_tokens` after it truncates, so CD21's detection works | C10 |
+| Q13 | Whether Ollama reports `usage.prompt_tokens` after it truncates, so CD21's detection works. **Answered for Ollama 0.20.2 (2026-12-25): yes.** For a prompt of 11,819 tokens and a window of 4,096 it reports 4,096 | C10 |
 | Q14 | How often the system message changes between consecutive turns of a session (offline, from routing-debug records) | C20 |
 | Q15 | What Stop does to today's external stream: is the partial text kept, or replaced by the error text? **2026-12-25:** **settled: neither.** The text is replaced by an error, and in a silence Stop does nothing until the read times out (CV31). | C5 |
 | Q16 | Whether common gateways (LiteLLM, Azure API Management) pass `chat_template_kwargs`, `reasoning_effort` and `stream_options` through | C10, C11 |
@@ -1993,11 +2008,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C6b is built: on LM Studio's "Loaded model", the loaded model decides (CV48, CD41).
 - CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
 - The Phase 0 help pages and CHANGELOG are written.
-- **Next:** the Phase 0 gate (§7.8), with real models: ask before each run.
+- The Phase 0 gate's step 1 (Ollama, two small models) passed.
+- **Next:** steps 2 and 3 of the Phase 0 gate (§6), with real models: ask before each run. The script is `../qube-scratch/inference/gate/run.sh`.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV49, CD43, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV50, CD43, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2026,7 +2042,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C5b | Built | `62661d1` | `normalize_roles`; CV17 fixed |
 | 2026-12-25 | C6 | Built | `c007029` | CV7 and CV38 fixed; CV48 added; CD41 agreed; on screen passed |
 | 2026-12-25 | C6b | Built | `bc9cd0e` | CV48 fixed (CD41) |
-| 2026-12-25 | Phase 0 docs | Built | — | Help 1.0.53, CHANGELOG |
+| 2026-12-25 | Phase 0 docs | Built | `be2cbe4` | Help 1.0.53, CHANGELOG |
+| 2026-12-25 | Phase 0 gate, step 1 | Passed | — | Ollama 0.20.2, qwen3 0.6B and qwen2.5 0.5B; CV49 added, Q13 answered; no code |
 
 ---
 
