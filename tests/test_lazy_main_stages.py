@@ -27,10 +27,10 @@ class TestLazyStageFootgunAudit:
 
 
 @pytest.mark.ui
-def test_peek_does_not_build_lazy_stages(main_window):
-    assert main_window.peek_settings_view() is None
-    assert main_window.peek_library_view() is None
-    assert main_window._main_stage_built == {MAIN_STAGE_CONVERSATIONS}
+def test_peek_does_not_build_lazy_stages(fresh_main_window):
+    assert fresh_main_window.peek_settings_view() is None
+    assert fresh_main_window.peek_library_view() is None
+    assert fresh_main_window._main_stage_built == {MAIN_STAGE_CONVERSATIONS}
 
 
 @pytest.mark.ui
@@ -58,8 +58,8 @@ def test_app_wirer_runs_when_lazy_stage_opens(main_window, qtbot):
 
 
 @pytest.mark.ui
-def test_ensure_settings_builds_without_property_getattr(main_window):
-    assert main_window.peek_settings_view() is None
-    view = main_window.ensure_settings_view()
-    assert view is main_window._settings_view
-    assert MAIN_STAGE_SETTINGS in main_window._main_stage_built
+def test_ensure_settings_builds_without_property_getattr(fresh_main_window):
+    assert fresh_main_window.peek_settings_view() is None
+    view = fresh_main_window.ensure_settings_view()
+    assert view is fresh_main_window._settings_view
+    assert MAIN_STAGE_SETTINGS in fresh_main_window._main_stage_built

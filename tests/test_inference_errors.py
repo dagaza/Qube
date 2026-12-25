@@ -71,7 +71,8 @@ def test_a_request_that_is_refused(bench, reply, kind, words) -> None:
     assert kind in line and "http" not in line.lower() and SECRET not in "".join(log) + str(turn.notices)
 
 
-def test_no_server(bench) -> None:
+def test_no_server(bench, monkeypatch) -> None:
+    monkeypatch.setattr(bench.worker, "_STREAM_CONNECT_TIMEOUT", 20)  # as in Qube: Windows needs 2 s to refuse a closed port
     bench.worker.connection = InferenceConnection("builtin:lmstudio", "LM Studio", "lmstudio", "http://127.0.0.1:9/v1")
     turn = bench.ask()
     assert _kinds(turn) == ["Unreachable"] and turn.explained == "Can't reach LM Studio (127.0.0.1:9). Check that it is running."
