@@ -13,8 +13,10 @@ from core.settings_section_reset import reset_settings_section
 from core.settings_store import get_settings_store
 from tests.external_engine_bench import ExternalBench
 from tests.fixtures.fake_inference_server import FakeInferenceServer
+from ui.views.settings.external_model_row import CHOOSE_MODEL, LOADED_MODEL
 
 KEYS = (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID, app_settings.KEY_ENGINE_MODE)
+MODELS = {LMSTUDIO_ID: LOADED_MODEL, OLLAMA_ID: CHOOSE_MODEL}  # when none is chosen
 LABELS = {LMSTUDIO_ID: "LM Studio (Port 1234)", OLLAMA_ID: "Ollama (Port 11434)"}
 
 
@@ -93,10 +95,11 @@ def test_the_built_in_engine_never_looks_for_servers(bench, monkeypatch) -> None
 
 
 @pytest.fixture
-def app(bench, main_window):
+def app(bench, main_window, monkeypatch):
     """What main.py connects: the worker, the settings page and the two handlers."""
     from main import Qube
 
+    monkeypatch.setattr("ui.views.settings.external_model_row.list_models", lambda _connection: [])
     if main_window.peek_settings_view() is None:
         main_window.nav_settings.click()
     settings = main_window.peek_settings_view()
@@ -125,6 +128,7 @@ def _pick(button, label: str) -> None:
 def _assert_agree(app, connection_id: str) -> None:
     assert app.llm_worker.connection.id == connection_id
     assert app.settings.provider_selector.text() == LABELS[connection_id]
+    assert app.settings.external_model_row.selector.text() == MODELS[connection_id]
 
 
 def _edit_settings_file(app, connection: str, engine: str | None = None) -> None:

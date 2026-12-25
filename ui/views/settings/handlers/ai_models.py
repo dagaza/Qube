@@ -155,9 +155,15 @@ class AiModelsHandlersMixin:
     """Behavior extracted from SettingsView."""
 
     def _sync_provider_label(self) -> None:
-        """Show the server that requests go to: the saved one, whichever servers answer."""
+        """Show the server that requests go to, and its model: the saved ones, whichever servers answer."""
         if hasattr(self, "provider_selector"):
             self.provider_selector.setText(provider_label(ConnectionStore().active()))
+            self.external_model_row.sync()
+
+    def _on_provider_selected(self, connection_id: str) -> None:
+        if self.llm_worker:
+            self.llm_worker.set_active_connection(connection_id)
+        self._sync_provider_label()
 
     def _sync_ai_provider_enabled_for_inference(self, mode: str) -> None:
         """LM Studio / Ollama only applies when routing to an external OpenAI-compatible server."""

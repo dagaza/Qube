@@ -5,6 +5,7 @@
 - Where are GPU layers in settings?
 - What is the difference between Internal Engine and External Server?
 - How do I connect to LM Studio or Ollama?
+- How do I choose which LM Studio or Ollama model answers?
 - Which chat template should I use for my local model?
 - How do I tune temperature and context limit?
 - What is the difference between context limit and max reply tokens?
@@ -54,7 +55,7 @@ AI models settings, native engine, local LLM, external server, GPU offload, LM S
 
 ## How to…
 
-1. **Select an engine** — Use **AI Engine** to switch between **Internal Engine (native)** and **External Server (localhost)**, then pick **External Provider** when using a local server.
+1. **Select an engine** — Use **AI Engine** to switch between **Internal Engine (native)** and **External Server (localhost)**, then pick **External Provider** and **Model** when using a local server. **Refresh** asks the server for its models again.
 2. **Manage local model files** — Under **Local models**, review **Model storage**, files **On this device**, and the **Active model** label. Use **Use selected**, **Refresh**, or **Delete** as needed.
 3. **Load on startup** — Toggle **Load last used model on startup** if you want Qube to reopen your last Internal Engine model automatically.
 4. **Tune generation** — Adjust **Temperature**, **Context limit**, **Limit maximum reply length**, and **Chat history**. Read [Generation parameters FAQ](../../faq/generation-parameters.md) for how these share the context window. Unlock **Show advanced generation settings** for sampling penalties.

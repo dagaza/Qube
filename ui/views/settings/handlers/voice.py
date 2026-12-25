@@ -605,8 +605,9 @@ class VoiceHandlersMixin:
             self._build_prestige_menu(
                 self.provider_selector,
                 providers,
-                lambda connection_id: self.llm_worker.set_active_connection(connection_id) if self.llm_worker else None,
+                self._on_provider_selected,
             )
+            self.external_model_row.build_menu()
             self._sync_provider_label()
 
         refit_settings_selector_width(self.engine_selector)

@@ -52,13 +52,24 @@ def with_model(connection: InferenceConnection, store: ConnectionStore) -> Infer
     A model is chosen for the user only when the server requires one and has exactly one for chat (CD37). The choice is
     saved, so a second model downloaded later changes nothing.
     """
-    if connection.model or not defaults_for(connection.server_type).model_required:
+    if not _needs_choice(connection):
         return connection
-    choices = [m.id for m in list_models(connection) if m.is_chat]
-    if len(choices) != 1:
-        raise ModelNotChosen(connection, len(choices))
-    store.set_model(connection.id, choices[0])
-    return replace(connection, model=choices[0])
+    models = list_models(connection)
+    choice = only_choice(connection, models)
+    if not choice:
+        raise ModelNotChosen(connection, sum(m.is_chat for m in models))
+    store.set_model(connection.id, choice)
+    return replace(connection, model=choice)
+
+
+def only_choice(connection: InferenceConnection, models: list[ListedModel]) -> str:
+    """The model Qube may choose for the user, or nothing."""
+    chat = [m.id for m in models if m.is_chat]
+    return chat[0] if _needs_choice(connection) and len(chat) == 1 else ""
+
+
+def _needs_choice(connection: InferenceConnection) -> bool:
+    return not connection.model and defaults_for(connection.server_type).model_required
 
 
 def _ask(http: requests.Session, url: str, body: dict[str, Any] | None = None) -> dict[str, Any]:

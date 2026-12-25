@@ -84,8 +84,8 @@ def build_settings_ai_models_tour(host) -> OnboardingTour:
             step_id="provider",
             title="External provider",
             body=(
-                "When using an external server, pick which API endpoint or preset Qube "
-                "should call for chat completions."
+                "When using an external server, pick LM Studio or Ollama. "
+                "Below it, pick which of the server's models answers."
             ),
             target_getter=lambda h: _sv(h).provider_selector,
             on_enter=_open,

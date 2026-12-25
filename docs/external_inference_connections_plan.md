@@ -246,6 +246,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV40 | **Ollama's reasoning switch is `reasoning_effort`** (answers Q9 and part of Q12, from source): `"none"` turns thinking off, and any value but high, medium, low or none is a 400. Its OpenAI endpoint has no `think`, `top_k`, `min_p`, `repeat_penalty`, `cache_prompt` or `chat_template_kwargs` field, so those are ignored. With no `top_p` it uses 1.0. llama-server also reads `reasoning_effort: "none"` and `chat_template_kwargs`. **LM Studio** takes `reasoning_effort` too (none, minimal, low, medium, high, xhigh; anything else is a 400): `"none"` turned reasoning off on Nemotron 3 Nano 4B, and did nothing, without an error, on Phi-4 mini reasoning, whose `capabilities.reasoning.allowed_options` is only `on`. It ignores `chat_template_kwargs` and unknown fields | Ollama 0.20.2 source; llama.cpp README. Confirmed on a running Ollama with qwen3:0.6b (C1b): `"none"` gives an answer with no reasoning, `chat_template_kwargs` changes nothing, and `minimal`, which LM Studio takes, is a 400 like any other word. LM Studio 0.4.9, live | C11 can use one switch on all three, and read from LM Studio whether a model has it. §5.10's `think: false` for Ollama is wrong | C11 |
 | CV41 | **LM Studio answers for another model than the one asked for.** With one model loaded, a request naming a model it doesn't know gets a normal 200 from the loaded one. Only the reply's `model` field tells. It also accepts a request with no `model`, and two user messages in a row, on both models tried | LM Studio 0.4.9, live (C1b) | A chosen model that was removed or renamed goes unnoticed, and the model shown for the reply would be wrong | C2a (compare the reply's `model`, log it), C12 (show it) |
 | CV42 | **LM Studio refuses a prompt larger than its window with a bare string:** a 400 with `{"error": "The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 7520>= n_ctx: 4096). …"}`. No code and no `param`; its other errors have OpenAI's shape | LM Studio 0.4.9, live (C1b) | The overflow check must read both shapes, and know these words | C5a (kind and text), C10 (overflow retry) |
+| CV43 | **A short menu in Settings hides part of its last entry.** The height counts 32 px an entry, but the theme draws 44: with two entries, 14 px are cut and a scroll bar shows | `prestige_menu.py`, `_build_prestige_menu`; rendered offscreen (C2b) | Cosmetic, and older than this plan. The Model menu measures its entries instead | Outside this plan; C2b for its own menu |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1094,6 +1095,15 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Tests:** the list, an empty list, a refused connection, LM Studio's `type` from `/api/v0/models` where it answers, one chat model beside an embedding model; a saved model that is no longer listed stays selected and is marked. The five help checks.
 - **Acceptance:** checked on screen in both themes with Ollama's empty list and with LM Studio's; the FAQ no longer mentions another PC.
 
+- **As built (2026-12-25):** `ui/views/settings/external_model_row.py`, a row under External Provider with the menu, **Refresh** and one line of notice. It asks the server from a thread of its own each time it comes into view, when the engine or the provider changes, and on Refresh. An answer for an earlier question is dropped, and so is one that arrives after the page is gone. With the built-in engine, nobody is asked and the row is off.
+  - **The menu:** "Loaded model" where the server doesn't require a name; the chat models; a saved model the server no longer lists, which stays chosen, with a notice; and "Type a name…", always. Embedding models are left out, and a typed name reaches one whose name misled Qube.
+  - **CD37** has one rule for the page and for a turn, `discovery.only_choice()`: opening the page with Ollama's only chat model chooses and saves it.
+  - **Notices:** the server didn't answer; it has no chat model; it needs to know which one; it doesn't list the saved one.
+  - Help: the FAQ has a section "which model answers" and no longer mentions another PC (CV13); the AI & Models page; `corpus_version` 1.0.48. The settings tour's step on the provider names the model too. The five help checks pass.
+  - Found on the way: CV43. A long model name gives way in a narrow window instead of widening the page.
+  - `tests/test_external_model_row.py`, 21 tests; 12 pieces were broken once to see that a test fails. Rendered offscreen in both themes at two widths, with made-up answers.
+  - Not checked yet: on screen, with a real Ollama and LM Studio.
+
 **Brief (2026-12-25): C2c — use the window the server reports.** Size S.
 - **Change and why:** CV37. `_active_context_window` and `active_context_window` (1262–1300) use the smaller of the Context limit and what the server reports for the loaded model.
 - **Touches:** `core/inference/discovery.py:loaded_window`, the two functions above, the FAQ's "context limit quirks".
@@ -1879,10 +1889,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C1b is built: the recording tool, six captures from LM Studio and five from Ollama.
 - C2a is built: connections, and a model in every request.
 - C3 is built: the provider choice is saved, applied and shown (CV2).
-- **Next:** C2b, which gives the user the Model selector, then a check on screen of C2a, C3 and C2b with a real Ollama. Until then a user with several Ollama models can only name one in `settings.json`.
+- C2b is built: the Model selector and its help (CV13).
+- **Next:** a check on screen of C2a, C3 and C2b with a real Ollama and LM Studio, then C2c.
+- Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV43, CD39, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV44, CD39, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -1899,7 +1911,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C1b, LM Studio | Built | `8a48904` | `tools/capture_inference_stream.py`, six captures, 12 tests; CV41 and CV42 added, Q3 answered |
 | 2026-12-25 | C1b, Ollama | Built | `517aeec` | Five captures; CV37 and CV40 confirmed live, Q9 and Q12 answered |
 | 2026-12-25 | C2a | Built | `7bd3d70` | `core/inference/`; CV3 and CV35 fixed; LM Studio's requests byte-identical |
-| 2026-12-25 | C3 | Built | — | The provider choice is saved and applied; CV2 fixed |
+| 2026-12-25 | C3 | Built | `feb3667` | The provider choice is saved and applied; CV2 fixed |
+| 2026-12-25 | C2b | Built | — | The Model selector and its help; CV13 fixed; CV43 added |
 
 ---
 
