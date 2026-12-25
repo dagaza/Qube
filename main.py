@@ -54,6 +54,8 @@ from core.app_settings import (
     KEY_AUDIO_INPUT_DEVICE,
     KEY_AUDIO_OUTPUT_DEVICE,
     KEY_ENGINE_MODE,
+    KEY_INFERENCE_ACTIVE_CONNECTION_ID,
+    KEY_INFERENCE_CONNECTIONS,
     KEY_MEMORY_ENRICHMENT,
     KEY_NATIVE_CHAT_FORMAT,
     KEY_NATIVE_CPU_THREADS,
@@ -1428,6 +1430,9 @@ class Qube:
                 and bool(get_internal_model_path())
             ):
                 self.llm_worker.refresh_native_model_from_settings()
+        settings = self.window.peek_settings_view()
+        if settings is not None:
+            settings._sync_provider_label()  # a first switch to External has just picked a server
         self._refresh_conversations_think_toggle()
 
     def _on_external_settings_reloaded(self, changed: set) -> None:
@@ -1438,6 +1443,8 @@ class Qube:
                 self.enrichment_worker.set_enabled(enabled)
             if hasattr(self, "memory_reflection_worker"):
                 self.memory_reflection_worker.set_enabled(enabled)
+        if {KEY_INFERENCE_ACTIVE_CONNECTION_ID, KEY_INFERENCE_CONNECTIONS} & changed and hasattr(self, "llm_worker"):
+            self.llm_worker.reload_connection()
         if KEY_ENGINE_MODE in changed:
             self._on_engine_mode_changed(get_engine_mode())
             return

@@ -6,6 +6,7 @@ from dataclasses import replace
 
 import pytest
 
+from core.app_settings import set_inference_active_connection_id
 from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, ConnectionStore
 from core.llm_execution_contract import PrimaryEngineTask
 from tests.external_engine_bench import QUESTION, ExternalBench, worker_log
@@ -26,6 +27,7 @@ def bench(_bench):
     yield _bench
     for connection_id in BUILTINS:
         ConnectionStore().set_model(connection_id, "")
+    set_inference_active_connection_id("")
 
 
 @pytest.fixture
@@ -120,8 +122,8 @@ def test_a_reply_by_another_model_is_logged(bench, chosen, told) -> None:
     assert any("answers with the model test-model, not the chosen some-model" in m for m in messages) is told
 
 
-@pytest.mark.parametrize(("port", "connection_id"), [(11434, OLLAMA_ID), (1234, LMSTUDIO_ID)])
-def test_the_provider_menu_picks_the_connection_with_its_model(bench, port, connection_id) -> None:
+@pytest.mark.parametrize("connection_id", [OLLAMA_ID, LMSTUDIO_ID])
+def test_a_provider_comes_with_its_model(bench, connection_id) -> None:
     ConnectionStore().set_model(connection_id, "saved-model")
-    bench.worker.set_provider(port)
+    bench.worker.set_active_connection(connection_id)
     assert bench.worker.connection == replace(BUILTINS[connection_id], model="saved-model")

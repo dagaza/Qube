@@ -354,6 +354,7 @@ class PersistenceHandlersMixin:
             self.engine_selector.blockSignals(True)
             self.engine_selector.setText(engine_label)
             self.engine_selector.blockSignals(False)
+        self._sync_provider_label()
 
         if hasattr(self, "memory_enrichment_toggle"):
             self.memory_enrichment_toggle.blockSignals(True)

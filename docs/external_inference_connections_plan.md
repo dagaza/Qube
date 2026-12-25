@@ -1119,6 +1119,12 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Risks:** the label is filled only when Settings opens, so it must read the saved choice and never the ports. A change during a reply applies to the next turn.
 - **Tests:** choose, restart, and the request goes to the saved server; an existing external user with only Ollama running stays on LM Studio; a first switch to External saves what it found; an edit of `settings.json` and a page reset are applied.
 - **Acceptance:** label and target agree in every one of those cases. The CV2 test is new, since C1's list had none.
+- **As built (2026-12-25):** `set_active_connection(id)` saves the choice and uses it from the next request on; the worker starts with the saved one; `reload_connection()` follows an edit of `settings.json` or a reset of the page. The label shows the saved connection, never the ports.
+  - The first switch from the built-in engine to External looks at 1234, then 11434, saves what answers (LM Studio when neither does) and never looks again (CD36). It's the worker that notices the switch, so it also holds for an edit of `settings.json`. Who already used External stays on LM Studio.
+  - `tests/test_inference_provider_choice.py` clicks through the real settings page and `main.py`'s own handlers. Each of the seven pieces was broken once to see that a test fails.
+  - Changed test: `test_the_external_engine_gets_the_same_block` (user instructions) switches to External, which now looks at the ports, so its result hung on whether an Ollama ran on the computer. It no longer looks at real ports; what it checks is the same.
+  - Small differences: the menu now lists LM Studio before Ollama. The status line names the server as well as the port.
+  - Not checked on screen yet: together with C2b, whose Model selector sits below this menu.
 
 **C4 — One tolerant stream parser, with the reasoning split** (was C3, plus CD18 Phase 0).
 
@@ -1872,7 +1878,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C1a is built: the fake server and the characterisation tests. No product code.
 - C1b is built: the recording tool, six captures from LM Studio and five from Ollama.
 - C2a is built: connections, and a model in every request.
-- **Next:** C3, then C2b, which gives the user the Model selector. Until then a user with several Ollama models can only name one in `settings.json`.
+- C3 is built: the provider choice is saved, applied and shown (CV2).
+- **Next:** C2b, which gives the user the Model selector, then a check on screen of C2a, C3 and C2b with a real Ollama. Until then a user with several Ollama models can only name one in `settings.json`.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
 - **Next free IDs:** CV43, CD39, Q17. New stages are letter splits of existing ones (§12.3).
@@ -1890,8 +1897,9 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | Phase 0 kick-off review | Approved by the owner | `f04afe6` | Code reference `74a980c`. All of Phase 0's CV-rows still hold; CV31–CV40 added; Q15 settled, Q9, Q11 and Q12 answered in part; CD33–CD38 agreed; briefs for C1a–C6; no code |
 | 2026-12-25 | C1a | Built | `e1e7a89` | Fake inference server, worker bench, 53 tests (24 strict `xfail`s); tests only |
 | 2026-12-25 | C1b, LM Studio | Built | `8a48904` | `tools/capture_inference_stream.py`, six captures, 12 tests; CV41 and CV42 added, Q3 answered |
-| 2026-12-25 | C1b, Ollama | Built | — | Five captures; CV37 and CV40 confirmed live, Q9 and Q12 answered |
-| 2026-12-25 | C2a | Built | — | `core/inference/`; CV3 and CV35 fixed; LM Studio's requests byte-identical |
+| 2026-12-25 | C1b, Ollama | Built | `517aeec` | Five captures; CV37 and CV40 confirmed live, Q9 and Q12 answered |
+| 2026-12-25 | C2a | Built | `7bd3d70` | `core/inference/`; CV3 and CV35 fixed; LM Studio's requests byte-identical |
+| 2026-12-25 | C3 | Built | — | The provider choice is saved and applied; CV2 fixed |
 
 ---
 

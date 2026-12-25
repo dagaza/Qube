@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from core import app_settings
+from core.network import is_port_open
 
 LMSTUDIO_ID = "builtin:lmstudio"
 OLLAMA_ID = "builtin:ollama"
@@ -32,6 +33,10 @@ class InferenceConnection:
     def server_url(self) -> str:
         """Where the server's own pages start, beside the OpenAI-compatible ones."""
         return self.base_url.removesuffix("/v1")
+
+    @property
+    def port(self) -> int | None:
+        return urlsplit(self.base_url).port
 
     @property
     def on_this_computer(self) -> bool:
@@ -66,6 +71,13 @@ class ConnectionStore:
         if connection_id not in BUILTINS:
             raise KeyError(connection_id)
         app_settings.set_inference_active_connection_id(connection_id)
+        return self.active()
+
+    def choose_if_none(self) -> InferenceConnection:
+        """For a user's first switch to the external engine: the server that answers, LM Studio before Ollama (CD36)."""
+        if not app_settings.get_inference_active_connection_id():
+            answering = (c.id for c in BUILTINS.values() if c.port and is_port_open(c.port))
+            self.set_active(next(answering, LMSTUDIO_ID))
         return self.active()
 
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:

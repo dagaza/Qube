@@ -58,8 +58,13 @@ class Turn:
 class ExternalBench:
     def __init__(self, server: FakeInferenceServer, folder: Path) -> None:
         self.server = server
+        self._folder = folder
         self.db = DatabaseManager(str(folder / "chats.db"))
-        store = DocumentStore(folder / "lance", expected_vector_dim=_DIM, quiet=True)
+        self.start_worker()
+
+    def start_worker(self) -> None:
+        """A new worker with the saved settings, as after a restart of Qube."""
+        store = DocumentStore(self._folder / "lance", expected_vector_dim=_DIM, quiet=True)
         self.worker = llm_worker.LLMWorker(_Embedder(), store, self.db, native_engine=None, sidecar_client=None)
         self.worker.engine_mode = "external"
         self.worker.USE_COGNITIVE_ROUTER = False  # plain chat, and no search

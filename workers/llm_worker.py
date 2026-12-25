@@ -55,7 +55,7 @@ from core.app_settings import (
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference.capabilities import request_fields, uses_prompt_cache
-from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, ConnectionStore, InferenceConnection
+from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import ModelNotChosen, with_model
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
@@ -6659,10 +6659,16 @@ class LLMWorker(QThread):
         return final_text
 
     # --- SETTERS FOR THE UI BLUEPRINT ---
-    def set_provider(self, port: int):
-        self.connection = ConnectionStore().get(OLLAMA_ID if port == 11434 else LMSTUDIO_ID)
-        self.status_update.emit(f"Switched LLM Provider (Port: {port})")
-        logger.info(f"LLM Provider API URL updated to: {self.connection.chat_url}")
+    def set_active_connection(self, connection_id: str) -> None:
+        """Save the server for the external engine, and use it from the next request on."""
+        ConnectionStore().set_active(connection_id)
+        self.reload_connection()
+        self.status_update.emit(f"Switched LLM Provider: {self.connection.label} (Port: {self.connection.port})")
+
+    def reload_connection(self) -> None:
+        """Use the connection and the model the settings name now."""
+        self.connection = ConnectionStore().active()
+        logger.info("[LLM] External requests go to %s", self.connection.chat_url)
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))
@@ -6934,6 +6940,9 @@ class LLMWorker(QThread):
         """Switch between external OpenAI-compatible server and in-process llama.cpp."""
         m = "internal" if str(mode).lower().strip() == "internal" else "external"
         persist_engine_mode(m)
+        if m == "external" and self.engine_mode != "external":
+            ConnectionStore().choose_if_none()
+            self.reload_connection()
         self.engine_mode = m
         if self.isRunning():
             self.cancel_generation()
