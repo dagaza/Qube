@@ -1,0 +1,2 @@
+# Raw server replies: git must not change their line ends.
+*.sse -text

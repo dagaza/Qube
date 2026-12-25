@@ -1,0 +1,32 @@
+: qube-capture {"server": "lmstudio", "version": "0.4.9", "model": "phi-4-mini-reasoning", "case": "cut", "captured": "2026-12-25", "content_type": "text/event-stream", "request": {"model": "phi-4-mini-reasoning", "stream": true, "temperature": 0, "messages": [{"role": "user", "content": "Count from one to fifty in words."}], "max_tokens": 16}}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"\n"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":"Okay"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" let's"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" see"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":"."},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" The"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" user"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" wants"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" me"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" to"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" count"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{"reasoning_content":" from"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-jpd0v2wzvpadnuzvvxp62","object":"chat.completion.chunk","created":1798191423,"model":"phi-4-mini-reasoning","system_fingerprint":"phi-4-mini-reasoning","choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"length"}]}
+
+data: [DONE]
+

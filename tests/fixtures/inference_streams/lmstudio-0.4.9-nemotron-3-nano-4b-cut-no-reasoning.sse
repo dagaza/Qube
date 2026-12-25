@@ -1,0 +1,36 @@
+: qube-capture {"server": "lmstudio", "version": "0.4.9", "model": "nemotron-3-nano-4b", "case": "cut", "captured": "2026-12-25", "content_type": "text/event-stream", "request": {"model": "nemotron-3-nano-4b", "stream": true, "temperature": 0, "messages": [{"role": "user", "content": "Count from one to fifty in words."}], "max_tokens": 16, "reasoning_effort": "none"}}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"role":"assistant","content":"One"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" two"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" three"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" four"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" five"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" six"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" seven"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":","},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{"content":" eight"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-3nqgbzyv8xibz1khlki5w9","object":"chat.completion.chunk","created":1798191464,"model":"nemotron-3-nano-4b","system_fingerprint":"nemotron-3-nano-4b","choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"length"}]}
+
+data: [DONE]
+
