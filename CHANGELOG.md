@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Fixed
+- **Knowledge:** API keys for live sources are now kept. A key typed in **Settings → Knowledge** was lost at once, so sources that need one never worked and the others stayed on their lower anonymous limits. If you entered a key before, please enter it again. Keys set as environment variables always worked.
+- **Knowledge:** custom sources that need a key no longer fail while looking it up.
+
 ## [1.5.0] - 2026-12-24
 
 **In short:** tell Qube how to answer with **custom instructions**, write **your own skills**, and get answers from the whole of an attached document instead of a few passages. "Remember that …" now saves what you ask, and pasted text keeps its line breaks.
