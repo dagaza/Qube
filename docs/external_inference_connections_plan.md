@@ -253,6 +253,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV47 | **A reply whose first sentence is long can freeze Qube.** `extract_referent_from_assistant_answer` (`core/discourse_answer_patterns.py`) runs patterns whose time doubles with every few words like "the" or "and", because `re.I` lets a name match any word | Measured on ordinary words without a full stop: 0.001 s for 200 characters, 0.2 s for 400, no end within 25 s for 800. A loop that Qube itself stopped does the same | Both engines, and older than this plan. The whole window stands still, as Python runs nothing else meanwhile | A fix of its own, off `main` |
 | CV48 | **On LM Studio the model's name is usually unknown,** as "Loaded model" is the default. The layout is then the standard one, and a loaded gpt-oss gets the user's instructions before the question, where it follows a contradicting message less often (UD53) | Test of C6 with an empty name. LM Studio's `/api/v0/models`, which every turn already reads for the window, gives the loaded model's `id` beside `loaded_context_length` | gpt-oss, and models that need another layout, are served less well on LM Studio's default | C6b |
 | CV49 | **A message over 14,000 characters is shortened without telling the user,** on both engines and whatever the window (`_bound_session_history`, `CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS`). Only the model reads that it was cut. Older than this plan | Live, 2026-12-25: 63,389 pasted characters became about 14,000, with no notice. Ollama then cut the prompt again, from 5,727 to its 4,096 tokens (CV22), as rows of figures take about 2.5 characters a token, not 4 | A long pasted text is answered from its first part, or from its last part once the server has cut it, and nothing says so | Open; the server's half is C10 |
+| CV50 | **Ollama goes on reading a prompt after the client has hung up.** Stop before the first word is immediate in Qube, but the model works on | Live, 2026-12-25, Ollama 0.20.2, Mistral 7B on the processor: after Stop, all 8 cores stayed busy for the 6 s measured. The same with plain `curl`: the request ended with it, the model read on for the 45 s measured. Stop while thinking or mid-answer does end the work | The next question waits until the old prompt is read | None: it is Ollama's own behaviour, and closing sooner doesn't change it |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1325,7 +1326,7 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 
 **Phase 0 gate (§7.8).** In three steps, each with the owner's OK:
 1. Ollama with qwen3 0.6B (thinks first) and qwen2.5 0.5B: **passed 2026-12-25.**
-2. Ollama with Mistral 7B, the strict-template model.
+2. Ollama with Mistral 7B, the strict-template model: **passed 2026-12-25.**
 3. LM Studio with Phi-4 mini reasoning and Mistral 7B, without the graphics chip.
 
 **Step 1, as run (Ollama 0.20.2, processor only).** A relay between Qube's real worker and Ollama broke the chosen replies and recorded what the server sent.
@@ -1338,6 +1339,13 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - a pasted text far over the window is cut without a word (CV22, CV49).
 - **The first piece came after** 0.94 s (p50) and 1.89 s (p95) on qwen2.5, 0.90 s and 1.55 s on qwen3, 47 messages each.
 - **Limits:** the restarts were simulated by the relay. qwen2.5's memory extraction replies weren't JSON, so nothing could be stored from them.
+
+**Step 2, as run (Ollama 0.20.2, Mistral 7B Instruct v0.3 Q4_K_M, processor only).** The same script, with a silence limit of 60 s for the injected stall, as this model needs up to 30 s for its first word.
+- **The 52-message chat:** all five faults gave the expected kind and message, the next message always worked, and roles alternated in every request.
+- **Scenarios:** all passed. All six memory extractions returned valid JSON, one fact each. Deep research planned three sub-questions with the model.
+- **Stop before the first word** is immediate in Qube; Ollama itself reads the prompt to its end (CV50).
+- **The first piece came after** 17.9 s (p50) and 28.8 s (p95), 47 messages. The wait grows with the prompt, about 3,000 characters in 18 s, so most of the prompt seems to be read anew each time: a case for C20.
+- **Limit:** the format Ollama gives the imported file doesn't reject roles out of order, so the relay's check stands in for it. LM Studio may enforce the model's own template (step 3).
 
 ### Phase 1 — Any endpoint, reliably (C7–C14)
 
@@ -2008,12 +2016,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C6b is built: on LM Studio's "Loaded model", the loaded model decides (CV48, CD41).
 - CV47 is fixed on `fix/long-first-sentence-freeze` (`8d9db79`, off `main`), without a PR yet.
 - The Phase 0 help pages and CHANGELOG are written.
-- The Phase 0 gate's step 1 (Ollama, two small models) passed.
-- **Next:** steps 2 and 3 of the Phase 0 gate (§6), with real models: ask before each run. The script is `../qube-scratch/inference/gate/run.sh`.
+- The Phase 0 gate's steps 1 and 2 (Ollama: two small models, then Mistral 7B) passed.
+- **Next:** step 3 of the Phase 0 gate (§6), LM Studio without the graphics chip: ask before the run. The script is `../qube-scratch/inference/gate/run.sh`.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C2d, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV50, CD43, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV51, CD43, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2043,7 +2051,8 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C6 | Built | `c007029` | CV7 and CV38 fixed; CV48 added; CD41 agreed; on screen passed |
 | 2026-12-25 | C6b | Built | `bc9cd0e` | CV48 fixed (CD41) |
 | 2026-12-25 | Phase 0 docs | Built | `be2cbe4` | Help 1.0.53, CHANGELOG |
-| 2026-12-25 | Phase 0 gate, step 1 | Passed | — | Ollama 0.20.2, qwen3 0.6B and qwen2.5 0.5B; CV49 added, Q13 answered; no code |
+| 2026-12-25 | Phase 0 gate, step 1 | Passed | `dbdbe2f` | Ollama 0.20.2, qwen3 0.6B and qwen2.5 0.5B; CV49 added, Q13 answered; no code |
+| 2026-12-25 | Phase 0 gate, step 2 | Passed | — | Ollama 0.20.2, Mistral 7B v0.3 Q4_K_M; CV50 added; no code |
 
 ---
 
