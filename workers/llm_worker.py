@@ -56,7 +56,7 @@ from core.app_settings import (
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import ModelNotChosen, with_model
+from core.inference.discovery import ModelNotChosen, loaded_window, with_model
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -509,6 +509,18 @@ def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -
     return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
 
 
+def _configured_window(worker: Any) -> int | None:
+    """The Context limit setting, or the external server's window when that is smaller (CD35)."""
+    try:
+        value = int(getattr(worker, "context_window", 0) or 0)
+    except (TypeError, ValueError):
+        return None
+    reported = getattr(worker, "_server_window", None)
+    if value > 0 and reported and worker.engine_mode != "internal" and reported[0] == worker.connection:
+        value = min(value, reported[1])
+    return value if value > 0 else None
+
+
 def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
     """The current question, which can't give way: the last message when it is the user's, else ``worker.prompt``."""
     messages = [m for m in (history or []) if isinstance(m, dict)]
@@ -634,6 +646,7 @@ class LLMWorker(QThread):
         self.mcp_auto_enabled = get_mcp_rag_auto_activator_enabled()
         self.temperature = get_llm_temperature()
         self.context_window = get_llm_context_limit()
+        self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
         self.output_token_limit_enabled = get_llm_output_token_limit_enabled()
         self.output_token_limit = get_llm_output_token_limit()
         # Sliding window: max DB messages to include in the chat completion (user-controlled).
@@ -1275,11 +1288,18 @@ class LLMWorker(QThread):
             value = recorded() if callable(recorded) else None
             if value:
                 return int(value)
-        try:
-            value = int(getattr(self, "context_window", 0) or 0)
-        except (TypeError, ValueError):
-            return None
-        return value if value > 0 else None
+        return _configured_window(self)
+
+    def refresh_server_window(self) -> None:
+        """Ask the external server which window its loaded model runs with (CD35). Once a turn, so that all its budgets
+        agree. It takes up to half a second when the server is slow: never on the UI thread."""
+        if not self._uses_external_http():
+            return
+        connection = self.connection
+        window = loaded_window(connection)
+        self._server_window = (connection, window) if window else None
+        if window and window < self.context_window:
+            logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
 
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""
@@ -1293,11 +1313,7 @@ class LLMWorker(QThread):
                     value = None
                 if value:
                     return int(value)
-        try:
-            value = int(getattr(self, "context_window", 0) or 0)
-        except (TypeError, ValueError):
-            return None
-        return value if value > 0 else None
+        return _configured_window(self)
 
     def _attached_document_text(
         self, history: list, other_sources: list, search: Callable[[], dict]
@@ -2873,6 +2889,7 @@ class LLMWorker(QThread):
         )
         final_text_out = ""
         routing_turn_before = int(getattr(self, "_routing_debug_turn_seq", 0) or 0)
+        self.refresh_server_window()
         try:
             final_text_out = self._execute_llm_turn()
         except Exception:

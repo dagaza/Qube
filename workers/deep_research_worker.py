@@ -245,7 +245,10 @@ class DeepResearchWorker(QThread):
         window = getattr(self._synthesis_llm, "_active_context_window", None)
         if not callable(window):
             return None
+        refresh = getattr(self._synthesis_llm, "refresh_server_window", None)
         try:
+            if callable(refresh):
+                refresh()
             value = window()
         except Exception:
             return None

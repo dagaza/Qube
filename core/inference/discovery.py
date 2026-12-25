@@ -12,6 +12,7 @@ from core.inference.capabilities import defaults_for
 from core.inference.connections import ConnectionStore, InferenceConnection
 
 _TIMEOUT = (1.0, 3.0)  # connect, read
+_WINDOW_TIMEOUT = (0.2, 0.3)  # a turn waits for this one
 _DETAILS_BUDGET_S = 2.0  # for asking Ollama about its models one by one
 _NOT_CHAT = re.compile(r"embed|rerank|minilm|\bbge\b|\be5\b|\bgte\b", re.IGNORECASE)  # only when the server doesn't tell
 
@@ -72,8 +73,47 @@ def _needs_choice(connection: InferenceConnection) -> bool:
     return not connection.model and defaults_for(connection.server_type).model_required
 
 
-def _ask(http: requests.Session, url: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
-    reply = http.get(url, timeout=_TIMEOUT) if body is None else http.post(url, json=body, timeout=_TIMEOUT)
+def loaded_window(connection: InferenceConnection) -> int | None:
+    """The context window, in tokens, that the server runs the connection's model with (CD35).
+
+    None when it doesn't tell: the model isn't loaded, no answer came in half a second, or another type of server.
+    """
+    try:
+        with requests.Session() as http:
+            if connection.server_type == "ollama":
+                rows = _ask(http, f"{connection.server_url}/api/ps", timeout=_WINDOW_TIMEOUT).get("models")
+                return _smallest(rows, "context_length", "name", _ollama_name(connection.model))
+            if connection.server_type == "lmstudio":
+                rows = _ask(http, f"{connection.server_url}/api/v0/models", timeout=_WINDOW_TIMEOUT).get("data")
+                listed = isinstance(rows, list) and any(isinstance(r, dict) and r.get("id") == connection.model for r in rows)
+                # Without a name, or with one it doesn't know, it answers with a loaded model (CV41).
+                return _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
+    except requests.RequestException:
+        pass
+    return None
+
+
+def _smallest(rows: Any, field: str, name: str, model: str | None) -> int | None:
+    """The smallest window among the rows for this model, or among all of them. An embedding model's doesn't count."""
+    windows = [
+        row[field]
+        for row in (rows if isinstance(rows, list) else [])
+        if isinstance(row, dict)
+        and (row.get(name) == model if model is not None else row.get("type") in ("llm", "vlm"))
+        and type(row.get(field)) is int
+        and row[field] > 0
+    ]
+    return min(windows, default=None)
+
+
+def _ollama_name(model: str) -> str:
+    return model if ":" in model.rsplit("/", 1)[-1] else f"{model}:latest"
+
+
+def _ask(
+    http: requests.Session, url: str, body: dict[str, Any] | None = None, *, timeout: tuple[float, float] = _TIMEOUT
+) -> dict[str, Any]:
+    reply = http.get(url, timeout=timeout) if body is None else http.post(url, json=body, timeout=timeout)
     reply.raise_for_status()
     data = reply.json()  # requests' JSONDecodeError is a RequestException
     return data if isinstance(data, dict) else {}

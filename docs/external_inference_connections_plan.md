@@ -247,6 +247,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV41 | **LM Studio answers for another model than the one asked for.** With one model loaded, a request naming a model it doesn't know gets a normal 200 from the loaded one. Only the reply's `model` field tells. It also accepts a request with no `model`, and two user messages in a row, on both models tried | LM Studio 0.4.9, live (C1b) | A chosen model that was removed or renamed goes unnoticed, and the model shown for the reply would be wrong | C2a (compare the reply's `model`, log it), C12 (show it) |
 | CV42 | **LM Studio refuses a prompt larger than its window with a bare string:** a 400 with `{"error": "The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 7520>= n_ctx: 4096). …"}`. No code and no `param`; its other errors have OpenAI's shape | LM Studio 0.4.9, live (C1b) | The overflow check must read both shapes, and know these words | C5a (kind and text), C10 (overflow retry) |
 | CV43 | **A short menu in Settings hides part of its last entry.** The height counts 32 px an entry, but the theme draws 44: with two entries, 14 px are cut and a scroll bar shows | `prestige_menu.py`, `_build_prestige_menu`; rendered offscreen (C2b) | Cosmetic, and older than this plan. The Model menu measures its entries instead | Outside this plan; C2b for its own menu |
+| CV44 | **Ollama reports no window until the model is loaded,** so the first message still goes by the Context limit, and so does the first one after a pause: Ollama unloads an unused model after 5 minutes | Reproduced on the fake server: a 150-passage document as the first message is sent whole, about 21,800 tokens for a window of 4,096. The 5 minutes: `expires_at` in C1b's live `/api/ps` | A document attached to a first message is still cut silently, which is a common way to start | C2d, if CD39 is agreed |
 
 From `requests`' proxy rules, not reproduced: on Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to `localhost` go through the proxy (Q8).
 
@@ -1102,7 +1103,7 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - Help: the FAQ has a section "which model answers" and no longer mentions another PC (CV13); the AI & Models page; `corpus_version` 1.0.48. The settings tour's step on the provider names the model too. The five help checks pass.
   - Found on the way: CV43. A long model name gives way in a narrow window instead of widening the page.
   - `tests/test_external_model_row.py`, 21 tests; 12 pieces were broken once to see that a test fails. Rendered offscreen in both themes at two widths, with made-up answers.
-  - Not checked yet: on screen, with a real Ollama and LM Studio.
+  - On screen (2026-12-25, the owner, with a real Ollama holding two models): the ten steps for C2a, C3 and C2b passed.
 
 **Brief (2026-12-25): C2c — use the window the server reports.** Size S.
 - **Change and why:** CV37. `_active_context_window` and `active_context_window` (1262–1300) use the smaller of the Context limit and what the server reports for the loaded model.
@@ -1113,6 +1114,23 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Risks:** smaller budgets for users whose server really has a small window. That is the point, but earlier messages and documents get less room, so the changelog says so. A slow or missing answer must cost at most 0.5 s and fall back to the setting.
 - **Tests:** smaller, larger, absent, malformed and slow answers; an attached document on a 4,096 window goes in as passages with the existing notice.
 - **Acceptance:** with a reported 4,096, no prompt is estimated above it; with none reported, requests are identical to C2a's.
+
+- **As built (2026-12-25):** `discovery.loaded_window()` reads Ollama's `/api/ps` and LM Studio's `/api/v0/models`. `LLMWorker.refresh_server_window()` asks once at the start of a turn, and before a Deep Research synthesis, so that all budgets of a turn agree. The answer belongs to one server and model. The two window functions share `_configured_window()`; the Settings page's note reads the last answer and never asks.
+  - LM Studio without a chosen model, or with one it doesn't list, answers with a loaded model (CV41): with several loaded, the smallest window counts. A loaded embedding model's window doesn't.
+  - **Measured** on the fake server, Context limit 32,000 (prompt tokens, estimated):
+
+    | Reported window | 150-passage document | Long chat |
+    |---|---|---|
+    | none | 21,799 | 7,332 |
+    | 16,384 | 11,574 | 7,332 |
+    | 8,192 | 4,994 | 4,877 |
+    | 4,096 | 2,194 | 1,838 |
+
+    Each is what the same number as the Context limit gives. With nothing reported, or more than the setting, the requests are C2a's.
+  - `max_tokens` still comes from the setting: 4,096 for a window of 4,096. That is C10's clamp (CD21).
+  - Help: the FAQ's "context limit quirks" and the generation parameters page; `corpus_version` 1.0.49.
+  - `tests/test_external_window.py`; 12 pieces were broken once to see that a test fails. Changed test: `test_ollama_s_only_model_is_chosen` counts the requests for the model list, no longer all page requests, as a turn now makes one more.
+- **Proposed (CD39, not agreed yet): C2d, load Ollama's model first.** When a turn starts and Ollama has not loaded the chosen model, Qube asks it to (`/api/generate` with no prompt), then reads the window (CV44). The model has to load for the reply anyway, so the wait should only move. To check first, with a model: that the window stays the same for the chat request, that the total wait doesn't grow, and that Stop works meanwhile.
 
 **C3 — Save and apply the provider choice** (was C2).
 
@@ -1134,7 +1152,7 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
   - `tests/test_inference_provider_choice.py` clicks through the real settings page and `main.py`'s own handlers. Each of the seven pieces was broken once to see that a test fails.
   - Changed test: `test_the_external_engine_gets_the_same_block` (user instructions) switches to External, which now looks at the ports, so its result hung on whether an Ollama ran on the computer. It no longer looks at real ports; what it checks is the same.
   - Small differences: the menu now lists LM Studio before Ollama. The status line names the server as well as the port.
-  - Not checked on screen yet: together with C2b, whose Model selector sits below this menu.
+  - On screen: passed together with C2b.
 
 **C4 — One tolerant stream parser, with the reasoning split** (was C3, plus CD18 Phase 0).
 
@@ -1890,11 +1908,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C2a is built: connections, and a model in every request.
 - C3 is built: the provider choice is saved, applied and shown (CV2).
 - C2b is built: the Model selector and its help (CV13).
-- **Next:** a check on screen of C2a, C3 and C2b with a real Ollama and LM Studio, then C2c.
+- C2a, C3 and C2b passed the owner's check on screen with a real Ollama.
+- C2c is built: the window the server reports bounds the prompt (CV37, CD35).
+- **Next:** the owner decides on CD39 (C2d, the first message; CV44), then C4a.
 - Beside the plan: `fix/knowledge-api-keys-not-saved` (from `main`, `2ff5c01`) keeps the API keys of knowledge sources. When both meet, `_RECORD_SETTINGS` in `core/settings_store.py` takes `qube.inference.connections` in, and `SAMPLES` in its test a sample of it.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
-- **Next free IDs:** CV44, CD39, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV45, CD40 (CD39 is proposed, C2c), Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -1912,7 +1932,9 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C1b, Ollama | Built | `517aeec` | Five captures; CV37 and CV40 confirmed live, Q9 and Q12 answered |
 | 2026-12-25 | C2a | Built | `7bd3d70` | `core/inference/`; CV3 and CV35 fixed; LM Studio's requests byte-identical |
 | 2026-12-25 | C3 | Built | `feb3667` | The provider choice is saved and applied; CV2 fixed |
-| 2026-12-25 | C2b | Built | — | The Model selector and its help; CV13 fixed; CV43 added |
+| 2026-12-25 | C2b | Built | `130dda1` | The Model selector and its help; CV13 fixed; CV43 added |
+| 2026-12-25 | C2a, C3, C2b on screen | Passed | — | The owner's check with a real Ollama, ten steps |
+| 2026-12-25 | C2c | Built | — | The reported window bounds the prompt; CV37 fixed once the model is loaded; CV44 added, CD39 proposed |
 
 ---
 

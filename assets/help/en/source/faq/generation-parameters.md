@@ -38,7 +38,7 @@ Qube does not reserve a fixed slice per ingredient. The **context limit** is one
 
 On the **Internal Engine**, **Context limit** sets the model’s `n_ctx`. Increasing it uses more RAM/VRAM. Changing it **reloads the loaded `.gguf` model** so the new window takes effect.
 
-On **External Server**, Qube **does not send context limit to the host** — LM Studio/Ollama use their own window. Qube still uses your Context limit value **client-side** to compute **`max_tokens`** (reply budget). If the host window is smaller than your assembled prompt, the server may truncate or error even when Qube’s slider is high. See [Internal engine vs external server](internal-engine-vs-external-server.md).
+On **External Server**, Qube **does not send context limit to the host** — LM Studio/Ollama use their own window. Once the model is loaded, Qube asks for that window and fits the prompt to it when it is smaller than your **Context limit**. Before that, it goes by your **Context limit**. See [Internal engine vs external server](internal-engine-vs-external-server.md).
 
 The live hint under **Max reply tokens** in Settings summarizes effective reply room for your current numbers (via Qube’s output-token budget logic).
 

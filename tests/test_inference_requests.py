@@ -68,7 +68,7 @@ def test_ollama_s_only_model_is_chosen(bench, server) -> None:
     bench.ask("And in winter?", turn.session)
     assert turn.saved == [("user", QUESTION), ("assistant", HELLO)]
     assert [r.body["model"] for r in server.requests] == ["qwen", "qwen"] and "cache_prompt" not in server.requests[0].body
-    assert len(server.page_requests) == 1, "the choice is kept"
+    assert [r.path for r in server.page_requests].count("/v1/models") == 1, "the choice is kept"
     assert ConnectionStore().get(OLLAMA_ID).model == "qwen"
 
 

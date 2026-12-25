@@ -41,10 +41,12 @@ This is a common source of confusion:
 
 2. **The server’s real context window** is whatever you configured in **LM Studio**, **Ollama**, or another host (often 4k–128k depending on model and host settings). Qube cannot raise it from Settings.
 
-3. **Qube still uses your Context limit setting on External** — but only on the **client side** to compute **`max_tokens`** (reply budget) via its output-token budget logic. If Qube assumes a 32k window while the server only allows 8k, the **server** may truncate the prompt, return an error, or stop early even though Qube’s UI suggested more reply room.
+3. **Qube fits your prompt to the smaller of two sizes:** your **Context limit** setting, and the window LM Studio or Ollama reports for the model it has loaded. Earlier messages and documents that don't fit are left out, and a large attached document goes in as its best passages, with a notice.
+
+   **The server can only tell while the model is loaded.** For the first message after the server starts, or after it has unloaded an unused model, Qube goes by your **Context limit** alone. If your server's window is small, set **Context limit** to the same number.
 
 4. **Symptoms when host window is smaller than your prompt:**
-   - Missing early chat turns (server-side truncation)
+   - Instructions, earlier messages or the start of a document are ignored: Ollama cuts a prompt that is too long without saying so
    - `finish_reason: length` on short answers
    - HTTP errors from the host on very large RAG prompts
 
