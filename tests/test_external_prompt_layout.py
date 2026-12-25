@@ -1,15 +1,16 @@
 """An external turn is shaped for the external model, not for the one picked for the built-in engine (external inference
-plan, C6 and C6b; §5.11, CV7, CV38, CV48)."""
+plan, C6 to C6c; §5.11, CV7, CV38, CV48, CV52)."""
 from __future__ import annotations
 
 import pytest
 
 import workers.llm_worker as llm_worker
 from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID
+from core.llm_execution_contract import PrimaryEngineTask
 from core.user_instructions.prompt import resolve_turn_instructions
 from core.user_instructions.store import InstructionStore
 from tests.external_engine_bench import ExternalBench
-from tests.fixtures.fake_inference_server import FakeInferenceServer, error
+from tests.fixtures.fake_inference_server import FakeInferenceServer, completion, error, finish, stream, text
 
 INTERNAL_MODELS = ["Mistral-7B-Instruct-v0.3-Q4_K_M.gguf", "gemma-3-4b-it-Q4_K_M.gguf", "tinyllama-1.1b-chat.gguf", ""]
 STANDING = "Answer in French."
@@ -153,3 +154,60 @@ def test_the_internal_engine_keeps_its_own(bench, monkeypatch) -> None:
     bench.connect(model="llama-3.2-3b-instruct")
     assert bench.worker._resolve_turn_prompt_layout().layout == "flatten_user"
     assert bench.worker._truth_diff_context()["model_name"] == INTERNAL_MODELS[0]
+
+
+# ---------------------------------------------------------------- helper jobs (C6c, CV52)
+
+STANDARD = [{"role": "system", "content": "Rules"}, {"role": "user", "content": "Text"}]
+FOLDED = [{"role": "user", "content": "Rules\n\nText"}]
+
+
+def _memory_job(bench) -> str:
+    bench.server.reply = completion("Fine.")
+    return bench.worker.generate(task=PrimaryEngineTask.memory_extraction, system="Rules", user="Text")
+
+
+def _report_job(bench) -> str:
+    bench.server.reply = stream(text("Fine."), finish())
+    return bench.worker.generate_with_progress(task=PrimaryEngineTask.deep_research_synthesis, system="Rules", user="Text").text
+
+
+both_jobs = pytest.mark.parametrize("job", [_memory_job, _report_job], ids=["memory", "report"])
+
+
+@both_jobs
+@pytest.mark.parametrize(("model", "messages"), [("mistral-7b-instruct-v0.3", FOLDED), ("tinyllama-1.1b-chat", STANDARD), ("llama-3.2-3b-instruct", STANDARD)])
+def test_a_helper_job_follows_the_chosen_model(bench, monkeypatch, job, model, messages) -> None:
+    _internal(monkeypatch, INTERNAL_MODELS[0])
+    bench.connect("lmstudio", model, LMSTUDIO_ID)
+    assert job(bench) == "Fine."
+    assert bench.server.requests[-1].body["messages"] == messages and bench.server.page_requests == []
+
+
+@both_jobs
+@pytest.mark.parametrize(("name", "loaded", "messages"), [("mistral-7b-instruct-v0.3", True, FOLDED), ("llama-3.2-3b-instruct", True, STANDARD),
+                                                          ("mistral-7b-instruct-v0.3", False, STANDARD)])
+def test_a_helper_job_follows_the_loaded_model(bench, job, name, loaded, messages) -> None:
+    """Before any chat turn too: deep research can be the first thing a user does."""
+    _loads(bench, (name, "llm", loaded))
+    assert job(bench) == "Fine."
+    body = bench.server.requests[-1].body
+    assert body["messages"] == messages and "model" not in body
+
+
+@both_jobs
+def test_a_helper_job_after_the_loaded_model_changed(bench, job) -> None:
+    _loads(bench, ("llama-3.2-3b-instruct", "llm", True))
+    bench.ask()
+    told = bench.worker._server_model, bench.worker._server_window
+    _loads(bench, ("mistral-7b-instruct-v0.3", "llm", True))
+    bench.worker.connection = told[0][0]
+    assert job(bench) == "Fine." and bench.server.requests[-1].body["messages"] == FOLDED
+    assert (bench.worker._server_model, bench.worker._server_window) == told, "a chat turn may be using them"
+
+
+@both_jobs
+def test_a_helper_job_when_the_server_does_not_tell(bench, job) -> None:
+    _loads(bench)
+    bench.server.pages["/api/v0/models"] = error(500)
+    assert job(bench) == "Fine." and bench.server.requests[-1].body["messages"] == STANDARD

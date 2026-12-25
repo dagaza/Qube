@@ -83,7 +83,8 @@ def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, fini
             return Failure("EmptyAnswer", f"{model} spent the whole reply on thinking and gave no answer. Try again, or raise "
                                           f"Max reply tokens in {_PICK}.")
         if reasoned:
-            return Failure("EmptyAnswer", f"{model} stopped after thinking and gave no answer. Try again.")
+            return Failure("EmptyAnswer", f"{model} stopped after thinking and gave no separate answer. The answer may be "
+                                          "in the thinking above; if it isn't, try again.")  # CV53
         return Failure("EmptyAnswer", f"{connection.label} returned an empty reply. Try again.")
     if finish is None:  # neither a finish reason nor [DONE] (CV32)
         return Failure("Incomplete", "The reply may be incomplete.")

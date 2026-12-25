@@ -561,6 +561,18 @@ def _turn_token_counter(worker: Any) -> TokenCounter | None:
     return _count
 
 
+def _helper_messages(connection: InferenceConnection, messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """A helper job's messages. For a model whose template refuses a system message, its text leads the user's (CV52).
+
+    The server is asked anew which model it has loaded: a job can come before the first chat turn, and what a turn
+    was told stays as it is, since one may be running.
+    """
+    name = connection.model or what_is_loaded(connection).model
+    if resolve_prompt_layout(model_id=name, model_display_name=name).layout == "flatten_user":
+        messages = [{**m, "role": "user"} for m in messages]
+    return normalize_roles(messages)
+
+
 class LLMWorker(QThread):
     sentence_ready = pyqtSignal(str, str)
     tts_turn_superseded = pyqtSignal(str)  # session_id — clear in-flight TTS after native retry
@@ -2684,7 +2696,7 @@ class LLMWorker(QThread):
             return result
 
         payload = {
-            "messages": normalize_roles(messages),
+            "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
             "stream": False,
@@ -2693,6 +2705,7 @@ class LLMWorker(QThread):
         connection = self.connection
         try:
             connection = self._connection_for_request()
+            payload["messages"] = _helper_messages(connection, messages)
             payload.update(request_fields(connection))
             r = requests.post(
                 connection.chat_url,
@@ -2859,7 +2872,7 @@ class LLMWorker(QThread):
     ) -> None:
         """External engine: stream one helper reply, filling ``progress`` like the native engine."""
         payload: dict[str, Any] = {
-            "messages": normalize_roles(messages),
+            "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
             "stream": True,
@@ -2871,6 +2884,7 @@ class LLMWorker(QThread):
         connection: InferenceConnection | None = None
         try:
             connection = self._connection_for_request()
+            payload["messages"] = _helper_messages(connection, messages)
             payload.update(request_fields(connection))
             with requests.post(
                 connection.chat_url,

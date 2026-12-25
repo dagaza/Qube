@@ -74,7 +74,7 @@ Reasoning models such as Qwen3 or gpt-oss think before they answer.
 - **On screen:** the thinking goes in a folded block above the reply. It says **Thinking…** with the seconds, then **Thought for** and the time. Click it to read the thinking.
 - **Apart from the answer:** the thinking isn't copied with the reply, sent back to the model with your next message, or used for memories. It isn't read aloud either. Some models only show at the end that a text was thinking; Qube then moves it to the block, but may already have read a few sentences aloud.
 - **Turning it off:** the **Think** button is for the Internal Engine. For an External Server, look for a setting in LM Studio or Ollama, or choose a model that doesn't reason.
-- **No answer after the thinking:** see **Spent the whole reply on thinking** in the next section.
+- **No answer after the thinking:** see **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
 
 ## External Server: when a reply fails
 
@@ -87,6 +87,7 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 | **Longer than the model's context window** | Give the model a longer context on the server, lower **Context limit**, or start a new chat |
 | **Didn't answer in time**, or **stopped sending** | The server may be busy or still loading the model; try again |
 | **Spent the whole reply on thinking** | Try again, or raise **Max reply tokens** |
+| **Stopped after thinking** | Click the folded thinking above the line: some models put their answer there. If it isn't there, try again |
 | **Refused the request**, or **returned an error** | The line quotes the server; its own log says more |
 
 ## External Server: other Qube-specific behaviour

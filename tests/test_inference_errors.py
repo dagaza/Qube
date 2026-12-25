@@ -92,6 +92,7 @@ def test_a_reply_with_no_answer(bench, reply, request) -> None:
     turn = bench.ask()
     words = {"empty": "The server returned an empty reply.", "stopped": "m stopped after thinking", "thought": "m spent the whole reply on thinking"}
     assert _kinds(turn) == ["EmptyAnswer"] and turn.explained.startswith(words[request.node.callspec.id.split()[0]])
+    assert ("may be in the thinking above" in turn.explained) == (request.node.callspec.id == "stopped after thinking"), "CV53"
     assert turn.saved_reply is None
 
 
