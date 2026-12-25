@@ -24,6 +24,14 @@ class ListedModel:
     is_chat: bool = True
 
 
+@dataclass(frozen=True)
+class Loaded:
+    """What a server says about the model it runs."""
+
+    window: int | None = None  # in tokens; ``NOT_LOADED`` when Ollama says that it hasn't loaded the model
+    model: str = ""  # LM Studio's, when exactly one chat model is loaded (CD41)
+
+
 class ModelNotChosen(Exception):
     """The server needs a model's name, and Qube can't tell which one the user wants. Its text is for the user."""
 
@@ -74,11 +82,11 @@ def _needs_choice(connection: InferenceConnection) -> bool:
     return not connection.model and defaults_for(connection.server_type).model_required
 
 
-def loaded_window(connection: InferenceConnection) -> int | None:
-    """The context window, in tokens, that the server runs the connection's model with (CD35).
+def what_is_loaded(connection: InferenceConnection) -> Loaded:
+    """The context window that the server runs the connection's model with (CD35), and LM Studio's loaded model.
 
-    ``NOT_LOADED`` when Ollama says that it hasn't loaded the model. None when a server doesn't tell: no answer came in
-    half a second, LM Studio hasn't loaded the model, or it is another type of server.
+    Both are empty when a server doesn't tell: no answer came in half a second, LM Studio hasn't loaded the model, or it
+    is another type of server.
     """
     try:
         with requests.Session() as http:
@@ -86,16 +94,17 @@ def loaded_window(connection: InferenceConnection) -> int | None:
                 rows = _ask(http, f"{connection.server_url}/api/ps", timeout=_WINDOW_TIMEOUT).get("models")
                 name = _ollama_name(connection.model)
                 if isinstance(rows, list) and not any(isinstance(r, dict) and _same(r.get("name"), name) for r in rows):
-                    return NOT_LOADED
-                return _smallest(rows, "context_length", "name", name)
+                    return Loaded(NOT_LOADED)
+                return Loaded(_smallest(rows, "context_length", "name", name))
             if connection.server_type == "lmstudio":
                 rows = _ask(http, f"{connection.server_url}/api/v0/models", timeout=_WINDOW_TIMEOUT).get("data")
                 listed = isinstance(rows, list) and any(isinstance(r, dict) and r.get("id") == connection.model for r in rows)
                 # Without a name, or with one it doesn't know, it answers with a loaded model (CV41).
-                return _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
+                window = _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
+                return Loaded(window, _only_loaded(rows))
     except requests.RequestException:
         pass
-    return None
+    return Loaded()
 
 
 def load_model(connection: InferenceConnection, *, timeout: tuple[float, float]) -> None:
@@ -116,6 +125,16 @@ def _smallest(rows: Any, field: str, name: str, model: str | None) -> int | None
         and row[field] > 0
     ]
     return min(windows, default=None)
+
+
+def _only_loaded(rows: Any) -> str:
+    """The name of LM Studio's loaded chat model, or nothing when there are more."""
+    names = [
+        row.get("id")
+        for row in (rows if isinstance(rows, list) else [])
+        if isinstance(row, dict) and row.get("type") in ("llm", "vlm") and row.get("state") == "loaded"
+    ]
+    return names[0] if len(names) == 1 and isinstance(names[0], str) else ""
 
 
 def _same(name: Any, model: str) -> bool:

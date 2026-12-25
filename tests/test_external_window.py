@@ -9,7 +9,7 @@ import pytest
 
 from core.composer_attachments import ComposerAttachment
 from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, ConnectionStore, InferenceConnection
-from core.inference.discovery import NOT_LOADED, loaded_window
+from core.inference.discovery import NOT_LOADED, what_is_loaded
 from tests.external_engine_bench import ExternalBench, worker_log
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error
 from workers.deep_research_worker import DeepResearchWorker
@@ -85,22 +85,22 @@ def _summarise(bench):
 def test_which_window_counts(server_type, model, pages, window) -> None:
     with FakeInferenceServer() as server:
         server.pages.update(pages)
-        assert loaded_window(InferenceConnection("x", "X", server_type, server.base_url, model)) == window
+        assert what_is_loaded(InferenceConnection("x", "X", server_type, server.base_url, model)).window == window
 
 
 @pytest.mark.parametrize("window", [0, -1, "4096", 4096.0, True, None, [4096]])
 def test_a_strange_window_is_none(window) -> None:
     with FakeInferenceServer() as server:
         server.pages.update(_ps(("a:latest", window)))
-        assert loaded_window(InferenceConnection("x", "X", "ollama", server.base_url, "a")) is None
+        assert what_is_loaded(InferenceConnection("x", "X", "ollama", server.base_url, "a")).window is None
 
 
 @pytest.mark.parametrize("page", [error(500), [], {"models": "a"}, {"models": [{"name": "a:latest"}, 5]}, {"models": None}])
 def test_a_strange_answer_is_none(page) -> None:
     with FakeInferenceServer() as server:
         server.pages["/api/ps"] = page
-        assert loaded_window(InferenceConnection("x", "X", "ollama", server.base_url, "a")) is None
-    assert loaded_window(InferenceConnection("x", "X", "ollama", server.base_url, "a")) is None  # and with nobody there
+        assert what_is_loaded(InferenceConnection("x", "X", "ollama", server.base_url, "a")).window is None
+    assert what_is_loaded(InferenceConnection("x", "X", "ollama", server.base_url, "a")).window is None  # and with nobody there
 
 
 # ---------------------------------------------------------------- what reaches the model

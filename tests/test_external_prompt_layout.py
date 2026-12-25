@@ -1,15 +1,15 @@
 """An external turn is shaped for the external model, not for the one picked for the built-in engine (external inference
-plan, C6; §5.11, CV7, CV38)."""
+plan, C6 and C6b; §5.11, CV7, CV38, CV48)."""
 from __future__ import annotations
 
 import pytest
 
 import workers.llm_worker as llm_worker
-from core.inference.connections import OLLAMA_ID
+from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID
 from core.user_instructions.prompt import resolve_turn_instructions
 from core.user_instructions.store import InstructionStore
 from tests.external_engine_bench import ExternalBench
-from tests.fixtures.fake_inference_server import FakeInferenceServer
+from tests.fixtures.fake_inference_server import FakeInferenceServer, error
 
 INTERNAL_MODELS = ["Mistral-7B-Instruct-v0.3-Q4_K_M.gguf", "gemma-3-4b-it-Q4_K_M.gguf", "tinyllama-1.1b-chat.gguf", ""]
 STANDING = "Answer in French."
@@ -25,6 +25,13 @@ def _bench(_qube_app, tmp_path_factory):
 def bench(_bench):
     _bench.reset()
     return _bench
+
+
+@pytest.fixture
+def french(monkeypatch, tmp_path) -> None:
+    store = InstructionStore(tmp_path / "instruction_profiles.json")
+    store.set_active(store.create_profile("French", STANDING).id)
+    monkeypatch.setattr(llm_worker, "resolve_turn_instructions", lambda **kw: resolve_turn_instructions(store=store, **kw))
 
 
 def _internal(monkeypatch, name: str, override: str = "auto") -> None:
@@ -65,11 +72,8 @@ def test_the_external_model_s_name_decides(bench, monkeypatch, model, layout, sy
     ("model", "in_system"),
     [("openai/gpt-oss-20b", True), ("gpt-oss:20b", True), ("llama-3.2-3b-instruct", False), ("", False)],
 )
-def test_where_the_user_s_instructions_go(bench, monkeypatch, tmp_path, model, in_system) -> None:
+def test_where_the_user_s_instructions_go(bench, french, model, in_system) -> None:
     """gpt-oss follows a contradicting message less often when they stand before the question (UD53)."""
-    store = InstructionStore(tmp_path / "instruction_profiles.json")
-    store.set_active(store.create_profile("French", STANDING).id)
-    monkeypatch.setattr(llm_worker, "resolve_turn_instructions", lambda **kw: resolve_turn_instructions(store=store, **kw))
     bench.connect(model=model)
     messages, _layout = _ask(bench)
     assert (STANDING in messages[0]["content"]) == in_system and (STANDING in messages[-1]["content"]) != in_system
@@ -79,6 +83,68 @@ def test_where_the_user_s_instructions_go(bench, monkeypatch, tmp_path, model, i
 def test_the_trace_names_the_server_and_the_model(bench, model, name) -> None:
     bench.connect(model=model)
     assert bench.worker._truth_diff_context()["model_name"] == name
+
+
+# ---------------------------------------------------------------- LM Studio's "Loaded model" (C6b, CD41)
+
+
+def _loads(bench, *rows: tuple[str, str, bool]) -> None:
+    """LM Studio's list, with "Loaded model" chosen in Qube."""
+    bench.connect("lmstudio", "", LMSTUDIO_ID)
+    bench.server.pages["/api/v0/models"] = {"data": [
+        {"id": name, "type": kind, "state": "loaded" if loaded else "not-loaded"} | ({"loaded_context_length": 32_000} if loaded else {})
+        for name, kind, loaded in rows
+    ]}
+
+
+@pytest.mark.parametrize(
+    ("rows", "layout"),
+    [
+        ([("mistral-7b-instruct-v0.3", "llm", True), ("llama-3.2-3b-instruct", "llm", False)], "flatten_user"),
+        ([("vicuna-13b", "vlm", True), ("nomic-embed", "embeddings", True)], "flatten_user"),
+        ([("llama-3.2-3b-instruct", "llm", True), ("mistral-7b-instruct-v0.3", "llm", False)], "system_ok"),
+        ([("mistral-7b-instruct-v0.3", "llm", True), ("vicuna-13b", "llm", True)], "system_ok"),
+        ([("mistral-7b-instruct-v0.3", "llm", False)], "system_ok"),
+        ([], "system_ok"),
+    ],
+    ids=["one", "one beside an embedding model", "a standard one", "two", "none loaded", "none"],
+)
+def test_the_loaded_model_decides_when_there_is_one(bench, rows, layout) -> None:
+    _loads(bench, *rows)
+    messages, (used, _source) = _ask(bench)
+    assert used == layout and (messages[0]["role"] == "system") == (layout == "system_ok")
+    assert "model" not in bench.server.requests[-1].body, "the name isn't sent"
+    assert len(bench.server.page_requests) == 2, "one look a turn, as before"
+
+
+def test_a_loaded_gpt_oss_keeps_the_instructions_in_the_system_message(bench, french) -> None:
+    _loads(bench, ("openai/gpt-oss-20b", "llm", True))
+    messages, _layout = _ask(bench)
+    assert STANDING in messages[0]["content"] and STANDING not in messages[-1]["content"]
+    assert bench.worker._truth_diff_context()["model_name"] == "The server: openai/gpt-oss-20b"
+
+
+def test_a_chosen_model_comes_before_the_loaded_one(bench) -> None:
+    _loads(bench, ("mistral-7b-instruct-v0.3", "llm", True))
+    bench.connect("lmstudio", "llama-3.2-3b-instruct", LMSTUDIO_ID)
+    assert _ask(bench)[1] == ("system_ok", "default")
+
+
+def test_the_loaded_model_is_forgotten_with_its_server_or_its_answer(bench) -> None:
+    _loads(bench, ("mistral-7b-instruct-v0.3", "llm", True))
+    assert _ask(bench)[1][0] == "flatten_user"
+    bench.server.pages["/api/v0/models"] = error(500)
+    assert _ask(bench)[1][0] == "system_ok"
+    _loads(bench, ("mistral-7b-instruct-v0.3", "llm", True))
+    assert _ask(bench)[1][0] == "flatten_user"
+    bench.connect("llamacpp", "")
+    assert bench.worker._resolve_turn_prompt_layout().layout == "system_ok"
+
+
+@pytest.mark.parametrize("name", [None, 5, ["a"]])
+def test_a_strange_name_is_none(bench, name) -> None:
+    _loads(bench, (name, "llm", True))
+    assert _ask(bench)[1] == ("system_ok", "default")
 
 
 def test_the_internal_engine_keeps_its_own(bench, monkeypatch) -> None:

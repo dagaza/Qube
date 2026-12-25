@@ -56,7 +56,7 @@ from core.app_settings import (
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, loaded_window, with_model
+from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, what_is_loaded, with_model
 from core.inference.errors import Failure, from_end, from_exception, from_stream, raise_if_refused
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import normalize_roles
@@ -652,6 +652,7 @@ class LLMWorker(QThread):
         self.temperature = get_llm_temperature()
         self.context_window = get_llm_context_limit()
         self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
+        self._server_model: tuple[InferenceConnection, str] | None = None  # likewise, its loaded model
         self.output_token_limit_enabled = get_llm_output_token_limit_enabled()
         self.output_token_limit = get_llm_output_token_limit()
         # Sliding window: max DB messages to include in the chat completion (user-controlled).
@@ -746,6 +747,14 @@ class LLMWorker(QThread):
         except Exception:
             return False
 
+    def _external_model_name(self) -> str:
+        """The model that answers on the external server: the chosen one, else the one the server has loaded, if it told
+        (CD41). Only for Qube's own decisions; a request never names a model that the user didn't choose."""
+        connection = self.connection
+        if connection.model or not self._server_model or self._server_model[0] != connection:
+            return connection.model
+        return self._server_model[1]
+
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
         """
         Resolved layout for this turn (PR1: observability only; messages unchanged).
@@ -753,7 +762,8 @@ class LLMWorker(QThread):
         An external server's model decides by its own name (CV7); without one the layout is the standard one.
         """
         if self._uses_external_http():
-            return resolve_prompt_layout(model_id=self.connection.model, model_display_name=self.connection.model)
+            name = self._external_model_name()
+            return resolve_prompt_layout(model_id=name, model_display_name=name)
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine:
             try:
                 snap = self._native_engine.get_model_reasoning_telemetry() or {}
@@ -1311,9 +1321,11 @@ class LLMWorker(QThread):
             connection = self._connection_for_request()
         except (ModelNotChosen, requests.exceptions.RequestException):
             return  # the request itself will say so
-        window = loaded_window(connection)
-        if window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
-            window = loaded_window(connection)
+        loaded = what_is_loaded(connection)
+        if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
+            loaded = what_is_loaded(connection)
+        window = loaded.window
+        self._server_model = (connection, loaded.model)
         self._server_window = (connection, window) if window else None
         if window and window < self.context_window:
             logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
@@ -2126,7 +2138,7 @@ class LLMWorker(QThread):
             path = resolve_internal_model_path(get_internal_model_path() or "")
             model_name = os.path.basename(path) if path else ""
         else:
-            model_name = f"{self.connection.label}: {self.connection.model or 'its loaded model'}"
+            model_name = f"{self.connection.label}: {self._external_model_name() or 'its loaded model'}"
         exchange_id = getattr(self, "_debug_exchange_id", None)
         return {
             "request_id": exchange_id,
@@ -5828,7 +5840,7 @@ class LLMWorker(QThread):
             engine_mode=getattr(self, "engine_mode", DEFAULT_ENGINE_MODE),
             internal_nvidia_family=self._is_internal_nvidia_family(),
             instructions_stay_in_system=(
-                is_harmony_model_name(self.connection.model) if self._uses_external_http() else self._harmony_model_active()
+                is_harmony_model_name(self._external_model_name()) if self._uses_external_http() else self._harmony_model_active()
             ),
             retrieval_context=retrieval_prompt_body,
             conversation_history=prompt_history,
