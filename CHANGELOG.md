@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- **Conversations:** Qube no longer freezes after a reply that starts with a very long sentence, or with a long stretch of text without a full stop or a line break.
+
 ## [1.5.0] - 2026-12-24
 
 **In short:** tell Qube how to answer with **custom instructions**, write **your own skills**, and get answers from the whole of an attached document instead of a few passages. "Remember that …" now saves what you ask, and pasted text keeps its line breaks.
