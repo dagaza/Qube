@@ -1022,6 +1022,11 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 - **Risks:** slow or flaky tests. Timeouts are set to under a second on the worker, and no test waits for a real one.
 - **Tests:** `xfail(strict=True)` for CV3, CV5, CV6, CV17, CV18, CV19 and CV24, plus CV31 to CV35. The KV hint's test has a slow server and measures the caller's wait.
 - **Acceptance:** every `xfail` fails for its own reason, checked once by hand; the new files add under 60 s to the suite.
+- **As built (2026-12-25):** 20 tests of the fake server, and 33 of whole requests on a real `LLMWorker`: 9 hold today and must go on holding (among them the exact set of keys each kind of request sends), 24 are strict `xfail`s for CV3, CV5, CV6, CV10, CV17, CV18, CV19, CV24, CV31, CV32, CV33, CV34 and CV35. Each was checked by hand to fail for its own reason. Both files take about 9 s together.
+  - Departures: every turn runs on the worker's own thread, as in the app, not only the Stop tests. The shared bench is a file of its own, `tests/external_engine_bench.py`. The Stop tests use a 1.5 s read timeout, so that today's wait can be told from the 0.25 s of CD33.
+  - The `xfail`s accept only an `AssertionError`, so a broken test can't pass for a finding.
+  - For C5a: `test_a_cut_reply_is_announced` expects the notice kind `connection_error`. If C5a names it otherwise, that expectation changes with it.
+  - No existing test changed, and no product code.
 
 **Brief (2026-12-25): C1b — recorded streams from local servers.** Size S. **Needs the owner's OK for each model run.**
 - **Change and why:** `tools/capture_inference_stream.py` and the first captures. Hand-written streams only contain the quirks we already know. The captures also confirm CV39 and CV40.
@@ -1844,9 +1849,10 @@ Stop, report, and wait for the owner when any of these happens:
 ### 12.10 Resume point
 
 **2026-12-25.**
-- Phase 0's kick-off review is written (§6), on `feat/inference-connections-phase0`, with `main` at `74a980c` (1.5.0) merged in. No code yet.
+- Phase 0's kick-off review is written (§6), on `feat/inference-connections-phase0`, with `main` at `74a980c` (1.5.0) merged in.
 - The owner agreed to the review and to CD33–CD38; §5 matches them. LM Studio's lists were read live (CV39).
-- **Next:** C1a, on the owner's go of 2026-12-25. Then C1b, which needs their OK for each model run.
+- C1a is built: the fake server and the characterisation tests. No product code.
+- **Next:** C1b, which needs the owner's OK for each model run. If it has to wait, C2a and C3 can go first.
 - **Order:** C1a, C1b, C2a, C3, C2b, C2c, C4a, C4b, C5a, C5b, C6.
 - **Before Phase 1:** the owner sets up the LAN test machine (§12.9), so that Phase 1's kick-off review can probe it.
 - **Next free IDs:** CV41, CD39, Q17. New stages are letter splits of existing ones (§12.3).
@@ -1861,7 +1867,8 @@ Update this paragraph at the end of every session.
 |---|---|---|---|---|
 | 2026-12-14 | Plan rev. 1 | Written for review | `0cebd6b` | CD1–CD5 agreed; PD1–PD12 proposed; no code |
 | 2026-12-14 | Plan rev. 2 | Independent review folded in; all decisions agreed | — | PD1–PD12 → CD6–CD17 with changes; CD18–CD32 added; CV14 corrected; CV17–CV30 added; Q7 withdrawn, Q11–Q16 added; stages renumbered C1–C25 (Appendix A); §12 expanded into a working guide; no code |
-| 2026-12-25 | Phase 0 kick-off review | Approved by the owner | — | Code reference `74a980c`. All of Phase 0's CV-rows still hold; CV31–CV40 added; Q15 settled, Q9, Q11 and Q12 answered in part; CD33–CD38 agreed; briefs for C1a–C6; no code |
+| 2026-12-25 | Phase 0 kick-off review | Approved by the owner | `f04afe6` | Code reference `74a980c`. All of Phase 0's CV-rows still hold; CV31–CV40 added; Q15 settled, Q9, Q11 and Q12 answered in part; CD33–CD38 agreed; briefs for C1a–C6; no code |
+| 2026-12-25 | C1a | Built | — | Fake inference server, worker bench, 53 tests (24 strict `xfail`s); tests only |
 
 ---
 
