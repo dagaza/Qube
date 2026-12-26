@@ -138,13 +138,17 @@ def iter_backup_entries(
 
 
 def is_safe_archive_path(name: str) -> bool:
+    """Whether a backup may restore ``name``: never outside Qube's folders. The answer is the same on every platform."""
     normalized = name.replace("\\", "/")
     if not normalized or normalized.startswith("/"):
         return False
     parts = normalized.split("/")
-    if any(part in ("", ".", "..") for part in parts):
+    # Windows drops dots and spaces at the end of a name: ".. " may mean "..".
+    if any(not part.rstrip(". ") for part in parts):
         return False
-    top = parts[0]
-    if top in EXCLUDED_TOP_LEVEL_DIRS:
+    if ":" in parts[0]:  # "C:/x" is a place of its own on Windows
+        return False
+    # Windows doesn't tell "Models" from "models".
+    if parts[0].rstrip(". ").casefold() in EXCLUDED_TOP_LEVEL_DIRS:
         return False
     return True
