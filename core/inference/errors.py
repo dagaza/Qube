@@ -60,11 +60,13 @@ class Failure:
 class RequestFailed(Exception):
     """A request to a server failed. The only exception that leaves the client."""
 
-    def __init__(self, failure: Failure, *, again: bool = False, retry_after_s: float | None = None) -> None:
+    def __init__(self, failure: Failure, *, again: bool = False, retry_after_s: float | None = None,
+                 refusal: StreamError | None = None) -> None:
         super().__init__(failure.message)
         self.failure = failure
         self.again = again  # the same request may work a moment later
         self.retry_after_s = retry_after_s  # when the server says so
+        self.refusal = refusal  # what the server said, when a field of the request may be why it refused
 
 
 class ModelNotChosen(RequestFailed):
@@ -167,6 +169,11 @@ def from_response(response: httpx.Response, connection: InferenceConnection) -> 
     if status >= 500:
         return Failure("ServerError", f"{label} returned an error ({status}){said}", status, detail)
     return Failure("Refused", f"{label} refused the request ({status}){said}", status, detail)
+
+
+def refusal_of(response: httpx.Response, failure: Failure) -> StreamError | None:
+    """The server's words when a field of the request can be why it refused. LiteLLM may say so with a 500 (CV60)."""
+    return _body_error(response) if response.status_code in (400, 422, 500) and failure.kind in ("Refused", "ServerError") else None
 
 
 def retry_after(response: httpx.Response) -> float | None:

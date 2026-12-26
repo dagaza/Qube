@@ -681,6 +681,14 @@ def _turn_token_counter(worker: Any) -> TokenCounter | None:
     return _count
 
 
+def _layout_on_server(connection: InferenceConnection, name: str) -> PromptLayoutResolution:
+    """The layout for a model on an external server: by its name (CV7), and without a system message once the server has
+    refused one (CD47)."""
+    if ConnectionStore().capabilities(connection, name).get("no_system") is True:
+        return PromptLayoutResolution("flatten_user", "server_refused_system", True)
+    return resolve_prompt_layout(model_id=name, model_display_name=name)
+
+
 def _helper_messages(connection: InferenceConnection, messages: list[dict[str, str]]) -> list[dict[str, str]]:
     """A helper job's messages. For a model whose template refuses a system message, its text leads the user's (CV52).
 
@@ -688,7 +696,7 @@ def _helper_messages(connection: InferenceConnection, messages: list[dict[str, s
     was told stays as it is, since one may be running.
     """
     name = model_name(connection.model or what_is_loaded(connection).model)
-    if resolve_prompt_layout(model_id=name, model_display_name=name).layout == "flatten_user":
+    if _layout_on_server(connection, name).layout == "flatten_user":
         messages = [{**m, "role": "user"} for m in messages]
     return normalize_roles(messages)
 
@@ -910,8 +918,7 @@ class LLMWorker(QThread):
         An external server's model decides by its own name (CV7); without one the layout is the standard one.
         """
         if self._uses_external_http():
-            name = self._external_model_name()
-            return resolve_prompt_layout(model_id=name, model_display_name=name)
+            return _layout_on_server(_server_of(self).connection, self._external_model_name())
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine:
             try:
                 snap = self._native_engine.get_model_reasoning_telemetry() or {}
@@ -1551,7 +1558,9 @@ class LLMWorker(QThread):
             reply = consumer.result
             reply.started_at, reply.retries = first.started_at, [*first.retries, "EmptyAnswer"]
             again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES[name]}
-            reader = self._active_stream = inference_client.stream_chat(connection, again, timeouts=self._turn_timeouts(connection))
+            reader = self._active_stream = inference_client.stream_chat(
+                connection, again, timeouts=self._turn_timeouts(connection), model=model
+            )
             consumer.run(reader.events(lambda: self._cancel_requested), connection, unmarked=first.unmarked_reasoning, instead_of=first)
             self._close_active_stream()
             if reply.text.strip():
@@ -2956,7 +2965,7 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=False, job=True, count=_token_estimate(self),
             )
-            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120))
+            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120), model=self._external_model_name())
             how["usage"] = whole.usage
             parts = list(separate([Content(whole.text), Finish(whole.finish)]))
             text = "".join(e.text for e in parts if isinstance(e, Content))
@@ -3182,7 +3191,7 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
-            reader = inference_client.stream_chat(connection, payload | fields, timeouts=(30, read_timeout_s))
+            reader = inference_client.stream_chat(connection, payload | fields, timeouts=(30, read_timeout_s), model=self._external_model_name())
             try:
                 return read(reader.events(job_cancel.is_set))
             finally:
@@ -6349,7 +6358,7 @@ class LLMWorker(QThread):
                 max_tokens = payload["max_tokens"]
                 self._safe_truth_diff_l1_engine_request(payload)
                 reader = self._active_stream = inference_client.stream_chat(
-                    connection, payload, timeouts=self._turn_timeouts(connection)
+                    connection, payload, timeouts=self._turn_timeouts(connection), model=self._external_model_name()
                 )
                 consumer.run(
                     reader.events(lambda: self._cancel_requested), connection,
@@ -6465,6 +6474,8 @@ class LLMWorker(QThread):
             if event is None:
                 self.status_update.emit("Synthesizing...")
                 return
+            if event.failure.kind == "UnsupportedParam":
+                return  # sent again at once, without what the server refused
             label = _server_of(self).connection.label
             what = f"Can't reach {label}." if event.failure.status is None else f"{label} is busy."
             self.status_update.emit(f"{what} Trying again in {event.seconds:.0f} s...")

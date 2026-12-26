@@ -287,6 +287,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV72 | **§5.9's threshold for a prompt that was cut silently gives false alarms.** It warns when the server counts less than 0.6 of Qube's estimate. For Russian and Arabic today's estimate is 2.4 times the real count on Qwen2.5 | Live, vLLM 0.36.0: 28 made-up texts of different kinds. Today's estimate as a share of the real count: lowest 25 % (figures), median 96 %, highest 241 %, under 80 % for 10 of 28 | A warning on every long chat in Russian | C10d (CD55) |
 | CV73 | **Thinking off can empty a job that worked with thinking.** C11a saves the switch for the model, so a planning that needed it also takes the thinking from memory extraction, whose limit left room for it | Live, 2026-12-26, Ollama with qwen3 0.6B, made-up text. Plannings with text: 3 of 20 before, 20 of 20 with C11a. Memory jobs: 20 of 20 gave text both ways, but in a second run of 6 each, read one by one, 3 of 6 held facts with thinking and 0 of 6 without: every reply was `[]` | "Gives text" is too weak a test for memory jobs. The switch goes only with the kinds of job that ran out of room on that model (CD56). The built-in engine never thinks in helper jobs; Qwen3.5 4B on vLLM finds the facts without thinking (20 of 20) | C11a |
 | CV74 | **The memory prompt shows its examples with doubled braces** (`{{ … }}`, three times), left over from a format string. A small model copies them, and `_extract_json_facts` then finds nothing. Older than this plan, both engines | `workers/enrichment_worker.py`; live, 2 of the 3 replies with facts in CV73's run were written that way, and lost | Facts are found and dropped. The fix changes the built-in engine's prompt, or only the reading of the reply: the owner's decision | — (a branch of its own) |
+| CV75 | **What a LiteLLM gateway does with Qube's requests.** Both kinds of route pass every field on: the sampling fields, `max_completion_tokens`, `stream_options`, `chat_template_kwargs`, a made-up one, and `reasoning_effort`, which the source (CV60) had suggested an `openai/…` route refuses. Refusals of vLLM come through as 400 with `param` kept, `body.` before it at times. **After a 404 (a model vLLM doesn't have) the route is shut for 5 s:** every request gets a 429 with `Retry-After: 5`. A 400 doesn't shut it | Live, 2026-12-26, LiteLLM 1.114.1, vLLM 0.36.0, 15 requests on each route | A retry right after a refused field works. A 500 from LiteLLM itself wasn't seen; the rule for it stays, with the wait for a 429 after it | C10c |
 
 ---
 
@@ -1833,6 +1834,17 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** a refused field by `param`, by code and by words only; a refused value; two causes in one turn; the template, in chat and in both kinds of helper job; a 400 for another reason is shown at once; a 500 that names a field Qube sent counts as a refusal (LiteLLM, CV60).
 - **Acceptance:** the plan's two self-heal tests; Mistral under a name that doesn't tell works from the first message on.
 
+- **Checked first (2026-12-26, live):** LiteLLM 1.114.1 in front of vLLM 0.36.0, routes `hosted_vllm/…` and `openai/…`, `drop_params: false`. Q16 is answered for LiteLLM; the results are in CV75.
+- **As built (2026-12-26):** `core/inference/refusals.py`: `lesson` reads a refusal, `adapt` changes the request. Both are used in one place, `InferenceClient._reply`, so chat turns, both kinds of helper job and the answer without thinking get them.
+  - **What can be left out:** the sampling fields, `cache_prompt`, and `max_tokens`, which becomes `max_completion_tokens`. The switches for thinking keep their own way (C11a).
+  - **A field or only its value.** A field the server doesn't know is left out from then on. When it refuses the value, only that value is: a user who tries a temperature of 1.5 once doesn't lose the setting for good.
+  - `max_tokens` with too high a value isn't changed: the user is told.
+  - **Kept only once it worked,** after the server accepted the changed request, per connection and model: `refused` and `no_system`. Without a model's name nothing is kept, and each request costs one refusal.
+  - **The system message:** the first time, its text goes to the head of the last question. From the next turn on, Qube's own layout for such models is used (`_layout_on_server`), as for a name that tells.
+  - The user sees no line about it. The turn's record has `UnsupportedParam` among its `retries`. A refusal that stays keeps its kind, `Refused` or `ServerError`.
+- **Not checked live:** Mistral on vLLM or LM Studio with a name that doesn't tell. The words in the tests are LM Studio's, recorded on 2026-12-25 (CV52).
+- **Checked:** `tests/test_inference_refusals.py`, 53 tests; 32 breakages, all caught (three only after tests were made stricter). Live, both routes: a `top_p` and a job's temperature that vLLM refuses, then a normal reply and no second refusal. Suite: 26,163 JUnit tests, the 2 known failures. Requests to a server that refuses nothing, the signals of 56 streams and the built-in engine's prompts are unchanged.
+
 **Brief (2026-12-26): C10d — too long for the server.** Size M.
 - **Change and why:** CV22, CV42, CV64; CD21, CD49.
 - **Rules:**
@@ -2356,7 +2368,7 @@ Each answer becomes a CV row once verified.
 | Q13 | Whether Ollama reports `usage.prompt_tokens` after it truncates, so CD21's detection works. **Answered for Ollama 0.20.2 (2026-12-25): yes.** For a prompt of 11,819 tokens and a window of 4,096 it reports 4,096 | C10 |
 | Q14 | How often the system message changes between consecutive turns of a session (offline, from routing-debug records) | C20 |
 | Q15 | What Stop does to today's external stream: is the partial text kept, or replaced by the error text? **2026-12-25:** **settled: neither.** The text is replaced by an error, and in a silence Stop does nothing until the read times out (CV31). | C5 |
-| Q16 | Whether common gateways (LiteLLM, Azure API Management) pass `chat_template_kwargs`, `reasoning_effort` and `stream_options` through **2026-12-26:** LiteLLM in part, from source (CV60). Live before C10c and C11a, once the owner has set up a LiteLLM proxy | C10c, C11a |
+| Q16 | Whether common gateways (LiteLLM, Azure API Management) pass `chat_template_kwargs`, `reasoning_effort` and `stream_options` through **2026-12-26:** LiteLLM in part, from source (CV60). **Live: LiteLLM passes all three on (CV75).** Azure API Management stays open | C10c, C11a |
 
 ---
 
@@ -2680,11 +2692,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C11a is built, before C10c. Its live runs are done: Ollama with qwen3 0.6B, vLLM with Qwen3.5 4B. The branch was pushed up to it (`49ad02f`), no PR.
 - C11b is built and measured. C11c, added by CD57, is built.
 - C13b is built: Qube asks before anything goes to a server that isn't on this computer. CD52 is built with it.
-- **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C12a.
+- C10c is built and checked through the owner's LiteLLM gateway (version 1.114.1, port 4000), so C10 is complete.
+- **Next:** C12a.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV75, CD58, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV76, CD58, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2742,7 +2755,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C11a | Built | `49ad02f` | Helper jobs that brought only thinking are sent again without it, and what works is remembered (CV19, CV60, CD18, CD48); tried on Ollama and vLLM |
 | 2026-12-26 | C11b | Built | `e82d8f4` | 4,096 tokens more for models that think, on top of the answer's own limit (CV20, CD18); measured with 200 replies on two servers: 92 instead of 66 of 100 answered by Qwen3.5 4B, no answer inside the thinking (CV53) |
 | 2026-12-26 | C11c | Built | `b84f070` | A chat reply that is all thinking is asked for once more without it, with a line that says so (CD57); tried on vLLM |
-| 2026-12-26 | C13b | Built | — | Qube asks before anything of the user's goes to a server that isn't on this computer (CD13), and a research run begun on the built-in engine never leaves it (CD52) |
+| 2026-12-26 | C13b | Built | `e967c52` | Qube asks before anything of the user's goes to a server that isn't on this computer (CD13), and a research run begun on the built-in engine never leaves it (CD52) |
+| 2026-12-26 | C10c | Built | — | A request that a server refuses for one of its fields, or for its system message, is sent again without it, and Qube remembers (CD11, CD47). Q16 answered for LiteLLM (CV75) |
 
 ---
 
