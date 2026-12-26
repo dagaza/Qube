@@ -16,7 +16,7 @@ from core.inference.capabilities import defaults_for, follows_model_defaults
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.discovery import NO_LIST, ListedModel, Loaded, identify, list_models, only_choice, what_is_loaded
-from core.inference.errors import RequestFailed, from_end, from_stream
+from core.inference.errors import WHERE_KEYS_GO, RequestFailed, from_end, from_stream
 from core.inference.locality import Locality, check_url, classify, host_of
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import chat_request
@@ -160,7 +160,7 @@ class _Run:
                 self._fail("reach", failure.message)
             if failure.kind == "NoKey":  # nothing was sent
                 self.say("reach", "skipped")
-                self._fail("sign_in", failure.message)
+                self._fail("sign_in", failure.message.removesuffix(WHERE_KEYS_GO))  # the user is there
             self.say("reach", "ok", "The server answers.")
             if failure.kind == "AuthRejected":
                 hint = "Check the key." if before.auth.type != "none" else "It needs a key."

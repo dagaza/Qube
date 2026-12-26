@@ -112,8 +112,9 @@ def test_a_key_from_the_environment(bench, monkeypatch) -> None:
 
 
 @pytest.mark.parametrize(("auth", "words"), [
-    (BEARER, "My server needs a key, but none is stored."),
-    (AuthSpec("header", "X-API-Key", "NOT_SET_HERE"), "My server needs a key, but NOT_SET_HERE isn't set, and none is stored."),
+    (BEARER, "My server needs a key, but none is stored. Enter it in Settings → AI & Models, under Manage connections."),
+    (AuthSpec("header", "X-API-Key", "NOT_SET_HERE"), "My server needs a key, but NOT_SET_HERE isn't set, and none is stored. "
+     "Enter it in Settings → AI & Models, under Manage connections."),
 ])
 def test_a_missing_key_is_said_before_anything_is_sent(bench, auth, words) -> None:
     own = _use(bench, auth, key="", server_type="ollama")

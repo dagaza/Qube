@@ -13,7 +13,8 @@ import json
 import logging
 import os
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,7 @@ _file = threading.RLock()
 _keychain = threading.Lock()  # one question to the user at a time
 _from_keychain: dict[str, str] = {}  # for the session: the keychain may ask the user each time
 _seen: set[str] = set()
+_lent: dict[str, str] = {}
 
 
 class KeyProblem(Exception):
@@ -49,12 +51,22 @@ def resolve(connection_id: str, *, env_var: str = "") -> str:
 
     Raises ``KeyProblem`` when there is one that can't be read.
     """
-    key = checked(os.environ.get(env_var, "")) if env_var else ""
+    key = (checked(os.environ.get(env_var, "")) if env_var else "") or _lent.get(connection_id, "")
     if not key:
         entry = _entry(connection_id)
         key = str(entry.get("key") or "") if entry.get("stored") == FILE else _keychain_key(connection_id, entry)
     _remember(key)
     return key
+
+
+@contextmanager
+def lent(connection_id: str, key: str) -> Iterator[None]:
+    """The connection has this key for a while, and nothing is kept: to test one that was typed and isn't saved."""
+    _lent[connection_id] = checked(key)
+    try:
+        yield
+    finally:
+        del _lent[connection_id]
 
 
 def store(connection_id: str, key: str) -> str:

@@ -21,7 +21,6 @@ from PyQt6.QtCore import Qt, QSize, pyqtSignal, QTimer, QFileSystemWatcher, QPro
 from PyQt6.QtGui import QFontMetrics, QResizeEvent, QShowEvent
 from core.audio_utils import get_input_devices, get_output_devices, build_audio_device_menu_rows
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
-from core.inference.connections import BUILTINS
 from core.settings_store import (
     default_user_settings_path,
     get_settings_store,
@@ -133,7 +132,7 @@ from core.auxiliary_cognition import (
 )
 from core.cpu_threads import max_cpu_threads_for_ui
 from core.gpu_layers_cap import max_safe_n_gpu_layers
-from ui.views.settings.handlers.ai_models import provider_label
+from ui.views.settings.handlers.ai_models import provider_choices
 from ui.components.brand_buttons import (
     apply_brand_primary,
     apply_brand_danger,
@@ -597,21 +596,15 @@ class VoiceHandlersMixin:
         self.engine_selector.setText(engine_label)
 
         if hasattr(self, "provider_selector"):
-            providers = [(provider_label(c), c.id) for c in BUILTINS.values()]
-            register_settings_selector_width(
-                self.provider_selector,
-                *(label for label, _connection_id in providers),
-            )
             self._build_prestige_menu(
                 self.provider_selector,
-                providers,
+                provider_choices,
                 self._on_provider_selected,
             )
             self.external_model_row.build_menu()
             self._sync_provider_label()
 
         refit_settings_selector_width(self.engine_selector)
-        refit_settings_selector_width(self.provider_selector)
         self._sync_ai_provider_enabled_for_inference(get_engine_mode())
         self._engine_selectors_populated = True
 

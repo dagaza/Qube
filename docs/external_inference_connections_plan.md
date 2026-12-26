@@ -2005,6 +2005,20 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** add, edit, delete, a failed test that is saved anyway, http with a key on the internet, both themes.
 - **Acceptance:** by hand on the LAN machine: a new user connects with address and key only, without typing `/v1` or a model.
 
+- **As built (2026-12-26):** `ui/views/settings/connection_dialog.py`, beside the Model row rather than in `ui/components/`, because it uses Settings' own menus. "Your skills" was the dialog to follow: a list with New and Delete, the fields, and a question before unsaved changes are lost.
+  - **The way in:** "Manage connections…" is the last entry of the External Provider menu, which now lists the user's own connections as well. That was planned for C12c, but without it nobody could use what they add here. Labels that would be the same get a number, for the menu finds an entry by its label.
+  - **Using one:** a new connection isn't used by itself. "Use this connection" does that, or the menu.
+  - **The built-in ones** are listed too, so that they can be tested. Their fields can't be changed.
+  - **Test connection** tests what is in the fields, saved or not. A key that was typed is lent to that test alone (`secrets.lent`), under an id of its own. Any edit but the name ends the test and takes its results away. What a test of unsaved fields found is kept on saving; a test of a saved connection keeps it at once.
+  - **The key:** the field only says where one is stored. Saving, replacing and deleting run on a thread; meanwhile the form is locked, and the window can be closed. Switching sign-in off forgets the key.
+  - **http:** saving says what is wrong with the address, whether or not a test ran. On the internet Qube still refuses to use it.
+  - **Learned windows** (C10b) are listed with "Forget", for all models of the connection.
+  - `ConnectionStore.remove(..., with_key=False)` deletes without waiting for the keychain. `NoKey` now says where a key is entered.
+  - A window below 1,024 tokens is refused: who types 32 means 32,768.
+- **Not in it:** Azure, a token command, certificates, a proxy, extra headers and the helper model come with their stages. "Copy report" is C12d.
+- **Checked:** `tests/test_connection_dialog.py`, 63 tests, and one more in the main window; 50 breakages, all caught (two only after tests were tightened). Live, in the real dialog: vLLM with address and key only, so the plan's acceptance passes by script; and LiteLLM, where one of two models had to be chosen. Suite: 26,281 JUnit tests, the 2 known failures. The window tests pass in one process, in CI's order. Chat requests, the signals of 56 streams and the built-in engine's prompts are unchanged.
+- **Not checked:** by hand on screen, and with a real keychain.
+
 **Brief (2026-12-26): C12c — the Settings card, the toolbar and the status line.** Size M.
 - **Touches:** `sections/ai_models.py:79–112`; `handlers/voice.py:575–619`; `handlers/persistence.py:349`; `handlers/ai_models.py:150–200`; `external_model_row.py`; `ui/main_window.py:3129–3145, 3289`; `llm_worker.py:7068`; the texts with "localhost" or "LM Studio or Ollama" in `ui/onboarding/`.
 - **Also:** the reply's model when it isn't the chosen one (CV41); "Retrying in N s"; the last error.
@@ -2705,7 +2719,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C13b is built: Qube asks before anything goes to a server that isn't on this computer. CD52 is built with it.
 - C10c is built and checked through the owner's LiteLLM gateway (version 1.114.1, port 4000), so C10 is complete.
 - C12a is built: Test connection, without its window.
-- **Next:** C12b.
+- C12b is built: the connection editor, under External Provider → Manage connections….
+- **Next:** C12c.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2769,7 +2784,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C11c | Built | `b84f070` | A chat reply that is all thinking is asked for once more without it, with a line that says so (CD57); tried on vLLM |
 | 2026-12-26 | C13b | Built | `e967c52` | Qube asks before anything of the user's goes to a server that isn't on this computer (CD13), and a research run begun on the built-in engine never leaves it (CD52) |
 | 2026-12-26 | C10c | Built | `0851019` | A request that a server refuses for one of its fields, or for its system message, is sent again without it, and Qube remembers (CD11, CD47). Q16 answered for LiteLLM (CV75) |
-| 2026-12-26 | C12a | Built | — | Test connection, without its window: nine steps, each with its own hint, on fixed text only |
+| 2026-12-26 | C12a | Built | `e260204` | Test connection, without its window: nine steps, each with its own hint, on fixed text only |
+| 2026-12-26 | C12b | Built | — | The connection editor: add, change, test, use and delete connections; the provider menu lists them |
 
 ---
 

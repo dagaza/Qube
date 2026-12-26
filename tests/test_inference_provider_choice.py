@@ -156,6 +156,18 @@ def test_a_provider_picked_in_the_menu(app) -> None:
     assert app_settings.get_inference_active_connection_id() == LMSTUDIO_ID
 
 
+def test_a_connection_of_the_user_s_own_in_the_menu(app) -> None:
+    long = "A gateway with quite a long name for the whole department " * 2
+    own = ConnectionStore().add("https://models.example.test", label=long, model="m")
+    menu = app.settings.provider_selector
+    menu.menu().aboutToShow.emit()  # it wasn't there when the menu was built
+    _pick(menu, f"{own.label} (models.example.test)")
+    assert app.llm_worker.connection.id == own.id and menu.text() == f"{own.label} (models.example.test)" and menu.maximumWidth() == 420
+    ConnectionStore().remove(own.id)
+    app.settings._sync_provider_label()
+    assert menu.text() == LABELS[LMSTUDIO_ID] and menu.maximumWidth() < 420
+
+
 def test_the_first_switch_in_the_menu_shows_what_it_found(app, open_ports) -> None:
     open_ports.add(11434)
     _pick(app.settings.engine_selector, "External Server (localhost)")

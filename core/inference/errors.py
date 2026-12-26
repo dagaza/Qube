@@ -108,12 +108,15 @@ def from_problem(problem: Problem, connection: InferenceConnection) -> Failure:
     return Failure(kind, f"{connection.label}: {problem.message}", detail=problem.kind)
 
 
+WHERE_KEYS_GO = " Enter it in Settings → AI & Models, under Manage connections."
+
+
 def no_key(connection: InferenceConnection, problem: str = "") -> Failure:
     """The connection signs in with a key, and there is none, or it can't be read. Nothing was sent."""
     if problem:
         return Failure("NoKey", f"{connection.label}: {problem}")
     missing = f"{connection.auth.env_var} isn't set, and none is stored" if connection.auth.env_var else "none is stored"
-    return Failure("NoKey", f"{connection.label} needs a key, but {missing}.")
+    return Failure("NoKey", f"{connection.label} needs a key, but {missing}.{WHERE_KEYS_GO}")
 
 
 def too_long_alone(connection: InferenceConnection) -> str:

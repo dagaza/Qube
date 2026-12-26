@@ -128,7 +128,8 @@ _DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""}
 }
 
 
-def _checked_auth(value: Any) -> AuthSpec:
+def checked_auth(value: Any) -> AuthSpec:
+    """The sign-in as it is kept. The text of its ``ValueError`` is for the user."""
     if isinstance(value, dict):
         value = AuthSpec(**{f.name: value.get(f.name) or f.default for f in fields(AuthSpec)})
     if not isinstance(value, AuthSpec) or value.type not in ("none", "bearer", "header") or not isinstance(value.header, str) or not isinstance(value.env_var, str):
@@ -148,7 +149,7 @@ def _checked(name: str, value: Any) -> Any:
     if value is None:
         return _DEFAULTS[name]
     if name == "auth":
-        return _checked_auth(value)
+        return checked_auth(value)
     if name == "context_tokens" or name.endswith("_timeout_s"):
         whole = name == "context_tokens"
         if type(value) not in ((int,) if whole else (int, float)) or not math.isfinite(value) or value <= 0:
@@ -240,10 +241,11 @@ class ConnectionStore:
                 entry.pop("learned", None)
             return self._save(connection_id, entry, values)
 
-    def remove(self, connection_id: str) -> None:
+    def remove(self, connection_id: str, *, with_key: bool = True) -> None:
         """Delete a connection of the user's own, and its key. When it was in use, LM Studio's is used.
 
-        With a key it asks the keychain, which can take long: not on the UI thread.
+        For the key it asks the keychain, which can take long: not on the UI thread. That one calls it without
+        ``with_key``, and then ``secrets.forget`` on another thread.
         """
         with _writing:
             connections = app_settings.get_inference_connections()
@@ -256,7 +258,8 @@ class ConnectionStore:
         consents = app_settings.get_inference_consents()
         if consents.pop(connection_id, None) is not None:
             app_settings.set_inference_consents(consents)
-        secrets.forget(connection_id)
+        if with_key:
+            secrets.forget(connection_id)
 
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:
         """Save the model for a connection. An empty name goes back to the server's loaded model."""
@@ -278,6 +281,11 @@ class ConnectionStore:
         """What was learned about this model on this server: one gateway serves models that differ."""
         found = _models(app_settings.get_inference_connections().get(connection.id)).get(model)
         return found if isinstance(found, dict) else {}
+
+    def learned_windows(self, connection: InferenceConnection) -> dict[str, int]:
+        """The context windows that were learned when a chat got too long, by model."""
+        models = _models(app_settings.get_inference_connections().get(connection.id))
+        return {m: w for m, facts in models.items() if isinstance(facts, dict) and isinstance(w := facts.get("context_tokens"), int)}
 
     def learn(self, connection: InferenceConnection, model: str, **facts: Any) -> None:
         """Keep facts about the model; None forgets one. Nothing is kept without a model's name, for the server can load

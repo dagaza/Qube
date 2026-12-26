@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 # Shared imports from settings shell (handlers use ``self`` as SettingsView).
+import itertools
 import os
 import logging
 from pathlib import Path
@@ -106,6 +107,7 @@ from ui.components.settings_json_editor_dialog import SettingsJsonEditorDialog
 from ui.components.selector_button import SelectorButton
 from ui.components.sidebar_list_qss import apply_sidebar_row_title_colors
 from ui.sidebar_dimensions import LEFT_NAV_LIST_SIDEBAR_WIDTH
+from ui.views.settings.widgets import SETTINGS_SELECTOR_MAX_WIDTH_PROP, register_settings_selector_width
 from ui.views.settings.controls import (
     NoScrollComboBox,
     NoScrollDoubleSpinBox,
@@ -147,8 +149,22 @@ _SECTION_BUILDERS = {
 }
 
 
+MANAGE_CONNECTIONS = "__manage_connections__"
+_MAX_PROVIDER_WIDTH = 420  # as the Model row's
+
+
 def provider_label(connection: InferenceConnection) -> str:
     return f"{connection.label} ({connection.place})"
+
+
+def provider_choices() -> list[tuple[str, str]]:
+    """The menu's entries: every connection by its label, which has to be its own, and the way to change them."""
+    entries: list[tuple[str, str]] = []
+    for connection in ConnectionStore().all():
+        label, taken = provider_label(connection), [text for text, _id in entries]
+        number = next(n for n in itertools.count(1) if (f"{label} {n}" if n > 1 else label) not in taken)
+        entries.append((f"{label} {number}" if number > 1 else label, connection.id))
+    return [*entries, ("Manage connections…", MANAGE_CONNECTIONS)]
 
 
 class AiModelsHandlersMixin:
@@ -157,12 +173,27 @@ class AiModelsHandlersMixin:
     def _sync_provider_label(self) -> None:
         """Show the server that requests go to, and its model: the saved ones, whichever servers answer."""
         if hasattr(self, "provider_selector"):
-            self.provider_selector.setText(provider_label(ConnectionStore().active()))
+            active = ConnectionStore().active().id
+            labels = {connection_id: text for text, connection_id in provider_choices() if connection_id != MANAGE_CONNECTIONS}
+            self.provider_selector.setText(labels[active])
+            self.provider_selector.setProperty(SETTINGS_SELECTOR_MAX_WIDTH_PROP, _MAX_PROVIDER_WIDTH)
+            register_settings_selector_width(self.provider_selector, *labels.values())
             self.external_model_row.sync()
 
     def _on_provider_selected(self, connection_id: str) -> None:
+        if connection_id == MANAGE_CONNECTIONS:
+            QTimer.singleShot(0, self._manage_connections)  # once the menu is closed
+            return
         if self.llm_worker:
             self.llm_worker.set_active_connection(connection_id)
+        self._sync_provider_label()
+
+    def _manage_connections(self) -> None:
+        from ui.views.settings.connection_dialog import show_connections
+
+        show_connections(self.window(), is_dark=getattr(self.window(), "_is_dark_theme", True))
+        if self.llm_worker:
+            self.llm_worker.reload_connection()  # the one in use may have changed
         self._sync_provider_label()
 
     def _sync_ai_provider_enabled_for_inference(self, mode: str) -> None:
