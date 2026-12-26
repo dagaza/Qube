@@ -8,6 +8,7 @@
 
 ### Changed
 - **External Server:** The tools panel now shows which of the server's models answers, and you can pick another one there. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
+- **Privacy:** **What leaves your device** in **Settings → Privacy & data** now also says where the AI model runs, or which server gets your chats. The help has a new page, **Connect to a company or cloud model**.
 - **External Server:** **External Provider** is now called **Connection**, because it also lists the servers you add.
 - **External Server:** If LM Studio or llama.cpp answers with another model than the one you chose, a line in the chat says so.
 - **Conversations:** When a message is too long to be used in full, a line under it says how much of it was used.

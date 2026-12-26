@@ -2124,6 +2124,13 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** help pages are edited in `assets/help/en/source/`, never the composed ones.
 - **Tests:** the line for each engine and place; the five help checks.
 - **Acceptance:** the plan's list; no page still says that only this computer works.
+- **As built (2026-12-26):** `ai_model_line()` in `privacy_policy.py`, the second line of "What leaves your device", on both pages that show it.
+  - It says where the model runs, or which server gets the chats, with its host and whether it is on this computer, the private network or the internet. A name that hasn't been looked up yet is "not on this computer": the UI thread looks nothing up. Both cards follow a change of engine or connection.
+  - **Help:** new page `faq/connect-to-a-company-or-cloud-model.md` (id `faq.connect_other_server`), with a short answer of its own; `faq/internal-engine-vs-external-server.md` and `features/settings/ai-models.md` rewritten where they spoke of localhost only; eight more pages corrected, among them the three notes "For C13c" above. Corpus 1.0.55.
+  - The first patterns for the short answer took questions from older pages ("Which model answers when I use Ollama?"), so they were narrowed. Four questions are added to the help's golden list.
+  - **Also corrected:** `README.md`, `docs/privacy-policy.md`, `docs/architecture/stack.md`, `docs/architecture/pipeline-and-ui.md`, `docs/user/install-from-source.md`.
+  - The new page lists what doesn't work yet (Azure, company sign-in, private certificate authorities, client certificates). Later stages that add one of these must change it.
+- **Checked:** `tests/test_ai_model_line.py`, 10 tests; 11 breakages, all caught. The five help checks pass (golden 117 of 117). Suite: 26,390 JUnit tests, the 2 known failures; the window tests pass in one process. 0 of 128 goldens changed.
 
 **C14 — Per-turn telemetry** (R11 of the review; can be built alongside C7).
 
@@ -2749,7 +2756,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C12b is built: the connection editor, under Connection → Manage connections….
 - C12c is built: the toolbar's model menu, the status line and the names.
 - C12d is built: the connection report.
-- **Next:** C13c.
+- C13c is built: "What leaves your device" names the AI model's place, and the help covers other servers. With it, all of Phase 1's stages are built.
+- **Next:** the fix of the crash on exit (CV76, on its own), then the Phase 1 gate (§7.8).
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2816,7 +2824,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C12a | Built | `e260204` | Test connection, without its window: nine steps, each with its own hint, on fixed text only |
 | 2026-12-26 | C12b | Built | `402e284` | The connection editor: add, change, test, use and delete connections; the provider menu lists them |
 | 2026-12-26 | C12c | Built | `b8d1edf` | The server's models in the toolbar, a status line in Settings, new names, and a note when another model answered |
-| 2026-12-26 | C12d | Built | — | "Copy report": what somebody who helps needs to know about a connection, without keys and without anything from a chat |
+| 2026-12-26 | C12d | Built | `da208e1` | "Copy report": what somebody who helps needs to know about a connection, without keys and without anything from a chat |
+| 2026-12-26 | C13c | Built | — | "What leaves your device" says where the AI model is; a new help page on company and cloud servers, the others corrected; README, privacy policy |
 
 ---
 

@@ -13,6 +13,8 @@ Component-level summary. For turn-by-turn routing, see [cognitive_router.md](../
     
 - **Chat inference (internal mode):** llama-cpp-python (**GGUF**), long-lived native worker thread + streaming queue handoff to the main LLM pipeline; execution policy + template-aware prompt representation for logs/validation; **template_override** (built-in name heuristics) + **model_override_store** (learned JSON at **`~/.qube/model_overrides.json`**) adjust merged stop lists and assistant anchoring in the prompt bundle only; the diagnostic **`python -m tools.run_ablation`** writes that store.
     
+- **Chat inference (external mode):** connections to OpenAI-compatible servers, on this computer or elsewhere, over **httpx** (`core/inference/`); keys in the system keychain; consent before anything goes to another computer. See the [external inference connections plan](../external_inference_connections_plan.md).
+    
 - **Vector Database:** LanceDB (Disk-native, zero-copy)
     
 - **Embeddings:** Nomic v1.5 GGUF via llama-cpp-python (Vulkan/CPU).

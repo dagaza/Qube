@@ -14,6 +14,10 @@ Qube diagnostic logs are **local files on your machine**. When you attach excerp
 
 This page is the **default redaction guide** for **Settings → Diagnostics** and **Settings → Privacy & data** audit logs. It complements [Diagnostic logs](diagnostic-logs-advanced-settings.md) (what each log records) and [Web discovery privacy tiers](web-discovery-privacy-tiers.md) (what leaves the device during normal use).
 
+## Problems with an External Server
+
+For a problem with a connection, start with **Copy report** in **Settings → AI & Models** in place of a log. It needs no redaction: it holds no key and nothing from your chats. It does name the server and the model.
+
 ## Where to find controls
 
 | Surface | Path |

@@ -64,9 +64,9 @@ Packaged Windows builds use a first-run bootstrap consent dialog and phased down
 ## Configure inference
 
 1. Open **Settings → AI & Models**.
-2. Choose **Internal Engine (native)** or **External Server (localhost)**.
+2. Choose **Internal Engine (native)** or **External Server**.
 3. **Internal:** download/load a `.gguf` in **Model Manager**.
-4. **External:** start LM Studio or Ollama, then set the server URL in Settings.
+4. **External:** start LM Studio or Ollama and choose it under **Connection**, or add another server with **Manage connections…**.
 
 Full walkthrough: in-app **Set up local models** workflow (`Library → Qube → workflows/set-up-local-models.md`).
 

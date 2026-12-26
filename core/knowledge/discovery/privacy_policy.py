@@ -159,11 +159,31 @@ def _dedupe_preserve_order(provider_ids: list[str]) -> tuple[str, ...]:
     return tuple(ordered)
 
 
+def ai_model_line() -> str:
+    """Where a chat goes for its reply. It looks no name up, so the UI thread may ask."""
+    from core.app_settings import get_engine_mode
+    from core.inference.connections import ConnectionStore
+    from core.inference.locality import Locality, host_of, known
+
+    if get_engine_mode() != "external":
+        return "AI model: it runs in Qube, on this computer. Your chats aren't sent to a server for it."
+    server = ConnectionStore().active()
+    host = host_of(server.base_url)
+    place = known(host)
+    if place is Locality.THIS_COMPUTER:
+        return (f"AI model: Qube sends your messages, and what a reply needs, to {server.label} on this computer. "
+                "What it does with them is up to its own settings.")
+    where = {Locality.PRIVATE: "on your private network", Locality.INTERNET: "on the internet"}.get(place, "not on this computer")
+    return (f"AI model: Qube sends your messages, and what a reply needs, to {server.label} ({host}), {where}. "
+            "It asks you before the first message goes there.")
+
+
 def what_leaves_device_lines() -> list[str]:
     """Plain-language bullets for Settings help panel."""
     tier = get_active_privacy_tier()
     lines = [
         f"Active tier: {privacy_tier_label(tier)}",
+        ai_model_line(),
         "Page fetches (after URL discovery) go directly to the destination websites.",
     ]
     if tier == TIER_PRIVATE:

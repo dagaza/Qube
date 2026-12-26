@@ -20,6 +20,7 @@ from PyQt6.QtGui import QFontMetrics, QResizeEvent, QShowEvent
 from core.audio_utils import get_input_devices, get_output_devices
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
 from core.inference.connections import ConnectionStore, InferenceConnection
+from core.knowledge.discovery.privacy_policy import what_leaves_device_lines
 from core.settings_store import (
     default_user_settings_path,
     get_settings_store,
@@ -198,7 +199,10 @@ class AiModelsHandlersMixin:
         self._sync_provider_label()
 
     def _on_external_model_row_updated(self) -> None:
-        """The toolbar shows the same server and model."""
+        """The toolbar shows the same server and model, and "What leaves your device" the same server."""
+        for card in (getattr(self, "privacy_data_what_leaves_card", None), getattr(self, "discovery_privacy_help_card", None)):
+            if card is not None:
+                card.set_privacy_lines(what_leaves_device_lines())
         window = self.window()
         if get_engine_mode() == "external" and hasattr(window, "refresh_toolbar_native_model_dropdown"):
             window.refresh_toolbar_native_model_dropdown()

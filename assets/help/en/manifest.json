@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.54",
+  "corpus_version": "1.0.55",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -452,6 +452,7 @@
         "faq.generation_parameters",
         "faq.hardware_tuning_internal",
         "faq.internal_vs_external",
+        "faq.connect_other_server",
         "troubleshooting.model_wont_load",
         "index"
       ],
@@ -1522,7 +1523,39 @@
         "index",
         "features.settings.ai_models",
         "faq.hardware_tuning_internal",
-        "faq.generation_parameters"
+        "faq.generation_parameters",
+        "faq.connect_other_server"
+      ]
+    },
+    {
+      "id": "faq.connect_other_server",
+      "path": "faq/connect-to-a-company-or-cloud-model.md",
+      "title": "Connect to a company or cloud model",
+      "type": "faq",
+      "tags": [
+        "external-server",
+        "connections",
+        "api-key",
+        "privacy"
+      ],
+      "synonyms": [
+        "remote server",
+        "openai compatible server",
+        "api key for a model server",
+        "vllm",
+        "litellm",
+        "sglang",
+        "company llm",
+        "cloud model",
+        "connection report",
+        "test connection"
+      ],
+      "related": [
+        "index",
+        "faq.internal_vs_external",
+        "features.settings.ai_models",
+        "faq.generation_parameters",
+        "features.settings.privacy_data"
       ]
     },
     {
@@ -2227,6 +2260,21 @@
       "action_id": "open_settings_ai_models"
     },
     {
+      "id": "faq.connect_other_server.add",
+      "question_patterns": [
+        "vllm server",
+        "litellm gateway",
+        "connect qube server computer",
+        "manage connections",
+        "model from my company",
+        "connect to a remote server"
+      ],
+      "doc_id": "faq.connect_other_server",
+      "heading": "How to add a connection",
+      "answer": "Open **Settings \u2192 AI & Models**, set **AI Engine** to **External Server** and choose **Manage connections\u2026** under **Connection**. Click **New**, enter the **Address** and, if the server wants one, a key, then click **Test connection**. **Save** and **Use this connection** finish it. Qube asks you before the first message goes to a server that isn't on this computer.",
+      "action_id": "open_settings_ai_models"
+    },
+    {
       "id": "faq.internal_vs_external.context",
       "question_patterns": [
         "external server context limit",
@@ -2236,7 +2284,7 @@
       ],
       "doc_id": "faq.internal_vs_external",
       "heading": "External Server context",
-      "answer": "On **External Server**, Qube does **not** set the host context window \u2014 configure it in LM Studio or Ollama. Qube\u2019s **Context limit** only affects client-side **max reply** budgeting. Match the host window to your prompts.",
+      "answer": "On an **External Server**, the context window is set where the model is loaded: in LM Studio, Ollama or on the other server. Qube reads its size, when the server tells, and fits each prompt to it or to your **Context limit**, whichever is smaller. The line under **Model** in **Settings \u2192 AI & Models** shows it.",
       "action_id": "open_settings_ai_models"
     },
     {
@@ -2653,7 +2701,7 @@
       ],
       "doc_id": "features.settings.ai_models",
       "heading": "AI Engine & model path",
-      "answer": "Open Settings \u2192 AI & Models. Choose **Internal Engine** or **External Provider**, then set **Active model** (local `.gguf` path or server preset).",
+      "answer": "Open **Settings \u2192 AI & Models**. Set **AI Engine** to **Internal Engine (native)** and pick a `.gguf` under **Local models**, or to **External Server** and pick its **Connection** and **Model**. **Manage connections\u2026** adds a server.",
       "action_id": "open_settings_ai_models"
     },
     {

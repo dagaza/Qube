@@ -758,5 +758,30 @@
     "question": "Do my own skills work when compositional reasoning skills are off?",
     "expected_doc_ids": ["features.your_own_skills", "reference.composer_skills"],
     "must_mention": ["@"]
+  },
+  {
+    "category": "faq",
+    "question": "How do I connect Qube to a vLLM server on another computer?",
+    "expected_doc_ids": ["faq.connect_other_server"],
+    "must_mention": ["Address", "Test connection"],
+    "expected_canonical_id": "faq.connect_other_server.add"
+  },
+  {
+    "category": "faq",
+    "question": "Where does Qube keep the API key of my model server?",
+    "expected_doc_ids": ["faq.connect_other_server", "features.settings.ai_models"],
+    "must_mention": ["keychain"]
+  },
+  {
+    "category": "faq",
+    "question": "Does Qube ask me before it sends my chats to a server?",
+    "expected_doc_ids": ["faq.connect_other_server", "faq.internal_vs_external", "features.custom_instructions"],
+    "must_mention": ["server"]
+  },
+  {
+    "category": "faq",
+    "question": "Why does Temperature not apply to my company's server?",
+    "expected_doc_ids": ["faq.internal_vs_external", "faq.generation_parameters", "features.settings.ai_models"],
+    "must_mention": ["model's own settings"]
   }
 ]

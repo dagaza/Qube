@@ -7,6 +7,7 @@
 - Which log records web searches or routing queries?
 - How do I redact logs before sharing?
 - Where do I see integration calls for this session?
+- Do my chats leave this computer?
 
 ## What it is
 
@@ -17,7 +18,7 @@
 | **Open logs folder** | Reveal `~/.qube/logs/` in your file manager (same path as audit log files below) |
 | **Session audit** | Jump to Telemetry → Web discovery or Session integrations for the active conversation |
 | **Privacy tier** | Same setting as Knowledge → Web search discovery — balances privacy vs optional API fallbacks |
-| **What leaves your device** | Plain-language summary of outbound discovery traffic for the current tier |
+| **What leaves your device** | Plain-language summary: where the AI model runs, or which server gets your chats, and what web discovery sends in the current tier |
 | **Hybrid Internet Mode** | Same setting as the Conversations tools panel — auto web routing when context warrants it |
 | **Audit logs** | LLM, routing, and web search log files with recording, redaction, view, and clear |
 
@@ -36,7 +37,7 @@ privacy settings, audit logs, sensitive logs, data egress, web discovery privacy
 1. **Open audit logs on disk** — Use **Open logs folder** on **Data & egress overview** (also available on **Settings → Diagnostics**).
 2. **Review session egress** — Use **Open Telemetry → Session integrations** while a conversation is active.
 3. **Choose a privacy tier** — Select Private, Balanced, Enhanced, or SearXNG for `@internet` and Hybrid Internet Mode.
-4. **Read what leaves your device** — Check the summary card after changing tier.
+4. **Read what leaves your device** — Check the summary card after changing the tier, the engine or the connection.
 5. **Enable Hybrid Internet Mode** — Turn on auto web routing when you want Qube to decide per turn (pair with a sensible tier).
 6. **Redact before sharing** — Enable redaction toggles on **Web search log** and **Routing debug log**, or use launch env vars for overrides.
 7. **Review audit logs briefly** — Enable recording only while reproducing an issue, then **View** or **Clear**.
