@@ -281,6 +281,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV66 | **A model's name can be a full path on the server's disk.** llama-server without `--alias` lists the file's path as `id` | Live, b13368 | The Model row and the toolbar would show a long path. It can hold a user's name, and it would reach the connection report and the routing record | C10a (show the file's name, send the full id), C12d, C14 |
 | CV67 | **A Deep Research run begun on the built-in engine finishes on the external server when the user switches the engine meanwhile.** The run asks for the engine again before it writes the findings; a chat turn is stopped at a switch, a research run isn't | Reproduced with a fake server: the findings' request, with all sources in it, went to the external server | The user began something on their own computer, and it leaves it. CV54 is about servers only, so C7d doesn't cover it | CD52, C13b |
 | CV68 | **A server that says it has finished but doesn't close held the turn for 180 s, and the whole reply then counted as broken off.** The turn waited for `[DONE]` or the end of the connection | Reproduced with a fake server on `8c7a234` | Rare: a proxy or a small server that leaves the connection open | Fixed in C7e |
+| CV69 | **Stop is lost when it comes before the turn's thread has started.** `run()` clears `_cancel_requested` as its first step (`workers/llm_worker.py:2970`), so an earlier Stop is forgotten and the whole reply is written | Reproduced by starting the thread late, on `c403628` and before; seen once in a busy test run | Both engines; needs a very busy computer, or a very quick Stop | Open: the owner decides, as it touches the built-in engine. Proposal: `generate_response` clears it, before the thread starts |
 
 ---
 
@@ -623,6 +624,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 | `EmptyAnswer` | Stream ended with no answer text | After reasoning, it names what bounded the reply (CD46): the Max reply tokens setting, with the advice to raise it; Qube's own lower limit for this kind of question; or the model's window. Stopped by itself after reasoning: it also says that the answer may be in the thinking (CV53). Otherwise: "{label} returned an empty reply." | Helper jobs: once (§5.10). Chat: no |
 | `Incomplete` | The stream ended with neither a `finish_reason` nor `[DONE]` (CV32) | "The reply may be incomplete." | No |
 | `Redirected` | 3xx (CV57) | "{label} points Qube to another address ({host}) instead of answering ({status})." | No |
+| `NotEncrypted` | An `http://` address on the internet (CD8, CD44); nothing is sent | "{label}: This address isn't encrypted (http://), and the server is on the internet. Use an address that starts with https://." | No |
 | `Unreadable` | A reply that isn't JSON, or has no answer in it | "{label} sent a reply that can't be read." | No |
 | `StreamError` | §5.6 | "{label} stopped the reply: {message}" | No |
 | `PolicyBlocked` | §5.16 | "Your organisation doesn't allow {host}." | No |
@@ -1524,7 +1526,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | `RequestFailed(failure: Failure, retry_after_s, body)`: the only exception callers see; no `httpx` type leaves `core/inference/` | C7a | All |
 | `TurnStreamConsumer(callbacks, *, guards, time_limit_s).run(events, conn) -> TurnResult(text, raw_text, unspoken, reasoned, finish, failure, guard, tokens, first_text_at)`, later also usage; `.result` is what there is so far | C7c | C7e, C11b, C14 |
 | Every client call takes `user_data: bool = True` | C13b | C12a |
-| `locality.classify(host) -> this_computer \| private \| internet \| unknown`; `check_url(url) -> problem or None` | C13a | C8a, C10b, C12b, C13b |
+| `locality.classify(host) -> Locality` (`THIS_COMPUTER`, `PRIVATE`, `INTERNET`, `UNKNOWN`); `check_url(url) -> Problem(kind, message, refused) or None` | C13a | C8a, C10b, C12b, C13b |
 | `InferenceConnection` as in §5.2, without `tls`, `proxy`, `extra_headers`, `helper_model`, `managed` and `locality_label` (C15–C21 add them) | C8a | All |
 | `ConnectionStore.add/update/remove`, `.capabilities(id, model)`, `.learn(id, model, **changes)` | C8a, C10a | C10–C12 |
 | `secrets.resolve(conn)`, `.store(id, key) -> keychain \| file`, `.forget(id)`, `.where(id)` | C9 | C8b, C12b, C12d |
@@ -1892,6 +1894,15 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
   - A name can point elsewhere later (DNS). For `http://` with a key, the check runs before each new connection.
 - **Tests:** the plan's list of addresses, IPv4 inside IPv6, `localhost.`, mixed answers, no answer; http and https in each place.
 - **Acceptance:** the plan's list; `http://` to an internet host is refused before anything is sent.
+- **As built (2026-12-26):** `core/inference/locality.py`, and the check in `client.py` before every request.
+  - `on_this_computer` reads the address only, so the UI thread may ask it. It now also knows 127.x.x.x, `localhost.` and 0.0.0.0. A name that leads to this computer isn't looked up for it; `classify` does that, on the thread that sends.
+  - The private ranges are listed one by one: Python's `is_private` leaves out 100.64/10 and takes in others.
+  - `check_url` gives a `Problem(kind, message, refused)`: refused for the internet, a warning for a private network. The warning is shown by the editor (C12b); until then nobody can add such a server in the app.
+  - For `http://`, a name is looked up before each request; for `https://`, never. Only a real `https` address skips the check.
+  - A name that isn't found says "Can't find …" and may be tried again, like other failed connections. An address without a server in it says so.
+  - `classify` keeps its answers until a connection fails. Its first users are C8a (sampling), C10b and C13b.
+  - Suite: 25,666 JUnit tests, the 2 known failures, and `test_stop_while_the_model_loads` once: on a busy machine its Stop came before the turn (CV69). The test now presses Stop once the load has begun; its checks are the same. 0 of 128 goldens changed.
+  - For LM Studio and Ollama nothing changes: the raw requests and all signals of C7c's 56 streams are identical. 17 breakages were each caught.
 
 **Brief (2026-12-26): C13b — Nothing leaves before the user agrees.** Size M.
 - **Change and why:** CD13. It comes before the editor, so that no version of the code lets a new remote server get a chat unasked.
@@ -2513,11 +2524,12 @@ Stop, report, and wait for the owner when any of these happens:
 - The owner agreed to CD43–CD51 (2026-12-26); §5 and §8 match them.
 - llama-server on the LAN machine is probed (CV65, CV66 are new).
 - C7a–C7e are built, so C7 is complete: every request to a server goes through the new client on `httpx`, the chat's reply is read by `TurnStreamConsumer`, a turn keeps its server, and a busy one is asked again. C7a passed the owner's check on screen.
-- **Next:** C13a. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C13a is built: Qube knows where a server is, and refuses `http://` to the internet.
+- **Next:** C8a. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV69, CD54, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV70, CD54, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2560,7 +2572,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C7b | Built | `dd04a99` | Every request to a server goes through the client; `requests` is gone from `core/inference/` and the worker (CV30) |
 | 2026-12-26 | C7c | Built | `e827315` | The loop that reads a reply is its own module, without Qt; behaviour unchanged (CV26, CD22) |
 | 2026-12-26 | C7d | Built | `8c7a234` | A turn, a helper job and a research run keep the server they began with (CV54); CV67 added, CD52 agreed by the owner |
-| 2026-12-26 | C7e | Built | — | Retries before the first token, token counts, kept connections (CD9, CD10, CD43, CD51, CV56); CV68 found and fixed, CD53 agreed by the owner |
+| 2026-12-26 | C7e | Built | `c403628` | Retries before the first token, token counts, kept connections (CD9, CD10, CD43, CD51, CV56); CV68 found and fixed, CD53 agreed by the owner |
+| 2026-12-26 | C13a | Built | — | Where a server is, and no `http://` to the internet (CD8, CD12, CD44) |
 
 ---
 

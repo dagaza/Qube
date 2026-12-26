@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from core.inference.connections import InferenceConnection
+from core.inference.locality import Problem
 from core.inference.sse import StreamError, error_of
 
 _LONGEST_DETAIL = 300
@@ -73,6 +74,12 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
     if timed_out:
         return Failure("Timeout", f"{label} didn't answer in time. It may be busy, or still loading its model.")
     return Failure("Unreachable", f"Can't reach {label} ({_host(connection)}). Check that it is running.", detail=type(exc).__name__)
+
+
+def from_problem(problem: Problem, connection: InferenceConnection) -> Failure:
+    """Nothing was sent: the address itself is the reason."""
+    kind = "NotEncrypted" if problem.kind == "not_encrypted" else "Unreachable"
+    return Failure(kind, f"{connection.label}: {problem.message}", detail=problem.kind)
 
 
 def unreadable(connection: InferenceConnection) -> Failure:

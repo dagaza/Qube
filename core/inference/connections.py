@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from core import app_settings
+from core.inference.locality import host_of, says_this_computer
 from core.network import is_port_open
 
 LMSTUDIO_ID = "builtin:lmstudio"
@@ -40,7 +41,8 @@ class InferenceConnection:
 
     @property
     def on_this_computer(self) -> bool:
-        return (urlsplit(self.base_url).hostname or "").lower() in ("localhost", "127.0.0.1", "::1")
+        """By the address alone, so the UI thread may ask. A name that leads here isn't looked up."""
+        return says_this_computer(host_of(self.base_url))
 
 
 # 127.0.0.1, because "localhost" can mean ::1, where these servers don't listen.

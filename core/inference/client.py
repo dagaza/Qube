@@ -14,7 +14,8 @@ from typing import Any
 import httpx
 
 from core.inference.connections import InferenceConnection
-from core.inference.errors import Failure, RequestFailed, from_exception, from_response, retry_after, unreadable
+from core.inference.errors import Failure, RequestFailed, from_exception, from_problem, from_response, retry_after, unreadable
+from core.inference.locality import check_url, forget, host_of
 from core.inference.stream_reader import Pause, StreamReader
 from core.inference.transport import Transport, keeps_open
 
@@ -104,6 +105,9 @@ class InferenceClient:
     def _one_try(
         self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, streamed: bool
     ) -> Iterator[httpx.Response]:
+        problem = check_url(url)  # before each request: a name can lead elsewhere meanwhile
+        if problem and problem.refused:
+            raise RequestFailed(from_problem(problem, connection), again=problem.kind == "not_found")
         connect_s, silence_s = timeouts
         opened = False
         sent = {} if body is None else {"content": encode(body), "headers": {"Content-Type": "application/json"}}
@@ -125,6 +129,7 @@ class InferenceClient:
                 opened = streamed
                 yield reply
         except (httpx.HTTPError, httpx.InvalidURL) as e:
+            forget(host_of(url))
             failure = from_exception(e, connection, opened=opened, silence_s=silence_s)
             raise RequestFailed(failure, again=_may_pass(e, connection)) from e
 
