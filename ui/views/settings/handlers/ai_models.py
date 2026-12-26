@@ -149,6 +149,7 @@ _SECTION_BUILDERS = {
 }
 
 
+ENGINE_MODES = [("Internal Engine (native)", "internal"), ("External Server", "external")]  # the menu's entries
 MANAGE_CONNECTIONS = "__manage_connections__"
 _MAX_PROVIDER_WIDTH = 420  # as the Model row's
 
@@ -196,8 +197,14 @@ class AiModelsHandlersMixin:
             self.llm_worker.reload_connection()  # the one in use may have changed
         self._sync_provider_label()
 
+    def _on_external_model_row_updated(self) -> None:
+        """The toolbar shows the same server and model."""
+        window = self.window()
+        if get_engine_mode() == "external" and hasattr(window, "refresh_toolbar_native_model_dropdown"):
+            window.refresh_toolbar_native_model_dropdown()
+
     def _sync_ai_provider_enabled_for_inference(self, mode: str) -> None:
-        """LM Studio / Ollama only applies when routing to an external OpenAI-compatible server."""
+        """A connection only applies while the External Server is the engine."""
         if not hasattr(self, "provider_selector"):
             return
         m = str(mode).lower().strip()

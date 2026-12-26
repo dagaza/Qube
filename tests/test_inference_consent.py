@@ -208,6 +208,7 @@ def answer(monkeypatch, press: str | None) -> list[str]:
         QTimer.singleShot(5000, loop.quit)
         if not dialog.result():
             loop.exec()
+        asked.stop()  # the dialog may have closed by itself
         return dialog.result()
 
     monkeypatch.setattr(consent_dialog.InferenceConsentDialog, "exec", run)

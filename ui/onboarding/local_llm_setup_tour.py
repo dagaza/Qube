@@ -63,7 +63,7 @@ def build_local_llm_setup_tour(host) -> OnboardingTour:
             title="Open Settings",
             body=(
                 "Start in Settings (gear icon). This is where you choose whether Qube "
-                "uses the built-in engine or an external LM Studio / Ollama server."
+                "uses the built-in engine or an external server, such as LM Studio or Ollama."
             ),
             target_getter=lambda h: h.nav_settings,
             on_enter=_open_settings,
@@ -73,7 +73,7 @@ def build_local_llm_setup_tour(host) -> OnboardingTour:
             title="Select Internal Engine",
             body=(
                 "Under AI Engine, choose \"Internal Engine (native)\" to run .gguf models "
-                "locally. External Server is for LM Studio or Ollama on localhost."
+                "locally. External Server is for a server that runs models, such as LM Studio or Ollama."
             ),
             target_getter=lambda h: h.settings_view.engine_selector,
             on_enter=_open_settings_ai_routing,

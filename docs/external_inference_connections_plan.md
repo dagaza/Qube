@@ -288,6 +288,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV73 | **Thinking off can empty a job that worked with thinking.** C11a saves the switch for the model, so a planning that needed it also takes the thinking from memory extraction, whose limit left room for it | Live, 2026-12-26, Ollama with qwen3 0.6B, made-up text. Plannings with text: 3 of 20 before, 20 of 20 with C11a. Memory jobs: 20 of 20 gave text both ways, but in a second run of 6 each, read one by one, 3 of 6 held facts with thinking and 0 of 6 without: every reply was `[]` | "Gives text" is too weak a test for memory jobs. The switch goes only with the kinds of job that ran out of room on that model (CD56). The built-in engine never thinks in helper jobs; Qwen3.5 4B on vLLM finds the facts without thinking (20 of 20) | C11a |
 | CV74 | **The memory prompt shows its examples with doubled braces** (`{{ … }}`, three times), left over from a format string. A small model copies them, and `_extract_json_facts` then finds nothing. Older than this plan, both engines | `workers/enrichment_worker.py`; live, 2 of the 3 replies with facts in CV73's run were written that way, and lost | Facts are found and dropped. The fix changes the built-in engine's prompt, or only the reading of the reply: the owner's decision | — (a branch of its own) |
 | CV75 | **What a LiteLLM gateway does with Qube's requests.** Both kinds of route pass every field on: the sampling fields, `max_completion_tokens`, `stream_options`, `chat_template_kwargs`, a made-up one, and `reasoning_effort`, which the source (CV60) had suggested an `openai/…` route refuses. Refusals of vLLM come through as 400 with `param` kept, `body.` before it at times. **After a 404 (a model vLLM doesn't have) the route is shut for 5 s:** every request gets a 429 with `Retry-After: 5`. A 400 doesn't shut it | Live, 2026-12-26, LiteLLM 1.114.1, vLLM 0.36.0, 15 requests on each route | A retry right after a refused field works. A 500 from LiteLLM itself wasn't seen; the rule for it stays, with the wait for a 429 after it | C10c |
+| CV76 | **Python can crash while it exits, after all the work is done.** PyQt destroys what is left of the window, and reads an entry of its own list that was freed a moment before. It seems older than C12c, whose tests make it show in the local suite | Three crash dumps: `cleanup_on_exit` → `sip_api_visit_wrappers`; the entries were ordinary widgets. Three crash records from before C12c also end in PyQt's `sip`. The part of the suite with C12c's tests crashed on exit in 5 of 12 repeats, after its tests had run, and in none of 4 without them | Opening Settings and the model menu, then quitting: no crash in 10 runs, with C12c and without. Whether users ever meet it isn't known. Not fixed | — (a fix of its own, proposed) |
 
 ---
 
@@ -2028,6 +2029,19 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** the main window with each engine, in one process and in CI's order; long names; no list.
 - **Acceptance:** on screen in both themes, with LM Studio, Ollama and one LAN server.
 
+- **As built (2026-12-26):**
+  - **Names:** "External Provider" is **Connection** now, and "External Server (localhost)" is **External Server**. §5.14's "Internal engine (this computer)" and "External connection" weren't taken: Qube's texts and help say "Internal Engine" 61 times and "External Server" 55 times. The two copies of the engine's menu became one list. The owner agreed to these names on 2026-12-26.
+  - **Toolbar** (`ui/external_model_menu.py`): with the External Server it shows the server's model, under "EXTERNAL LLM", instead of "Inactive". Its menu lists the server's models. The server is asked only when the menu is opened, never at start-up, where a locked keychain would ask for its password. While it waits, the menu says so, and it grows with the answer. For the built-in engine nothing changed.
+  - **Settings** and the toolbar follow each other.
+  - **Status line**, under Model: "Connected · on your private network · context window: 32,768 tokens · thinks before it answers"; with no chosen model also which one answers. When the server can't be asked, the reason takes its place: a rejected key now says so, where it said that the server didn't answer.
+  - **A server without a list of models** isn't a server that doesn't answer: the notice says to type a name.
+  - **Another model than the chosen one** (CV41): a line in the chat, once for each pair, and only for LM Studio and llama-server. A gateway gives the name of the model behind its own in every reply.
+  - "Trying again in N s" was there since C7d. A failed turn's reason stays in the chat and isn't repeated in Settings.
+  - The settings and set-up tours no longer say "localhost".
+- **Checked:** `tests/test_external_model_menu.py`, 32 tests, and more for the Model row; 38 breakages, all caught (one by a crash of the test run). That crash showed that a picked entry must not refill the menu while Qt handles the click: it waits now. Live, by script: the list and the status line for vLLM and LiteLLM, a missing key and a closed port. Suite: 26,318 JUnit tests, the 2 known failures. The window tests pass in one process, in CI's order. Raw requests and the built-in engine's prompts are unchanged; of the 56 streams one differs, on purpose: a wrong model in LM Studio now gives the line in the chat. The new tests bring out a crash on exit that seems older (CV76). A helper in C13b's tests left a timer running, which failed three tests in one run; it stops now.
+- **Not checked:** by hand on screen, and LM Studio itself, live.
+- **For C13c:** the help pages still say "External Provider" and "External Server (localhost)".
+
 **Brief (2026-12-26): C12d — the connection report.** Size S.
 - **Change and why:** R10. "Copy report" on the editor and in Settings.
 - **Touches:** new `core/inference/report.py`, from the capabilities, C14's summary and the last errors.
@@ -2719,12 +2733,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C13b is built: Qube asks before anything goes to a server that isn't on this computer. CD52 is built with it.
 - C10c is built and checked through the owner's LiteLLM gateway (version 1.114.1, port 4000), so C10 is complete.
 - C12a is built: Test connection, without its window.
-- C12b is built: the connection editor, under External Provider → Manage connections….
-- **Next:** C12c.
+- C12b is built: the connection editor, under Connection → Manage connections….
+- C12c is built: the toolbar's model menu, the status line and the names.
+- **Next:** C12d.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV76, CD58, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV77, CD58, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2785,7 +2800,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C13b | Built | `e967c52` | Qube asks before anything of the user's goes to a server that isn't on this computer (CD13), and a research run begun on the built-in engine never leaves it (CD52) |
 | 2026-12-26 | C10c | Built | `0851019` | A request that a server refuses for one of its fields, or for its system message, is sent again without it, and Qube remembers (CD11, CD47). Q16 answered for LiteLLM (CV75) |
 | 2026-12-26 | C12a | Built | `e260204` | Test connection, without its window: nine steps, each with its own hint, on fixed text only |
-| 2026-12-26 | C12b | Built | — | The connection editor: add, change, test, use and delete connections; the provider menu lists them |
+| 2026-12-26 | C12b | Built | `402e284` | The connection editor: add, change, test, use and delete connections; the provider menu lists them |
+| 2026-12-26 | C12c | Built | — | The server's models in the toolbar, a status line in Settings, new names, and a note when another model answered |
 
 ---
 

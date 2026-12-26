@@ -60,11 +60,11 @@ from core.app_settings import (
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference import telemetry
-from core.inference.capabilities import request_fields, uses_prompt_cache
+from core.inference.capabilities import answers_for_another, request_fields, uses_prompt_cache
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
-from core.inference.errors import Failure, RequestFailed, from_stream, may_be_cut, too_long_alone
+from core.inference.errors import Failure, RequestFailed, from_stream, may_be_cut, other_model, too_long_alone
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import chat_request, normalize_roles, prompt_tokens as request_tokens, without_oldest
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
@@ -702,7 +702,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial"|"message_shortened"|"prompt_cut", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial"|"message_shortened"|"prompt_cut"|"other_model", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -773,6 +773,7 @@ class LLMWorker(QThread):
         self.context_window = get_llm_context_limit()
         self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
         self._always_thinks: set[tuple[str, str, str]] = set()  # models that no switch keeps from thinking, until Qube closes
+        self._other_models: set[tuple[str, str, str]] = set()  # told once, until Qube closes
         self._cut_windows: dict[tuple[str, str, str], int] = {}  # where prompts seem to be cut without a word, until Qube closes
         self._server_model: tuple[InferenceConnection, str] | None = None  # likewise, its loaded model
         self.output_token_limit_enabled = get_llm_output_token_limit_enabled()
@@ -6413,6 +6414,7 @@ class LLMWorker(QThread):
             )
             self._persist_assistant_turn(final_text, all_ui_sources)
 
+        self._tell_other_model(connection, reply)
         if failure is None:
             self._successfully_finished = True
         else:  # after the reply is saved, so that the chat can tell which messages it belongs to
@@ -6420,6 +6422,15 @@ class LLMWorker(QThread):
 
         self._persist_latest_routing_debug_record()
         return final_text
+
+    def _tell_other_model(self, connection: InferenceConnection, reply: TurnResult) -> None:
+        """The server answered with another model than the chosen one (CV41). The user is told, once for each pair."""
+        key = (connection.id, connection.model, reply.answered_by)
+        if reply.text.strip() and answers_for_another(connection, reply.answered_by) and key not in self._other_models:
+            self._other_models.add(key)
+            self.turn_notice.emit(self.session_id or "", {
+                "kind": "other_model", "message_id": str(self._turn_last_user_msg_id or ""), "message": other_model(connection, reply.answered_by),
+            })
 
     def _record_inference(self, connection: InferenceConnection, reply: TurnResult, messages: list[dict], **more: Any) -> None:
         """How the external reply went, for the turn's routing record and the server's summary (§5.15). Never its text."""
@@ -7367,7 +7378,7 @@ class LLMWorker(QThread):
             # One brain at a time: release native llama.cpp VRAM before external server use.
             if self._native_engine:
                 self._native_engine.unload_model()
-            self.status_update.emit("Engine: External (localhost) — native model unloaded (VRAM released)")
+            self.status_update.emit("Engine: External Server — native model unloaded (VRAM released)")
         else:
             self.status_update.emit("Engine: Internal (native)")
             # Do not auto-load here; startup/engine transitions decide this via settings.

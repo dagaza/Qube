@@ -75,16 +75,16 @@ def build_settings_ai_models_tour(host) -> OnboardingTour:
             title="AI Engine mode",
             body=(
                 "Internal Engine runs .gguf models locally. External Server connects to "
-                "LM Studio or Ollama on localhost."
+                "a server that runs models, such as LM Studio or Ollama, on this computer or elsewhere."
             ),
             target_getter=lambda h: _sv(h).engine_selector,
             on_enter=_open,
         ),
         OnboardingStep(
             step_id="provider",
-            title="External provider",
+            title="Connection",
             body=(
-                "When using an external server, pick LM Studio or Ollama. "
+                "When using an external server, pick LM Studio, Ollama or a connection of your own. "
                 "Below it, pick which of the server's models answers."
             ),
             target_getter=lambda h: _sv(h).provider_selector,

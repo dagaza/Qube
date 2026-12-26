@@ -1,4 +1,4 @@
-"""Settings → AI & Models → External Provider → Manage connections… (external inference plan, §5.14, C12b).
+"""Settings → AI & Models → Connection → Manage connections… (external inference plan, §5.14, C12b).
 
 The user adds, changes, tests and deletes connections here, after the pattern of "Your skills". The settings are the only
 state. Whatever may wait for a server, a name or the system's keychain has a thread of its own.

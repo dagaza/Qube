@@ -102,15 +102,16 @@ def build_section(host, *, is_dark: bool) -> QWidget:
 
     host.engine_selector.setToolTip(
         "Internal runs downloaded .gguf models on this device. "
-        "External connects to LM Studio or Ollama."
+        "External sends your messages to a server that runs models, such as LM Studio or Ollama."
     )
     host.provider_selector.setToolTip(
-        "OpenAI-compatible server to use when External inference is selected."
+        "The server that answers. Choose “Manage connections…” to add your own."
     )
 
     add_settings_field_row(engine_form, "AI Engine", host.engine_selector)
-    add_settings_field_row(engine_form, "External Provider", host.provider_selector)
+    add_settings_field_row(engine_form, "Connection", host.provider_selector)
     host.external_model_row = ExternalModelRow(host, is_dark=is_dark)
+    host.external_model_row.updated.connect(host._on_external_model_row_updated)
     add_settings_field_row(engine_form, "Model", host.external_model_row)
     add_settings_full_width_row(engine_form, make_external_engine_hint(host))
     engine_card_layout.addWidget(engine_form_host)

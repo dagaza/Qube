@@ -11,7 +11,7 @@ from PyQt6.QtWidgets import QApplication, QVBoxLayout, QWidget
 import ui.views.settings.external_model_row as row_module
 from core import app_settings
 from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, ConnectionStore
-from core.inference.discovery import ListedModel
+from core.inference.discovery import ListedModel, Loaded
 from core.inference.errors import Failure, RequestFailed
 from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import FakeInferenceServer, model_list
@@ -49,6 +49,7 @@ def asked(monkeypatch):
         return state.answer
 
     monkeypatch.setattr(row_module, "list_models", list_models)
+    monkeypatch.setattr(row_module, "what_is_loaded", lambda _connection, **_options: Loaded())
     return state
 
 
@@ -172,6 +173,43 @@ def test_a_server_that_does_not_answer(open_row, asked) -> None:
     row.refresh_btn.click()
     _settle(row)
     assert not row.notice.isVisible()
+
+
+@pytest.mark.parametrize(("server_type", "answer", "model", "says"), [
+    ("vllm", RequestFailed(Failure("AuthRejected", "It wants a key.", status=401)), "", "It wants a key."),
+    ("openai", RequestFailed(Failure("BadRequest", "no", status=404)), "", "Mine has no list of its models. Choose “Type a name…” in the menu."),
+    ("openai", RequestFailed(Failure("BadRequest", "no", status=404)), "m", ""), ("vllm", [], "", "Mine names no chat model. Choose “Type a name…” in the menu."),
+])
+def test_other_servers_say_what_is_missing(open_row, asked, server_type, answer, model, says) -> None:
+    open_row()
+    asked.answer = answer
+    own = ConnectionStore().add("http://127.0.0.1:9", label="Mine", server_type=server_type, model=model)
+    assert open_row(own.id).notice.text() == says
+
+
+def test_the_status_line_follows_the_answer(open_row, asked, monkeypatch) -> None:
+    asked.answer = LISTS["two"]
+    monkeypatch.setattr(row_module, "describe", lambda connection: f"Connected to {connection.label}")
+    row = open_row(LMSTUDIO_ID)
+    _wait_for(lambda: row.status.isVisible())
+    assert row.status.text() == "Connected to LM Studio" and not row.notice.isVisible()
+    asked.answer = RequestFailed(Failure("Unreachable", "no server"))
+    row.refresh()
+    _settle(row)
+    assert not row.status.isVisible() and row.notice.isVisible()
+    row._on_told(row._question - 1, "Connected to another")
+    assert not row.status.isVisible()
+    app_settings.set_engine_mode("internal")
+    row._on_told(row._question, "Connected")
+    assert not row.status.isVisible()
+
+
+def _wait_for(ready, timeout: float = 10.0) -> None:
+    end = time.monotonic() + timeout
+    while not ready():
+        assert time.monotonic() < end
+        QApplication.processEvents()
+        time.sleep(0.005)
 
 
 def test_a_slow_server_does_not_hold_the_page_up(open_row, monkeypatch) -> None:

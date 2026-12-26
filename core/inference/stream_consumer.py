@@ -56,6 +56,7 @@ class TurnResult:
     started_at: float = 0.0
     first_reasoning_at: float | None = None
     first_answer_at: float | None = None  # later than ``first_text_at`` when the first text was reasoning
+    answered_by: str = ""  # the model's name, as the server gives it
     retries: list[str] = field(default_factory=list)  # why each earlier try failed, as a failure's kind
 
 
@@ -122,6 +123,7 @@ class TurnStreamConsumer:
                 logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
                 return
             if isinstance(event, AnsweredBy):
+                result.answered_by = event.model
                 if connection.model and event.model != connection.model:  # LM Studio, for a name it doesn't know (CV41)
                     logger.warning(
                         "[LLM] %s answers with the model %s, not the chosen %s", connection.label, model_name(event.model), model_name(connection.model)

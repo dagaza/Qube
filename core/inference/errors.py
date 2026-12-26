@@ -130,6 +130,11 @@ def may_be_cut(connection: InferenceConnection, tokens: int) -> str:
             f"context window in {connection.label}, or lower Chat history in {_PICK}.")
 
 
+def other_model(connection: InferenceConnection, answered: str) -> str:
+    return (f"{connection.label} answered with {model_name(answered)}, not with {model_name(connection.model)}, which it doesn't seem to have. "
+            f"You can choose another model in {_PICK}.")
+
+
 def unreadable(connection: InferenceConnection) -> Failure:
     return Failure("Unreadable", f"{connection.label} sent a reply that can't be read.")
 

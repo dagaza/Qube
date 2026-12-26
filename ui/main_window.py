@@ -2239,7 +2239,8 @@ class MainWindow(QMainWindow):
         # --- 0. LOCAL LLM (internal engine model picker) ---
         native_llm_layout = QVBoxLayout()
         native_llm_layout.setSpacing(_TOOLS_INNER_V_SPACING)
-        llm_title = QLabel("LOCAL LLM")
+        llm_title = self._tools_llm_title = QLabel("LOCAL LLM")
+        self._external_model_menu = None  # made for the first external server
         llm_title.setProperty("class", "ToolsPaneHeader")
         native_llm_layout.addWidget(llm_title)
 
@@ -3112,8 +3113,17 @@ class MainWindow(QMainWindow):
         )
         button.setIcon(themed_fa_icon("fa5s.chevron-down", color, 12))
 
+    def on_external_model_changed(self) -> None:
+        """Another model of the external server was picked in the toolbar: the next message and Settings use it."""
+        if self._llm_worker:
+            self._llm_worker.reload_connection()
+        settings = self.peek_settings_view()
+        if settings is not None and hasattr(settings, "external_model_row"):
+            settings.external_model_row.sync()
+        self.refresh_toolbar_native_model_dropdown("external")
+
     def refresh_toolbar_native_model_dropdown(self, mode: str | None = None) -> None:
-        """Toolbar picker for internal .gguf models: mirrors engine mode and downloads folder.
+        """Toolbar model picker: the .gguf files in the downloads folder, or the external server's models.
 
         When *mode* is omitted, reads persisted engine mode (e.g. after model downloads).
         When *mode* is passed (from ``engine_mode_changed``), use it so the toolbar matches
@@ -3130,19 +3140,18 @@ class MainWindow(QMainWindow):
             else:
                 m = get_engine_mode()
 
+            self._tools_llm_title.setText("EXTERNAL LLM" if m == "external" else "LOCAL LLM")
             if m == "external":
                 self._pending_native_model_path = None
                 self._native_model_loading = False
                 self._native_model_loaded_success = False
                 self._set_native_model_progress_loading(False)
-                btn.setEnabled(False)
-                btn.setText("Inactive — External Server")
-                btn.setToolTip(
-                    "Local model selection is disabled while AI Engine is set to External Server. "
-                    "Open Settings → AI Engine → Internal Engine (native) to use on-device .gguf models."
-                )
-                self._apply_native_model_selector_text_state(False, inactive=True)
-                btn.setMenu(None)
+                self._apply_native_model_selector_text_state(False)
+                if self._external_model_menu is None:
+                    from ui.external_model_menu import ExternalModelMenu
+
+                    self._external_model_menu = ExternalModelMenu(self, btn)
+                self._external_model_menu.show()
                 return
 
             btn.setEnabled(True)
@@ -3410,16 +3419,12 @@ class MainWindow(QMainWindow):
                 """
             )
 
-    def _apply_native_model_selector_text_state(
-        self, success: bool, *, inactive: bool = False
-    ) -> None:
+    def _apply_native_model_selector_text_state(self, success: bool) -> None:
         if not hasattr(self, "toolbar_native_model_selector"):
             return
         btn = self.toolbar_native_model_selector
         theme = self._theme_manager.current
-        if inactive:
-            btn.setStyleSheet(f"color: {muted_icon_color(theme)}; font-style: italic;")
-        elif success:
+        if success:
             btn.setStyleSheet(
                 f"color: {theme.color(SUCCESS_STATUS)}; font-weight: 600;"
             )

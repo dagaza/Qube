@@ -132,7 +132,7 @@ from core.auxiliary_cognition import (
 )
 from core.cpu_threads import max_cpu_threads_for_ui
 from core.gpu_layers_cap import max_safe_n_gpu_layers
-from ui.views.settings.handlers.ai_models import provider_choices
+from ui.views.settings.handlers.ai_models import ENGINE_MODES, provider_choices
 from ui.components.brand_buttons import (
     apply_brand_primary,
     apply_brand_danger,
@@ -578,21 +578,17 @@ class VoiceHandlersMixin:
             return
         from ui.views.settings.widgets import register_settings_selector_width, refit_settings_selector_width
 
-        engine_modes = [
-            ("Internal Engine (native)", "internal"),
-            ("External Server (localhost)", "external"),
-        ]
         register_settings_selector_width(
             self.engine_selector,
-            *(label for label, _mode in engine_modes),
+            *(label for label, _mode in ENGINE_MODES),
         )
         self._build_prestige_menu(
             self.engine_selector,
-            engine_modes,
+            ENGINE_MODES,
             lambda mode: self.engine_mode_changed.emit(str(mode)),
         )
         em = get_engine_mode()
-        engine_label = next((lbl for lbl, m in engine_modes if m == em), engine_modes[0][0])
+        engine_label = next((lbl for lbl, m in ENGINE_MODES if m == em), ENGINE_MODES[0][0])
         self.engine_selector.setText(engine_label)
 
         if hasattr(self, "provider_selector"):

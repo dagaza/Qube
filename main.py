@@ -867,7 +867,7 @@ class Qube:
             message = str((payload or {}).get("message") or "")
             self._failed_turn = (sid, message)
             self.window.conversations_view.show_turn_error(sid, message)
-        elif kind in ("message_shortened", "prompt_cut", "answered_without_thinking"):
+        elif kind in ("message_shortened", "prompt_cut", "answered_without_thinking", "other_model"):
             self.window.conversations_view.show_message_note(
                 sid, str(payload.get("message_id") or ""), str(payload.get("message") or "")
             )
@@ -1437,7 +1437,7 @@ class Qube:
     # ------------------------------------------------------------------ #
 
     def _on_engine_mode_changed(self, mode: str) -> None:
-        """Switch between localhost OpenAI server and in-process llama.cpp."""
+        """Switch between the external server and in-process llama.cpp."""
         if hasattr(self, "llm_worker"):
             self.llm_worker.set_engine_mode(str(mode))
             if (

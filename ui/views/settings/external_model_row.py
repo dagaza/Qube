@@ -1,4 +1,4 @@
-"""The Model row under External Provider: which model the external server answers with (external inference plan, C2b)."""
+"""The Model row under Connection: which model the external server answers with (external inference plan, C2b)."""
 from __future__ import annotations
 
 import logging
@@ -11,8 +11,9 @@ from PyQt6.QtWidgets import QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxL
 from core.app_settings import get_engine_mode
 from core.inference.capabilities import defaults_for, follows_model_defaults
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
-from core.inference.discovery import ListedModel, list_models, only_choice, with_type
-from core.inference.errors import RequestFailed
+from core.inference.discovery import NO_LIST, ListedModel, list_models, only_choice, what_is_loaded, with_type
+from core.inference.errors import Failure, RequestFailed
+from core.inference.locality import Locality, classify, host_of
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog
 from ui.components.selector_button import SelectorButton
@@ -23,11 +24,13 @@ logger = logging.getLogger("Qube.UI.Settings")
 LOADED_MODEL = "Loaded model"
 CHOOSE_MODEL = "Choose a model…"
 TYPE_A_NAME = "Type a name…"
-_TYPE_A_NAME = "__type_a_name__"
+TYPE_A_NAME_ID = "__type_a_name__"
 _MAX_WIDTH = 420
+_STATUS_TIMEOUTS = (1.0, 3.0)
+_PLACES = {Locality.THIS_COMPUTER: "on this computer", Locality.PRIVATE: "on your private network", Locality.INTERNET: "on the internet"}
 
 
-def _active() -> InferenceConnection:
+def active_connection() -> InferenceConnection:
     store = ConnectionStore()
     return store.typed(store.active())
 
@@ -36,6 +39,46 @@ def _labels(models: list[str]) -> dict[str, str]:
     """How each model is shown: by its name, or whole where two would look the same."""
     names = [model_name(m) for m in models]
     return {m: name if names.count(name) == 1 else m for m, name in zip(models, names)}
+
+
+def model_text(connection: InferenceConnection) -> str:
+    """The chosen model, or what happens without one."""
+    return model_name(connection.model) or (CHOOSE_MODEL if defaults_for(connection.server_type).model_required else LOADED_MODEL)
+
+
+def model_tooltip(connection: InferenceConnection) -> str:
+    return connection.model or ("The model that answers." if defaults_for(connection.server_type).model_required
+                                else "The server answers with the model it has loaded.")
+
+
+def model_entries(connection: InferenceConnection, models: list[ListedModel] | None) -> list[tuple[str, str]]:
+    """The entries of a menu: a label, and the model's name."""
+    names = [m.id for m in models or [] if m.is_chat]
+    if connection.model and connection.model not in names:
+        names.insert(0, connection.model)
+    entries = [] if defaults_for(connection.server_type).model_required else [(LOADED_MODEL, "")]
+    return entries + [(label, name) for name, label in _labels(names).items()] + [(TYPE_A_NAME, TYPE_A_NAME_ID)]
+
+
+def ask_for_a_name(window: QWidget, connection: InferenceConnection) -> str:
+    """The model's name that the user types, or nothing."""
+    dialog = PrestigeDialog(
+        window, "Model name", f"Enter the name as {connection.label} knows it:", getattr(window, "_is_dark_theme", True),
+        is_input=True, default_text=connection.model,
+    )
+    return (dialog.result_text or "").strip() if dialog.exec() else ""
+
+
+def describe(connection: InferenceConnection) -> str:
+    """The status line of a server that has just answered. It may ask the server: never on the UI thread."""
+    loaded = what_is_loaded(connection, timeouts=_STATUS_TIMEOUTS)
+    model = model_name(connection.model or loaded.model)
+    facts = ConnectionStore().capabilities(connection, model)
+    window = min((w for w in (loaded.window or facts.get("context_tokens"), connection.context_tokens) if w), default=None)
+    place = _PLACES.get(classify(host_of(connection.base_url)))
+    parts = ["Connected", place, f"answers with {model}" if model and not connection.model else "",
+             f"context window: {window:,} tokens" if window else "", "thinks before it answers" if facts.get("thinks") else ""]
+    return " · ".join(part for part in parts if part)
 
 
 class SamplingNotice(NoticeLabel):
@@ -48,7 +91,7 @@ class SamplingNotice(NoticeLabel):
         self.hide()  # until it has its place on the page, or it would be a window of its own
 
     def sync(self) -> None:
-        connection = _active()
+        connection = active_connection()
         shown = get_engine_mode() == "external" and follows_model_defaults(connection)
         self.setText(
             f"{connection.label} uses the model's own settings for how it writes. Temperature and the advanced sampling "
@@ -61,15 +104,17 @@ class ExternalModelRow(QWidget):
     """The server is asked from a thread of its own, whenever the row comes into view and on Refresh."""
 
     updated = pyqtSignal()  # another engine, server or model
-    _answered = pyqtSignal(int, object)  # the question's number; its models, or None when the server can't be asked
+    _answered = pyqtSignal(int, object)  # the question's number; its models, or why the server can't be asked
+    _told = pyqtSignal(int, str)  # the question's number; the status line
 
     def __init__(self, host, *, is_dark: bool) -> None:
         super().__init__()
         self._host = host
-        self._connection = _active()
+        self._connection = active_connection()
         self._models: list[ListedModel] | None = None  # None: not known
-        self._failed = False
+        self._failed: Failure | None = None
         self._question = 0
+        self._status = ""
 
         self.selector = SelectorButton(LOADED_MODEL, is_dark=is_dark)
         self.selector.setProperty(SETTINGS_SELECTOR_MAX_WIDTH_PROP, _MAX_WIDTH)
@@ -84,6 +129,12 @@ class ExternalModelRow(QWidget):
         self.notice.setProperty("class", "SettingsHint")
         self.notice.setTextFormat(Qt.TextFormat.PlainText)  # it can hold a name the server sent
 
+        self.status = NoticeLabel()
+        self.status.setWordWrap(True)
+        self.status.setMinimumWidth(1)
+        self.status.setProperty("class", "SettingsHint")
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
+
         controls = QHBoxLayout()
         controls.setContentsMargins(0, 0, 0, 0)
         controls.setSpacing(8)
@@ -95,7 +146,9 @@ class ExternalModelRow(QWidget):
         layout.setSpacing(6)
         layout.addLayout(controls)
         layout.addWidget(self.notice)
+        layout.addWidget(self.status)
         self._answered.connect(self._on_answered)
+        self._told.connect(self._on_told)
         self._update()
 
     def build_menu(self) -> None:
@@ -103,8 +156,8 @@ class ExternalModelRow(QWidget):
 
     def sync(self) -> None:
         """Follow the settings: the engine, the server and its model may have changed."""
-        connection = _active()
-        if connection.id != self._connection.id:
+        connection = active_connection()
+        if (connection.id, connection.base_url) != (self._connection.id, self._connection.base_url):
             self._forget()
         self._connection = connection
         self._update()
@@ -123,20 +176,31 @@ class ExternalModelRow(QWidget):
         threading.Thread(target=self._ask, args=(self._question, self._connection), name="external-models", daemon=True).start()
 
     def _ask(self, question: int, connection: InferenceConnection) -> None:
-        models = None
+        answer: list[ListedModel] | Failure
         try:
-            models = list_models(with_type(connection, ConnectionStore()))
+            connection = with_type(connection, ConnectionStore())
+            answer = list_models(connection)
         except RequestFailed as e:
             logger.info("[Settings] %s doesn't list its models: %s", connection.label, e.failure.kind)
+            answer = e.failure
         try:
-            self._answered.emit(question, models)
+            self._answered.emit(question, answer)
+            if not isinstance(answer, Failure) or answer.status in NO_LIST:
+                self._told.emit(question, describe(connection))
         except RuntimeError:
             pass  # Qube closed in the meantime
 
-    def _on_answered(self, question: int, models: list[ListedModel] | None) -> None:
+    def _on_told(self, question: int, status: str) -> None:
+        if question == self._question and get_engine_mode() == "external":
+            self._status = status
+            self._update()
+
+    def _on_answered(self, question: int, answer: list[ListedModel] | Failure) -> None:
         if question != self._question or get_engine_mode() != "external":
             return  # another server, engine or a newer question since
-        self._models, self._failed = models, models is None
+        self._failed = answer if isinstance(answer, Failure) else None
+        self._models = models = None if self._failed else answer
+        self._status = ""
         self._connection = ConnectionStore().typed(self._connection)
         choice = only_choice(self._connection, models or [])
         if choice:
@@ -145,31 +209,22 @@ class ExternalModelRow(QWidget):
 
     def _forget(self) -> None:
         self._question += 1
-        self._models, self._failed = None, False
+        self._models, self._failed, self._status = None, None, ""
 
     def _entries(self) -> list[tuple[str, str]]:
-        names = [m.id for m in self._models or [] if m.is_chat]
-        saved = self._connection.model
-        if saved and saved not in names:
-            names.insert(0, saved)
-        entries = [] if defaults_for(self._connection.server_type).model_required else [(LOADED_MODEL, "")]
-        return entries + [(label, name) for name, label in _labels(names).items()] + [(TYPE_A_NAME, _TYPE_A_NAME)]
+        return model_entries(self._connection, self._models)
 
     def _on_picked(self, model: str) -> None:
-        if model == _TYPE_A_NAME:
+        if model == TYPE_A_NAME_ID:
             QTimer.singleShot(0, self._type_a_name)  # once the menu is closed
             return
         self._save(model)
         self._update()
 
     def _type_a_name(self) -> None:
-        is_dark = getattr(self.window(), "_is_dark_theme", True)
-        dialog = PrestigeDialog(
-            self.window(), "Model name", f"Enter the name as {self._connection.label} knows it:", is_dark,
-            is_input=True, default_text=self._connection.model,
-        )
-        if dialog.exec() and dialog.result_text and dialog.result_text.strip():
-            self._save(dialog.result_text)
+        name = ask_for_a_name(self.window(), self._connection)
+        if name:
+            self._save(name)
             self._update()
 
     def _save(self, model: str) -> None:
@@ -180,13 +235,10 @@ class ExternalModelRow(QWidget):
     def _update(self) -> None:
         external = get_engine_mode() == "external"
         required = defaults_for(self._connection.server_type).model_required
-        text = model_name(self._connection.model) or (CHOOSE_MODEL if required else LOADED_MODEL)
+        text = model_text(self._connection)
         self.selector.setText(text)
         fit_settings_selector_width(self.selector, text)
-        self.selector.setToolTip(
-            self._connection.model
-            or ("The model that answers." if required else "The server answers with the model it has loaded.")
-        )
+        self.selector.setToolTip(model_tooltip(self._connection))
         self.selector.setEnabled(external)
         self.refresh_btn.setEnabled(external)
         self.refresh_btn.setVisible(external)
@@ -194,16 +246,24 @@ class ExternalModelRow(QWidget):
         notice = self._notice(required) if external else ""
         self.notice.setText(notice)
         self.notice.setVisible(bool(notice))
+        self.status.setText(self._status if external else "")
+        self.status.setVisible(bool(self.status.text()))
         self.updated.emit()
 
     def _notice(self, required: bool) -> str:
         server, saved = self._connection.label, self._connection.model
-        if self._failed:
+        if self._failed and self._failed.status in NO_LIST:
+            return "" if saved else f"{server} has no list of its models. Choose “{TYPE_A_NAME}” in the menu."
+        if self._failed and self._failed.kind in ("Unreachable", "Timeout"):
             return f"{server} didn't answer. Check that its server is running, then click Refresh."
+        if self._failed:
+            return self._failed.message
         if self._models is None:
             return ""
         if saved:
             return "" if any(m.id == saved for m in self._models) else f"{server} doesn't list “{model_name(saved)}”."
         if not any(m.is_chat for m in self._models):
-            return f"{server} has no chat model yet. Download one in {server}, then click Refresh."
+            if self._connection.server_type in ("lmstudio", "ollama"):
+                return f"{server} has no chat model yet. Download one in {server}, then click Refresh."
+            return f"{server} names no chat model. Choose “{TYPE_A_NAME}” in the menu."
         return f"{server} needs to know which model to use." if required else ""

@@ -1,10 +1,11 @@
 """What each type of server needs and takes in a request (external inference plan, §5.3)."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
-from core.inference.connections import InferenceConnection
+from core.inference.connections import InferenceConnection, model_name
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,15 @@ _BY_TYPE = {
 
 def defaults_for(server_type: str) -> ServerCapabilities:
     return _BY_TYPE.get(server_type, ServerCapabilities())
+
+
+def answers_for_another(connection: InferenceConnection, answered: str) -> bool:
+    """Whether the server answered with its loaded model because it doesn't know the chosen one (CV41). Only LM Studio and
+    llama-server do that; a gateway names the model behind its own name in every reply."""
+    def plain(name: str) -> str:  # LM Studio adds the quantisation, or a number to a second copy
+        return re.split(r"[@:]", model_name(name).lower())[0].removesuffix(".gguf")
+
+    return bool(connection.model and answered) and connection.server_type in ("lmstudio", "llamacpp") and plain(answered) != plain(connection.model)
 
 
 def uses_prompt_cache(connection: InferenceConnection) -> bool:
