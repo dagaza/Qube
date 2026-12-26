@@ -5,7 +5,9 @@ The server's own fields decide first, then the status, then the words of its mes
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -42,9 +44,11 @@ class Failure:
 class RequestFailed(Exception):
     """A request to a server failed. The only exception that leaves the client."""
 
-    def __init__(self, failure: Failure) -> None:
+    def __init__(self, failure: Failure, *, again: bool = False, retry_after_s: float | None = None) -> None:
         super().__init__(failure.message)
         self.failure = failure
+        self.again = again  # the same request may work a moment later
+        self.retry_after_s = retry_after_s  # when the server says so
 
 
 class ModelNotChosen(RequestFailed):
@@ -121,6 +125,15 @@ def from_response(response: httpx.Response, connection: InferenceConnection) -> 
     if status >= 500:
         return Failure("ServerError", f"{label} returned an error ({status}){said}", status, detail)
     return Failure("Refused", f"{label} refused the request ({status}){said}", status, detail)
+
+
+def retry_after(response: httpx.Response) -> float | None:
+    """The seconds the server asks to wait. It may give a number or a date."""
+    said = str(response.headers.get("Retry-After") or "").strip()
+    try:
+        return float(said) if said.isdigit() else max(0.0, parsedate_to_datetime(said).timestamp() - time.time())
+    except (ValueError, OverflowError):
+        return None
 
 
 def _known(error: StreamError, status: int | None, connection: InferenceConnection) -> Failure | None:

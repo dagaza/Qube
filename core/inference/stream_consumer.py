@@ -14,8 +14,8 @@ from typing import Any, Protocol
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure, RequestFailed, from_end, from_stream
 from core.inference.reasoning import WasReasoning, separate
-from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, StreamEvent
-from core.inference.stream_reader import Opened
+from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, StreamEvent, Usage
+from core.inference.stream_reader import Opened, Retrying
 from core.output_artifact_strip import strip_output_artifacts
 from core.reasoning_channel import REASONING_STREAM_EXTRA_S
 
@@ -31,6 +31,7 @@ class StreamCallbacks:
     speech_dropped: Callable[[], None]  # the sentences so far were reasoning
     reasoning: Callable[[str], None]
     reasoning_ended: Callable[[dict[str, Any]], None]  # seconds, tokens, cut_short
+    retrying: Callable[[Retrying | None], None]  # None: after all, the server accepted the request
 
 
 class Guard(Protocol):
@@ -46,6 +47,7 @@ class TurnResult:
     unspoken: str = ""  # the last sentence, when nothing ended it
     reasoned: bool = False
     finish: str | None = None  # the server's reason; None without an end
+    usage: Usage | None = None  # the server's own counts
     failure: Failure | None = None
     guard: str = ""  # the guard that ended the reply, as the reason to teach the memory nothing
     tokens: int = 0  # of the answer, estimated
@@ -67,7 +69,7 @@ class TurnStreamConsumer:
         self._reasoning_ended = False
         self._replace_shown = False
 
-    def run(self, events: Iterable[Opened | StreamEvent], connection: InferenceConnection) -> TurnResult:
+    def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection) -> TurnResult:
         result = self.result
         try:
             self._read(events, connection)
@@ -82,13 +84,19 @@ class TurnStreamConsumer:
             result.failure = from_end(connection, text=result.text, reasoned=result.reasoned, finish=result.finish)
         return result
 
-    def _read(self, events: Iterable[Opened | StreamEvent], connection: InferenceConnection) -> None:
+    def _read(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection) -> None:
         result = self.result
-        since = time.time()
+        since, waited = time.time(), False
         self._repetition, self._degeneration = self._new_guards()
         for event in separate(events):
             if isinstance(event, Opened):
                 since = time.time()
+                if waited:
+                    self._on.retrying(None)
+                continue
+            if isinstance(event, Retrying):
+                waited = True
+                self._on.retrying(event)
                 continue
             if time.time() - since > self._time_limit_s:
                 logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
@@ -100,6 +108,8 @@ class TurnStreamConsumer:
                     )
             elif isinstance(event, Finish):
                 result.finish = event.reason
+            elif isinstance(event, Usage):
+                result.usage = event
             elif isinstance(event, StreamError):
                 result.failure = from_stream(event, connection)
                 return

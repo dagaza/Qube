@@ -280,6 +280,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV65 | **Qube counts far too few tokens for tables, JSON, code and some languages** on external servers. It has no tokenizer there and reckons 4 ASCII characters a token, and one token for any other character | Live, llama-server with Mistral 7B v0.3, texts of 3,000 characters. Qube's estimate as a share of the real count: English 116 %, French 91 %, Chinese 86 %, Romanian 80 %, German 69 %, Python 63 %, JSON 48 %, Markdown table 41 %, CSV 35 %, bare figures 25 % | A prompt that Qube thinks fits can be two to four times too long. The server refuses it, or Ollama cuts it silently. §5.9's floor of 3.0 characters a token can't correct that, nor can one average for each model | C10d. One tokenizer so far; Qwen's follows with vLLM, then a proposal |
 | CV66 | **A model's name can be a full path on the server's disk.** llama-server without `--alias` lists the file's path as `id` | Live, b13368 | The Model row and the toolbar would show a long path. It can hold a user's name, and it would reach the connection report and the routing record | C10a (show the file's name, send the full id), C12d, C14 |
 | CV67 | **A Deep Research run begun on the built-in engine finishes on the external server when the user switches the engine meanwhile.** The run asks for the engine again before it writes the findings; a chat turn is stopped at a switch, a research run isn't | Reproduced with a fake server: the findings' request, with all sources in it, went to the external server | The user began something on their own computer, and it leaves it. CV54 is about servers only, so C7d doesn't cover it | CD52, C13b |
+| CV68 | **A server that says it has finished but doesn't close held the turn for 180 s, and the whole reply then counted as broken off.** The turn waited for `[DONE]` or the end of the connection | Reproduced with a fake server on `8c7a234` | Rare: a proxy or a small server that leaves the connection open | Fixed in C7e |
 
 ---
 
@@ -343,6 +344,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD50 | *(agreed 2026-12-26)* **"Reset this page" keeps the user's own connections and their keys,** goes back to LM Studio and forgets the chosen models (completes CD38). Deleting a connection stays a step of its own. *Why:* a reset can't bring a key back |
 | CD51 | *(agreed 2026-12-26)* **Qube asks every server for its token counts, LM Studio and Ollama too** (`stream_options.include_usage`). Their requests gain this one field, which §5.4 says and §8 doesn't. *Why:* it is the only way to notice that Ollama cut a prompt (CV37, Q13) |
 | CD52 | *(agreed 2026-12-26)* **A Deep Research run never goes from the built-in engine to an external server.** After such a switch it ends with its sources and without findings, and says why. The other direction stays as it is: nothing leaves the computer. *Why:* CV67 |
+| CD53 | *(agreed 2026-12-26)* **A server elsewhere that doesn't answer the connection within 20 s isn't tried again** (narrows CD10 and §5.8's `Timeout` row). Three tries would keep the user waiting for 63 s. A connection that is refused or breaks at once is tried again |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -615,7 +617,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 | `UnsupportedParam` | 400 naming a parameter or an unsupported value (`error.param`, `code: unsupported_parameter` / `unsupported_value`) | Shown only if the retry also fails | Once (CD11). A refused system message counts too (CD47), and so does a 422 or 500 that names a field Qube sent (CV60) |
 | `RateLimited` | 429 | "{label} is busy. Try again in {s} s." | Before the first token, honouring `Retry-After` |
 | `ServerError` | 5xx | "{label} returned an error ({status})." | 502/503/504, before the first token |
-| `Timeout` | Connect timeout | "{label} didn't answer within {s} s." | Before the first token |
+| `Timeout` | Connect timeout | "{label} didn't answer within {s} s." | No (CD53) |
 | `Stall` | Read timeout between chunks (`httpx.ReadTimeout`; with `requests`, a `ConnectionError` wrapping `ReadTimeoutError`, CV24) | "{label} stopped sending for {s} s; the reply may be incomplete." | No |
 | `ContentFiltered` | `finish_reason: content_filter`; 400 with `code: content_filter` | "{label}'s content filter blocked this {request\|reply}." | No |
 | `EmptyAnswer` | Stream ended with no answer text | After reasoning, it names what bounded the reply (CD46): the Max reply tokens setting, with the advice to raise it; Qube's own lower limit for this kind of question; or the model's window. Stopped by itself after reasoning: it also says that the answer may be in the thinking (CV53). Otherwise: "{label} returned an empty reply." | Helper jobs: once (§5.10). Chat: no |
@@ -1639,6 +1641,16 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** Stop during a wait must end it within 0.25 s. A turn's time limit starts with the last try. The helper loop leaves at `Finish` (`llm_worker.py:2904`), before the usage arrives; it must read on, without waiting for a server that never closes.
 - **Tests:** each status and each wait with a fake clock; `Retry-After` over 20 s; a kept connection that the server has closed; usage in the last chunk, in each chunk, and refused.
 - **Acceptance:** 429 twice and then a reply gives a normal turn and three requests; a refused local server is reported as fast as today; 100 idle gaps around the server's limit give no error.
+- **As built (2026-12-26):** as the rules say, in `client.py`, `transport.py` and `stream_reader.py`. The status line says "{label} is busy. Trying again in N s..." or "Can't reach {label}. …", then "Synthesizing..." again.
+  - The chat, memory and Deep Research are tried again. Lists, windows and the cache hint are asked once: somebody waits for them, or nobody needs them.
+  - Not tried again besides CD43: an untrusted certificate, and a connection that times out (CD53). The server's `Retry-After` can be a date; less than Qube's own wait counts as Qube's own.
+  - A reply counts as ended 2 s after the server says so, or when its token counts are there (CV68). That is also how the helper loop reads on.
+  - The counts are in `TurnResult.usage` and the helper's `progress["usage"]`, cached and reasoning tokens included. Nothing shows them yet: the speed stays an estimate until C14, as the server's count includes the reasoning.
+  - `RequestFailed` got `again` and `retry_after_s`; the body of a refusal comes with C10c.
+  - Requests: streams gain `stream_options` and nothing else; the rest is identical. Of C7c's 56 streams only the 429 behaves differently.
+  - Idle gaps within 2 ms of a server's limit: 1 of 100 requests failed with equal limits, none with the shorter one. 24 breakages were each caught.
+  - Suite: 25,590 JUnit tests, only the 2 known failures; 0 of 128 goldens changed.
+  - Changed tests: the list of a request's fields (CD51), and three that used a single 503 to make a turn fail now use a 500. New: `tests/test_inference_retries.py`.
 
 **C8 — Connection profiles** (was C7).
 
@@ -2500,12 +2512,12 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 1's kick-off review is written (§6), on `feat/inference-connections-phase1`. No product code.
 - The owner agreed to CD43–CD51 (2026-12-26); §5 and §8 match them.
 - llama-server on the LAN machine is probed (CV65, CV66 are new).
-- C7a–C7d are built: every request to a server goes through the new client on `httpx`, the chat's reply is read by `TurnStreamConsumer`, and a turn keeps its server. C7a passed the owner's check on screen.
-- **Next:** C7e. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C7a–C7e are built, so C7 is complete: every request to a server goes through the new client on `httpx`, the chat's reply is read by `TurnStreamConsumer`, a turn keeps its server, and a busy one is asked again. C7a passed the owner's check on screen.
+- **Next:** C13a. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV68, CD53, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV69, CD54, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2547,7 +2559,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C7a | Built | `40552f9` | `client.py`, `transport.py` on `httpx`; requests byte-identical; a local server is no longer asked through a proxy (Q8) |
 | 2026-12-26 | C7b | Built | `dd04a99` | Every request to a server goes through the client; `requests` is gone from `core/inference/` and the worker (CV30) |
 | 2026-12-26 | C7c | Built | `e827315` | The loop that reads a reply is its own module, without Qt; behaviour unchanged (CV26, CD22) |
-| 2026-12-26 | C7d | Built | — | A turn, a helper job and a research run keep the server they began with (CV54); CV67 added, CD52 agreed by the owner |
+| 2026-12-26 | C7d | Built | `8c7a234` | A turn, a helper job and a research run keep the server they began with (CV54); CV67 added, CD52 agreed by the owner |
+| 2026-12-26 | C7e | Built | — | Retries before the first token, token counts, kept connections (CD9, CD10, CD43, CD51, CV56); CV68 found and fixed, CD53 agreed by the owner |
 
 ---
 

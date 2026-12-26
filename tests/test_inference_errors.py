@@ -11,6 +11,7 @@ import workers.llm_worker as llm_worker
 from core.inference.connections import InferenceConnection
 from core.inference.errors import from_end, from_exception, from_stream
 from core.inference.sse import StreamError
+from core.inference.stream_reader import StreamReader
 from core.llm_execution_contract import PrimaryEngineTask
 from core.notification_types import NotificationSeverity
 from tests.external_engine_bench import ExternalBench, worker_log
@@ -19,6 +20,12 @@ from ui.views.conversations_view import MessageWrapper, TurnErrorLabel
 
 HALF = "Tomatoes like"
 SECRET = "sk-made-up"
+
+
+@pytest.fixture(autouse=True)
+def _no_waits(monkeypatch) -> None:
+    """A busy server is asked three times (C7e); only the last answer counts here."""
+    monkeypatch.setattr(StreamReader, "_pause", lambda *_args: True)
 
 
 @pytest.fixture(scope="module")

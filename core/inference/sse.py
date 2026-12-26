@@ -33,7 +33,9 @@ class Finish:
 @dataclass(frozen=True)
 class Usage:
     prompt_tokens: int | None
-    completion_tokens: int | None
+    completion_tokens: int | None  # reasoning included
+    cached_tokens: int | None = None  # of the prompt, already known to the server
+    reasoning_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -101,7 +103,10 @@ def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
             finished = finished or isinstance(event, Finish)
             yield event
         if isinstance(packet.get("usage"), dict):
-            yield Usage(_count(packet["usage"], "prompt_tokens"), _count(packet["usage"], "completion_tokens"))
+            usage = packet["usage"]
+            yield Usage(_count(usage, "prompt_tokens"), _count(usage, "completion_tokens"),
+                        _count(usage.get("prompt_tokens_details"), "cached_tokens"),
+                        _count(usage.get("completion_tokens_details"), "reasoning_tokens"))
 
 
 def _choice(choices: Any) -> Iterator[StreamEvent]:
@@ -126,8 +131,8 @@ def _text(delta: dict[str, Any], field: str) -> str:
     return value if isinstance(value, str) else ""
 
 
-def _count(usage: dict[str, Any], field: str) -> int | None:
-    return usage[field] if isinstance(usage.get(field), int) else None
+def _count(usage: Any, field: str) -> int | None:
+    return usage[field] if isinstance(usage, dict) and isinstance(usage.get(field), int) else None
 
 
 def error_of(error: Any) -> StreamError:

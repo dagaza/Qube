@@ -65,8 +65,9 @@ from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, wit
 from core.inference.errors import RequestFailed, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import normalize_roles
-from core.inference.sse import Content, Finish, Reasoning, StreamError
+from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnStreamConsumer
+from core.inference.stream_reader import Retrying
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -864,7 +865,7 @@ class LLMWorker(QThread):
         def _send() -> None:
             logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
             try:
-                inference_client.complete(connection, body, timeouts=(5, 25))
+                inference_client.complete(connection, body, timeouts=(5, 25), retry=False)
             except RequestFailed as e:
                 logger.debug("[LLM] KV hint failed (safe to ignore): %s", e.failure.for_log(connection))
 
@@ -2917,11 +2918,19 @@ class LLMWorker(QThread):
             payload["messages"] = _helper_messages(connection, messages)
             payload.update(request_fields(connection))
             reader = inference_client.stream_chat(connection, payload, timeouts=(30, read_timeout_s))
+            finished = False
             for event in separate(reader.events(job_cancel.is_set)):
+                if isinstance(event, Usage):
+                    progress["usage"] = event
+                if finished:
+                    if isinstance(event, Usage):
+                        break
+                    continue
                 if isinstance(event, StreamError):
                     raise RequestFailed(from_stream(event, connection))
                 if isinstance(event, Finish) and event.reason in ("stop", "length"):
-                    break
+                    finished = True  # the server's token counts may follow
+                    continue
                 if isinstance(event, WasReasoning):
                     text = progress["text"] = ""
                     continue
@@ -6114,6 +6123,14 @@ class LLMWorker(QThread):
             self._turn_reasoning_info = info
             self.reasoning_finished.emit(session, dict(info))
 
+        def retrying(event: Retrying | None) -> None:
+            if event is None:
+                self.status_update.emit("Synthesizing...")
+                return
+            label = _server_of(self).connection.label
+            what = f"Can't reach {label}." if event.failure.status is None else f"{label} is busy."
+            self.status_update.emit(f"{what} Trying again in {event.seconds:.0f} s...")
+
         def speech_dropped() -> None:
             self._reset_tts_dedupe_state()
             self.tts_turn_superseded.emit(session)
@@ -6126,6 +6143,7 @@ class LLMWorker(QThread):
             speech_dropped=speech_dropped,
             reasoning=reasoning,
             reasoning_ended=reasoning_ended,
+            retrying=retrying,
         )
 
     def _max_tokens_completion(self, *, native: bool) -> int:

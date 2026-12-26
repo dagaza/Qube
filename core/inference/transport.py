@@ -17,6 +17,8 @@ from core.inference.connections import InferenceConnection
 for _name in ("httpx", "httpcore"):
     logging.getLogger(_name).setLevel(logging.WARNING)
 
+_KEPT_S = 3.0  # without use; vLLM and llama-server close after 5 s, and a request must not meet that (CV56)
+
 
 @dataclass
 class _Shared:
@@ -55,6 +57,11 @@ class Transport:
             shared.client.close()
 
 
+def keeps_open(connection: InferenceConnection) -> bool:
+    """A server elsewhere costs a handshake for each connection. On this computer nothing is gained (CD9)."""
+    return not connection.on_this_computer
+
+
 def _new_client(connection: InferenceConnection) -> httpx.Client:
     local = connection.on_this_computer
     plain = connection.base_url.lower().startswith("http://")
@@ -63,6 +70,7 @@ def _new_client(connection: InferenceConnection) -> httpx.Client:
         trust_env=not local,
         # Loading the certificates takes 60 ms, for nothing here. An empty context trusts no one.
         verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT) if local and plain else True,
-        headers={"User-Agent": f"Qube/{__version__}", "Connection": "close"},
+        headers={"User-Agent": f"Qube/{__version__}"} | ({} if keeps_open(connection) else {"Connection": "close"}),
+        limits=httpx.Limits(keepalive_expiry=_KEPT_S),
         follow_redirects=False,  # a question must not go on to another address (CV57)
     )

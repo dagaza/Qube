@@ -73,7 +73,9 @@ def test_what_each_request_carries(bench, server) -> None:
     server.reply = stream(text("x"), finish())
     _helper(bench)
     chat, extraction, synthesis = (r.body for r in server.requests)
-    assert set(chat) == CHAT_KEYS and set(extraction) == set(synthesis) == HELPER_KEYS
+    counts = {"stream_options"}  # the only addition since: the token counts of a stream (CD51)
+    assert set(chat) == CHAT_KEYS | counts and set(extraction) == HELPER_KEYS and set(synthesis) == HELPER_KEYS | counts
+    assert chat["stream_options"] == synthesis["stream_options"] == {"include_usage": True}
     assert (chat["stream"], extraction["stream"], synthesis["stream"]) == (True, False, True)
     assert [m["role"] for m in chat["messages"]] == ["system", "user"] and chat["messages"][-1]["content"] == QUESTION
     assert all(r.headers["Connection"] == "close" and "Authorization" not in r.headers for r in server.requests)
@@ -255,7 +257,7 @@ def test_the_question_after_a_failed_turn(bench, server) -> None:
     server.strict_alternation = True
     first = bench.ask()
     assert first.saved_reply == HELLO, "the first turn is fine"
-    server.replies.append(error(503))
+    server.replies.append(error(500))
     bench.ask("How often should I water them?", first.session)
     assert len(server.requests) == 2
     assert bench.ask("And in winter?", first.session).saved_reply == HELLO

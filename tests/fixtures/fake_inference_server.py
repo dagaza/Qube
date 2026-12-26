@@ -157,6 +157,12 @@ class _Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     fake: FakeInferenceServer
 
+    def setup(self) -> None:
+        self.timeout = self.fake.idle_s
+        with self.fake._lock:
+            self.fake.connections += 1
+        super().setup()
+
     def log_message(self, *_args: Any) -> None:
         pass
 
@@ -202,11 +208,11 @@ class _Handler(BaseHTTPRequestHandler):
         return False
 
     def _run(self, reply: Reply, body: dict[str, Any]) -> None:
-        self.close_connection = True
+        self.close_connection = self.fake.idle_s is None
         try:
             reply(self, body)
         except OSError:
-            pass  # the client left
+            self.close_connection = True  # the client left
 
     def pause(self, seconds: float) -> None:
         if seconds > 0:
@@ -218,7 +224,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "text/html" if html else "application/json")
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Connection", "close")  # told, or a client reuses a dying connection
+        self._say_when_closing()
         for name, value in (headers or {}).items():
             self.send_header(name, value)
         self.end_headers()
@@ -228,9 +234,13 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Transfer-Encoding", "chunked")
-        self.send_header("Connection", "close")
+        self._say_when_closing()
         self.end_headers()
         self.wfile.flush()
+
+    def _say_when_closing(self) -> None:
+        if self.fake.idle_s is None:
+            self.send_header("Connection", "close")  # told, or a client reuses a dying connection
 
     def send_chunk(self, data: bytes) -> None:
         self.wfile.write(b"%x\r\n%s\r\n" % (len(data), data))
@@ -268,6 +278,8 @@ class FakeInferenceServer:
         self.context_tokens: int | None = None  # refuse a prompt (4 characters a token) plus max_tokens above it
         self.rejected_params: tuple[str, ...] = ()
         self.hint_delay = 0.0
+        self.idle_s: float | None = None  # keep a connection open, and close it after so long without a request
+        self.connections = 0
         self._requests: list[Request] = []
 
     def __enter__(self) -> FakeInferenceServer:
