@@ -11,7 +11,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from core.inference.connections import InferenceConnection
+from core.inference.connections import InferenceConnection, model_name
 from core.inference.errors import Failure, RequestFailed, from_end, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, StreamEvent, Usage
@@ -108,7 +108,7 @@ class TurnStreamConsumer:
             if isinstance(event, AnsweredBy):
                 if connection.model and event.model != connection.model:  # LM Studio, for a name it doesn't know (CV41)
                     logger.warning(
-                        "[LLM] %s answers with the model %s, not the chosen %s", connection.label, event.model, connection.model
+                        "[LLM] %s answers with the model %s, not the chosen %s", connection.label, model_name(event.model), model_name(connection.model)
                     )
             elif isinstance(event, Finish):
                 result.finish = event.reason

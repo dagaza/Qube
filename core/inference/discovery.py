@@ -1,4 +1,4 @@
-"""What a server says about its models (external inference plan, C2a). These calls use the network: never on the UI thread."""
+"""What a server is, and what it says about its models (external inference plan, C2a, C10a). These calls use the network: never on the UI thread."""
 from __future__ import annotations
 
 import re
@@ -10,9 +10,11 @@ from core.inference.capabilities import defaults_for
 from core.inference.client import Timeouts, inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.errors import ModelNotChosen, RequestFailed
+from core.inference.locality import Locality, classify, host_of
 
 _TIMEOUTS = (1.0, 3.0)  # connect, read
 _WINDOW_TIMEOUTS = (0.2, 0.3)  # a turn waits for this one
+_WINDOW_TIMEOUTS_ELSEWHERE = (1.0, 1.0)  # likewise, on a network
 NOT_LOADED = 0
 _DETAILS_BUDGET_S = 2.0  # for asking Ollama about its models one by one
 _NOT_CHAT = re.compile(r"embed|rerank|minilm|\bbge\b|\be5\b|\bgte\b", re.IGNORECASE)  # only when the server doesn't tell
@@ -29,7 +31,8 @@ class Loaded:
     """What a server says about the model it runs."""
 
     window: int | None = None  # in tokens; ``NOT_LOADED`` when Ollama says that it hasn't loaded the model
-    model: str = ""  # LM Studio's, when exactly one chat model is loaded (CD41)
+    model: str = ""  # when exactly one chat model is loaded (CD41); not Ollama's
+    server_type: str = ""  # what the answer shows the server to be; "auto": not what it was taken for
 
 
 def list_models(connection: InferenceConnection) -> list[ListedModel]:
@@ -44,6 +47,55 @@ def list_models(connection: InferenceConnection) -> list[ListedModel]:
     return [ListedModel(i, is_chat.get(i, not _NOT_CHAT.search(i))) for i in ids]
 
 
+def with_type(connection: InferenceConnection, store: ConnectionStore) -> InferenceConnection:
+    """The connection with its server's type (CD23). When the user left it open, the server is asked once, and the answer
+    kept. The type stays open while the server can't be asked: the request itself will say why."""
+    known = store.typed(connection)
+    if known.server_type != "auto":
+        return known
+    try:
+        return store.learn_type(connection, _identify(connection))
+    except RequestFailed:
+        return connection
+
+
+def _identify(connection: InferenceConnection) -> str:
+    """The server's type, from its list of models. Pages that only one kind of server has are looked for on this computer
+    and on private networks alone: a company's gateway would log them as attempts to break in."""
+    try:
+        told = _type_in(_rows(_ask(connection, f"{connection.base_url}/models")))
+    except RequestFailed as e:
+        if e.failure.status not in (404, 405, 501):
+            raise
+        told = ""  # not every gateway has a list
+    if told:
+        return told
+    if _nearby(connection):
+        for path, field, server_type in (("/api/version", "version", "ollama"), ("/props", "default_generation_settings", "llamacpp"),
+                                         ("/api/v0/models", "data", "lmstudio")):
+            try:
+                if field in _ask(connection, connection.server_url + path):
+                    return server_type
+            except RequestFailed as e:
+                if e.failure.kind in ("Timeout", "Unreachable"):
+                    raise
+    return "openai"
+
+
+def _type_in(rows: list[dict[str, Any]]) -> str:
+    """What the list itself shows (CV39, CV58, CV59)."""
+    for row in rows:
+        if row.get("owned_by") == "llamacpp":
+            return "llamacpp"
+        if row.get("owned_by") in ("vllm", "sglang") or _tokens(row.get("max_model_len")):
+            return "vllm"
+    return ""
+
+
+def _nearby(connection: InferenceConnection) -> bool:
+    return classify(host_of(connection.base_url)) in (Locality.THIS_COMPUTER, Locality.PRIVATE)
+
+
 def with_model(connection: InferenceConnection, store: ConnectionStore) -> InferenceConnection:
     """The connection, ready for a request.
 
@@ -52,7 +104,12 @@ def with_model(connection: InferenceConnection, store: ConnectionStore) -> Infer
     """
     if not _needs_choice(connection):
         return connection
-    models = list_models(connection)
+    try:
+        models = list_models(connection)
+    except RequestFailed as e:
+        if e.failure.status not in (404, 405, 501):
+            raise
+        models = []  # no list
     choice = only_choice(connection, models)
     if not choice:
         raise ModelNotChosen(connection, sum(m.is_chat for m in models))
@@ -71,10 +128,10 @@ def _needs_choice(connection: InferenceConnection) -> bool:
 
 
 def what_is_loaded(connection: InferenceConnection) -> Loaded:
-    """The context window that the server runs the connection's model with (CD35), and LM Studio's loaded model.
+    """The context window that the server runs the connection's model with (CD35), and the name of a loaded model.
 
-    Both are empty when a server doesn't tell: no answer came in half a second, LM Studio hasn't loaded the model, or it
-    is another type of server.
+    Both are empty when a server doesn't tell: no answer came in time, LM Studio hasn't loaded the model, or it is a type
+    of server that has nothing to tell.
     """
     try:
         if connection.server_type == "ollama":
@@ -89,9 +146,44 @@ def what_is_loaded(connection: InferenceConnection) -> Loaded:
             # Without a name, or with one it doesn't know, it answers with a loaded model (CV41).
             window = _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
             return Loaded(window, _only_loaded(rows))
-    except RequestFailed:
-        pass
+        if connection.server_type in ("vllm", "llamacpp"):
+            return _in_the_list(connection)
+    except RequestFailed as e:
+        if e.failure.status == 404:  # another server has taken this address
+            return Loaded(server_type="auto")
     return Loaded()
+
+
+def _in_the_list(connection: InferenceConnection) -> Loaded:
+    """vLLM, SGLang and llama-server tell the running window beside the model's name (CV58, CV59)."""
+    timeouts = _WINDOW_TIMEOUTS if connection.on_this_computer else _WINDOW_TIMEOUTS_ELSEWHERE
+    rows = _rows(_ask(connection, f"{connection.base_url}/models", timeouts=timeouts))
+    server_type = _type_in(rows)
+    windows = {str(row.get("id")): window for row in rows if (window := _listed_window(row))}
+    # An adapter's row has no window, and llama-server answers for any name: then the only one there is counts.
+    window = windows.get(connection.model) or (next(iter(windows.values())) if len(set(windows.values())) == 1 else None)
+    if not windows and server_type == "llamacpp" and _nearby(connection):  # an older build
+        try:
+            settings = _ask(connection, f"{connection.server_url}/props", timeouts=timeouts).get("default_generation_settings")
+            window = _tokens(settings.get("n_ctx")) if isinstance(settings, dict) else None
+        except RequestFailed:
+            pass
+    return Loaded(window, str(rows[0].get("id") or "") if len(rows) == 1 else "", server_type)
+
+
+def _listed_window(row: dict[str, Any]) -> int | None:
+    """The running window. ``n_ctx_train`` is only what the model could have."""
+    meta = row.get("meta")
+    return _tokens(row.get("max_model_len")) or (_tokens(meta.get("n_ctx")) if isinstance(meta, dict) else None)
+
+
+def _tokens(value: Any) -> int | None:
+    return value if type(value) is int and value > 0 else None
+
+
+def _rows(data: dict[str, Any]) -> list[dict[str, Any]]:
+    found = data.get("data")
+    return [row for row in found if isinstance(row, dict)] if isinstance(found, list) else []
 
 
 def load_model(connection: InferenceConnection, *, timeouts: Timeouts) -> None:

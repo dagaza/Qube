@@ -83,6 +83,15 @@ BUILTINS = {
 }
 
 
+_ON_A_DISK = re.compile(r"[/~\\]|\.{1,2}[/\\]|[A-Za-z]:[/\\]")
+
+
+def model_name(model: str) -> str:
+    """A model's name for the user, the log and Qube's own decisions; the server gets it whole. Some servers name a model
+    by its file's path, which is long and can hold a user's name (CV66)."""
+    return re.split(r"[/\\]", model.rstrip("/\\"))[-1] if _ON_A_DISK.match(model) else model
+
+
 class AddressRefused(ValueError):
     """Qube can't use this address. The text is for the user, and doesn't repeat the address."""
 
@@ -283,6 +292,28 @@ class ConnectionStore:
                 self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "models": models})
 
     # ------------------------------------------------
+
+    def typed(self, connection: InferenceConnection) -> InferenceConnection:
+        """The same connection; when the user left its type open, with the type the server showed, if it has."""
+        if connection.server_type != "auto":
+            return connection
+        now = self.find(connection.id)
+        same = now is not None and now.base_url == connection.base_url
+        learned = app_settings.get_inference_connections().get(connection.id, {}).get("learned") if same else None
+        found = learned.get("server_type") if isinstance(learned, dict) else None
+        return replace(connection, server_type=found) if isinstance(found, str) and found else connection
+
+    def learn_type(self, connection: InferenceConnection, server_type: str) -> InferenceConnection:
+        """Keep the type a server showed; "auto" forgets it. Gives the connection with it, or the same one when there is
+        nothing to change: the user chose the type, or changed the connection since."""
+        with _writing:
+            now = self.find(connection.id)
+            if now is None or now.server_type != "auto" or now.base_url != connection.base_url or connection.server_type == server_type:
+                return connection
+            learned = app_settings.get_inference_connections()[connection.id].get("learned")
+            kept = {k: v for k, v in (learned if isinstance(learned, dict) else {}).items() if k != "server_type"}
+            self._change(connection.id, "learned", kept if server_type == "auto" else {**kept, "server_type": server_type})
+        return replace(connection, server_type=server_type)
 
     def _save(self, connection_id: str, entry: dict[str, Any], values: dict[str, Any]) -> InferenceConnection:
         unknown = set(values) - set(_DEFAULTS)

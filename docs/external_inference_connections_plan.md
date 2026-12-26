@@ -282,7 +282,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV67 | **A Deep Research run begun on the built-in engine finishes on the external server when the user switches the engine meanwhile.** The run asks for the engine again before it writes the findings; a chat turn is stopped at a switch, a research run isn't | Reproduced with a fake server: the findings' request, with all sources in it, went to the external server | The user began something on their own computer, and it leaves it. CV54 is about servers only, so C7d doesn't cover it | CD52, C13b |
 | CV68 | **A server that says it has finished but doesn't close held the turn for 180 s, and the whole reply then counted as broken off.** The turn waited for `[DONE]` or the end of the connection | Reproduced with a fake server on `8c7a234` | Rare: a proxy or a small server that leaves the connection open | Fixed in C7e |
 | CV69 | **Stop is lost when it comes before the turn's thread has started.** `run()` cleared `_cancel_requested` as its first step, so an earlier Stop is forgotten and the whole reply is written | Reproduced by starting the thread late, on `c403628` and before; seen once in a busy test run | Both engines; needs a very busy computer, or a very quick Stop | Fixed for both engines in a commit of its own (agreed 2026-12-26): `generate_response` clears it, before the thread starts and only when no turn is running |
-| CV70 | **Qube's speed (tokens per second) counts words, not tokens.** It does so on the built-in engine and on external servers. Against the servers' own counts, in the recorded streams: 11 words for 15 tokens, 17 for 21, 68 for 109 | C14, C7c's captures | The speed shown is about 20% to 40% too low. §5.7 wants the server's count when there is one; then external replies would look faster than built-in ones for no reason but the counting | Owner's decision, proposed: leave the display as it is for now, and later count real tokens on both sides at once |
+| CV70 | **Qube's speed (tokens per second) counts words, not tokens.** It does so on the built-in engine and on external servers. Against the servers' own counts, in the recorded streams: 11 words for 15 tokens, 17 for 21, 68 for 109 | C14, C7c's captures | The speed shown is about 20% to 40% too low. §5.7 wants the server's count when there is one; then external replies would look faster than built-in ones for no reason but the counting | Agreed (2026-12-26): the display stays as it is for now; later both sides count real tokens at once |
 
 ---
 
@@ -347,6 +347,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD51 | *(agreed 2026-12-26)* **Qube asks every server for its token counts, LM Studio and Ollama too** (`stream_options.include_usage`). Their requests gain this one field, which §5.4 says and §8 doesn't. *Why:* it is the only way to notice that Ollama cut a prompt (CV37, Q13) |
 | CD52 | *(agreed 2026-12-26)* **A Deep Research run never goes from the built-in engine to an external server.** After such a switch it ends with its sources and without findings, and says why. The other direction stays as it is: nothing leaves the computer. *Why:* CV67 |
 | CD53 | *(agreed 2026-12-26)* **A server elsewhere that doesn't answer the connection within 20 s isn't tried again** (narrows CD10 and §5.8's `Timeout` row). Three tries would keep the user waiting for 63 s. A connection that is refused or breaks at once is tried again |
+| CD54 | *(agreed 2026-12-26)* **A turn waits at most 2 s for the window of a server elsewhere:** 1 s to connect, 1 s for the answer. On this computer it stays 0.5 s. *Why:* a secure connection over the internet takes several round trips; half a second would often miss the window, and the chat would then be cut to the wrong size. The connection is used again for the reply, so most of the time isn't lost |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1532,6 +1533,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | `ConnectionStore.all/find/add/update/remove`, `.capabilities(conn, model)`, `.learn(conn, model, **facts)` | C8a, C10a | C10–C12 |
 | `secrets.resolve(id, env_var="") -> str`, `.store(id, key) -> keychain \| file`, `.forget(id)`, `.where(id)`, `.redact(text)`; `KeyProblem` | C9 | C8b, C12b, C12d |
 | `telemetry.turn_record(...) -> dict`, `.remember(conn, record)`, `.summary(conn) -> dict`, `.log_helper(...)`; `RoutingDebugBuffer.merge_inference_into_latest(record, *, turn_id)` | C14 | C10c, C10d (their fields), C12a, C12d |
+| `discovery.with_type(conn, store) -> conn`; `ConnectionStore.typed(conn)`, `.learn_type(conn, type)`; `Loaded(window, model, server_type)`; `connections.model_name(model)` | C10a | C10b–C12 |
 | `ModelCapabilities` as in §5.3, plus `system_ok` (CD47) | C10a | C10–C12 |
 | `RequestBuilder.build(conn, caps, messages, params, *, task)` | C10b | C10c, C10d, C11 |
 | `turn_notice` kinds `message_shortened`, `prompt_cut` | C10e, C10d | C12c |
@@ -1783,6 +1785,16 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** a window that changes when the server is restarted with other settings: it is read each turn, as today, and only what can't be read is saved. TGI gets no code of its own (CV61).
 - **Tests:** the lists recorded from the LAN servers, old and new llama-server, a gateway, garbage; nothing vendor-specific is asked of an internet host.
 - **Acceptance:** with 16,384 reported by each of the two LAN servers and a Context limit of 32,000, history and sources are fitted to 16,384.
+- **As built (2026-12-26), before the check on a real vLLM** (its port wasn't reachable; Q6, Q11 and Q12 stay open for it):
+  - **The type** of a connection left on `auto` is found before its first request, from the list of models: `owned_by: "llamacpp"`; `owned_by` `vllm` or `sglang`, or a `max_model_len`. Only when the list says nothing, and only on this computer or a private network, `/api/version`, `/props` and `/api/v0/models` are tried. Anything else is `openai`, a server without a list (404) too.
+  - It is kept in `learned.server_type`; the user's own choice stays `auto`. A server that can't be asked is asked again. Another server at the same address is noticed by the next turn's answer. `openai` is the exception: nothing is asked of it again, so it stays until the address changes.
+  - **The window** is read each turn from the list, in the same request as the loaded model's name; from an older llama-server's `/props`. An adapter's row has none: then the only window in the list counts.
+  - **What bounds the prompt** is the smallest of the Context limit, the reported window and the connection's own `context_tokens`. §5.9 would let the server's window raise the limit; that waits for C12's control, so that nothing grows unasked.
+  - **How long a turn waits for it:** 0.5 s on this computer, as before, and up to 2 s elsewhere (CD54). Stop works meanwhile.
+  - `vllm` and `openai` servers get a model's name with every request. The only one there is is chosen and saved, as for Ollama; with more, the chat asks the user to choose.
+  - **A model named by its file's path** (CV66) is shown, logged and used for the layout by its file's name; the request keeps the whole. Two that would look the same are shown whole.
+  - `ModelCapabilities` stays the plain facts of `ConnectionStore.learn`: C10b to C11a add theirs when they need them.
+  - Tests: `tests/test_inference_server_types.py`; 34 breakages were each caught. Suite: 25,898 JUnit tests, the 2 known failures. 0 of 128 goldens changed. For LM Studio and Ollama the raw requests and all signals of C7c's 56 streams are identical.
 
 **Brief (2026-12-26): C10b — sampling, and a reply that fits.** Size M.
 - **Change and why:** CV9, CV12, CV21, CV37 (the clamp), CV51; CD20, CD21, CD46.
@@ -2573,11 +2585,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C9 is built: keys go into the system's keychain, else into a file of their own. Windows, macOS and packaged builds are still to be checked.
 - C8b is built: Qube signs in with a key, as a bearer token or in a header with a name of its own.
 - C14 is built: each external turn's numbers are in its routing record.
-- **Next:** C10a. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C10a is built, but for the check on a real vLLM.
+- **Next:** that check, then C10b. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV71, CD54, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV71, CD55, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2626,7 +2639,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C8a | Built | `259f731` | The user's own connections in the settings (CD7, CD23, CD50) |
 | 2026-12-26 | C9 | Built | `5e23af3` | Keys in the system's keychain, else in a file (CD4, CD6, CD16) |
 | 2026-12-26 | C8b | Built | `cc41021` | Signing in: bearer or a named header (CV4) |
-| 2026-12-26 | C14 | Built | — | Numbers for each external turn and helper job (§5.15); CV70 is new |
+| 2026-12-26 | C14 | Built | `293ee8b` | Numbers for each external turn and helper job (§5.15); CV70 is new |
+| 2026-12-26 | C10a | Built | — | Server types and their windows (CV58, CV59, CV66); CD54 is new; vLLM still to be tried |
 
 ---
 

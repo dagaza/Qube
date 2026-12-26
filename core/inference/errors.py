@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.inference.connections import InferenceConnection
+from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import Problem
 from core.inference.secrets import redact
 from core.inference.sse import StreamError, error_of
@@ -57,7 +57,7 @@ class ModelNotChosen(RequestFailed):
     """The server needs a model's name, and Qube can't tell which one the user wants. Nothing was sent."""
 
     def __init__(self, connection: InferenceConnection, choices: int) -> None:
-        if choices:
+        if choices or connection.server_type != "ollama":  # not every gateway lists its models
             text = f"Choose a model for {connection.label} in {_PICK}, then ask again."
         else:
             text = f"{connection.label} has no chat model yet. Download one in {connection.label}, then ask again."
@@ -106,7 +106,7 @@ def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, fini
     if finish == "content_filter":
         return Failure("ContentFiltered", f"{connection.label}'s content filter stopped this reply.")
     if not text.strip():
-        model = connection.model or "The model"
+        model = model_name(connection.model) or "The model"
         if reasoned and finish == "length":
             return Failure("EmptyAnswer", f"{model} spent the whole reply on thinking and gave no answer. Try again, or raise "
                                           f"Max reply tokens in {_PICK}.")
@@ -161,7 +161,7 @@ def _known(error: StreamError, status: int | None, connection: InferenceConnecti
         return Failure("ContextOverflow", "This is longer than the model's context window. Give the model a larger one in "
                                           f"{label}, lower Context limit in {_PICK}, or start a new chat.", status, detail)
     if _NO_MODEL.search(said):
-        what = f"no model named “{connection.model}”. Pick another" if connection.model else "no model loaded. Load one there, or pick one"
+        what = f"no model named “{model_name(connection.model)}”. Pick another" if connection.model else "no model loaded. Load one there, or pick one"
         return Failure("ModelMissing", f"{label} has {what} in {_PICK}.", status, detail)
     return None
 

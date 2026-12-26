@@ -18,6 +18,8 @@ _BY_TYPE = {
     "llamacpp": _LLAMA_CPP,
     "lmstudio": _LLAMA_CPP,
     "ollama": ServerCapabilities(model_required=True),
+    "vllm": ServerCapabilities(model_required=True),  # also SGLang; new versions answer without one, gateways before them don't
+    "openai": ServerCapabilities(model_required=True),
 }
 
 

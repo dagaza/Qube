@@ -62,8 +62,8 @@ from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mo
 from core.inference import telemetry
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.client import inference_client
-from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model
+from core.inference.connections import ConnectionStore, InferenceConnection, model_name
+from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
 from core.inference.errors import RequestFailed, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import normalize_roles
@@ -595,15 +595,17 @@ def _log_helper(worker: Any, connection: InferenceConnection, task: PrimaryEngin
 
 
 def _configured_window(worker: Any) -> int | None:
-    """The Context limit setting, or the external server's window when that is smaller (CD35)."""
+    """The Context limit setting, or the external server's window when that is smaller (CD35): what the server reports
+    for its model, or what the user says it is."""
     try:
         value = int(getattr(worker, "context_window", 0) or 0)
     except (TypeError, ValueError):
         return None
     server = _server_of(worker)
     reported = server.window
-    if value > 0 and reported and worker.engine_mode != "internal" and reported[0] == server.connection:
-        value = min(value, reported[1])
+    if value > 0 and worker.engine_mode != "internal" and server.connection is not None:
+        told = reported[1] if reported and reported[0] == server.connection else None
+        value = min(w for w in (value, told, server.connection.context_tokens) if w)
     return value if value > 0 else None
 
 
@@ -648,7 +650,7 @@ def _helper_messages(connection: InferenceConnection, messages: list[dict[str, s
     The server is asked anew which model it has loaded: a job can come before the first chat turn, and what a turn
     was told stays as it is, since one may be running.
     """
-    name = connection.model or what_is_loaded(connection).model
+    name = model_name(connection.model or what_is_loaded(connection).model)
     if resolve_prompt_layout(model_id=name, model_display_name=name).layout == "flatten_user":
         messages = [{**m, "role": "user"} for m in messages]
     return normalize_roles(messages)
@@ -702,7 +704,7 @@ class LLMWorker(QThread):
         self._cancel_requested = False
         self.prompt = ""
         self.session_id = None
-        self.connection: InferenceConnection = ConnectionStore().active()  # used by the external engine
+        self.connection: InferenceConnection = ConnectionStore().typed(ConnectionStore().active())  # used by the external engine
 
         self.embedder = embedder
         self.store = store
@@ -800,7 +802,7 @@ class LLMWorker(QThread):
         except RequestFailed as e:
             server.no_key = e
             raise
-        ready = with_model(server.connection, ConnectionStore())
+        ready = with_model(with_type(server.connection, ConnectionStore()), ConnectionStore())
         if self.connection is server.connection:  # the user may have picked another meanwhile
             self.connection = ready
         server.connection = ready
@@ -850,12 +852,12 @@ class LLMWorker(QThread):
             return False
 
     def _external_model_name(self) -> str:
-        """The model that answers on the external server: the chosen one, else the one the server has loaded, if it told
+        """The name of the model that answers on the external server: the chosen one, else the one the server has loaded, if it told
         (CD41). Only for Qube's own decisions; a request never names a model that the user didn't choose."""
         server = _server_of(self)
         if server.connection.model or not server.model or server.model[0] != server.connection:
-            return server.connection.model
-        return server.model[1]
+            return model_name(server.connection.model)
+        return model_name(server.model[1])
 
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
         """
@@ -1416,11 +1418,18 @@ class LLMWorker(QThread):
             return  # the request itself will say so
         if connection is None:
             return
-        loaded = what_is_loaded(connection)
-        if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled):
+        loaded = _unless(cancelled, lambda: what_is_loaded(connection))
+        if loaded is not None and loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled):
             loaded = what_is_loaded(connection)
+        if loaded is None:
+            return
         window = loaded.window
         server = _server_of(self)
+        if loaded.server_type:
+            now = ConnectionStore().learn_type(connection, loaded.server_type)
+            if self.connection == connection:
+                self.connection = now
+            server.connection = connection = now
         server.model = (connection, loaded.model)
         server.window = (connection, window) if window else None
         if self.connection == connection:  # for the Settings page, which shows the server chosen now
@@ -6820,7 +6829,7 @@ class LLMWorker(QThread):
 
     def reload_connection(self) -> None:
         """Use the connection and the model the settings name now."""
-        self.connection = ConnectionStore().active()
+        self.connection = ConnectionStore().typed(ConnectionStore().active())
         logger.info("[LLM] External requests go to %s (%s)", self.connection.label, self.connection.server_type)  # no address in a log
         chosen = get_inference_active_connection_id()
         if chosen and chosen != self.connection.id:

@@ -8,13 +8,12 @@ from __future__ import annotations
 
 import logging
 import math
-import re
 import threading
 from collections import Counter, deque
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from core.inference.connections import InferenceConnection
+from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import host_of, known
 from core.inference.sse import Usage
 from core.inference.stream_consumer import TurnResult
@@ -24,7 +23,6 @@ logger = logging.getLogger("Qube.LLM")
 
 _LAST_TURNS = 100
 _FINISHES = ("stop", "length", "content_filter", "tool_calls", "function_call")
-_ON_A_DISK = re.compile(r"[/~\\]|\.{1,2}[/\\]|[A-Za-z]:[/\\]")
 
 _turns: dict[tuple[str, str], deque[dict[str, Any]]] = {}  # by connection and address: a new address is another server
 _lock = threading.Lock()
@@ -104,11 +102,6 @@ def log_helper(connection: InferenceConnection, *, task: str, model: str, status
         task, connection.id, model_name(model) or None, status, seconds, usage.prompt_tokens, usage.completion_tokens,
         usage.reasoning_tokens, usage.cached_tokens, empty_after_reasoning,
     )
-
-
-def model_name(model: str) -> str:
-    """Some servers name a model by its file's whole path, which can hold a user's name (CV66)."""
-    return re.split(r"[/\\]", model.rstrip("/\\"))[-1] if _ON_A_DISK.match(model) else model
 
 
 def _finish(reason: str | None) -> str | None:

@@ -10,8 +10,8 @@ from PyQt6.QtWidgets import QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxL
 
 from core.app_settings import get_engine_mode
 from core.inference.capabilities import defaults_for
-from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import ListedModel, list_models, only_choice
+from core.inference.connections import ConnectionStore, InferenceConnection, model_name
+from core.inference.discovery import ListedModel, list_models, only_choice, with_type
 from core.inference.errors import RequestFailed
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog
@@ -27,6 +27,17 @@ _TYPE_A_NAME = "__type_a_name__"
 _MAX_WIDTH = 420
 
 
+def _active() -> InferenceConnection:
+    store = ConnectionStore()
+    return store.typed(store.active())
+
+
+def _labels(models: list[str]) -> dict[str, str]:
+    """How each model is shown: by its name, or whole where two would look the same."""
+    names = [model_name(m) for m in models]
+    return {m: name if names.count(name) == 1 else m for m, name in zip(models, names)}
+
+
 class ExternalModelRow(QWidget):
     """The server is asked from a thread of its own, whenever the row comes into view and on Refresh."""
 
@@ -35,7 +46,7 @@ class ExternalModelRow(QWidget):
     def __init__(self, host, *, is_dark: bool) -> None:
         super().__init__()
         self._host = host
-        self._connection = ConnectionStore().active()
+        self._connection = _active()
         self._models: list[ListedModel] | None = None  # None: not known
         self._failed = False
         self._question = 0
@@ -72,7 +83,7 @@ class ExternalModelRow(QWidget):
 
     def sync(self) -> None:
         """Follow the settings: the engine, the server and its model may have changed."""
-        connection = ConnectionStore().active()
+        connection = _active()
         if connection.id != self._connection.id:
             self._forget()
         self._connection = connection
@@ -94,7 +105,7 @@ class ExternalModelRow(QWidget):
     def _ask(self, question: int, connection: InferenceConnection) -> None:
         models = None
         try:
-            models = list_models(connection)
+            models = list_models(with_type(connection, ConnectionStore()))
         except RequestFailed as e:
             logger.info("[Settings] %s doesn't list its models: %s", connection.label, e.failure.kind)
         try:
@@ -106,6 +117,7 @@ class ExternalModelRow(QWidget):
         if question != self._question or get_engine_mode() != "external":
             return  # another server, engine or a newer question since
         self._models, self._failed = models, models is None
+        self._connection = ConnectionStore().typed(self._connection)
         choice = only_choice(self._connection, models or [])
         if choice:
             self._save(choice)
@@ -121,7 +133,7 @@ class ExternalModelRow(QWidget):
         if saved and saved not in names:
             names.insert(0, saved)
         entries = [] if defaults_for(self._connection.server_type).model_required else [(LOADED_MODEL, "")]
-        return entries + [(name, name) for name in names] + [(TYPE_A_NAME, _TYPE_A_NAME)]
+        return entries + [(label, name) for name, label in _labels(names).items()] + [(TYPE_A_NAME, _TYPE_A_NAME)]
 
     def _on_picked(self, model: str) -> None:
         if model == _TYPE_A_NAME:
@@ -141,14 +153,14 @@ class ExternalModelRow(QWidget):
             self._update()
 
     def _save(self, model: str) -> None:
-        self._connection = ConnectionStore().set_model(self._connection.id, model)
+        self._connection = ConnectionStore().typed(ConnectionStore().set_model(self._connection.id, model))
         if self._host.llm_worker:
             self._host.llm_worker.reload_connection()
 
     def _update(self) -> None:
         external = get_engine_mode() == "external"
         required = defaults_for(self._connection.server_type).model_required
-        text = self._connection.model or (CHOOSE_MODEL if required else LOADED_MODEL)
+        text = model_name(self._connection.model) or (CHOOSE_MODEL if required else LOADED_MODEL)
         self.selector.setText(text)
         fit_settings_selector_width(self.selector, text)
         self.selector.setToolTip(
@@ -170,7 +182,7 @@ class ExternalModelRow(QWidget):
         if self._models is None:
             return ""
         if saved:
-            return "" if any(m.id == saved for m in self._models) else f"{server} doesn't list “{saved}”."
+            return "" if any(m.id == saved for m in self._models) else f"{server} doesn't list “{model_name(saved)}”."
         if not any(m.is_chat for m in self._models):
             return f"{server} has no chat model yet. Download one in {server}, then click Refresh."
         return f"{server} needs to know which model to use." if required else ""
