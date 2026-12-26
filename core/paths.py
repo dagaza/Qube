@@ -36,6 +36,11 @@ def user_data_root() -> Path:
     return root
 
 
+def home_data_root() -> Path:
+    """``~/.qube`` on every platform: on Windows, the settings and several support files are here, not in ``user_data_root()``."""
+    return Path.home() / ".qube"
+
+
 def models_root() -> Path:
     path = user_data_root() / "models"
     path.mkdir(parents=True, exist_ok=True)

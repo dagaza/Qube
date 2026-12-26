@@ -5,9 +5,23 @@ from __future__ import annotations
 from pathlib import Path
 
 from core.licensing.store import DEFAULT_LICENSE_CACHE_NAME
-from core.paths import default_db_path, user_data_root
+from core.paths import default_db_path, home_data_root, user_data_root
 
 BACKUP_TIER_ESSENTIAL = "essential"
+
+# Kept in ``home_data_root()``, everything else in ``user_data_root()``. Only on Windows are these two folders.
+HOME_DATA_ENTRIES: frozenset[str] = frozenset(
+    {
+        "settings.json",
+        "model_overrides.json",
+        "prompt_layout_overrides.json",
+        "user_profile.json",
+        "memory_negatives.json",
+        "notification_history.json",
+        "system_data",
+        "companion",
+    }
+)
 
 # Top-level directories under ~/.qube that must never be backed up automatically.
 EXCLUDED_TOP_LEVEL_DIRS: frozenset[str] = frozenset(
@@ -53,6 +67,14 @@ def resolve_user_data_root(root: Path | None = None) -> Path:
     return Path(root) if root is not None else user_data_root()
 
 
+def live_path(arcname: str, root: Path | None = None) -> Path:
+    """Where Qube keeps the file or folder that a backup calls ``arcname``. Another ``root`` than Qube's own is one folder."""
+    base = resolve_user_data_root(root)
+    if arcname.replace("\\", "/").split("/")[0] in HOME_DATA_ENTRIES and base == user_data_root():
+        base = home_data_root()
+    return base / arcname
+
+
 def resolve_db_path(*, root: Path | None = None, db_path: Path | None = None) -> Path:
     if db_path is not None:
         return Path(db_path)
@@ -89,12 +111,12 @@ def iter_backup_entries(
         entries.append((db_path, "qube_data.db"))
 
     for rel in ESSENTIAL_ROOT_FILES:
-        source = base / rel
+        source = live_path(rel, base)
         if source.is_file():
             entries.append((source, rel.replace("\\", "/")))
 
     for rel in ESSENTIAL_DIRECTORIES:
-        source = base / rel
+        source = live_path(rel, base)
         if source.is_dir():
             rel_posix = rel.replace("\\", "/").rstrip("/")
             for path in sorted(source.rglob("*")):

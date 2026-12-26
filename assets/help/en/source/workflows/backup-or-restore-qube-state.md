@@ -40,8 +40,10 @@ Default folders (under your user data root):
 
 | Platform | User data root |
 |----------|----------------|
-| **Windows** | `%LOCALAPPDATA%\Qube\` |
+| **Windows** | `%LOCALAPPDATA%\Qube\`; the settings and some smaller files are in `%USERPROFILE%\.qube\` |
 | **macOS / Linux** | `~/.qube/` |
+
+A backup holds the files from both Windows folders.
 
 ### Create a manual backup
 

@@ -28,6 +28,8 @@ Manual backups and **pre-restore safety snapshots** are written under **`backups
 | **Windows** | `%LOCALAPPDATA%\Qube\` |
 | **macOS / Linux** | `~/.qube/` |
 
+On Windows, Qube keeps the settings and some smaller files in `%USERPROFILE%\.qube\`. A backup includes them, and restoring puts each file back in its folder. Backups made on Windows with Qube 1.5.0 or earlier don't hold the settings, the user profile, the notification history or the companion's data: restoring one leaves these as they are. Make a new backup after you update.
+
 Archives are named like **`qube-state-YYYYMMDD-HHMMSS.qube-backup.zip`**. Each archive contains a manifest with SHA-256 checksums for verification.
 
 ## Where to find it

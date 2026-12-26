@@ -64,6 +64,7 @@ def user_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     _seed_user_data(root)
     monkeypatch.setattr("core.state_backup.paths.user_data_root", lambda: root)
     monkeypatch.setattr("core.paths.user_data_root", lambda: root)
+    monkeypatch.setattr("core.state_backup.paths.home_data_root", lambda: root)  # one folder, as on Linux and macOS
     yield root
     reset_settings_store_for_tests()
 
