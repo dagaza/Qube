@@ -581,7 +581,7 @@ The main stream and the helper both use this parser (C4), which fixes CV5 and CV
 
 ### 5.7 Stream consumer
 
-`TurnStreamConsumer` (CD22) takes `StreamEvent`s and reports through callbacks, which the worker turns into Qt signals. It replaces the inline loop (`:5420–5530`) in C7. Before C7, Phase 0 changes the inline loop in place to read parser events.
+`TurnStreamConsumer` (CD22) takes `StreamEvent`s and reports through callbacks, which the worker turns into Qt signals. It replaced the worker's inline loop in C7c.
 
 - **Answer text.**
   - No filter is chosen by the model's name (CD40). `strip_output_artifacts` at the end stays.
@@ -1518,7 +1518,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | `InferenceClient.stream_chat(conn, payload, *, timeouts) -> StreamReader`, whose `.events(cancelled)` and `.close()` stay as they are | C7a | C7c, C7e, C12a |
 | `InferenceClient.complete(conn, payload, *, timeouts) -> Completion(text, finish)`, later also reasoning, usage and model, and `.get_json(conn, url, body, *, timeouts)` | C7b | C10a, C11a, C12a |
 | `RequestFailed(failure: Failure, retry_after_s, body)`: the only exception callers see; no `httpx` type leaves `core/inference/` | C7a | All |
-| `TurnStreamConsumer(callbacks, guards, limits).run(events) -> TurnResult(text, raw_text, reasoning, finish, usage, failure, timings)` | C7c | C7e, C11b, C14 |
+| `TurnStreamConsumer(callbacks, *, guards, time_limit_s).run(events, conn) -> TurnResult(text, raw_text, unspoken, reasoned, finish, failure, guard, tokens, first_text_at)`, later also usage; `.result` is what there is so far | C7c | C7e, C11b, C14 |
 | Every client call takes `user_data: bool = True` | C13b | C12a |
 | `locality.classify(host) -> this_computer \| private \| internet \| unknown`; `check_url(url) -> problem or None` | C13a | C8a, C10b, C12b, C13b |
 | `InferenceConnection` as in §5.2, without `tls`, `proxy`, `extra_headers`, `helper_model`, `managed` and `locality_label` (C15–C21 add them) | C8a | All |
@@ -1602,6 +1602,11 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** speech, the two guards, the 15-minute limit and `WasReasoning` all share state in today's loop. They move in one piece.
 - **Tests:** new `tests/test_inference_stream_consumer.py` over all recordings, each guard, Stop, the time limit and the lone closing tag. The existing turn tests stay untouched: they are the proof.
 - **Acceptance:** the same signals in the same order for every scripted stream; no changed expectation in any existing test.
+- **As built (2026-12-26):** `core/inference/stream_consumer.py`, without Qt; the worker's part shrank by 80 lines. The worker makes the guards and hands them over, and keeps the notice about the length limit, speaking the last sentence, and everything after.
+  - Every signal of the worker was recorded with its arguments before the move and after it: 56 streams (all recordings, each kind of reasoning, each way to end, both guards, Stop, the time limit), 3,142 signals. They are identical, and so are the saved chats, the state left behind and the log.
+  - No existing test changed. New: `tests/test_inference_stream_consumer.py`. 15 breakages were each caught; two of them only by turn tests added here (the last sentence is spoken without a full stop; a reply that a guard ended isn't used for memory).
+  - The consumer adds about 0.007 ms per piece.
+  - Suite: 25,523 JUnit tests, the 2 known failures, and `test_transcript_wallpaper_async_build_applies_cache` once: it waits for a background build without a real wait. It passed alone (3 of 3) and when its whole part ran again. 0 of 128 goldens changed.
 
 **Brief (2026-12-26): C7d — a turn keeps its server.** Size S.
 - **Change and why:** CV54. The turn takes its connection when it starts and uses it for the window, the layout, the request and the errors. A server picked meanwhile gets the next turn, as C3 promised.
@@ -2485,8 +2490,8 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 1's kick-off review is written (§6), on `feat/inference-connections-phase1`. No product code.
 - The owner agreed to CD43–CD51 (2026-12-26); §5 and §8 match them.
 - llama-server on the LAN machine is probed (CV65, CV66 are new).
-- C7a and C7b are built: every request to a server goes through the new client on `httpx`. C7a passed the owner's check on screen.
-- **Next:** C7c. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C7a–C7c are built: every request to a server goes through the new client on `httpx`, and the chat's reply is read by `TurnStreamConsumer`. C7a passed the owner's check on screen.
+- **Next:** C7d. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2530,7 +2535,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | Phase 1 kick-off review | CD43–CD51 agreed by the owner | `3840b8f` | Code reference `aa91c63`. CV54–CV64 added; §5 and §8 brought in line; Q1 answered, Q2, Q6, Q11, Q12 and Q16 from source only; briefs for 23 stages; the LAN machine wasn't available; no code |
 | 2026-12-26 | LAN machine, llama-server b13368 | Probed | — | Mistral 7B v0.3, Q4_K_M. Q2, Q6, Q11 and Q13 answered for it; CV65 and CV66 added; Stop frees the server at once (the next short question took 0.03 s) |
 | 2026-12-26 | C7a | Built | `40552f9` | `client.py`, `transport.py` on `httpx`; requests byte-identical; a local server is no longer asked through a proxy (Q8) |
-| 2026-12-26 | C7b | Built | — | Every request to a server goes through the client; `requests` is gone from `core/inference/` and the worker (CV30) |
+| 2026-12-26 | C7b | Built | `dd04a99` | Every request to a server goes through the client; `requests` is gone from `core/inference/` and the worker (CV30) |
+| 2026-12-26 | C7c | Built | — | The loop that reads a reply is its own module, without Qt; behaviour unchanged (CV26, CD22) |
 
 ---
 

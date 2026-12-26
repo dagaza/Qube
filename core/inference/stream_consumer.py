@@ -1,0 +1,170 @@
+"""What a turn makes of a streamed reply (external inference plan, §5.7, CD22, C7c). Without Qt: it reports through callbacks.
+
+The answer goes to the chat and, sentence by sentence, to the voice. Reasoning is shown in its own block; it is never
+spoken, checked or part of the answer, as on the built-in engine.
+"""
+from __future__ import annotations
+
+import logging
+import time
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from typing import Any, Protocol
+
+from core.inference.connections import InferenceConnection
+from core.inference.errors import Failure, RequestFailed, from_end, from_stream
+from core.inference.reasoning import WasReasoning, separate
+from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, StreamEvent
+from core.inference.stream_reader import Opened
+from core.output_artifact_strip import strip_output_artifacts
+from core.reasoning_channel import REASONING_STREAM_EXTRA_S
+
+logger = logging.getLogger("Qube.LLM")
+
+
+@dataclass(frozen=True)
+class StreamCallbacks:
+    first_text: Callable[[float], None]  # milliseconds since the consumer was made
+    text: Callable[[str], None]
+    replaced: Callable[[str], None]  # all the text shown so far was reasoning; this is the answer's beginning
+    sentence: Callable[[str], None]  # to be spoken
+    speech_dropped: Callable[[], None]  # the sentences so far were reasoning
+    reasoning: Callable[[str], None]
+    reasoning_ended: Callable[[dict[str, Any]], None]  # seconds, tokens, cut_short
+
+
+class Guard(Protocol):
+    trip_reason: str | None
+
+    def observe(self, delta: str) -> bool: ...
+
+
+@dataclass
+class TurnResult:
+    text: str = ""  # the answer
+    raw_text: str = ""  # before artifacts were taken out
+    unspoken: str = ""  # the last sentence, when nothing ended it
+    reasoned: bool = False
+    finish: str | None = None  # the server's reason; None without an end
+    failure: Failure | None = None
+    guard: str = ""  # the guard that ended the reply, as the reason to teach the memory nothing
+    tokens: int = 0  # of the answer, estimated
+    first_text_at: float | None = None
+
+
+class TurnStreamConsumer:
+    """One reply. ``result`` holds what there is so far, also when ``run`` is left by an exception."""
+
+    def __init__(self, on: StreamCallbacks, *, guards: Callable[[], tuple[Guard, Guard]], time_limit_s: float) -> None:
+        """``guards`` makes a new repetition guard and degeneration observer: the answer may have to start afresh."""
+        self.result = TurnResult()
+        self._on = on
+        self._new_guards = guards
+        self._time_limit_s = time_limit_s
+        self._made_at = time.time()
+        self._reasoning_since: float | None = None
+        self._reasoning_tokens = 0
+        self._reasoning_ended = False
+        self._replace_shown = False
+
+    def run(self, events: Iterable[Opened | StreamEvent], connection: InferenceConnection) -> TurnResult:
+        result = self.result
+        try:
+            self._read(events, connection)
+        except RequestFailed as e:
+            result.failure = e.failure
+        finally:
+            self._end_reasoning()
+        result.raw_text = result.text
+        if result.text:
+            result.text = strip_output_artifacts(result.text, harmony_active=False)
+        if result.failure is None and not result.guard:
+            result.failure = from_end(connection, text=result.text, reasoned=result.reasoned, finish=result.finish)
+        return result
+
+    def _read(self, events: Iterable[Opened | StreamEvent], connection: InferenceConnection) -> None:
+        result = self.result
+        since = time.time()
+        self._repetition, self._degeneration = self._new_guards()
+        for event in separate(events):
+            if isinstance(event, Opened):
+                since = time.time()
+                continue
+            if time.time() - since > self._time_limit_s:
+                logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
+                return
+            if isinstance(event, AnsweredBy):
+                if connection.model and event.model != connection.model:  # LM Studio, for a name it doesn't know (CV41)
+                    logger.warning(
+                        "[LLM] %s answers with the model %s, not the chosen %s", connection.label, event.model, connection.model
+                    )
+            elif isinstance(event, Finish):
+                result.finish = event.reason
+            elif isinstance(event, StreamError):
+                result.failure = from_stream(event, connection)
+                return
+            elif isinstance(event, Reasoning):
+                self._reasoning(event.text, time.time())
+            elif isinstance(event, WasReasoning):
+                self._start_afresh(event.text)
+            elif isinstance(event, Content) and event.text:
+                self._text(event.text)
+                if self._is_degenerate(event.text):
+                    return
+
+    def _text(self, piece: str) -> None:
+        result = self.result
+        self._end_reasoning()
+        if result.first_text_at is None:
+            self._on.first_text((time.time() - self._made_at) * 1000)
+            result.first_text_at = time.time()
+        result.unspoken += piece
+        result.text += piece
+        result.tokens += _tokens(piece)
+        if self._replace_shown:
+            self._replace_shown = False
+            self._on.replaced(result.text)
+        else:
+            self._on.text(piece)
+        if any(p in piece for p in ".!?"):
+            self._on.sentence(result.unspoken)
+            result.unspoken = ""
+
+    def _is_degenerate(self, piece: str) -> bool:
+        if self._repetition.observe(piece):
+            logger.error("[LLM] SSE stream degeneration detected (%s); cancelling.", self._repetition.trip_reason)
+            self.result.guard = "stream_repetition_cancelled"
+        elif self._degeneration.observe(piece):
+            logger.error("[LLM] Output degeneration HIGH during stream (%s); cancelling.", self._degeneration.trip_reason)
+            self.result.guard = "output_degeneration_stream_cancelled"
+        return bool(self.result.guard)
+
+    def _start_afresh(self, thought: str) -> None:
+        """The text so far was reasoning."""
+        result = self.result
+        if thought:
+            self._reasoning(thought, result.first_text_at or time.time())
+            self._end_reasoning()
+        result.text = result.unspoken = ""
+        self._replace_shown = result.first_text_at is not None
+        self._repetition, self._degeneration = self._new_guards()
+        self._on.speech_dropped()
+
+    def _reasoning(self, piece: str, since: float) -> None:
+        if self._reasoning_since is None:
+            self._reasoning_since = since
+            self._time_limit_s += REASONING_STREAM_EXTRA_S
+            self.result.reasoned = True
+        self._reasoning_tokens += _tokens(piece)
+        self._on.reasoning(piece)
+
+    def _end_reasoning(self) -> None:
+        if self._reasoning_since is None or self._reasoning_ended:
+            return
+        self._reasoning_ended = True
+        seconds = round(max(0.0, time.time() - self._reasoning_since), 1)
+        self._on.reasoning_ended({"seconds": seconds, "tokens": self._reasoning_tokens, "cut_short": ""})
+
+
+def _tokens(text: str) -> int:
+    return len(text.split())  # an estimate for the display, as on the built-in engine
