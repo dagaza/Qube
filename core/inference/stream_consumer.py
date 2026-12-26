@@ -73,15 +73,17 @@ class TurnStreamConsumer:
         self._reasoning_ended = False
         self._replace_shown = False
         self._answer_limit: int | None = None
-        self._unmarked = False
+        self._unmarked = self._without_thinking = False
         self._answer_pieces = 0
 
     def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection, *, bound: str = "setting",
-            answer_limit: int | None = None, unmarked: bool = False) -> TurnResult:
+            answer_limit: int | None = None, unmarked: bool = False, instead_of: TurnResult | None = None) -> TurnResult:
         """``bound`` is what limits the reply's length: see ``errors.from_end``. ``answer_limit``: the most tokens for the
         answer alone, where the request had room for thinking too. ``unmarked``: this model's thinking looks like the
-        answer until its closing tag, so nothing is counted before that."""
-        self._answer_limit, self._unmarked = answer_limit, unmarked
+        answer until its closing tag, so nothing is counted before that. ``instead_of``: an earlier reply that was
+        nothing but thinking. This one was asked for without: if the model thinks all the same, leave and show nothing."""
+        self._answer_limit, self._unmarked, self._without_thinking = answer_limit, unmarked, instead_of is not None
+        self._replace_shown = instead_of is not None and instead_of.first_text_at is not None  # its thinking looked like an answer
         result = self.result
         try:
             self._read(events, connection)
@@ -100,6 +102,11 @@ class TurnStreamConsumer:
         result = self.result
         since, waited = time.time(), False
         self._repetition, self._degeneration = self._new_guards()
+        if self._without_thinking and self._unmarked:  # only the end tells whether it is an answer
+            events = list(events)
+            if any(isinstance(e, WasReasoning) and e.text.strip() for e in separate(events)):
+                result.reasoned = True
+                return
         for event in separate(events):
             if isinstance(event, Opened):
                 since = time.time()
@@ -126,6 +133,10 @@ class TurnStreamConsumer:
             elif isinstance(event, StreamError):
                 result.failure = from_stream(event, connection)
                 return
+            elif isinstance(event, Reasoning) and self._without_thinking:
+                if event.text.strip():  # an empty block is what some templates put there instead
+                    result.reasoned = True
+                    return
             elif isinstance(event, Reasoning):
                 self._reasoning(event.text, time.time())
             elif isinstance(event, WasReasoning):

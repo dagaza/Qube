@@ -42,6 +42,17 @@ class TestReasoningBlock(unittest.TestCase):
         block.finish(300.0, "time")
         self.assertEqual(block.title(), "Thought for 300 s (cut short)")
 
+    def test_cut_short_after_the_end(self) -> None:
+        """An external server is asked again, without thinking, only when the thinking is over (CD57)."""
+        block = ReasoningBlock()
+        block.append("weighing")
+        block.finish(12.0)
+        self.assertEqual(block._toggle.text(), "Thought for 12 s")
+        block.finish(40.0, "tokens")
+        self.assertEqual(block._toggle.text(), "Thought for 12 s (cut short)")
+        block.finish(40.0)
+        self.assertEqual(block._toggle.text(), "Thought for 12 s (cut short)")
+
     def test_saved_block(self) -> None:
         block = ReasoningBlock.from_saved({"text": "Because.", "seconds": 0})
         self.assertTrue(block.is_finished())

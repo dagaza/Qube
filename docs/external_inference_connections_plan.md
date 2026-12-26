@@ -354,6 +354,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD54 | *(agreed 2026-12-26)* **A turn waits at most 2 s for the window of a server elsewhere:** 1 s to connect, 1 s for the answer. On this computer it stays 0.5 s. *Why:* a secure connection over the internet takes several round trips; half a second would often miss the window, and the chat would then be cut to the wrong size. The connection is used again for the reply, so most of the time isn't lost |
 | CD55 | *(agreed 2026-12-26)* **On external servers Qube counts tokens by kind of character, and lets the server's own counts correct it upwards** (replaces §5.9's characters a token and their floor of 3.0). (1) A Latin word without accents counts a token for each 4 letters, at least one; digits, signs and line breaks one each; other letters 1 for each 1.4; Chinese, Japanese and Korean one each; other symbols two. (2) When a server counts more than that for a model, the ratio is kept for the model, up to 2, and applied from the next turn. It never goes below 1. (3) A silent cut is suspected below 0.5 of the estimate, not 0.6. The built-in engine keeps its real tokenizer. *Why:* CV65, CV71, CV72. On the 28 texts: lowest 72 % (Greek), median 115 %, highest 188 % (technical English), under 80 % for 1 of 28. Code and some languages are counted too high, so somewhat less of a long chat goes along. One tokenizer for the 28 texts, two for nine others |
 | CD56 | *(agreed 2026-12-26)* **Thinking is switched off only for the kinds of helper job that ran out of room on that model.** The others keep it until it happens to them. *Why:* CV73 |
+| CD57 | *(agreed 2026-12-26)* **A chat reply that is nothing but thinking is asked for once more without thinking, and the user is told to check it.** Replaces §5.10's "shown, not retried". *Why:* C11b's measurement |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -699,7 +700,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 - **Chat turns on a model with `reasoning.seen != none`:**
   - the token limit is the answer budget plus a 4,096-token reasoning allowance, clamped to the context (§5.5);
   - `completion_tokens_details.reasoning_tokens`, when reported, feeds telemetry to tune the allowance;
-  - `EmptyAnswer` after reasoning is shown, not retried, because the user has already watched the reasoning;
+  - after `EmptyAnswer` following reasoning, the reply is asked for once more without thinking, and the user is told (CD57);
   - reasoning isn't shown as the answer in chat until C11b has measured how often it is one, and the owner has decided (CD48).
 
 **Phase 2 (C17), the Think toggle for external connections:**
@@ -1941,8 +1942,20 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Changed test:** the last limit in `test_the_advice_names_what_limited_the_reply` is 1,536 + 4,096, for the model is known to think by then.
 - **For C13c:** `faq/generation-parameters.md` says that each reply stops at Max reply tokens. For models that think on an external server, that is now the answer alone.
 - **Checked:** `tests/test_inference_room_to_think.py`, 17 tests; 19 breakages, all caught (two only after their tests were made stricter). Suite: 26,054 JUnit tests, the 2 known failures. Requests to a model that doesn't think, the signals of 56 streams and the built-in engine's prompts are unchanged.
-- **Open, the owner's decision:** a chat reply that is still all thinking (8 of 100 with Qwen3.5 4B) could be asked for once more without thinking. All 8 questions then got an answer, in 0.1 to 5.1 s, but of mixed quality: one of two sums was wrong, and some facts looked invented. §5.10 says such a reply is shown and not retried.
+- **After it, C11c (CD57):** 8 of the 100 questions to Qwen3.5 4B would still end with thinking alone. Asked again without thinking, all 8 got an answer, in 0.1 to 5.1 s, but of mixed quality: one of two sums was wrong, and some facts looked invented.
 - **Live, vLLM with Qwen3.5 4B:** real turns went out with 4,096, then 8,192. With Max reply tokens at 300, a greeting got no answer at first; the next reply thought for about 4,000 tokens and its answer ended at the limit, with the notice.
+
+**C11c — an answer after thinking that led nowhere** (added 2026-12-26). Size S.
+- **Change and why:** CV20; CD57. More room doesn't help a model that goes round in circles.
+- **As built (2026-12-26):**
+  - A chat reply that is nothing but thinking, whether it was cut or ended by itself, is asked for once more with thinking switched off: first with the switch known for the model, then with the other. The request is the same but for the switch and the reply's limit, which is the answer's own.
+  - The try is left at the first sign of thinking, so a switch that does nothing costs a moment. Nothing of that try is shown.
+  - **Thinking that looked like the answer** (CV18): it was on screen already, so the answer replaces it. The new try is read to its end before anything of it is shown, for only a closing tag tells. The comparison of 56 recorded streams found this; the tests first had no such model.
+  - When no switch works, the reply ends with the notice it had before, and Qube doesn't try again with that model until it is restarted. A switch that works is saved, for helper jobs too (C11a).
+  - The chat says "The model's thinking led to no answer, so Qube asked again without it. Check this reply carefully." The thinking stays above the answer and is titled "(cut short)", as on the built-in engine, also after a restart; the line itself isn't saved.
+  - The turn's record has `EmptyAnswer` in `retries`.
+- **Checked:** `tests/test_inference_without_thinking.py`, 19 tests, and one each more for the thinking block and the notes; 30 breakages, all caught (one only after its test was made stricter). The 56 streams give the same signals as before. Suite: 26,075 JUnit tests, the 2 known failures. Live on vLLM with Qwen3.5 4B and Max reply tokens at 300: a greeting that got no answer in C11b's run got one.
+- **For C13c:** the help's troubleshooting row "Spent the whole reply on thinking".
 
 **C12 — Settings UI, Test connection and the connection report** (was C8, plus R10).
 
@@ -2656,12 +2669,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C10a and C10b are built and checked on a real vLLM.
 - C10e and C10d are built, before C10c.
 - C11a is built, before C10c. Its live runs are done: Ollama with qwen3 0.6B, vLLM with Qwen3.5 4B. The branch was pushed up to it (`49ad02f`), no PR.
-- C11b is built and measured.
+- C11b is built and measured. C11c, added by CD57, is built.
 - **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C13b. CD52 is agreed and is built with C13b.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV75, CD57, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV75, CD58, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2717,7 +2730,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C10e | Built | `9ae1d5b` | A message that is too long says so, on both engines (CD45) |
 | 2026-12-26 | C10d | Built | `9fe56bc` | Tokens counted by kind of character, a chat that is too long sent once more without its oldest messages, a note when a prompt seems to be cut (CD21, CD49, CD55); tried on vLLM 0.36.0 |
 | 2026-12-26 | C11a | Built | `49ad02f` | Helper jobs that brought only thinking are sent again without it, and what works is remembered (CV19, CV60, CD18, CD48); tried on Ollama and vLLM |
-| 2026-12-26 | C11b | Built | — | 4,096 tokens more for models that think, on top of the answer's own limit (CV20, CD18); measured with 200 replies on two servers: 92 instead of 66 of 100 answered by Qwen3.5 4B, no answer inside the thinking (CV53) |
+| 2026-12-26 | C11b | Built | `e82d8f4` | 4,096 tokens more for models that think, on top of the answer's own limit (CV20, CD18); measured with 200 replies on two servers: 92 instead of 66 of 100 answered by Qwen3.5 4B, no answer inside the thinking (CV53) |
+| 2026-12-26 | C11c | Built | — | A chat reply that is all thinking is asked for once more without it, with a line that says so (CD57); tried on vLLM |
 
 ---
 

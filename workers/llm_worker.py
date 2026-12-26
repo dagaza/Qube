@@ -70,7 +70,7 @@ from core.inference.request_builder import chat_request, normalize_roles, prompt
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
-from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, JobReply, ask
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, not_known_to
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
@@ -721,6 +721,7 @@ class LLMWorker(QThread):
 
     # Per-message cap before sending to the API (single huge assistant/user blobs).
     CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS = 14000
+    _WITHOUT_THINKING = "The model's thinking led to no answer, so Qube asked again without it. Check this reply carefully."
     _SHORTENED = "\n\n[…message truncated for context window]"
 
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
@@ -1519,6 +1520,38 @@ class LLMWorker(QThread):
             return True
         self._learn_ratio(connection, messages, counted)
         return False
+
+    def _answer_without_thinking(self, connection: InferenceConnection, payload: dict[str, Any], first: TurnResult, answer_limit: int,
+                                 new_consumer: Callable[[], TurnStreamConsumer]) -> TurnResult:
+        """Ask once more, with thinking switched off, after a reply that was nothing but thinking (CD57). The user is told,
+        for such an answer can be worse. ``first``, that reply, comes back when no switch helps."""
+        model = self._external_model_name()
+        key = (connection.id, connection.base_url, model)
+        if key in self._always_thinks:
+            return first
+        known = ConnectionStore().capabilities(connection, model).get("thinking_off")
+        for name in sorted(SWITCHES, key=lambda name: name != known):
+            consumer = new_consumer()
+            reply = consumer.result
+            reply.started_at, reply.retries = first.started_at, [*first.retries, "EmptyAnswer"]
+            again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES[name]}
+            reader = self._active_stream = inference_client.stream_chat(connection, again, timeouts=self._turn_timeouts(connection))
+            consumer.run(reader.events(lambda: self._cancel_requested), connection, unmarked=first.unmarked_reasoning, instead_of=first)
+            self._close_active_stream()
+            if reply.text.strip():
+                if name != known:
+                    ConnectionStore().learn(connection, model, thinking_off=name)
+                reply.reasoned, reply.first_reasoning_at = True, first.first_reasoning_at
+                self._turn_reasoning_info = {**(self._turn_reasoning_info or {}), "cut_short": "ended" if first.finish == "stop" else "tokens"}
+                self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
+                self.turn_notice.emit(self.session_id or "", {
+                    "kind": "answered_without_thinking", "message_id": str(self._turn_last_user_msg_id or ""), "message": self._WITHOUT_THINKING,
+                })
+                return reply
+            if self._cancel_requested or not (reply.reasoned or (reply.failure is not None and not_known_to(reply.failure))):
+                return first
+        self._always_thinks.add(key)
+        return first
 
     def _learn_that_it_thinks(self, connection: InferenceConnection, known: str, reply: TurnResult) -> None:
         """The model's next replies get room for it (CD18). A server may only count the thinking, and not show it."""
@@ -6319,6 +6352,9 @@ class LLMWorker(QThread):
                 reply.started_at, reply.retries = earlier.started_at, [*earlier.retries, "ContextOverflow"]
             cut = self._learn_from_count(connection, messages, reply)
             self._learn_that_it_thinks(connection, thinks, reply)
+            if reply.reasoned and not reply.text.strip() and reply.finish in ("stop", "length") and not self._cancel_requested:
+                self._close_active_stream()
+                reply = self._answer_without_thinking(connection, payload, reply, answer_limit, _new_consumer)
             if reply.guard:
                 self._mark_stream_degeneration_cancelled()
                 self._mark_skip_enrichment(reply.guard)

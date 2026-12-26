@@ -139,7 +139,8 @@ def test_the_note_stays_under_its_message(view) -> None:
     assert _rows(view) == ["user", note, "reply", "user"]
 
 
-def test_a_note_after_the_reply_joins_the_first(view) -> None:
+@pytest.mark.parametrize("kind", ["prompt_cut", "answered_without_thinking"])
+def test_a_note_after_the_reply_joins_the_first(view, kind) -> None:
     view.log_user_message("Earlier")
     view.log_agent_token("Yes.")
     view._is_agent_typing = False
@@ -147,7 +148,7 @@ def test_a_note_after_the_reply_joins_the_first(view) -> None:
     _tell(view, note="Shortened.")
     view.log_agent_token("Fine.")
     app = types.SimpleNamespace(window=types.SimpleNamespace(conversations_view=view))
-    main.Qube._on_llm_turn_notice(app, "one", {"kind": "prompt_cut", "message_id": "m1", "message": "Cut."})
+    main.Qube._on_llm_turn_notice(app, "one", {"kind": kind, "message_id": "m1", "message": "Cut."})
     assert _rows(view) == ["user", "reply", "user", "Shortened.", "Cut.", "reply"]
     view._open_session("one")
     assert _rows(view) == ["user", "Shortened.", "Cut."]

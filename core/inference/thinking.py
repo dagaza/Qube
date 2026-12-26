@@ -10,7 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import Any
 
-from core.inference.errors import RequestFailed
+from core.inference.errors import Failure, RequestFailed
 
 SWITCHES: dict[str, dict[str, Any]] = {
     "effort": {"reasoning_effort": "none"},  # new vLLM, SGLang, llama-server, Ollama; LM Studio where the model allows it
@@ -30,6 +30,11 @@ class JobReply:
     @property
     def only_thinking(self) -> bool:
         return self.reasoned and not self.text.strip()
+
+
+def not_known_to(failure: Failure) -> bool:
+    """Whether the server refused a switch. LiteLLM does so with a 500 (CV60)."""
+    return failure.kind in ("Refused", "ServerError")
 
 
 def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Callable[[str], None], *,
@@ -80,11 +85,11 @@ def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Call
 
 
 def _with(name: str, send: Callable[[dict[str, Any], int], JobReply]) -> JobReply | None:
-    """None when the server refuses the switch. LiteLLM does so with a 500 (CV60)."""
+    """None when the server refuses the switch."""
     try:
         return send(SWITCHES[name], 1)
     except RequestFailed as e:
-        if e.failure.kind in ("Refused", "ServerError"):
+        if not_known_to(e.failure):
             return None
         raise
 

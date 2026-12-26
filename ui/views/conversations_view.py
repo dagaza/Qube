@@ -1183,6 +1183,9 @@ class ReasoningBlock(QFrame):
 
     def finish(self, seconds: float | None = None, cut_short: str = "") -> None:
         if self._finished:
+            if cut_short and not self._cut_short:  # an external server was asked again only after it had ended (CD57)
+                self._cut_short = str(cut_short)
+                self._refresh_title()
             return
         self._finished = True
         self._timer.stop()
