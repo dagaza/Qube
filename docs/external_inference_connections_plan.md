@@ -1806,6 +1806,15 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** estimates can be too low for tables and code, which take about 2.5 characters a token (CV49). C10d's calibration and the overflow retry cover the rest.
 - **Tests:** the exact keys for each mode, job and server type; `repetition_penalty` never; the clamp at 4,096, 8,192 and 16,384; each of the three bounds in the notice.
 - **Acceptance:** the plan's first three contract tests and the clamp; with the default settings, LM Studio's bodies stay identical while the reply fits.
+- **As built (2026-12-26), before the check on a real vLLM** (whether it uses the model's own sampling when none is sent stays open):
+  - `request_builder.chat_request(...)` makes the body of every chat turn and helper job. The cache hint keeps its own small one.
+  - **Sampling:** `ServerCapabilities.sampling` names what each type takes. A connection on `auto` follows the model's own sampling, except on this computer; a private network counts as elsewhere (CD20). Helper jobs send their own temperature in both modes and nothing else, as before; §5.5's table would add Qube's sampling to them on this computer, which would change LM Studio's requests.
+  - Ollama keeps getting all six fields, as before: it passes over those it doesn't know.
+  - **A reply that fits:** `max_tokens` shrinks to what the window leaves beside the prompt, down to 256. The window is the smaller of the reported one and the connection's own `context_tokens`; with neither nothing changes. It holds for helper jobs, too. Messages that leave a request which still doesn't fit come with C10d (CD49).
+  - **The advice when a reply was all thinking** (CD46): "raise Max reply tokens" only when that setting was the limit. In a chat where Qube itself keeps replies shorter (`max_tokens_cap`: long chats and follow-ups, not brief questions as CV51 says), it suggests a new chat; otherwise it names the window.
+  - **Settings:** a line under Temperature says when the chosen server uses the model's own settings. Nobody sees it before C12 brings connections of the user's own.
+  - The routing record's `sampling_mode` is now what was used, never `auto`.
+  - Tests: `tests/test_inference_sampling.py`; 28 breakages were each caught. Suite: 25,925 JUnit tests, the 2 known failures. 0 of 128 goldens changed. For LM Studio the raw requests and all signals of C7c's 56 streams are identical.
 
 **Brief (2026-12-26): C10c — when a server refuses a field, or the system message.** Size M.
 - **Change and why:** CD11, CV52, CD47.
@@ -2585,8 +2594,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C9 is built: keys go into the system's keychain, else into a file of their own. Windows, macOS and packaged builds are still to be checked.
 - C8b is built: Qube signs in with a key, as a bearer token or in a header with a name of its own.
 - C14 is built: each external turn's numbers are in its routing record.
-- C10a is built, but for the check on a real vLLM.
-- **Next:** that check, then C10b. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C10a and C10b are built, but for the check on a real vLLM.
+- **Next:** that check, then C10c, which also needs a LiteLLM gateway (Q16). CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2640,7 +2649,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C9 | Built | `5e23af3` | Keys in the system's keychain, else in a file (CD4, CD6, CD16) |
 | 2026-12-26 | C8b | Built | `cc41021` | Signing in: bearer or a named header (CV4) |
 | 2026-12-26 | C14 | Built | `293ee8b` | Numbers for each external turn and helper job (§5.15); CV70 is new |
-| 2026-12-26 | C10a | Built | — | Server types and their windows (CV58, CV59, CV66); CD54 is new; vLLM still to be tried |
+| 2026-12-26 | C10a | Built | `e496f63` | Server types and their windows (CV58, CV59, CV66); CD54 is new; vLLM still to be tried |
+| 2026-12-26 | C10b | Built | — | Sampling by server, replies that fit the window, better advice (CD20, CD21, CD46); vLLM still to be tried |
 
 ---
 

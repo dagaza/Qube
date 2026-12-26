@@ -9,7 +9,7 @@ from PyQt6.QtGui import QShowEvent
 from PyQt6.QtWidgets import QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from core.app_settings import get_engine_mode
-from core.inference.capabilities import defaults_for
+from core.inference.capabilities import defaults_for, follows_model_defaults
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.discovery import ListedModel, list_models, only_choice, with_type
 from core.inference.errors import RequestFailed
@@ -38,9 +38,29 @@ def _labels(models: list[str]) -> dict[str, str]:
     return {m: name if names.count(name) == 1 else m for m, name in zip(models, names)}
 
 
+class SamplingNotice(NoticeLabel):
+    """Shown while the chosen server uses the model's own sampling, and Temperature and its like do nothing (CD20)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWordWrap(True)
+        self.setProperty("class", "SettingsHint")
+        self.hide()  # until it has its place on the page, or it would be a window of its own
+
+    def sync(self) -> None:
+        connection = _active()
+        shown = get_engine_mode() == "external" and follows_model_defaults(connection)
+        self.setText(
+            f"{connection.label} uses the model's own settings for how it writes. Temperature and the advanced sampling "
+            "settings below don't apply to it." if shown else ""
+        )
+        self.setVisible(shown)
+
+
 class ExternalModelRow(QWidget):
     """The server is asked from a thread of its own, whenever the row comes into view and on Refresh."""
 
+    updated = pyqtSignal()  # another engine, server or model
     _answered = pyqtSignal(int, object)  # the question's number; its models, or None when the server can't be asked
 
     def __init__(self, host, *, is_dark: bool) -> None:
@@ -174,6 +194,7 @@ class ExternalModelRow(QWidget):
         notice = self._notice(required) if external else ""
         self.notice.setText(notice)
         self.notice.setVisible(bool(notice))
+        self.updated.emit()
 
     def _notice(self, required: bool) -> str:
         server, saved = self._connection.label, self._connection.model

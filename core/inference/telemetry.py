@@ -13,6 +13,7 @@ from collections import Counter, deque
 from collections.abc import Iterable, Mapping
 from typing import Any
 
+from core.inference.capabilities import follows_model_defaults
 from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import host_of, known
 from core.inference.sse import Usage
@@ -47,7 +48,7 @@ def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: st
         "server_type": connection.server_type,
         "model": model_name(model),
         "locality": place.value if place else None,
-        "sampling_mode": connection.sampling_mode,
+        "sampling_mode": "model_defaults" if follows_model_defaults(connection) else "qube_settings",
         "outcome": outcome,
         "error_kind": error,
         "status": failure.status if failure and error else None,

@@ -66,7 +66,7 @@ from core.inference.connections import ConnectionStore, InferenceConnection, mod
 from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
 from core.inference.errors import RequestFailed, from_stream
 from core.inference.reasoning import WasReasoning, separate
-from core.inference.request_builder import normalize_roles
+from core.inference.request_builder import chat_request, normalize_roles
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
@@ -601,12 +601,17 @@ def _configured_window(worker: Any) -> int | None:
         value = int(getattr(worker, "context_window", 0) or 0)
     except (TypeError, ValueError):
         return None
-    server = _server_of(worker)
-    reported = server.window
-    if value > 0 and worker.engine_mode != "internal" and server.connection is not None:
-        told = reported[1] if reported and reported[0] == server.connection else None
-        value = min(w for w in (value, told, server.connection.context_tokens) if w)
+    if value > 0 and worker.engine_mode != "internal":
+        value = min(value, _window_of(_server_of(worker)) or value)
     return value if value > 0 else None
+
+
+def _window_of(server: _Server) -> int | None:
+    """The external server's window: what it reports for its model or what the user says it is, the smaller of the two."""
+    if server.connection is None:
+        return None
+    told = server.window[1] if server.window and server.window[0] == server.connection else None
+    return min((w for w in (told, server.connection.context_tokens) if w), default=None)
 
 
 def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
@@ -2791,18 +2796,13 @@ class LLMWorker(QThread):
             )
             return result
 
-        payload = {
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "stream": False,
-        }
-
         connection, started = _server_of(self).connection, time.monotonic()
         try:
             connection = self._connection_for_request()
-            payload["messages"] = _helper_messages(connection, messages)
-            payload.update(request_fields(connection))
+            payload = chat_request(
+                connection, _helper_messages(connection, messages), max_tokens=max_tokens, sampling={"temperature": temperature},
+                window=_window_of(_server_of(self)), stream=False, job=True,
+            )
             reply = inference_client.complete(connection, payload, timeouts=(120, 120))
         except RequestFailed as e:
             logger.warning("[LLM] helper request failed (%s): %s", debug_caller, e.failure.for_log(connection))
@@ -2964,12 +2964,6 @@ class LLMWorker(QThread):
         read_timeout_s: float,
     ) -> None:
         """External engine: stream one helper reply, filling ``progress`` like the native engine."""
-        payload: dict[str, Any] = {
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "stream": True,
-        }
         text = ""
         n_tokens = 0
         now = time.monotonic()
@@ -2979,8 +2973,10 @@ class LLMWorker(QThread):
         status, reasoned = "ok", False
         try:
             connection = self._connection_for_request()
-            payload["messages"] = _helper_messages(connection, messages)
-            payload.update(request_fields(connection))
+            payload = chat_request(
+                connection, _helper_messages(connection, messages), max_tokens=max_tokens, sampling={"temperature": temperature},
+                window=_window_of(_server_of(self)), stream=True, job=True,
+            )
             reader = inference_client.stream_chat(connection, payload, timeouts=(30, read_timeout_s))
             finished = False
             for event in separate(reader.events(job_cancel.is_set)):
@@ -6092,14 +6088,6 @@ class LLMWorker(QThread):
             ),
         )
 
-        payload = {
-            "messages": messages,
-            "temperature": gen_params["temperature"],
-            "max_tokens": gen_params["max_tokens"],
-            "stream": True,
-            **gen_params["sampling_overrides"],
-        }
-
         def _new_guards() -> tuple[Any, OutputDegenerationStreamObserver]:
             health = turn_ctx.conversation_health
             return create_stream_repetition_guard(turn_ctx.generation_risk), OutputDegenerationStreamObserver(
@@ -6111,17 +6099,24 @@ class LLMWorker(QThread):
             self._stream_callbacks(), guards=_new_guards, time_limit_s=float(connection.wall_timeout_s or self._MAX_STREAM_WALL_SECONDS)
         )
         reply = consumer.result
+        max_tokens = int(gen_params["max_tokens"])
         self._reset_tts_dedupe_state()
         try:
             if self._cancel_requested:
                 return ""  # Stop, before anything was sent
             connection = self._connection_for_request()
-            payload.update(request_fields(connection))
+            payload = chat_request(
+                connection, messages, max_tokens=max_tokens,
+                sampling={"temperature": gen_params["temperature"], **gen_params["sampling_overrides"]},
+                window=_window_of(_server_of(self)), stream=True,
+            )
+            bound = self._reply_bound(max_tokens, payload["max_tokens"])
+            max_tokens = payload["max_tokens"]
             self._safe_truth_diff_l1_engine_request(payload)
             reader = self._active_stream = inference_client.stream_chat(
                 connection, payload, timeouts=self._turn_timeouts(connection)
             )
-            consumer.run(reader.events(lambda: self._cancel_requested), connection)
+            consumer.run(reader.events(lambda: self._cancel_requested), connection, bound=bound)
             if reply.guard:
                 self._mark_stream_degeneration_cancelled()
                 self._mark_skip_enrichment(reply.guard)
@@ -6140,7 +6135,7 @@ class LLMWorker(QThread):
             trunc_reason = probable_max_tokens_truncation(
                 final_text,
                 stream_finish_reason=reply.finish or "",
-                max_tokens=int(gen_params.get("max_tokens", 0) or 0),
+                max_tokens=max_tokens,
                 limit_enabled=bool(
                     getattr(self, "output_token_limit_enabled", True)
                 ),
@@ -6239,6 +6234,16 @@ class LLMWorker(QThread):
             limit_enabled=bool(getattr(self, "output_token_limit_enabled", True)),
             user_limit=int(getattr(self, "output_token_limit", 4096)),
         )
+
+    def _reply_bound(self, wanted: int, sent: int) -> str:
+        """What limits an external reply's length (CD46): the user's ``setting``, Qube's lower limit in a ``chat`` where
+        long replies tend to go wrong, or the ``window``. ``wanted`` is Qube's limit before the server's window counted."""
+        usual = self._max_tokens_completion(native=False)
+        if sent < wanted:
+            return "window"
+        if wanted < usual:
+            return "chat"
+        return "setting" if self.output_token_limit_enabled and usual >= int(self.output_token_limit) else "window"
 
     def _max_tokens_native_completion(self) -> int:
         return self._max_tokens_completion(native=True)

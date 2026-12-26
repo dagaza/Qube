@@ -24,6 +24,13 @@ _TOO_LONG = re.compile(r"context.{0,20}(length|window|size)|n_ctx|prompt is too 
 _NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found",
                        re.IGNORECASE)
 
+_ALL_THOUGHT = {  # what helps when the whole reply was reasoning, by what limited it (CD46)
+    "setting": f"Try again, or raise Max reply tokens in {_PICK}.",
+    "chat": "Qube keeps replies shorter in a chat like this one. Try again, or ask in a new chat.",
+    "window": f"The context window had no room for more. Give the model a larger one in {{label}}, check Context limit in {_PICK}, "
+              "or start a new chat.",
+}
+
 
 @dataclass(frozen=True)
 class Failure:
@@ -101,15 +108,16 @@ def from_stream(error: StreamError, connection: InferenceConnection) -> Failure:
     return _known(error, None, connection) or Failure("StreamError", f"{connection.label} stopped the reply: {detail}", detail=detail)
 
 
-def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, finish: str | None) -> Failure | None:
-    """What is wrong with a reply that ended by itself, if anything. ``finish``: the server's reason, None without an end."""
+def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, finish: str | None, bound: str = "setting") -> Failure | None:
+    """What is wrong with a reply that ended by itself, if anything. ``finish``: the server's reason, None without an end.
+    ``bound``: what limited the reply's length, one of ``_ALL_THOUGHT``."""
     if finish == "content_filter":
         return Failure("ContentFiltered", f"{connection.label}'s content filter stopped this reply.")
     if not text.strip():
         model = model_name(connection.model) or "The model"
         if reasoned and finish == "length":
-            return Failure("EmptyAnswer", f"{model} spent the whole reply on thinking and gave no answer. Try again, or raise "
-                                          f"Max reply tokens in {_PICK}.")
+            advice = _ALL_THOUGHT[bound].format(label=connection.label)
+            return Failure("EmptyAnswer", f"{model} spent the whole reply on thinking and gave no answer. {advice}")
         if reasoned:
             return Failure("EmptyAnswer", f"{model} stopped after thinking and gave no separate answer. The answer may be "
                                           "in the thinking above; if it isn't, try again.")  # CV53

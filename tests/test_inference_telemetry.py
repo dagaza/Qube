@@ -68,7 +68,7 @@ def test_a_reply_with_everything(bench, written) -> None:
     assert 0 <= waits[0] and waits[0] + 100 < waits[1] <= waits[2] + 10
     assert block == {
         "connection": bench.worker.connection.id, "server_type": "vllm", "model": "test-model", "locality": "this_computer",
-        "sampling_mode": bench.worker.connection.sampling_mode, "outcome": "ok", "error_kind": "", "status": None, "retries": [],
+        "sampling_mode": "qube_settings", "outcome": "ok", "error_kind": "", "status": None, "retries": [],
         "finish": "stop", "guard": "", "estimated_prompt_tokens": sum(message_tokens(m) for m in bench.server.requests[-1].body["messages"]),
         "prompt_tokens": 200, "completion_tokens": 30, "reasoning_tokens": 20, "cached_tokens": 150, "reasoned": True, "empty_answer": False,
     }

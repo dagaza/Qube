@@ -72,7 +72,8 @@ class TurnStreamConsumer:
         self._reasoning_ended = False
         self._replace_shown = False
 
-    def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection) -> TurnResult:
+    def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection, *, bound: str = "setting") -> TurnResult:
+        """``bound`` is what limits the reply's length: see ``errors.from_end``."""
         result = self.result
         try:
             self._read(events, connection)
@@ -84,7 +85,7 @@ class TurnStreamConsumer:
         if result.text:
             result.text = strip_output_artifacts(result.text, harmony_active=False)
         if result.failure is None and not result.guard:
-            result.failure = from_end(connection, text=result.text, reasoned=result.reasoned, finish=result.finish)
+            result.failure = from_end(connection, text=result.text, reasoned=result.reasoned, finish=result.finish, bound=bound)
         return result
 
     def _read(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection) -> None:
