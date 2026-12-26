@@ -1,6 +1,6 @@
 from PyQt6.QtCore import QThread, pyqtSignal
 import dataclasses
-import requests
+import functools
 import json
 import time
 import re
@@ -10,11 +10,16 @@ import uuid
 import os
 import queue
 import threading
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar, copy_context
+from dataclasses import dataclass
 from typing import Any, Callable
 
 from core.app_settings import (
     DEFAULT_ENGINE_MODE,
     get_engine_mode,
+    get_inference_active_connection_id,
     get_internal_model_path,
     get_internal_n_gpu_layers,
     get_internal_n_threads,
@@ -54,14 +59,20 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
-from core.inference.capabilities import request_fields, uses_prompt_cache
-from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, what_is_loaded, with_model
-from core.inference.errors import Failure, from_end, from_exception, from_stream, raise_if_refused
+from core.inference import telemetry
+from core.inference.capabilities import answers_for_another, request_fields, uses_prompt_cache
+from core.inference.client import inference_client
+from core.inference.connections import ConnectionStore, InferenceConnection, model_name
+from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
+from core.inference.errors import Failure, RequestFailed, from_stream, may_be_cut, other_model, too_long_alone
 from core.inference.reasoning import WasReasoning, separate
-from core.inference.request_builder import normalize_roles
-from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
-from core.inference.stream_reader import Opened, StreamReader
+from core.inference.request_builder import chat_request, normalize_roles, prompt_tokens as request_tokens, without_oldest
+from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
+from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
+from core.inference.stream_reader import Retrying
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, not_known_to
+from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
+from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -384,7 +395,7 @@ def _turn_instructions_tokens(worker: Any, count_tokens: TokenCounter | None = N
     snapshot = getattr(worker, "_turn_instructions", None)
     if snapshot is None or not snapshot.active:
         return 0
-    key = (snapshot.block, count_tokens is not None)
+    key = (snapshot.block, _kind_of(count_tokens))
     memo = getattr(worker, "_turn_instructions_tokens_memo", None)
     if memo is not None and memo[0] == key:
         return memo[1]
@@ -474,7 +485,7 @@ def _turn_own_skills_tokens(worker: Any, count_tokens: TokenCounter | None = Non
     text = own_skills_text(_turn_own_skills_in_prompt(worker))
     if not text:
         return 0
-    key = (text, count_tokens is not None)
+    key = (text, _kind_of(count_tokens))
     memo = getattr(worker, "_turn_own_skills_tokens_memo", None)
     if memo is not None and memo[0] == key:
         return memo[1]
@@ -514,16 +525,85 @@ def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -
     return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
 
 
+@dataclass
+class _Server:
+    """The external server that a turn or a job asks, and what it told about its model."""
+
+    connection: InferenceConnection
+    window: tuple[InferenceConnection, int] | None  # with the connection it is true for
+    model: tuple[InferenceConnection, str] | None  # likewise, the model it has loaded
+    no_key: RequestFailed | None = None  # the key wasn't there: a turn or job asks the user's keychain once
+
+
+_held_server: ContextVar[_Server | None] = ContextVar("held_server", default=None)
+_began_here: ContextVar[bool] = ContextVar("began_here", default=False)
+
+
+def _server_of(worker: Any) -> _Server:
+    """The server of the turn or job that runs on this thread, else the one chosen now."""
+    return _held_server.get() or _Server(
+        getattr(worker, "connection", None), getattr(worker, "_server_window", None), getattr(worker, "_server_model", None)
+    )
+
+
+@contextmanager
+def one_engine(worker: Any) -> Iterator[None]:
+    """``one_server``, and what begins on the built-in engine never goes to an external server, even when the user
+    switches meanwhile (CD52)."""
+    token = _began_here.set(getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) == "internal")
+    try:
+        with one_server(worker):
+            yield
+    finally:
+        _began_here.reset(token)
+
+
+@contextmanager
+def one_server(worker: Any) -> Iterator[None]:
+    """Inside, this thread keeps to the external server chosen now, whatever the user picks meanwhile (CV54)."""
+    external = getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) != "internal"
+    token = _held_server.set(_held_server.get() or (_server_of(worker) if external else None))
+    try:
+        yield
+    finally:
+        _held_server.reset(token)
+
+
+def _with_one_server(job: Callable[..., Any]) -> Callable[..., Any]:
+    @functools.wraps(job)
+    def whole(self: Any, *args: Any, **options: Any) -> Any:
+        with one_server(self):
+            return job(self, *args, **options)
+
+    return whole
+
+
+def _log_helper(worker: Any, connection: InferenceConnection, task: PrimaryEngineTask, **how: Any) -> None:
+    """One log line for a helper job on an external server (external inference plan, §5.15)."""
+    try:
+        telemetry.log_helper(connection, task=getattr(task, "value", str(task)), model=worker._external_model_name(), **how)
+    except Exception:
+        logger.debug("[Inference] the helper's log line failed", exc_info=True)
+
+
 def _configured_window(worker: Any) -> int | None:
-    """The Context limit setting, or the external server's window when that is smaller (CD35)."""
+    """The Context limit setting, or the external server's window when that is smaller (CD35): what the server reports
+    for its model, or what the user says it is."""
     try:
         value = int(getattr(worker, "context_window", 0) or 0)
     except (TypeError, ValueError):
         return None
-    reported = getattr(worker, "_server_window", None)
-    if value > 0 and reported and worker.engine_mode != "internal" and reported[0] == worker.connection:
-        value = min(value, reported[1])
+    if value > 0 and worker.engine_mode != "internal":
+        value = min(value, _window_of(_server_of(worker)) or value)
     return value if value > 0 else None
+
+
+def _window_of(server: _Server) -> int | None:
+    """The external server's window: what it reports for its model or what the user says it is, the smaller of the two."""
+    if server.connection is None:
+        return None
+    told = server.window[1] if server.window and server.window[0] == server.connection else None
+    return min((w for w in (told, server.connection.context_tokens) if w), default=None)
 
 
 def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
@@ -534,14 +614,31 @@ def _turn_question(worker: Any, history: list | None) -> dict[str, Any]:
     return {"content": str(getattr(worker, "prompt", "") or "")}
 
 
+def _kind_of(count_tokens: TokenCounter | None) -> object:
+    """Tells two counters apart without holding the engine that one of them belongs to."""
+    return count_tokens if isinstance(count_tokens, TokenEstimate) else count_tokens is not None
+
+
+def _counter_name(count_tokens: TokenCounter | None) -> str:
+    return "estimate" if count_tokens is None or isinstance(count_tokens, TokenEstimate) else "model"
+
+
+def _token_estimate(worker: Any) -> TokenEstimate:
+    """The estimate for the external server's model, corrected by what the server counted before (CD55)."""
+    connection = _server_of(worker).connection
+    if connection is None:
+        return TokenEstimate()
+    return TokenEstimate(valid_ratio(ConnectionStore().capabilities(connection, worker._external_model_name()).get("token_ratio")))
+
+
 def _turn_token_counter(worker: Any) -> TokenCounter | None:
     """Plan S17: the loaded native model's tokenizer, else None (the S10 estimate).
 
-    External engines have no tokenizer here. A failed count falls back to the
-    estimate for that text only.
+    An external server's tokenizer isn't here: its texts are counted by kind of character (CD55). A failed count of the
+    native model falls back to the estimate for that text only.
     """
     if getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) != "internal":
-        return None
+        return _token_estimate(worker)
     count = getattr(getattr(worker, "_native_engine", None), "count_tokens", None)
     if not callable(count):
         return None
@@ -561,14 +658,22 @@ def _turn_token_counter(worker: Any) -> TokenCounter | None:
     return _count
 
 
+def _layout_on_server(connection: InferenceConnection, name: str) -> PromptLayoutResolution:
+    """The layout for a model on an external server: by its name (CV7), and without a system message once the server has
+    refused one (CD47)."""
+    if ConnectionStore().capabilities(connection, name).get("no_system") is True:
+        return PromptLayoutResolution("flatten_user", "server_refused_system", True)
+    return resolve_prompt_layout(model_id=name, model_display_name=name)
+
+
 def _helper_messages(connection: InferenceConnection, messages: list[dict[str, str]]) -> list[dict[str, str]]:
     """A helper job's messages. For a model whose template refuses a system message, its text leads the user's (CV52).
 
     The server is asked anew which model it has loaded: a job can come before the first chat turn, and what a turn
     was told stays as it is, since one may be running.
     """
-    name = connection.model or what_is_loaded(connection).model
-    if resolve_prompt_layout(model_id=name, model_display_name=name).layout == "flatten_user":
+    name = model_name(connection.model or what_is_loaded(connection).model)
+    if _layout_on_server(connection, name).layout == "flatten_user":
         messages = [{**m, "role": "user"} for m in messages]
     return normalize_roles(messages)
 
@@ -597,7 +702,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial"|"message_shortened"|"prompt_cut"|"other_model", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -614,13 +719,16 @@ class LLMWorker(QThread):
 
     # Per-message cap before sending to the API (single huge assistant/user blobs).
     CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS = 14000
+    _WITHOUT_THINKING = "The model's thinking led to no answer, so Qube asked again without it. Check this reply carefully."
+    _SHORTENED = "\n\n[…message truncated for context window]"
 
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
         super().__init__()
 
+        self._cancel_requested = False
         self.prompt = ""
         self.session_id = None
-        self.connection: InferenceConnection = ConnectionStore().active()  # used by the external engine
+        self.connection: InferenceConnection = ConnectionStore().typed(ConnectionStore().active())  # used by the external engine
 
         self.embedder = embedder
         self.store = store
@@ -664,6 +772,9 @@ class LLMWorker(QThread):
         self.temperature = get_llm_temperature()
         self.context_window = get_llm_context_limit()
         self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
+        self._always_thinks: set[tuple[str, str, str]] = set()  # models that no switch keeps from thinking, until Qube closes
+        self._other_models: set[tuple[str, str, str]] = set()  # told once, until Qube closes
+        self._cut_windows: dict[tuple[str, str, str], int] = {}  # where prompts seem to be cut without a word, until Qube closes
         self._server_model: tuple[InferenceConnection, str] | None = None  # likewise, its loaded model
         self.output_token_limit_enabled = get_llm_output_token_limit_enabled()
         self.output_token_limit = get_llm_output_token_limit()
@@ -709,11 +820,22 @@ class LLMWorker(QThread):
         engine.set_sampling_overrides(**self._sampling_payload())
 
     def _connection_for_request(self) -> InferenceConnection:
-        """The external server to ask, with a model when it needs one. May raise ``ModelNotChosen``."""
-        chosen = self.connection
-        ready = with_model(chosen, ConnectionStore())
-        if self.connection is chosen:  # the user may have picked another meanwhile
+        """The external server to ask, with its key ready, and with a model when it needs one. Raises ``RequestFailed``."""
+        server = _server_of(self)
+        if server.no_key is not None:
+            raise server.no_key
+        if _began_here.get():
+            raise RequestFailed(Failure("EngineSwitched", "This began on the built-in engine, so it isn't sent to a server."))
+        inference_client.may_ask(server.connection)
+        try:
+            inference_client.sign_in(server.connection)
+        except RequestFailed as e:
+            server.no_key = e
+            raise
+        ready = with_model(with_type(server.connection, ConnectionStore()), ConnectionStore())
+        if self.connection is server.connection:  # the user may have picked another meanwhile
             self.connection = ready
+        server.connection = ready
         return ready
 
     def _uses_external_http(self) -> bool:
@@ -760,12 +882,12 @@ class LLMWorker(QThread):
             return False
 
     def _external_model_name(self) -> str:
-        """The model that answers on the external server: the chosen one, else the one the server has loaded, if it told
+        """The name of the model that answers on the external server: the chosen one, else the one the server has loaded, if it told
         (CD41). Only for Qube's own decisions; a request never names a model that the user didn't choose."""
-        connection = self.connection
-        if connection.model or not self._server_model or self._server_model[0] != connection:
-            return connection.model
-        return self._server_model[1]
+        server = _server_of(self)
+        if server.connection.model or not server.model or server.model[0] != server.connection:
+            return model_name(server.connection.model)
+        return model_name(server.model[1])
 
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
         """
@@ -774,8 +896,7 @@ class LLMWorker(QThread):
         An external server's model decides by its own name (CV7); without one the layout is the standard one.
         """
         if self._uses_external_http():
-            name = self._external_model_name()
-            return resolve_prompt_layout(model_id=name, model_display_name=name)
+            return _layout_on_server(_server_of(self).connection, self._external_model_name())
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine:
             try:
                 snap = self._native_engine.get_model_reasoning_telemetry() or {}
@@ -805,7 +926,7 @@ class LLMWorker(QThread):
         away from the previous conversation. Unique user text avoids prefix-cache hits.
         It is sent from a thread of its own: neither the window nor a turn waits for a busy server.
         """
-        connection = self.connection
+        connection = _server_of(self).connection
         token = uuid.uuid4().hex[:10]
         body = {
             "messages": [{"role": "user", "content": f"[qube:ctx:{token}]"}],
@@ -816,21 +937,11 @@ class LLMWorker(QThread):
         }
 
         def _send() -> None:
+            logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
             try:
-                logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
-                r = requests.post(
-                    connection.chat_url,
-                    json=body,
-                    timeout=(5, 25),
-                    headers={"Connection": "close"},
-                )
-                try:
-                    r.raise_for_status()
-                except Exception:
-                    logger.debug("[LLM] KV hint HTTP status: %s", getattr(r, "status_code", "?"))
-                r.close()
-            except Exception as e:
-                logger.debug("[LLM] KV hint failed (safe to ignore): %s", e)
+                inference_client.complete(connection, body, timeouts=(5, 25), retry=False)
+            except RequestFailed as e:
+                logger.debug("[LLM] KV hint failed (safe to ignore): %s", e.failure.for_log(connection))
 
         threading.Thread(target=_send, name="llm-kv-hint", daemon=True).start()
 
@@ -854,7 +965,7 @@ class LLMWorker(QThread):
 
     def _ensure_cross_session_server_flush(self) -> None:
         """Before building the next completion, flush if this turn targets a different DB session."""
-        if not self._uses_external_http() or not uses_prompt_cache(self.connection):
+        if not self._uses_external_http() or not uses_prompt_cache(_server_of(self).connection):
             return
         sid = self.session_id
         last = self._last_completed_llm_session_id
@@ -1329,40 +1440,155 @@ class LLMWorker(QThread):
         """
         if not self._uses_external_http():
             return
+        cancelled = cancelled or (lambda: self._cancel_requested)
         try:
-            connection = self._connection_for_request()
-        except (ModelNotChosen, requests.exceptions.RequestException):
+            connection = _unless(cancelled, self._connection_for_request)  # the keychain may be waiting for the user
+        except RequestFailed:
             return  # the request itself will say so
-        loaded = what_is_loaded(connection)
-        if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
+        if connection is None:
+            return
+        loaded = _unless(cancelled, lambda: what_is_loaded(connection))
+        if loaded is not None and loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled):
             loaded = what_is_loaded(connection)
-        window = loaded.window
-        self._server_model = (connection, loaded.model)
-        self._server_window = (connection, window) if window else None
+        if loaded is None:
+            return
+        server = _server_of(self)
+        window = loaded.window or self._learned_window(connection, model_name(connection.model or loaded.model))
+        if loaded.server_type:
+            now = ConnectionStore().learn_type(connection, loaded.server_type)
+            if self.connection == connection:
+                self.connection = now
+            server.connection = connection = now
+        server.model = (connection, loaded.model)
+        server.window = (connection, window) if window else None
+        if self.connection == connection:  # for the Settings page, which shows the server chosen now
+            self._server_model, self._server_window = server.model, server.window
         if window and window < self.context_window:
             logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
 
+    def _learned_window(self, connection: InferenceConnection, model: str) -> int | None:
+        """The window of a server that doesn't report one, from an earlier refusal, or from a prompt that it seems to have cut."""
+        named = ConnectionStore().capabilities(connection, model).get("context_tokens")
+        known = [w for w in (named, self._cut_windows.get((connection.id, connection.base_url, model))) if isinstance(w, int) and w > 0]
+        return min(known, default=None)
+
+    def _after_overflow(
+        self, connection: InferenceConnection, messages: list[dict], max_tokens: int, sent: int, failure: Failure, *, wanted: int
+    ) -> tuple[list[dict], TokenEstimate] | None:
+        """What to send once more when the server found the request too long, and how to count it; None when nothing can
+        give way (CD21, CD49). ``max_tokens`` is the answer Qube wants, ``wanted`` the same with room for
+        thinking, for which no message has to leave, and ``sent`` what it asked for."""
+        count = _token_estimate(self)
+        estimated = request_tokens(messages, count)
+        if failure.prompt_tokens and failure.prompt_tokens > estimated:
+            self._learn_ratio(connection, messages, failure.prompt_tokens)
+            count = TokenEstimate(count.ratio * failure.prompt_tokens / estimated)
+        window = failure.window
+        if window:
+            server = _server_of(self)
+            server.window = (connection, window)
+            if self.connection == connection:
+                self._server_window = server.window
+            ConnectionStore().learn(connection, self._external_model_name(), context_tokens=window)
+        window = window or _window_of(_server_of(self))
+        shorter = without_oldest(messages, window=window, max_tokens=max_tokens, count=count)
+        again = chat_request(connection, shorter, max_tokens=wanted, sampling={}, window=window, stream=True, count=count)
+        if len(shorter) == len(messages) and again["max_tokens"] >= sent:
+            return None
+        logger.info(
+            "[LLM] The request was too long for %s (window: %s); sending it again without the %d oldest of %d messages",
+            connection.label, window or "unknown", len(messages) - len(shorter), len(messages),
+        )
+        return shorter, count
+
+    def _learn_from_count(self, connection: InferenceConnection, messages: list[dict], reply: TurnResult) -> bool:
+        """What the server's own count of the prompt teaches (CD55). True when the server seems to have cut the prompt
+        without a word, as Ollama does (CV8): then the user is told, once for each model."""
+        counted = reply.usage.prompt_tokens if reply.usage else None
+        if not counted or reply.failure is not None:
+            return False
+        model = self._external_model_name()
+        plain = request_tokens(messages)
+        reported = _window_of(_server_of(self))
+        if plain > 2048 and counted < plain / 2 and (reported is None or counted >= 0.9 * reported):
+            key = (connection.id, connection.base_url, model)
+            if key not in self._cut_windows:
+                self._cut_windows[key] = counted
+                logger.warning("[LLM] %s counted %d tokens where Qube expected %d: the prompt may be cut", connection.label, counted, plain)
+                self.turn_notice.emit(self.session_id or "", {
+                    "kind": "prompt_cut", "message_id": str(self._turn_last_user_msg_id or ""), "message": may_be_cut(connection, counted),
+                })
+            return True
+        self._learn_ratio(connection, messages, counted)
+        return False
+
+    def _answer_without_thinking(self, connection: InferenceConnection, payload: dict[str, Any], first: TurnResult, answer_limit: int,
+                                 new_consumer: Callable[[], TurnStreamConsumer]) -> TurnResult:
+        """Ask once more, with thinking switched off, after a reply that was nothing but thinking (CD57). The user is told,
+        for such an answer can be worse. ``first``, that reply, comes back when no switch helps."""
+        model = self._external_model_name()
+        key = (connection.id, connection.base_url, model)
+        if key in self._always_thinks:
+            return first
+        known = ConnectionStore().capabilities(connection, model).get("thinking_off")
+        for name in sorted(SWITCHES, key=lambda name: name != known):
+            consumer = new_consumer()
+            reply = consumer.result
+            reply.started_at, reply.retries = first.started_at, [*first.retries, "EmptyAnswer"]
+            again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES[name]}
+            reader = self._active_stream = inference_client.stream_chat(
+                connection, again, timeouts=self._turn_timeouts(connection), model=model
+            )
+            consumer.run(reader.events(lambda: self._cancel_requested), connection, unmarked=first.unmarked_reasoning, instead_of=first)
+            self._close_active_stream()
+            if reply.text.strip():
+                if name != known:
+                    ConnectionStore().learn(connection, model, thinking_off=name)
+                reply.reasoned, reply.first_reasoning_at = True, first.first_reasoning_at
+                self._turn_reasoning_info = {**(self._turn_reasoning_info or {}), "cut_short": "ended" if first.finish == "stop" else "tokens"}
+                self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
+                self.turn_notice.emit(self.session_id or "", {
+                    "kind": "answered_without_thinking", "message_id": str(self._turn_last_user_msg_id or ""), "message": self._WITHOUT_THINKING,
+                })
+                return reply
+            if self._cancel_requested or not (reply.reasoned or (reply.failure is not None and not_known_to(reply.failure))):
+                return first
+        self._always_thinks.add(key)
+        return first
+
+    def _learn_that_it_thinks(self, connection: InferenceConnection, known: str, reply: TurnResult) -> None:
+        """The model's next replies get room for it (CD18). A server may only count the thinking, and not show it."""
+        counted = reply.usage.reasoning_tokens if reply.usage else None
+        seen = "unmarked" if reply.unmarked_reasoning else (known or ("marked" if reply.reasoned or counted else ""))
+        if seen != known:
+            ConnectionStore().learn(connection, self._external_model_name(), thinks=seen)
+
+    def _learn_ratio(self, connection: InferenceConnection, messages: list[dict], counted: int) -> None:
+        ratio = _token_estimate(self).ratio
+        learned = next_ratio(ratio, estimated=request_tokens(messages), counted=counted)
+        if learned != ratio:
+            ConnectionStore().learn(connection, self._external_model_name(), token_ratio=learned if learned > 1 else None)
+
+    def _turn_timeouts(self, connection: InferenceConnection) -> tuple[float, float]:
+        """How long a turn waits for the server to accept, and for its next words: the connection's limits, else Qube's."""
+        return connection.connect_timeout_s or self._STREAM_CONNECT_TIMEOUT, connection.stall_timeout_s or self._STREAM_READ_TIMEOUT
+
     def _wait_for_load(self, connection: InferenceConnection, cancelled: Callable[[], bool]) -> bool:
         """Whether the server has loaded the model. The request has a thread of its own, so that Stop is noticed."""
-        done = threading.Event()
-        loaded: list[bool] = []
 
-        def load() -> None:
-            try:
-                load_model(connection, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT))
-                loaded.append(True)
-            except requests.exceptions.RequestException as e:
-                logger.warning("[LLM] %s didn't load the model first: %s", connection.label, type(e).__name__)
-            finally:
-                done.set()
+        def load() -> bool:
+            load_model(connection, timeouts=self._turn_timeouts(connection))
+            return True
 
         started = time.monotonic()
-        threading.Thread(target=load, name="external-load", daemon=True).start()
-        while not done.wait(0.1):
-            if cancelled():
+        try:
+            if not _unless(cancelled, load):
                 return False
+        except RequestFailed as e:
+            logger.warning("[LLM] %s didn't load the model first: %s", connection.label, e.failure.kind)
+            return False
         logger.info("[LLM] %s: %.1f s to load the model", connection.label, time.monotonic() - started)
-        return bool(loaded)
+        return True
 
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""
@@ -1494,7 +1720,7 @@ class LLMWorker(QThread):
                 len(messages),
                 window.tokens,
                 window.budget_tokens,
-                "model" if count_tokens else "estimate",
+                _counter_name(count_tokens),
                 n_ctx,
                 has_retrieval,
                 window.truncated,
@@ -1573,7 +1799,7 @@ class LLMWorker(QThread):
                 skills[-1].id,
                 skills_tokens,
                 len(skills),
-                "model" if count_tokens else "estimate",
+                _counter_name(count_tokens),
                 n_ctx,
                 has_sources,
                 extra_context_chars,
@@ -1614,7 +1840,7 @@ class LLMWorker(QThread):
             "(%d characters, %d tokens by the %s, n_ctx=%s, sources=%s, attached=%d, skills reserve=%d)",
             prompt_chars(snapshot.block),
             instructions_tokens,
-            "model" if count_tokens else "estimate",
+            _counter_name(count_tokens),
             n_ctx,
             has_sources,
             extra_context_chars,
@@ -2011,7 +2237,6 @@ class LLMWorker(QThread):
             return []
 
         max_single = self.CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS
-        suffix = "\n\n[…message truncated for context window]"
 
         capped: list[dict] = []
         for m in history:
@@ -2024,7 +2249,7 @@ class LLMWorker(QThread):
                 # reasoning; the model gets the answer only (Qwen3.5 card).
                 content = strip_saved_reasoning(content)
             if len(content) > max_single:
-                content = content[: max_single - len(suffix)] + suffix
+                content = content[: max_single - len(LLMWorker._SHORTENED)] + LLMWorker._SHORTENED
             capped.append({"role": role, "content": content})
 
         n_before = len(capped)
@@ -2057,6 +2282,18 @@ class LLMWorker(QThread):
             )
 
         return windowed
+
+    def _tell_if_shortened(self, history: list[dict]) -> None:
+        """Say so when the question is too long to go in whole (CD45). Older long messages had their line in their own turn."""
+        length = len(history[-1].get("content") or "") if history and history[-1].get("role") == "user" else 0
+        if length <= self.CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS:
+            return
+        used = self.CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS - len(self._SHORTENED)
+        self.turn_notice.emit(self.session_id or "", {
+            "kind": "message_shortened", "message_id": str(self._turn_last_user_msg_id or ""),
+            "message": f"Only the first {used:,} of this message's {length:,} characters were used. "
+                       "Attach the text as a document to work on all of it.",
+        })
 
     def _note_token_fit_salvage(self, window: HistoryWindow, n_fitted: int) -> None:
         """D26: add the messages S17's token fit dropped to this turn's salvage ids.
@@ -2150,7 +2387,7 @@ class LLMWorker(QThread):
             path = resolve_internal_model_path(get_internal_model_path() or "")
             model_name = os.path.basename(path) if path else ""
         else:
-            model_name = f"{self.connection.label}: {self._external_model_name() or 'its loaded model'}"
+            model_name = f"{_server_of(self).connection.label}: {self._external_model_name() or 'its loaded model'}"
         exchange_id = getattr(self, "_debug_exchange_id", None)
         return {
             "request_id": exchange_id,
@@ -2632,6 +2869,7 @@ class LLMWorker(QThread):
             )
             return
 
+        self._cancel_requested = False  # here, not in run(): Stop can come before the thread gets to run
         self._input_source = source
         prompt = (text or "").strip()
         logger.info(
@@ -2660,6 +2898,7 @@ class LLMWorker(QThread):
     def was_last_native_job_cancelled(self) -> bool:
         return bool(getattr(self, "_last_native_job_cancelled", False))
 
+    @_with_one_server
     def generate(
         self,
         *,
@@ -2695,39 +2934,40 @@ class LLMWorker(QThread):
             )
             return result
 
-        payload = {
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "stream": False,
-        }
+        connection, started = _server_of(self).connection, time.monotonic()
+        how: dict[str, Any] = {"tries": 0}
 
-        connection = self.connection
+        def send(fields: dict[str, Any], times: int) -> JobReply:
+            how.update(tries=how["tries"] + 1, thinking_off=next(iter(fields), ""), usage=None)
+            payload = chat_request(
+                connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
+                window=_window_of(_server_of(self)), stream=False, job=True, count=_token_estimate(self),
+            )
+            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120), model=self._external_model_name())
+            how["usage"] = whole.usage
+            parts = list(separate([Content(whole.text), Finish(whole.finish)]))
+            text = "".join(e.text for e in parts if isinstance(e, Content))
+            reasoned = bool(whole.reasoning) or any(isinstance(e, (Reasoning, WasReasoning)) for e in parts)
+            return JobReply(text, whole.finish, reasoned, whole.reasoning)
+
         try:
             connection = self._connection_for_request()
-            payload["messages"] = _helper_messages(connection, messages)
-            payload.update(request_fields(connection))
-            r = requests.post(
-                connection.chat_url,
-                json=payload,
-                timeout=120,
-                headers={"Connection": "close"},
-            )
-            r.raise_for_status()
-            choice = r.json()["choices"][0]
-            finish = str(choice.get("finish_reason") or "")
-            content = str(choice["message"].get("content") or "")
-        except (LookupError, TypeError, ValueError, AttributeError):  # first: a body that isn't JSON raises both kinds
-            logger.warning("[LLM] helper request failed (%s): %s sent a reply that can't be read", debug_caller, connection.label)
+            asked = _helper_messages(connection, messages)
+            reply = self._ask_for_a_job(connection, task, send)
+        except RequestFailed as e:
+            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, e.failure.for_log(connection))
+            _log_helper(self, connection, task, status=e.failure.kind, seconds=time.monotonic() - started, **how)
             return ""
-        except (ModelNotChosen, requests.exceptions.RequestException) as e:
-            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, from_exception(e, connection).for_log(connection))
-            return ""
-        text = "".join(e.text for e in separate([Content(content), Finish(finish)]) if isinstance(e, Content))
+        text = reply.text
+        _log_helper(
+            self, connection, task, status="ok" if text.strip() else "empty", seconds=time.monotonic() - started,
+            empty_after_reasoning=reply.only_thinking, **how,
+        )
         if not text.strip():
-            logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, finish or "none")
+            logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, reply.finish or "none")
         return text
 
+    @_with_one_server
     def generate_with_progress(
         self,
         *,
@@ -2790,9 +3030,9 @@ class LLMWorker(QThread):
                 )
             else:
                 threading.Thread(
-                    target=self._stream_helper_over_http,
-                    args=(messages, temperature, max_tokens, out, done, progress, job_cancel),
-                    kwargs={"read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
+                    target=copy_context().run,  # the thread asks this job's server
+                    args=(self._stream_helper_over_http, messages, temperature, max_tokens, out, done, progress, job_cancel),
+                    kwargs={"task": task, "read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
                     name="helper-http-stream",
                     daemon=True,
                 ).start()
@@ -2823,6 +3063,8 @@ class LLMWorker(QThread):
                 status = hpw.STATUS_OK
             elif progress.get("cancelled"):
                 status = hpw.STATUS_CANCELLED
+            elif progress.get("engine_switched"):
+                status = hpw.STATUS_ENGINE_SWITCHED
             elif progress.get("failed"):
                 status = hpw.STATUS_FAILED
             else:
@@ -2858,6 +3100,40 @@ class LLMWorker(QThread):
             partial, hpw.STATUS_NO_FIRST_TOKEN, seconds, tokens, reasoning_skipped=skipped
         )
 
+    def _ask_for_a_job(self, connection: InferenceConnection, task: PrimaryEngineTask, send: Callable[[dict[str, Any], int], JobReply], *,
+                       may_think: bool = False, cancelled: Callable[[], bool] = lambda: False) -> JobReply:
+        """Send a helper job, again if need be until it brings more than thinking, and keep what that teaches about the model.
+
+        Only a kind of job whose limit was too small for this model's thinking goes without it from then on (CD56): the
+        others may do better with it (CV73).
+        """
+        model, kind = self._external_model_name(), str(getattr(task, "value", task))
+        key = (connection.id, connection.base_url, model)
+        ran_out = thought = False
+
+        def learn(switch: str) -> None:
+            stays = switch == STAYS  # not saved: the server may learn it with its next version
+            (self._always_thinks.add if stays else self._always_thinks.discard)(key)
+            ConnectionStore().learn(connection, model, thinking_off=None if stays else switch or None)
+
+        def watched(fields: dict[str, Any], times: int) -> JobReply:
+            nonlocal ran_out, thought
+            reply = send(fields, times)
+            thought = thought or reply.reasoned
+            ran_out = ran_out or (not fields and times == 1 and reply.only_thinking and reply.finish == "length")
+            return reply
+
+        facts = ConnectionStore().capabilities(connection, model)
+        saved = facts.get("jobs_without_thinking")
+        without = [name for name in saved if isinstance(name, str)] if isinstance(saved, list) else []
+        known = STAYS if key in self._always_thinks else str(facts.get("thinking_off") or "")
+        reply = ask(watched, known, learn, may_think=may_think or kind not in without, cancelled=cancelled)
+        if ran_out and not may_think and not cancelled() and kind not in without:
+            ConnectionStore().learn(connection, model, jobs_without_thinking=sorted([*without, kind]))
+        if thought and not facts.get("thinks"):
+            ConnectionStore().learn(connection, model, thinks="marked")  # its chat replies get room for it
+        return reply
+
     def _stream_helper_over_http(
         self,
         messages: list,
@@ -2868,75 +3144,110 @@ class LLMWorker(QThread):
         progress: dict,
         job_cancel: threading.Event,
         *,
+        task: PrimaryEngineTask,
         read_timeout_s: float,
     ) -> None:
-        """External engine: stream one helper reply, filling ``progress`` like the native engine."""
-        payload: dict[str, Any] = {
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "stream": True,
-        }
+        """External engine: stream one helper reply, filling ``progress`` like the native engine.
+
+        This is Deep Research's report. It may think, until the user can choose (C17); it is asked for again without
+        thinking only when nothing else came.
+        """
         text = ""
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
-        connection: InferenceConnection | None = None
+        connection = _server_of(self).connection
+        status, only_thinking = "ok", False
+        how: dict[str, Any] = {"tries": 0}
+
+        def send(fields: dict[str, Any], times: int) -> JobReply:
+            how.update(tries=how["tries"] + 1, thinking_off=next(iter(fields), ""))
+            if how["tries"] > 1:
+                progress.update(phase_at=time.monotonic(), phase="reading", text="")
+            progress.pop("usage", None)
+            payload = chat_request(
+                connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
+                window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
+            )
+            reader = inference_client.stream_chat(connection, payload | fields, timeouts=(30, read_timeout_s), model=self._external_model_name())
+            try:
+                return read(reader.events(job_cancel.is_set))
+            finally:
+                reader.close()
+
+        def read(events: Iterable[Any]) -> JobReply:
+            nonlocal n_tokens
+            text, end, reasoned, finished = "", "", False, False
+            thoughts: list[str] = []
+
+            def noted() -> Iterator[Any]:
+                for event in events:
+                    if isinstance(event, Reasoning):  # in a field of its own: ``separate`` finds the others
+                        thoughts.append(event.text)
+                    yield event
+
+            for event in separate(noted()):
+                reasoned = reasoned or isinstance(event, (Reasoning, WasReasoning))
+                if isinstance(event, Usage):
+                    progress["usage"] = event
+                if finished:
+                    if isinstance(event, Usage):
+                        break
+                    continue
+                if isinstance(event, StreamError):
+                    raise RequestFailed(from_stream(event, connection))
+                if isinstance(event, Finish) and event.reason in ("stop", "length"):
+                    finished, end = True, event.reason  # the server's token counts may follow
+                    continue
+                if isinstance(event, WasReasoning):
+                    text = progress["text"] = ""
+                    continue
+                if not isinstance(event, (Content, Reasoning)):
+                    continue
+                t = time.monotonic()
+                n_tokens += 1
+                # Timestamps before the phase: the waiting side reads key by key.
+                progress.update(tokens=n_tokens, last_token_at=t)
+                if n_tokens == 1:
+                    progress.update(first_token_at=t)
+                # S63 (V235): a server may stream the model's reasoning in a field of its own. A chunk with
+                # neither (a server's opening role chunk) keeps the phase.
+                phase = "thinking" if isinstance(event, Reasoning) else ("writing" if event.text else None)
+                if phase and progress.get("phase") != phase:
+                    progress.update(phase_at=t, phase=phase)
+                if isinstance(event, Content) and event.text:
+                    text += event.text
+                    progress["text"] = text
+            return JobReply(text, end, reasoned, "".join(thoughts))
+
         try:
             connection = self._connection_for_request()
-            payload["messages"] = _helper_messages(connection, messages)
-            payload.update(request_fields(connection))
-            with requests.post(
-                connection.chat_url,
-                json=payload,
-                stream=True,
-                timeout=(30, read_timeout_s),
-                headers={"Connection": "close"},
-            ) as r:
-                raise_if_refused(r)
-                for event in separate(parse(r.iter_lines())):
-                    if job_cancel.is_set():
-                        progress["cancelled"] = True
-                        text = ""
-                        break
-                    if isinstance(event, StreamError):
-                        raise RuntimeError(from_stream(event, connection).for_log(connection))
-                    if isinstance(event, Finish) and event.reason in ("stop", "length"):
-                        break
-                    if isinstance(event, WasReasoning):
-                        text = progress["text"] = ""
-                        continue
-                    if not isinstance(event, (Content, Reasoning)):
-                        continue
-                    t = time.monotonic()
-                    n_tokens += 1
-                    # Timestamps before the phase: the waiting side reads key by key.
-                    progress.update(tokens=n_tokens, last_token_at=t)
-                    if n_tokens == 1:
-                        progress.update(first_token_at=t)
-                    # S63 (V235): a server may stream the model's reasoning in a field of its own. A chunk with
-                    # neither (a server's opening role chunk) keeps the phase.
-                    phase = "thinking" if isinstance(event, Reasoning) else ("writing" if event.text else None)
-                    if phase and progress.get("phase") != phase:
-                        progress.update(phase_at=t, phase=phase)
-                    if isinstance(event, Content) and event.text:
-                        text += event.text
-                        progress["text"] = text
+            asked = _helper_messages(connection, messages)
+            reply = self._ask_for_a_job(connection, task, send, may_think=True, cancelled=job_cancel.is_set)
+            text, only_thinking = reply.text, reply.only_thinking
+            if job_cancel.is_set():
+                progress["cancelled"] = True
+                text, status = "", "cancelled"
+            elif not text.strip():
+                status = "empty"
         except Exception as exc:
             progress["failed"] = True
             text = ""
-            why: Any = exc
-            if isinstance(exc, (ModelNotChosen, requests.exceptions.RequestException)):
-                asked = connection or self.connection
-                why = from_exception(exc, asked, opened=n_tokens > 0, silence_s=read_timeout_s).for_log(asked)
+            status = exc.failure.kind if isinstance(exc, RequestFailed) else "Internal"
+            progress["engine_switched"] = status == "EngineSwitched"
+            why = exc.failure.for_log(connection) if isinstance(exc, RequestFailed) else exc
             logger.warning("[LLM] external helper stream failed: %s", why)
         finally:  # whatever happens, or the job waits for its longest limit
             out.append(text)
             done.set()
+            _log_helper(
+                self, connection, task, status=status, seconds=time.monotonic() - now, usage=progress.get("usage"),
+                empty_after_reasoning=only_thinking and status == "empty", **how,
+            )
 
     # ============================================================
+    @_with_one_server
     def run(self):
-        self._cancel_requested = False
         self._active_stream = None
         self._successfully_finished = False
         self.tps_metric.emit(0.0)
@@ -3095,6 +3406,7 @@ class LLMWorker(QThread):
         history = self.db.get_session_history(self.session_id) if self.session_id else []
         # U26c: read before the history is shortened, so a long chat never counts as a new one.
         first_message = len(history) == 1 and not getattr(self, "_turn_attachments", None)
+        self._tell_if_shortened(history)
         history = self._bound_session_history(history)
         clean_prompt = self.prompt.lower().strip()
 
@@ -5596,7 +5908,7 @@ class LLMWorker(QThread):
             }
             decision["history_window"] = {
                 **history_window.as_trace(),
-                "counter": "model" if turn_count_tokens else "estimate",
+                "counter": _counter_name(turn_count_tokens),
                 "instructions_chars": turn_instructions_chars,
                 "instructions_tokens": turn_instructions_tokens,
                 **own_skills_trace,
@@ -5990,166 +6302,88 @@ class LLMWorker(QThread):
             ),
         )
 
-        payload = {
-            "messages": messages,
-            "temperature": gen_params["temperature"],
-            "max_tokens": gen_params["max_tokens"],
-            "stream": True,
-            **gen_params["sampling_overrides"],
-        }
-
-        current_sentence = ""
-        final_text = ""
-        external_finish_reason: str | None = None  # None until the server says that the reply has ended
-        opened = False
-        failure: Failure | None = None
-        connection = self.connection
-        start = time.time()
-        first_token = False
-        first_token_ts: float | None = None
-        output_token_count = 0
-        reasoning_since: float | None = None
-        reasoning_tokens = 0
-        replace_shown = False  # what the chat shows turned out to be reasoning
-        stream_wall_cap_s = float(self._MAX_STREAM_WALL_SECONDS)
-        self._reset_tts_dedupe_state()
-
-        def _reasoning(piece: str, since: float) -> None:
-            """As on the built-in engine: shown in its own block; never spoken, checked or saved as the answer."""
-            nonlocal reasoning_since, reasoning_tokens, stream_wall_cap_s
-            if reasoning_since is None:
-                reasoning_since = since
-                stream_wall_cap_s += REASONING_STREAM_EXTRA_S
-            reasoning_tokens += self._estimate_output_tokens(piece)
-            self._turn_reasoning_text += piece
-            self.reasoning_streamed.emit(self.session_id or "", piece)
-
-        def _end_reasoning() -> None:
-            if reasoning_since is None or self._turn_reasoning_info:
-                return
-            self._turn_reasoning_info = {
-                "seconds": round(max(0.0, time.time() - reasoning_since), 1),
-                "tokens": reasoning_tokens,
-                "cut_short": "",
-            }
-            self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
-
         def _new_guards() -> tuple[Any, OutputDegenerationStreamObserver]:
             health = turn_ctx.conversation_health
             return create_stream_repetition_guard(turn_ctx.generation_risk), OutputDegenerationStreamObserver(
                 rescore_every=health.degeneration_rescore_every if health is not None else 120
             )
 
+        connection = _server_of(self).connection
+
+        def _new_consumer() -> TurnStreamConsumer:
+            return TurnStreamConsumer(
+                self._stream_callbacks(), guards=_new_guards, time_limit_s=float(connection.wall_timeout_s or self._MAX_STREAM_WALL_SECONDS)
+            )
+
+        consumer = _new_consumer()
+        reply = consumer.result
+        answer_limit = max_tokens = int(gen_params["max_tokens"])
+        thinks = str(ConnectionStore().capabilities(connection, self._external_model_name()).get("thinks") or "")
+        wished = answer_limit + (CHAT_ALLOWANCE_TOKENS if thinks else 0)
+        wanted = max(answer_limit, min(wished, self._most_the_context_limit_allows()))
+        complete, count, cut = messages, _token_estimate(self), False
+        self._reset_tts_dedupe_state()
         try:
             if self._cancel_requested:
                 return ""  # Stop, before anything was sent
             connection = self._connection_for_request()
-            payload.update(request_fields(connection))
-            self._safe_truth_diff_l1_engine_request(payload)
-            reader = self._active_stream = StreamReader(
-                connection.chat_url, payload, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
-            )
-            stream_wall_start = time.time()
-            repetition_guard, degeneration_observer = _new_guards()
-
-            for event in separate(reader.events(lambda: self._cancel_requested)):
-                if isinstance(event, Opened):
-                    opened = True
-                    stream_wall_start = time.time()
-                    continue
-                if time.time() - stream_wall_start > stream_wall_cap_s:
-                    logger.error("[LLM] SSE stream exceeded wall-time cap; closing.")
+            while True:
+                payload = chat_request(
+                    connection, messages, max_tokens=wanted,
+                    sampling={"temperature": gen_params["temperature"], **gen_params["sampling_overrides"]},
+                    window=_window_of(_server_of(self)), stream=True, count=count,
+                )
+                max_tokens = payload["max_tokens"]
+                self._safe_truth_diff_l1_engine_request(payload)
+                reader = self._active_stream = inference_client.stream_chat(
+                    connection, payload, timeouts=self._turn_timeouts(connection), model=self._external_model_name()
+                )
+                consumer.run(
+                    reader.events(lambda: self._cancel_requested), connection,
+                    bound=self._reply_bound(answer_limit, max_tokens, wished=wished),
+                    answer_limit=answer_limit if thinks else None, unmarked=thinks == "unmarked",
+                )
+                overflow = reply.failure is not None and reply.failure.kind == "ContextOverflow"
+                if not overflow or reply.text or reply.reasoned or self._cancel_requested:
                     break
-                if isinstance(event, AnsweredBy):
-                    if connection.model and event.model != connection.model:  # LM Studio, for a name it doesn't know (CV41)
-                        logger.warning(
-                            "[LLM] %s answers with the model %s, not the chosen %s",
-                            connection.label, event.model, connection.model,
-                        )
-                elif isinstance(event, Finish):
-                    external_finish_reason = event.reason
-                elif isinstance(event, StreamError):
-                    failure = from_stream(event, connection)
+                again = self._after_overflow(connection, messages, answer_limit, max_tokens, reply.failure, wanted=wanted) if "ContextOverflow" not in reply.retries else None
+                if again is None:
+                    if sum(m["role"] != "system" for m in messages) == 1:
+                        reply.failure = dataclasses.replace(reply.failure, message=too_long_alone(connection))
                     break
-                elif isinstance(event, Reasoning):
-                    _reasoning(event.text, time.time())
-                elif isinstance(event, WasReasoning):
-                    if event.text:
-                        _reasoning(event.text, first_token_ts or time.time())
-                        _end_reasoning()
-                    current_sentence = final_text = ""
-                    replace_shown = first_token
-                    repetition_guard, degeneration_observer = _new_guards()
-                    self._reset_tts_dedupe_state()
-                    self.tts_turn_superseded.emit(self.session_id or "")
-                elif isinstance(event, Content) and event.text:
-                    delta = event.text
-                    _end_reasoning()
-                    if not first_token:
-                        self.ttft_latency.emit((time.time() - start) * 1000)
-                        first_token = True
-                        first_token_ts = time.time()
-
-                    current_sentence += delta
-                    final_text += delta
-                    output_token_count += self._estimate_output_tokens(delta)
-                    if replace_shown:
-                        replace_shown = False
-                        self.stream_replaced.emit(self.session_id or "", final_text)
-                    else:
-                        self.token_streamed.emit(self.session_id or "", delta)
-
-                    if any(p in delta for p in ".!?"):
-                        self._queue_tts_sentence(current_sentence)
-                        current_sentence = ""
-
-                    if repetition_guard.observe(delta):
-                        logger.error(
-                            "[LLM] SSE stream degeneration detected (%s); cancelling.",
-                            repetition_guard.trip_reason,
-                        )
-                        self._mark_stream_degeneration_cancelled()
-                        self._mark_skip_enrichment("stream_repetition_cancelled")
-                        break
-
-                    if degeneration_observer.observe(delta):
-                        logger.error(
-                            "[LLM] Output degeneration HIGH during stream (%s); cancelling.",
-                            degeneration_observer.trip_reason,
-                        )
-                        self._mark_stream_degeneration_cancelled()
-                        self._mark_skip_enrichment("output_degeneration_stream_cancelled")
-                        break
-
-        except (ModelNotChosen, requests.exceptions.RequestException) as e:
-            failure = from_exception(e, connection, opened=opened, silence_s=self._STREAM_READ_TIMEOUT)
-
+                messages, count = again
+                self._close_active_stream()
+                earlier, consumer = reply, _new_consumer()
+                reply = consumer.result
+                reply.started_at, reply.retries = earlier.started_at, [*earlier.retries, "ContextOverflow"]
+            cut = self._learn_from_count(connection, messages, reply)
+            self._learn_that_it_thinks(connection, thinks, reply)
+            if reply.reasoned and not reply.text.strip() and reply.finish in ("stop", "length") and not self._cancel_requested:
+                self._close_active_stream()
+                reply = self._answer_without_thinking(connection, payload, reply, answer_limit, _new_consumer)
+            if reply.guard:
+                self._mark_stream_degeneration_cancelled()
+                self._mark_skip_enrichment(reply.guard)
+        except RequestFailed as e:
+            reply.failure = e.failure  # nothing was sent
         finally:
-            _end_reasoning()
             self._close_active_stream()
-            self._emit_output_tps(output_token_count, first_token_ts)
+            self._emit_output_tps(reply.tokens, reply.first_text_at)
+            self._record_inference(connection, reply, messages, count=count, dropped=len(complete) - len(messages), cut=cut)
 
-        raw_external_text = final_text
-        self._turn_model_finish = external_finish_reason or ""
-        if final_text:
-            final_text = strip_output_artifacts(final_text, harmony_active=False)
-
-        if self._cancel_requested:
-            failure = None  # the user ended it
-        elif failure is None and not self._turn_stream_degeneration_cancelled:
-            failure = from_end(
-                connection, text=final_text, reasoned=reasoning_since is not None, finish=external_finish_reason
-            )
+        final_text = reply.text
+        failure = None if self._cancel_requested else reply.failure  # the user ended it
+        self._turn_model_finish = reply.finish or ""
 
         if final_text.strip() and failure is None:
             trunc_reason = probable_max_tokens_truncation(
                 final_text,
-                stream_finish_reason=external_finish_reason or "",
-                max_tokens=int(gen_params.get("max_tokens", 0) or 0),
+                stream_finish_reason=reply.finish or "",
+                max_tokens=min(max_tokens, answer_limit),
                 limit_enabled=bool(
                     getattr(self, "output_token_limit_enabled", True)
                 ),
-                completion_token_count=output_token_count or None,
+                completion_token_count=reply.tokens or None,
             )
             if trunc_reason:
                 self.turn_notice.emit(
@@ -6157,12 +6391,12 @@ class LLMWorker(QThread):
                     {"kind": "max_tokens", "reason": trunc_reason},
                 )
 
-        if current_sentence.strip():
-            self._queue_tts_sentence(current_sentence)
+        if reply.unspoken.strip():
+            self._queue_tts_sentence(reply.unspoken)
 
         self._completion_output_snapshot = CompletionOutputSnapshot(
             engine_mode="external",
-            raw_text=raw_external_text or "",
+            raw_text=reply.raw_text,
             after_worker_filters=final_text or "",
             worker_return_text=final_text or "",
         )
@@ -6180,6 +6414,7 @@ class LLMWorker(QThread):
             )
             self._persist_assistant_turn(final_text, all_ui_sources)
 
+        self._tell_other_model(connection, reply)
         if failure is None:
             self._successfully_finished = True
         else:  # after the reply is saved, so that the chat can tell which messages it belongs to
@@ -6188,6 +6423,66 @@ class LLMWorker(QThread):
         self._persist_latest_routing_debug_record()
         return final_text
 
+    def _tell_other_model(self, connection: InferenceConnection, reply: TurnResult) -> None:
+        """The server answered with another model than the chosen one (CV41). The user is told, once for each pair."""
+        key = (connection.id, connection.model, reply.answered_by)
+        if reply.text.strip() and answers_for_another(connection, reply.answered_by) and key not in self._other_models:
+            self._other_models.add(key)
+            self.turn_notice.emit(self.session_id or "", {
+                "kind": "other_model", "message_id": str(self._turn_last_user_msg_id or ""), "message": other_model(connection, reply.answered_by),
+            })
+
+    def _record_inference(self, connection: InferenceConnection, reply: TurnResult, messages: list[dict], **more: Any) -> None:
+        """How the external reply went, for the turn's routing record and the server's summary (§5.15). Never its text."""
+        try:
+            record = telemetry.turn_record(
+                connection, reply, model=self._external_model_name(), messages=messages, stopped=self._cancel_requested,
+                seconds=time.time() - reply.started_at, **more,
+            )
+            telemetry.remember(connection, record)
+            updated = self.routing_debug_buffer.merge_inference_into_latest(record, turn_id=self._routing_debug_turn_seq)
+            if updated is not None:
+                self.routing_debug_record_added.emit(dataclasses.asdict(updated))
+        except Exception:
+            logger.debug("[Inference] the turn's record failed", exc_info=True)
+
+    def _stream_callbacks(self) -> StreamCallbacks:
+        """What an external server's reply does to the chat and the voice."""
+        session = self.session_id or ""
+
+        def reasoning(piece: str) -> None:
+            self._turn_reasoning_text += piece
+            self.reasoning_streamed.emit(session, piece)
+
+        def reasoning_ended(info: dict[str, Any]) -> None:
+            self._turn_reasoning_info = info
+            self.reasoning_finished.emit(session, dict(info))
+
+        def retrying(event: Retrying | None) -> None:
+            if event is None:
+                self.status_update.emit("Synthesizing...")
+                return
+            if event.failure.kind == "UnsupportedParam":
+                return  # sent again at once, without what the server refused
+            label = _server_of(self).connection.label
+            what = f"Can't reach {label}." if event.failure.status is None else f"{label} is busy."
+            self.status_update.emit(f"{what} Trying again in {event.seconds:.0f} s...")
+
+        def speech_dropped() -> None:
+            self._reset_tts_dedupe_state()
+            self.tts_turn_superseded.emit(session)
+
+        return StreamCallbacks(
+            first_text=self.ttft_latency.emit,
+            text=lambda piece: self.token_streamed.emit(session, piece),
+            replaced=lambda text: self.stream_replaced.emit(session, text),
+            sentence=self._queue_tts_sentence,
+            speech_dropped=speech_dropped,
+            reasoning=reasoning,
+            reasoning_ended=reasoning_ended,
+            retrying=retrying,
+        )
+
     def _max_tokens_completion(self, *, native: bool) -> int:
         """Budget for new completion tokens (not n_ctx). Native reclamps after prompt."""
         return resolve_output_token_budget(
@@ -6195,6 +6490,21 @@ class LLMWorker(QThread):
             limit_enabled=bool(getattr(self, "output_token_limit_enabled", True)),
             user_limit=int(getattr(self, "output_token_limit", 4096)),
         )
+
+    def _most_the_context_limit_allows(self) -> int:
+        """The longest reply under the Context limit setting, whatever Max reply tokens says."""
+        return resolve_output_token_budget(context_window=max(512, int(getattr(self, "context_window", 4096))), limit_enabled=False, user_limit=0)
+
+    def _reply_bound(self, limit: int, sent: int, *, wished: int) -> str:
+        """What limits an external reply's length (CD46): the user's ``setting``, Qube's lower limit in a ``chat`` where
+        long replies tend to go wrong, or the ``window``. ``limit`` is Qube's limit for the answer, ``wished`` the same
+        with room for thinking, before any window counted."""
+        usual = self._max_tokens_completion(native=False)
+        if sent < wished:
+            return "window"
+        if limit < usual:
+            return "chat"
+        return "setting" if self.output_token_limit_enabled and usual >= int(self.output_token_limit) else "window"
 
     def _max_tokens_native_completion(self) -> int:
         return self._max_tokens_completion(native=True)
@@ -6781,12 +7091,15 @@ class LLMWorker(QThread):
         """Save the server for the external engine, and use it from the next request on."""
         ConnectionStore().set_active(connection_id)
         self.reload_connection()
-        self.status_update.emit(f"Switched LLM Provider: {self.connection.label} (Port: {self.connection.port})")
+        self.status_update.emit(f"Switched LLM Provider: {self.connection.label} ({self.connection.place})")
 
     def reload_connection(self) -> None:
         """Use the connection and the model the settings name now."""
-        self.connection = ConnectionStore().active()
-        logger.info("[LLM] External requests go to %s", self.connection.chat_url)
+        self.connection = ConnectionStore().typed(ConnectionStore().active())
+        logger.info("[LLM] External requests go to %s (%s)", self.connection.label, self.connection.server_type)  # no address in a log
+        chosen = get_inference_active_connection_id()
+        if chosen and chosen != self.connection.id:
+            logger.warning("[LLM] The chosen connection can't be used: it was deleted, or its address isn't valid")
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))
@@ -7065,7 +7378,7 @@ class LLMWorker(QThread):
             # One brain at a time: release native llama.cpp VRAM before external server use.
             if self._native_engine:
                 self._native_engine.unload_model()
-            self.status_update.emit("Engine: External (localhost) — native model unloaded (VRAM released)")
+            self.status_update.emit("Engine: External Server — native model unloaded (VRAM released)")
         else:
             self.status_update.emit("Engine: Internal (native)")
             # Do not auto-load here; startup/engine transitions decide this via settings.

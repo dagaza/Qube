@@ -15,7 +15,7 @@
 
 ## What it is
 
-**Hardware tuning** applies only to the **Internal Engine (native)** — Qube’s in-process **llama.cpp** loader for local `.gguf` files. It does **not** apply when **External Server (localhost)** is selected (LM Studio or Ollama owns GPU/CPU allocation on the host).
+**Hardware tuning** applies only to the **Internal Engine (native)** — Qube’s in-process **llama.cpp** loader for local `.gguf` files. It does **not** apply when **External Server** is selected: the server manages its own GPU and CPU.
 
 These controls trade **speed vs memory**: more GPU offload and larger context windows run faster but need more RAM/VRAM.
 
@@ -127,7 +127,7 @@ The numbers behind each warning are in `~/.qube/logs/qube.log` (search for `[Mem
 
 ## What hardware tuning does not change
 
-- **External Server** inference — configure GPU/CPU in LM Studio or Ollama instead.
+- **External Server** inference — configure GPU/CPU on the server instead.
 - **Sidecar / auxiliary cognition models** — separate CPU-loaded models with their own `n_ctx` budgets.
 - **Library embedders / search models** — configured under **Settings → Knowledge**, not here.
 

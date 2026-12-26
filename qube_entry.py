@@ -75,13 +75,17 @@ def run() -> int:
     if run_application is None:
         raise RuntimeError("main.run_application is missing")
 
-    return int(
+    code = int(
         run_application(
             app=app,
             early_splash=early_splash,
             single_instance=single_instance,
         )
     )
+    from core.qt_exit import delete_qobjects
+
+    delete_qobjects()  # while ``app`` still exists
+    return code
 
 
 if __name__ == "__main__":

@@ -242,13 +242,19 @@ def test_a_load_that_fails_changes_nothing_else(bench) -> None:
     asked = _unloaded(bench, reply=error(500, "not enough memory"))
     with worker_log() as log:
         request, _notices = _summarise(bench)
-    assert any("didn't load the model first: HTTPError" in line for line in log)
+    assert any("didn't load the model first: ServerError" in line for line in log)
     assert len(asked) == 1 and "Passage-149" in str(request.body)
 
 
 def test_stop_while_the_model_loads(bench) -> None:
     asked = _unloaded(bench, seconds=5)
-    threading.Timer(0.5, bench.worker.cancel_generation).start()
+    load = bench.server.pages["/api/generate"]
+
+    def load_and_stop(handler, body) -> None:
+        threading.Timer(0.5, bench.worker.cancel_generation).start()  # from here on, so that a busy machine can't stop too early
+        load(handler, body)
+
+    bench.server.pages["/api/generate"] = load_and_stop
     turn = bench.ask()
     assert turn.seconds < 2.5 and len(asked) == 1
     assert not bench.server.requests, "nothing is sent after Stop"

@@ -5,7 +5,8 @@
 - Where are GPU layers in settings?
 - What is the difference between Internal Engine and External Server?
 - How do I connect to LM Studio or Ollama?
-- How do I choose which LM Studio or Ollama model answers?
+- How do I add another server, such as vLLM or one of my company?
+- How do I choose which of the server's models answers?
 - Which chat template should I use for my local model?
 - How do I tune temperature and context limit?
 - What is the difference between context limit and max reply tokens?
@@ -13,9 +14,9 @@
 
 ## What it is
 
-**AI & Models** is the control centre for how Qube runs language models. Choose between **Internal Engine (native)** (local `.gguf` models on your machine) and **External Server (localhost)** (OpenAI-compatible servers such as LM Studio or Ollama). Configure startup behaviour, generation limits, chat style, reasoning skills, hardware tuning, chat templates, and optional auxiliary cognition models.
+**AI & Models** is the control centre for how Qube runs language models. Choose between **Internal Engine (native)** (local `.gguf` models on your machine) and **External Server** (LM Studio, Ollama and other OpenAI-compatible servers, on this computer or elsewhere). Configure startup behaviour, generation limits, chat style, reasoning skills, hardware tuning, chat templates, and optional auxiliary cognition models.
 
-Internal inference keeps data on-device; External inference forwards prompts to a server you configure. **Think** mode and reasoning display live in **Conversations**, not on this page. The **Think** button is for the internal engine; when a model on an external server thinks before it answers, its thinking appears in the same folded block above the reply.
+With the Internal Engine, your chats stay on this computer. With an External Server, they go to the server you chose; if it isn't on this computer, Qube asks you first. **Think** mode and reasoning display live in **Conversations**, not on this page. The **Think** button is for the internal engine; when a model on an external server thinks before it answers, its thinking appears in the same folded block above the reply.
 
 ## Generation parameters (how Qube uses them)
 
@@ -27,9 +28,22 @@ These settings apply to **main chat completions** in Conversations (not sidecar/
 | **Context limit** (default **32,000** tokens) | Shared token pool for system text, retrieval, **Chat history**, your message, and the reply. On the Internal Engine this sets `n_ctx` and **reloads the model** when changed. |
 | **Limit maximum reply length** + **Max reply tokens** (default **on** / **4,096**) | Caps new tokens per assistant message. When off, replies grow until the context window is full minus the prompt. The hint below these controls estimates effective reply room. |
 | **Chat history** (default **10** messages) | Sliding window of recent session messages in each prompt — not the same as Memory Manager. Synced with the Conversations tools panel. |
-| **Show advanced generation settings** | Top-K, Top-P, Min-P, repeat penalty, presence penalty — passed to native and external backends. |
+| **Show advanced generation settings** | Top-K, Top-P, Min-P, repeat penalty, presence penalty. |
 
 **Conversations → tools panel → GENERATION PARAMETERS** exposes Temperature, Context Limit, and Chat History only (two-way sync with this page). **Max reply tokens** is Settings-only.
+
+**With an External Server that isn't on this computer,** the model's own settings apply in place of **Temperature** and the advanced ones, and a note under **Temperature** says so. You can change that for each connection.
+
+## External Server: connection, model and status
+
+| Control | What it does |
+|---------|----------------|
+| **Connection** | The server that answers: **LM Studio**, **Ollama**, or one you added |
+| **Manage connections…** | The last entry under **Connection**. Add, change, test and delete servers. Qube keeps the API key of a server in your system's keychain. See [Connect to a company or cloud model](../../faq/connect-to-a-company-or-cloud-model.md) |
+| **Model** | One of the server's models. **Loaded model** leaves it to the server; **Type a name…** takes one it doesn't list |
+| **Refresh** | Asks the server for its models again |
+| Status line | Whether the server is connected, where it is, how large its context window is, and whether the model thinks before it answers. If Qube can't reach it, why |
+| **Copy report** | Copies what somebody who helps you needs to know about the connection. It holds no key and nothing from your chats |
 
 ## Custom instructions
 
@@ -51,11 +65,11 @@ Open **Settings → AI & Models** (settings section `ai.models`). Press **?** fo
 
 ## Also called
 
-AI models settings, native engine, local LLM, external server, GPU offload, LM Studio, Ollama, NATIVE ENGINE & LOCAL LIBRARY
+AI models settings, native engine, local LLM, external server, connection, API key, GPU offload, LM Studio, Ollama, vLLM, NATIVE ENGINE & LOCAL LIBRARY
 
 ## How to…
 
-1. **Select an engine** — Use **AI Engine** to switch between **Internal Engine (native)** and **External Server (localhost)**, then pick **External Provider** and **Model** when using a local server. **Refresh** asks the server for its models again.
+1. **Select an engine** — Use **AI Engine** to switch between **Internal Engine (native)** and **External Server**. With an External Server, pick **Connection** and **Model**. **Manage connections…** adds a server.
 2. **Manage local model files** — Under **Local models**, review **Model storage**, files **On this device**, and the **Active model** label. Use **Use selected**, **Refresh**, or **Delete** as needed.
 3. **Load on startup** — Toggle **Load last used model on startup** if you want Qube to reopen your last Internal Engine model automatically.
 4. **Tune generation** — Adjust **Temperature**, **Context limit**, **Limit maximum reply length**, and **Chat history**. Read [Generation parameters FAQ](../../faq/generation-parameters.md) for how these share the context window. Unlock **Show advanced generation settings** for sampling penalties.
@@ -74,6 +88,7 @@ AI models settings, native engine, local LLM, external server, GPU offload, LM S
 - [Model Manager feature](../../features/model-manager.md) — browse and download GGUF models
 - [Set up local models workflow](../../workflows/set-up-local-models.md) — end-to-end local model setup
 - [Internal engine vs external server FAQ](../../faq/internal-engine-vs-external-server.md) — when to use each
+- [Connect to a company or cloud model](../../faq/connect-to-a-company-or-cloud-model.md) — add a server, keys, the connection test
 - [Model won't load troubleshooting](../../troubleshooting/model-wont-load.md) — load failures and VRAM issues
 - [Custom instructions](../custom-instructions.md) — profiles of standing instructions for every reply
 - [Your own skills](../your-own-skills.md) — write an approach once, and pick it with @

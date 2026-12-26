@@ -38,7 +38,7 @@ Qube does not reserve a fixed slice per ingredient. The **context limit** is one
 
 On the **Internal Engine**, **Context limit** sets the model’s `n_ctx`. Increasing it uses more RAM/VRAM. Changing it **reloads the loaded `.gguf` model** so the new window takes effect.
 
-On **External Server**, Qube **does not send context limit to the host** — LM Studio/Ollama use their own window. Qube asks for the window of the loaded model, and fits the prompt to it when it is smaller than your **Context limit**. When the server doesn't tell, it goes by your **Context limit**. See [Internal engine vs external server](internal-engine-vs-external-server.md).
+On **External Server**, Qube **does not send context limit to the server**, which has a window of its own. Qube asks how large it is, and fits the prompt to it when it is smaller than your **Context limit**. When the server doesn't tell, Qube goes by your **Context limit**, or by the size you entered for that connection. See [Internal engine vs external server](internal-engine-vs-external-server.md).
 
 The live hint under **Max reply tokens** in Settings summarizes effective reply room for your current numbers (via Qube’s output-token budget logic).
 
@@ -52,6 +52,8 @@ The live hint under **Max reply tokens** in Settings summarizes effective reply 
 
 Qube may **scale temperature down slightly on risky turns** (for example long threads, structured list requests, or after an unreliable prior reply) using an internal **generation risk profile**. Your Settings value is still the baseline — risk adjustment is temporary per turn, not a second hidden setting.
 
+On an **External Server** that isn't on this computer, the model's own settings apply in place of Temperature and the sampling settings below, unless you change that for the connection. See [Internal engine vs external server](internal-engine-vs-external-server.md).
+
 Temperature does **not** change routing, retrieval, or Memory. It only affects how the model chooses the next token during the reply.
 
 ## Context limit vs max reply tokens
@@ -59,7 +61,7 @@ Temperature does **not** change routing, retrieval, or Memory. It only affects h
 These are related but not the same knob:
 
 - **Context limit** — ceiling for **prompt + reply together** in one inference call.
-- **Limit maximum reply length** — when **on** (default), each reply stops after at most **Max reply tokens** (default 4,096), even if the window has spare room.
+- **Limit maximum reply length** — when **on** (default), each reply stops after at most **Max reply tokens** (default 4,096), even if the window has spare room. When a model on an **External Server** thinks before it answers, that number counts for the answer; the thinking gets room of its own.
 - When **Limit maximum reply length** is **off**, the reply may grow until the context window is full minus whatever the prompt already consumed.
 
 Large prompts shorten replies: long **Chat history**, big Library retrievals, or pasted text leave fewer tokens for the answer. If replies truncate unexpectedly, try lowering **Chat history**, raising **Context limit** (if hardware allows), turning **off** the reply cap, or shortening the question.
@@ -91,7 +93,7 @@ Under **Show advanced generation settings** in **Settings → AI & Models**:
 | **Repeat penalty** | Discourage repeating recent words (default 1.1; may be nudged by risk profile) |
 | **Presence penalty** | Discourage reusing tokens already in the output (default 0.0) |
 
-Defaults work for most models. Change these when tuning repetition or diversity on a specific `.gguf`.
+On an External Server, only the settings it knows are sent. Defaults work for most models. Change these when tuning repetition or diversity on a specific `.gguf`.
 
 ## Truncated or cut-off replies
 

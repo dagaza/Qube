@@ -36,9 +36,9 @@ Qube may connect to the internet only in situations such as the following (not a
 | **Web discovery & research** | When you enable Hybrid Internet Mode, use `@internet`, or similar features, queries and necessary request metadata are sent to **search or API providers you configure** (privacy tier and provider settings are in **Settings → Privacy & data**). |
 | **Live Sources** | Retrieve public documents or metadata from sources you request (e.g. arXiv, filings, case law adapters). |
 | **License validation** | If you use a Pro license, validate entitlement with the licensing endpoint (no chat content). |
-| **Third-party inference endpoints** | Only if **you** configure local or remote LM Studio, Ollama, or other integrations — traffic goes to **your** endpoints, not our servers. |
+| **Third-party inference endpoints** | Only if **you** choose an external server for the AI model: LM Studio, Ollama or another one, on your computer, your network or the internet. Traffic goes to **your** endpoints, not our servers. The server gets your messages and what a reply needs, such as the chat so far, attached text, passages from your Library, memories, custom instructions and web results; it also gets background work such as picking out memories. For a server that isn't on your computer, Qube **asks you before the first message**, and says whether it is on your private network or on the internet. What the server keeps is up to whoever runs it. |
 
-Outbound behavior for web discovery is summarized in-app under **What leaves your device** for your chosen privacy tier.
+Outbound behavior for web discovery is summarized in-app under **What leaves your device** for your chosen privacy tier. The same place names the server that gets your chats, if you use one. Keys for such servers are kept in your system's keychain or, without one, in a file that only you can read.
 
 ## What we do not do
 

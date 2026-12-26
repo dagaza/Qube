@@ -74,6 +74,8 @@ def synthesis_note(status: str, *, window_tokens: int = 0) -> str:
         hpw.STATUS_EMPTY: "the model returned no text",
         hpw.STATUS_CANCELLED: "the model's work was interrupted by another request",
         hpw.STATUS_FAILED: "the model call failed",
+        hpw.STATUS_ENGINE_SWITCHED: "you switched to an external server while this was running, and a search that began on this "
+                                    "computer isn't sent there",
     }
     reason = reasons.get(status)
     if not reason:

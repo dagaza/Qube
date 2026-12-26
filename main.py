@@ -867,6 +867,10 @@ class Qube:
             message = str((payload or {}).get("message") or "")
             self._failed_turn = (sid, message)
             self.window.conversations_view.show_turn_error(sid, message)
+        elif kind in ("message_shortened", "prompt_cut", "answered_without_thinking", "other_model"):
+            self.window.conversations_view.show_message_note(
+                sid, str(payload.get("message_id") or ""), str(payload.get("message") or "")
+            )
         elif kind == "document_partial":
             self.window.emit_notification(
                 document_partial_event(
@@ -926,7 +930,13 @@ class Qube:
         return ensure_main_llm_for_chat(
             self.window,
             is_dark=getattr(self.window, "_is_dark_theme", True),
-        )
+        ) and self._may_use_server()
+
+    def _may_use_server(self) -> bool:
+        """An external server that isn't on this computer gets nothing before the user agreed (CD13)."""
+        from ui.components.inference_consent_dialog import may_use_server
+
+        return self.llm_worker.engine_mode == "internal" or may_use_server(self.window, self.llm_worker.connection)
 
     def _on_audio_captured(self, audio_bytes: bytes) -> None:
         """Assign a monotonic job epoch and hand captured audio to STT."""
@@ -993,7 +1003,6 @@ class Qube:
     def _handle_voice_prompt(self, text: str, job_epoch: int = 0):
         from core.input_source import INPUT_SOURCE_VOICE
         from core.voice_stt_pipeline import is_voice_stt_job_current
-        from ui.bootstrap_feature_prompts import ensure_main_llm_for_chat
 
         if not is_voice_stt_job_current(int(job_epoch), int(self._voice_stt_epoch)):
             logger.info(
@@ -1014,10 +1023,7 @@ class Qube:
             self.window.update_status("Idle", force=True)
             return
 
-        if not ensure_main_llm_for_chat(
-            self.window,
-            is_dark=getattr(self.window, "_is_dark_theme", True),
-        ):
+        if not self._before_chat_send():
             conv = self.window.conversations_view
             conv._voice_turn_active = False
             conv._voice_capture_active = False
@@ -1431,7 +1437,7 @@ class Qube:
     # ------------------------------------------------------------------ #
 
     def _on_engine_mode_changed(self, mode: str) -> None:
-        """Switch between localhost OpenAI server and in-process llama.cpp."""
+        """Switch between the external server and in-process llama.cpp."""
         if hasattr(self, "llm_worker"):
             self.llm_worker.set_engine_mode(str(mode))
             if (

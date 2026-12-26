@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from core import app_settings as app
+from core.inference.connections import ConnectionStore
 from core.settings_store import get_settings_store
 
 SECTION_SETTING_KEYS: dict[str, tuple[str, ...]] = {
@@ -149,7 +150,9 @@ def reset_settings_section(section_id: str) -> set[str]:
     store = get_settings_store()
     before = store.effective_snapshot()
     for key in keys:
-        if store.contains(key):
+        if key == app.KEY_INFERENCE_CONNECTIONS:
+            ConnectionStore().reset()  # keeps the user's own (CD50)
+        elif store.contains(key):
             store.remove(key)
     after = store.effective_snapshot()
     return {key for key in keys if before.get(key) != after.get(key)}

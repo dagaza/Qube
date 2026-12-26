@@ -1183,6 +1183,9 @@ class ReasoningBlock(QFrame):
 
     def finish(self, seconds: float | None = None, cut_short: str = "") -> None:
         if self._finished:
+            if cut_short and not self._cut_short:  # an external server was asked again only after it had ended (CD57)
+                self._cut_short = str(cut_short)
+                self._refresh_title()
             return
         self._finished = True
         self._timer.stop()
@@ -1232,7 +1235,7 @@ class ReasoningBlock(QFrame):
 
 
 class TurnErrorLabel(QLabel):
-    """Why a reply failed, in the chat under what arrived of it. It isn't part of the reply, and isn't saved."""
+    """Why a reply failed, under what arrived of it, or a note under the user's message. It isn't saved."""
 
     def __init__(self, message: str, parent=None):
         super().__init__(message, parent)
@@ -2004,6 +2007,7 @@ class ConversationsView(QWidget):
         self._pending_stream_tokens_by_session: dict[str, str] = {}
         # A chat's failed last reply: the explanation, and how many messages the chat had then.
         self._turn_errors_by_session: dict[str, tuple[str, int]] = {}
+        self._message_notes: dict[str, list[str]] = {}  # message id -> the notes under it, until Qube closes
         # Think: reasoning (and its end) that arrived while the chat was off-screen.
         self._pending_stream_reasoning_by_session: dict[str, str] = {}
         self._pending_stream_reasoning_end_by_session: dict[str, dict] = {}
@@ -4016,11 +4020,33 @@ class ConversationsView(QWidget):
     def _add_turn_error_row(self, message: str) -> None:
         self._hide_agent_typing_row()
         self._clear_placeholders()
-        label = TurnErrorLabel(message)
+        self._add_note_row(message)
+
+    def show_message_note(self, session_id: str, message_id: str, note: str) -> None:
+        """A note under the user's last message, such as that only its start was used (CD45). The reply comes below it, or is
+        there already."""
+        self._message_notes.setdefault(message_id, []).append(note)
+        if session_id == str(getattr(self, "active_session_id", "") or ""):
+            self._add_note_row(note, self._row_below_last_question())
+            self._scroll_to_bottom()
+
+    def _row_below_last_question(self) -> int:
+        """Below the user's last message and its notes; -1, the end, without one."""
+        rows = [self.transcript_layout.itemAt(i).widget() for i in range(self.transcript_layout.count())]
+        asked = [i for i, row in enumerate(rows) if isinstance(row, MessageWrapper) and row.is_user]
+        if not asked:
+            return -1
+        at = asked[-1] + 1
+        while at < len(rows) and isinstance(rows[at], MessageWrapper) and isinstance(rows[at].bubble, TurnErrorLabel):
+            at += 1
+        return at
+
+    def _add_note_row(self, note: str, at: int = -1) -> None:
+        label = TurnErrorLabel(note)
         self._style_turn_error(label)
         wrapper = MessageWrapper(label, is_user=False)
         self._register_reader_focus_tracking(wrapper)
-        self.transcript_layout.addWidget(wrapper)
+        self.transcript_layout.insertWidget(at, wrapper)
 
     def _style_turn_error(self, label: TurnErrorLabel) -> None:
         theme = self._theme(getattr(self.window(), "_is_dark_theme", True))
@@ -5548,6 +5574,8 @@ class ConversationsView(QWidget):
         for msg in history:
             if msg["role"] == "user":
                 self.log_user_message(msg["content"])
+                for note in self._message_notes.get(str(msg.get("id") or ""), ()):
+                    self._add_note_row(note)
             elif msg["role"] == "assistant":
                 content = msg["content"]
                 saved_reasoning = msg.get("reasoning")

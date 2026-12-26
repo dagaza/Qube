@@ -52,6 +52,8 @@ privacy tier, web search privacy, discovery privacy, private search tier, searxn
 | Page fetch after URL pick | Direct to destination site | Direct to destination site | Direct to destination site |
 | Qube cloud logging of queries | **No** | **No** | **No** |
 
+The card's **AI model** line is about your chats, not about web search: it says whether the model runs in Qube or which server gets them. See [Connect to a company or cloud model](connect-to-a-company-or-cloud-model.md).
+
 Enable **Web search log** under **Settings → Privacy & data** only when debugging — it can record query text locally unless you launch with redact flags (see [Diagnostic logs](diagnostic-logs-advanced-settings.md)).
 
 ## How to choose a tier

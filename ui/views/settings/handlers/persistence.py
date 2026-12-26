@@ -122,6 +122,7 @@ from ui.views.settings.controls import (
     NoScrollSlider,
     NoScrollSpinBox,
 )
+from ui.views.settings.handlers.ai_models import ENGINE_MODES
 from ui.views.settings.registry import SETTINGS_SECTIONS, resolve_section_id
 from ui.views.settings.sections import (
     advanced,
@@ -344,12 +345,8 @@ class PersistenceHandlersMixin:
             win._apply_ui_language()
 
     def _sync_ui_from_persisted_settings(self) -> None:
-        engine_modes = [
-            ("Internal Engine (native)", "internal"),
-            ("External Server (localhost)", "external"),
-        ]
         em = get_engine_mode()
-        engine_label = next((lbl for lbl, m in engine_modes if m == em), engine_modes[0][0])
+        engine_label = next((lbl for lbl, m in ENGINE_MODES if m == em), ENGINE_MODES[0][0])
         if hasattr(self, "engine_selector"):
             self.engine_selector.blockSignals(True)
             self.engine_selector.setText(engine_label)

@@ -1,16 +1,18 @@
 """Errors that say what happened (external inference plan, C5a; §5.8, CD34)."""
 from __future__ import annotations
 
+import logging
 import types
 
+import httpx
 import pytest
-import requests
 from PyQt6.QtCore import Qt
 
 import workers.llm_worker as llm_worker
 from core.inference.connections import InferenceConnection
 from core.inference.errors import from_end, from_exception, from_stream
 from core.inference.sse import StreamError
+from core.inference.stream_reader import StreamReader
 from core.llm_execution_contract import PrimaryEngineTask
 from core.notification_types import NotificationSeverity
 from tests.external_engine_bench import ExternalBench, worker_log
@@ -19,6 +21,12 @@ from ui.views.conversations_view import MessageWrapper, TurnErrorLabel
 
 HALF = "Tomatoes like"
 SECRET = "sk-made-up"
+
+
+@pytest.fixture(autouse=True)
+def _no_waits(monkeypatch) -> None:
+    """A busy server is asked three times (C7e); only the last answer counts here."""
+    monkeypatch.setattr(StreamReader, "_pause", lambda *_args: True)
 
 
 @pytest.fixture(scope="module")
@@ -51,9 +59,9 @@ REFUSALS = {
     "busy, no time": (error(429, "slow down"), "RateLimited", "The server is busy. Try again in a moment."),
     "out of memory": (error(500, "model requires more system memory"), "ServerError", "The server returned an error (500): model requires more system memory"),
     "a proxy's page": (error(502, "Bad gateway", shape="html"), "ServerError", "The server returned an error (502)."),
-    "LM Studio, too long": (error(400, LM_STUDIO_TOO_LONG, shape="ollama"), "ContextOverflow", "This is longer than the model's context window."),
-    "vLLM, too long": (error(400, "This model's maximum context length is 4096 tokens.", shape="vllm"), "ContextOverflow", "This is longer"),
-    "OpenAI, too long": (error(400, "Please reduce it.", code="context_length_exceeded"), "ContextOverflow", "This is longer"),
+    "LM Studio, too long": (error(400, LM_STUDIO_TOO_LONG, shape="ollama"), "ContextOverflow", "This question, with what Qube added to answer it, is longer than the model's context window."),
+    "vLLM, too long": (error(400, "This model's maximum context length is 4096 tokens.", shape="vllm"), "ContextOverflow", "This question, with what Qube added to answer it, is longer than the model's context window."),
+    "OpenAI, too long": (error(400, "Please reduce it.", code="context_length_exceeded"), "ContextOverflow", "This question, with what Qube added to answer it, is longer than the model's context window."),
     "Azure's filter": (error(400, "Filtered.", code="content_filter"), "ContentFiltered", "The server's content filter blocked this request."),
     "a parameter": (error(400, "Unknown field: top_k", param="top_k"), "Refused", "The server refused the request (400): Unknown field: top_k"),
 }
@@ -162,17 +170,17 @@ def test_a_loop_that_qube_ended_is_no_failure(bench) -> None:
         (completion("Hm.\n</think>\n\nFine."), "Fine.", ""),
         (completion(None, finish_reason="length"), "", "gave no text (finish reason: length)"),
         (error(500, "out of memory"), "", "ServerError (500): out of memory"),
-        (error(200, "a page", shape="html"), "", "can't be read"),
-        (lambda handler, _body: handler.send_json(200, {"choices": []}), "", "can't be read"),
-        (lambda handler, _body: handler.send_json(200, {"choices": ["Fine."]}), "", "can't be read"),
+        (error(200, "a page", shape="html"), "", "Unreadable"),
+        (lambda handler, _body: handler.send_json(200, {"choices": []}), "", "Unreadable"),
+        (lambda handler, _body: handler.send_json(200, {"choices": ["Fine."]}), "", "Unreadable"),
     ],
 )
 def test_a_helper_job(bench, reply, answer, logged) -> None:
     bench.server.reply = reply
-    with worker_log() as log:
+    with worker_log() as everything, worker_log(logging.WARNING) as problems:
         assert bench.worker.generate(task=PrimaryEngineTask.memory_extraction, system="s", user="u") == answer
-    assert (logged in "".join(log)) if logged else not log
-    assert "http" not in "".join(log)
+    assert (logged in "".join(problems)) if logged else not problems
+    assert "http" not in "".join(everything)
 
 
 def test_a_failed_report_is_logged_without_an_address(bench) -> None:
@@ -188,7 +196,7 @@ SERVER = InferenceConnection("x", "vLLM", "vllm", f"http://me:{SECRET}@10.0.0.5:
 
 
 def test_a_key_in_the_address_is_never_shown() -> None:
-    failure = from_exception(requests.ConnectionError(f"Max retries: {SERVER.base_url}"), SERVER)
+    failure = from_exception(httpx.ConnectError(f"Max retries: {SERVER.base_url}"), SERVER)
     assert "(10.0.0.5:8000)" in failure.message and SECRET not in str(failure.notice(SERVER)) + failure.for_log(SERVER)
 
 

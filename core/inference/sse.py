@@ -33,7 +33,9 @@ class Finish:
 @dataclass(frozen=True)
 class Usage:
     prompt_tokens: int | None
-    completion_tokens: int | None
+    completion_tokens: int | None  # reasoning included
+    cached_tokens: int | None = None  # of the prompt, already known to the server
+    reasoning_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -48,15 +50,28 @@ class StreamError:
     message: str
     code: Any = None
     param: str | None = None
+    window: int | None = None  # llama-server's fields for a prompt that is too long
+    prompt_tokens: int | None = None
 
 
 StreamEvent = Content | Reasoning | Finish | Usage | AnsweredBy | StreamError
 
 
+def lines(pieces: Iterable[bytes]) -> Iterator[bytes]:
+    """A reply's lines, each as soon as it is whole. ``httpx`` would also split inside a text, at U+2028 (CV55)."""
+    rest = b""
+    for piece in pieces:
+        found = (rest + piece).splitlines(keepends=True)
+        rest = found.pop() if found and not found[-1].endswith(b"\n") else b""
+        yield from found
+    if rest:
+        yield rest
+
+
 def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
     """The events of a reply's raw lines, up to ``[DONE]`` or an error.
 
-    Lines come as bytes and are UTF-8, whatever the headers say (CV34): let ``requests`` split them, never decode them.
+    Lines come as bytes and are UTF-8, whatever the headers say (CV34).
     """
     named = finished = False
     broken = 0
@@ -90,7 +105,13 @@ def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
             finished = finished or isinstance(event, Finish)
             yield event
         if isinstance(packet.get("usage"), dict):
-            yield Usage(_count(packet["usage"], "prompt_tokens"), _count(packet["usage"], "completion_tokens"))
+            yield usage_of(packet["usage"])
+
+
+def usage_of(usage: dict[str, Any]) -> Usage:
+    return Usage(_count(usage, "prompt_tokens"), _count(usage, "completion_tokens"),
+                 _count(usage.get("prompt_tokens_details"), "cached_tokens"),
+                 _count(usage.get("completion_tokens_details"), "reasoning_tokens"))
 
 
 def _choice(choices: Any) -> Iterator[StreamEvent]:
@@ -115,12 +136,13 @@ def _text(delta: dict[str, Any], field: str) -> str:
     return value if isinstance(value, str) else ""
 
 
-def _count(usage: dict[str, Any], field: str) -> int | None:
-    return usage[field] if isinstance(usage.get(field), int) else None
+def _count(usage: Any, field: str) -> int | None:
+    return usage[field] if isinstance(usage, dict) and isinstance(usage.get(field), int) else None
 
 
 def error_of(error: Any) -> StreamError:
     """OpenAI's servers send an object, LM Studio sometimes a bare string (CV42)."""
     if not isinstance(error, dict):
         return StreamError(str(error))
-    return StreamError(str(error.get("message") or error), error.get("code"), error.get("param"))
+    return StreamError(str(error.get("message") or error), error.get("code"), error.get("param"),
+                       _count(error, "n_ctx"), _count(error, "n_prompt_tokens"))

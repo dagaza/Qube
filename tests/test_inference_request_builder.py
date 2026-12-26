@@ -106,7 +106,7 @@ def test_the_chat_goes_on_after_failures(bench, failures) -> None:
     first = bench.ask("One?")
     questions = [f"Failed {i}?" for i in range(failures)]
     for question in questions:
-        bench.server.replies.append(error(503))
+        bench.server.replies.append(error(500))
         assert bench.ask(question, first.session).saved_reply is None
     assert bench.ask("Now?", first.session).explained == ""
     *_before, last = bench.server.requests[-1].body["messages"]
@@ -117,7 +117,7 @@ def test_the_chat_goes_on_after_failures(bench, failures) -> None:
 
 
 def test_the_first_question_failed_and_is_sent_again(bench) -> None:
-    bench.server.replies.append(error(503))
+    bench.server.replies.append(error(500))
     first = bench.ask("One?")
     assert bench.ask("One?", first.session).explained == ""
     assert str(bench.server.requests[-1].body["messages"]).count("One?") == 1

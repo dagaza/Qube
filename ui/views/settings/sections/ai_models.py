@@ -47,7 +47,7 @@ from ui.components.instructions_editor import NoticeLabel
 from ui.components.selector_button import SelectorButton
 from ui.components.toggle import PrestigeToggle
 from ui.views.settings.handlers.bootstrap_downloads import make_bootstrap_download_row
-from ui.views.settings.external_model_row import ExternalModelRow
+from ui.views.settings.external_model_row import ExternalModelRow, SamplingNotice
 from ui.views.settings.controls import (
     NoScrollDoubleSpinBox,
     NoScrollSlider,
@@ -102,15 +102,16 @@ def build_section(host, *, is_dark: bool) -> QWidget:
 
     host.engine_selector.setToolTip(
         "Internal runs downloaded .gguf models on this device. "
-        "External connects to LM Studio or Ollama."
+        "External sends your messages to a server that runs models, such as LM Studio or Ollama."
     )
     host.provider_selector.setToolTip(
-        "OpenAI-compatible server to use when External inference is selected."
+        "The server that answers. Choose “Manage connections…” to add your own."
     )
 
     add_settings_field_row(engine_form, "AI Engine", host.engine_selector)
-    add_settings_field_row(engine_form, "External Provider", host.provider_selector)
+    add_settings_field_row(engine_form, "Connection", host.provider_selector)
     host.external_model_row = ExternalModelRow(host, is_dark=is_dark)
+    host.external_model_row.updated.connect(host._on_external_model_row_updated)
     add_settings_field_row(engine_form, "Model", host.external_model_row)
     add_settings_full_width_row(engine_form, make_external_engine_hint(host))
     engine_card_layout.addWidget(engine_form_host)
@@ -267,6 +268,10 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     host.llm_temp_spin.setSingleStep(0.1)
     host.llm_temp_spin.setValue(get_llm_temperature())
     host._add_generation_form_row(generation_form, "Temperature", _gen_temp_tip, host.llm_temp_spin)
+    host.sampling_notice = SamplingNotice()
+    add_settings_full_width_row(generation_form, host.sampling_notice)
+    host.external_model_row.updated.connect(host.sampling_notice.sync)
+    host.sampling_notice.sync()
 
     host.llm_ctx_spin = NoScrollSpinBox()
     host.llm_ctx_spin.setRange(1024, 128000)

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 from core.conversation_replay import (
     ConversationReplayEngine,
@@ -22,6 +22,7 @@ from core.conversation_replay import (
     session_execution_path,
     user_turn_indices,
 )
+from tests.fixtures.fake_inference_server import FakeInferenceServer, completion, error
 
 
 class ConversationReplayHelpersTests(unittest.TestCase):
@@ -88,15 +89,11 @@ class ConversationReplayHelpersTests(unittest.TestCase):
 
 
 class ConversationReplayExternalTests(unittest.TestCase):
-    @patch("core.conversation_replay.requests.post")
-    def test_external_replay_captures_turn_traces(self, mock_post) -> None:
-        mock_resp = MagicMock()
-        mock_resp.raise_for_status.return_value = None
-        mock_resp.json.return_value = {
-            "choices": [{"message": {"content": "assistant reply"}}]
-        }
-        mock_post.return_value = mock_resp
+    def setUp(self) -> None:
+        self.server = self.enterContext(FakeInferenceServer())
 
+    def test_external_replay_captures_turn_traces(self) -> None:
+        self.server.reply = completion("assistant reply")
         scenario = Scenario(
             name="parity",
             messages=[
@@ -106,7 +103,7 @@ class ConversationReplayExternalTests(unittest.TestCase):
             ],
             backend="external",
             model="test-model",
-            external_api_url="http://127.0.0.1:1234/v1/chat/completions",
+            external_api_url=self.server.chat_url,
         )
         engine = ConversationReplayEngine()
         traces = engine.replay(scenario, backend="external")
@@ -123,25 +120,25 @@ class ConversationReplayExternalTests(unittest.TestCase):
         self.assertEqual(traces[1].turn_index, 1)
         self.assertEqual(traces[1].user_message, "second")
         self.assertEqual(len(traces[1].input_state), 3)
-        payload = mock_post.call_args_list[1].kwargs["json"]
+        payload = self.server.requests[1].body
         self.assertEqual(len(payload["messages"]), 3)
         self.assertEqual(payload["messages"][1]["role"], "assistant")
         self.assertEqual(payload["messages"][1]["content"], "assistant reply")
         self.assertEqual(payload["messages"][-1]["content"], "second")
 
-    @patch("core.conversation_replay.requests.post")
-    def test_external_prompt_is_lm_studio_serialized_body(self, mock_post) -> None:
-        mock_resp = MagicMock()
-        mock_resp.raise_for_status.return_value = None
-        mock_resp.json.return_value = {
-            "choices": [{"message": {"content": "ok"}}]
-        }
-        mock_post.return_value = mock_resp
+    def test_external_replay_names_a_failure(self) -> None:
+        self.server.reply = error(500, "out of memory")
+        scenario = Scenario(messages=[ReplayMessage("user", "hello")], backend="external", external_api_url=self.server.chat_url)
+        (trace,) = ConversationReplayEngine().replay(scenario, backend="external")
+        self.assertEqual(trace.output, "")
+        self.assertIn("(500): out of memory", str(trace.trace))
 
+    def test_external_prompt_is_lm_studio_serialized_body(self) -> None:
         scenario = Scenario(
             messages=[ReplayMessage("user", "hello")],
             backend="external",
             model="m",
+            external_api_url=self.server.chat_url,
         )
         traces = ConversationReplayEngine().replay(scenario, backend="external")
         parsed = json.loads(traces[0].prompt)

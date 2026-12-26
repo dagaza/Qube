@@ -6,9 +6,11 @@ import time
 from pathlib import Path
 
 import pytest
-import requests
 
 from core import helper_progress_wait as hpw
+from core.inference.client import InferenceClient
+from core.inference.connections import InferenceConnection
+from core.inference.errors import RequestFailed
 from core.inference.reasoning import separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, Usage, parse
 from core.inference.stream_reader import Opened, StreamReader
@@ -45,6 +47,9 @@ def _chunk(finish_reason=None, **delta) -> dict:
         ([_chunk(reasoning="r", content="a")], [Reasoning("r"), Content("a")]),
         ([{"choices": [], "usage": {"prompt_tokens": 9, "completion_tokens": 2}}], [Usage(9, 2)]),
         ([{"usage": {"prompt_tokens": None}}, {"usage": None}], [Usage(None, None)]),
+        ([{"choices": [], "usage": {"prompt_tokens": 9, "completion_tokens": 5, "prompt_tokens_details": {"cached_tokens": 8},
+                                    "completion_tokens_details": {"reasoning_tokens": 3}}}], [Usage(9, 5, 8, 3)]),
+        ([{"usage": {"prompt_tokens": 9, "completion_tokens": 5, "prompt_tokens_details": None}}], [Usage(9, 5)]),
         ([_chunk(content="a") | {"model": "m"}, _chunk(content="b") | {"model": "m"}], [AnsweredBy("m"), Content("a"), Content("b")]),
         ([{"error": {"message": "full", "code": 500, "param": "p"}}, _chunk(content="a")], [StreamError("full", 500, "p")]),
         ([{"error": "full"}], [StreamError("full")]),
@@ -85,8 +90,12 @@ def bench(_bench):
     return _bench
 
 
+def _reader(server) -> StreamReader:
+    return InferenceClient().stream_chat(InferenceConnection("x", "The server", "lmstudio", server.base_url), {"messages": []}, timeouts=(2, 2))
+
+
 def _read(server, cancelled=lambda: False) -> list:
-    return list(StreamReader(server.chat_url, {"messages": []}, timeout=(2, 2)).events(cancelled))
+    return list(_reader(server).events(cancelled))
 
 
 def test_events_come_in_order_and_errors_come_through(bench) -> None:
@@ -96,14 +105,15 @@ def test_events_come_in_order_and_errors_come_through(bench) -> None:
     assert isinstance(opened, Opened)
     assert "".join(e.text for e in events if isinstance(e, Content)) == "".join(map(str, range(200)))
     server.reply = error(503)
-    with pytest.raises(requests.HTTPError):
+    with pytest.raises(RequestFailed) as failed:
         _read(server)
+    assert (failed.value.failure.kind, failed.value.failure.status) == ("ServerError", 503)
 
 
 def test_nothing_is_given_after_stop(bench) -> None:
     bench.server.reply = stream(*[text("a")] * 5, finish())
     seen: list = []
-    reader = StreamReader(bench.server.chat_url, {"messages": []}, timeout=(2, 2))
+    reader = _reader(bench.server)
     for event in reader.events(lambda: len(seen) >= 2):
         seen.append(event)
         time.sleep(0.05)

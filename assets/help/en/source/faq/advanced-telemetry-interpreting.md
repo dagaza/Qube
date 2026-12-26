@@ -74,7 +74,7 @@ Populated when an **Internal Engine** `.gguf` is loaded:
 | **Confidence** | Classifier confidence for capability detection |
 | **Publisher guidance** | README-derived publisher contract when available |
 
-When **External Server** is selected or no native model is loaded, fields show **—** (engine mode may still appear). This card does **not** describe the remote LM Studio/Ollama model.
+When **External Server** is selected or no native model is loaded, fields show **—** (engine mode may still appear). This card does **not** describe the model on the server; see the status line in **Settings → AI & Models** instead.
 
 ## Router Intelligence
 

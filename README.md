@@ -42,14 +42,14 @@ Optional **voice input**, text-to-speech, and a **Desktop Companion** orb are av
 
 ## Why Qube?
 
-- **Private by default** — chat, Library, and long-term memory stay on your device; no cloud chat API required
+- **Private by default** — chat, Library, and long-term memory stay on your device; no cloud chat API required; Qube asks before it uses a server elsewhere
 - **Grounded answers** — cognitive router plus **`@` tools**; weak retrieval is dropped instead of faked citations
 - **Memory you control** — automatic fact extraction, **Memory Manager** edit/flag/delete, and a **negative list** so deleted facts stay gone
 - **Research built in** — **58+ Live Source** adapters, private web discovery by default, async **`@research`** reports
 - **Transparent** — local **Telemetry**, **INSPECT RETRIEVAL**, and opt-in diagnostic logs (on-device only — not vendor analytics)
 - **Ready after install** — Recommended bootstrap bundles sidecar, **search embeddings**, and an optional main model — not a blank shell
 - **Help inside the app** — **`@help`** and **`?` tours** on every major screen
-- **Your hardware** — built-in GGUF engine with **CPU / Vulkan / CUDA** release builds on Windows and Linux, **Metal** on macOS, or plug in **LM Studio** / **Ollama**
+- **Your hardware** — built-in GGUF engine with **CPU / Vulkan / CUDA** release builds on Windows and Linux, **Metal** on macOS, or plug in **LM Studio**, **Ollama** or any other **OpenAI-compatible server**, on this computer or elsewhere
 - **Voice & accessibility (optional)** — push-to-talk, wake word, streaming TTS, barge-in, and **Desktop Companion** for hands-free when your setup allows
 
 ---
@@ -70,7 +70,7 @@ Optional **voice input**, text-to-speech, and a **Desktop Companion** orb are av
 
 **Transparency** — **Advanced Telemetry** (local hardware + routing stats), per-reply **INSPECT RETRIEVAL**, and **Settings → Diagnostics** / **Settings → Privacy & data** diagnostic logs with redaction options. Web discovery defaults to **private** search (DuckDuckGo + Wikipedia); point at **your SearXNG** when you want self-hosted SERP.
 
-**Model Manager** — Search Hugging Face, browse curated picks, read model READMEs in-app, and download **.gguf** quantizations with disk-space guardrails. Run natively or point at an external server.
+**Model Manager** — Search Hugging Face, browse curated picks, read model READMEs in-app, and download **.gguf** quantizations with disk-space guardrails. Run them natively, or connect to a server: LM Studio, Ollama, vLLM, llama.cpp, LiteLLM and others.
 
 **Built-in help** — Full guides in **Library → Qube**, searchable with **`@[tool:help]`** from chat (same retrieval pipeline as your docs, separate scope). **`?` guided tours** on every major screen.
 
@@ -165,8 +165,8 @@ Maintainers: [`winget/README.md`](winget/README.md) · [`chocolatey/README.md`](
 
 ### First launch
 
-1. **Complete setup** — On first run, Qube shows a **Recommended** preset: required sidecar + **search embeddings**, optional **Whisper** / **Kokoro TTS**, and (by default) a **main chat model** sized for ~16 GB RAM — with disk/memory feasibility checks. Uncheck voice models if RAM is tight; uncheck the main LLM if you will use **LM Studio** or **Ollama** instead.
-2. **Or use an external backend** — Point Qube at **LM Studio** or **Ollama** under **Settings → AI & Models**; add more weights anytime in **Model Manager**.
+1. **Complete setup** — On first run, Qube shows a **Recommended** preset: required sidecar + **search embeddings**, optional **Whisper** / **Kokoro TTS**, and (by default) a **main chat model** sized for ~16 GB RAM — with disk/memory feasibility checks. Uncheck voice models if RAM is tight; uncheck the main LLM if you will use **LM Studio**, **Ollama** or another server instead.
+2. **Or use an external backend** — Point Qube at **LM Studio**, **Ollama** or any other **OpenAI-compatible server** under **Settings → AI & Models**; add more weights anytime in **Model Manager**.
 3. **Start in Conversations** — Type a question, attach **`@library`** or **`@evidence`** when you want grounding, or press **?** for a guided tour. Enable voice under **Settings → Voice & Audio** when you want hands-free input.
 
 > **Tip:** At 16 GB RAM, start with a small model (for example Nemotron 3 Nano 4B). See **Settings → General → Discovery** to enable hardware-fit suggestions in Model Manager.
@@ -252,7 +252,7 @@ The pre–launch rewrite README (453 lines of technical detail) is preserved at 
 
 ## How Qube compares
 
-**LM Studio** excels at running and serving models; **SillyTavern** at prompt craft and character workflows; **Odysseus** at a broad self-hosted workspace. **Qube targets a different job:** a **native desktop assistant** with automatic routing to Library, memory, or live sources; **`@` composer control**; an editable **Memory Manager**; and **in-app help** — with optional voice and a lean PyQt shell on tight RAM. Qube can use **LM Studio or Ollama** as its inference backend.
+**LM Studio** excels at running and serving models; **SillyTavern** at prompt craft and character workflows; **Odysseus** at a broad self-hosted workspace. **Qube targets a different job:** a **native desktop assistant** with automatic routing to Library, memory, or live sources; **`@` composer control**; an editable **Memory Manager**; and **in-app help** — with optional voice and a lean PyQt shell on tight RAM. Qube can use **LM Studio, Ollama or any other OpenAI-compatible server** as its inference backend.
 
 ---
 

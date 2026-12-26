@@ -111,6 +111,7 @@ The sidebar groups related pages. Expand a group label to see its sections.
 | Conversations vs memory context | [Conversations vs memory context](faq/conversations-vs-memory-context.md) |
 | Chat history vs export | [Chat history vs export](faq/chat-history-vs-export.md) |
 | Internal engine vs external server | [Internal engine vs external server](faq/internal-engine-vs-external-server.md) |
+| Connect to a company or cloud model | [Connect to a company or cloud model](faq/connect-to-a-company-or-cloud-model.md) |
 | Generation parameters (temperature, context) | [Generation parameters](faq/generation-parameters.md) |
 | GPU layers & hardware tuning | [Hardware tuning (Internal Engine)](faq/hardware-tuning-internal-engine.md) |
 | Interpreting Telemetry / TTFT | [Advanced Telemetry — interpreting](faq/advanced-telemetry-interpreting.md) |

@@ -14,8 +14,6 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Literal
 
-import requests
-
 from core.canonical_request import CanonicalRequestExporter
 from core.canonical_request_adapters import LMStudioAdapter
 from core.canonical_trace_diff import CanonicalTrace, find_first_divergence
@@ -25,6 +23,9 @@ from core.prior_turn_reliability import (
     history_contains_suppressed_assistant,
 )
 from core.golden_trace_capture import build_golden_trace
+from core.inference.client import inference_client
+from core.inference.connections import InferenceConnection
+from core.inference.errors import RequestFailed
 
 logger = logging.getLogger("Qube.ConversationReplay")
 
@@ -441,21 +442,9 @@ class ConversationReplayEngine:
         output = ""
         error: str | None = None
         try:
-            response = requests.post(
-                url,
-                json=payload,
-                timeout=self._timeout_seconds,
-                headers={"Connection": "close"},
-            )
-            response.raise_for_status()
-            body = response.json()
-            output = str(
-                (body.get("choices") or [{}])[0]
-                .get("message", {})
-                .get("content", "")
-                or ""
-            )
-        except Exception as exc:
+            server = InferenceConnection("replay", "The external server", "openai", url.removesuffix("/chat/completions"))
+            output = inference_client.complete(server, payload, timeouts=(self._timeout_seconds, self._timeout_seconds)).text
+        except RequestFailed as exc:
             error = str(exc)
             logger.warning(
                 "[ConversationReplay] external turn %s failed: %s",

@@ -44,6 +44,8 @@ def _isolate_user_home() -> tuple[str, str]:
         test_data = Path(os.environ["LOCALAPPDATA"]) / "Qube"
     else:
         test_data = Path(root) / ".qube"
+    # The keychain doesn't follow HOME: no test may ever ask the developer's own (external inference plan, C9).
+    os.environ["PYTHON_KEYRING_BACKEND"] = "keyring.backends.null.Keyring"
     # XDG overrides would otherwise keep pointing at the real home.
     for var, sub in (("XDG_CONFIG_HOME", ".config"), ("XDG_DATA_HOME", ".local/share"), ("XDG_STATE_HOME", ".local/state")):
         os.environ[var] = os.path.join(root, sub)
@@ -78,6 +80,17 @@ def pytest_sessionfinish(session, exitstatus):
     # on Windows after all tests pass. Force a clean exit so CI sees success.
     if exitstatus == 0 and sys.platform == "win32":
         os._exit(0)
+
+
+_KEPT = []  # the application, until ``pytest_unconfigure``
+
+
+def pytest_unconfigure(config):
+    """As ``qube_entry.run`` does before the application goes: PyQt's own clean-up can crash (CV76)."""
+    if getattr(sys.modules.get("PyQt6.QtCore"), "__file__", None):
+        from core.qt_exit import delete_qobjects
+
+        delete_qobjects()
 
 
 @pytest.fixture(autouse=True)
@@ -161,6 +174,7 @@ def qapp_cls():
 def _qube_app(qapp_cls):
     """Create (or reuse) a QApplication before any widget construction."""
     app = qapp_cls.instance() or qapp_cls([])
+    _KEPT.append(app)
     yield app
 
 
@@ -230,6 +244,10 @@ def main_window(_qube_app, mock_workers):
     timer = getattr(win, "telemetry_timer", None)
     if timer is not None:
         timer.stop()
+    memory = win._memory_manager_view
+    if memory is not None:  # as ``Qube._graceful_shutdown`` does: a running thread can't be deleted
+        memory.worker.shutdown()
+        memory.worker.wait(5000)
     win.close()
     _qube_app.processEvents()
 
