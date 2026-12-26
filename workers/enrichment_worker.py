@@ -1072,7 +1072,7 @@ STRICT RULES:
 Return JSON ONLY in exactly this schema:
 
 [
-  {{
+  {
     "subject": "user" | "third_party" | "system",
     "source_role": "user" | "assistant" | "derived",
     "durability": "long_term" | "session" | "transient",
@@ -1084,7 +1084,7 @@ Return JSON ONLY in exactly this schema:
     "safe_to_act_after": null,
     "action_constraints": null,
     "authority": null
-  }}
+  }
 ]
 
 NEGATIVE EXAMPLES (illustrative only — do NOT copy names / details):
@@ -1112,7 +1112,7 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
   Conversation:
     user: Please remember that my driving license expires next July.
   -> [
-    {{
+    {
       "subject": "user",
       "source_role": "user",
       "durability": "long_term",
@@ -1120,13 +1120,13 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
       "content": "The user's driving license expires next July.",
       "provenance_quote": "Please remember that my driving license expires next July.",
       "confidence": 0.95
-    }}
+    }
   ]
 
   Conversation:
     user: I always take my coffee black, no sugar.
   -> [
-    {{
+    {
       "subject": "user",
       "source_role": "user",
       "durability": "long_term",
@@ -1134,7 +1134,7 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
       "content": "The user drinks coffee black with no sugar.",
       "provenance_quote": "I always take my coffee black, no sugar.",
       "confidence": 0.92
-    }}
+    }
   ]
 
 ===== END OF EXAMPLES — everything below is the REAL conversation =====
