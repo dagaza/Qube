@@ -94,7 +94,7 @@ class SettingsTextValidation:
 
 
 # Objects that hold a record for each id. The other objects hold a number for each.
-_RECORD_SETTINGS = frozenset({"qube.inference.connections", "qube.knowledge.provider_credentials"})
+_RECORD_SETTINGS = frozenset({"qube.knowledge.provider_credentials"})
 
 
 class SettingsStore:
@@ -428,6 +428,8 @@ class SettingsStore:
                 return self._coerce_knowledge_source_preferences(value)
             if not isinstance(value, dict):
                 return _SKIP
+            if key == "qube.inference.connections":  # an entry that can't be read is skipped there, not lost here
+                return {str(k): v for k, v in value.items()}
             if key in _RECORD_SETTINGS:
                 return {str(k): dict(v) for k, v in value.items() if isinstance(v, dict)}
             out: dict[str, float] = {}

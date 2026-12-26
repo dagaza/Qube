@@ -1,30 +1,41 @@
-"""The servers Qube can send its requests to, and which one is in use (external inference plan, C2a).
+"""The servers Qube can send its requests to, and which one is in use (external inference plan, C2a, C8a).
 
-Phase 0 has the two built-in connections only. What the user chose is kept in the settings:
-``qube.inference.activeConnectionId``, and ``qube.inference.connections``, an object keyed by the connection's id that
-holds only what differs from the built-in. Entries and fields this version doesn't know are left as they are.
+What the user chose is kept in the settings: ``qube.inference.activeConnectionId``, and ``qube.inference.connections``,
+an object keyed by the connection's id. For the two built-in connections it holds only what differs from them, for the
+user's own the whole connection, and for both what Qube learned about the server's models (``learned``). Entries and
+fields this version can't read are left as they are. Keys never go in there.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+import math
+import threading
+import uuid
+from dataclasses import dataclass, fields, replace
 from typing import Any
 from urllib.parse import urlsplit
 
 from core import app_settings
-from core.inference.locality import host_of, says_this_computer
+from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
 from core.network import is_port_open
 
 LMSTUDIO_ID = "builtin:lmstudio"
 OLLAMA_ID = "builtin:ollama"
+_BUILTIN = "builtin:"
+SAMPLING_MODES = ("auto", "model_defaults", "qube_settings")  # CD20
 
 
 @dataclass(frozen=True)
 class InferenceConnection:
     id: str
     label: str
-    server_type: str  # see core.inference.capabilities
+    server_type: str  # see core.inference.capabilities; "auto": not known yet
     base_url: str  # up to and including /v1
     model: str = ""  # empty: the server answers with the model it has loaded
+    sampling_mode: str = "auto"  # one of SAMPLING_MODES
+    context_tokens: int | None = None  # the server's window, as the user gives it
+    connect_timeout_s: float | None = None  # these three: None for Qube's own limits
+    stall_timeout_s: float | None = None
+    wall_timeout_s: float | None = None
 
     @property
     def chat_url(self) -> str:
@@ -38,6 +49,11 @@ class InferenceConnection:
     @property
     def port(self) -> int | None:
         return urlsplit(self.base_url).port
+
+    @property
+    def place(self) -> str:
+        """What tells it from others, beside its label: the port on this computer, else the host."""
+        return f"Port {self.port}" if self.on_this_computer and self.port else host_of(self.base_url)
 
     @property
     def on_this_computer(self) -> bool:
@@ -55,22 +71,101 @@ BUILTINS = {
 }
 
 
+class AddressRefused(ValueError):
+    """Qube can't use this address. The text is for the user, and doesn't repeat the address."""
+
+
+def clean_address(text: str) -> str:
+    """The address as it is saved: it ends where ``/chat/completions`` goes on. Raises ``AddressRefused``.
+
+    One that holds a password or a key is refused: it would end up in the settings file, in backups and in logs.
+    """
+    text = text.strip()
+    try:
+        parts = urlsplit(text)
+        host, port = parts.hostname, parts.port
+    except ValueError:
+        raise AddressRefused(NOT_AN_ADDRESS) from None
+    if "@" in parts.netloc:
+        raise AddressRefused("Leave the name and the password out of the address. A key goes into the sign-in fields.")
+    if parts.scheme not in ("http", "https") or not host or port == 0 or "\\" in text or any(c.isspace() or not c.isprintable() for c in text):
+        raise AddressRefused(NOT_AN_ADDRESS)
+    if "?" in text or "#" in text:
+        raise AddressRefused("The address has to end before “?” or “#”. A key goes into the sign-in fields.")
+    path = parts.path.rstrip("/").removesuffix("/chat/completions") or "/v1"
+    return f"{parts.scheme}://{f'[{host}]' if ':' in host else host}{f':{port}' if port else ''}{path}"
+
+
+# What the settings hold for a connection of the user's own, with the value that needn't be written.
+_DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""} | {
+    f.name: f.default for f in fields(InferenceConnection) if f.name not in ("id", "label", "server_type", "base_url")
+}
+
+
+def _checked(name: str, value: Any) -> Any:
+    """The value as it is kept. Raises ``ValueError`` for one that can't be used."""
+    if value is None:
+        return _DEFAULTS[name]
+    if name == "context_tokens" or name.endswith("_timeout_s"):
+        whole = name == "context_tokens"
+        if type(value) not in ((int,) if whole else (int, float)) or not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{name}: a number above 0 is needed")
+        return value
+    if not isinstance(value, str):
+        raise ValueError(f"{name}: text is needed")
+    value = value.strip()
+    if name == "base_url":
+        return clean_address(value)
+    if name == "sampling_mode" and value not in SAMPLING_MODES:
+        raise ValueError(f"sampling_mode: one of {', '.join(SAMPLING_MODES)}")
+    return value or _DEFAULTS[name]
+
+
+def _read(connection_id: str, saved: Any) -> InferenceConnection | None:
+    """The user's own connection, or None when it can't be used. A field that can't be read counts as not there."""
+    if connection_id.startswith(_BUILTIN) or not isinstance(saved, dict):
+        return None
+    found = dict(_DEFAULTS)
+    for name in _DEFAULTS:
+        try:
+            found[name] = _checked(name, saved.get(name))
+        except ValueError:
+            pass
+    if not found["base_url"]:
+        return None
+    found["label"] = found["label"] or host_of(found["base_url"])
+    return InferenceConnection(id=connection_id, **found)
+
+
+_writing = threading.RLock()  # a turn saves what it learned while the user may be editing
+
+
 class ConnectionStore:
     """The connections in the settings. It keeps no copy, so an edit of the settings file is seen at the next call."""
 
-    def get(self, connection_id: str) -> InferenceConnection:
-        """The connection, or LM Studio's when there is no such one."""
-        builtin = BUILTINS.get(connection_id, BUILTINS[LMSTUDIO_ID])
-        saved = app_settings.get_inference_connections().get(builtin.id)
+    def all(self) -> list[InferenceConnection]:
+        """The built-in ones, then the user's own by their labels."""
+        own = [c for i, saved in app_settings.get_inference_connections().items() if (c := _read(i, saved))]
+        return [self.get(i) for i in BUILTINS] + sorted(own, key=lambda c: (c.label.lower(), c.id))
+
+    def find(self, connection_id: str) -> InferenceConnection | None:
+        saved = app_settings.get_inference_connections().get(connection_id)
+        builtin = BUILTINS.get(connection_id)
+        if builtin is None:
+            return _read(connection_id, saved)
         model = saved.get("model") if isinstance(saved, dict) else None
         return replace(builtin, model=model.strip()) if isinstance(model, str) else builtin
+
+    def get(self, connection_id: str) -> InferenceConnection:
+        """The connection, or LM Studio's when there is no such one."""
+        return self.find(connection_id) or self.find(LMSTUDIO_ID)
 
     def active(self) -> InferenceConnection:
         """The one in use. Without a saved choice it is LM Studio's, where requests always went (CD36)."""
         return self.get(app_settings.get_inference_active_connection_id())
 
     def set_active(self, connection_id: str) -> InferenceConnection:
-        if connection_id not in BUILTINS:
+        if self.find(connection_id) is None:
             raise KeyError(connection_id)
         app_settings.set_inference_active_connection_id(connection_id)
         return self.active()
@@ -82,17 +177,101 @@ class ConnectionStore:
             self.set_active(next(answering, LMSTUDIO_ID))
         return self.active()
 
+    def add(self, base_url: str, **values: Any) -> InferenceConnection:
+        """Save a connection of the user's own. ``values`` are fields of ``InferenceConnection``.
+
+        Raises ``AddressRefused``. Whether an ``http://`` address may be used (``locality.check_url``) is not asked here,
+        as that can take seconds: the client asks before it sends anything.
+        """
+        return self._save(str(uuid.uuid4()), {}, {"base_url": base_url or "", **values})
+
+    def update(self, connection_id: str, **values: Any) -> InferenceConnection:
+        """Change fields of a connection of the user's own; None takes one back. A new address is a new server, so what
+        was learned about the old one goes."""
+        with _writing:
+            before = None if connection_id in BUILTINS else self.find(connection_id)
+            if before is None:
+                raise KeyError(connection_id)
+            entry = app_settings.get_inference_connections()[connection_id]
+            if "base_url" in values and _checked("base_url", values["base_url"] or "") != before.base_url:
+                entry.pop("learned", None)
+            return self._save(connection_id, entry, values)
+
+    def remove(self, connection_id: str) -> None:
+        """Delete a connection of the user's own. When it was in use, LM Studio's is used."""
+        with _writing:
+            connections = app_settings.get_inference_connections()
+            if connection_id.startswith(_BUILTIN) or connection_id not in connections:
+                raise KeyError(connection_id)
+            del connections[connection_id]
+            app_settings.set_inference_connections(connections)
+            if app_settings.get_inference_active_connection_id() == connection_id:
+                app_settings.set_inference_active_connection_id("")
+
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:
         """Save the model for a connection. An empty name goes back to the server's loaded model."""
-        if connection_id not in BUILTINS:
+        if self.find(connection_id) is None:
             raise KeyError(connection_id)
-        connections: dict[str, Any] = app_settings.get_inference_connections()
-        saved = connections.get(connection_id)
-        entry = {k: v for k, v in saved.items() if k != "model"} if isinstance(saved, dict) else {}
-        if model.strip():
-            entry["model"] = model.strip()
-        connections[connection_id] = entry
-        if not entry:
-            del connections[connection_id]
-        app_settings.set_inference_connections(connections)
+        self._change(connection_id, "model", model.strip())
         return self.get(connection_id)
+
+    def reset(self) -> None:
+        """Back to LM Studio, and the built-in connections as they were. The user's own stay, with their models (CD50)."""
+        with _writing:
+            connections = app_settings.get_inference_connections()
+            app_settings.set_inference_connections({i: saved for i, saved in connections.items() if not i.startswith(_BUILTIN)})
+            app_settings.set_inference_active_connection_id("")
+
+    # ------------------------------------------------ what was learned about a server's models (CD7, CD23)
+
+    def capabilities(self, connection: InferenceConnection, model: str) -> dict[str, Any]:
+        """What was learned about this model on this server: one gateway serves models that differ."""
+        found = _models(app_settings.get_inference_connections().get(connection.id)).get(model)
+        return found if isinstance(found, dict) else {}
+
+    def learn(self, connection: InferenceConnection, model: str, **facts: Any) -> None:
+        """Keep facts about the model; None forgets one. Nothing is kept without a model's name, for the server can load
+        another, nor when the connection was deleted or given another address since the turn began."""
+        with _writing:
+            now = self.find(connection.id)
+            if not model or now is None or now.base_url != connection.base_url:
+                return
+            entry = app_settings.get_inference_connections().get(connection.id)
+            learned = entry.get("learned") if isinstance(entry, dict) else None
+            known = self.capabilities(connection, model)
+            after = {k: v for k, v in {**known, **facts}.items() if v is not None}
+            if after != known:
+                models = {**_models(entry), model: after}
+                self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "models": models})
+
+    # ------------------------------------------------
+
+    def _save(self, connection_id: str, entry: dict[str, Any], values: dict[str, Any]) -> InferenceConnection:
+        unknown = set(values) - set(_DEFAULTS)
+        if unknown:
+            raise TypeError(f"no such field: {', '.join(sorted(unknown))}")
+        entry = entry | {name: _checked(name, value) for name, value in values.items()}
+        entry = {k: v for k, v in entry.items() if k == "base_url" or k not in _DEFAULTS or v != _DEFAULTS[k]}
+        with _writing:
+            app_settings.set_inference_connections({**app_settings.get_inference_connections(), connection_id: entry})
+        return self.get(connection_id)
+
+    @staticmethod
+    def _change(connection_id: str, name: str, value: Any) -> None:
+        """Write one field of an entry, or take it out when it is empty."""
+        with _writing:
+            connections = app_settings.get_inference_connections()
+            saved = connections.get(connection_id)
+            entry = {k: v for k, v in saved.items() if k != name} if isinstance(saved, dict) else {}
+            if value:
+                entry[name] = value
+            connections[connection_id] = entry
+            if not entry:
+                del connections[connection_id]
+            app_settings.set_inference_connections(connections)
+
+
+def _models(entry: Any) -> dict[str, Any]:
+    learned = entry.get("learned") if isinstance(entry, dict) else None
+    models = learned.get("models") if isinstance(learned, dict) else None
+    return models if isinstance(models, dict) else {}

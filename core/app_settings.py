@@ -8,6 +8,7 @@ Legacy Qt ``QSettings`` values are imported once on first run (see
 Call getters/setters only after QApplication exists when migration from
 QSettings may still run (e.g. first launch before the user file exists).
 """
+import copy
 import os
 import re
 from pathlib import Path
@@ -1173,9 +1174,10 @@ def set_engine_mode(mode: str) -> None:
 
 
 def get_inference_connections() -> dict[str, Any]:
-    """What the user changed on each inference connection, by its id. See core.inference.connections."""
+    """The user's inference connections and what they changed on the built-in ones, by id. See core.inference.connections.
+    A copy, down to the last level: a change counts only once it is set."""
     raw = _store().get(KEY_INFERENCE_CONNECTIONS, {})
-    return dict(raw) if isinstance(raw, dict) else {}
+    return copy.deepcopy(raw) if isinstance(raw, dict) else {}
 
 
 def set_inference_connections(connections: dict[str, Any]) -> None:

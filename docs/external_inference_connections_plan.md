@@ -342,7 +342,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD47 | *(agreed 2026-12-26)* **When a server refuses the system message, Qube sends the request once more with that text at the head of the user's message,** and remembers it for that connection and model. *Why:* CV52 |
 | CD48 | *(agreed 2026-12-26)* **Reasoning as an answer.** Helper jobs: when thinking was switched off and the switch is known to work, text that arrives as reasoning is the answer. Chat: nothing changes until C11b has measured it on two servers and two models; then the owner decides. *Why:* CV53, CV63 |
 | CD49 | *(agreed 2026-12-26)* **After an overflow, the oldest messages leave the finished request, and it is sent once more** (replaces step 2 of §5.9's retry). Sources and the question are never cut there; the next turn is fitted anew. *Why:* CV64 |
-| CD50 | *(agreed 2026-12-26)* **"Reset this page" keeps the user's own connections and their keys,** goes back to LM Studio and forgets the chosen models (completes CD38). Deleting a connection stays a step of its own. *Why:* a reset can't bring a key back |
+| CD50 | *(agreed 2026-12-26)* **"Reset this page" keeps the user's own connections and their keys,** goes back to LM Studio and forgets the models chosen for LM Studio and Ollama (completes CD38). The user's own connections keep their model too, which may have been typed by hand (narrowed by the owner, 2026-12-26). Deleting a connection stays a step of its own. *Why:* a reset can't bring a key back |
 | CD51 | *(agreed 2026-12-26)* **Qube asks every server for its token counts, LM Studio and Ollama too** (`stream_options.include_usage`). Their requests gain this one field, which §5.4 says and §8 doesn't. *Why:* it is the only way to notice that Ollama cut a prompt (CV37, Q13) |
 | CD52 | *(agreed 2026-12-26)* **A Deep Research run never goes from the built-in engine to an external server.** After such a switch it ends with its sources and without findings, and says why. The other direction stays as it is: nothing leaves the computer. *Why:* CV67 |
 | CD53 | *(agreed 2026-12-26)* **A server elsewhere that doesn't answer the connection within 20 s isn't tried again** (narrows CD10 and §5.8's `Timeout` row). Three tries would keep the user waiting for 63 s. A connection that is refused or breaks at once is tried again |
@@ -412,8 +412,7 @@ class InferenceConnection:
     stall_timeout_s: float = 180 # longest gap between stream chunks
     wall_timeout_s: float = 900
     context_tokens: int | None = None        # declared by the user or the policy
-    learned: LearnedState = LearnedState()   # detected server type and version, locality, checked_at,
-                                             # last error, and models: {model_id: ModelCapabilities}
+    # learned: only in the settings, not in here (C8a): {models: {model_id: ModelCapabilities}}
     managed: bool = False                    # from managed config: read-only in the UI
     locality_label: str = ""                 # policy override for the §5.13 label
 ```
@@ -428,7 +427,7 @@ class InferenceConnection:
   - `builtin:lmstudio` at `http://127.0.0.1:1234/v1`, type `lmstudio`;
   - `builtin:ollama` at `http://127.0.0.1:11434/v1`, type `ollama`.
 
-  The port and model can be edited, but the built-ins can't be deleted. Both resolve to `qube_settings` sampling, today's behaviour. "Reset this page" goes back to LM Studio and forgets the chosen models; the user's own connections and their keys stay (CD50). Use `127.0.0.1` rather than `localhost` to avoid IPv6 surprises, as `core/network.py` already does.
+  The port and model can be edited, but the built-ins can't be deleted. Both resolve to `qube_settings` sampling, today's behaviour. "Reset this page" goes back to LM Studio and forgets the models chosen for the built-in ones; the user's own connections, their models and their keys stay (CD50). Use `127.0.0.1` rather than `localhost` to avoid IPv6 surprises, as `core/network.py` already does.
 - **Addresses that hold a secret** (`https://name:password@…`, `?key=…`) are refused, with a hint to use the sign-in fields: they would end up in `settings.json`, backups and logs.
 - **No saved choice (CD36):**
   - External was already on: `builtin:lmstudio`, whatever answers. That is where every working setup sends its requests today (CV3).
@@ -1528,7 +1527,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | Every client call takes `user_data: bool = True` | C13b | C12a |
 | `locality.classify(host) -> Locality` (`THIS_COMPUTER`, `PRIVATE`, `INTERNET`, `UNKNOWN`); `check_url(url) -> Problem(kind, message, refused) or None` | C13a | C8a, C10b, C12b, C13b |
 | `InferenceConnection` as in §5.2, without `tls`, `proxy`, `extra_headers`, `helper_model`, `managed` and `locality_label` (C15–C21 add them) | C8a | All |
-| `ConnectionStore.add/update/remove`, `.capabilities(id, model)`, `.learn(id, model, **changes)` | C8a, C10a | C10–C12 |
+| `ConnectionStore.all/find/add/update/remove`, `.capabilities(conn, model)`, `.learn(conn, model, **facts)` | C8a, C10a | C10–C12 |
 | `secrets.resolve(conn)`, `.store(id, key) -> keychain \| file`, `.forget(id)`, `.where(id)` | C9 | C8b, C12b, C12d |
 | `ModelCapabilities` as in §5.3, plus `system_ok` (CD47) | C10a | C10–C12 |
 | `RequestBuilder.build(conn, caps, messages, params, *, task)` | C10b | C10c, C10d, C11 |
@@ -1678,6 +1677,17 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
   - The status message shows a port, which a remote address may not have.
 - **Tests:** round trip, each refused address, an unknown field, a damaged entry, two models on one connection, "Reset this page" (CD50), an older build's settings.
 - **Acceptance:** a connection written to the settings streams a turn from the fake server; capabilities of one model don't apply to another.
+- **As built (2026-12-26):** `ConnectionStore.all/find/add/update/remove/reset/capabilities/learn` and `clean_address` in `connections.py`.
+  - **What was learned isn't a field of `InferenceConnection`,** as §5.2 had it, but only in the settings. A turn compares connections to know whether the window it read still counts (`llm_worker.py:570`), so each new fact would have made it a different server.
+  - `learn` and `capabilities` take the connection, not its id. A turn that began before the user changed the address, or deleted the connection, can't leave facts about another server.
+  - **Addresses:** `/v1` is added when there is no path, and a pasted `/chat/completions` is taken off. A name, a password, `?` and `#` are refused, and the message doesn't repeat the address.
+  - `add` doesn't run `check_url`: it looks names up, which can take seconds on the UI thread. The client refuses `http://` on the internet anyway; the editor (C12b) shows the warning.
+  - **Unreadable entries** are skipped and stay in the file. Until now the settings store dropped any entry that wasn't an object, and the next save deleted it.
+  - A connection's own time limits are used by chat turns. `sampling_mode` and `context_tokens` are only kept so far: C10b and C10a use them.
+  - **"Reset this page"** keeps the user's own connections as they are, with their models, and resets the two built-in ones (CD50).
+  - The log names the connection by its label, no longer by its address. When the chosen one can't be used, LM Studio is, and the log says so.
+  - The menu in Settings still lists the two built-in ones (C12c). Someone who writes a connection into `settings.json` by hand can use it already, and isn't asked for consent until C13b, so this must not be released before C13b.
+  - Tests: `tests/test_inference_own_connections.py`; 34 breakages were each caught. Suite: 25,730 JUnit tests, only the 2 known failures; 0 of 128 goldens changed. For LM Studio and Ollama the raw requests and all signals of C7c's 56 streams are identical.
 
 **Brief (2026-12-26): C8b — signing in.** Size S.
 - **Change and why:** CV4. `AuthSpec` with `none`, `bearer` and `header`, and a key from an environment variable, the keychain or the file (C9). One place adds the header: the client.
@@ -2525,7 +2535,8 @@ Stop, report, and wait for the owner when any of these happens:
 - llama-server on the LAN machine is probed (CV65, CV66 are new).
 - C7a–C7e are built, so C7 is complete: every request to a server goes through the new client on `httpx`, the chat's reply is read by `TurnStreamConsumer`, a turn keeps its server, and a busy one is asked again. C7a passed the owner's check on screen.
 - C13a is built: Qube knows where a server is, and refuses `http://` to the internet.
-- **Next:** C8a. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C8a is built: the user's own connections are kept in the settings and used, without a sign-in or a window yet.
+- **Next:** C9. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2574,6 +2585,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C7d | Built | `8c7a234` | A turn, a helper job and a research run keep the server they began with (CV54); CV67 added, CD52 agreed by the owner |
 | 2026-12-26 | C7e | Built | `c403628` | Retries before the first token, token counts, kept connections (CD9, CD10, CD43, CD51, CV56); CV68 found and fixed, CD53 agreed by the owner |
 | 2026-12-26 | C13a | Built | `c28bd56` | Where a server is, and no `http://` to the internet (CD8, CD12, CD44) |
+| 2026-12-26 | CV69 | Fixed | `4c86d73` | Stop just before a turn starts, both engines |
+| 2026-12-26 | C8a | Built | — | The user's own connections in the settings (CD7, CD23, CD50) |
 
 ---
 

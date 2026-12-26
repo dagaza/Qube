@@ -148,7 +148,7 @@ _SECTION_BUILDERS = {
 
 
 def provider_label(connection: InferenceConnection) -> str:
-    return f"{connection.label} (Port {connection.port})"
+    return f"{connection.label} ({connection.place})"
 
 
 class AiModelsHandlersMixin:

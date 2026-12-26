@@ -19,6 +19,7 @@ from typing import Any, Callable
 from core.app_settings import (
     DEFAULT_ENGINE_MODE,
     get_engine_mode,
+    get_inference_active_connection_id,
     get_internal_model_path,
     get_internal_n_gpu_layers,
     get_internal_n_threads,
@@ -1383,6 +1384,10 @@ class LLMWorker(QThread):
         if window and window < self.context_window:
             logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
 
+    def _turn_timeouts(self, connection: InferenceConnection) -> tuple[float, float]:
+        """How long a turn waits for the server to accept, and for its next words: the connection's limits, else Qube's."""
+        return connection.connect_timeout_s or self._STREAM_CONNECT_TIMEOUT, connection.stall_timeout_s or self._STREAM_READ_TIMEOUT
+
     def _wait_for_load(self, connection: InferenceConnection, cancelled: Callable[[], bool]) -> bool:
         """Whether the server has loaded the model. The request has a thread of its own, so that Stop is noticed."""
         done = threading.Event()
@@ -1390,7 +1395,7 @@ class LLMWorker(QThread):
 
         def load() -> None:
             try:
-                load_model(connection, timeouts=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT))
+                load_model(connection, timeouts=self._turn_timeouts(connection))
                 loaded.append(True)
             except RequestFailed as e:
                 logger.warning("[LLM] %s didn't load the model first: %s", connection.label, e.failure.kind)
@@ -6038,7 +6043,7 @@ class LLMWorker(QThread):
 
         connection = _server_of(self).connection
         consumer = TurnStreamConsumer(
-            self._stream_callbacks(), guards=_new_guards, time_limit_s=float(self._MAX_STREAM_WALL_SECONDS)
+            self._stream_callbacks(), guards=_new_guards, time_limit_s=float(connection.wall_timeout_s or self._MAX_STREAM_WALL_SECONDS)
         )
         reply = consumer.result
         self._reset_tts_dedupe_state()
@@ -6049,7 +6054,7 @@ class LLMWorker(QThread):
             payload.update(request_fields(connection))
             self._safe_truth_diff_l1_engine_request(payload)
             reader = self._active_stream = inference_client.stream_chat(
-                connection, payload, timeouts=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
+                connection, payload, timeouts=self._turn_timeouts(connection)
             )
             consumer.run(reader.events(lambda: self._cancel_requested), connection)
             if reply.guard:
@@ -6740,12 +6745,15 @@ class LLMWorker(QThread):
         """Save the server for the external engine, and use it from the next request on."""
         ConnectionStore().set_active(connection_id)
         self.reload_connection()
-        self.status_update.emit(f"Switched LLM Provider: {self.connection.label} (Port: {self.connection.port})")
+        self.status_update.emit(f"Switched LLM Provider: {self.connection.label} ({self.connection.place})")
 
     def reload_connection(self) -> None:
         """Use the connection and the model the settings name now."""
         self.connection = ConnectionStore().active()
-        logger.info("[LLM] External requests go to %s", self.connection.chat_url)
+        logger.info("[LLM] External requests go to %s (%s)", self.connection.label, self.connection.server_type)  # no address in a log
+        chosen = get_inference_active_connection_id()
+        if chosen and chosen != self.connection.id:
+            logger.warning("[LLM] The chosen connection can't be used: it was deleted, or its address isn't valid")
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))

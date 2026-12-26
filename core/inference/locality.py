@@ -22,6 +22,7 @@ _PRIVATE = [ipaddress.ip_network(n) for n in (
     "100.64.0.0/10",  # shared by providers, and by Tailscale
     "fc00::/7",
 )]
+NOT_AN_ADDRESS = "This isn't a server's address. It looks like https://models.example.com/v1."
 _FARTHEST_LAST = [Locality.THIS_COMPUTER, Locality.PRIVATE, Locality.INTERNET]
 _known: dict[str, Locality] = {}  # for the session; a name can mean another server on another network
 
@@ -70,7 +71,7 @@ def check_url(url: str) -> Problem | None:
     """What stands against sending chats and keys to this address, if anything (CD8). It looks the name up each time."""
     host = host_of(url)
     if not host:
-        return Problem("not_valid", "This isn't a server's address. It looks like https://models.example.com/v1.", refused=True)
+        return Problem("not_valid", NOT_AN_ADDRESS, refused=True)
     if urlsplit(url).scheme == "https":
         return None
     place = classify(host, fresh=True)

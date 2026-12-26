@@ -8,12 +8,12 @@
   "qube.inference.connections": {
     "type": "object",
     "default": {},
-    "description": "What you changed on each inference connection, by its id: { \"builtin:ollama\": { \"model\": \"name\" } }. Built-in ids: builtin:lmstudio, builtin:ollama."
+    "description": "Your inference connections, and what you changed on the built-in ones, by id: { \"my-server\": { \"label\": \"My server\", \"base_url\": \"https://models.example.com/v1\", \"model\": \"name\" }, \"builtin:ollama\": { \"model\": \"name\" } }. Built-in ids: builtin:lmstudio, builtin:ollama. Never put a key or a password in here."
   },
   "qube.inference.activeConnectionId": {
     "type": "string",
     "default": "",
-    "description": "The inference connection used by the external engine: builtin:lmstudio or builtin:ollama. Empty means LM Studio."
+    "description": "The inference connection used by the external engine: builtin:lmstudio, builtin:ollama, or the id of one in qube.inference.connections. Empty means LM Studio."
   },
   "qube.ui.language": {
     "type": "string",
