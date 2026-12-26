@@ -1,6 +1,5 @@
 from PyQt6.QtCore import QThread, pyqtSignal
 import dataclasses
-import requests
 import json
 import time
 import re
@@ -57,11 +56,11 @@ from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mo
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, what_is_loaded, with_model
-from core.inference.errors import Failure, RequestFailed, from_end, from_exception, from_stream, raise_if_refused
+from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model
+from core.inference.errors import Failure, RequestFailed, from_end, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import normalize_roles
-from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
+from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError
 from core.inference.stream_reader import Opened
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
@@ -817,21 +816,11 @@ class LLMWorker(QThread):
         }
 
         def _send() -> None:
+            logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
             try:
-                logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
-                r = requests.post(
-                    connection.chat_url,
-                    json=body,
-                    timeout=(5, 25),
-                    headers={"Connection": "close"},
-                )
-                try:
-                    r.raise_for_status()
-                except Exception:
-                    logger.debug("[LLM] KV hint HTTP status: %s", getattr(r, "status_code", "?"))
-                r.close()
-            except Exception as e:
-                logger.debug("[LLM] KV hint failed (safe to ignore): %s", e)
+                inference_client.complete(connection, body, timeouts=(5, 25))
+            except RequestFailed as e:
+                logger.debug("[LLM] KV hint failed (safe to ignore): %s", e.failure.for_log(connection))
 
         threading.Thread(target=_send, name="llm-kv-hint", daemon=True).start()
 
@@ -1332,7 +1321,7 @@ class LLMWorker(QThread):
             return
         try:
             connection = self._connection_for_request()
-        except (ModelNotChosen, requests.exceptions.RequestException):
+        except RequestFailed:
             return  # the request itself will say so
         loaded = what_is_loaded(connection)
         if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
@@ -1350,10 +1339,10 @@ class LLMWorker(QThread):
 
         def load() -> None:
             try:
-                load_model(connection, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT))
+                load_model(connection, timeouts=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT))
                 loaded.append(True)
-            except requests.exceptions.RequestException as e:
-                logger.warning("[LLM] %s didn't load the model first: %s", connection.label, type(e).__name__)
+            except RequestFailed as e:
+                logger.warning("[LLM] %s didn't load the model first: %s", connection.label, e.failure.kind)
             finally:
                 done.set()
 
@@ -2708,25 +2697,13 @@ class LLMWorker(QThread):
             connection = self._connection_for_request()
             payload["messages"] = _helper_messages(connection, messages)
             payload.update(request_fields(connection))
-            r = requests.post(
-                connection.chat_url,
-                json=payload,
-                timeout=120,
-                headers={"Connection": "close"},
-            )
-            r.raise_for_status()
-            choice = r.json()["choices"][0]
-            finish = str(choice.get("finish_reason") or "")
-            content = str(choice["message"].get("content") or "")
-        except (LookupError, TypeError, ValueError, AttributeError):  # first: a body that isn't JSON raises both kinds
-            logger.warning("[LLM] helper request failed (%s): %s sent a reply that can't be read", debug_caller, connection.label)
+            reply = inference_client.complete(connection, payload, timeouts=(120, 120))
+        except RequestFailed as e:
+            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, e.failure.for_log(connection))
             return ""
-        except (ModelNotChosen, requests.exceptions.RequestException) as e:
-            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, from_exception(e, connection).for_log(connection))
-            return ""
-        text = "".join(e.text for e in separate([Content(content), Finish(finish)]) if isinstance(e, Content))
+        text = "".join(e.text for e in separate([Content(reply.text), Finish(reply.finish)]) if isinstance(e, Content))
         if not text.strip():
-            logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, finish or "none")
+            logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, reply.finish or "none")
         return text
 
     def generate_with_progress(
@@ -2883,55 +2860,47 @@ class LLMWorker(QThread):
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
         connection: InferenceConnection | None = None
+        reader = None
         try:
             connection = self._connection_for_request()
             payload["messages"] = _helper_messages(connection, messages)
             payload.update(request_fields(connection))
-            with requests.post(
-                connection.chat_url,
-                json=payload,
-                stream=True,
-                timeout=(30, read_timeout_s),
-                headers={"Connection": "close"},
-            ) as r:
-                raise_if_refused(r)
-                for event in separate(parse(r.iter_lines())):
-                    if job_cancel.is_set():
-                        progress["cancelled"] = True
-                        text = ""
-                        break
-                    if isinstance(event, StreamError):
-                        raise RuntimeError(from_stream(event, connection).for_log(connection))
-                    if isinstance(event, Finish) and event.reason in ("stop", "length"):
-                        break
-                    if isinstance(event, WasReasoning):
-                        text = progress["text"] = ""
-                        continue
-                    if not isinstance(event, (Content, Reasoning)):
-                        continue
-                    t = time.monotonic()
-                    n_tokens += 1
-                    # Timestamps before the phase: the waiting side reads key by key.
-                    progress.update(tokens=n_tokens, last_token_at=t)
-                    if n_tokens == 1:
-                        progress.update(first_token_at=t)
-                    # S63 (V235): a server may stream the model's reasoning in a field of its own. A chunk with
-                    # neither (a server's opening role chunk) keeps the phase.
-                    phase = "thinking" if isinstance(event, Reasoning) else ("writing" if event.text else None)
-                    if phase and progress.get("phase") != phase:
-                        progress.update(phase_at=t, phase=phase)
-                    if isinstance(event, Content) and event.text:
-                        text += event.text
-                        progress["text"] = text
+            reader = inference_client.stream_chat(connection, payload, timeouts=(30, read_timeout_s))
+            for event in separate(reader.events(job_cancel.is_set)):
+                if isinstance(event, StreamError):
+                    raise RequestFailed(from_stream(event, connection))
+                if isinstance(event, Finish) and event.reason in ("stop", "length"):
+                    break
+                if isinstance(event, WasReasoning):
+                    text = progress["text"] = ""
+                    continue
+                if not isinstance(event, (Content, Reasoning)):
+                    continue
+                t = time.monotonic()
+                n_tokens += 1
+                # Timestamps before the phase: the waiting side reads key by key.
+                progress.update(tokens=n_tokens, last_token_at=t)
+                if n_tokens == 1:
+                    progress.update(first_token_at=t)
+                # S63 (V235): a server may stream the model's reasoning in a field of its own. A chunk with
+                # neither (a server's opening role chunk) keeps the phase.
+                phase = "thinking" if isinstance(event, Reasoning) else ("writing" if event.text else None)
+                if phase and progress.get("phase") != phase:
+                    progress.update(phase_at=t, phase=phase)
+                if isinstance(event, Content) and event.text:
+                    text += event.text
+                    progress["text"] = text
+            if job_cancel.is_set():
+                progress["cancelled"] = True
+                text = ""
         except Exception as exc:
             progress["failed"] = True
             text = ""
-            why: Any = exc
-            if isinstance(exc, (ModelNotChosen, requests.exceptions.RequestException)):
-                asked = connection or self.connection
-                why = from_exception(exc, asked, opened=n_tokens > 0, silence_s=read_timeout_s).for_log(asked)
+            why = exc.failure.for_log(connection or self.connection) if isinstance(exc, RequestFailed) else exc
             logger.warning("[LLM] external helper stream failed: %s", why)
         finally:  # whatever happens, or the job waits for its longest limit
+            if reader is not None:
+                reader.close()
             out.append(text)
             done.set()
 
@@ -6120,8 +6089,6 @@ class LLMWorker(QThread):
                         self._mark_skip_enrichment("output_degeneration_stream_cancelled")
                         break
 
-        except (ModelNotChosen, requests.exceptions.RequestException) as e:
-            failure = from_exception(e, connection)
         except RequestFailed as e:
             failure = e.failure
 

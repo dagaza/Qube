@@ -242,7 +242,7 @@ def test_a_load_that_fails_changes_nothing_else(bench) -> None:
     asked = _unloaded(bench, reply=error(500, "not enough memory"))
     with worker_log() as log:
         request, _notices = _summarise(bench)
-    assert any("didn't load the model first: HTTPError" in line for line in log)
+    assert any("didn't load the model first: ServerError" in line for line in log)
     assert len(asked) == 1 and "Passage-149" in str(request.body)
 
 

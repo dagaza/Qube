@@ -8,9 +8,10 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
 
-import requests
-
 from core.conversation_replay import Scenario
+from core.inference.client import inference_client
+from core.inference.connections import InferenceConnection
+from core.inference.errors import RequestFailed
 from core.scenario_loader import load_scenario, scenario_id_for, session_file_path
 
 logger = logging.getLogger("Qube.ScenarioWorkflow")
@@ -41,14 +42,14 @@ def wait_for_external_api(
 ) -> bool:
     """Poll LM Studio (or compatible) ``/v1/models`` until it responds or timeout."""
     models_url = models_url_from_chat_completions(api_url)
+    server = InferenceConnection("scenario", "The external server", "openai", models_url.removesuffix("/models"))
     deadline = time.monotonic() + max(0.0, float(timeout_seconds))
     while time.monotonic() < deadline:
         try:
-            response = requests.get(models_url, timeout=5)
-            if response.status_code == 200:
-                logger.info("[ScenarioWorkflow] external API ready at %s", models_url)
-                return True
-        except requests.RequestException as exc:
+            inference_client.get_json(server, models_url, timeouts=(5, 5))
+            logger.info("[ScenarioWorkflow] external API ready at %s", models_url)
+            return True
+        except RequestFailed as exc:
             logger.debug("[ScenarioWorkflow] waiting for external API: %s", exc)
         time.sleep(max(0.5, float(poll_interval_seconds)))
     logger.error(

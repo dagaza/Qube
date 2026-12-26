@@ -4,7 +4,6 @@ from __future__ import annotations
 import logging
 import threading
 
-import requests
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QShowEvent
 from PyQt6.QtWidgets import QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxLayout, QWidget
@@ -13,6 +12,7 @@ from core.app_settings import get_engine_mode
 from core.inference.capabilities import defaults_for
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import ListedModel, list_models, only_choice
+from core.inference.errors import RequestFailed
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog
 from ui.components.selector_button import SelectorButton
@@ -95,8 +95,8 @@ class ExternalModelRow(QWidget):
         models = None
         try:
             models = list_models(connection)
-        except requests.RequestException as e:
-            logger.info("[Settings] %s doesn't list its models: %s", connection.label, type(e).__name__)
+        except RequestFailed as e:
+            logger.info("[Settings] %s doesn't list its models: %s", connection.label, e.failure.kind)
         try:
             self._answered.emit(question, models)
         except RuntimeError:

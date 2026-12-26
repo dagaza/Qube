@@ -6,13 +6,13 @@ import time
 from dataclasses import dataclass, replace
 from typing import Any
 
-import requests
-
 from core.inference.capabilities import defaults_for
+from core.inference.client import Timeouts, inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection
+from core.inference.errors import ModelNotChosen, RequestFailed
 
-_TIMEOUT = (1.0, 3.0)  # connect, read
-_WINDOW_TIMEOUT = (0.2, 0.3)  # a turn waits for this one
+_TIMEOUTS = (1.0, 3.0)  # connect, read
+_WINDOW_TIMEOUTS = (0.2, 0.3)  # a turn waits for this one
 NOT_LOADED = 0
 _DETAILS_BUDGET_S = 2.0  # for asking Ollama about its models one by one
 _NOT_CHAT = re.compile(r"embed|rerank|minilm|\bbge\b|\be5\b|\bgte\b", re.IGNORECASE)  # only when the server doesn't tell
@@ -32,27 +32,15 @@ class Loaded:
     model: str = ""  # LM Studio's, when exactly one chat model is loaded (CD41)
 
 
-class ModelNotChosen(Exception):
-    """The server needs a model's name, and Qube can't tell which one the user wants. Its text is for the user."""
-
-    def __init__(self, connection: InferenceConnection, choices: int) -> None:
-        if choices:
-            text = f"Choose a model for {connection.label} in Settings → AI & Models, then ask again."
-        else:
-            text = f"{connection.label} has no chat model yet. Download one in {connection.label}, then ask again."
-        super().__init__(text)
-
-
 def list_models(connection: InferenceConnection) -> list[ListedModel]:
-    """The models the server lists. Raises ``requests.RequestException`` when it can't be asked."""
-    with requests.Session() as http:
-        try:
-            ids = _names(_ask(http, f"{connection.base_url}/models"), "data", "id")
-        except requests.HTTPError:
-            if connection.server_type != "ollama":
-                raise
-            ids = _names(_ask(http, f"{connection.server_url}/api/tags"), "models", "name")
-        is_chat = _chat_models(http, connection, ids)
+    """The models the server lists. Raises ``RequestFailed`` when it can't be asked."""
+    try:
+        ids = _names(_ask(connection, f"{connection.base_url}/models"), "data", "id")
+    except RequestFailed as e:
+        if connection.server_type != "ollama" or e.failure.status is None:
+            raise
+        ids = _names(_ask(connection, f"{connection.server_url}/api/tags"), "models", "name")
+    is_chat = _chat_models(connection, ids)
     return [ListedModel(i, is_chat.get(i, not _NOT_CHAT.search(i))) for i in ids]
 
 
@@ -89,29 +77,27 @@ def what_is_loaded(connection: InferenceConnection) -> Loaded:
     is another type of server.
     """
     try:
-        with requests.Session() as http:
-            if connection.server_type == "ollama":
-                rows = _ask(http, f"{connection.server_url}/api/ps", timeout=_WINDOW_TIMEOUT).get("models")
-                name = _ollama_name(connection.model)
-                if isinstance(rows, list) and not any(isinstance(r, dict) and _same(r.get("name"), name) for r in rows):
-                    return Loaded(NOT_LOADED)
-                return Loaded(_smallest(rows, "context_length", "name", name))
-            if connection.server_type == "lmstudio":
-                rows = _ask(http, f"{connection.server_url}/api/v0/models", timeout=_WINDOW_TIMEOUT).get("data")
-                listed = isinstance(rows, list) and any(isinstance(r, dict) and r.get("id") == connection.model for r in rows)
-                # Without a name, or with one it doesn't know, it answers with a loaded model (CV41).
-                window = _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
-                return Loaded(window, _only_loaded(rows))
-    except requests.RequestException:
+        if connection.server_type == "ollama":
+            rows = _ask(connection, f"{connection.server_url}/api/ps", timeouts=_WINDOW_TIMEOUTS).get("models")
+            name = _ollama_name(connection.model)
+            if isinstance(rows, list) and not any(isinstance(r, dict) and _same(r.get("name"), name) for r in rows):
+                return Loaded(NOT_LOADED)
+            return Loaded(_smallest(rows, "context_length", "name", name))
+        if connection.server_type == "lmstudio":
+            rows = _ask(connection, f"{connection.server_url}/api/v0/models", timeouts=_WINDOW_TIMEOUTS).get("data")
+            listed = isinstance(rows, list) and any(isinstance(r, dict) and r.get("id") == connection.model for r in rows)
+            # Without a name, or with one it doesn't know, it answers with a loaded model (CV41).
+            window = _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
+            return Loaded(window, _only_loaded(rows))
+    except RequestFailed:
         pass
     return Loaded()
 
 
-def load_model(connection: InferenceConnection, *, timeout: tuple[float, float]) -> None:
+def load_model(connection: InferenceConnection, *, timeouts: Timeouts) -> None:
     """Have Ollama load the connection's model, without a prompt (CD39). It answers once the model is loaded, or at once
-    when it already was. Raises ``requests.RequestException``."""
-    with requests.Session() as http:
-        _ask(http, f"{connection.server_url}/api/generate", {"model": connection.model, "stream": False}, timeout=timeout)
+    when it already was. Raises ``RequestFailed``."""
+    _ask(connection, f"{connection.server_url}/api/generate", {"model": connection.model, "stream": False}, timeouts=timeouts)
 
 
 def _smallest(rows: Any, field: str, name: str, model: str | None) -> int | None:
@@ -145,12 +131,8 @@ def _ollama_name(model: str) -> str:
     return model if ":" in model.rsplit("/", 1)[-1] else f"{model}:latest"
 
 
-def _ask(
-    http: requests.Session, url: str, body: dict[str, Any] | None = None, *, timeout: tuple[float, float] = _TIMEOUT
-) -> dict[str, Any]:
-    reply = http.get(url, timeout=timeout) if body is None else http.post(url, json=body, timeout=timeout)
-    reply.raise_for_status()
-    data = reply.json()  # requests' JSONDecodeError is a RequestException
+def _ask(connection: InferenceConnection, url: str, body: dict[str, Any] | None = None, *, timeouts: Timeouts = _TIMEOUTS) -> dict[str, Any]:
+    data = inference_client.get_json(connection, url, body, timeouts=timeouts)
     return data if isinstance(data, dict) else {}
 
 
@@ -161,12 +143,12 @@ def _names(data: dict[str, Any], rows: str, name: str) -> list[str]:
     return [v for v in values if isinstance(v, str) and v]
 
 
-def _chat_models(http: requests.Session, connection: InferenceConnection, ids: list[str]) -> dict[str, bool]:
+def _chat_models(connection: InferenceConnection, ids: list[str]) -> dict[str, bool]:
     """Which models are for chat, where the server tells: ``/v1/models`` doesn't (CV39)."""
     told: dict[str, bool] = {}
     try:
         if connection.server_type == "lmstudio":
-            rows = _ask(http, f"{connection.server_url}/api/v0/models").get("data")
+            rows = _ask(connection, f"{connection.server_url}/api/v0/models").get("data")
             for row in rows if isinstance(rows, list) else []:
                 if isinstance(row, dict) and isinstance(row.get("type"), str):
                     told[str(row.get("id"))] = row["type"] in ("llm", "vlm")
@@ -175,9 +157,9 @@ def _chat_models(http: requests.Session, connection: InferenceConnection, ids: l
             for model in ids:
                 if time.monotonic() > deadline:
                     break
-                can = _ask(http, f"{connection.server_url}/api/show", {"model": model}).get("capabilities")
+                can = _ask(connection, f"{connection.server_url}/api/show", {"model": model}).get("capabilities")
                 if isinstance(can, list) and can:
                     told[model] = "completion" in can
-    except requests.RequestException:
+    except RequestFailed:
         pass  # an older server: the names have to do
     return told

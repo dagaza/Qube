@@ -10,11 +10,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
-import requests
-from urllib3.exceptions import ReadTimeoutError
 
 from core.inference.connections import InferenceConnection
-from core.inference.discovery import ModelNotChosen
 from core.inference.sse import StreamError, error_of
 
 _LONGEST_DETAIL = 300
@@ -46,27 +43,25 @@ class RequestFailed(Exception):
     """A request to a server failed. The only exception that leaves the client."""
 
     def __init__(self, failure: Failure) -> None:
-        super().__init__(failure.kind)
+        super().__init__(failure.message)
         self.failure = failure
 
 
-def raise_if_refused(response: requests.Response) -> None:
-    """``raise_for_status`` for a stream: what the server says is read first, as the connection closes with the error."""
-    try:
-        response.raise_for_status()
-    except requests.HTTPError:
-        response.content  # keeps it
-        raise
+class ModelNotChosen(RequestFailed):
+    """The server needs a model's name, and Qube can't tell which one the user wants. Nothing was sent."""
+
+    def __init__(self, connection: InferenceConnection, choices: int) -> None:
+        if choices:
+            text = f"Choose a model for {connection.label} in {_PICK}, then ask again."
+        else:
+            text = f"{connection.label} has no chat model yet. Download one in {connection.label}, then ask again."
+        super().__init__(Failure("ModelNotChosen", text))
 
 
 def from_exception(exc: Exception, connection: InferenceConnection, *, opened: bool = False, silence_s: float = 0) -> Failure:
     """Why a request failed. ``opened``: the server had accepted it. ``silence_s``: how long Qube waits between two pieces."""
     label = connection.label
-    if isinstance(exc, ModelNotChosen):
-        return Failure("ModelNotChosen", str(exc))
-    if isinstance(exc, requests.HTTPError) and exc.response is not None:
-        return from_response(exc.response, connection)
-    timed_out = isinstance(exc, (requests.Timeout, httpx.TimeoutException)) or any(isinstance(a, ReadTimeoutError) for a in exc.args)  # CV24
+    timed_out = isinstance(exc, httpx.TimeoutException)
     if opened and timed_out:
         return Failure("Stall", f"{label} stopped sending for {silence_s:.0f} s; the reply may be incomplete.")
     if opened:
@@ -74,6 +69,10 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
     if timed_out:
         return Failure("Timeout", f"{label} didn't answer in time. It may be busy, or still loading its model.")
     return Failure("Unreachable", f"Can't reach {label} ({_host(connection)}). Check that it is running.", detail=type(exc).__name__)
+
+
+def unreadable(connection: InferenceConnection) -> Failure:
+    return Failure("Unreadable", f"{connection.label} sent a reply that can't be read.")
 
 
 def from_stream(error: StreamError, connection: InferenceConnection) -> Failure:
@@ -100,7 +99,7 @@ def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, fini
     return None
 
 
-def from_response(response: requests.Response | httpx.Response, connection: InferenceConnection) -> Failure:
+def from_response(response: httpx.Response, connection: InferenceConnection) -> Failure:
     """Why the server didn't accept a request."""
     label, status = connection.label, response.status_code
     if 300 <= status < 400:  # not followed: the question would go to an address nobody chose (CV57)
@@ -138,7 +137,7 @@ def _known(error: StreamError, status: int | None, connection: InferenceConnecti
     return None
 
 
-def _body_error(response: requests.Response | httpx.Response) -> StreamError:
+def _body_error(response: httpx.Response) -> StreamError:
     """OpenAI's shape, vLLM's flat one, or a bare string. A page of a proxy says nothing worth showing."""
     try:
         body = response.json()

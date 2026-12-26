@@ -27,6 +27,7 @@ from core.knowledge.deep_research_synthesis import (  # noqa: E402
 from core.llm_execution_contract import PrimaryEngineTask  # noqa: E402
 from core.notification_types import deep_research_complete_event  # noqa: E402
 from core.prompt_template_router import RenderPromptBundle  # noqa: E402
+from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, finish, stream, text  # noqa: E402
 from tests.test_deep_research_synthesis import _bundle, _source  # noqa: E402
 from workers.deep_research_worker import DeepResearchWorker  # noqa: E402
 from workers.llm_worker import LLMWorker  # noqa: E402
@@ -334,11 +335,11 @@ class _FakeEngine:
         threading.Thread(target=_run, daemon=True).start()
 
 
-def _worker(engine=None, *, mode: str = "internal"):
+def _worker(engine=None, *, mode: str = "internal", base_url: str = "http://127.0.0.1:9/v1"):
     return SimpleNamespace(
         engine_mode=mode,
         _native_engine=engine,
-        _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", "http://127.0.0.1:8080/v1"),
+        _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", base_url),
     )
 
 
@@ -386,44 +387,28 @@ class TestGenerateWithProgress(unittest.TestCase):
         self.assertEqual(res.status, hpw.STATUS_CANCELLED)
 
     def test_external_engine_streams_under_the_same_rule(self) -> None:
-        lines = [
-            'data: {"choices":[{"delta":{"content":"Streamed "},"finish_reason":null}]}',
-            "",
-            'data: {"choices":[{"delta":{"content":"findings [1]."},"finish_reason":null}]}',
-            'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}',
-            "data: [DONE]",
-        ]
-
-        class _Resp:
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *a):
-                return False
-
-            def raise_for_status(self):
-                return None
-
-            def iter_lines(self, decode_unicode=False):
-                yield from lines
-
-        seen: dict = {}
-
-        def _post(url, **kw):
-            seen.update(kw)
-            return _Resp()
-
-        with patch("workers.llm_worker.requests.post", side_effect=_post):
-            res = _call(_worker(mode="external"))
+        with FakeInferenceServer() as server:
+            server.reply = stream(text("Streamed "), text("findings [1]."), finish())
+            res = _call(_worker(mode="external", base_url=server.base_url))
         self.assertEqual(res.status, hpw.STATUS_OK)
         self.assertEqual(res.text, "Streamed findings [1].")
         self.assertEqual(res.tokens, 2)
-        self.assertTrue(seen["stream"])
-        self.assertTrue(seen["json"]["stream"])
+        self.assertTrue(server.requests[0].body["stream"])
+
+    def test_a_cancelled_external_job_leaves_a_silent_server_at_once(self) -> None:
+        with FakeInferenceServer() as server:
+            server.reply = stream(text("Part "), Pause(5), text("two."), finish())
+            res = _call(_worker(mode="external", base_url=server.base_url), stall_after_s=0.3, quiet_phase_s=5)
+            self.assertEqual((res.status, res.text), (hpw.STATUS_CUT_OFF, "Part "))
+            deadline = time.monotonic() + 1
+            while any(t.name == "helper-http-stream" for t in threading.enumerate()) and time.monotonic() < deadline:
+                time.sleep(0.02)
+            self.assertFalse([t for t in threading.enumerate() if t.name == "helper-http-stream"])
 
     def test_external_engine_failure_is_named(self) -> None:
-        with patch("workers.llm_worker.requests.post", side_effect=OSError("refused")):
-            res = _call(_worker(mode="external"))
+        with FakeInferenceServer() as server:
+            pass  # gone again
+        res = _call(_worker(mode="external", base_url=server.base_url))
         self.assertEqual(res.status, hpw.STATUS_FAILED)
 
 

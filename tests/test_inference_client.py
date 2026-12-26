@@ -1,6 +1,7 @@
 """The client for external servers: one ``httpx`` client per connection (external inference plan, C7a; §5.4, CD9, CD16)."""
 from __future__ import annotations
 
+import ast
 import logging
 import random
 import socket
@@ -12,11 +13,11 @@ from pathlib import Path
 import pytest
 import requests
 
-from core.inference.client import InferenceClient, encode
+from core.inference.client import Completion, InferenceClient, encode
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure, RequestFailed
 from core.inference.sse import Content, lines
-from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, finish, stream, text
+from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, completion, finish, stream, text
 
 CAPTURES = sorted(Path(__file__).parent.glob("fixtures/**/*.sse"))
 ODD = "one\u2028two\u0085three\x0bfour\x0c 🌱"  # str.splitlines, and so httpx, would split at each of the first four
@@ -112,6 +113,12 @@ def test_a_line_is_given_as_soon_as_it_is_whole() -> None:
     assert next(lines(pieces())) == b"data: 1\n"
 
 
+def test_a_reply_in_one_piece(server) -> None:
+    server.reply = completion("Fine.", finish_reason="length")
+    assert InferenceClient().complete(_to(server.base_url), {"messages": []}, timeouts=(2, 2)) == Completion("Fine.", "length")
+    assert InferenceClient().get_json(_to(server.base_url), f"{server.base_url}/models", timeouts=(2, 2))["data"][0]["id"] == "test-model"
+
+
 # ---------------------------------------------------------------- one client for all threads
 
 
@@ -178,6 +185,14 @@ def test_a_reply_that_fails(server, reply, kind) -> None:
     assert _failure(_to(server.base_url), timeouts=(2.0, 0.3)).kind == kind
 
 
+@pytest.mark.parametrize("page", ["<html>Welcome</html>", {}, {"choices": []}, {"choices": ["Fine."]}, []], ids=str)
+def test_a_reply_in_one_piece_that_is_none(server, page) -> None:
+    server.reply = lambda handler, _body: handler.send_json(200, page)
+    with pytest.raises(RequestFailed) as failed:
+        InferenceClient().complete(_to(server.base_url), {}, timeouts=(2, 2))
+    assert failed.value.failure == Failure("Unreadable", "The server sent a reply that can't be read.")
+
+
 def test_no_server_and_no_address() -> None:
     assert _failure(_to(f"http://127.0.0.1:{_closed_port()}/v1"), timeouts=(20.0, 2.0)).kind == "Unreachable"
     assert _failure(_to("http://127.0.0.1:port/v1")).kind == "Unreachable"
@@ -189,3 +204,22 @@ def test_the_client_goes_on_after_a_failure(server) -> None:
     with pytest.raises(RequestFailed):
         _read(client, _to(server.base_url))
     assert _read(client, _to(server.base_url)) == "b"
+
+
+# ---------------------------------------------------------------- the only way out
+
+ROOT = Path(__file__).parent.parent
+SENDS_NOTHING_ITSELF = [
+    "workers/llm_worker.py", "workers/enrichment_worker.py", "workers/deep_research_worker.py",
+    "ui/views/settings/external_model_row.py", "core/conversation_replay.py", "core/scenario_workflow.py",
+    *(f"core/inference/{p.name}" for p in (ROOT / "core/inference").glob("*.py") if p.name not in ("client.py", "transport.py", "errors.py")),
+]
+
+
+@pytest.mark.parametrize("file", SENDS_NOTHING_ITSELF)
+def test_requests_to_a_server_go_through_the_client(file) -> None:
+    """So that sign-in, consent and retries can't be forgotten in one place (C7b)."""
+    tree = ast.parse((ROOT / file).read_text(encoding="utf-8"))
+    imported = {a.name for node in ast.walk(tree) if isinstance(node, ast.Import) for a in node.names}
+    imported |= {node.module or "" for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
+    assert not {name for name in imported if name.split(".")[0] in ("requests", "httpx", "aiohttp", "urllib3") or name in ("urllib.request", "http.client")}

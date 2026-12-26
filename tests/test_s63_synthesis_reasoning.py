@@ -28,6 +28,7 @@ from core.knowledge.deep_research import DeepResearchResult  # noqa: E402
 from core.llm_execution_contract import PrimaryEngineTask  # noqa: E402
 from core.prompt_template_router import RenderPromptBundle  # noqa: E402
 from core.reasoning_channel import FORCED_CLOSE_NOTE  # noqa: E402
+from tests.fixtures.fake_inference_server import FakeInferenceServer, chunk, finish, reasoning, stream, text  # noqa: E402
 from tests.test_deep_research_synthesis import _bundle, _source  # noqa: E402
 from tests.test_s62_synthesis_wait import MSGS, PROMPT, _Llama, _SimJob  # noqa: E402
 from workers.deep_research_worker import DeepResearchWorker, _synthesis_reasoning  # noqa: E402
@@ -340,11 +341,11 @@ class _ThinkFakeEngine:
         threading.Thread(target=_run, daemon=True).start()
 
 
-def _worker(engine=None, *, mode: str = "internal"):
+def _worker(engine=None, *, mode: str = "internal", base_url: str = "http://127.0.0.1:9/v1"):
     w = SimpleNamespace(
         engine_mode=mode,
         _native_engine=engine,
-        _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", "http://127.0.0.1:8080/v1"),
+        _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", base_url),
     )
     w._stream_helper_over_http = lambda *a, **k: LLMWorker._stream_helper_over_http(w, *a, **k)
     return w
@@ -355,23 +356,6 @@ def _call(w, **kw):
         w, task=PrimaryEngineTask.deep_research_synthesis, system="s", user="u",
         temperature=0.2, max_tokens=100, debug_caller="deep_research_synthesis", **kw,
     )
-
-
-class _Resp:
-    def __init__(self, lines: list[str]) -> None:
-        self.lines = lines
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
-
-    def raise_for_status(self):
-        return None
-
-    def iter_lines(self, decode_unicode=False):
-        yield from self.lines
 
 
 class TestGenerateWithProgress(unittest.TestCase):
@@ -398,38 +382,22 @@ class TestGenerateWithProgress(unittest.TestCase):
         self.assertEqual(res.reasoning_skipped, "context")
 
     def test_an_external_engine_never_gets_qubes_think(self) -> None:
-        lines = [
-            'data: {"choices":[{"delta":{"content":"Findings [1]."},"finish_reason":null}]}',
-            "data: [DONE]",
-        ]
-        seen: dict = {}
-
-        def _post(url, **kw):
-            seen.update(kw)
-            return _Resp(lines)
-
-        with patch("workers.llm_worker.requests.post", side_effect=_post):
-            res = _call(_worker(mode="external"), think=True)
+        with FakeInferenceServer() as server:
+            server.reply = stream(text("Findings [1]."))
+            res = _call(_worker(mode="external", base_url=server.base_url), think=True)
         self.assertEqual(res.text, "Findings [1].")
         self.assertEqual(res.reasoning_skipped, "external")
         self.assertIsNone(res.reasoning)
-        self.assertNotIn("chat_template_kwargs", seen["json"])
+        self.assertNotIn("chat_template_kwargs", server.requests[0].body)
 
     def test_external_reasoning_in_its_own_field_shows_as_thinking(self) -> None:
         # V235: the panel read "Writing the findings · 0 words" while the server sent reasoning.
-        lines = [
-            'data: {"choices":[{"delta":{"role":"assistant","content":null},"finish_reason":null}]}',
-            'data: {"choices":[{"delta":{"reasoning_content":"Weighing "},"finish_reason":null}]}',
-            'data: {"choices":[{"delta":{"reasoning":"the sources."},"finish_reason":null}]}',
-            'data: {"choices":[{"delta":{"content":"Findings "},"finish_reason":null}]}',
-            'data: {"choices":[{"delta":{"content":"[1]."},"finish_reason":null}]}',
-            'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}',
-            "data: [DONE]",
-        ]
         progress = _PhaseLog(hpw.new_progress())
         out, done = [], threading.Event()
-        w = _worker(mode="external")
-        with patch("workers.llm_worker.requests.post", return_value=_Resp(lines)):
+        with FakeInferenceServer() as server:
+            server.reply = stream(chunk(role="assistant", content=None), reasoning("Weighing "), reasoning("the sources.", name="reasoning"),
+                                  text("Findings "), text("[1]."), finish())
+            w = _worker(mode="external", base_url=server.base_url)
             LLMWorker._stream_helper_over_http(
                 w, MSGS, 0.2, 100, out, done, progress, threading.Event(), read_timeout_s=5.0
             )

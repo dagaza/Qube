@@ -20,6 +20,7 @@ import sys
 from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -321,9 +322,8 @@ def test_the_external_engine_gets_the_same_block(bench_for, tmp_path: Path) -> N
     with patch("core.inference.connections.is_port_open", return_value=False):  # not this computer's own servers
         bench.worker.set_engine_mode("external")
     try:
-        with patch.object(store_module, "_store", store), (
-            patch.object(llm_worker.inference_client, "stream_chat", stream_chat)
-        ), patch.object(llm_worker.requests, "post", side_effect=llm_worker.requests.exceptions.ConnectionError):
+        client = SimpleNamespace(stream_chat=stream_chat)  # and nothing else: no test asks a real server
+        with patch.object(store_module, "_store", store), patch.object(llm_worker, "inference_client", client):
             bench.worker.generate_response(QUESTION, session)
     finally:
         bench.worker.set_engine_mode("internal")

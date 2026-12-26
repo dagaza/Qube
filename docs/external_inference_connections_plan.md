@@ -479,12 +479,12 @@ Test connection fills the record (§5.14). Chat-time fallbacks update it, also w
 
 ```python
 class InferenceClient:
-    def stream_chat(self, conn, payload: dict, *, timeouts, user_data: bool = True) -> StreamReader: ...
-    def complete(self, conn, payload: dict, *, timeout_s: float, user_data: bool = True) -> Completion: ...
-    def get_json(self, conn, url: str, body: dict | None, timeout, *, user_data: bool = True) -> Any: ...
+    def stream_chat(self, conn, payload: dict, *, timeouts) -> StreamReader: ...
+    def complete(self, conn, payload: dict, *, timeouts) -> Completion: ...
+    def get_json(self, conn, url: str, body: dict | None = None, *, timeouts) -> Any: ...
 ```
 
-`StreamReader.events(cancelled)` and `.close()` are Phase 0's. Callers see one exception, `RequestFailed`, with the `Failure` in it. `discovery.py` uses `get_json`. A call that carries nothing of the user's says `user_data=False`; every other call needs consent when the server isn't on this computer (CD13).
+`StreamReader.events(cancelled)` and `.close()` are Phase 0's. Callers see one exception, `RequestFailed`, with the `Failure` in it. `discovery.py` uses `get_json`. From C13b on, a call that carries nothing of the user's says `user_data=False`; every other call needs consent when the server isn't on this computer (CD13).
 
 - **Transport (CD9, CD16).**
   - One `httpx.Client` per connection, shared by all threads and rebuilt when the connection changes.
@@ -619,6 +619,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 | `EmptyAnswer` | Stream ended with no answer text | After reasoning, it names what bounded the reply (CD46): the Max reply tokens setting, with the advice to raise it; Qube's own lower limit for this kind of question; or the model's window. Stopped by itself after reasoning: it also says that the answer may be in the thinking (CV53). Otherwise: "{label} returned an empty reply." | Helper jobs: once (§5.10). Chat: no |
 | `Incomplete` | The stream ended with neither a `finish_reason` nor `[DONE]` (CV32) | "The reply may be incomplete." | No |
 | `Redirected` | 3xx (CV57) | "{label} points Qube to another address ({host}) instead of answering ({status})." | No |
+| `Unreadable` | A reply that isn't JSON, or has no answer in it | "{label} sent a reply that can't be read." | No |
 | `StreamError` | §5.6 | "{label} stopped the reply: {message}" | No |
 | `PolicyBlocked` | §5.16 | "Your organisation doesn't allow {host}." | No |
 | `Stopped` | User Stop | No notice: the partial reply stays as it is | No |
@@ -1515,10 +1516,10 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | Interface | Made in | Used by |
 |---|---|---|
 | `InferenceClient.stream_chat(conn, payload, *, timeouts) -> StreamReader`, whose `.events(cancelled)` and `.close()` stay as they are | C7a | C7c, C7e, C12a |
-| `InferenceClient.complete(conn, payload, *, timeout_s) -> Completion(text, reasoning, finish, usage, model)` and `.get_json(conn, url, body, timeout)` | C7a, C7b | C10a, C11a, C12a |
+| `InferenceClient.complete(conn, payload, *, timeouts) -> Completion(text, finish)`, later also reasoning, usage and model, and `.get_json(conn, url, body, *, timeouts)` | C7b | C10a, C11a, C12a |
 | `RequestFailed(failure: Failure, retry_after_s, body)`: the only exception callers see; no `httpx` type leaves `core/inference/` | C7a | All |
 | `TurnStreamConsumer(callbacks, guards, limits).run(events) -> TurnResult(text, raw_text, reasoning, finish, usage, failure, timings)` | C7c | C7e, C11b, C14 |
-| Every client call takes `user_data: bool = True` | C7a | C13b, C12a |
+| Every client call takes `user_data: bool = True` | C13b | C12a |
 | `locality.classify(host) -> this_computer \| private \| internet \| unknown`; `check_url(url) -> problem or None` | C13a | C8a, C10b, C12b, C13b |
 | `InferenceConnection` as in §5.2, without `tls`, `proxy`, `extra_headers`, `helper_model`, `managed` and `locality_label` (C15–C21 add them) | C8a | All |
 | `ConnectionStore.add/update/remove`, `.capabilities(id, model)`, `.learn(id, model, **changes)` | C8a, C10a | C10–C12 |
@@ -1568,7 +1569,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
   - Departures:
     - Lines also end at a lone `\r`, as before (C4a).
     - Every connection closes after its reply until C7e; there are no remote ones yet.
-    - `user_data` comes with its first caller that needs it, in C7b, and `retry_after_s` and the body of a refusal in C7e and C10c. Until then they would do nothing.
+    - `user_data` comes with the consent check that reads it, in C13b, and `retry_after_s` and the body of a refusal in C7e and C10c. Until then they would do nothing.
     - `http://` on this computer gets an empty certificate store that trusts no one, not a switched-off check.
     - `httpx`'s own log is off: it writes every address.
   - New error kind `Redirected` (§5.8).
@@ -1585,6 +1586,13 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** the short waits of `what_is_loaded` (0.2 s and 0.3 s) must stay, or every turn starts later. `httpx` counts connecting, reading and waiting for the pool apart.
 - **Tests:** `test_s62_synthesis_wait.py:416, 425` and `test_s63_synthesis_reasoning.py:411, 432` patch `requests.post`; they move to the fake server and keep their assertions. `test_inference_discovery.py:75–84` and `test_external_model_row.py:167` expect the new exception. A new test fails when a file outside `core/inference/` that is on the list sends a request by itself.
 - **Acceptance:** no `requests` in `core/inference/` or in `workers/llm_worker.py`.
+- **As built (2026-12-26):** `complete()` and `get_json()` in the client; every sender in the table uses it, the two developer tools included. `ModelNotChosen` is now a `RequestFailed`, so a caller catches one exception.
+  - Every request is identical to `main` before C7: method, path and body, for the chat, both helpers, the hint, the lists, the windows and the load.
+  - Asking for the window takes 0.7 ms (before: 0.9 ms), for ten Ollama models 8.3 ms (9.5 ms), measured without a model.
+  - Two small improvements came with it. A cancelled Deep Research request leaves a silent server at once, not at its next piece. A model list that isn't JSON gives "sent a reply that can't be read" instead of "can't reach" (new kind `Unreadable`, §5.8).
+  - A test reads the source of every file in the table: none may import a library that sends requests.
+  - Two log lines name the kind of failure instead of `requests`' exception; two tests expect the new word. The tests that patched `requests` now ask the fake server and kept their checks. 8 breakages of the new code were each caught.
+  - Suite: 25,493 JUnit tests, 2 known failures (`test_type_to_search`); 0 of 128 goldens changed.
 
 **Brief (2026-12-26): C7c — the stream consumer.** Size M.
 - **Change and why:** CV26, CD22. The loop at `workers/llm_worker.py:6001–6168` moves into `core/inference/stream_consumer.py`, without Qt and with its behaviour unchanged.
@@ -2477,8 +2485,8 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 1's kick-off review is written (§6), on `feat/inference-connections-phase1`. No product code.
 - The owner agreed to CD43–CD51 (2026-12-26); §5 and §8 match them.
 - llama-server on the LAN machine is probed (CV65, CV66 are new).
-- C7a is built: the chat turn goes through the new client on `httpx`.
-- **Next:** C7b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C7a and C7b are built: every request to a server goes through the new client on `httpx`. C7a passed the owner's check on screen.
+- **Next:** C7c. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2521,7 +2529,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | Phase 0 | Merged | #147, `aa91c63` | By the owner; CI on `main` passed. Not released yet |
 | 2026-12-26 | Phase 1 kick-off review | CD43–CD51 agreed by the owner | `3840b8f` | Code reference `aa91c63`. CV54–CV64 added; §5 and §8 brought in line; Q1 answered, Q2, Q6, Q11, Q12 and Q16 from source only; briefs for 23 stages; the LAN machine wasn't available; no code |
 | 2026-12-26 | LAN machine, llama-server b13368 | Probed | — | Mistral 7B v0.3, Q4_K_M. Q2, Q6, Q11 and Q13 answered for it; CV65 and CV66 added; Stop frees the server at once (the next short question took 0.03 s) |
-| 2026-12-26 | C7a | Built | — | `client.py`, `transport.py` on `httpx`; requests byte-identical; a local server is no longer asked through a proxy (Q8) |
+| 2026-12-26 | C7a | Built | `40552f9` | `client.py`, `transport.py` on `httpx`; requests byte-identical; a local server is no longer asked through a proxy (Q8) |
+| 2026-12-26 | C7b | Built | — | Every request to a server goes through the client; `requests` is gone from `core/inference/` and the worker (CV30) |
 
 ---
 

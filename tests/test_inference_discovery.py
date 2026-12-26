@@ -3,11 +3,11 @@ from __future__ import annotations
 
 
 import pytest
-import requests
 
 import core.inference.discovery as discovery
 from core.inference.connections import InferenceConnection
 from core.inference.discovery import ListedModel, ModelNotChosen, list_models, with_model
+from core.inference.errors import RequestFailed
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error, model_list
 
 
@@ -72,16 +72,16 @@ def test_a_strange_list_is_an_empty_one(server, page) -> None:
 
 def test_a_server_that_can_t_be_asked(server) -> None:
     server.pages["/v1/models"] = error(500)
-    with pytest.raises(requests.HTTPError):
+    with pytest.raises(RequestFailed, match="500"):
         list_models(_connect(server, "lmstudio"))
     server.pages["/v1/models"] = error(502, shape="html")
-    with pytest.raises(requests.HTTPError):  # nor does /api/tags answer
+    with pytest.raises(RequestFailed, match="404"):  # nor does /api/tags answer
         list_models(_connect(server, "ollama"))
 
 
 def test_a_page_that_is_not_json(server) -> None:
     server.pages["/v1/models"] = lambda handler, _body: handler.send_json(200, "<html>Welcome</html>")
-    with pytest.raises(requests.RequestException):
+    with pytest.raises(RequestFailed, match="can't be read"):
         list_models(_connect(server, "llamacpp"))
 
 

@@ -6,13 +6,13 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
-import requests
 from PyQt6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
 import ui.views.settings.external_model_row as row_module
 from core import app_settings
 from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, ConnectionStore
 from core.inference.discovery import ListedModel
+from core.inference.errors import Failure, RequestFailed
 from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import FakeInferenceServer, model_list
 from ui.views.settings.external_model_row import CHOOSE_MODEL, LOADED_MODEL, TYPE_A_NAME, ExternalModelRow
@@ -164,7 +164,7 @@ def test_a_saved_model_that_is_not_listed_stays(open_row, asked) -> None:
 
 
 def test_a_server_that_does_not_answer(open_row, asked) -> None:
-    asked.answer = requests.ConnectionError()
+    asked.answer = RequestFailed(Failure("Unreachable", "no server"))
     row = open_row(model="mine")
     assert row.notice.text().startswith("Ollama didn't answer.")
     assert _saved() == row.selector.text() == "mine"
