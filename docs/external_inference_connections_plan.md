@@ -285,6 +285,8 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV70 | **Qube's speed (tokens per second) counts words, not tokens.** It does so on the built-in engine and on external servers. Against the servers' own counts, in the recorded streams: 11 words for 15 tokens, 17 for 21, 68 for 109 | C14, C7c's captures | The speed shown is about 20% to 40% too low. §5.7 wants the server's count when there is one; then external replies would look faster than built-in ones for no reason but the counting | Agreed (2026-12-26): the display stays as it is for now; later both sides count real tokens at once |
 | CV71 | **vLLM doesn't say how much too long a prompt is.** Whatever its length, the 400 says "your prompt contains at least 32769 input tokens" for a window of 32,768. llama-server and LM Studio give the real count | Live, vLLM 0.36.0, prompts of about 33,000 and 40,000 tokens | What must leave the request depends on Qube's own count (CV65). A count that is too low makes the only retry fail too | C10d (CD55) |
 | CV72 | **§5.9's threshold for a prompt that was cut silently gives false alarms.** It warns when the server counts less than 0.6 of Qube's estimate. For Russian and Arabic today's estimate is 2.4 times the real count on Qwen2.5 | Live, vLLM 0.36.0: 28 made-up texts of different kinds. Today's estimate as a share of the real count: lowest 25 % (figures), median 96 %, highest 241 %, under 80 % for 10 of 28 | A warning on every long chat in Russian | C10d (CD55) |
+| CV73 | **Thinking off can empty a job that worked with thinking.** C11a saves the switch for the model, so a planning that needed it also takes the thinking from memory extraction, whose limit left room for it | Live, 2026-12-26, Ollama with qwen3 0.6B, made-up text. Plannings with text: 3 of 20 before, 20 of 20 with C11a. Memory jobs: 20 of 20 gave text both ways, but in a second run of 6 each, read one by one, 3 of 6 held facts with thinking and 0 of 6 without: every reply was `[]` | "Gives text" is too weak a test for memory jobs. The switch goes only with the kinds of job that ran out of room on that model (CD56). The built-in engine never thinks in helper jobs; larger models are not measured yet | C11a |
+| CV74 | **The memory prompt shows its examples with doubled braces** (`{{ … }}`, three times), left over from a format string. A small model copies them, and `_extract_json_facts` then finds nothing. Older than this plan, both engines | `workers/enrichment_worker.py`; live, 2 of the 3 replies with facts in CV73's run were written that way, and lost | Facts are found and dropped. The fix changes the built-in engine's prompt, or only the reading of the reply: the owner's decision | — (a branch of its own) |
 
 ---
 
@@ -351,6 +353,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD53 | *(agreed 2026-12-26)* **A server elsewhere that doesn't answer the connection within 20 s isn't tried again** (narrows CD10 and §5.8's `Timeout` row). Three tries would keep the user waiting for 63 s. A connection that is refused or breaks at once is tried again |
 | CD54 | *(agreed 2026-12-26)* **A turn waits at most 2 s for the window of a server elsewhere:** 1 s to connect, 1 s for the answer. On this computer it stays 0.5 s. *Why:* a secure connection over the internet takes several round trips; half a second would often miss the window, and the chat would then be cut to the wrong size. The connection is used again for the reply, so most of the time isn't lost |
 | CD55 | *(agreed 2026-12-26)* **On external servers Qube counts tokens by kind of character, and lets the server's own counts correct it upwards** (replaces §5.9's characters a token and their floor of 3.0). (1) A Latin word without accents counts a token for each 4 letters, at least one; digits, signs and line breaks one each; other letters 1 for each 1.4; Chinese, Japanese and Korean one each; other symbols two. (2) When a server counts more than that for a model, the ratio is kept for the model, up to 2, and applied from the next turn. It never goes below 1. (3) A silent cut is suspected below 0.5 of the estimate, not 0.6. The built-in engine keeps its real tokenizer. *Why:* CV65, CV71, CV72. On the 28 texts: lowest 72 % (Greek), median 115 %, highest 188 % (technical English), under 80 % for 1 of 28. Code and some languages are counted too high, so somewhat less of a long chat goes along. One tokenizer for the 28 texts, two for nine others |
+| CD56 | *(agreed 2026-12-26)* **Thinking is switched off only for the kinds of helper job that ran out of room on that model.** The others keep it until it happens to them. *Why:* CV73 |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -688,7 +691,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 
   `switch_works` is recorded from whether reasoning still appeared. Whether gateways pass these fields through is Q16.
 - **Helper jobs** (`generate()`, deep research decomposition, memory extraction):
-  - send the switch whenever `switch_works`;
+  - send the switch whenever `switch_works`, for the kinds of job that ran out of room on that model (CD56);
   - if the result is `EmptyAnswer` after reasoning, send it again with the first switch not yet tried; when none works, once with twice the token limit;
   - with a switch that is known to work, text that arrives as reasoning in a reply that ended by itself is the answer (CD48);
   - log `empty_after_reasoning` with the token counts.
@@ -1896,6 +1899,23 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** a fake reasoning model that honours the first switch, the second, neither, or refuses one; the CV19 case of 180 tokens; a model that doesn't reason gets no new field.
 - **Acceptance:** the plan's first point; against qwen3 0.6B on Ollama and Qwen3-8B on vLLM, 20 of 20 plannings and 20 of 20 memory jobs give text (each live run after the owner's OK).
 
+- **As built (2026-12-26):** `core/inference/thinking.py` (`ask`, the two switches), used by both helper calls in `workers/llm_worker.py`. As briefed, with these details:
+  - Nothing new is sent before a reply was seen that was all thinking, in a field of its own or between tags.
+  - A switch that works is saved for that connection and model (`thinking_off`). It is forgotten when the server refuses it and then takes the same request without it, not when the server fails altogether.
+  - **CD56, a departure from the brief:** which kinds of job go without thinking is saved beside the switch (`jobs_without_thinking`). A kind is added when its first try was cut at its limit while thinking; a reply that ended by itself (CV53) doesn't count, nor does the report's.
+  - That neither switch works is remembered until Qube closes: the server's next version may know one. Until then those kinds of job go out with twice the limit at once.
+  - A refusal is a 400 or a 500, because LiteLLM answers with a 500 (CV60). A refused key or a server that can't be reached ends the job as before.
+  - A reply that still thinks but also brings an answer is taken, and its switch isn't saved.
+  - Reasoning taken as the answer (CD48): only with a switch known from an earlier job, only from the field for reasoning, and only when the reply ended by itself.
+  - **Deep Research's report** goes out without a switch first, also where one is known, and thinks as before. Only if nothing else came is it sent again. The wait counts another try as a new reading of the prompt, not as a stall, and Stop prevents it.
+  - The log line has `tries` and `thinking_off`.
+  - **Cost:** up to four requests for one job, once for each model and run of Qube, each with the usual limit of 120 s.
+  - **Not here:** `reasoning_effort: "low"`, §5.10's third switch. Such models get twice the limit.
+- **Changed tests:** the stand-in workers of S62 and S63 got the new method; what they check is the same. The C5 `xfail` for CV19 was gone already.
+- **Checked:** `tests/test_inference_thinking.py`, 36 tests; 33 breakages, all caught (one only after its test waited for the job's thread). Requests to a model that doesn't think and the signals of 56 streams are identical to `9fe56bc`'s. vLLM 0.36.0 with Qwen2.5 1.5B takes both switches. Suite: 26,037 JUnit tests, the 2 known failures. The built-in engine's prompts are unchanged (0 of 128).
+- **Live, Ollama 0.20.2 with qwen3 0.6B:** plannings with text 3 of 20 and 1 of 20 before (two runs), 20 of 20 now. With CD56 a memory job's request is the same, byte for byte, as before C11a, also after a planning has taught Qube the switch; facts in 10 of 20 before and 6 of 20 now are the model's own chance (p = 0.33).
+- **Still open, for the acceptance:** a thinking model on vLLM, and LiteLLM (Q16).
+
 **Brief (2026-12-26): C11b — room to think in chat, and answers inside the thinking.** Size S.
 - **Change and why:** CV20, CV51; CD18, CD48. A model that was seen to reason gets 4,096 more tokens, within the window.
 - **Measure first for CV53:** at least 100 replies each from two servers and two models, counting how often a reply holds only reasoning, and whether that is an answer or thinking. From the gate's runs: with Nemotron 6 of 6 were whole answers, with Phi 2 of 2 were thinking (CV63). So "it ended by itself" is not enough to call it the answer.
@@ -2617,11 +2637,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C14 is built: each external turn's numbers are in its routing record.
 - C10a and C10b are built and checked on a real vLLM.
 - C10e and C10d are built, before C10c.
-- **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C11a. CD52 is agreed and is built with C13b. C11a needs a thinking model on the LAN machine's vLLM (Q12).
+- C11a is built, before C10c. Its live run on Ollama with qwen3 0.6B is done; the one with a thinking model on the LAN machine's vLLM is open.
+- **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C11b, which needs thinking models on two servers. CD52 is agreed and is built with C13b.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV71, CD55, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV75, CD57, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2675,7 +2696,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C10b | Built | `c0e272f` | Sampling by server, replies that fit the window, better advice (CD20, CD21, CD46) |
 | 2026-12-26 | LAN machine, vLLM 0.36.0 | Probed | — | Qwen2.5 1.5B Instruct, window 32,768. Q6 and Q11 answered for it, CV65 measured on a second tokenizer; C10a and C10b confirmed with real turns; Stop frees the server at once (0.03 s); it closes an idle connection after 4.7 s. Q12 and CV53 need a thinking model |
 | 2026-12-26 | C10e | Built | `9ae1d5b` | A message that is too long says so, on both engines (CD45) |
-| 2026-12-26 | C10d | Built | — | Tokens counted by kind of character, a chat that is too long sent once more without its oldest messages, a note when a prompt seems to be cut (CD21, CD49, CD55); tried on vLLM 0.36.0 |
+| 2026-12-26 | C10d | Built | `9fe56bc` | Tokens counted by kind of character, a chat that is too long sent once more without its oldest messages, a note when a prompt seems to be cut (CD21, CD49, CD55); tried on vLLM 0.36.0 |
+| 2026-12-26 | C11a | Built | — | Helper jobs that brought only thinking are sent again without it, and what works is remembered (CV19, CV60, CD18, CD48); the live runs with thinking models are open |
 
 ---
 

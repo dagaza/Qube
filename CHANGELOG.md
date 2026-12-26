@@ -18,6 +18,7 @@
 - **External Server:** A model's thinking no longer ends up in the reply, in what is read aloud or in memories. If a model only shows at the end that it was thinking, the first sentences may still be read aloud.
 - **External Server:** The model you last picked for the Internal Engine no longer changes how messages to LM Studio or Ollama are laid out, and gpt-oss there follows your custom instructions more closely.
 - **External Server:** Memories and deep research now also work with models that accept no system message, such as Mistral 7B in LM Studio. The server refused these requests, so nothing was remembered and reports had no findings.
+- **External Server:** Memories and deep research now also work with models that think before they answer, such as Qwen3. They could spend a job's whole limit on thinking, so nothing was remembered, and research went ahead without a plan. Qube now asks such a model again without thinking, and remembers what works.
 - **External Server:** Opening another chat no longer freezes the window while the server is busy.
 - **Deep research:** With an External Server, accents, dashes and non-Latin text in the findings are no longer garbled.
 - **Knowledge:** API keys for live sources are now kept. A key typed in **Settings → Knowledge** was lost at once, so sources that need one never worked and the others stayed on their lower anonymous limits. If you entered a key before, please enter it again. Keys set as environment variables always worked.

@@ -1,0 +1,93 @@
+"""Helper jobs on models that think before they answer (external inference plan, §5.10, C11a; CD18, CD48).
+
+A helper job has a small limit, and such a model can use all of it for thinking (CV19). No server says beforehand whether
+its model thinks, so nothing is sent to find out: only after a reply that was all thinking is the job sent again, with the
+switches that servers know for turning it off (CV60).
+"""
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass, replace
+from typing import Any
+
+from core.inference.errors import RequestFailed
+
+SWITCHES: dict[str, dict[str, Any]] = {
+    "effort": {"reasoning_effort": "none"},  # new vLLM, SGLang, llama-server, Ollama; LM Studio where the model allows it
+    "template": {"chat_template_kwargs": {"enable_thinking": False}},  # older vLLM and llama-server
+}
+STAYS = "stays"  # neither turns it off
+
+
+@dataclass(frozen=True)
+class JobReply:
+    text: str
+    finish: str = ""
+    reasoned: bool = False
+    thoughts: str = ""  # what came in the field for reasoning, not between tags
+
+    @property
+    def only_thinking(self) -> bool:
+        return self.reasoned and not self.text.strip()
+
+
+def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Callable[[str], None], *,
+        may_think: bool = False, cancelled: Callable[[], bool] = lambda: False) -> JobReply:
+    """A job's reply, asked for again while it is nothing but thinking: with each switch, then with twice the limit.
+
+    ``send(fields, times)`` sends the job with these fields and so many times its limit. ``known`` is what an earlier job
+    learned about the model: a switch that works, ``STAYS`` or "". ``may_think``: the first try leaves thinking on, also
+    where a switch is known.
+    """
+    left = list(SWITCHES)
+    refused = False
+    if known in SWITCHES and not may_think:
+        reply = _with(known, send)
+        refused = reply is None
+        if reply is not None:
+            left.remove(known)
+            if not reply.only_thinking or cancelled():
+                return reply
+            if (answer := _as_answer(reply)) is not None:
+                return answer
+    if known == STAYS and not may_think:
+        return send({}, 2)
+    if len(left) == len(SWITCHES):
+        reply = send({}, 1)
+        if refused:
+            learn("")  # it works without: another model or server answers under this name now
+            known = ""
+        if not reply.only_thinking or cancelled():
+            return reply
+    if known == STAYS:
+        return send({}, 2)
+    left.sort(key=lambda name: name != known)
+    for name in left:
+        reply = _with(name, send)
+        if reply is None:
+            continue
+        if cancelled():
+            return reply
+        if not reply.only_thinking:
+            if not reply.reasoned:
+                learn(name)
+            return reply
+        if name == known and (answer := _as_answer(reply)) is not None:
+            return answer
+    learn(STAYS)
+    return send({}, 2)
+
+
+def _with(name: str, send: Callable[[dict[str, Any], int], JobReply]) -> JobReply | None:
+    """None when the server refuses the switch. LiteLLM does so with a 500 (CV60)."""
+    try:
+        return send(SWITCHES[name], 1)
+    except RequestFailed as e:
+        if e.failure.kind in ("Refused", "ServerError"):
+            return None
+        raise
+
+
+def _as_answer(reply: JobReply) -> JobReply | None:
+    """With thinking off, a whole text in the field for reasoning is the answer: nobody asked for thinking (CV53, CD48)."""
+    return replace(reply, text=reply.thoughts) if reply.finish == "stop" and reply.thoughts.strip() else None

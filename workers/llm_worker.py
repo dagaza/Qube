@@ -10,7 +10,7 @@ import uuid
 import os
 import queue
 import threading
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar, copy_context
 from dataclasses import dataclass
@@ -70,6 +70,7 @@ from core.inference.request_builder import chat_request, normalize_roles, prompt
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
+from core.inference.thinking import STAYS, JobReply, ask
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
@@ -772,6 +773,7 @@ class LLMWorker(QThread):
         self.temperature = get_llm_temperature()
         self.context_window = get_llm_context_limit()
         self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
+        self._always_thinks: set[tuple[str, str, str]] = set()  # models that no switch keeps from thinking, until Qube closes
         self._cut_windows: dict[tuple[str, str, str], int] = {}  # where prompts seem to be cut without a word, until Qube closes
         self._server_model: tuple[InferenceConnection, str] | None = None  # likewise, its loaded model
         self.output_token_limit_enabled = get_llm_output_token_limit_enabled()
@@ -2889,23 +2891,33 @@ class LLMWorker(QThread):
             return result
 
         connection, started = _server_of(self).connection, time.monotonic()
-        try:
-            connection = self._connection_for_request()
+        how: dict[str, Any] = {"tries": 0}
+
+        def send(fields: dict[str, Any], times: int) -> JobReply:
+            how.update(tries=how["tries"] + 1, thinking_off=next(iter(fields), ""), usage=None)
             payload = chat_request(
-                connection, _helper_messages(connection, messages), max_tokens=max_tokens, sampling={"temperature": temperature},
+                connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=False, job=True, count=_token_estimate(self),
             )
-            reply = inference_client.complete(connection, payload, timeouts=(120, 120))
+            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120))
+            how["usage"] = whole.usage
+            parts = list(separate([Content(whole.text), Finish(whole.finish)]))
+            text = "".join(e.text for e in parts if isinstance(e, Content))
+            reasoned = bool(whole.reasoning) or any(isinstance(e, (Reasoning, WasReasoning)) for e in parts)
+            return JobReply(text, whole.finish, reasoned, whole.reasoning)
+
+        try:
+            connection = self._connection_for_request()
+            asked = _helper_messages(connection, messages)
+            reply = self._ask_for_a_job(connection, task, send)
         except RequestFailed as e:
             logger.warning("[LLM] helper request failed (%s): %s", debug_caller, e.failure.for_log(connection))
-            _log_helper(self, connection, task, status=e.failure.kind, seconds=time.monotonic() - started)
+            _log_helper(self, connection, task, status=e.failure.kind, seconds=time.monotonic() - started, **how)
             return ""
-        parts = list(separate([Content(reply.text), Finish(reply.finish)]))
-        text = "".join(e.text for e in parts if isinstance(e, Content))
-        reasoned = reply.reasoned or any(isinstance(e, (Reasoning, WasReasoning)) for e in parts)
+        text = reply.text
         _log_helper(
-            self, connection, task, status="ok" if text.strip() else "empty", seconds=time.monotonic() - started, usage=reply.usage,
-            empty_after_reasoning=reasoned and not text.strip(),
+            self, connection, task, status="ok" if text.strip() else "empty", seconds=time.monotonic() - started,
+            empty_after_reasoning=reply.only_thinking, **how,
         )
         if not text.strip():
             logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, reply.finish or "none")
@@ -3042,6 +3054,37 @@ class LLMWorker(QThread):
             partial, hpw.STATUS_NO_FIRST_TOKEN, seconds, tokens, reasoning_skipped=skipped
         )
 
+    def _ask_for_a_job(self, connection: InferenceConnection, task: PrimaryEngineTask, send: Callable[[dict[str, Any], int], JobReply], *,
+                       may_think: bool = False, cancelled: Callable[[], bool] = lambda: False) -> JobReply:
+        """Send a helper job, again if need be until it brings more than thinking, and keep what that teaches about the model.
+
+        Only a kind of job whose limit was too small for this model's thinking goes without it from then on (CD56): the
+        others may do better with it (CV73).
+        """
+        model, kind = self._external_model_name(), str(getattr(task, "value", task))
+        key = (connection.id, connection.base_url, model)
+        ran_out = False
+
+        def learn(switch: str) -> None:
+            stays = switch == STAYS  # not saved: the server may learn it with its next version
+            (self._always_thinks.add if stays else self._always_thinks.discard)(key)
+            ConnectionStore().learn(connection, model, thinking_off=None if stays else switch or None)
+
+        def watched(fields: dict[str, Any], times: int) -> JobReply:
+            nonlocal ran_out
+            reply = send(fields, times)
+            ran_out = ran_out or (not fields and times == 1 and reply.only_thinking and reply.finish == "length")
+            return reply
+
+        facts = ConnectionStore().capabilities(connection, model)
+        saved = facts.get("jobs_without_thinking")
+        without = [name for name in saved if isinstance(name, str)] if isinstance(saved, list) else []
+        known = STAYS if key in self._always_thinks else str(facts.get("thinking_off") or "")
+        reply = ask(watched, known, learn, may_think=may_think or kind not in without, cancelled=cancelled)
+        if ran_out and not may_think and not cancelled() and kind not in without:
+            ConnectionStore().learn(connection, model, jobs_without_thinking=sorted([*without, kind]))
+        return reply
+
     def _stream_helper_over_http(
         self,
         messages: list,
@@ -3055,23 +3098,46 @@ class LLMWorker(QThread):
         task: PrimaryEngineTask,
         read_timeout_s: float,
     ) -> None:
-        """External engine: stream one helper reply, filling ``progress`` like the native engine."""
+        """External engine: stream one helper reply, filling ``progress`` like the native engine.
+
+        This is Deep Research's report. It may think, until the user can choose (C17); it is asked for again without
+        thinking only when nothing else came.
+        """
         text = ""
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
         connection = _server_of(self).connection
-        reader = None
-        status, reasoned = "ok", False
-        try:
-            connection = self._connection_for_request()
+        status, only_thinking = "ok", False
+        how: dict[str, Any] = {"tries": 0}
+
+        def send(fields: dict[str, Any], times: int) -> JobReply:
+            how.update(tries=how["tries"] + 1, thinking_off=next(iter(fields), ""))
+            if how["tries"] > 1:
+                progress.update(phase_at=time.monotonic(), phase="reading", text="")
+            progress.pop("usage", None)
             payload = chat_request(
-                connection, _helper_messages(connection, messages), max_tokens=max_tokens, sampling={"temperature": temperature},
+                connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
-            reader = inference_client.stream_chat(connection, payload, timeouts=(30, read_timeout_s))
-            finished = False
-            for event in separate(reader.events(job_cancel.is_set)):
+            reader = inference_client.stream_chat(connection, payload | fields, timeouts=(30, read_timeout_s))
+            try:
+                return read(reader.events(job_cancel.is_set))
+            finally:
+                reader.close()
+
+        def read(events: Iterable[Any]) -> JobReply:
+            nonlocal n_tokens
+            text, end, reasoned, finished = "", "", False, False
+            thoughts: list[str] = []
+
+            def noted() -> Iterator[Any]:
+                for event in events:
+                    if isinstance(event, Reasoning):  # in a field of its own: ``separate`` finds the others
+                        thoughts.append(event.text)
+                    yield event
+
+            for event in separate(noted()):
                 reasoned = reasoned or isinstance(event, (Reasoning, WasReasoning))
                 if isinstance(event, Usage):
                     progress["usage"] = event
@@ -3082,7 +3148,7 @@ class LLMWorker(QThread):
                 if isinstance(event, StreamError):
                     raise RequestFailed(from_stream(event, connection))
                 if isinstance(event, Finish) and event.reason in ("stop", "length"):
-                    finished = True  # the server's token counts may follow
+                    finished, end = True, event.reason  # the server's token counts may follow
                     continue
                 if isinstance(event, WasReasoning):
                     text = progress["text"] = ""
@@ -3103,6 +3169,13 @@ class LLMWorker(QThread):
                 if isinstance(event, Content) and event.text:
                     text += event.text
                     progress["text"] = text
+            return JobReply(text, end, reasoned, "".join(thoughts))
+
+        try:
+            connection = self._connection_for_request()
+            asked = _helper_messages(connection, messages)
+            reply = self._ask_for_a_job(connection, task, send, may_think=True, cancelled=job_cancel.is_set)
+            text, only_thinking = reply.text, reply.only_thinking
             if job_cancel.is_set():
                 progress["cancelled"] = True
                 text, status = "", "cancelled"
@@ -3115,13 +3188,11 @@ class LLMWorker(QThread):
             why = exc.failure.for_log(connection) if isinstance(exc, RequestFailed) else exc
             logger.warning("[LLM] external helper stream failed: %s", why)
         finally:  # whatever happens, or the job waits for its longest limit
-            if reader is not None:
-                reader.close()
             out.append(text)
             done.set()
             _log_helper(
                 self, connection, task, status=status, seconds=time.monotonic() - now, usage=progress.get("usage"),
-                empty_after_reasoning=reasoned and status == "empty",
+                empty_after_reasoning=only_thinking and status == "empty", **how,
             )
 
     # ============================================================

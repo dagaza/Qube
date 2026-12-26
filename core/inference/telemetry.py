@@ -98,13 +98,13 @@ def summary(connection: InferenceConnection) -> dict[str, Any]:
 
 
 def log_helper(connection: InferenceConnection, *, task: str, model: str, status: str, seconds: float,
-               usage: Usage | None = None, empty_after_reasoning: bool = False) -> None:
-    """One line for a helper job, such as memory extraction."""
+               usage: Usage | None = None, empty_after_reasoning: bool = False, tries: int = 1, thinking_off: str = "") -> None:
+    """One line for a helper job, such as memory extraction. ``thinking_off``: the switch its last try was sent with."""
     usage = usage or Usage(None, None)
     logger.info(
-        "[Inference] helper task=%s connection=%s model=%s status=%s seconds=%.1f prompt_tokens=%s completion_tokens=%s "
+        "[Inference] helper task=%s connection=%s model=%s status=%s seconds=%.1f tries=%d thinking_off=%s prompt_tokens=%s completion_tokens=%s "
         "reasoning_tokens=%s cached_tokens=%s empty_after_reasoning=%s",
-        task, connection.id, model_name(model) or None, status, seconds, usage.prompt_tokens, usage.completion_tokens,
+        task, connection.id, model_name(model) or None, status, seconds, tries, thinking_off or None, usage.prompt_tokens, usage.completion_tokens,
         usage.reasoning_tokens, usage.cached_tokens, empty_after_reasoning,
     )
 

@@ -340,6 +340,7 @@ def _worker(engine=None, *, mode: str = "internal", base_url: str = "http://127.
         engine_mode=mode,
         _native_engine=engine,
         _connection_for_request=lambda: InferenceConnection("test", "Test", "llamacpp", base_url),
+        _ask_for_a_job=lambda _connection, _task, send, **_how: send({}, 1),
     )
 
 

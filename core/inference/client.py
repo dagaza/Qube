@@ -38,7 +38,7 @@ class Completion:
     text: str
     finish: str  # the server's reason, if it gave one
     usage: Usage | None = None
-    reasoned: bool = False  # in a field of its own
+    reasoning: str = ""  # what came in a field of its own
 
 
 class InferenceClient:
@@ -68,7 +68,7 @@ class InferenceClient:
             message, usage = choice["message"], body.get("usage")
             return Completion(str(message.get("content") or ""), str(choice.get("finish_reason") or ""),
                               usage_of(usage) if isinstance(usage, dict) else None,
-                              bool(message.get("reasoning_content") or message.get("reasoning")))
+                              str(message.get("reasoning_content") or message.get("reasoning") or ""))
         except (LookupError, TypeError, AttributeError) as e:
             raise RequestFailed(unreadable(connection)) from e
 
