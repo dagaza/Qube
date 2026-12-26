@@ -1,6 +1,6 @@
 # Qube External Inference Connections — Design and Implementation Plan
 
-**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. **Phase 0 is built and merged** (PR #147, `aa91c63`, 2026-12-26), and not released yet. Phase 1's kick-off review was written on 2026-12-26 (§6, "Phase 1 kick-off review"); the owner agreed to CD43–CD51 the same day. The LAN test machine's answers are still to come.
+**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. **Phase 0 is built and merged** (PR #147, `aa91c63`, 2026-12-26), and not released yet. Phase 1's kick-off review was written on 2026-12-26 (§6, "Phase 1 kick-off review"); the owner agreed to CD43–CD51 the same day. The LAN machine's llama-server has been probed; vLLM is still to come.
 **Code reference:** Phase 0's review and briefs (§6) use `main` at `74a980c` (Release 1.5.0). Phase 1's review and briefs use `main` at `aa91c63`. Line numbers in every other section are still from `389c026` (Release 1.4.9); Phase 0's review has a table of the ones that moved. Re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
@@ -255,7 +255,7 @@ Native validation and retry should **not** be ported. It retries with template c
 | CV49 | **A message over 14,000 characters is shortened without telling the user,** on both engines and whatever the window (`_bound_session_history`, `CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS`). Only the model reads that it was cut. Older than this plan | Live, 2026-12-25: 63,389 pasted characters became about 14,000, with no notice. Ollama then cut the prompt again, from 5,727 to its 4,096 tokens (CV22), as rows of figures take about 2.5 characters a token, not 4 | A long pasted text is answered from its first part, or from its last part once the server has cut it, and nothing says so | C10e (CD45); the server's half is C10d |
 | CV50 | **Ollama goes on reading a prompt after the client has hung up.** Stop before the first word is immediate in Qube, but the model works on | Live, 2026-12-25, Ollama 0.20.2, Mistral 7B on the processor: after Stop, all 8 cores stayed busy for the 6 s measured. The same with plain `curl`: the request ended with it, the model read on for the 45 s measured. Stop while thinking or mid-answer does end the work | The next question waits until the old prompt is read | None: it is Ollama's own behaviour, and closing sooner doesn't change it |
 | CV51 | **"Raise Max reply tokens" can be the wrong advice.** When a model spends the whole reply on thinking, the notice says so and names that setting. But a brief question's limit is Qube's own, lower one, and the window can be the real bound | Live, 2026-12-25, Phi-4 mini reasoning on LM Studio: a request with `max_tokens` 1,536, the setting being 4,096 | The user changes a setting that may not help | C10b (CD46). Reproduced 2026-12-26: with a window of 2,048 the reply was bounded at 1,536, and the notice named the setting of 4,096 |
-| CV52 | **Helper jobs always send a system message,** also to a model whose template refuses one. Chat turns fold it into the question for such a model (C6); `generate()` and `_stream_helper_over_http` don't. C6's note that the server's own template sorts it out holds for Ollama, not for LM Studio | Live, 2026-12-25, LM Studio with Mistral 7B v0.3: six of six memory extractions and both deep research calls refused with 400, "Only user and assistant roles are supported!". With a name that doesn't tell the layout, chat turns fail the same way | Memory learns nothing, without a word; deep research has no findings | **Helpers fixed in C6c (2026-12-25).** A name that doesn't tell: a retry without the system message, in C10c (CD47). Reproduced 2026-12-26 for a chat turn |
+| CV52 | **Helper jobs always send a system message,** also to a model whose template refuses one. Chat turns fold it into the question for such a model (C6); `generate()` and `_stream_helper_over_http` don't. C6's note that the server's own template sorts it out holds for Ollama, not for LM Studio | Live, 2026-12-25, LM Studio with Mistral 7B v0.3: six of six memory extractions and both deep research calls refused with 400, "Only user and assistant roles are supported!". With a name that doesn't tell the layout, chat turns fail the same way | Memory learns nothing, without a word; deep research has no findings | **Helpers fixed in C6c (2026-12-25).** A name that doesn't tell: a retry without the system message, in C10c (CD47). Reproduced 2026-12-26 for a chat turn. **llama-server never refuses it:** it puts the system text into the next message itself (source and live, b13368) |
 | CV53 | **An answer can arrive as reasoning.** When the model answers without thinking first, LM Studio still puts the text in `reasoning_content`. Qube shows it folded under Think and says that there was no answer | Live, 2026-12-25, Nemotron 3 Nano 4B: 6 of 72 messages, all with `finish_reason` "stop" and 100 to 320 characters, each a whole answer. The same request sent five times more was answered normally | The answer is there, and the chat says that it isn't; it isn't saved | The line in the chat now points to the thinking (C6c). Taking it as the answer could show real thinking as a reply: measure first, in C11b (CD48; CV63) |
 
 On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go through the proxy (Q8; reproduced on 2026-12-26).
@@ -268,15 +268,17 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 |---|---|---|---|---|
 | CV54 | **A turn can go to another server than the one it began with.** The worker reads `self.connection` anew for the window, the layout and the request, so a server picked while Qube still searches gets this turn, not the next one | Reproduced: a turn that began on server A sent its only request to server B | The prompt was fitted to the wrong window and layout. With remote servers it matters more: the user agreed to one server, and the text goes to another | C7d |
 | CV55 | **`httpx`'s own helpers would bring back fixed bugs.** `iter_lines()` also splits at U+2028 and U+0085 (CV34), and `json=` writes the body differently and can't encode a lone surrogate | Reproduced: a piece with U+2028 disappears; half an emoji raises `UnicodeEncodeError`, where `requests` sends it | Lost text, and a turn that fails for one broken character in a pasted text or a document | C7a splits lines and writes JSON itself |
-| CV56 | **A connection kept open can die at the moment it is used again.** vLLM closes an idle one after 5 s (source, 0.35.0), the same 5 s that `httpx` keeps it | Reproduced with a server and client of equal limits: 5 of 30 requests failed (`RemoteProtocolError`, `ReadError`); none of 30 with a shorter limit in the client | A random error on every so many messages to a remote server | C7e |
+| CV56 | **A connection kept open can die at the moment it is used again.** vLLM closes an idle one after 5 s (source, 0.35.0), the same 5 s that `httpx` keeps it. llama-server b13368 does too: it announces `timeout=5` and closed after 4.7 s (live) | Reproduced with a server and client of equal limits: 5 of 30 requests failed (`RemoteProtocolError`, `ReadError`); none of 30 with a shorter limit in the client | A random error on every so many messages to a remote server | C7e |
 | CV57 | **Today a redirect is followed, and can turn a question into something else.** After a 302, `requests` asks for the new page with GET and without the question | Reproduced: 302 ends in a GET with status 200. `httpx` doesn't follow | An unreadable reply instead of an explanation; with a key, a risk of sending it on | C7a, C8b |
-| CV58 | **llama-server now tells its running window,** as `meta.n_ctx` in `/v1/models` and as `default_generation_settings.n_ctx` in `/props`. Both need the key. While it loads a model, everything but its health page answers 503, "Loading model" | Source, b13368. Corrects CV39 for new builds; older ones list only `n_ctx_train` | Answers Q2. One request gives the model and its window | C10a |
+| CV58 | **llama-server now tells its running window,** as `meta.n_ctx` in `/v1/models` and as `default_generation_settings.n_ctx` in `/props`. Both need the key. While it loads a model, everything but its health page answers 503, "Loading model" | Source, b13368; live on the LAN machine (2026-12-26): both fields are there, `/v1/models` without the key is a 401. That server ran with the model's full window, so running and maximum were the same number; one more look with a smaller window is due. Corrects CV39 for new builds; older ones list only `n_ctx_train` | Answers Q2. One request gives the model and its window | C10a |
 | CV59 | **vLLM 0.35.0 asks for less than §5.3 says.** `model` is optional, an unknown one is a 404. Fields it doesn't know (`repeat_penalty`, `cache_prompt`) are ignored. A `max_tokens` that doesn't fit beside the prompt is shortened; only one above the whole window is refused, and so is a prompt above it ("This model's maximum context length is N tokens"). Reasoning comes in `reasoning` | Source. Older versions refused prompt plus `max_tokens` (CV22) | The clamp stays, for older versions and other servers. Always naming the model is right all the same: gateways need it | C10a, C10b |
-| CV60 | **`reasoning_effort: "none"` is understood by all five servers,** on LM Studio only for models that allow it. vLLM 0.35.0 and SGLang 1.0.1 turn it into the template's `enable_thinking: false` (not for gpt-oss on SGLang); llama-server b13368, Ollama and LM Studio read it themselves (CV40). LiteLLM 1.115.1 passes it and `chat_template_kwargs` on for `hosted_vllm/…`; for an `openai/…` route, its list of supported fields has no `reasoning_effort`, and it refuses unless `drop_params` is on, in the source with status **500**, not 400 | Source; live for Ollama and LM Studio only | One switch to try first instead of one for each server. `chat_template_kwargs` stays as the second try, for older versions | C11a |
+| CV60 | **`reasoning_effort: "none"` is understood by all five servers,** on LM Studio only for models that allow it. vLLM 0.35.0 and SGLang 1.0.1 turn it into the template's `enable_thinking: false` (not for gpt-oss on SGLang); llama-server b13368, Ollama and LM Studio read it themselves (CV40). LiteLLM 1.115.1 passes it and `chat_template_kwargs` on for `hosted_vllm/…`; for an `openai/…` route, its list of supported fields has no `reasoning_effort`, and it refuses unless `drop_params` is on, in the source with status **500**, not 400 | Source; live for Ollama and LM Studio. On llama-server live only that a model that doesn't think accepts every switch, nonsense values included, without a refusal | One switch to try first instead of one for each server. `chat_template_kwargs` stays as the second try, for older versions | C11a |
 | CV61 | **TGI is no longer developed:** its repository is archived, and the last release is 3.3.7 | GitHub, 2026-12-26 | No code of its own (`GET /info`, Q6). It works as an `openai` server | — |
 | CV62 | **Two things are planned later than they are needed.** The rule against plain `http://` on the internet (CD8) is in C15, Phase 2, but keys are sent from C8 on. `locality.py` is in C13, but C8, C10b and the consent need it | The plan itself | Phase 1 would send a key and whole chats unencrypted over the internet | C13a comes first (CD44) |
 | CV63 | **"It ended by itself" doesn't tell an answer from thinking** (CV53) | The recordings of Phase 0's gate: 8 replies ended with `stop` and held only reasoning. Nemotron: 6 of 6 were whole answers of 100 to 320 characters. Phi-4 mini reasoning: 2 of 2 were thinking, 780 and 9,545 characters | A simple rule would have shown Phi's thinking as the reply | C11b measures more (CD48) |
 | CV64 | **The overflow retry can't re-fit the prompt as §5.9 says.** History and sources are fitted in the middle of the turn (`workers/llm_worker.py:5541`, an attached document at 4204), long before the request (6049). Going back would search again, and could change the sources already shown | Code | The retry must work on the finished messages | C10d (CD49) |
+| CV65 | **Qube counts far too few tokens for tables, JSON, code and some languages** on external servers. It has no tokenizer there and reckons 4 ASCII characters a token, and one token for any other character | Live, llama-server with Mistral 7B v0.3, texts of 3,000 characters. Qube's estimate as a share of the real count: English 116 %, French 91 %, Chinese 86 %, Romanian 80 %, German 69 %, Python 63 %, JSON 48 %, Markdown table 41 %, CSV 35 %, bare figures 25 % | A prompt that Qube thinks fits can be two to four times too long. The server refuses it, or Ollama cuts it silently. §5.9's floor of 3.0 characters a token can't correct that, nor can one average for each model | C10d. One tokenizer so far; Qwen's follows with vLLM, then a proposal |
+| CV66 | **A model's name can be a full path on the server's disk.** llama-server without `--alias` lists the file's path as `id` | Live, b13368 | The Model row and the toolbar would show a long path. It can hold a user's name, and it would reach the connection report and the routing record | C10a (show the file's name, send the full id), C12d, C14 |
 
 ---
 
@@ -616,6 +618,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 | `ContentFiltered` | `finish_reason: content_filter`; 400 with `code: content_filter` | "{label}'s content filter blocked this {request\|reply}." | No |
 | `EmptyAnswer` | Stream ended with no answer text | After reasoning, it names what bounded the reply (CD46): the Max reply tokens setting, with the advice to raise it; Qube's own lower limit for this kind of question; or the model's window. Stopped by itself after reasoning: it also says that the answer may be in the thinking (CV53). Otherwise: "{label} returned an empty reply." | Helper jobs: once (§5.10). Chat: no |
 | `Incomplete` | The stream ended with neither a `finish_reason` nor `[DONE]` (CV32) | "The reply may be incomplete." | No |
+| `Redirected` | 3xx (CV57) | "{label} points Qube to another address ({host}) instead of answering ({status})." | No |
 | `StreamError` | §5.6 | "{label} stopped the reply: {message}" | No |
 | `PolicyBlocked` | §5.16 | "Your organisation doesn't allow {host}." | No |
 | `Stopped` | User Stop | No notice: the partial reply stays as it is | No |
@@ -655,7 +658,7 @@ Not carried over from native: prompt-contract validation and template-level retr
   - The 0.6 threshold is a starting value; tune it from telemetry. This is the main defence for Ollama, whose OpenAI endpoint can't set `num_ctx` (CD1, Q1, Q13).
 - **Token counts.**
   - Still estimates (`estimate_tokens`).
-  - `chars_per_token` per (connection, model) is calibrated from `Usage` as an exponential moving average over the prompt text sent. The estimate then uses the calibrated value instead of 4.0, never going below 3.0. The floor is open: tables and code can take about 2.5 characters a token (CV49). C10d measures it first, and the owner decides.
+  - `chars_per_token` per (connection, model) is calibrated from `Usage` as an exponential moving average over the prompt text sent. The estimate then uses the calibrated value instead of 4.0, never going below 3.0. The floor is open: most texts other than English prose take fewer (CV65). The owner gets a proposal once a second tokenizer is measured.
 - **Budgets for large windows.** CV23 is not changed here; that is C19's experiment (§5.19).
 
 ### 5.10 Reasoning models
@@ -1470,13 +1473,13 @@ Elsewhere: `main.py:_on_llm_turn_notice` is at 840, and `refresh_think_toggle` i
 | Q | State |
 |---|---|
 | Q1 | **Answered.** `/api/ps` gives the running window (in use since C2c) and `/api/show` the model's maximum, `<family>.context_length` (live, 0.20.2). The OpenAI endpoint takes no context option (CV40) |
-| Q2 | **Answered from source** (CV58). To confirm live on the LAN machine, before C10a |
-| Q3, Q9, Q13 | Answered earlier for Ollama and LM Studio. vLLM and llama-server refuse a prompt that is too long, they don't cut it (source) |
-| Q6 | **Answered from source** for vLLM, SGLang and TGI (CV59, CV61). vLLM to confirm live, before C10a. NIM can't be tested here; what Qube learns about each model has to do |
+| Q2 | **Answered**, source and live (CV58). Left: one look at a llama-server with a smaller window than the model's maximum, before C10a |
+| Q3, Q9, Q13 | Answered earlier for Ollama and LM Studio. llama-server refuses a prompt that is too long, with both numbers in the error (live): 400, `exceed_context_size_error`, `n_prompt_tokens`, `n_ctx`. It accepts any `max_tokens`. vLLM refuses too (source) |
+| Q6 | **Answered from source** for vLLM, SGLang and TGI (CV59, CV61). llama-server live: `model` is optional and an unknown one is served all the same; every field was accepted. vLLM to confirm live, before C10a. NIM can't be tested here; what Qube learns about each model has to do |
 | Q8 | **Answered for Linux** (below); Windows and macOS stay with C15. C7a makes it harmless, as connections to this computer ignore proxy settings |
 | Q10 | **Doesn't apply to Phase 1:** Qube ships no Flatpak (`faq/install-linux.md`). It stays open for C21 |
-| Q11 | **Answered from source** for vLLM (`owned_by: "vllm"`, `max_model_len`), SGLang and llama-server. To confirm live, before C10a |
-| Q12 | **Answered from source** for vLLM, llama-server and SGLang (CV60). vLLM with Qwen3-8B to confirm live, before C11a |
+| Q11 | **Answered from source** for vLLM (`owned_by: "vllm"`, `max_model_len`), SGLang and llama-server; llama-server confirmed live (`owned_by: "llamacpp"`). vLLM to confirm live, before C10a |
+| Q12 | **Answered from source** for vLLM, llama-server and SGLang (CV60). vLLM with Qwen3-8B to confirm live, before C11a. On llama-server a thinking model would be needed to see the switch work |
 | Q16 | **Partly answered from source** for LiteLLM (CV60). Live before C10c and C11a, see below. Azure API Management needs a real company endpoint and stays open |
 
 - **The LAN run:** `../qube-scratch/inference/phase1_review/lan_probe.py` asks all of this in one short run per server. It prints neither the address nor the key, and was tried on the fake server.
@@ -1559,6 +1562,20 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
   - Redirects are no longer followed (CV57): the chat says where the server pointed, without the path.
 - **Tests:** new `tests/test_inference_client.py` (threads, replaced client, proxy variables, U+2028, surrogate, redirect, every error kind). `test_inference_errors.py:191` and `test_user_instructions_turn.py:318–324` use `requests` types and change with it; what they check stays.
 - **Acceptance:** the recorded and the fake streams give the same events as before; the bodies of the six kinds of request are byte-identical (compared as in C2a); first token and events a second are no worse than the table above; with `HTTP_PROXY` set, a local turn works.
+- **As built (2026-12-26):** `core/inference/client.py` and `transport.py`; `StreamReader` now gets the function that sends, and knows nothing of HTTP. `lines()` in `sse.py` splits the bytes.
+  - The raw requests of a chat, both helpers and the hint are byte-identical to `main`, header names included.
+  - First token after 1.5 ms (`main`: 1.9 ms), 95,000 pieces a second (`main`: 134,000).
+  - Departures:
+    - Lines also end at a lone `\r`, as before (C4a).
+    - Every connection closes after its reply until C7e; there are no remote ones yet.
+    - `user_data` comes with its first caller that needs it, in C7b, and `retry_after_s` and the body of a refusal in C7e and C10c. Until then they would do nothing.
+    - `http://` on this computer gets an empty certificate store that trusts no one, not a switched-off check.
+    - `httpx`'s own log is off: it writes every address.
+  - New error kind `Redirected` (§5.8).
+  - 32 new tests; 16 breakages of the new code were each caught.
+  - Suite: 25,471 JUnit tests, 2 known failures (`test_type_to_search`); 0 of 128 goldens changed.
+  - Passed the owner's check on screen: a streamed reply and Stop with Ollama, and LM Studio switched off.
+  - A small PyInstaller program with the client runs on Linux. Windows and macOS wait for a release build.
 
 **Brief (2026-12-26): C7b — the other senders.** Size M.
 - **Change and why:** one way out of Qube, so that sign-in, consent and retries can't be forgotten at one place. CV30.
@@ -1728,7 +1745,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
   - The warning for a prompt that was cut silently is as in §5.9.
 - **Touches:** `client.py`, `request_builder.py`, `retrieval_budget.py` (a counter with the calibrated value, for external turns only), `llm_worker.py:537`.
 - **Depends on / unblocks:** C10b, C7e, C14 / C12.
-- **Assumptions to check first:** §5.9's floor of 3.0 characters a token. Figures and code can be denser (CV49), so the LAN run measures four kinds of text before the floor is set. It is a default, so the owner decides.
+- **Assumptions to check first:** §5.9's floor of 3.0 characters a token. The first LAN run shows that it is wrong (CV65): 0.9 to 2.5 for most kinds of text, on Mistral's tokenizer. After the same run with Qwen's, the owner gets a proposal.
 - **Risks:** one average for each model can't fit prose and tables alike. The estimate should therefore only get more careful than 4.0, never less; §5.9 lets it go both ways.
 - **Tests:** the plan's last three contract tests; an overflow with no number in it; a second overflow; Ollama's cut prompt; messages stay in turns after the oldest are dropped.
 - **Acceptance:** the plan's points; no turn needs a second search.
@@ -2133,7 +2150,7 @@ Each answer becomes a CV row once verified.
 | ID | Question | Matters for |
 |---|---|---|
 | Q1 | How to read Ollama's *runtime* context through its API: `/api/show`'s maximum vs `OLLAMA_CONTEXT_LENGTH` and `num_ctx`, and the `/api/ps` field. Whether its OpenAI endpoint accepts any context option **Answered 2026-12-26** (§6, Phase 1 review): `/api/ps`; `/api/show` for the maximum; no | C10 |
-| Q2 | The exact `/props` field for the context in current llama.cpp builds **2026-12-26:** `default_generation_settings.n_ctx`, and `meta.n_ctx` in `/v1/models` (CV58, source; live on the LAN machine before C10a) | C10a |
+| Q2 | The exact `/props` field for the context in current llama.cpp builds **2026-12-26:** `default_generation_settings.n_ctx`, and `meta.n_ctx` in `/v1/models` (CV58, source and live) | C10a |
 | Q3 | LM Studio's context fields (`/api/v0/models` or newer REST endpoints), and loaded vs maximum context **2026-12-25:** `max_context_length` is the model's maximum (CV39). **Answered** (C1b, 0.4.9): the running window is `loaded_context_length` in `/api/v0/models`, there only while `state` is `loaded`, and `loaded_instances[].config.context_length` in `/api/v1/models` | C10 |
 | Q4 | `truststore.SSLContext` passed as `httpx`'s `verify=` on Windows, macOS and Linux (a smoke test per OS) | C15 |
 | Q5 | Azure OpenAI's v1 path vs the deployment path plus `api-version`; which to default to | C16 |
@@ -2392,7 +2409,7 @@ Stop, report, and wait for the owner when any of these happens:
   - OpenAlex's keyless quota is about 100 searches per UTC day.
 - **LAN test machine (the remote server for Phase 1 and later).** The owner's second computer: Windows 11 (Atlas OS), an NVIDIA RTX 5070 Ti (16 GB, Blackwell), 64 GB RAM.
   - **Who sets it up.** The owner sets it up. An agent on this computer only sends requests to it over the LAN. The owner provides its address and key at run time; neither goes into the repo.
-  - **What is planned on it (2026-12-26), one server at a time:** llama-server b13368 on port 8080 with Mistral 7B v0.3 as `mistral-7b-instruct-v0.3`, and vLLM 0.35.0 in WSL2 on port 8000 with `Qwen/Qwen3-8B-AWQ`, both with a context of 16,384. Not reached by an agent yet.
+  - **What is planned on it (2026-12-26), one server at a time:** llama-server b13368 on port 8080 with Mistral 7B v0.3 as `mistral-7b-instruct-v0.3`, and vLLM 0.35.0 in WSL2 on port 8000 with `Qwen/Qwen3-8B-AWQ`, both with a context of 16,384. **llama-server was probed on 2026-12-26;** it ran without an alias and with the model's full window of 32,768. vLLM not yet.
   - **How an agent reaches it.** The address and the key are in the environment variables `LAN_LLM_HOST` and `LAN_LLM_KEY`, set before the agent's session starts. They are never printed or written down. The owner switches between the servers. Never call vLLM's control endpoints, such as `/pause`.
   - **When.** Before C10a at the latest: `../qube-scratch/inference/phase1_review/lan_probe.py <port>` answers Q2, Q6, Q11, Q12 and Q13 there. Q16 needs a LiteLLM proxy, before C10c.
   - **Optional earlier use.** During Phase 0, recorded vLLM streams can be added to C1's corpus.
@@ -2459,11 +2476,13 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 0's PR #147 is merged (`aa91c63`, 2026-12-26). It isn't released yet; 1.5.0 is the latest release.
 - Phase 1's kick-off review is written (§6), on `feat/inference-connections-phase1`. No product code.
 - The owner agreed to CD43–CD51 (2026-12-26); §5 and §8 match them.
-- **Next:** the LAN machine's answers (Q2, Q6, Q11, Q12), llama-server first, then vLLM; they are needed before C10a. C7a starts on the owner's go and doesn't wait for them.
+- llama-server on the LAN machine is probed (CV65, CV66 are new).
+- C7a is built: the chat turn goes through the new client on `httpx`.
+- **Next:** C7b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV65, CD52, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV67, CD52, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2500,7 +2519,9 @@ Update this paragraph at the end of every session.
 | 2026-12-25 | C6c | Built | `2e06b33` | CV52 fixed for helper jobs; the line for CV53 |
 | 2026-12-25 | Phase 0 gate, step 3 | Passed | `2e06b33` | LM Studio: Mistral's helper jobs, and Nemotron with the connection cut mid-answer |
 | 2026-12-26 | Phase 0 | Merged | #147, `aa91c63` | By the owner; CI on `main` passed. Not released yet |
-| 2026-12-26 | Phase 1 kick-off review | CD43–CD51 agreed by the owner | — | Code reference `aa91c63`. CV54–CV64 added; §5 and §8 brought in line; Q1 answered, Q2, Q6, Q11, Q12 and Q16 from source only; briefs for 23 stages; the LAN machine wasn't available; no code |
+| 2026-12-26 | Phase 1 kick-off review | CD43–CD51 agreed by the owner | `3840b8f` | Code reference `aa91c63`. CV54–CV64 added; §5 and §8 brought in line; Q1 answered, Q2, Q6, Q11, Q12 and Q16 from source only; briefs for 23 stages; the LAN machine wasn't available; no code |
+| 2026-12-26 | LAN machine, llama-server b13368 | Probed | — | Mistral 7B v0.3, Q4_K_M. Q2, Q6, Q11 and Q13 answered for it; CV65 and CV66 added; Stop frees the server at once (the next short question took 0.03 s) |
+| 2026-12-26 | C7a | Built | — | `client.py`, `transport.py` on `httpx`; requests byte-identical; a local server is no longer asked through a proxy (Q8) |
 
 ---
 

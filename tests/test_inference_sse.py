@@ -6,9 +6,11 @@ import time
 from pathlib import Path
 
 import pytest
-import requests
 
 from core import helper_progress_wait as hpw
+from core.inference.client import InferenceClient
+from core.inference.connections import InferenceConnection
+from core.inference.errors import RequestFailed
 from core.inference.reasoning import separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, Usage, parse
 from core.inference.stream_reader import Opened, StreamReader
@@ -85,8 +87,12 @@ def bench(_bench):
     return _bench
 
 
+def _reader(server) -> StreamReader:
+    return InferenceClient().stream_chat(InferenceConnection("x", "The server", "lmstudio", server.base_url), {"messages": []}, timeouts=(2, 2))
+
+
 def _read(server, cancelled=lambda: False) -> list:
-    return list(StreamReader(server.chat_url, {"messages": []}, timeout=(2, 2)).events(cancelled))
+    return list(_reader(server).events(cancelled))
 
 
 def test_events_come_in_order_and_errors_come_through(bench) -> None:
@@ -96,14 +102,15 @@ def test_events_come_in_order_and_errors_come_through(bench) -> None:
     assert isinstance(opened, Opened)
     assert "".join(e.text for e in events if isinstance(e, Content)) == "".join(map(str, range(200)))
     server.reply = error(503)
-    with pytest.raises(requests.HTTPError):
+    with pytest.raises(RequestFailed) as failed:
         _read(server)
+    assert (failed.value.failure.kind, failed.value.failure.status) == ("ServerError", 503)
 
 
 def test_nothing_is_given_after_stop(bench) -> None:
     bench.server.reply = stream(*[text("a")] * 5, finish())
     seen: list = []
-    reader = StreamReader(bench.server.chat_url, {"messages": []}, timeout=(2, 2))
+    reader = _reader(bench.server)
     for event in reader.events(lambda: len(seen) >= 2):
         seen.append(event)
         time.sleep(0.05)

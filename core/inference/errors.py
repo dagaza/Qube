@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
+import httpx
 import requests
 from urllib3.exceptions import ReadTimeoutError
 
@@ -41,6 +42,14 @@ class Failure:
         return f"{connection.label}: {self.kind}{status}{': ' if self.detail else ''}{self.detail}"
 
 
+class RequestFailed(Exception):
+    """A request to a server failed. The only exception that leaves the client."""
+
+    def __init__(self, failure: Failure) -> None:
+        super().__init__(failure.kind)
+        self.failure = failure
+
+
 def raise_if_refused(response: requests.Response) -> None:
     """``raise_for_status`` for a stream: what the server says is read first, as the connection closes with the error."""
     try:
@@ -56,8 +65,8 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
     if isinstance(exc, ModelNotChosen):
         return Failure("ModelNotChosen", str(exc))
     if isinstance(exc, requests.HTTPError) and exc.response is not None:
-        return _from_response(exc.response, connection)
-    timed_out = isinstance(exc, requests.Timeout) or any(isinstance(a, ReadTimeoutError) for a in exc.args)  # CV24
+        return from_response(exc.response, connection)
+    timed_out = isinstance(exc, (requests.Timeout, httpx.TimeoutException)) or any(isinstance(a, ReadTimeoutError) for a in exc.args)  # CV24
     if opened and timed_out:
         return Failure("Stall", f"{label} stopped sending for {silence_s:.0f} s; the reply may be incomplete.")
     if opened:
@@ -91,8 +100,13 @@ def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, fini
     return None
 
 
-def _from_response(response: requests.Response, connection: InferenceConnection) -> Failure:
+def from_response(response: requests.Response | httpx.Response, connection: InferenceConnection) -> Failure:
+    """Why the server didn't accept a request."""
     label, status = connection.label, response.status_code
+    if 300 <= status < 400:  # not followed: the question would go to an address nobody chose (CV57)
+        host = urlsplit(response.headers.get("Location") or "").netloc.rpartition("@")[2]
+        where = f"another address ({host})" if host else "another page"
+        return Failure("Redirected", f"{label} points Qube to {where} instead of answering ({status}).", status)
     error = _body_error(response)
     detail = _tidy(error.message)
     if status in (401, 403):  # its text can quote a part of the key
@@ -124,7 +138,7 @@ def _known(error: StreamError, status: int | None, connection: InferenceConnecti
     return None
 
 
-def _body_error(response: requests.Response) -> StreamError:
+def _body_error(response: requests.Response | httpx.Response) -> StreamError:
     """OpenAI's shape, vLLM's flat one, or a bare string. A page of a proxy says nothing worth showing."""
     try:
         body = response.json()

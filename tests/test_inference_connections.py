@@ -89,6 +89,7 @@ def test_the_prompt_cache_is_llama_cpp_s_on_this_computer() -> None:
 
 
 def test_the_package_needs_no_qt() -> None:
-    code = ("import sys, core.inference.discovery, core.inference.capabilities, core.inference.connections; "
-            "sys.exit(any(m.startswith('PyQt6') for m in sys.modules))")
+    code = ("import importlib, pkgutil, sys, core.inference as package; "
+            "[importlib.import_module(f'core.inference.{m.name}') for m in pkgutil.iter_modules(package.__path__)]; "
+            "sys.exit('core.inference.client' not in sys.modules or any(m.startswith('PyQt6') for m in sys.modules))")
     assert subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).parent.parent, timeout=60).returncode == 0

@@ -55,13 +55,14 @@ from core.app_settings import (
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference.capabilities import request_fields, uses_prompt_cache
+from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import NOT_LOADED, ModelNotChosen, load_model, what_is_loaded, with_model
-from core.inference.errors import Failure, from_end, from_exception, from_stream, raise_if_refused
+from core.inference.errors import Failure, RequestFailed, from_end, from_exception, from_stream, raise_if_refused
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import normalize_roles
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, parse
-from core.inference.stream_reader import Opened, StreamReader
+from core.inference.stream_reader import Opened
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -6001,7 +6002,6 @@ class LLMWorker(QThread):
         current_sentence = ""
         final_text = ""
         external_finish_reason: str | None = None  # None until the server says that the reply has ended
-        opened = False
         failure: Failure | None = None
         connection = self.connection
         start = time.time()
@@ -6046,15 +6046,14 @@ class LLMWorker(QThread):
             connection = self._connection_for_request()
             payload.update(request_fields(connection))
             self._safe_truth_diff_l1_engine_request(payload)
-            reader = self._active_stream = StreamReader(
-                connection.chat_url, payload, timeout=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
+            reader = self._active_stream = inference_client.stream_chat(
+                connection, payload, timeouts=(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)
             )
             stream_wall_start = time.time()
             repetition_guard, degeneration_observer = _new_guards()
 
             for event in separate(reader.events(lambda: self._cancel_requested)):
                 if isinstance(event, Opened):
-                    opened = True
                     stream_wall_start = time.time()
                     continue
                 if time.time() - stream_wall_start > stream_wall_cap_s:
@@ -6122,7 +6121,9 @@ class LLMWorker(QThread):
                         break
 
         except (ModelNotChosen, requests.exceptions.RequestException) as e:
-            failure = from_exception(e, connection, opened=opened, silence_s=self._STREAM_READ_TIMEOUT)
+            failure = from_exception(e, connection)
+        except RequestFailed as e:
+            failure = e.failure
 
         finally:
             _end_reasoning()

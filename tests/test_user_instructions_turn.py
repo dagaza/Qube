@@ -33,6 +33,7 @@ import workers.llm_worker as llm_worker  # noqa: E402
 from core.composer_attachments import ComposerAttachment  # noqa: E402
 from core.database import DatabaseManager  # noqa: E402
 from core.harmony_reply_guidance import harmony_reply_guidance_for_policy, harmony_reply_guidance_parts  # noqa: E402
+from core.inference.errors import Failure, RequestFailed  # noqa: E402
 from core.knowledge.types import WebRetrievalOutcome  # noqa: E402
 from core.llm_execution_contract import PrimaryEngineTask, check_task_prompt_policy  # noqa: E402
 from core.memory_filters import PREFERENCE_APPLICATION_SUFFIX  # noqa: E402
@@ -312,16 +313,17 @@ def test_the_external_engine_gets_the_same_block(bench_for, tmp_path: Path) -> N
     bench, store = bench_for("system_ok"), _store(tmp_path)
     sent: list[dict] = []
 
-    def post(url, json=None, **_options):  # noqa: A002 - requests' own name
-        if isinstance(json, dict) and json.get("stream") and "messages" in json:
-            sent.append(json)
-        raise llm_worker.requests.exceptions.ConnectionError("no server in this test")
+    def stream_chat(_connection, payload, **_options):
+        sent.append(payload)
+        raise RequestFailed(Failure("Unreachable", "no server in this test"))
 
     session = bench.db.create_session(title="u3a external")
     with patch("core.inference.connections.is_port_open", return_value=False):  # not this computer's own servers
         bench.worker.set_engine_mode("external")
     try:
-        with patch.object(store_module, "_store", store), patch.object(llm_worker.requests, "post", post):
+        with patch.object(store_module, "_store", store), (
+            patch.object(llm_worker.inference_client, "stream_chat", stream_chat)
+        ), patch.object(llm_worker.requests, "post", side_effect=llm_worker.requests.exceptions.ConnectionError):
             bench.worker.generate_response(QUESTION, session)
     finally:
         bench.worker.set_engine_mode("internal")

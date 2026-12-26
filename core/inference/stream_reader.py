@@ -8,12 +8,9 @@ from __future__ import annotations
 import queue
 import threading
 from collections.abc import Callable, Iterator
-from typing import Any
+from contextlib import AbstractContextManager
 
-import requests
-
-from core.inference.errors import raise_if_refused
-from core.inference.sse import StreamEvent, parse
+from core.inference.sse import StreamEvent, lines, parse
 
 _POLL_S = 0.1
 
@@ -23,8 +20,9 @@ class Opened:
 
 
 class StreamReader:
-    def __init__(self, url: str, payload: dict[str, Any], *, timeout: tuple[float, float]) -> None:
-        self._request = (url, payload, timeout)
+    def __init__(self, send: Callable[[], AbstractContextManager[Iterator[bytes]]]) -> None:
+        """``send`` makes the request, on this reader's thread, and gives the pieces of the reply."""
+        self._send = send
         self._items: queue.SimpleQueue[Opened | StreamEvent | Exception | None] = queue.SimpleQueue()  # None: the end
         self._left = threading.Event()
         threading.Thread(target=self._read, name="external-stream", daemon=True).start()
@@ -46,12 +44,10 @@ class StreamReader:
         self._left.set()
 
     def _read(self) -> None:
-        url, payload, timeout = self._request
         try:
-            with requests.post(url, json=payload, stream=True, timeout=timeout, headers={"Connection": "close"}) as reply:
-                raise_if_refused(reply)
+            with self._send() as pieces:
                 self._items.put(Opened())
-                for event in parse(reply.iter_lines()):
+                for event in parse(lines(pieces)):
                     if self._left.is_set():
                         return
                     self._items.put(event)

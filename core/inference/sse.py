@@ -53,10 +53,21 @@ class StreamError:
 StreamEvent = Content | Reasoning | Finish | Usage | AnsweredBy | StreamError
 
 
+def lines(pieces: Iterable[bytes]) -> Iterator[bytes]:
+    """A reply's lines, each as soon as it is whole. ``httpx`` would also split inside a text, at U+2028 (CV55)."""
+    rest = b""
+    for piece in pieces:
+        found = (rest + piece).splitlines(keepends=True)
+        rest = found.pop() if found and not found[-1].endswith(b"\n") else b""
+        yield from found
+    if rest:
+        yield rest
+
+
 def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
     """The events of a reply's raw lines, up to ``[DONE]`` or an error.
 
-    Lines come as bytes and are UTF-8, whatever the headers say (CV34): let ``requests`` split them, never decode them.
+    Lines come as bytes and are UTF-8, whatever the headers say (CV34).
     """
     named = finished = False
     broken = 0
