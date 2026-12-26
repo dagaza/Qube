@@ -11,10 +11,10 @@ import workers.llm_worker as llm_worker
 from core.inference import locality, telemetry
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure
+from core.inference.request_builder import prompt_tokens
 from core.inference.sse import Usage
 from core.inference.stream_consumer import TurnResult
 from core.llm_execution_contract import PrimaryEngineTask
-from core.retrieval_budget import message_tokens
 from core.turn_diagnostics_bundle import _compact_routing_record
 from mcp.routing_debug import RoutingDebugBuffer, build_record, serialize_record_for_log
 from tests.external_engine_bench import ExternalBench, worker_log
@@ -69,8 +69,9 @@ def test_a_reply_with_everything(bench, written) -> None:
     assert block == {
         "connection": bench.worker.connection.id, "server_type": "vllm", "model": "test-model", "locality": "this_computer",
         "sampling_mode": "qube_settings", "outcome": "ok", "error_kind": "", "status": None, "retries": [],
-        "finish": "stop", "guard": "", "estimated_prompt_tokens": sum(message_tokens(m) for m in bench.server.requests[-1].body["messages"]),
+        "finish": "stop", "guard": "", "estimated_prompt_tokens": prompt_tokens(bench.server.requests[-1].body["messages"]),
         "prompt_tokens": 200, "completion_tokens": 30, "reasoning_tokens": 20, "cached_tokens": 150, "reasoned": True, "empty_answer": False,
+        "messages_dropped": 0, "prompt_cut": False,
     }
     assert len(written) == 1 and written[0]["inference"] == _block(bench), "once, with the end of the turn"
 

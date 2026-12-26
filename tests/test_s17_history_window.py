@@ -666,10 +666,11 @@ class WorkerHistoryWiringTests(unittest.TestCase):
         self.assertEqual(count("abcdefgh"), 8)  # the model's count, not the estimate (2)
 
     def test_counter_falls_back_to_the_estimate(self) -> None:
+        from core.inference.token_count import TokenEstimate
         from workers.llm_worker import _turn_token_counter
 
         fake, _ = self._fake(engine_mode="external")
-        self.assertIsNone(_turn_token_counter(fake))
+        self.assertEqual(_turn_token_counter(fake), TokenEstimate())  # by kind of character (CD55)
         fake, _ = self._fake(_native_engine=SimpleNamespace(count_tokens=lambda text: None))
         self.assertIsNone(_turn_token_counter(fake))  # model not loaded
         fake, _ = self._fake(_native_engine=SimpleNamespace(loaded_n_ctx=lambda: 4096))

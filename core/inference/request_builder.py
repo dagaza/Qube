@@ -1,17 +1,18 @@
 """What goes into a request to an external server (external inference plan, §5.5)."""
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from core.inference.capabilities import defaults_for, follows_model_defaults, request_fields
 from core.inference.connections import InferenceConnection
+from core.inference.token_count import TokenEstimate
 from core.output_token_budget import ABSOLUTE_MIN_OUTPUT_TOKENS, PROMPT_MARGIN_WHEN_KNOWN
-from core.retrieval_budget import message_tokens
+from core.retrieval_budget import TokenCounter, message_tokens, output_reserve_tokens
 
 
 def chat_request(connection: InferenceConnection, messages: list[dict[str, str]], *, max_tokens: int, sampling: Mapping[str, Any],
-                 window: int | None, stream: bool, job: bool = False) -> dict[str, Any]:
+                 window: int | None, stream: bool, job: bool = False, count: TokenCounter | None = None) -> dict[str, Any]:
     """The body of a chat request, for a reply that fits in the server's ``window``, if that is known.
 
     ``sampling`` is what Qube's settings say, or a job's own temperature. The model's own sampling goes before the
@@ -22,19 +23,41 @@ def chat_request(connection: InferenceConnection, messages: list[dict[str, str]]
     return {
         "messages": messages,
         **{name: sampling.pop(name) for name in ("temperature",) if name in sampling},
-        "max_tokens": _that_fits(max_tokens, messages, window),
+        "max_tokens": _that_fits(max_tokens, messages, window, count),
         "stream": stream,
         **sampling,
         **request_fields(connection),
     }
 
 
-def _that_fits(max_tokens: int, messages: Sequence[Mapping[str, str]], window: int | None) -> int:
+def _that_fits(max_tokens: int, messages: Sequence[Mapping[str, str]], window: int | None, count: TokenCounter | None) -> int:
     """Prompt and reply share the window, and some servers refuse a request that could exceed it (CD21, CV22)."""
     if window is None:
         return max_tokens
-    room = window - sum(message_tokens(m) for m in messages) - PROMPT_MARGIN_WHEN_KNOWN
+    room = window - prompt_tokens(messages, count) - PROMPT_MARGIN_WHEN_KNOWN
     return min(max_tokens, max(ABSOLUTE_MIN_OUTPUT_TOKENS, room))
+
+
+def prompt_tokens(messages: Iterable[Mapping[str, str]], count: TokenCounter | None = None) -> int:
+    return sum(message_tokens(m, count or TokenEstimate()) for m in messages)
+
+
+def without_oldest(messages: list[dict[str, str]], *, window: int | None, max_tokens: int, count: TokenCounter) -> list[dict[str, str]]:
+    """A finished request that a server refused as too long, without its oldest questions and their replies (CD49).
+
+    As many leave as it takes to fit in the ``window`` with room for a reply, or in half the tokens when nobody knows the
+    window. The system message stays, and so does the last message: the question with its sources, or with everything
+    Qube has to say on layouts without a system message.
+    """
+    used = prompt_tokens(messages, count)
+    room = window - output_reserve_tokens(window, max_tokens) - PROMPT_MARGIN_WHEN_KNOWN if window else used // 2
+    first = 1 if messages and messages[0]["role"] == "system" else 0
+    system, turns = messages[:first], messages[first:]
+    while used > room and len(turns) > 1:
+        used -= message_tokens(turns.pop(0), count)
+        while len(turns) > 1 and turns[0]["role"] == "assistant":
+            used -= message_tokens(turns.pop(0), count)
+    return [*system, *turns]
 
 
 def normalize_roles(messages: Sequence[dict[str, str]]) -> list[dict[str, str]]:

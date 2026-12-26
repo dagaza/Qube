@@ -7,6 +7,7 @@
 ### Changed
 - **Conversations:** When a message is too long to be used in full, a line under it says how much of it was used.
 - **External Server:** Qube now fits what it sends to the context window LM Studio or Ollama reports, when that is smaller than your **Context limit**. Ollama used to cut long prompts without saying so, and Qube's instructions or the start of a document could be lost.
+- **External Server:** Long chats with tables, figures, code or languages other than English now fit the server's context window. If the server still finds a chat too long, Qube leaves out the oldest messages and asks again, instead of showing an error. A note tells you when a server seems to have cut a prompt without saying so.
 - **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
 
 ### Fixed

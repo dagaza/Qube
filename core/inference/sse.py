@@ -50,6 +50,8 @@ class StreamError:
     message: str
     code: Any = None
     param: str | None = None
+    window: int | None = None  # llama-server's fields for a prompt that is too long
+    prompt_tokens: int | None = None
 
 
 StreamEvent = Content | Reasoning | Finish | Usage | AnsweredBy | StreamError
@@ -142,4 +144,5 @@ def error_of(error: Any) -> StreamError:
     """OpenAI's servers send an object, LM Studio sometimes a bare string (CV42)."""
     if not isinstance(error, dict):
         return StreamError(str(error))
-    return StreamError(str(error.get("message") or error), error.get("code"), error.get("param"))
+    return StreamError(str(error.get("message") or error), error.get("code"), error.get("param"),
+                       _count(error, "n_ctx"), _count(error, "n_prompt_tokens"))

@@ -16,9 +16,10 @@ from typing import Any
 from core.inference.capabilities import follows_model_defaults
 from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import host_of, known
+from core.inference.request_builder import prompt_tokens
 from core.inference.sse import Usage
 from core.inference.stream_consumer import TurnResult
-from core.retrieval_budget import message_tokens
+from core.retrieval_budget import TokenCounter
 
 logger = logging.getLogger("Qube.LLM")
 
@@ -30,8 +31,9 @@ _lock = threading.Lock()
 
 
 def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: str, messages: Iterable[Mapping[str, Any]],
-                stopped: bool, seconds: float) -> dict[str, Any]:
-    """The ``inference`` block of one turn. What the server didn't report is None."""
+                stopped: bool, seconds: float, count: TokenCounter | None = None, dropped: int = 0, cut: bool = False) -> dict[str, Any]:
+    """The ``inference`` block of one turn. What the server didn't report is None. ``dropped``: messages left out after an
+    overflow; ``cut``: the server seems to have cut the prompt without a word (CD21)."""
     usage, failure = reply.usage or Usage(None, None), reply.failure
     stopped = stopped and (failure is not None or reply.finish is None)  # Stop after the last word changes nothing
     if stopped:
@@ -58,7 +60,9 @@ def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: st
         "seconds": round(seconds, 2),
         "ttft_ms": _ms(reply.first_answer_at, reply.started_at),
         "reasoning_ttft_ms": _ms(reply.first_reasoning_at, reply.started_at),
-        "estimated_prompt_tokens": sum(message_tokens(m) for m in messages),
+        "estimated_prompt_tokens": prompt_tokens(messages, count),
+        "messages_dropped": dropped,
+        "prompt_cut": cut,
         "prompt_tokens": usage.prompt_tokens,
         "completion_tokens": usage.completion_tokens,
         "reasoning_tokens": usage.reasoning_tokens,

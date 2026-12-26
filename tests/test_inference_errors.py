@@ -58,9 +58,9 @@ REFUSALS = {
     "busy, no time": (error(429, "slow down"), "RateLimited", "The server is busy. Try again in a moment."),
     "out of memory": (error(500, "model requires more system memory"), "ServerError", "The server returned an error (500): model requires more system memory"),
     "a proxy's page": (error(502, "Bad gateway", shape="html"), "ServerError", "The server returned an error (502)."),
-    "LM Studio, too long": (error(400, LM_STUDIO_TOO_LONG, shape="ollama"), "ContextOverflow", "This is longer than the model's context window."),
-    "vLLM, too long": (error(400, "This model's maximum context length is 4096 tokens.", shape="vllm"), "ContextOverflow", "This is longer"),
-    "OpenAI, too long": (error(400, "Please reduce it.", code="context_length_exceeded"), "ContextOverflow", "This is longer"),
+    "LM Studio, too long": (error(400, LM_STUDIO_TOO_LONG, shape="ollama"), "ContextOverflow", "This question, with what Qube added to answer it, is longer than the model's context window."),
+    "vLLM, too long": (error(400, "This model's maximum context length is 4096 tokens.", shape="vllm"), "ContextOverflow", "This question, with what Qube added to answer it, is longer than the model's context window."),
+    "OpenAI, too long": (error(400, "Please reduce it.", code="context_length_exceeded"), "ContextOverflow", "This question, with what Qube added to answer it, is longer than the model's context window."),
     "Azure's filter": (error(400, "Filtered.", code="content_filter"), "ContentFiltered", "The server's content filter blocked this request."),
     "a parameter": (error(400, "Unknown field: top_k", param="top_k"), "Refused", "The server refused the request (400): Unknown field: top_k"),
 }

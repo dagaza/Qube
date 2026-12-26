@@ -283,6 +283,8 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV68 | **A server that says it has finished but doesn't close held the turn for 180 s, and the whole reply then counted as broken off.** The turn waited for `[DONE]` or the end of the connection | Reproduced with a fake server on `8c7a234` | Rare: a proxy or a small server that leaves the connection open | Fixed in C7e |
 | CV69 | **Stop is lost when it comes before the turn's thread has started.** `run()` cleared `_cancel_requested` as its first step, so an earlier Stop is forgotten and the whole reply is written | Reproduced by starting the thread late, on `c403628` and before; seen once in a busy test run | Both engines; needs a very busy computer, or a very quick Stop | Fixed for both engines in a commit of its own (agreed 2026-12-26): `generate_response` clears it, before the thread starts and only when no turn is running |
 | CV70 | **Qube's speed (tokens per second) counts words, not tokens.** It does so on the built-in engine and on external servers. Against the servers' own counts, in the recorded streams: 11 words for 15 tokens, 17 for 21, 68 for 109 | C14, C7c's captures | The speed shown is about 20% to 40% too low. §5.7 wants the server's count when there is one; then external replies would look faster than built-in ones for no reason but the counting | Agreed (2026-12-26): the display stays as it is for now; later both sides count real tokens at once |
+| CV71 | **vLLM doesn't say how much too long a prompt is.** Whatever its length, the 400 says "your prompt contains at least 32769 input tokens" for a window of 32,768. llama-server and LM Studio give the real count | Live, vLLM 0.36.0, prompts of about 33,000 and 40,000 tokens | What must leave the request depends on Qube's own count (CV65). A count that is too low makes the only retry fail too | C10d (CD55) |
+| CV72 | **§5.9's threshold for a prompt that was cut silently gives false alarms.** It warns when the server counts less than 0.6 of Qube's estimate. For Russian and Arabic today's estimate is 2.4 times the real count on Qwen2.5 | Live, vLLM 0.36.0: 28 made-up texts of different kinds. Today's estimate as a share of the real count: lowest 25 % (figures), median 96 %, highest 241 %, under 80 % for 10 of 28 | A warning on every long chat in Russian | C10d (CD55) |
 
 ---
 
@@ -348,6 +350,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD52 | *(agreed 2026-12-26)* **A Deep Research run never goes from the built-in engine to an external server.** After such a switch it ends with its sources and without findings, and says why. The other direction stays as it is: nothing leaves the computer. *Why:* CV67 |
 | CD53 | *(agreed 2026-12-26)* **A server elsewhere that doesn't answer the connection within 20 s isn't tried again** (narrows CD10 and §5.8's `Timeout` row). Three tries would keep the user waiting for 63 s. A connection that is refused or breaks at once is tried again |
 | CD54 | *(agreed 2026-12-26)* **A turn waits at most 2 s for the window of a server elsewhere:** 1 s to connect, 1 s for the answer. On this computer it stays 0.5 s. *Why:* a secure connection over the internet takes several round trips; half a second would often miss the window, and the chat would then be cut to the wrong size. The connection is used again for the reply, so most of the time isn't lost |
+| CD55 | *(agreed 2026-12-26)* **On external servers Qube counts tokens by kind of character, and lets the server's own counts correct it upwards** (replaces §5.9's characters a token and their floor of 3.0). (1) A Latin word without accents counts a token for each 4 letters, at least one; digits, signs and line breaks one each; other letters 1 for each 1.4; Chinese, Japanese and Korean one each; other symbols two. (2) When a server counts more than that for a model, the ratio is kept for the model, up to 2, and applied from the next turn. It never goes below 1. (3) A silent cut is suspected below 0.5 of the estimate, not 0.6. The built-in engine keeps its real tokenizer. *Why:* CV65, CV71, CV72. On the 28 texts: lowest 72 % (Greek), median 115 %, highest 188 % (technical English), under 80 % for 1 of 28. Code and some languages are counted too high, so somewhat less of a long chat goes along. One tokenizer for the 28 texts, two for nine others |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1836,9 +1839,21 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Touches:** `client.py`, `request_builder.py`, `retrieval_budget.py` (a counter with the calibrated value, for external turns only), `llm_worker.py:537`.
 - **Depends on / unblocks:** C10b, C7e, C14 / C12.
 - **Assumptions to check first:** §5.9's floor of 3.0 characters a token. The first LAN run shows that it is wrong (CV65): 0.9 to 2.5 for most kinds of text, on Mistral's tokenizer. After the same run with Qwen's, the owner gets a proposal.
+  **Checked on 2026-12-26** with 28 kinds of text on Qwen2.5: CV71, CV72. The proposal became CD55.
 - **Risks:** one average for each model can't fit prose and tables alike. The estimate should therefore only get more careful than 4.0, never less; §5.9 lets it go both ways.
 - **Tests:** the plan's last three contract tests; an overflow with no number in it; a second overflow; Ollama's cut prompt; messages stay in turns after the oldest are dropped.
 - **Acceptance:** the plan's points; no turn needs a second search.
+- **As built (2026-12-26):**
+  - **Counting (CD55):** `core/inference/token_count.py`, `TokenEstimate(ratio)`. It is the counter of every external turn, helper job and Deep Research synthesis, and of the clamp from C10b. The built-in engine doesn't use it. `estimate_tokens` stays as it was, for the built-in engine without a loaded model.
+  - **What is learned** is kept for each connection and model: `context_tokens` from a refusal that names the window, `token_ratio` from the server's counts. The ratio goes up at once and comes down by a fifth of the difference each turn. A window that the server reports goes before a learned one, for a model can be loaded again with more.
+  - **One more try:** `_after_overflow` in the worker, `without_oldest` in `request_builder.py`. Whole exchanges leave, the oldest first, until a quarter of the window is free for the reply. Without a known window, half of the prompt leaves. Nothing is sent again when nothing would change, nor after the first words of a reply. The numbers are read from the words of vLLM, OpenAI, llama-server and LM Studio, and of Anthropic's models behind a gateway.
+  - **A question that doesn't fit by itself** gets its own message in the chat.
+  - **A prompt cut without a word:** a note under the question, in C10e's place, once for each model. The suspected window is used until Qube closes and isn't saved, which differs from §5.9: a false alarm would shrink every later prompt for good. No alarm when the server reports a window with far more room.
+  - The routing record has two new fields, `messages_dropped` and `prompt_cut`.
+  - Helper jobs aren't sent again after an overflow: they have no earlier messages that could leave.
+  - **For C12:** a learned window should be visible and removable. A gateway that reports none and later gets a larger model would otherwise keep the small one.
+  - **Live on vLLM 0.36.0:** a chat of figures fits at the first try (estimate 27,593, real 27,510; 32,768 is the window). With the window hidden, one refusal, 16 messages left out, an answer after 2.2 s, and the next turn fits at once.
+  - Tests: `tests/test_inference_overflow.py`; 41 breakages were each caught. 0 of 128 goldens changed; for LM Studio the raw requests of short chats and the signals of the 56 streams are identical. Suite: 26,000 JUnit tests, the 2 known failures. An earlier run had a third, `test_transcript_wallpaper_async_build_applies_cache`, which doesn't belong to this stage: it gives a background thread 30 turns of the event loop and no time; on a busy computer it fails in 6 of 14 runs on `9ae1d5b` too.
 
 **Brief (2026-12-26): C10e — a message that is too long says so.** Size S. **Affects the built-in engine too** (CD45).
 - **Change and why:** CV49. The prompt doesn't change; the user is told.
@@ -2601,8 +2616,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C8b is built: Qube signs in with a key, as a bearer token or in a header with a name of its own.
 - C14 is built: each external turn's numbers are in its routing record.
 - C10a and C10b are built and checked on a real vLLM.
-- C10e is built, before C10c and C10d.
-- **Next:** C10d, unless the LiteLLM gateway for C10c is set up first (Q16). CD52 is agreed and is built with C13b. C11a needs a thinking model on the LAN machine's vLLM (Q12).
+- C10e and C10d are built, before C10c.
+- **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C11a. CD52 is agreed and is built with C13b. C11a needs a thinking model on the LAN machine's vLLM (Q12).
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2659,7 +2674,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C10a | Built | `e496f63` | Server types and their windows (CV58, CV59, CV66); CD54 is new; vLLM still to be tried |
 | 2026-12-26 | C10b | Built | `c0e272f` | Sampling by server, replies that fit the window, better advice (CD20, CD21, CD46) |
 | 2026-12-26 | LAN machine, vLLM 0.36.0 | Probed | — | Qwen2.5 1.5B Instruct, window 32,768. Q6 and Q11 answered for it, CV65 measured on a second tokenizer; C10a and C10b confirmed with real turns; Stop frees the server at once (0.03 s); it closes an idle connection after 4.7 s. Q12 and CV53 need a thinking model |
-| 2026-12-26 | C10e | Built | — | A message that is too long says so, on both engines (CD45) |
+| 2026-12-26 | C10e | Built | `9ae1d5b` | A message that is too long says so, on both engines (CD45) |
+| 2026-12-26 | C10d | Built | — | Tokens counted by kind of character, a chat that is too long sent once more without its oldest messages, a note when a prompt seems to be cut (CD21, CD49, CD55); tried on vLLM 0.36.0 |
 
 ---
 

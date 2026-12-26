@@ -20,7 +20,12 @@ from core.inference.sse import StreamError, error_of
 
 _LONGEST_DETAIL = 300
 _PICK = "Settings → AI & Models"
-_TOO_LONG = re.compile(r"context.{0,20}(length|window|size)|n_ctx|prompt is too long|too many tokens", re.IGNORECASE)
+_TOO_LONG = re.compile(r"context.{0,20}(length|window|size)|n_ctx|max_model_len|prompt is too long|too many tokens", re.IGNORECASE)
+# The two numbers in it: vLLM and OpenAI, llama-server, LM Studio, vLLM for ``max_tokens``, Anthropic's models behind a gateway.
+_WINDOW = re.compile(r"maximum context length is (\d+)|context size \((\d+) tokens|n_ctx: ?(\d+)|max_model_len=(\d+)|tokens > (\d+) maximum",
+                     re.IGNORECASE)
+_PROMPT = re.compile(r"\((\d+) in the messages|resulted in (\d+) tokens|at least (\d+) input tokens|request \((\d+) tokens|n_keep: ?(\d+)"
+                     r"|(\d+) tokens > ", re.IGNORECASE)
 _NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found",
                        re.IGNORECASE)
 
@@ -38,6 +43,8 @@ class Failure:
     message: str  # for the user
     status: int | None = None
     detail: str = ""  # what the server said
+    window: int | None = None  # of a ``ContextOverflow``, when the server names it
+    prompt_tokens: int | None = None  # likewise; vLLM only says "at least" one more than its window
 
     def notice(self, connection: InferenceConnection) -> dict[str, Any]:
         """The ``turn_notice`` payload."""
@@ -96,6 +103,17 @@ def no_key(connection: InferenceConnection, problem: str = "") -> Failure:
         return Failure("NoKey", f"{connection.label}: {problem}")
     missing = f"{connection.auth.env_var} isn't set, and none is stored" if connection.auth.env_var else "none is stored"
     return Failure("NoKey", f"{connection.label} needs a key, but {missing}.")
+
+
+def too_long_alone(connection: InferenceConnection) -> str:
+    """For a question that doesn't fit even without the earlier messages. Its sources are never cut then (CD49)."""
+    return (f"This question, with what Qube added to answer it, is longer than the model's context window. Give the model a larger one in "
+            f"{connection.label}, or ask with less text.")
+
+
+def may_be_cut(connection: InferenceConnection, tokens: int) -> str:
+    return (f"{connection.label} may have cut this prompt to {tokens:,} tokens, so the reply may miss some of it. Give the model a larger "
+            f"context window in {connection.label}, or lower Chat history in {_PICK}.")
 
 
 def unreadable(connection: InferenceConnection) -> Failure:
@@ -167,11 +185,17 @@ def _known(error: StreamError, status: int | None, connection: InferenceConnecti
         return Failure("ContentFiltered", f"{label}'s content filter blocked this request.", status, detail)
     if _TOO_LONG.search(said):
         return Failure("ContextOverflow", "This is longer than the model's context window. Give the model a larger one in "
-                                          f"{label}, lower Context limit in {_PICK}, or start a new chat.", status, detail)
+                                          f"{label}, lower Context limit in {_PICK}, or start a new chat.", status, detail,
+                       error.window or _number(_WINDOW, error.message), error.prompt_tokens or _number(_PROMPT, error.message))
     if _NO_MODEL.search(said):
         what = f"no model named “{model_name(connection.model)}”. Pick another" if connection.model else "no model loaded. Load one there, or pick one"
         return Failure("ModelMissing", f"{label} has {what} in {_PICK}.", status, detail)
     return None
+
+
+def _number(pattern: re.Pattern[str], message: str) -> int | None:
+    found = pattern.search(message)
+    return next(int(n) for n in found.groups() if n) if found else None
 
 
 def _body_error(response: httpx.Response) -> StreamError:

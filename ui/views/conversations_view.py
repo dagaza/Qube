@@ -2004,7 +2004,7 @@ class ConversationsView(QWidget):
         self._pending_stream_tokens_by_session: dict[str, str] = {}
         # A chat's failed last reply: the explanation, and how many messages the chat had then.
         self._turn_errors_by_session: dict[str, tuple[str, int]] = {}
-        self._message_notes: dict[str, str] = {}  # message id -> the note under it, until Qube closes
+        self._message_notes: dict[str, list[str]] = {}  # message id -> the notes under it, until Qube closes
         # Think: reasoning (and its end) that arrived while the chat was off-screen.
         self._pending_stream_reasoning_by_session: dict[str, str] = {}
         self._pending_stream_reasoning_end_by_session: dict[str, dict] = {}
@@ -4020,19 +4020,29 @@ class ConversationsView(QWidget):
         self._add_note_row(message)
 
     def show_message_note(self, session_id: str, message_id: str, note: str) -> None:
-        """A note under the user's message, such as that only its start was used (CD45). The reply comes below it."""
-        self._message_notes[message_id] = note
+        """A note under the user's last message, such as that only its start was used (CD45). The reply comes below it, or is
+        there already."""
+        self._message_notes.setdefault(message_id, []).append(note)
         if session_id == str(getattr(self, "active_session_id", "") or ""):
-            self._add_note_row(note)
+            self._add_note_row(note, self._row_below_last_question())
             self._scroll_to_bottom()
 
-    def _add_note_row(self, note: str) -> None:
+    def _row_below_last_question(self) -> int:
+        """Below the user's last message and its notes; -1, the end, without one."""
+        rows = [self.transcript_layout.itemAt(i).widget() for i in range(self.transcript_layout.count())]
+        asked = [i for i, row in enumerate(rows) if isinstance(row, MessageWrapper) and row.is_user]
+        if not asked:
+            return -1
+        at = asked[-1] + 1
+        while at < len(rows) and isinstance(rows[at], MessageWrapper) and isinstance(rows[at].bubble, TurnErrorLabel):
+            at += 1
+        return at
+
+    def _add_note_row(self, note: str, at: int = -1) -> None:
         label = TurnErrorLabel(note)
         self._style_turn_error(label)
         wrapper = MessageWrapper(label, is_user=False)
         self._register_reader_focus_tracking(wrapper)
-        dots = self._agent_typing_wrapper
-        at = self.transcript_layout.indexOf(dots) if dots is not None else -1  # -1: at the end
         self.transcript_layout.insertWidget(at, wrapper)
 
     def _style_turn_error(self, label: TurnErrorLabel) -> None:
@@ -5561,7 +5571,7 @@ class ConversationsView(QWidget):
         for msg in history:
             if msg["role"] == "user":
                 self.log_user_message(msg["content"])
-                if note := self._message_notes.get(str(msg.get("id") or "")):
+                for note in self._message_notes.get(str(msg.get("id") or ""), ()):
                     self._add_note_row(note)
             elif msg["role"] == "assistant":
                 content = msg["content"]

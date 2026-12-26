@@ -255,8 +255,8 @@ class DeepResearchWorker(QThread):
         return int(value) if value else None
 
     def _synthesis_token_counter(self):
-        """The synthesis model's tokenizer, as chat counts with it (``_turn_token_counter``); None on an external
-        engine, where the fit check falls back to the estimate (U3e, UV101). Tokenizing only reads the vocabulary."""
+        """The synthesis model's tokenizer, as chat counts with it (``_turn_token_counter``), or the estimate
+        for the external server's model (CD55); None without either (U3e, UV101). Tokenizing only reads the vocabulary."""
         if self._synthesis_llm is None:
             return None
         from workers.llm_worker import _turn_token_counter
