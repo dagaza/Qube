@@ -1,5 +1,6 @@
 from PyQt6.QtCore import QThread, pyqtSignal
 import dataclasses
+import functools
 import json
 import time
 import re
@@ -9,6 +10,10 @@ import uuid
 import os
 import queue
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar, copy_context
+from dataclasses import dataclass
 from typing import Any, Callable
 
 from core.app_settings import (
@@ -514,14 +519,54 @@ def _turn_budget_inputs(worker: Any, count_tokens: TokenCounter | None = None) -
     return skills_chars, max_output, _turn_instructions_tokens(worker, count_tokens)
 
 
+@dataclass
+class _Server:
+    """The external server that a turn or a job asks, and what it told about its model."""
+
+    connection: InferenceConnection
+    window: tuple[InferenceConnection, int] | None  # with the connection it is true for
+    model: tuple[InferenceConnection, str] | None  # likewise, the model it has loaded
+
+
+_held_server: ContextVar[_Server | None] = ContextVar("held_server", default=None)
+
+
+def _server_of(worker: Any) -> _Server:
+    """The server of the turn or job that runs on this thread, else the one chosen now."""
+    return _held_server.get() or _Server(
+        getattr(worker, "connection", None), getattr(worker, "_server_window", None), getattr(worker, "_server_model", None)
+    )
+
+
+@contextmanager
+def one_server(worker: Any) -> Iterator[None]:
+    """Inside, this thread keeps to the external server chosen now, whatever the user picks meanwhile (CV54)."""
+    external = getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) != "internal"
+    token = _held_server.set(_held_server.get() or (_server_of(worker) if external else None))
+    try:
+        yield
+    finally:
+        _held_server.reset(token)
+
+
+def _with_one_server(job: Callable[..., Any]) -> Callable[..., Any]:
+    @functools.wraps(job)
+    def whole(self: Any, *args: Any, **options: Any) -> Any:
+        with one_server(self):
+            return job(self, *args, **options)
+
+    return whole
+
+
 def _configured_window(worker: Any) -> int | None:
     """The Context limit setting, or the external server's window when that is smaller (CD35)."""
     try:
         value = int(getattr(worker, "context_window", 0) or 0)
     except (TypeError, ValueError):
         return None
-    reported = getattr(worker, "_server_window", None)
-    if value > 0 and reported and worker.engine_mode != "internal" and reported[0] == worker.connection:
+    server = _server_of(worker)
+    reported = server.window
+    if value > 0 and reported and worker.engine_mode != "internal" and reported[0] == server.connection:
         value = min(value, reported[1])
     return value if value > 0 else None
 
@@ -710,10 +755,11 @@ class LLMWorker(QThread):
 
     def _connection_for_request(self) -> InferenceConnection:
         """The external server to ask, with a model when it needs one. May raise ``ModelNotChosen``."""
-        chosen = self.connection
-        ready = with_model(chosen, ConnectionStore())
-        if self.connection is chosen:  # the user may have picked another meanwhile
+        server = _server_of(self)
+        ready = with_model(server.connection, ConnectionStore())
+        if self.connection is server.connection:  # the user may have picked another meanwhile
             self.connection = ready
+        server.connection = ready
         return ready
 
     def _uses_external_http(self) -> bool:
@@ -762,10 +808,10 @@ class LLMWorker(QThread):
     def _external_model_name(self) -> str:
         """The model that answers on the external server: the chosen one, else the one the server has loaded, if it told
         (CD41). Only for Qube's own decisions; a request never names a model that the user didn't choose."""
-        connection = self.connection
-        if connection.model or not self._server_model or self._server_model[0] != connection:
-            return connection.model
-        return self._server_model[1]
+        server = _server_of(self)
+        if server.connection.model or not server.model or server.model[0] != server.connection:
+            return server.connection.model
+        return server.model[1]
 
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
         """
@@ -805,7 +851,7 @@ class LLMWorker(QThread):
         away from the previous conversation. Unique user text avoids prefix-cache hits.
         It is sent from a thread of its own: neither the window nor a turn waits for a busy server.
         """
-        connection = self.connection
+        connection = _server_of(self).connection
         token = uuid.uuid4().hex[:10]
         body = {
             "messages": [{"role": "user", "content": f"[qube:ctx:{token}]"}],
@@ -844,7 +890,7 @@ class LLMWorker(QThread):
 
     def _ensure_cross_session_server_flush(self) -> None:
         """Before building the next completion, flush if this turn targets a different DB session."""
-        if not self._uses_external_http() or not uses_prompt_cache(self.connection):
+        if not self._uses_external_http() or not uses_prompt_cache(_server_of(self).connection):
             return
         sid = self.session_id
         last = self._last_completed_llm_session_id
@@ -1327,8 +1373,11 @@ class LLMWorker(QThread):
         if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
             loaded = what_is_loaded(connection)
         window = loaded.window
-        self._server_model = (connection, loaded.model)
-        self._server_window = (connection, window) if window else None
+        server = _server_of(self)
+        server.model = (connection, loaded.model)
+        server.window = (connection, window) if window else None
+        if self.connection == connection:  # for the Settings page, which shows the server chosen now
+            self._server_model, self._server_window = server.model, server.window
         if window and window < self.context_window:
             logger.info("[LLM] %s runs its model with %d tokens, less than the Context limit", connection.label, window)
 
@@ -2140,7 +2189,7 @@ class LLMWorker(QThread):
             path = resolve_internal_model_path(get_internal_model_path() or "")
             model_name = os.path.basename(path) if path else ""
         else:
-            model_name = f"{self.connection.label}: {self._external_model_name() or 'its loaded model'}"
+            model_name = f"{_server_of(self).connection.label}: {self._external_model_name() or 'its loaded model'}"
         exchange_id = getattr(self, "_debug_exchange_id", None)
         return {
             "request_id": exchange_id,
@@ -2650,6 +2699,7 @@ class LLMWorker(QThread):
     def was_last_native_job_cancelled(self) -> bool:
         return bool(getattr(self, "_last_native_job_cancelled", False))
 
+    @_with_one_server
     def generate(
         self,
         *,
@@ -2692,7 +2742,7 @@ class LLMWorker(QThread):
             "stream": False,
         }
 
-        connection = self.connection
+        connection = _server_of(self).connection
         try:
             connection = self._connection_for_request()
             payload["messages"] = _helper_messages(connection, messages)
@@ -2706,6 +2756,7 @@ class LLMWorker(QThread):
             logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, reply.finish or "none")
         return text
 
+    @_with_one_server
     def generate_with_progress(
         self,
         *,
@@ -2768,8 +2819,8 @@ class LLMWorker(QThread):
                 )
             else:
                 threading.Thread(
-                    target=self._stream_helper_over_http,
-                    args=(messages, temperature, max_tokens, out, done, progress, job_cancel),
+                    target=copy_context().run,  # the thread asks this job's server
+                    args=(self._stream_helper_over_http, messages, temperature, max_tokens, out, done, progress, job_cancel),
                     kwargs={"read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
                     name="helper-http-stream",
                     daemon=True,
@@ -2896,7 +2947,7 @@ class LLMWorker(QThread):
         except Exception as exc:
             progress["failed"] = True
             text = ""
-            why = exc.failure.for_log(connection or self.connection) if isinstance(exc, RequestFailed) else exc
+            why = exc.failure.for_log(connection or _server_of(self).connection) if isinstance(exc, RequestFailed) else exc
             logger.warning("[LLM] external helper stream failed: %s", why)
         finally:  # whatever happens, or the job waits for its longest limit
             if reader is not None:
@@ -2905,6 +2956,7 @@ class LLMWorker(QThread):
             done.set()
 
     # ============================================================
+    @_with_one_server
     def run(self):
         self._cancel_requested = False
         self._active_stream = None
@@ -5974,7 +6026,7 @@ class LLMWorker(QThread):
                 rescore_every=health.degeneration_rescore_every if health is not None else 120
             )
 
-        connection = self.connection
+        connection = _server_of(self).connection
         consumer = TurnStreamConsumer(
             self._stream_callbacks(), guards=_new_guards, time_limit_s=float(self._MAX_STREAM_WALL_SECONDS)
         )

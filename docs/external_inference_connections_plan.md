@@ -279,6 +279,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV64 | **The overflow retry can't re-fit the prompt as §5.9 says.** History and sources are fitted in the middle of the turn (`workers/llm_worker.py:5541`, an attached document at 4204), long before the request (6049). Going back would search again, and could change the sources already shown | Code | The retry must work on the finished messages | C10d (CD49) |
 | CV65 | **Qube counts far too few tokens for tables, JSON, code and some languages** on external servers. It has no tokenizer there and reckons 4 ASCII characters a token, and one token for any other character | Live, llama-server with Mistral 7B v0.3, texts of 3,000 characters. Qube's estimate as a share of the real count: English 116 %, French 91 %, Chinese 86 %, Romanian 80 %, German 69 %, Python 63 %, JSON 48 %, Markdown table 41 %, CSV 35 %, bare figures 25 % | A prompt that Qube thinks fits can be two to four times too long. The server refuses it, or Ollama cuts it silently. §5.9's floor of 3.0 characters a token can't correct that, nor can one average for each model | C10d. One tokenizer so far; Qwen's follows with vLLM, then a proposal |
 | CV66 | **A model's name can be a full path on the server's disk.** llama-server without `--alias` lists the file's path as `id` | Live, b13368 | The Model row and the toolbar would show a long path. It can hold a user's name, and it would reach the connection report and the routing record | C10a (show the file's name, send the full id), C12d, C14 |
+| CV67 | **A Deep Research run begun on the built-in engine finishes on the external server when the user switches the engine meanwhile.** The run asks for the engine again before it writes the findings; a chat turn is stopped at a switch, a research run isn't | Reproduced with a fake server: the findings' request, with all sources in it, went to the external server | The user began something on their own computer, and it leaves it. CV54 is about servers only, so C7d doesn't cover it | CD52, C13b |
 
 ---
 
@@ -341,6 +342,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD49 | *(agreed 2026-12-26)* **After an overflow, the oldest messages leave the finished request, and it is sent once more** (replaces step 2 of §5.9's retry). Sources and the question are never cut there; the next turn is fitted anew. *Why:* CV64 |
 | CD50 | *(agreed 2026-12-26)* **"Reset this page" keeps the user's own connections and their keys,** goes back to LM Studio and forgets the chosen models (completes CD38). Deleting a connection stays a step of its own. *Why:* a reset can't bring a key back |
 | CD51 | *(agreed 2026-12-26)* **Qube asks every server for its token counts, LM Studio and Ollama too** (`stream_options.include_usage`). Their requests gain this one field, which §5.4 says and §8 doesn't. *Why:* it is the only way to notice that Ollama cut a prompt (CV37, Q13) |
+| CD52 | *(agreed 2026-12-26)* **A Deep Research run never goes from the built-in engine to an external server.** After such a switch it ends with its sources and without findings, and says why. The other direction stays as it is: nothing leaves the computer. *Why:* CV67 |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -1616,6 +1618,13 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** a turn that stops early must let go of its server.
 - **Tests:** a strict `xfail` first, from this review's `switch.py`; then a switch during the search, before the request and during the reply; the same for a helper job.
 - **Acceptance:** in each case the whole turn goes to the server it began with, and the next one to the new server.
+- **As built (2026-12-26):** a chat turn, a helper job and a whole Deep Research run each keep their server, with the window and the model it reported. It is held for the thread (`one_server` in `workers/llm_worker.py`), so the Settings page still sees the server chosen now, and a turn that stops early lets go of it.
+  - Wider than CV54 said: a Deep Research run sent its search terms to the first server and the findings, with all sources, to the one picked meanwhile. A run and a chat on two servers also overwrote each other's window. Both are fixed.
+  - Another model picked on the same server counts from the next turn on, too.
+  - Eight tests failed first (`tests/test_external_server_switch.py`). Without a switch nothing changes: C7c's 3,142 signals and the raw requests are identical. 12 breakages were each caught.
+  - `DeepResearchWorker.run` now calls `_run_job` for each request; its content only moved.
+  - Suite: 25,535 JUnit tests, only the 2 known failures; 0 of 128 goldens changed.
+  - Found on the way and not fixed here: CV67, a switch of the *engine* during a research run.
 
 **Brief (2026-12-26): C7e — retries, usage and kept connections.** Size M.
 - **Change and why:** CD9, CD10 and the usage part of §5.4; CV56; CD43 and CD51.
@@ -1883,6 +1892,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
   - Background jobs never open a dialog; they are skipped, with a log line.
   - Consent belongs to the connection and its address. A server that moves from the private network to the internet asks again.
 - **Tests:** chat, voice, memory, deep research and the KV hint before consent send nothing (the fake server counts); Test connection does; a changed address asks again; Cancel; a restart.
+- **Also here:** CD52 (CV67). A Deep Research run begun on the built-in engine never asks an external server: it ends with its sources and a line that says why. Test: `test_external_server_switch.py`'s research run with a switch of the engine in place of the server.
 - **Acceptance:** the plan's second and third points.
 
 **Brief (2026-12-26): C13c — What Qube says about it.** Size S.
@@ -2490,12 +2500,12 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 1's kick-off review is written (§6), on `feat/inference-connections-phase1`. No product code.
 - The owner agreed to CD43–CD51 (2026-12-26); §5 and §8 match them.
 - llama-server on the LAN machine is probed (CV65, CV66 are new).
-- C7a–C7c are built: every request to a server goes through the new client on `httpx`, and the chat's reply is read by `TurnStreamConsumer`. C7a passed the owner's check on screen.
-- **Next:** C7d. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C7a–C7d are built: every request to a server goes through the new client on `httpx`, the chat's reply is read by `TurnStreamConsumer`, and a turn keeps its server. C7a passed the owner's check on screen.
+- **Next:** C7e. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV67, CD52, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV68, CD53, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2536,7 +2546,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | LAN machine, llama-server b13368 | Probed | — | Mistral 7B v0.3, Q4_K_M. Q2, Q6, Q11 and Q13 answered for it; CV65 and CV66 added; Stop frees the server at once (the next short question took 0.03 s) |
 | 2026-12-26 | C7a | Built | `40552f9` | `client.py`, `transport.py` on `httpx`; requests byte-identical; a local server is no longer asked through a proxy (Q8) |
 | 2026-12-26 | C7b | Built | `dd04a99` | Every request to a server goes through the client; `requests` is gone from `core/inference/` and the worker (CV30) |
-| 2026-12-26 | C7c | Built | — | The loop that reads a reply is its own module, without Qt; behaviour unchanged (CV26, CD22) |
+| 2026-12-26 | C7c | Built | `e827315` | The loop that reads a reply is its own module, without Qt; behaviour unchanged (CV26, CD22) |
+| 2026-12-26 | C7d | Built | — | A turn, a helper job and a research run keep the server they began with (CV54); CV67 added, CD52 agreed by the owner |
 
 ---
 

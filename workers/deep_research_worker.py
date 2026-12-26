@@ -396,102 +396,108 @@ class DeepResearchWorker(QThread):
             if not self._is_enabled_read():
                 continue
 
-            request_id = str(payload.get("request_id") or "")
-            session_id = str(payload.get("session_id") or "")
-            query = str(payload.get("query") or "").strip()
-            knowledge_service = str(
-                payload.get("knowledge_service") or SERVICE_SCIENTIFIC_EVIDENCE
-            )
-            profile_id = payload.get("deep_research_profile")
-            force_thorough = bool(payload.get("deep_research_force_thorough"))
-            from core.deep_research_pro_features import resolve_deep_research_profile
+            from workers.llm_worker import one_server
 
-            resolved_profile = resolve_deep_research_profile(
+            with one_server(self._synthesis_llm):  # for the search terms, the window and the findings
+                self._run_job(payload)
+
+    def _run_job(self, payload: dict) -> None:
+        request_id = str(payload.get("request_id") or "")
+        session_id = str(payload.get("session_id") or "")
+        query = str(payload.get("query") or "").strip()
+        knowledge_service = str(
+            payload.get("knowledge_service") or SERVICE_SCIENTIFIC_EVIDENCE
+        )
+        profile_id = payload.get("deep_research_profile")
+        force_thorough = bool(payload.get("deep_research_force_thorough"))
+        from core.deep_research_pro_features import resolve_deep_research_profile
+
+        resolved_profile = resolve_deep_research_profile(
+            profile_id=str(profile_id) if profile_id else None,
+            force_thorough=force_thorough,
+        )
+        profile_spec = resolved_profile.spec
+
+        if self._is_cancelled(request_id):
+            self._clear_cancelled(request_id)
+            return
+
+        self._active_request_id = request_id
+        # U6 (§5.5): one snapshot of the user's instructions for the whole job.
+        instructions = self._job_instructions()
+        logger.info(
+            "[DeepResearch] start request_id=%s session_id=%s profile=%s query=%r",
+            request_id,
+            session_id,
+            profile_spec.id,
+            query[:120],
+        )
+
+        try:
+            embed_fn, query_vector = self._embedding_context(
+                query, self._synthesis_llm
+            )
+            decompose_fn = None
+            if self._synthesis_llm is not None:
+                decompose_fn = self._decompose_generate
+            result = run_deep_research(
+                query,
+                knowledge_service=knowledge_service,
+                progress_cb=lambda p: self._emit_progress(
+                    p, request_id=request_id
+                ),
+                should_cancel=lambda: self._is_cancelled(request_id),
+                embed_fn=embed_fn,
+                query_vector=query_vector,
+                decompose_generate_fn=decompose_fn,
+                profile=profile_spec,
                 profile_id=str(profile_id) if profile_id else None,
                 force_thorough=force_thorough,
             )
-            profile_spec = resolved_profile.spec
-
-            if self._is_cancelled(request_id):
-                self._clear_cancelled(request_id)
-                continue
-
-            self._active_request_id = request_id
-            # U6 (§5.5): one snapshot of the user's instructions for the whole job.
-            instructions = self._job_instructions()
-            logger.info(
-                "[DeepResearch] start request_id=%s session_id=%s profile=%s query=%r",
-                request_id,
-                session_id,
-                profile_spec.id,
-                query[:120],
+            report, sources, diagnostics, transparency, bundle_dict, reasoning = self._finalize_report(
+                result,
+                payload,
+                request_id=request_id,
+                session_id=session_id,
+                profile_spec=profile_spec,
+                instructions=instructions,
             )
-
-            try:
-                embed_fn, query_vector = self._embedding_context(
-                    query, self._synthesis_llm
-                )
-                decompose_fn = None
-                if self._synthesis_llm is not None:
-                    decompose_fn = self._decompose_generate
-                result = run_deep_research(
-                    query,
-                    knowledge_service=knowledge_service,
-                    progress_cb=lambda p: self._emit_progress(
-                        p, request_id=request_id
-                    ),
-                    should_cancel=lambda: self._is_cancelled(request_id),
-                    embed_fn=embed_fn,
-                    query_vector=query_vector,
-                    decompose_generate_fn=decompose_fn,
-                    profile=profile_spec,
-                    profile_id=str(profile_id) if profile_id else None,
-                    force_thorough=force_thorough,
-                )
-                report, sources, diagnostics, transparency, bundle_dict, reasoning = self._finalize_report(
-                    result,
-                    payload,
-                    request_id=request_id,
-                    session_id=session_id,
-                    profile_spec=profile_spec,
-                    instructions=instructions,
-                )
-                finished = self._result_payload(result, payload)
-                finished["report_markdown"] = report
-                finished["sources"] = sources
-                finished["diagnostics"] = diagnostics
-                finished["evidence_transparency"] = transparency
-                finished["bundle_dict"] = bundle_dict
-                finished["synthesis_applied"] = diagnostics.get("synthesis_applied", False)
-                finished["synthesis_status"] = diagnostics.get("synthesis_status", "")
-                finished["synthesis_reasoning"] = reasoning
-                finished["deep_research_profile"] = profile_spec.id
-                finished["deep_research_profile_downgraded"] = resolved_profile.downgraded
-                self.finished.emit(finished)
-            except DeepResearchCancelled:
-                logger.info("[DeepResearch] cancelled request_id=%s", request_id)
-                self.finished.emit(
-                    {
-                        "request_id": request_id,
-                        "session_id": session_id,
-                        "query": query,
-                        "status": "cancelled",
-                    }
-                )
-            except Exception as exc:
-                logger.exception("[DeepResearch] job failed: %s", exc)
-                self.finished.emit(
-                    {
-                        "request_id": request_id,
-                        "session_id": session_id,
-                        "query": query,
-                        "status": "error",
-                        "error": str(exc),
-                    }
-                )
-            finally:
-                self._active_request_id = None
-                self._clear_cancelled(request_id)
+            finished = self._result_payload(result, payload)
+            finished["report_markdown"] = report
+            finished["sources"] = sources
+            finished["diagnostics"] = diagnostics
+            finished["evidence_transparency"] = transparency
+            finished["bundle_dict"] = bundle_dict
+            finished["synthesis_applied"] = diagnostics.get("synthesis_applied", False)
+            finished["synthesis_status"] = diagnostics.get("synthesis_status", "")
+            finished["synthesis_reasoning"] = reasoning
+            finished["deep_research_profile"] = profile_spec.id
+            finished["deep_research_profile_downgraded"] = resolved_profile.downgraded
+            self.finished.emit(finished)
+        except DeepResearchCancelled:
+            logger.info("[DeepResearch] cancelled request_id=%s", request_id)
+            self.finished.emit(
+                {
+                    "request_id": request_id,
+                    "session_id": session_id,
+                    "query": query,
+                    "status": "cancelled",
+                }
+            )
+        except Exception as exc:
+            logger.exception("[DeepResearch] job failed: %s", exc)
+            self.finished.emit(
+                {
+                    "request_id": request_id,
+                    "session_id": session_id,
+                    "query": query,
+                    "status": "error",
+                    "error": str(exc),
+                }
+            )
+        finally:
+            self._active_request_id = None
+            self._clear_cancelled(request_id)
 
     def stop(self) -> None:
         self.is_running = False
