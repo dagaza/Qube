@@ -18,8 +18,10 @@ from core.state_backup.manifest import (
     write_manifest,
 )
 from core.state_backup.paths import (
+    ESSENTIAL_DIRECTORIES,
     ESSENTIAL_ROOT_FILES,
     iter_backup_entries,
+    live_path,
     resolve_db_path,
     resolve_user_data_root,
 )
@@ -94,15 +96,8 @@ def export_state_backup(
     dest.parent.mkdir(parents=True, exist_ok=True)
 
     has_db = db.is_file()
-    has_any_root = any((root / rel).is_file() for rel in ESSENTIAL_ROOT_FILES)
-    has_any_dir = any((root / rel).is_dir() for rel in (
-        "data/lancedb",
-        "knowledge",
-        "integrations",
-        "themes",
-        "system_data",
-        "companion",
-    ))
+    has_any_root = any(live_path(rel, root).is_file() for rel in ESSENTIAL_ROOT_FILES)
+    has_any_dir = any(live_path(rel, root).is_dir() for rel in ESSENTIAL_DIRECTORIES)
     if not has_db and not has_any_root and not has_any_dir:
         return ExportResult(ok=False, error="No Qube state found to back up")
 

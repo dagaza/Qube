@@ -11,7 +11,7 @@ from pathlib import Path
 
 from core.state_backup.export import export_state_backup
 from core.state_backup.manifest import BACKUP_MANIFEST_NAME, read_manifest_from_zip, verify_backup_archive
-from core.state_backup.paths import default_backups_dir, is_safe_archive_path, resolve_user_data_root
+from core.state_backup.paths import default_backups_dir, is_safe_archive_path, live_path, resolve_user_data_root
 
 logger = logging.getLogger("Qube.StateBackup")
 
@@ -37,7 +37,7 @@ def _extract_backup(
             if not is_safe_archive_path(entry.path):
                 raise ValueError(f"Unsafe archive path: {entry.path}")
             payload = archive.read(entry.path)
-            target = destination_root / entry.path
+            target = live_path(entry.path, destination_root)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(payload)
             restored += 1

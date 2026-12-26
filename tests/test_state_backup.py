@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import zipfile
@@ -13,6 +14,7 @@ from core.state_backup.export import export_state_backup
 from core.state_backup.import_backup import restore_state_backup
 from core.state_backup.scheduler import is_auto_backup_due, prune_auto_backups, run_auto_backup_if_due
 from core.state_backup.manifest import BACKUP_MANIFEST_NAME, verify_backup_archive
+from core.state_backup.paths import is_safe_archive_path
 from core.user_instructions.store import STORE_FILE_NAME, InstructionStore
 
 
@@ -64,6 +66,7 @@ def user_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     _seed_user_data(root)
     monkeypatch.setattr("core.state_backup.paths.user_data_root", lambda: root)
     monkeypatch.setattr("core.paths.user_data_root", lambda: root)
+    monkeypatch.setattr("core.state_backup.paths.home_data_root", lambda: root)  # one folder, as on Linux and macOS
     yield root
     reset_settings_store_for_tests()
 
@@ -267,3 +270,43 @@ def test_storage_summary_prefers_latest_archive(user_root: Path, tmp_path: Path)
     summary = format_storage_summary_text(root=user_root)
     assert "Last backup 2.0 KB" in summary
     assert "models not included" in summary
+
+
+@pytest.mark.parametrize("name", [
+    "C:/x/evil.txt", "c:\\x\\evil.txt", "D:evil.txt", "/x/evil.txt", "\\\\server\\share\\evil.txt",
+    "../evil.txt", "knowledge/../../evil.txt", "knowledge\\..\\..\\evil.txt", "knowledge/.. /.. /evil.txt", "knowledge/.../evil.txt",
+    "knowledge//evil.txt", "models/evil.gguf", "Models/evil.gguf", "models./evil.gguf",
+])
+def test_a_manipulated_backup_is_refused_before_anything_changes(user_root: Path, tmp_path: Path, name: str) -> None:
+    payload = b"evil"
+    manifest = {
+        "path": name, "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+    good = tmp_path / "good.qube-backup.zip"
+    assert export_state_backup(good, user_data_root=user_root).ok
+    evil = tmp_path / "evil.qube-backup.zip"
+    with zipfile.ZipFile(good) as source, zipfile.ZipFile(evil, mode="w") as target:
+        for entry in source.namelist():
+            content = source.read(entry)
+            if entry == BACKUP_MANIFEST_NAME:
+                listed = json.loads(content)
+                listed["files"].append(manifest)
+                content = json.dumps(listed).encode()
+            target.writestr(entry, content)
+        target.writestr(zipfile.ZipInfo(name), payload)
+    (user_root / "settings.json").write_text("{}", encoding="utf-8")
+    before = {p for p in tmp_path.rglob("*")}
+
+    result = restore_state_backup(evil, user_data_root=user_root)
+
+    assert not result.ok and "Unsafe" in result.error
+    assert (user_root / "settings.json").read_text(encoding="utf-8") == "{}"
+    assert {p for p in tmp_path.rglob("*")} == before
+
+
+@pytest.mark.parametrize("name", [
+    "settings.json", "qube_data.db", "data/lancedb/chunks.lance/data/a-b_c.lance", "themes/My theme (2).json",
+    "knowledge/presets/a:b.json", "integrations/.hidden/state.json", "wallpapers/sea..side.png",
+])
+def test_ordinary_names_are_still_restored(name: str) -> None:
+    assert is_safe_archive_path(name)
