@@ -15,6 +15,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from core import app_settings
+from core.inference import secrets
 from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
 from core.network import is_port_open
 
@@ -198,7 +199,10 @@ class ConnectionStore:
             return self._save(connection_id, entry, values)
 
     def remove(self, connection_id: str) -> None:
-        """Delete a connection of the user's own. When it was in use, LM Studio's is used."""
+        """Delete a connection of the user's own, and its key. When it was in use, LM Studio's is used.
+
+        With a key it asks the keychain, which can take long: not on the UI thread.
+        """
         with _writing:
             connections = app_settings.get_inference_connections()
             if connection_id.startswith(_BUILTIN) or connection_id not in connections:
@@ -207,6 +211,7 @@ class ConnectionStore:
             app_settings.set_inference_connections(connections)
             if app_settings.get_inference_active_connection_id() == connection_id:
                 app_settings.set_inference_active_connection_id("")
+        secrets.forget(connection_id)
 
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:
         """Save the model for a connection. An empty name goes back to the server's loaded model."""

@@ -1528,7 +1528,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | `locality.classify(host) -> Locality` (`THIS_COMPUTER`, `PRIVATE`, `INTERNET`, `UNKNOWN`); `check_url(url) -> Problem(kind, message, refused) or None` | C13a | C8a, C10b, C12b, C13b |
 | `InferenceConnection` as in §5.2, without `tls`, `proxy`, `extra_headers`, `helper_model`, `managed` and `locality_label` (C15–C21 add them) | C8a | All |
 | `ConnectionStore.all/find/add/update/remove`, `.capabilities(conn, model)`, `.learn(conn, model, **facts)` | C8a, C10a | C10–C12 |
-| `secrets.resolve(conn)`, `.store(id, key) -> keychain \| file`, `.forget(id)`, `.where(id)` | C9 | C8b, C12b, C12d |
+| `secrets.resolve(id, env_var="") -> str`, `.store(id, key) -> keychain \| file`, `.forget(id)`, `.where(id)`, `.redact(text)`; `KeyProblem` | C9 | C8b, C12b, C12d |
 | `ModelCapabilities` as in §5.3, plus `system_ok` (CD47) | C10a | C10–C12 |
 | `RequestBuilder.build(conn, caps, messages, params, *, task)` | C10b | C10c, C10d, C11 |
 | `turn_notice` kinds `message_shortened`, `prompt_cut` | C10e, C10d | C12c |
@@ -1725,6 +1725,17 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** a fake keychain that works, refuses, is locked and is missing; the file's mode (on Linux and macOS); a backup and a diagnostics bundle after storing a key; the log of a whole session searched for the key.
 - **Acceptance:** the plan's four points.
 - **Rollback:** a key in the keychain stays there. The commit's note says how to remove it.
+- **As built (2026-12-26):** `core/inference/secrets.py`. Nothing in the app uses it yet: C8b sends the keys, C12b takes them from the user.
+  - **Interface:** `resolve(id, env_var="")`, `store(id, key)`, `where(id)`, `forget(id)`, `redact(text)`, and one exception, `KeyProblem`, whose text is for the user. They take the connection's id, not the connection.
+  - **The file also says where each key is,** without the key when it is in the keychain. So Settings can show it without asking the keychain, and a connection without a key never makes it ask. When the file is lost, as after restoring a backup, the key is found in the keychain again.
+  - **A stored key is read back** before it counts as stored; if it isn't there, it goes to the file. A failed write raises.
+  - **A locked keychain:** 30 s at most, one prompt at a time, and an answer that comes too late serves the next turn. A key in the file is always newer than a late answer.
+  - **A damaged file** is put aside as `inference.damaged`, not overwritten.
+  - **Deleting a connection deletes its key,** and so may take as long as the keychain: not on the UI thread (C12b).
+  - **Diagnostics bundles** lose every key that was used or stored in the session, whatever the header's name, and now also `"api-key": "…"`, `Authorization: Basic …` and keys with `+`, `/`, `~` or `=`.
+  - **Packages:** `keyring` 25.7.0 also needs `more-itertools`. `pip-audit` knows of no problem with any of them. `uv.lock` holds no packages, so it didn't change. A source checkout that isn't updated goes on without a keychain and uses the file.
+  - **Checked for real:** Linux, with a GNOME keychain of its own, apart from the user's. **Still open:** Windows, macOS and the packaged builds, which need a release build or those computers.
+  - Tests never ask the developer's keychain (`tests/conftest.py`). 34 breakages were each caught. Suite: 25,763 JUnit tests, only the 2 known failures; 0 of 128 goldens changed.
 
 **C10 — Capabilities, sampling and context** (was C9, plus CD20, CD21 and CD23, and the usage part of the old C15).
 
@@ -2536,7 +2547,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C7a–C7e are built, so C7 is complete: every request to a server goes through the new client on `httpx`, the chat's reply is read by `TurnStreamConsumer`, a turn keeps its server, and a busy one is asked again. C7a passed the owner's check on screen.
 - C13a is built: Qube knows where a server is, and refuses `http://` to the internet.
 - C8a is built: the user's own connections are kept in the settings and used, without a sign-in or a window yet.
-- **Next:** C9. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C9 is built: keys go into the system's keychain, else into a file of their own. Windows, macOS and packaged builds are still to be checked.
+- **Next:** C8b. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2586,7 +2598,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C7e | Built | `c403628` | Retries before the first token, token counts, kept connections (CD9, CD10, CD43, CD51, CV56); CV68 found and fixed, CD53 agreed by the owner |
 | 2026-12-26 | C13a | Built | `c28bd56` | Where a server is, and no `http://` to the internet (CD8, CD12, CD44) |
 | 2026-12-26 | CV69 | Fixed | `4c86d73` | Stop just before a turn starts, both engines |
-| 2026-12-26 | C8a | Built | — | The user's own connections in the settings (CD7, CD23, CD50) |
+| 2026-12-26 | C8a | Built | `259f731` | The user's own connections in the settings (CD7, CD23, CD50) |
+| 2026-12-26 | C9 | Built | — | Keys in the system's keychain, else in a file (CD4, CD6, CD16) |
 
 ---
 

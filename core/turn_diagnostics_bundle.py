@@ -12,6 +12,7 @@ from typing import Any, Mapping
 from core.__version__ import __version__
 from core.composer_attachments import attachment_summary
 from core.database import DatabaseManager
+from core.inference.secrets import redact
 from core.inference_transparency import aggregate_app_transparency
 from core.knowledge.routing_inspect_explain import format_routing_inspect_text
 from core.knowledge.ui_sources_payload import (
@@ -26,8 +27,9 @@ _MAX_EXCERPT = 4000
 _MAX_LOG_EXCERPTS = 8000
 _THREAD_PAIR_DEPTH_DEFAULT = 3
 
-_BEARER_RE = re.compile(r"(?i)\bbearer\s+[a-z0-9._\-]{8,}\b")
-_API_KEY_RE = re.compile(r"(?i)(api[_-]?key|token)\s*[:=]\s*\S+")
+_BEARER_RE = re.compile(r"(?i)\bbearer\s+[a-z0-9._~+/\-]{8,}=*")
+_API_KEY_RE = re.compile(r"(?i)(api[_-]?key|token)[\"']?\s*[:=]\s*\S+")
+_AUTHORIZATION_RE = re.compile(r"(?i)\bauthorization[\"']?\s*[:=]\s*[\"']?(?!\[redacted)(?:(?:basic|digest|token)\s+)?[^\s\"',]+")
 
 
 def _utc_now() -> str:
@@ -35,9 +37,10 @@ def _utc_now() -> str:
 
 
 def _redact_text(text: str, *, max_len: int) -> str:
-    s = str(text or "")
+    s = redact(str(text or ""))
     s = _BEARER_RE.sub("[redacted bearer]", s)
     s = _API_KEY_RE.sub("[redacted credential]", s)
+    s = _AUTHORIZATION_RE.sub("[redacted credential]", s)
     if len(s) > max_len:
         return s[: max_len - 20] + " … [truncated]"
     return s

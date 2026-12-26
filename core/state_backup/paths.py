@@ -19,6 +19,7 @@ EXCLUDED_TOP_LEVEL_DIRS: frozenset[str] = frozenset(
         "avatar_cache",
         "tmp",
         "backups",
+        "secrets",  # keys: core.inference.secrets
     }
 )
 

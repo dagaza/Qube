@@ -44,6 +44,8 @@ def _isolate_user_home() -> tuple[str, str]:
         test_data = Path(os.environ["LOCALAPPDATA"]) / "Qube"
     else:
         test_data = Path(root) / ".qube"
+    # The keychain doesn't follow HOME: no test may ever ask the developer's own (external inference plan, C9).
+    os.environ["PYTHON_KEYRING_BACKEND"] = "keyring.backends.null.Keyring"
     # XDG overrides would otherwise keep pointing at the real home.
     for var, sub in (("XDG_CONFIG_HOME", ".config"), ("XDG_DATA_HOME", ".local/share"), ("XDG_STATE_HOME", ".local/state")):
         os.environ[var] = os.path.join(root, sub)
