@@ -34,6 +34,7 @@ _LONGEST_WAIT_S = 20.0
 _BUSY = (429, 502, 503, 504)
 _COUNTS = {"stream_options": {"include_usage": True}}  # the only field the client adds (CD51)
 _MOST_LESSONS = 2  # in one request, each worth another try (CD11)
+_MOST_LESSONS_IN_A_TRIAL = 8
 _NAMES_COUNTS = re.compile(rb"stream_options|include_usage")
 
 
@@ -62,13 +63,16 @@ class InferenceClient:
         """Have the connection's key ready, if it needs one. A locked keychain asks the user first, and this waits."""
         _signature(connection, connection.base_url)
 
-    def stream_chat(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts, model: str = "") -> StreamReader:
+    def stream_chat(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts, model: str = "",
+                    user_data: bool = True, trial: dict[str, Any] | None = None) -> StreamReader:
         """Send a chat request now, and read its reply on a thread of its own. ``model``: the name of the one that answers,
-        if it is known, for what the server refuses is remembered by it."""
+        if it is known, for what the server refuses is remembered by it. ``trial``: Test connection's, which begins without
+        what is known and gets what is learned."""
 
         @contextmanager
         def send(pause: Pause) -> Iterator[Iterator[bytes]]:
-            with self._reply(connection, connection.chat_url, payload, timeouts, pause=pause, streamed=True, user_data=True, model=model) as reply:
+            with self._reply(connection, connection.chat_url, payload, timeouts, pause=pause, streamed=True, user_data=user_data, model=model,
+                             trial=trial) as reply:
                 yield reply.iter_bytes()
 
         return StreamReader(send, to_the_end=keeps_open(connection))
@@ -104,6 +108,7 @@ class InferenceClient:
     def _reply(
         self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts,
         *, pause: Pause | None, user_data: bool, model: str | None = None, streamed: bool = False,
+        trial: dict[str, Any] | None = None,
     ) -> Iterator[httpx.Response]:
         """An accepted reply, after more than one try if need be and there is a ``pause`` (CD10). Whatever goes wrong,
         now or while it is read, is a ``RequestFailed``.
@@ -111,7 +116,8 @@ class InferenceClient:
         ``model`` is None for the server's pages. A chat request leaves out what the server refused before, and a field
         that it refuses now, or the system message, costs one more try (CD11, CD47)."""
         waits = iter(_WAITS_S if pause else ())
-        known = ConnectionStore().capabilities(connection, model) if model else {}
+        known = dict(trial) if trial is not None else ConnectionStore().capabilities(connection, model) if model else {}
+        most = _MOST_LESSONS if trial is None else _MOST_LESSONS_IN_A_TRIAL
         learned: dict[str, Any] = {}
         lessons = 0
         whole = body
@@ -123,7 +129,9 @@ class InferenceClient:
             try:
                 with self._one_try(connection, url, {**body, **_COUNTS} if count else body, timeouts, streamed, user_data) as reply:
                     accepted = True
-                    if learned:
+                    if learned and trial is not None:
+                        trial.update(learned)
+                    elif learned:
                         ConnectionStore().learn(connection, model, **learned)
                     yield reply
                     return
@@ -131,7 +139,7 @@ class InferenceClient:
                 self._no_counts.add(connection)
             except RequestFailed as e:
                 more = None
-                if model is not None and e.refusal and not accepted and lessons < _MOST_LESSONS:
+                if model is not None and e.refusal and not accepted and lessons < most:
                     more = lesson(e.refusal, body, {**known, **learned})
                 if more:
                     logger.info("[LLM] %s; trying again without it", e.failure.for_log(connection))
@@ -183,7 +191,7 @@ class InferenceClient:
                 yield reply
         except (httpx.HTTPError, httpx.InvalidURL) as e:
             forget(host_of(url))
-            failure = from_exception(e, connection, opened=opened, silence_s=silence_s)
+            failure = from_exception(e, connection, opened=opened, silence_s=silence_s, tls=_tls_error(e))
             raise RequestFailed(failure, again=_may_pass(e, connection)) from e
 
 
@@ -218,14 +226,15 @@ def _may_pass(exc: Exception, connection: InferenceConnection) -> bool:
     taken their time already), or when its certificate isn't trusted.
     """
     if isinstance(exc, httpx.ConnectError):
-        return not connection.on_this_computer and not _is_about_trust(exc)
+        return not connection.on_this_computer and _tls_error(exc) is None
     return isinstance(exc, (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError))
 
 
-def _is_about_trust(exc: BaseException | None) -> bool:
+def _tls_error(exc: BaseException | None) -> ssl.SSLError | None:
+    """The trouble with the encryption behind an error, if that is what it is about."""
     while exc is not None and not isinstance(exc, ssl.SSLError):
         exc = exc.__cause__ or exc.__context__
-    return exc is not None
+    return exc
 
 
 def _wait(seconds: float, _failure: Failure) -> bool:

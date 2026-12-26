@@ -72,6 +72,7 @@ from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStre
 from core.inference.stream_reader import Retrying
 from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, not_known_to
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
+from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
@@ -543,30 +544,6 @@ def _server_of(worker: Any) -> _Server:
     return _held_server.get() or _Server(
         getattr(worker, "connection", None), getattr(worker, "_server_window", None), getattr(worker, "_server_model", None)
     )
-
-
-def _unless(cancelled: Callable[[], bool], action: Callable[[], Any]) -> Any:
-    """What ``action`` gives or raises, or None once ``cancelled``. It runs on a thread of its own, so that Stop is
-    noticed whatever it waits for."""
-    ended: queue.SimpleQueue[tuple[Any, Exception | None]] = queue.SimpleQueue()
-
-    def work() -> None:
-        try:
-            ended.put((action(), None))
-        except Exception as e:  # noqa: BLE001 - raised again below
-            ended.put((None, e))
-
-    threading.Thread(target=copy_context().run, args=(work,), name="external-wait", daemon=True).start()
-    while True:
-        try:
-            value, error = ended.get(timeout=0.1)
-            break
-        except queue.Empty:
-            if cancelled():
-                return None
-    if error is not None:
-        raise error
-    return value
 
 
 @contextmanager

@@ -1986,6 +1986,17 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** each step fails by itself with its own hint; Cancel in each step; a server that is still loading (503).
 - **Acceptance:** the plan's first point.
 
+- **As built (2026-12-26):** `core/inference/connection_check.py`, `run_connection_test(connection, on_step, cancelled) -> ConnectionCheck`, in a module of its own rather than in `discovery.py`. `on_step` hears each step begin and end: `running`, `ok`, `note`, `failed` or `skipped`.
+  - **The connection needn't be saved.** What the test finds out is in its result; `ConnectionCheck.keep(store)` saves it: the type, the only model of a server that needs one, and the facts for `learn`. What an earlier refusal taught is replaced. An overflow's window and the token ratio stay, for the test can't measure them.
+  - **For C12b:** a key that was typed but isn't saved needs a way into the test. The client finds keys by the connection's id.
+  - **Steps:** address, place, reach, sign-in, server, model, reply, window, thinking. Reach, sign-in and server are one request. The window comes after the reply, as Ollama tells it only once the model is loaded.
+  - **The reply** has a limit of 64 tokens instead of one: some services refuse a limit that leaves a thinking model no room (from memory, not checked), and one token can't show thinking between tags. The request is one that Qube really sends, and up to eight refusals are learned from, instead of a chat's two.
+  - **Thinking** is probed only when the reply showed or counted some. The families by name aren't used: a model that didn't think needs no switch.
+  - **Cancel** is heard within a tenth of a second in every step. The worker's `_unless` moved to `core/inference/waiting.py` for that, unchanged.
+  - **Errors:** `TlsUntrusted` came early, without the advice about a company's own certificates, which needs C15. `https://` at a server that only speaks `http://` says so. LiteLLM's "Invalid model name" counts as `ModelMissing`.
+- **Checked:** `tests/test_inference_connection_check.py`, 52 tests; 46 breakages, all caught (one only after a test was added). Live: vLLM with address and key only, LiteLLM with and without a model, a wrong model, a wrong type and a closed port; about one second for a whole test. Suite: 26,217 JUnit tests, the 2 known failures. Chat requests, the signals of 56 streams and the built-in engine's prompts are unchanged.
+- **Not checked:** how long it takes on a slow machine that must load its model first. It waits as long as a chat does, and can be cancelled.
+
 **Brief (2026-12-26): C12b — the connection editor.** Size M.
 - **Touches:** new `ui/components/inference_connection_dialog.py`, after `searxng_setup_wizard_dialog.py`; "Manage connections…". Basic: name, type, address, sign-in, model, window. Advanced: sampling and time limits. Certificates, proxy, extra headers and the helper model come with their stages; no control is shown that does nothing.
 - **Depends on / unblocks:** C12a, C13b, C9 / C12c.
@@ -2693,7 +2704,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C11b is built and measured. C11c, added by CD57, is built.
 - C13b is built: Qube asks before anything goes to a server that isn't on this computer. CD52 is built with it.
 - C10c is built and checked through the owner's LiteLLM gateway (version 1.114.1, port 4000), so C10 is complete.
-- **Next:** C12a.
+- C12a is built: Test connection, without its window.
+- **Next:** C12b.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2756,7 +2768,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C11b | Built | `e82d8f4` | 4,096 tokens more for models that think, on top of the answer's own limit (CV20, CD18); measured with 200 replies on two servers: 92 instead of 66 of 100 answered by Qwen3.5 4B, no answer inside the thinking (CV53) |
 | 2026-12-26 | C11c | Built | `b84f070` | A chat reply that is all thinking is asked for once more without it, with a line that says so (CD57); tried on vLLM |
 | 2026-12-26 | C13b | Built | `e967c52` | Qube asks before anything of the user's goes to a server that isn't on this computer (CD13), and a research run begun on the built-in engine never leaves it (CD52) |
-| 2026-12-26 | C10c | Built | — | A request that a server refuses for one of its fields, or for its system message, is sent again without it, and Qube remembers (CD11, CD47). Q16 answered for LiteLLM (CV75) |
+| 2026-12-26 | C10c | Built | `0851019` | A request that a server refuses for one of its fields, or for its system message, is sent again without it, and Qube remembers (CD11, CD47). Q16 answered for LiteLLM (CV75) |
+| 2026-12-26 | C12a | Built | — | Test connection, without its window: nine steps, each with its own hint, on fixed text only |
 
 ---
 

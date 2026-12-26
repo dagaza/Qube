@@ -17,6 +17,7 @@ _WINDOW_TIMEOUTS = (0.2, 0.3)  # a turn waits for this one
 _WINDOW_TIMEOUTS_ELSEWHERE = (1.0, 1.0)  # likewise, on a network
 NOT_LOADED = 0
 _DETAILS_BUDGET_S = 2.0  # for asking Ollama about its models one by one
+NO_LIST = (404, 405, 501)  # not every gateway has a list of its models
 _NOT_CHAT = re.compile(r"embed|rerank|minilm|\bbge\b|\be5\b|\bgte\b", re.IGNORECASE)  # only when the server doesn't tell
 
 
@@ -35,14 +36,14 @@ class Loaded:
     server_type: str = ""  # what the answer shows the server to be; "auto": not what it was taken for
 
 
-def list_models(connection: InferenceConnection) -> list[ListedModel]:
+def list_models(connection: InferenceConnection, *, timeouts: Timeouts = _TIMEOUTS) -> list[ListedModel]:
     """The models the server lists. Raises ``RequestFailed`` when it can't be asked."""
     try:
-        ids = _names(_ask(connection, f"{connection.base_url}/models"), "data", "id")
+        ids = _names(_ask(connection, f"{connection.base_url}/models", timeouts=timeouts), "data", "id")
     except RequestFailed as e:
         if connection.server_type != "ollama" or e.failure.status is None:
             raise
-        ids = _names(_ask(connection, f"{connection.server_url}/api/tags"), "models", "name")
+        ids = _names(_ask(connection, f"{connection.server_url}/api/tags", timeouts=timeouts), "models", "name")
     is_chat = _chat_models(connection, ids)
     return [ListedModel(i, is_chat.get(i, not _NOT_CHAT.search(i))) for i in ids]
 
@@ -54,27 +55,27 @@ def with_type(connection: InferenceConnection, store: ConnectionStore) -> Infere
     if known.server_type != "auto":
         return known
     try:
-        return store.learn_type(connection, _identify(connection))
+        return store.learn_type(connection, identify(connection))
     except RequestFailed:
         return connection
 
 
-def _identify(connection: InferenceConnection) -> str:
+def identify(connection: InferenceConnection, *, timeouts: Timeouts = _TIMEOUTS) -> str:
     """The server's type, from its list of models. Pages that only one kind of server has are looked for on this computer
     and on private networks alone: a company's gateway would log them as attempts to break in."""
     try:
-        told = _type_in(_rows(_ask(connection, f"{connection.base_url}/models")))
+        told = _type_in(_rows(_ask(connection, f"{connection.base_url}/models", timeouts=timeouts)))
     except RequestFailed as e:
-        if e.failure.status not in (404, 405, 501):
+        if e.failure.status not in NO_LIST:
             raise
-        told = ""  # not every gateway has a list
+        told = ""
     if told:
         return told
     if _nearby(connection):
         for path, field, server_type in (("/api/version", "version", "ollama"), ("/props", "default_generation_settings", "llamacpp"),
                                          ("/api/v0/models", "data", "lmstudio")):
             try:
-                if field in _ask(connection, connection.server_url + path):
+                if field in _ask(connection, connection.server_url + path, timeouts=timeouts):
                     return server_type
             except RequestFailed as e:
                 if e.failure.kind in ("Timeout", "Unreachable"):
@@ -107,9 +108,9 @@ def with_model(connection: InferenceConnection, store: ConnectionStore) -> Infer
     try:
         models = list_models(connection)
     except RequestFailed as e:
-        if e.failure.status not in (404, 405, 501):
+        if e.failure.status not in NO_LIST:
             raise
-        models = []  # no list
+        models = []
     choice = only_choice(connection, models)
     if not choice:
         raise ModelNotChosen(connection, sum(m.is_chat for m in models))
@@ -127,36 +128,36 @@ def _needs_choice(connection: InferenceConnection) -> bool:
     return not connection.model and defaults_for(connection.server_type).model_required
 
 
-def what_is_loaded(connection: InferenceConnection) -> Loaded:
+def what_is_loaded(connection: InferenceConnection, *, timeouts: Timeouts | None = None) -> Loaded:
     """The context window that the server runs the connection's model with (CD35), and the name of a loaded model.
 
     Both are empty when a server doesn't tell: no answer came in time, LM Studio hasn't loaded the model, or it is a type
-    of server that has nothing to tell.
+    of server that has nothing to tell. ``timeouts``: for somebody who can wait longer than a turn.
     """
     try:
         if connection.server_type == "ollama":
-            rows = _ask(connection, f"{connection.server_url}/api/ps", timeouts=_WINDOW_TIMEOUTS).get("models")
+            rows = _ask(connection, f"{connection.server_url}/api/ps", timeouts=timeouts or _WINDOW_TIMEOUTS).get("models")
             name = _ollama_name(connection.model)
             if isinstance(rows, list) and not any(isinstance(r, dict) and _same(r.get("name"), name) for r in rows):
                 return Loaded(NOT_LOADED)
             return Loaded(_smallest(rows, "context_length", "name", name))
         if connection.server_type == "lmstudio":
-            rows = _ask(connection, f"{connection.server_url}/api/v0/models", timeouts=_WINDOW_TIMEOUTS).get("data")
+            rows = _ask(connection, f"{connection.server_url}/api/v0/models", timeouts=timeouts or _WINDOW_TIMEOUTS).get("data")
             listed = isinstance(rows, list) and any(isinstance(r, dict) and r.get("id") == connection.model for r in rows)
             # Without a name, or with one it doesn't know, it answers with a loaded model (CV41).
             window = _smallest(rows, "loaded_context_length", "id", connection.model if listed else None)
             return Loaded(window, _only_loaded(rows))
         if connection.server_type in ("vllm", "llamacpp"):
-            return _in_the_list(connection)
+            return _in_the_list(connection, timeouts)
     except RequestFailed as e:
         if e.failure.status == 404:  # another server has taken this address
             return Loaded(server_type="auto")
     return Loaded()
 
 
-def _in_the_list(connection: InferenceConnection) -> Loaded:
+def _in_the_list(connection: InferenceConnection, timeouts: Timeouts | None) -> Loaded:
     """vLLM, SGLang and llama-server tell the running window beside the model's name (CV58, CV59)."""
-    timeouts = _WINDOW_TIMEOUTS if connection.on_this_computer else _WINDOW_TIMEOUTS_ELSEWHERE
+    timeouts = timeouts or (_WINDOW_TIMEOUTS if connection.on_this_computer else _WINDOW_TIMEOUTS_ELSEWHERE)
     rows = _rows(_ask(connection, f"{connection.base_url}/models", timeouts=timeouts))
     server_type = _type_in(rows)
     windows = {str(row.get("id")): window for row in rows if (window := _listed_window(row))}

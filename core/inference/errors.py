@@ -5,6 +5,7 @@ The server's own fields decide first, then the status, then the words of its mes
 from __future__ import annotations
 
 import re
+import ssl
 import time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
@@ -26,7 +27,7 @@ _WINDOW = re.compile(r"maximum context length is (\d+)|context size \((\d+) toke
                      re.IGNORECASE)
 _PROMPT = re.compile(r"\((\d+) in the messages|resulted in (\d+) tokens|at least (\d+) input tokens|request \((\d+) tokens|n_keep: ?(\d+)"
                      r"|(\d+) tokens > ", re.IGNORECASE)
-_NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found",
+_NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found|invalid model name",
                        re.IGNORECASE)
 
 _ALL_THOUGHT = {  # what helps when the whole reply was reasoning, by what limited it (CD46)
@@ -80,10 +81,18 @@ class ModelNotChosen(RequestFailed):
         super().__init__(Failure("ModelNotChosen", text))
 
 
-def from_exception(exc: Exception, connection: InferenceConnection, *, opened: bool = False, silence_s: float = 0) -> Failure:
-    """Why a request failed. ``opened``: the server had accepted it. ``silence_s``: how long Qube waits between two pieces."""
+def from_exception(exc: Exception, connection: InferenceConnection, *, opened: bool = False, silence_s: float = 0,
+                   tls: ssl.SSLError | None = None) -> Failure:
+    """Why a request failed. ``opened``: the server had accepted it. ``silence_s``: how long Qube waits between two pieces.
+    ``tls``: the encryption is the reason."""
     label = connection.label
     timed_out = isinstance(exc, httpx.TimeoutException)
+    if isinstance(tls, ssl.SSLCertVerificationError):
+        return Failure("TlsUntrusted", f"Qube doesn't trust the certificate of {label} ({_host(connection)}). Check the address, or ask "
+                                       "whoever runs the server.", detail=type(exc).__name__)
+    if tls is not None and not opened:
+        return Failure("Unreachable", f"{label} ({_host(connection)}) doesn't answer over https://. Check the address and the port; some servers "
+                                      "only take http://.", detail=type(tls).__name__)
     if opened and timed_out:
         return Failure("Stall", f"{label} stopped sending for {silence_s:.0f} s; the reply may be incomplete.")
     if opened:
