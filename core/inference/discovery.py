@@ -18,6 +18,7 @@ _WINDOW_TIMEOUTS_ELSEWHERE = (1.0, 1.0)  # likewise, on a network
 NOT_LOADED = 0
 _DETAILS_BUDGET_S = 2.0  # for asking Ollama about its models one by one
 NO_LIST = (404, 405, 501)  # not every gateway has a list of its models
+_VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+_-]{0,39}")
 _NOT_CHAT = re.compile(r"embed|rerank|minilm|\bbge\b|\be5\b|\bgte\b", re.IGNORECASE)  # only when the server doesn't tell
 
 
@@ -153,6 +154,18 @@ def what_is_loaded(connection: InferenceConnection, *, timeouts: Timeouts | None
         if e.failure.status == 404:  # another server has taken this address
             return Loaded(server_type="auto")
     return Loaded()
+
+
+def version_of(connection: InferenceConnection) -> str:
+    """The server's version, for the connection report; empty when it doesn't tell. LM Studio has no page for it."""
+    path, field = {"ollama": ("/api/version", "version"), "vllm": ("/version", "version"), "llamacpp": ("/props", "build_info")}.get(connection.server_type, ("", ""))
+    if not path or not _nearby(connection):
+        return ""
+    try:
+        version = _ask(connection, connection.server_url + path).get(field)
+    except RequestFailed:
+        return ""
+    return version if isinstance(version, str) and _VERSION.fullmatch(version) else ""
 
 
 def _in_the_list(connection: InferenceConnection, timeouts: Timeouts | None) -> Loaded:

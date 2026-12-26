@@ -4,6 +4,7 @@
 - **External Server:** Connect Qube to other servers that run models, on your network or on the internet: vLLM, llama.cpp, SGLang, LiteLLM and others that speak the OpenAI API. Choose **Manage connections…** under **Connection** in **Settings → AI & Models**. An address and, if the server wants one, a key are often enough. **Test connection** shows step by step what works, and what to do if something doesn't. Keys are kept in your system's keychain, and Qube asks you before the first message goes to a server outside this computer.
 - **External Server:** Choose which model answers with **Model** in **Settings → AI & Models**. The list comes from LM Studio or Ollama, and Qube remembers your choice for each. With **Loaded model**, LM Studio answers with the model it has loaded, as before.
 - **External Server:** When a model thinks before it answers, its thinking now appears in a folded block above the reply, as with the Internal Engine.
+- **External Server:** **Copy report** copies what somebody who helps you needs to know about a connection: the server, the model, the last test and recent errors. It holds no key and nothing from your chats.
 
 ### Changed
 - **External Server:** The tools panel now shows which of the server's models answers, and you can pick another one there. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.

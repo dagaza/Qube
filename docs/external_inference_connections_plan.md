@@ -2051,6 +2051,19 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Tests:** a report after every kind of error, searched for the key, the header's value, the question and the reply.
 - **Acceptance:** the plan's second point.
 
+- **As built (2026-12-26):** `core/inference/report.py`; "Copy report" in the dialog, beside Test connection, and in Settings under the status line.
+  - **It asks nobody.** It is made on the UI thread from what is known: the settings, what was learned, the last test, and the turns since Qube started. No server, no keychain, no name looked up.
+  - **In it:** Qube's version and the system; the server's type, version, host, port and place; how Qube signs in and where the key is; the model, the context window with its source, sampling, thinking, what the server refuses; each step of the last test; C14's summary; the last 10 errors with their time, kind and status.
+  - **Not in it:** the key, the names of the header and of the environment variable, the connection's own name, a path other than `/v1` (it can hold an account's id), and any words of the server. What the settings file holds is checked against the names Qube has itself. At the end, every key that was used is masked.
+  - **The test's steps** have a `reason` now, one word of Qube's own, such as `AuthRejected 401` or `not_listed`: their texts can quote the server.
+  - **The version** is new: Test connection asks Ollama, vLLM and llama-server for it, only nearby. LM Studio and gateways don't tell.
+  - **The host's name** is in it, as §5.14 says. The tip and the line after copying say so. The owner agreed on 2026-12-26.
+  - In the dialog, the report is about the fields as they are. A test counts only for the same address and sign-in, and what it found out about a model only for that model.
+  - The full suite found a crash: the timer behind "Copied" called a lambda that Python had freed when Settings went. It calls a method now, and a test does the same.
+  - Also fixed: "Choose…" in the dialog was cut off in the app's font (C12b).
+- **Checked:** `tests/test_inference_report.py`, 51 tests, among them a chat and a test after 16 kinds of bad reply, each quoting the key, the header, the question and the answer; more in four other files. 42 breakages, each caught in the end; three of them needed a new test. Live, by script: vLLM 0.36.0 and LiteLLM. Suite: 26,380 JUnit tests, the 2 known failures. The window tests pass in one process. The built-in engine's prompts, the raw requests and the 56 streams are unchanged.
+- **Not checked:** by hand on screen.
+
 **C13 — Locality, consent, transparency, help** (was C11).
 
 - `locality.py`, the consent dialog, the "What leaves your device" row, the status texts, and the help and README updates (§9).
@@ -2735,7 +2748,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C12a is built: Test connection, without its window.
 - C12b is built: the connection editor, under Connection → Manage connections….
 - C12c is built: the toolbar's model menu, the status line and the names.
-- **Next:** C12d.
+- C12d is built: the connection report.
+- **Next:** C13c.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2801,7 +2815,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C10c | Built | `0851019` | A request that a server refuses for one of its fields, or for its system message, is sent again without it, and Qube remembers (CD11, CD47). Q16 answered for LiteLLM (CV75) |
 | 2026-12-26 | C12a | Built | `e260204` | Test connection, without its window: nine steps, each with its own hint, on fixed text only |
 | 2026-12-26 | C12b | Built | `402e284` | The connection editor: add, change, test, use and delete connections; the provider menu lists them |
-| 2026-12-26 | C12c | Built | — | The server's models in the toolbar, a status line in Settings, new names, and a note when another model answered |
+| 2026-12-26 | C12c | Built | `b8d1edf` | The server's models in the toolbar, a status line in Settings, new names, and a note when another model answered |
+| 2026-12-26 | C12d | Built | — | "Copy report": what somebody who helps needs to know about a connection, without keys and without anything from a chat |
 
 ---
 

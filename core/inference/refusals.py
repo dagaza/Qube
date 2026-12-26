@@ -12,7 +12,7 @@ from typing import Any
 from core.inference.sse import StreamError
 
 # What a request can do without. Never the messages or the model; the switches for thinking have ``thinking.py``.
-_FIELDS = ("max_tokens", "temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty", "cache_prompt")
+FIELDS = ("max_tokens", "temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty", "cache_prompt")
 _THE_VALUE = re.compile(r"(unsupported|invalid)[_ ]value|only the default", re.IGNORECASE)
 _THE_FIELD = re.compile(r"unsupported|not support|unknown|unrecogni[sz]ed|unexpected|extra|not (permitted|allowed)|deprecated|\bboth\b", re.IGNORECASE)
 _NO_SYSTEM = re.compile(r"only user and assistant roles(?!.{0,60}system)|system (role|message|prompt)s?( \w+)? not (supported|allowed)", re.IGNORECASE)
@@ -24,7 +24,7 @@ def adapt(body: dict[str, Any], known: Mapping[str, Any]) -> dict[str, Any]:
     refused = refused if isinstance(refused, dict) else {}
     adapted: dict[str, Any] = {}
     for name, value in body.items():
-        without = refused.get(name) if name in _FIELDS else None
+        without = refused.get(name) if name in FIELDS else None
         if without is True and name == "max_tokens":
             adapted["max_completion_tokens"] = value  # OpenAI's newer name for it
         elif without is not True and not (isinstance(without, list) and value in without):
@@ -62,8 +62,8 @@ def _named(refusal: StreamError, body: Mapping[str, Any]) -> list[str]:
     """The fields that the server complains about, of those Qube sent. Its own field for that goes before its words."""
     if refusal.param:
         name = str(refusal.param).rpartition(".")[2]  # vLLM: "body.top_p"
-        return [name] if name in _FIELDS and name in body else []
-    return [name for name in _FIELDS if name in body and re.search(rf"(?<!\w){name}(?!\w)", refusal.message)]
+        return [name] if name in FIELDS and name in body else []
+    return [name for name in FIELDS if name in body and re.search(rf"(?<!\w){name}(?!\w)", refusal.message)]
 
 
 def _without_system(messages: Sequence[dict[str, str]]) -> list[dict[str, str]]:

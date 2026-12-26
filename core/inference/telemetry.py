@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import math
 import threading
+import time
 from collections import Counter, deque
 from collections.abc import Iterable, Mapping
 from typing import Any
@@ -74,20 +75,25 @@ def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: st
 
 def remember(connection: InferenceConnection, record: dict[str, Any]) -> None:
     with _lock:
-        _turns.setdefault((connection.id, connection.base_url), deque(maxlen=_LAST_TURNS)).append(record)
+        _turns.setdefault((connection.id, connection.base_url), deque(maxlen=_LAST_TURNS)).append({**record, "at": time.time()})
+
+
+def turns(connection: InferenceConnection) -> list[dict[str, Any]]:
+    """The server's last turns, the newest at the end. ``at`` is when each ended."""
+    with _lock:
+        return list(_turns.get((connection.id, connection.base_url), ()))
 
 
 def summary(connection: InferenceConnection) -> dict[str, Any]:
     """The server's last turns, up to 100, since Qube started. Rates are None while there is nothing to count; turns
     that the user stopped count for neither success nor failure."""
-    with _lock:
-        turns = list(_turns.get((connection.id, connection.base_url), ()))
-    ended = [t for t in turns if t["outcome"] != "stopped"]
-    waits = sorted(t["ttft_ms"] for t in turns if t["ttft_ms"] is not None)
-    counted = [t for t in turns if t["prompt_tokens"] and t["cached_tokens"] is not None]
+    last = turns(connection)
+    ended = [t for t in last if t["outcome"] != "stopped"]
+    waits = sorted(t["ttft_ms"] for t in last if t["ttft_ms"] is not None)
+    counted = [t for t in last if t["prompt_tokens"] and t["cached_tokens"] is not None]
     return {
-        "turns": len(turns),
-        "stopped": len(turns) - len(ended),
+        "turns": len(last),
+        "stopped": len(last) - len(ended),
         "success_rate": _share(sum(t["outcome"] == "ok" for t in ended), len(ended)),
         "ttft_ms_p50": _percentile(waits, 50),
         "ttft_ms_p95": _percentile(waits, 95),

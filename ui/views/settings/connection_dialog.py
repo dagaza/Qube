@@ -15,6 +15,7 @@ from dataclasses import replace
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QShowEvent
 from PyQt6.QtWidgets import (
+    QApplication,
     QDialog,
     QFrame,
     QHBoxLayout,
@@ -30,7 +31,7 @@ from PyQt6.QtWidgets import (
 
 from core.inference import secrets
 from core.inference.capabilities import defaults_for
-from core.inference.connection_check import ConnectionCheck, Step, run_connection_test
+from core.inference.connection_check import ConnectionCheck, Step, last_check, run_connection_test
 from core.inference.connections import (
     BUILTINS,
     LMSTUDIO_ID,
@@ -42,6 +43,7 @@ from core.inference.connections import (
     clean_address,
 )
 from core.inference.locality import check_url, host_of
+from core.inference.report import connection_report
 from core.platform.frameless_window import apply_frameless_dialog_chrome, configure_frameless_dialog_host
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
@@ -57,6 +59,7 @@ from ui.components.brand_buttons import BRAND_SECONDARY, apply_brand_danger, app
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog, _frame_dialog_within_host, _resolve_is_dark_from_parent
 from ui.components.selector_button import SelectorButton
+from ui.views.settings.external_model_row import COPY_REPORT, REPORT_TIP
 from ui.views.settings.handlers.prestige_menu import PrestigeMenuMixin
 from ui.views.settings.widgets import SETTINGS_SELECTOR_LABELS_PROP, fit_settings_selector_width
 
@@ -80,6 +83,7 @@ STORED = {
     secrets.KEYCHAIN: "Stored in your system's keychain. Type here to replace it.",
     secrets.FILE: "Stored in a file that only you can read. Type here to replace it.",
 }
+REPORT_COPIED = "The report is copied. Look through it before you send it: it names the server and the model."
 SAVED_KEY = {
     secrets.KEYCHAIN: " The key is in your system's keychain.",
     secrets.FILE: " The key is in a file that only you can read, because the system's keychain can't be used.",
@@ -157,7 +161,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._models: list[str] = []
         self._test = 0
         self._stop: threading.Event | None = None  # ends the test that runs
-        self._result: tuple[InferenceConnection, ConnectionCheck] | None = None  # for the fields as they are now
+        self._check: ConnectionCheck | None = None  # the last test of the fields as they are now
+        self._result: tuple[InferenceConnection, ConnectionCheck] | None = None  # likewise, while they aren't saved
 
         self.setWindowTitle("Connections")
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
@@ -230,6 +235,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.test_btn = QPushButton("Test connection")
         self.test_btn.setToolTip("Sends the server a short, fixed text, and nothing of yours.")
         self.test_btn.clicked.connect(self._on_test)
+        self.report_btn = QPushButton(COPY_REPORT)
+        self.report_btn.setToolTip(REPORT_TIP)
+        self.report_btn.clicked.connect(self._on_report)
         self.use_btn = QPushButton("Use this connection")
         self.use_btn.clicked.connect(self._on_use)
         self.save_btn = QPushButton("Save")
@@ -238,11 +246,12 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.close_btn.clicked.connect(self.reject)
         root.addWidget(self.status)
         buttons.addWidget(self.test_btn)
+        buttons.addWidget(self.report_btn)
         buttons.addStretch(1)
         for button in (self.use_btn, self.save_btn, self.close_btn):
             buttons.addWidget(button)
         root.addLayout(buttons)
-        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.more_btn, self.forget_btn, self.model_btn):
+        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.model_btn):
             button.setAutoDefault(False)
         self.save_btn.setDefault(True)  # Enter in a field saves
 
@@ -375,7 +384,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             edit.setStyleSheet(theme.style(SETTINGS_LINE_EDIT))
         apply_brand_primary(self.save_btn, theme=theme)
         apply_brand_danger(self.delete_btn, theme=theme)
-        for button in (self.new_btn, self.use_btn, self.close_btn, self.test_btn, self.more_btn, self.forget_btn):
+        for button in (self.new_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn):
             apply_brand_style(button, BRAND_SECONDARY, theme=theme)
 
     def showEvent(self, event: QShowEvent) -> None:  # noqa: N802 (Qt)
@@ -454,6 +463,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.more_btn.setVisible(not builtin)
         self._more.setVisible(self.more_btn.isChecked() and not builtin)
         self.model_btn.setVisible(bool(self._models) and not builtin)
+        self.model_btn.ensurePolished()
+        fit_settings_selector_width(self.model_btn, "Choose…")  # its font was another one before it was in the window
         self.model_btn.setEnabled(not self._busy)
         self.model_edit.setPlaceholderText("Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
@@ -463,6 +474,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.save_btn.setEnabled(changed and not self._busy)
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))
         self.test_btn.setEnabled(not self._busy)
+        self.report_btn.setEnabled(not self._busy and self._stop is None)
         self.test_btn.setText("Cancel the test" if self._stop else "Test connection")
         saved = self._store.find(self._shown_id) if self._shown_id else None
         known = self._store.learned_windows(saved) if saved else {}
@@ -584,7 +596,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             self._stop.set()
             self._stop = None
         self._test += 1  # nobody listens to the old one
-        self._result = None
+        self._check = self._result = None
         for label in self.step_labels.values():
             label.setVisible(False)
 
@@ -607,6 +619,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             self._set_status("The test couldn't be finished.", warns=True)
             self._sync()
             return
+        self._check = check
         self._models = [m.id for m in check.models or () if m.is_chat]
         if self.has_unsaved_changes():
             self._result = (check.connection, check)
@@ -626,6 +639,16 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         else:
             self._set_status("The connection doesn't work yet." + (" You can save it all the same." if unsaved else ""), warns=True)
         self._sync()
+
+    def _on_report(self) -> None:
+        """About the fields as they are, saved or not."""
+        typed = self._typed()
+        if typed is None:
+            return
+        connection, _key = typed
+        check = self._check or (None if self.has_unsaved_changes() else last_check(connection))
+        QApplication.clipboard().setText(connection_report(connection, check=check))
+        self._set_status(REPORT_COPIED)
 
     # -- saving, using and deleting -------------------------------------------------
 

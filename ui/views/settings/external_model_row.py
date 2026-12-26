@@ -6,14 +6,16 @@ import threading
 
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QShowEvent
-from PyQt6.QtWidgets import QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QApplication, QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from core.app_settings import get_engine_mode
 from core.inference.capabilities import defaults_for, follows_model_defaults
+from core.inference.connection_check import last_check
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
-from core.inference.discovery import NO_LIST, ListedModel, list_models, only_choice, what_is_loaded, with_type
+from core.inference.discovery import NO_LIST, ListedModel, Loaded, list_models, only_choice, what_is_loaded, with_type
 from core.inference.errors import Failure, RequestFailed
 from core.inference.locality import Locality, classify, host_of
+from core.inference.report import connection_report
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog
 from ui.components.selector_button import SelectorButton
@@ -25,6 +27,8 @@ LOADED_MODEL = "Loaded model"
 CHOOSE_MODEL = "Choose a model…"
 TYPE_A_NAME = "Type a name…"
 TYPE_A_NAME_ID = "__type_a_name__"
+COPY_REPORT = "Copy report"
+REPORT_TIP = "For somebody who helps you. It names the server and the model, and holds no key and nothing from your chats."
 _MAX_WIDTH = 420
 _STATUS_TIMEOUTS = (1.0, 3.0)
 _PLACES = {Locality.THIS_COMPUTER: "on this computer", Locality.PRIVATE: "on your private network", Locality.INTERNET: "on the internet"}
@@ -69,9 +73,9 @@ def ask_for_a_name(window: QWidget, connection: InferenceConnection) -> str:
     return (dialog.result_text or "").strip() if dialog.exec() else ""
 
 
-def describe(connection: InferenceConnection) -> str:
+def describe(connection: InferenceConnection, loaded: Loaded | None = None) -> str:
     """The status line of a server that has just answered. It may ask the server: never on the UI thread."""
-    loaded = what_is_loaded(connection, timeouts=_STATUS_TIMEOUTS)
+    loaded = loaded or what_is_loaded(connection, timeouts=_STATUS_TIMEOUTS)
     model = model_name(connection.model or loaded.model)
     facts = ConnectionStore().capabilities(connection, model)
     window = min((w for w in (loaded.window or facts.get("context_tokens"), connection.context_tokens) if w), default=None)
@@ -105,7 +109,7 @@ class ExternalModelRow(QWidget):
 
     updated = pyqtSignal()  # another engine, server or model
     _answered = pyqtSignal(int, object)  # the question's number; its models, or why the server can't be asked
-    _told = pyqtSignal(int, str)  # the question's number; the status line
+    _told = pyqtSignal(int, str, int)  # the question's number; the status line; the server's context window, or 0
 
     def __init__(self, host, *, is_dark: bool) -> None:
         super().__init__()
@@ -114,7 +118,7 @@ class ExternalModelRow(QWidget):
         self._models: list[ListedModel] | None = None  # None: not known
         self._failed: Failure | None = None
         self._question = 0
-        self._status = ""
+        self._status, self._window = "", 0
 
         self.selector = SelectorButton(LOADED_MODEL, is_dark=is_dark)
         self.selector.setProperty(SETTINGS_SELECTOR_MAX_WIDTH_PROP, _MAX_WIDTH)
@@ -123,6 +127,14 @@ class ExternalModelRow(QWidget):
         self.refresh_btn.setToolTip("Ask the server for its models again.")
         self.refresh_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
         self.refresh_btn.clicked.connect(lambda _checked=False: self.refresh())
+        self.report_btn = QPushButton(COPY_REPORT)
+        self.report_btn.setToolTip(REPORT_TIP)
+        self.report_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        self.report_btn.clicked.connect(self._copy_report)
+        self._copied = QTimer(self)
+        self._copied.setSingleShot(True)
+        self._copied.setInterval(2000)
+        self._copied.timeout.connect(self._no_longer_copied)  # no lambda: Python may free one before the timer goes, and Qube crashes
         self.notice = NoticeLabel()
         self.notice.setWordWrap(True)
         self.notice.setMinimumWidth(1)  # a long name in it doesn't widen the page
@@ -147,6 +159,7 @@ class ExternalModelRow(QWidget):
         layout.addLayout(controls)
         layout.addWidget(self.notice)
         layout.addWidget(self.status)
+        layout.addWidget(self.report_btn, alignment=Qt.AlignmentFlag.AlignLeft)
         self._answered.connect(self._on_answered)
         self._told.connect(self._on_told)
         self._update()
@@ -186,13 +199,14 @@ class ExternalModelRow(QWidget):
         try:
             self._answered.emit(question, answer)
             if not isinstance(answer, Failure) or answer.status in NO_LIST:
-                self._told.emit(question, describe(connection))
+                loaded = what_is_loaded(connection, timeouts=_STATUS_TIMEOUTS)
+                self._told.emit(question, describe(connection, loaded), loaded.window or 0)
         except RuntimeError:
             pass  # Qube closed in the meantime
 
-    def _on_told(self, question: int, status: str) -> None:
+    def _on_told(self, question: int, status: str, window: int = 0) -> None:
         if question == self._question and get_engine_mode() == "external":
-            self._status = status
+            self._status, self._window = status, window
             self._update()
 
     def _on_answered(self, question: int, answer: list[ListedModel] | Failure) -> None:
@@ -200,16 +214,26 @@ class ExternalModelRow(QWidget):
             return  # another server, engine or a newer question since
         self._failed = answer if isinstance(answer, Failure) else None
         self._models = models = None if self._failed else answer
-        self._status = ""
+        self._status, self._window = "", 0
         self._connection = ConnectionStore().typed(self._connection)
         choice = only_choice(self._connection, models or [])
         if choice:
             self._save(choice)
         self._update()
 
+    def _copy_report(self) -> None:
+        connection = active_connection()
+        report = connection_report(connection, check=last_check(connection), window=self._window or None, failure=self._failed)
+        QApplication.clipboard().setText(report)
+        self.report_btn.setText("Copied")
+        self._copied.start()
+
+    def _no_longer_copied(self) -> None:
+        self.report_btn.setText(COPY_REPORT)
+
     def _forget(self) -> None:
         self._question += 1
-        self._models, self._failed, self._status = None, None, ""
+        self._models, self._failed, self._status, self._window = None, None, "", 0
 
     def _entries(self) -> list[tuple[str, str]]:
         return model_entries(self._connection, self._models)
@@ -242,6 +266,7 @@ class ExternalModelRow(QWidget):
         self.selector.setEnabled(external)
         self.refresh_btn.setEnabled(external)
         self.refresh_btn.setVisible(external)
+        self.report_btn.setVisible(external)
         self.selector.apply_theme(getattr(self.window(), "_is_dark_theme", self.selector._is_dark))
         notice = self._notice(required) if external else ""
         self.notice.setText(notice)

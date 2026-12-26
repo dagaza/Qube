@@ -1,6 +1,7 @@
 """The Model row under External Provider (external inference plan, C2b; CD37)."""
 from __future__ import annotations
 
+import gc
 import time
 from dataclasses import replace
 from types import SimpleNamespace
@@ -10,6 +11,8 @@ from PyQt6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
 import ui.views.settings.external_model_row as row_module
 from core import app_settings
+from core.inference import connection_check
+from core.inference.connection_check import ConnectionCheck, Step
 from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, ConnectionStore
 from core.inference.discovery import ListedModel, Loaded
 from core.inference.errors import Failure, RequestFailed
@@ -189,7 +192,7 @@ def test_other_servers_say_what_is_missing(open_row, asked, server_type, answer,
 
 def test_the_status_line_follows_the_answer(open_row, asked, monkeypatch) -> None:
     asked.answer = LISTS["two"]
-    monkeypatch.setattr(row_module, "describe", lambda connection: f"Connected to {connection.label}")
+    monkeypatch.setattr(row_module, "describe", lambda connection, _loaded: f"Connected to {connection.label}")
     row = open_row(LMSTUDIO_ID)
     _wait_for(lambda: row.status.isVisible())
     assert row.status.text() == "Connected to LM Studio" and not row.notice.isVisible()
@@ -290,3 +293,50 @@ def test_with_a_real_request(open_row, monkeypatch) -> None:
         server.pages["/api/v0/models"] = {"data": [{"id": "a", "type": "llm"}, {"id": "words", "type": "embeddings"}]}
         monkeypatch.setitem(BUILTINS, LMSTUDIO_ID, replace(BUILTINS[LMSTUDIO_ID], base_url=server.base_url))
         assert _entries(open_row(LMSTUDIO_ID)) == [LOADED_MODEL, "a", TYPE_A_NAME]
+
+
+def test_the_report(open_row, asked, monkeypatch) -> None:
+    asked.answer = LISTS["two"]
+    monkeypatch.setattr(row_module, "what_is_loaded", lambda _connection, **_options: Loaded(8192))
+    row = open_row(model="gemma3:4b")
+    _wait_for(lambda: "8,192" in row.status.text())
+    row.report_btn.click()
+    found = QApplication.clipboard().text()
+    assert "Type: Ollama" in found and "Model: gemma3:4b" in found and "8,192 tokens (from the server)" in found and "Now:" not in found
+    assert row.report_btn.text() == "Copied" and row._copied.isActive()
+    row._copied.timeout.emit()
+    assert row.report_btn.text() == row_module.COPY_REPORT
+    asked.answer = RequestFailed(Failure("Unreachable", "no"))
+    row.refresh()
+    _wait_for(lambda: row._failed is not None)
+    row.report_btn.click()
+    assert "Now: Unreachable" in QApplication.clipboard().text() and "8,192" not in QApplication.clipboard().text(), "that was before"
+
+
+def test_the_report_has_the_last_test(open_row, asked, monkeypatch) -> None:
+    row = open_row(model="gemma3:4b")
+    done = ConnectionCheck(ConnectionStore().active(), {"reply": Step("reply", "ok")}, model="gemma3:4b")
+    monkeypatch.setitem(connection_check._last, OLLAMA_ID, done)
+    row.report_btn.click()
+    assert "reply: ok" in QApplication.clipboard().text()
+
+
+def test_settings_goes_while_copied_is_shown(_qube_app, open_row, asked) -> None:
+    """It crashed Qube: Python had freed what the timer was to call."""
+    app_settings.set_engine_mode("external")
+    for deleted in (True, False) * 5:
+        host = _Host()
+        row = ExternalModelRow(host, is_dark=True)
+        QVBoxLayout(host).addWidget(row)
+        row._copied.setInterval(2)
+        row.report_btn.click()
+        if deleted:
+            host.deleteLater()
+        del host, row
+        gc.collect()
+        time.sleep(0.004)
+        QApplication.processEvents()
+
+
+def test_no_report_about_the_built_in_engine(open_row) -> None:
+    assert open_row(engine="internal").report_btn.isHidden()

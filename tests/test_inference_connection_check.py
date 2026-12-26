@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import re
 import ssl
 import threading
 from dataclasses import replace
@@ -29,6 +30,19 @@ def server(_qube_app, monkeypatch):
         fake.reply = FINE
         yield fake
     get_settings_store().remove(app_settings.KEY_INFERENCE_CONNECTIONS)
+
+
+@pytest.fixture(autouse=True)
+def _reasons(monkeypatch):
+    """Whatever a test here brings out: a step that isn't all right has a word for the report, one that is has none."""
+    real = connection_check._Run.say
+
+    def say(run, name, state, text="", reason="") -> None:
+        assert bool(reason) == (state in ("failed", "note")), (name, state, text, reason)
+        assert re.fullmatch(r"(\w+( \d+)?)?", reason)
+        real(run, name, state, text, reason)
+
+    monkeypatch.setattr(connection_check._Run, "say", say)
 
 
 def at(server, server_type: str = "vllm", model: str = "m", **more) -> InferenceConnection:
@@ -99,7 +113,7 @@ def test_address_refused(server, leads_to) -> None:
 def test_address_that_is_not_encrypted(server, monkeypatch) -> None:
     monkeypatch.setattr(connection_check, "check_url", lambda _url: locality.Problem("not_encrypted", "It isn't encrypted.", refused=False))
     check = run_connection_test(at(server))
-    assert check.works and check.steps["address"] == connection_check.Step("address", "note", "It isn't encrypted.")
+    assert check.works and check.steps["address"] == connection_check.Step("address", "note", "It isn't encrypted.", "not_encrypted")
 
 
 def test_place_not_found(server, leads_to) -> None:

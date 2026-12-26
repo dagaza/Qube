@@ -577,6 +577,85 @@ def test_a_new_one_is_asked_about_too(open_dialog, asked) -> None:
 # ---------------------------------------------------------------- how it looks, and in Settings
 
 
+def test_the_report_of_an_unsaved_connection(open_dialog, store, server) -> None:
+    server.api_key = KEY
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.report_btn.click()
+    assert _error(dialog)[0] == "address" and dialog.status.text() == ""
+    dialog.address_edit.setText(server.base_url)
+    _pick(dialog.auth_btn, "API key")
+    dialog.key_edit.setText("a-wrong-key-1234")
+    _test(dialog)
+    dialog.report_btn.click()
+    found = QApplication.clipboard().text()
+    assert "sign_in: failed (AuthRejected 401)" in found and f"port {server.port}" in found and dialog.status.text() == mod.REPORT_COPIED
+    assert "wrong-key" not in found and store.all() == [store.get(i) for i in BUILTINS]
+    dialog.address_edit.setText(server.base_url + "/other")
+    dialog.report_btn.click()
+    assert "sign_in: failed" not in QApplication.clipboard().text(), "that test was of another address"
+
+
+def test_the_report_has_the_last_test(open_dialog, store, server) -> None:
+    connection = store.add(server.base_url, label="Mine", server_type="vllm", model="m")
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    _test(dialog)
+    _choose(dialog, "LM Studio")
+    dialog.report_btn.click()
+    assert "None since Qube started" in QApplication.clipboard().text()
+    _choose(dialog, "Mine")
+    dialog.report_btn.click()
+    assert "reply: ok" in QApplication.clipboard().text() and "Mine" not in QApplication.clipboard().text()
+    dialog.address_edit.setText("https://models.example.com/v1")
+    dialog.report_btn.click()
+    assert "None since Qube started" in QApplication.clipboard().text() and store.find(connection.id).base_url == server.base_url
+
+
+def test_a_new_key_has_not_been_tested(open_dialog, store, server) -> None:
+    store.add(server.base_url, label="Mine", server_type="vllm", model="m", auth=AuthSpec("bearer", "", "MADE_UP_VARIABLE"))
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    _test(dialog)
+    dialog.report_btn.click()
+    assert "None since Qube started" not in QApplication.clipboard().text()
+    dialog.key_edit.setText(KEY)
+    dialog.report_btn.click()
+    assert "None since Qube started" in QApplication.clipboard().text() and KEY not in QApplication.clipboard().text()
+
+
+def test_a_test_before_saving_is_in_the_report_after_it(open_dialog, server) -> None:
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText(server.base_url)
+    _test(dialog)
+    _save(dialog)
+    dialog.report_btn.click()
+    assert "reply: ok" in QApplication.clipboard().text()
+
+
+def test_no_report_while_a_test_runs(open_dialog, store, server) -> None:
+    store.add(server.base_url, label="Mine", server_type="vllm", model="m")
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    dialog.test_btn.click()
+    assert not dialog.report_btn.isEnabled()
+    _wait(lambda: dialog._stop is None)
+    assert dialog.report_btn.isEnabled()
+
+
+def test_the_button_for_the_models_shows_its_whole_label(main_window, open_dialog, store, server) -> None:
+    """In the font of the app's own style, which the window brings."""
+    store.add(server.base_url, label="Mine", server_type="vllm", model="m")
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    _test(dialog)
+    QApplication.processEvents()
+    button = dialog.model_btn
+    room = button.width() - button.PADDING_LEFT - button.PADDING_RIGHT
+    assert button.isVisible() and button.fontMetrics().elidedText(button.text(), Qt.TextElideMode.ElideRight, room) == "Choose…"
+
+
 @pytest.mark.parametrize("dark", [True, False])
 def test_both_themes(open_dialog, dark) -> None:
     dialog = open_dialog(dark=dark)
