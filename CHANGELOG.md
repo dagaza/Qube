@@ -30,6 +30,7 @@
 - **External Server:** A Deep Research run that began on the Internal Engine no longer sends its sources to an external server when you switch engines while it runs. The report then lists the sources and says why it has no findings.
 - **External Server:** A server that refuses one of Qube's sampling settings, or a model that accepts no system message, no longer fails every message. Qube sends the message again without what was refused, and remembers it for that model.
 - **Deep research:** With an External Server, accents, dashes and non-Latin text in the findings are no longer garbled.
+- **Memories:** The examples Qube shows a model for saving facts had doubled curly braces. Very small models could copy them, and the fact was then lost.
 - **Knowledge:** API keys for live sources are now kept. A key typed in **Settings → Knowledge** was lost at once, so sources that need one never worked and the others stayed on their lower anonymous limits. If you entered a key before, please enter it again. Keys set as environment variables always worked.
 - **Knowledge:** custom sources that need a key no longer fail while looking it up.
 - **Quitting:** Qube no longer crashes now and then while it closes. It happened after everything was saved, so nothing was lost, but the system could report a crash.
