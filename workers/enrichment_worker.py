@@ -1249,6 +1249,19 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
             return ""
         return re.sub(r"\s+", " ", text.lower()).strip()
 
+    @staticmethod
+    def _with_known_category(fact: dict) -> dict:
+        """``fact``, with a category the model made up replaced by ``context``.
+
+        Some models file a right fact under "pet" or "health". A wrong label is
+        no reason to lose the fact; a missing one counts as ``context``, too.
+        """
+        category = str(fact.get("category") or "").strip().lower()
+        if not category or category in _ALLOWED_CATEGORIES:
+            return fact
+        logger.debug("[Memory v6] unknown category %r stored as context", category[:40])
+        return {**fact, "category": "context"}
+
     def _validate_fact(self, fact: dict, conversation_text: str = "") -> tuple[bool, str]:
         """Apply Phase A server-side validation.
 
@@ -1346,6 +1359,7 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
 
         for fact in facts:
             try:
+                fact = self._with_known_category(fact)
                 ok, reason = self._validate_fact(fact, conversation_text=conversation_text)
                 if not ok:
                     logger.debug(
