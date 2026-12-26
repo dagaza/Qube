@@ -2167,7 +2167,23 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - the README wording;
 - the CHANGELOG.
 
-**Phase 1 gate (§7.8).**
+**Phase 1 gate (§7.8).** In two steps, each with the owner's OK:
+1. vLLM and a LiteLLM gateway in front of it, with a thinking model: **passed 2026-12-26.**
+2. llama-server on another computer with Mistral 7B, the strict-template model, under a name that doesn't tell: **passed 2026-12-26.** With it, the Phase 1 gate passed.
+
+llama-server on this computer, which §7.5 lists, is left out (the owner agreed, 2026-12-26): only the rules for servers on this computer would be new, and LM Studio and the tests cover those.
+
+**Step 1, as run (vLLM 0.36.0 and LiteLLM 1.114.1, Qwen3.5 4B, window 32,768).** The Phase 0 script, made for remote servers: the connection is saved, tested, agreed to and used as by a user, and a relay on an address of the private network breaks chosen replies.
+- **Four chats of 52 messages side by side,** two direct and two through the gateway. All 188 messages without a fault were answered. 19 of the 20 faults gave the right kind and message; the 20th (a cut connection) had no answer to cut, as the model only thought and Qube asked again. The next message always worked.
+- **Scenarios on both servers** passed: an attached file, a Library question, Stop in three places, a restart, a 500, a missing model, a refused key, a 429 that passes, a chat the server finds too long, a pasted text far over the window, memory, deep research. Before the user agrees nothing is sent, also not from the background.
+- **Reliability (§7.7):** 216 of 216 messages without a fault answered; thinking tags in answers 0; chats left unusable 0; helper jobs with a result 132 of 132 memory extractions; guard trips 0. The tests of every error kind on the fake server pass.
+- **Recorded:** the first piece, a thought, comes after 0.1 s; the answer begins after 39 to 51 s (p50) and up to 102 s (p95), as this model thinks for 2,000 to 4,300 tokens. For 6 of the 216 messages it thought up to its limit and Qube asked again without. Neither server reports cached tokens.
+- **The connection report** holds no key, no name of the variable and nothing from the chats; nor do Qube's log files hold a key or the server's address.
+
+**Step 2, as run (llama-server b13368, Mistral 7B Instruct v0.3 as `test-model`, window 32,768).** The model's own template is enforced: two user messages in a row are refused with a 400. The same script; the scenarios, a chat of 52 messages and 20 memory jobs, one after another.
+- **60 of 60 messages without a fault answered,** five faults of five named rightly, and no request refused by the template. The first piece came after 0.13 s (p50) and 0.23 s (p95).
+- **All scenarios passed.** Asked for a model it doesn't have, llama-server answers with its own, and a line in the chat says so. 26 of 26 memory jobs gave valid facts, deep research its findings. No key in the report or the logs.
+- **Seen, not Qube's connection:** Mistral also makes a "fact" of the question about the boiling point of water; Qwen rightly gives none.
 
 ### Phase 2 — Company networks, Think, measured quality (C15–C20)
 
@@ -2758,7 +2774,10 @@ Stop, report, and wait for the owner when any of these happens:
 - C12d is built: the connection report.
 - C13c is built: "What leaves your device" names the AI model's place, and the help covers other servers. With it, all of Phase 1's stages are built.
 - CV76 is fixed: Qube no longer crashes on exit. The test runs now end without the two aborts that were known before.
-- **Next:** the Phase 1 gate (§7.8). It needs the LiteLLM gateway and vLLM.
+- The Phase 1 gate's step 1 (vLLM and the gateway) passed. Its script is `../qube-scratch/inference/gate1/run.sh`.
+- The gate's step 2 (llama-server with Mistral 7B under a neutral name) passed, and with it the Phase 1 gate.
+- **Phase 1 is closed** (the owner's decision, 2026-12-26) and goes into one PR. The owner does the checks on screen that are still open later: C7b–C7e, C8a, C10d, C10e, C11c, C12b–C12d, C13b, C13c and quitting (CV76). What they find is fixed on a branch of its own.
+- **Next:** Phase 2's kick-off review (C15–C20), once the PR is merged. Beside the plan: CV74, on a branch of its own.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2827,7 +2846,10 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C12c | Built | `b8d1edf` | The server's models in the toolbar, a status line in Settings, new names, and a note when another model answered |
 | 2026-12-26 | C12d | Built | `da208e1` | "Copy report": what somebody who helps needs to know about a connection, without keys and without anything from a chat |
 | 2026-12-26 | C13c | Built | `eb6a4ec` | "What leaves your device" says where the AI model is; a new help page on company and cloud servers, the others corrected; README, privacy policy |
-| 2026-12-26 | CV76 | Fixed | — | The crash on exit: cause found in PyQt, `core/qt_exit.py`, 3 tests, 5 breakages caught. Suite: 26,393 JUnit tests, the 2 known failures; no part aborts at its end any more |
+| 2026-12-26 | CV76 | Fixed | `07d15dd` | The crash on exit: cause found in PyQt, `core/qt_exit.py`, 3 tests, 5 breakages caught. Suite: 26,393 JUnit tests, the 2 known failures; no part aborts at its end any more |
+| 2026-12-26 | Phase 1 gate, step 1 | Passed | — | vLLM 0.36.0 and LiteLLM 1.114.1 with Qwen3.5 4B: four chats of 52 messages, scenarios, 132 memory jobs; llama-server on this computer left out by the owner's decision; no code |
+| 2026-12-26 | Phase 1 gate, step 2 | Passed | — | llama-server b13368 with Mistral 7B under a neutral name: a chat of 52 messages, scenarios, 26 memory jobs. The Phase 1 gate is passed; no code |
+| 2026-12-26 | Phase 1 | Closed | — | All stages built, the gate passed; the owner's remaining checks on screen follow |
 
 ---
 
