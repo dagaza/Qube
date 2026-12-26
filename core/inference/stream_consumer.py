@@ -46,6 +46,7 @@ class TurnResult:
     raw_text: str = ""  # before artifacts were taken out
     unspoken: str = ""  # the last sentence, when nothing ended it
     reasoned: bool = False
+    unmarked_reasoning: bool = False  # it looked like the answer until its closing tag
     finish: str | None = None  # the server's reason; None without an end
     usage: Usage | None = None  # the server's own counts
     failure: Failure | None = None
@@ -71,9 +72,16 @@ class TurnStreamConsumer:
         self._reasoning_tokens = 0
         self._reasoning_ended = False
         self._replace_shown = False
+        self._answer_limit: int | None = None
+        self._unmarked = False
+        self._answer_pieces = 0
 
-    def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection, *, bound: str = "setting") -> TurnResult:
-        """``bound`` is what limits the reply's length: see ``errors.from_end``."""
+    def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection, *, bound: str = "setting",
+            answer_limit: int | None = None, unmarked: bool = False) -> TurnResult:
+        """``bound`` is what limits the reply's length: see ``errors.from_end``. ``answer_limit``: the most tokens for the
+        answer alone, where the request had room for thinking too. ``unmarked``: this model's thinking looks like the
+        answer until its closing tag, so nothing is counted before that."""
+        self._answer_limit, self._unmarked = answer_limit, unmarked
         result = self.result
         try:
             self._read(events, connection)
@@ -123,6 +131,9 @@ class TurnStreamConsumer:
             elif isinstance(event, WasReasoning):
                 self._start_afresh(event.text)
             elif isinstance(event, Content) and event.text:
+                if self._is_long_enough():
+                    result.finish = "length"
+                    return
                 self._text(event.text)
                 if self._is_degenerate(event.text):
                     return
@@ -147,6 +158,14 @@ class TurnStreamConsumer:
             self._on.sentence(result.unspoken)
             result.unspoken = ""
 
+    def _is_long_enough(self) -> bool:
+        """Whether the answer has all its tokens before this piece. A server sends one for each token, or fewer: this never
+        ends an answer too early."""
+        if self._answer_limit is None or (self._unmarked and self._reasoning_since is None):
+            return False
+        self._answer_pieces += 1
+        return self._answer_pieces > self._answer_limit
+
     def _is_degenerate(self, piece: str) -> bool:
         if self._repetition.observe(piece):
             logger.error("[LLM] SSE stream degeneration detected (%s); cancelling.", self._repetition.trip_reason)
@@ -159,6 +178,8 @@ class TurnStreamConsumer:
     def _start_afresh(self, thought: str) -> None:
         """The text so far was reasoning."""
         result = self.result
+        result.unmarked_reasoning = True
+        self._answer_pieces = 0
         if thought:
             self._reasoning(thought, result.first_text_at or time.time())
             self._end_reasoning()

@@ -172,7 +172,7 @@ def test_the_advice_names_what_limited_the_reply(bench, monkeypatch) -> None:
     bench.worker.output_token_limit_enabled = True
     real = bench.worker._generation_params_from_turn_context
     monkeypatch.setattr(bench.worker, "_generation_params_from_turn_context", lambda *a, **k: {**real(*a, **k), "max_tokens": 1536})
-    assert _advice(bench).startswith(new_chat) and bench.server.requests[-1].body["max_tokens"] == 1536
+    assert _advice(bench).startswith(new_chat) and bench.server.requests[-1].body["max_tokens"] == 1536 + 4096, "with room to think"
 
 
 def test_each_advice_is_whole() -> None:

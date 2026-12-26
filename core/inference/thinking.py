@@ -17,6 +17,7 @@ SWITCHES: dict[str, dict[str, Any]] = {
     "template": {"chat_template_kwargs": {"enable_thinking": False}},  # older vLLM and llama-server
 }
 STAYS = "stays"  # neither turns it off
+CHAT_ALLOWANCE_TOKENS = 4096  # a chat reply's room for thinking, on top of its limit (CD18)
 
 
 @dataclass(frozen=True)

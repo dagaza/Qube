@@ -70,7 +70,7 @@ from core.inference.request_builder import chat_request, normalize_roles, prompt
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
-from core.inference.thinking import STAYS, JobReply, ask
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, JobReply, ask
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
@@ -1471,10 +1471,11 @@ class LLMWorker(QThread):
         return min(known, default=None)
 
     def _after_overflow(
-        self, connection: InferenceConnection, messages: list[dict], max_tokens: int, sent: int, failure: Failure
+        self, connection: InferenceConnection, messages: list[dict], max_tokens: int, sent: int, failure: Failure, *, wanted: int
     ) -> tuple[list[dict], TokenEstimate] | None:
         """What to send once more when the server found the request too long, and how to count it; None when nothing can
-        give way (CD21, CD49). ``max_tokens`` is the reply Qube wants, ``sent`` what it asked for."""
+        give way (CD21, CD49). ``max_tokens`` is the answer Qube wants, ``wanted`` the same with room for
+        thinking, for which no message has to leave, and ``sent`` what it asked for."""
         count = _token_estimate(self)
         estimated = request_tokens(messages, count)
         if failure.prompt_tokens and failure.prompt_tokens > estimated:
@@ -1489,7 +1490,7 @@ class LLMWorker(QThread):
             ConnectionStore().learn(connection, self._external_model_name(), context_tokens=window)
         window = window or _window_of(_server_of(self))
         shorter = without_oldest(messages, window=window, max_tokens=max_tokens, count=count)
-        again = chat_request(connection, shorter, max_tokens=max_tokens, sampling={}, window=window, stream=True, count=count)
+        again = chat_request(connection, shorter, max_tokens=wanted, sampling={}, window=window, stream=True, count=count)
         if len(shorter) == len(messages) and again["max_tokens"] >= sent:
             return None
         logger.info(
@@ -1518,6 +1519,13 @@ class LLMWorker(QThread):
             return True
         self._learn_ratio(connection, messages, counted)
         return False
+
+    def _learn_that_it_thinks(self, connection: InferenceConnection, known: str, reply: TurnResult) -> None:
+        """The model's next replies get room for it (CD18). A server may only count the thinking, and not show it."""
+        counted = reply.usage.reasoning_tokens if reply.usage else None
+        seen = "unmarked" if reply.unmarked_reasoning else (known or ("marked" if reply.reasoned or counted else ""))
+        if seen != known:
+            ConnectionStore().learn(connection, self._external_model_name(), thinks=seen)
 
     def _learn_ratio(self, connection: InferenceConnection, messages: list[dict], counted: int) -> None:
         ratio = _token_estimate(self).ratio
@@ -3063,7 +3071,7 @@ class LLMWorker(QThread):
         """
         model, kind = self._external_model_name(), str(getattr(task, "value", task))
         key = (connection.id, connection.base_url, model)
-        ran_out = False
+        ran_out = thought = False
 
         def learn(switch: str) -> None:
             stays = switch == STAYS  # not saved: the server may learn it with its next version
@@ -3071,8 +3079,9 @@ class LLMWorker(QThread):
             ConnectionStore().learn(connection, model, thinking_off=None if stays else switch or None)
 
         def watched(fields: dict[str, Any], times: int) -> JobReply:
-            nonlocal ran_out
+            nonlocal ran_out, thought
             reply = send(fields, times)
+            thought = thought or reply.reasoned
             ran_out = ran_out or (not fields and times == 1 and reply.only_thinking and reply.finish == "length")
             return reply
 
@@ -3083,6 +3092,8 @@ class LLMWorker(QThread):
         reply = ask(watched, known, learn, may_think=may_think or kind not in without, cancelled=cancelled)
         if ran_out and not may_think and not cancelled() and kind not in without:
             ConnectionStore().learn(connection, model, jobs_without_thinking=sorted([*without, kind]))
+        if thought and not facts.get("thinks"):
+            ConnectionStore().learn(connection, model, thinks="marked")  # its chat replies get room for it
         return reply
 
     def _stream_helper_over_http(
@@ -6267,7 +6278,10 @@ class LLMWorker(QThread):
 
         consumer = _new_consumer()
         reply = consumer.result
-        wanted = max_tokens = int(gen_params["max_tokens"])
+        answer_limit = max_tokens = int(gen_params["max_tokens"])
+        thinks = str(ConnectionStore().capabilities(connection, self._external_model_name()).get("thinks") or "")
+        wished = answer_limit + (CHAT_ALLOWANCE_TOKENS if thinks else 0)
+        wanted = max(answer_limit, min(wished, self._most_the_context_limit_allows()))
         complete, count, cut = messages, _token_estimate(self), False
         self._reset_tts_dedupe_state()
         try:
@@ -6285,11 +6299,15 @@ class LLMWorker(QThread):
                 reader = self._active_stream = inference_client.stream_chat(
                     connection, payload, timeouts=self._turn_timeouts(connection)
                 )
-                consumer.run(reader.events(lambda: self._cancel_requested), connection, bound=self._reply_bound(wanted, max_tokens))
+                consumer.run(
+                    reader.events(lambda: self._cancel_requested), connection,
+                    bound=self._reply_bound(answer_limit, max_tokens, wished=wished),
+                    answer_limit=answer_limit if thinks else None, unmarked=thinks == "unmarked",
+                )
                 overflow = reply.failure is not None and reply.failure.kind == "ContextOverflow"
                 if not overflow or reply.text or reply.reasoned or self._cancel_requested:
                     break
-                again = self._after_overflow(connection, messages, wanted, max_tokens, reply.failure) if "ContextOverflow" not in reply.retries else None
+                again = self._after_overflow(connection, messages, answer_limit, max_tokens, reply.failure, wanted=wanted) if "ContextOverflow" not in reply.retries else None
                 if again is None:
                     if sum(m["role"] != "system" for m in messages) == 1:
                         reply.failure = dataclasses.replace(reply.failure, message=too_long_alone(connection))
@@ -6300,6 +6318,7 @@ class LLMWorker(QThread):
                 reply = consumer.result
                 reply.started_at, reply.retries = earlier.started_at, [*earlier.retries, "ContextOverflow"]
             cut = self._learn_from_count(connection, messages, reply)
+            self._learn_that_it_thinks(connection, thinks, reply)
             if reply.guard:
                 self._mark_stream_degeneration_cancelled()
                 self._mark_skip_enrichment(reply.guard)
@@ -6318,7 +6337,7 @@ class LLMWorker(QThread):
             trunc_reason = probable_max_tokens_truncation(
                 final_text,
                 stream_finish_reason=reply.finish or "",
-                max_tokens=max_tokens,
+                max_tokens=min(max_tokens, answer_limit),
                 limit_enabled=bool(
                     getattr(self, "output_token_limit_enabled", True)
                 ),
@@ -6418,13 +6437,18 @@ class LLMWorker(QThread):
             user_limit=int(getattr(self, "output_token_limit", 4096)),
         )
 
-    def _reply_bound(self, wanted: int, sent: int) -> str:
+    def _most_the_context_limit_allows(self) -> int:
+        """The longest reply under the Context limit setting, whatever Max reply tokens says."""
+        return resolve_output_token_budget(context_window=max(512, int(getattr(self, "context_window", 4096))), limit_enabled=False, user_limit=0)
+
+    def _reply_bound(self, limit: int, sent: int, *, wished: int) -> str:
         """What limits an external reply's length (CD46): the user's ``setting``, Qube's lower limit in a ``chat`` where
-        long replies tend to go wrong, or the ``window``. ``wanted`` is Qube's limit before the server's window counted."""
+        long replies tend to go wrong, or the ``window``. ``limit`` is Qube's limit for the answer, ``wished`` the same
+        with room for thinking, before any window counted."""
         usual = self._max_tokens_completion(native=False)
-        if sent < wanted:
+        if sent < wished:
             return "window"
-        if wanted < usual:
+        if limit < usual:
             return "chat"
         return "setting" if self.output_token_limit_enabled and usual >= int(self.output_token_limit) else "window"
 
