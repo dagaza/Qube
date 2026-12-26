@@ -1,6 +1,7 @@
 """Errors that say what happened (external inference plan, C5a; §5.8, CD34)."""
 from __future__ import annotations
 
+import logging
 import types
 
 import httpx
@@ -176,10 +177,10 @@ def test_a_loop_that_qube_ended_is_no_failure(bench) -> None:
 )
 def test_a_helper_job(bench, reply, answer, logged) -> None:
     bench.server.reply = reply
-    with worker_log() as log:
+    with worker_log() as everything, worker_log(logging.WARNING) as problems:
         assert bench.worker.generate(task=PrimaryEngineTask.memory_extraction, system="s", user="u") == answer
-    assert (logged in "".join(log)) if logged else not log
-    assert "http" not in "".join(log)
+    assert (logged in "".join(problems)) if logged else not problems
+    assert "http" not in "".join(everything)
 
 
 def test_a_failed_report_is_logged_without_an_address(bench) -> None:

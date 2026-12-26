@@ -332,11 +332,14 @@ def test_deleting_a_connection_deletes_its_key(keychain, connections) -> None:
 def test_a_backup_holds_no_key(no_keychain, connections, tmp_path) -> None:
     store(connections.add("https://a.example.com").id, KEY)
     DatabaseManager(str(user_data_root() / "qube_data.db"))
-    backup = tmp_path / "backup.zip"
-    export_state_backup(backup)
-    with zipfile.ZipFile(backup) as archive:
-        assert "settings.json" in " ".join(archive.namelist()) and not any("secrets" in n for n in archive.namelist())
-        assert not any(KEY.encode() in archive.read(n) for n in archive.namelist())
+    held = set()
+    # On Windows the settings aren't in the data root: the folder they are in is backed up, too.
+    for i, root in enumerate({user_data_root(), get_settings_store().user_path.parent}):
+        assert export_state_backup(tmp_path / f"{i}.zip", user_data_root=root).ok
+        with zipfile.ZipFile(tmp_path / f"{i}.zip") as archive:
+            held.update(archive.namelist())
+            assert not any(KEY.encode() in archive.read(n) for n in archive.namelist())
+    assert {"settings.json", "qube_data.db"} <= held and not any("secrets" in n for n in held)
     assert not is_safe_archive_path("secrets/inference.json"), "nor is one restored from somebody's archive"
 
 

@@ -143,15 +143,15 @@ class ExternalBench:
 
 
 @contextmanager
-def worker_log():
-    """The worker's log messages, whatever other tests did to the loggers."""
+def worker_log(level: int = logging.DEBUG):
+    """The worker's log messages from ``level`` up, whatever other tests did to the loggers."""
     messages: list[str] = []
 
     class _Collect(logging.Handler):
         def emit(self, record: logging.LogRecord) -> None:
             messages.append(record.getMessage())
 
-    handler = _Collect(level=logging.DEBUG)
+    handler = _Collect(level=level)
     llm_worker.logger.addHandler(handler)
     try:
         yield messages
