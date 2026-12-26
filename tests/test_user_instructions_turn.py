@@ -322,7 +322,7 @@ def test_the_external_engine_gets_the_same_block(bench_for, tmp_path: Path) -> N
     with patch("core.inference.connections.is_port_open", return_value=False):  # not this computer's own servers
         bench.worker.set_engine_mode("external")
     try:
-        client = SimpleNamespace(stream_chat=stream_chat)  # and nothing else: no test asks a real server
+        client = SimpleNamespace(stream_chat=stream_chat, sign_in=lambda _connection: None)  # and nothing else: no test asks a real server
         with patch.object(store_module, "_store", store), patch.object(llm_worker, "inference_client", client):
             bench.worker.generate_response(QUESTION, session)
     finally:

@@ -202,7 +202,8 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _authorised(self) -> bool:
         key = self.fake.api_key
-        if key is None or self.headers.get("Authorization") == f"Bearer {key}":
+        name = self.fake.key_header
+        if key is None or self.headers.get(name) == (f"Bearer {key}" if name == "Authorization" else key):
             return True
         self._run(error(401, "Incorrect API key provided.", code="invalid_api_key"), {})
         return False
@@ -272,7 +273,8 @@ class FakeInferenceServer:
         self.replies: deque[Reply] = deque()
         self.pages: dict[str, Any] = {"/v1/models": model_list("test-model")}  # path -> JSON, or a reply
         self.show: dict[Any, Any] = {}  # model -> what Ollama's /api/show says about it
-        self.api_key: str | None = None
+        self.api_key: str | None = None  # refuse a request without it
+        self.key_header = "Authorization"  # there as a bearer token, in any other header alone
         self.model_required = False
         self.strict_alternation = False
         self.context_tokens: int | None = None  # refuse a prompt (4 characters a token) plus max_tokens above it

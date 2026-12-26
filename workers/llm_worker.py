@@ -528,6 +528,7 @@ class _Server:
     connection: InferenceConnection
     window: tuple[InferenceConnection, int] | None  # with the connection it is true for
     model: tuple[InferenceConnection, str] | None  # likewise, the model it has loaded
+    no_key: RequestFailed | None = None  # the key wasn't there: a turn or job asks the user's keychain once
 
 
 _held_server: ContextVar[_Server | None] = ContextVar("held_server", default=None)
@@ -538,6 +539,30 @@ def _server_of(worker: Any) -> _Server:
     return _held_server.get() or _Server(
         getattr(worker, "connection", None), getattr(worker, "_server_window", None), getattr(worker, "_server_model", None)
     )
+
+
+def _unless(cancelled: Callable[[], bool], action: Callable[[], Any]) -> Any:
+    """What ``action`` gives or raises, or None once ``cancelled``. It runs on a thread of its own, so that Stop is
+    noticed whatever it waits for."""
+    ended: queue.SimpleQueue[tuple[Any, Exception | None]] = queue.SimpleQueue()
+
+    def work() -> None:
+        try:
+            ended.put((action(), None))
+        except Exception as e:  # noqa: BLE001 - raised again below
+            ended.put((None, e))
+
+    threading.Thread(target=copy_context().run, args=(work,), name="external-wait", daemon=True).start()
+    while True:
+        try:
+            value, error = ended.get(timeout=0.1)
+            break
+        except queue.Empty:
+            if cancelled():
+                return None
+    if error is not None:
+        raise error
+    return value
 
 
 @contextmanager
@@ -757,8 +782,15 @@ class LLMWorker(QThread):
         engine.set_sampling_overrides(**self._sampling_payload())
 
     def _connection_for_request(self) -> InferenceConnection:
-        """The external server to ask, with a model when it needs one. May raise ``ModelNotChosen``."""
+        """The external server to ask, with its key ready, and with a model when it needs one. Raises ``RequestFailed``."""
         server = _server_of(self)
+        if server.no_key is not None:
+            raise server.no_key
+        try:
+            inference_client.sign_in(server.connection)
+        except RequestFailed as e:
+            server.no_key = e
+            raise
         ready = with_model(server.connection, ConnectionStore())
         if self.connection is server.connection:  # the user may have picked another meanwhile
             self.connection = ready
@@ -1368,12 +1400,15 @@ class LLMWorker(QThread):
         """
         if not self._uses_external_http():
             return
+        cancelled = cancelled or (lambda: self._cancel_requested)
         try:
-            connection = self._connection_for_request()
+            connection = _unless(cancelled, self._connection_for_request)  # the keychain may be waiting for the user
         except RequestFailed:
             return  # the request itself will say so
+        if connection is None:
+            return
         loaded = what_is_loaded(connection)
-        if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled or (lambda: self._cancel_requested)):
+        if loaded.window == NOT_LOADED and self._wait_for_load(connection, cancelled):
             loaded = what_is_loaded(connection)
         window = loaded.window
         server = _server_of(self)
@@ -1390,25 +1425,20 @@ class LLMWorker(QThread):
 
     def _wait_for_load(self, connection: InferenceConnection, cancelled: Callable[[], bool]) -> bool:
         """Whether the server has loaded the model. The request has a thread of its own, so that Stop is noticed."""
-        done = threading.Event()
-        loaded: list[bool] = []
 
-        def load() -> None:
-            try:
-                load_model(connection, timeouts=self._turn_timeouts(connection))
-                loaded.append(True)
-            except RequestFailed as e:
-                logger.warning("[LLM] %s didn't load the model first: %s", connection.label, e.failure.kind)
-            finally:
-                done.set()
+        def load() -> bool:
+            load_model(connection, timeouts=self._turn_timeouts(connection))
+            return True
 
         started = time.monotonic()
-        threading.Thread(target=load, name="external-load", daemon=True).start()
-        while not done.wait(0.1):
-            if cancelled():
+        try:
+            if not _unless(cancelled, load):
                 return False
+        except RequestFailed as e:
+            logger.warning("[LLM] %s didn't load the model first: %s", connection.label, e.failure.kind)
+            return False
         logger.info("[LLM] %s: %.1f s to load the model", connection.label, time.monotonic() - started)
-        return bool(loaded)
+        return True
 
     def _active_context_window(self) -> int | None:
         """n_ctx for this turn: the loaded native window, else the configured limit."""

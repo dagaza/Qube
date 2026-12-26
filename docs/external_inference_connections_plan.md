@@ -624,6 +624,7 @@ Not carried over from native: prompt-contract validation and template-level retr
 | `Incomplete` | The stream ended with neither a `finish_reason` nor `[DONE]` (CV32) | "The reply may be incomplete." | No |
 | `Redirected` | 3xx (CV57) | "{label} points Qube to another address ({host}) instead of answering ({status})." | No |
 | `NotEncrypted` | An `http://` address on the internet (CD8, CD44); nothing is sent | "{label}: This address isn't encrypted (http://), and the server is on the internet. Use an address that starts with https://." | No |
+| `NoKey` | The connection signs in and there is no key, or it can't be read; nothing is sent | "{label} needs a key, but none is stored." With a variable: "…but {name} isn't set, and none is stored." With a locked keychain: "{label}: The key couldn't be read: the system's keychain is locked or doesn't answer. Unlock it, then ask again." | No |
 | `Unreadable` | A reply that isn't JSON, or has no answer in it | "{label} sent a reply that can't be read." | No |
 | `StreamError` | §5.6 | "{label} stopped the reply: {message}" | No |
 | `PolicyBlocked` | §5.16 | "Your organisation doesn't allow {host}." | No |
@@ -1697,6 +1698,15 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** a header's name typed by the user must not replace `Host` or `Content-Length`; a key with a line break is refused. A missing key is said before anything is sent.
 - **Tests:** each kind; the fake server records what it got; the header is on every kind of request, discovery too; `Authorization` never goes to another host.
 - **Acceptance:** a turn, a memory job, deep research and the model list work on a fake server that asks for a key; `settings.json` holds none.
+- **As built (2026-12-26):** `AuthSpec(type, header, env_var)` in `connections.py`; `client.py` adds the header to every request, in one place.
+  - **The key goes to the connection's own server only:** the scheme, host and port of each request are compared, and redirects aren't followed. An `http://` address on the internet is refused before the key is even fetched.
+  - **A missing key** is its own kind of failure, `NoKey`. Nothing is sent, not even a connection is opened. C12b adds to the message where a key is entered.
+  - **A locked keychain** (new in this stage; the brief didn't have it): the key is first needed on the turn's thread, so Stop would have waited with it for up to 30 s. That wait now has its own thread, as the wait for Ollama's load had; both use `_unless`. A turn, a helper job or a research run asks the user once: after a dismissed prompt it fails without asking again.
+  - **A header's name** may not be one that the request itself needs (`Host`, `Content-Length` and others). A variable's name must look like one, so that a key pasted there by mistake isn't saved.
+  - **A server that repeats the key** in an error: it is taken out before the text is shown or logged.
+  - A sign-in this version doesn't know, such as a later `token_command`, stays in the settings; until then nothing is signed.
+  - A connection that stops signing in keeps its stored key. C12b decides when to forget it.
+  - Tests: `tests/test_inference_sign_in.py`; 24 breakages were each caught. Suite: 25,805 JUnit tests, the 2 known failures, and one test whose stand-in for the client lacked the new `sign_in`; it passes with it. 0 of 128 goldens changed. For LM Studio and Ollama the raw requests and all signals of C7c's 56 streams are identical. Not tried yet: a real server with a key (the LAN machine).
 
 **C9 — Secrets** (was C10).
 
@@ -2548,7 +2558,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C13a is built: Qube knows where a server is, and refuses `http://` to the internet.
 - C8a is built: the user's own connections are kept in the settings and used, without a sign-in or a window yet.
 - C9 is built: keys go into the system's keychain, else into a file of their own. Windows, macOS and packaged builds are still to be checked.
-- **Next:** C8b. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C8b is built: Qube signs in with a key, as a bearer token or in a header with a name of its own.
+- **Next:** C14. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2599,7 +2610,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C13a | Built | `c28bd56` | Where a server is, and no `http://` to the internet (CD8, CD12, CD44) |
 | 2026-12-26 | CV69 | Fixed | `4c86d73` | Stop just before a turn starts, both engines |
 | 2026-12-26 | C8a | Built | `259f731` | The user's own connections in the settings (CD7, CD23, CD50) |
-| 2026-12-26 | C9 | Built | — | Keys in the system's keychain, else in a file (CD4, CD6, CD16) |
+| 2026-12-26 | C9 | Built | `5e23af3` | Keys in the system's keychain, else in a file (CD4, CD6, CD16) |
+| 2026-12-26 | C8b | Built | — | Signing in: bearer or a named header (CV4) |
 
 ---
 

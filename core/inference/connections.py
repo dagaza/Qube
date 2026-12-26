@@ -8,9 +8,10 @@ fields this version can't read are left as they are. Keys never go in there.
 from __future__ import annotations
 
 import math
+import re
 import threading
 import uuid
-from dataclasses import dataclass, fields, replace
+from dataclasses import asdict, dataclass, fields, replace
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -26,6 +27,15 @@ SAMPLING_MODES = ("auto", "model_defaults", "qube_settings")  # CD20
 
 
 @dataclass(frozen=True)
+class AuthSpec:
+    """How Qube signs in. The key itself is never in here: see ``core.inference.secrets``."""
+
+    type: str = "none"  # none; bearer: "Authorization: Bearer <key>"; header: the key alone, in the header named here
+    header: str = ""
+    env_var: str = ""  # an environment variable that holds the key; it comes before a stored one
+
+
+@dataclass(frozen=True)
 class InferenceConnection:
     id: str
     label: str
@@ -37,6 +47,7 @@ class InferenceConnection:
     connect_timeout_s: float | None = None  # these three: None for Qube's own limits
     stall_timeout_s: float | None = None
     wall_timeout_s: float | None = None
+    auth: AuthSpec = AuthSpec()
 
     @property
     def chat_url(self) -> str:
@@ -97,16 +108,38 @@ def clean_address(text: str) -> str:
     return f"{parts.scheme}://{f'[{host}]' if ':' in host else host}{f':{port}' if port else ''}{path}"
 
 
+_HEADER = re.compile(r"[A-Za-z0-9!#$%&'*+.^_`|~-]+")
+_NOT_FOR_KEYS = {"host", "content-length", "content-type", "transfer-encoding", "connection", "keep-alive", "te", "trailer", "upgrade", "expect",
+                 "accept", "accept-encoding", "user-agent"}  # the request itself needs them
+_VARIABLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
 # What the settings hold for a connection of the user's own, with the value that needn't be written.
 _DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""} | {
     f.name: f.default for f in fields(InferenceConnection) if f.name not in ("id", "label", "server_type", "base_url")
 }
 
 
+def _checked_auth(value: Any) -> AuthSpec:
+    if isinstance(value, dict):
+        value = AuthSpec(**{f.name: value.get(f.name) or f.default for f in fields(AuthSpec)})
+    if not isinstance(value, AuthSpec) or value.type not in ("none", "bearer", "header") or not isinstance(value.header, str) or not isinstance(value.env_var, str):
+        raise ValueError("auth: none, bearer or header is needed")
+    if value.type == "none":
+        return AuthSpec()
+    header, env_var = value.header.strip() if value.type == "header" else "", value.env_var.strip()
+    if value.type == "header" and (not _HEADER.fullmatch(header) or header.lower() in _NOT_FOR_KEYS):
+        raise ValueError("This can't be the name of the header for a key. It looks like X-API-Key.")
+    if env_var and not _VARIABLE.fullmatch(env_var):  # nor the key itself, which would end up in the settings
+        raise ValueError("This isn't the name of an environment variable. It looks like MY_SERVER_KEY.")
+    return AuthSpec(value.type, header, env_var)
+
+
 def _checked(name: str, value: Any) -> Any:
     """The value as it is kept. Raises ``ValueError`` for one that can't be used."""
     if value is None:
         return _DEFAULTS[name]
+    if name == "auth":
+        return _checked_auth(value)
     if name == "context_tokens" or name.endswith("_timeout_s"):
         whole = name == "context_tokens"
         if type(value) not in ((int,) if whole else (int, float)) or not math.isfinite(value) or value <= 0:
@@ -257,6 +290,8 @@ class ConnectionStore:
             raise TypeError(f"no such field: {', '.join(sorted(unknown))}")
         entry = entry | {name: _checked(name, value) for name, value in values.items()}
         entry = {k: v for k, v in entry.items() if k == "base_url" or k not in _DEFAULTS or v != _DEFAULTS[k]}
+        if isinstance(entry.get("auth"), AuthSpec):
+            entry["auth"] = {k: v for k, v in asdict(entry["auth"]).items() if v}
         with _writing:
             app_settings.set_inference_connections({**app_settings.get_inference_connections(), connection_id: entry})
         return self.get(connection_id)

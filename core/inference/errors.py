@@ -15,6 +15,7 @@ import httpx
 
 from core.inference.connections import InferenceConnection
 from core.inference.locality import Problem
+from core.inference.secrets import redact
 from core.inference.sse import StreamError, error_of
 
 _LONGEST_DETAIL = 300
@@ -80,6 +81,14 @@ def from_problem(problem: Problem, connection: InferenceConnection) -> Failure:
     """Nothing was sent: the address itself is the reason."""
     kind = "NotEncrypted" if problem.kind == "not_encrypted" else "Unreachable"
     return Failure(kind, f"{connection.label}: {problem.message}", detail=problem.kind)
+
+
+def no_key(connection: InferenceConnection, problem: str = "") -> Failure:
+    """The connection signs in with a key, and there is none, or it can't be read. Nothing was sent."""
+    if problem:
+        return Failure("NoKey", f"{connection.label}: {problem}")
+    missing = f"{connection.auth.env_var} isn't set, and none is stored" if connection.auth.env_var else "none is stored"
+    return Failure("NoKey", f"{connection.label} needs a key, but {missing}.")
 
 
 def unreadable(connection: InferenceConnection) -> Failure:
@@ -170,8 +179,8 @@ def _body_error(response: httpx.Response) -> StreamError:
 
 
 def _tidy(message: str) -> str:
-    """One line, not too long, with no web address in it."""
-    line = re.sub(r"https?://\S+", "…", " ".join(message.split()))
+    """One line, not too long, with no web address and no key in it."""
+    line = re.sub(r"https?://\S+", "…", " ".join(redact(message).split()))
     return line if len(line) <= _LONGEST_DETAIL else line[:_LONGEST_DETAIL].rstrip() + "…"
 
 

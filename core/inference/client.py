@@ -10,11 +10,13 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
+from core.inference import secrets
 from core.inference.connections import InferenceConnection
-from core.inference.errors import Failure, RequestFailed, from_exception, from_problem, from_response, retry_after, unreadable
+from core.inference.errors import Failure, RequestFailed, from_exception, from_problem, from_response, no_key, retry_after, unreadable
 from core.inference.locality import check_url, forget, host_of
 from core.inference.stream_reader import Pause, StreamReader
 from core.inference.transport import Transport, keeps_open
@@ -40,6 +42,10 @@ class InferenceClient:
     def __init__(self) -> None:
         self._transport = Transport()
         self._no_counts: set[InferenceConnection] = set()  # they refuse to count tokens in a stream
+
+    def sign_in(self, connection: InferenceConnection) -> None:
+        """Have the connection's key ready, if it needs one. A locked keychain asks the user first, and this waits."""
+        _signature(connection, connection.base_url)
 
     def stream_chat(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts) -> StreamReader:
         """Send a chat request now, and read its reply on a thread of its own."""
@@ -110,7 +116,10 @@ class InferenceClient:
             raise RequestFailed(from_problem(problem, connection), again=problem.kind == "not_found")
         connect_s, silence_s = timeouts
         opened = False
-        sent = {} if body is None else {"content": encode(body), "headers": {"Content-Type": "application/json"}}
+        headers = _signature(connection, url)
+        sent: dict[str, Any] = {"headers": headers}
+        if body is not None:
+            sent = {"content": encode(body), "headers": {"Content-Type": "application/json", **headers}}
         try:
             with (
                 self._transport.client(connection) as http,
@@ -132,6 +141,20 @@ class InferenceClient:
             forget(host_of(url))
             failure = from_exception(e, connection, opened=opened, silence_s=silence_s)
             raise RequestFailed(failure, again=_may_pass(e, connection)) from e
+
+
+def _signature(connection: InferenceConnection, url: str) -> dict[str, str]:
+    """The header that signs a request in. The key is for the connection's own server and no other."""
+    auth = connection.auth
+    if auth.type == "none" or urlsplit(url)[:2] != urlsplit(connection.base_url)[:2]:
+        return {}
+    try:
+        key = secrets.resolve(connection.id, env_var=auth.env_var)
+    except secrets.KeyProblem as e:
+        raise RequestFailed(no_key(connection, str(e))) from None
+    if not key:
+        raise RequestFailed(no_key(connection))
+    return {"Authorization": f"Bearer {key}"} if auth.type == "bearer" else {auth.header: key}
 
 
 class _CountsRefused(Exception):
