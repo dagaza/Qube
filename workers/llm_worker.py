@@ -664,6 +664,7 @@ class LLMWorker(QThread):
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
         super().__init__()
 
+        self._cancel_requested = False
         self.prompt = ""
         self.session_id = None
         self.connection: InferenceConnection = ConnectionStore().active()  # used by the external engine
@@ -2672,6 +2673,7 @@ class LLMWorker(QThread):
             )
             return
 
+        self._cancel_requested = False  # here, not in run(): Stop can come before the thread gets to run
         self._input_source = source
         prompt = (text or "").strip()
         logger.info(
@@ -2967,7 +2969,6 @@ class LLMWorker(QThread):
     # ============================================================
     @_with_one_server
     def run(self):
-        self._cancel_requested = False
         self._active_stream = None
         self._successfully_finished = False
         self.tps_metric.emit(0.0)
