@@ -685,7 +685,7 @@ class LLMWorker(QThread):
     # forward a rich payload to EnrichmentWorker.enqueue(payload=...).
     enrichment_context_ready = pyqtSignal(dict)
     stream_replaced = pyqtSignal(str, str)  # session_id, full replacement text
-    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial", ...}
+    turn_notice = pyqtSignal(str, dict)  # session_id, {"kind": "max_tokens"|"format_retry"|"skill_dropped"|"document_partial"|"message_shortened", ...}
     # Think: reasoning pieces, apart from the answer (token_streamed carries the answer).
     reasoning_streamed = pyqtSignal(str, str)  # session_id, reasoning piece
     # Think: the reasoning ended: {"seconds", "tokens", "cut_short"}.
@@ -702,6 +702,7 @@ class LLMWorker(QThread):
 
     # Per-message cap before sending to the API (single huge assistant/user blobs).
     CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS = 14000
+    _SHORTENED = "\n\n[…message truncated for context window]"
 
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
         super().__init__()
@@ -2110,7 +2111,6 @@ class LLMWorker(QThread):
             return []
 
         max_single = self.CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS
-        suffix = "\n\n[…message truncated for context window]"
 
         capped: list[dict] = []
         for m in history:
@@ -2123,7 +2123,7 @@ class LLMWorker(QThread):
                 # reasoning; the model gets the answer only (Qwen3.5 card).
                 content = strip_saved_reasoning(content)
             if len(content) > max_single:
-                content = content[: max_single - len(suffix)] + suffix
+                content = content[: max_single - len(LLMWorker._SHORTENED)] + LLMWorker._SHORTENED
             capped.append({"role": role, "content": content})
 
         n_before = len(capped)
@@ -2156,6 +2156,18 @@ class LLMWorker(QThread):
             )
 
         return windowed
+
+    def _tell_if_shortened(self, history: list[dict]) -> None:
+        """Say so when the question is too long to go in whole (CD45). Older long messages had their line in their own turn."""
+        length = len(history[-1].get("content") or "") if history and history[-1].get("role") == "user" else 0
+        if length <= self.CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS:
+            return
+        used = self.CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS - len(self._SHORTENED)
+        self.turn_notice.emit(self.session_id or "", {
+            "kind": "message_shortened", "message_id": str(self._turn_last_user_msg_id or ""),
+            "message": f"Only the first {used:,} of this message's {length:,} characters were used. "
+                       "Attach the text as a document to work on all of it.",
+        })
 
     def _note_token_fit_salvage(self, window: HistoryWindow, n_fitted: int) -> None:
         """D26: add the messages S17's token fit dropped to this turn's salvage ids.
@@ -3193,6 +3205,7 @@ class LLMWorker(QThread):
         history = self.db.get_session_history(self.session_id) if self.session_id else []
         # U26c: read before the history is shortened, so a long chat never counts as a new one.
         first_message = len(history) == 1 and not getattr(self, "_turn_attachments", None)
+        self._tell_if_shortened(history)
         history = self._bound_session_history(history)
         clean_prompt = self.prompt.lower().strip()
 

@@ -867,6 +867,10 @@ class Qube:
             message = str((payload or {}).get("message") or "")
             self._failed_turn = (sid, message)
             self.window.conversations_view.show_turn_error(sid, message)
+        elif kind == "message_shortened":
+            self.window.conversations_view.show_message_note(
+                sid, str(payload.get("message_id") or ""), str(payload.get("message") or "")
+            )
         elif kind == "document_partial":
             self.window.emit_notification(
                 document_partial_event(

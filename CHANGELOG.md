@@ -5,6 +5,7 @@
 - **External Server:** When a model thinks before it answers, its thinking now appears in a folded block above the reply, as with the Internal Engine.
 
 ### Changed
+- **Conversations:** When a message is too long to be used in full, a line under it says how much of it was used.
 - **External Server:** Qube now fits what it sends to the context window LM Studio or Ollama reports, when that is smaller than your **Context limit**. Ollama used to cut long prompts without saying so, and Qube's instructions or the start of a document could be lost.
 - **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
 
