@@ -16,6 +16,7 @@ from core.settings_store import SettingsStore, bundled_settings_schema_path
 
 SAMPLES = {
     "qube.inference.connections": {"builtin:ollama": {"model": "qwen3:0.6b"}},
+    "qube.inference.consents": {"my-server": {"address": "0" * 64, "place": "private"}},
     "qube.knowledge.source_preferences": {"scientific_evidence": ["pubmed"]},
     "qube.knowledge.provider_credentials": {"openalex": {"api_key": "made-up"}},
     "qube.wakeword.thresholds": {"hey_qube": 0.4},

@@ -224,7 +224,7 @@ def _ollama_name(model: str) -> str:
 
 
 def _ask(connection: InferenceConnection, url: str, body: dict[str, Any] | None = None, *, timeouts: Timeouts = _TIMEOUTS) -> dict[str, Any]:
-    data = inference_client.get_json(connection, url, body, timeouts=timeouts)
+    data = inference_client.get_json(connection, url, body, timeouts=timeouts, user_data=False)
     return data if isinstance(data, dict) else {}
 
 

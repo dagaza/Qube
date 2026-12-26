@@ -429,7 +429,7 @@ class InferenceConnection:
 - **Storage (CD7):**
   - `qube.inference.connections`: an object keyed by the connection's id, without secrets (C2a: for the built-ins, only what differs from them);
   - `qube.inference.activeConnectionId`: empty by default, which means `builtin:lmstudio` (CD36);
-  - `qube.inference.consents`: `{connection_id: sha256(base_url)}`.
+  - `qube.inference.consents`: `{connection_id: {"address": sha256(base_url), "place": "private" | "internet"}}` (C13b).
 
   Add the keys to `assets/config/settings.schema.json`, and change the `qube.engine.mode` description to say that `external` means an inference connection.
 - **Built-in connections:**
@@ -2044,6 +2044,15 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Also here:** CD52 (CV67). A Deep Research run begun on the built-in engine never asks an external server: it ends with its sources and a line that says why. Test: `test_external_server_switch.py`'s research run with a switch of the engine in place of the server.
 - **Acceptance:** the plan's second and third points.
 
+- **As built (2026-12-26):** `core/inference/consent.py` (`must_ask`, `agree`, `check`), `ui/components/inference_consent_dialog.py`, `qube.inference.consents`.
+  - **Asked before the message goes, not after a failed turn** (a departure from the brief's proposal). Typed messages, spoken ones and Deep Research already pass one check before anything starts, `Qube._before_chat_send`. The dialog opens there, and after "Use this connection" the message goes out. After Cancel a typed text stays in the composer; a spoken one is dropped. No turn fails, and no message is sent twice.
+  - **The client checks as well,** before each request that isn't marked `user_data=False`; only the questions about a server's models are. The worker checks first of all, so neither the keychain nor the server is asked before consent, and Ollama loads no model for it. A turn that gets that far all the same says that nothing was sent.
+  - **What is kept:** `{connection_id: {"address": sha256(base_url), "place": "private" | "internet"}}`, not the address alone: a server that moves from the private network to the internet asks again. A yes to the internet holds everywhere. A place that can't be found out counts as the internet, but someone who agreed and is offline isn't asked again. Removing a connection forgets its yes.
+  - Where the server is, is looked up on a thread of its own while the dialog is open; "Use this connection" works only after that. Enter means Cancel. An address without encryption on the private network says so in the dialog (part of C12b's list).
+  - An address that is refused anyway (`http://` to the internet) isn't asked about: the chat says why.
+  - **CD52:** `one_engine` in `workers/llm_worker.py`, used by the research run. Its report lists the sources and says: "No findings: you switched to an external server while this was running, and a search that began on this computer isn't sent there."
+- **Checked:** `tests/test_inference_consent.py`, 30 tests, and one in `tests/test_external_server_switch.py`; 32 breakages, all caught (two only after tests were added). Suite: 26,109 JUnit tests, the 2 known failures. Requests to servers on this computer, the signals of 56 streams and the built-in engine's prompts are unchanged.
+
 **Brief (2026-12-26): C13c — What Qube says about it.** Size S.
 - **Touches:** `core/knowledge/discovery/privacy_policy.py:162` (the "AI model" line in "What leaves your device"); the FAQ and the pages under "Phase 1 docs"; `README.md:52, 169, 255`; `docs/privacy-policy.md:39`; `docs/architecture/stack.md`; the CHANGELOG.
 - **Depends on / unblocks:** C12c / the gate.
@@ -2670,7 +2679,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C10e and C10d are built, before C10c.
 - C11a is built, before C10c. Its live runs are done: Ollama with qwen3 0.6B, vLLM with Qwen3.5 4B. The branch was pushed up to it (`49ad02f`), no PR.
 - C11b is built and measured. C11c, added by CD57, is built.
-- **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C13b. CD52 is agreed and is built with C13b.
+- C13b is built: Qube asks before anything goes to a server that isn't on this computer. CD52 is built with it.
+- **Next:** C10c, with the owner's LiteLLM gateway (Q16; version 1.114.1, port 4000). Without it: C12a.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
@@ -2731,7 +2741,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | C10d | Built | `9fe56bc` | Tokens counted by kind of character, a chat that is too long sent once more without its oldest messages, a note when a prompt seems to be cut (CD21, CD49, CD55); tried on vLLM 0.36.0 |
 | 2026-12-26 | C11a | Built | `49ad02f` | Helper jobs that brought only thinking are sent again without it, and what works is remembered (CV19, CV60, CD18, CD48); tried on Ollama and vLLM |
 | 2026-12-26 | C11b | Built | `e82d8f4` | 4,096 tokens more for models that think, on top of the answer's own limit (CV20, CD18); measured with 200 replies on two servers: 92 instead of 66 of 100 answered by Qwen3.5 4B, no answer inside the thinking (CV53) |
-| 2026-12-26 | C11c | Built | — | A chat reply that is all thinking is asked for once more without it, with a line that says so (CD57); tried on vLLM |
+| 2026-12-26 | C11c | Built | `b84f070` | A chat reply that is all thinking is asked for once more without it, with a line that says so (CD57); tried on vLLM |
+| 2026-12-26 | C13b | Built | — | Qube asks before anything of the user's goes to a server that isn't on this computer (CD13), and a research run begun on the built-in engine never leaves it (CD52) |
 
 ---
 

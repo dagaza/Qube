@@ -396,9 +396,9 @@ class DeepResearchWorker(QThread):
             if not self._is_enabled_read():
                 continue
 
-            from workers.llm_worker import one_server
+            from workers.llm_worker import one_engine
 
-            with one_server(self._synthesis_llm):  # for the search terms, the window and the findings
+            with one_engine(self._synthesis_llm):  # for the search terms, the window and the findings
                 self._run_job(payload)
 
     def _run_job(self, payload: dict) -> None:

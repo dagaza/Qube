@@ -115,6 +115,7 @@ KEY_ENGINE_MODE = "qube.engine.mode"
 DEFAULT_ENGINE_MODE = "internal"
 KEY_INFERENCE_CONNECTIONS = "qube.inference.connections"
 KEY_INFERENCE_ACTIVE_CONNECTION_ID = "qube.inference.activeConnectionId"
+KEY_INFERENCE_CONSENTS = "qube.inference.consents"
 KEY_NATIVE_MODEL_PATH = "qube.native.modelPath"
 KEY_NATIVE_GPU_LAYERS = "qube.native.gpuLayers"
 KEY_NATIVE_CPU_THREADS = "qube.native.cpuThreads"
@@ -1187,6 +1188,16 @@ def set_inference_connections(connections: dict[str, Any]) -> None:
 def get_inference_active_connection_id() -> str:
     """The chosen inference connection's id; empty without a choice."""
     return str(_store().get(KEY_INFERENCE_ACTIVE_CONNECTION_ID, "") or "")
+
+
+def get_inference_consents() -> dict[str, Any]:
+    """Which servers the user agreed to send their chats to, by connection id. See core.inference.consent. A copy."""
+    raw = _store().get(KEY_INFERENCE_CONSENTS, {})
+    return copy.deepcopy(raw) if isinstance(raw, dict) else {}
+
+
+def set_inference_consents(consents: dict[str, Any]) -> None:
+    _store().set(KEY_INFERENCE_CONSENTS, dict(consents))
 
 
 def set_inference_active_connection_id(connection_id: str) -> None:

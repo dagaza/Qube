@@ -256,6 +256,7 @@ class PrestigeDialog(QDialog):
 
         c_layout.addWidget(t_lbl)
         c_layout.addWidget(m_lbl)
+        self.message_label = m_lbl
 
         self.field = None
         if is_input:
@@ -285,6 +286,7 @@ class PrestigeDialog(QDialog):
 
         cancel_btn.clicked.connect(self.reject)
         con_b.clicked.connect(self.accept)
+        self.confirm_button = con_b
 
         btns.addStretch()
         if show_cancel:

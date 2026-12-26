@@ -175,6 +175,36 @@ def test_a_research_run(two, monkeypatch) -> None:
     assert len(two.b.requests) > before
 
 
+class _BuiltIn:
+    """As much of the built-in engine as a research run needs."""
+
+    def __init__(self) -> None:
+        self.asked = 0
+
+    def enqueue_simple_completion(self, _messages, _temperature, _max_tokens, out, done, **_options) -> None:
+        self.asked += 1
+        out.append("Fine.")
+        done.set()
+
+    def consume_last_job_cancelled(self) -> bool:
+        return False
+
+
+@pytest.mark.parametrize("switched", [False, True])
+def test_a_research_run_that_began_on_the_built_in_engine(two, monkeypatch, switched) -> None:
+    """CD52, CV67: it never goes to a server that the user switches to meanwhile."""
+    engine = _BuiltIn()
+    monkeypatch.setattr(two.worker, "_native_engine", engine)
+    monkeypatch.setattr(two.worker, "engine_mode", "internal")
+    result, _seen = _research(two, monkeypatch, lambda: switched and monkeypatch.setattr(two.worker, "engine_mode", "external"))
+    assert two.asked == [] and engine.asked == (1 if switched else 2)
+    assert "Soil" in result["report_markdown"] and result["synthesis_applied"] is not switched
+    assert ("you switched to an external server while this was running" in result["report_markdown"]) is switched
+    monkeypatch.setattr(two.worker, "engine_mode", "external")
+    two.worker.generate(task=PrimaryEngineTask.memory_extraction, system="s", user="u")
+    assert two.asked == ["A"], "only that run is held back"
+
+
 def test_a_chat_beside_a_research_run(two, monkeypatch) -> None:
     """The run on A and a chat on B at the same time: each keeps its own server and its own window."""
     def chat_on_b() -> None:

@@ -535,6 +535,7 @@ class _Server:
 
 
 _held_server: ContextVar[_Server | None] = ContextVar("held_server", default=None)
+_began_here: ContextVar[bool] = ContextVar("began_here", default=False)
 
 
 def _server_of(worker: Any) -> _Server:
@@ -566,6 +567,18 @@ def _unless(cancelled: Callable[[], bool], action: Callable[[], Any]) -> Any:
     if error is not None:
         raise error
     return value
+
+
+@contextmanager
+def one_engine(worker: Any) -> Iterator[None]:
+    """``one_server``, and what begins on the built-in engine never goes to an external server, even when the user
+    switches meanwhile (CD52)."""
+    token = _began_here.set(getattr(worker, "engine_mode", DEFAULT_ENGINE_MODE) == "internal")
+    try:
+        with one_server(worker):
+            yield
+    finally:
+        _began_here.reset(token)
 
 
 @contextmanager
@@ -825,6 +838,9 @@ class LLMWorker(QThread):
         server = _server_of(self)
         if server.no_key is not None:
             raise server.no_key
+        if _began_here.get():
+            raise RequestFailed(Failure("EngineSwitched", "This began on the built-in engine, so it isn't sent to a server."))
+        inference_client.may_ask(server.connection)
         try:
             inference_client.sign_in(server.connection)
         except RequestFailed as e:
@@ -3060,6 +3076,8 @@ class LLMWorker(QThread):
                 status = hpw.STATUS_OK
             elif progress.get("cancelled"):
                 status = hpw.STATUS_CANCELLED
+            elif progress.get("engine_switched"):
+                status = hpw.STATUS_ENGINE_SWITCHED
             elif progress.get("failed"):
                 status = hpw.STATUS_FAILED
             else:
@@ -3229,6 +3247,7 @@ class LLMWorker(QThread):
             progress["failed"] = True
             text = ""
             status = exc.failure.kind if isinstance(exc, RequestFailed) else "Internal"
+            progress["engine_switched"] = status == "EngineSwitched"
             why = exc.failure.for_log(connection) if isinstance(exc, RequestFailed) else exc
             logger.warning("[LLM] external helper stream failed: %s", why)
         finally:  # whatever happens, or the job waits for its longest limit

@@ -253,6 +253,9 @@ class ConnectionStore:
             app_settings.set_inference_connections(connections)
             if app_settings.get_inference_active_connection_id() == connection_id:
                 app_settings.set_inference_active_connection_id("")
+        consents = app_settings.get_inference_consents()
+        if consents.pop(connection_id, None) is not None:
+            app_settings.set_inference_consents(consents)
         secrets.forget(connection_id)
 
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:

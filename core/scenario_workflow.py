@@ -46,7 +46,7 @@ def wait_for_external_api(
     deadline = time.monotonic() + max(0.0, float(timeout_seconds))
     while time.monotonic() < deadline:
         try:
-            inference_client.get_json(server, models_url, timeouts=(5, 5))
+            inference_client.get_json(server, models_url, timeouts=(5, 5), user_data=False)
             logger.info("[ScenarioWorkflow] external API ready at %s", models_url)
             return True
         except RequestFailed as exc:

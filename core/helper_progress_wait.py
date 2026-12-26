@@ -50,6 +50,7 @@ STATUS_NO_FIRST_TOKEN = "no_first_token"  # queued, reading or checking for too 
 STATUS_EMPTY = "empty"  # the job finished with no text
 STATUS_CANCELLED = "cancelled"  # the engine cancelled the job (another request)
 STATUS_FAILED = "failed"  # the call raised
+STATUS_ENGINE_SWITCHED = "engine_switched"  # begun on the built-in engine, and the user switched to a server (CD52)
 STATUS_STOPPED = "stopped"  # the user stopped the work
 
 # Outcomes that leave the report without findings.
@@ -60,6 +61,7 @@ NO_FINDINGS_STATUSES = frozenset(
         STATUS_EMPTY,
         STATUS_CANCELLED,
         STATUS_FAILED,
+        STATUS_ENGINE_SWITCHED,
     }
 )
 

@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.inference import secrets
+from core.inference import consent, secrets
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure, RequestFailed, from_exception, from_problem, from_response, no_key, retry_after, unreadable
 from core.inference.locality import check_url, forget, host_of
@@ -42,9 +42,17 @@ class Completion:
 
 
 class InferenceClient:
+    """Every request counts as one that carries something of the user's, and needs their consent when the server isn't on
+    this computer, unless the caller says ``user_data=False`` (CD13)."""
+
     def __init__(self) -> None:
         self._transport = Transport()
         self._no_counts: set[InferenceConnection] = set()  # they refuse to count tokens in a stream
+
+    def may_ask(self, connection: InferenceConnection) -> None:
+        """Raise when something of the user's may not go to this server: before the keychain and the server are asked."""
+        _refuse(connection, connection.base_url)
+        consent.check(connection)
 
     def sign_in(self, connection: InferenceConnection) -> None:
         """Have the connection's key ready, if it needs one. A locked keychain asks the user first, and this waits."""
@@ -55,14 +63,15 @@ class InferenceClient:
 
         @contextmanager
         def send(pause: Pause) -> Iterator[Iterator[bytes]]:
-            with self._reply(connection, connection.chat_url, payload, timeouts, pause=pause, streamed=True) as reply:
+            with self._reply(connection, connection.chat_url, payload, timeouts, pause=pause, streamed=True, user_data=True) as reply:
                 yield reply.iter_bytes()
 
         return StreamReader(send, to_the_end=keeps_open(connection))
 
-    def complete(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts, retry: bool = True) -> Completion:
+    def complete(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts, retry: bool = True,
+                 user_data: bool = True) -> Completion:
         """A chat request whose reply comes in one piece."""
-        body = self._json(connection, connection.chat_url, payload, timeouts, _wait if retry else None)
+        body = self._json(connection, connection.chat_url, payload, timeouts, _wait if retry else None, user_data)
         try:
             choice = body["choices"][0]
             message, usage = choice["message"], body.get("usage")
@@ -72,12 +81,14 @@ class InferenceClient:
         except (LookupError, TypeError, AttributeError) as e:
             raise RequestFailed(unreadable(connection)) from e
 
-    def get_json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None = None, *, timeouts: Timeouts) -> Any:
+    def get_json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None = None, *, timeouts: Timeouts,
+                 user_data: bool = True) -> Any:
         """What one of the server's pages says. With a ``body`` it is a POST. Asked once: somebody waits for it."""
-        return self._json(connection, url, body, timeouts, None)
+        return self._json(connection, url, body, timeouts, None, user_data)
 
-    def _json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, pause: Pause | None) -> Any:
-        with self._reply(connection, url, body, timeouts, pause=pause) as reply:
+    def _json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, pause: Pause | None,
+              user_data: bool) -> Any:
+        with self._reply(connection, url, body, timeouts, pause=pause, user_data=user_data) as reply:
             text = reply.read()
         try:
             return json.loads(text)
@@ -87,7 +98,7 @@ class InferenceClient:
     @contextmanager
     def _reply(
         self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts,
-        *, pause: Pause | None, streamed: bool = False,
+        *, pause: Pause | None, user_data: bool, streamed: bool = False,
     ) -> Iterator[httpx.Response]:
         """An accepted reply, after more than one try if need be and there is a ``pause`` (CD10). Whatever goes wrong,
         now or while it is read, is a ``RequestFailed``."""
@@ -96,7 +107,7 @@ class InferenceClient:
             count = streamed and connection not in self._no_counts
             accepted = False
             try:
-                with self._one_try(connection, url, {**body, **_COUNTS} if count else body, timeouts, streamed) as reply:
+                with self._one_try(connection, url, {**body, **_COUNTS} if count else body, timeouts, streamed, user_data) as reply:
                     accepted = True
                     yield reply
                     return
@@ -115,11 +126,11 @@ class InferenceClient:
 
     @contextmanager
     def _one_try(
-        self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, streamed: bool
+        self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, streamed: bool, user_data: bool
     ) -> Iterator[httpx.Response]:
-        problem = check_url(url)  # before each request: a name can lead elsewhere meanwhile
-        if problem and problem.refused:
-            raise RequestFailed(from_problem(problem, connection), again=problem.kind == "not_found")
+        _refuse(connection, url)  # before each request: a name can lead elsewhere meanwhile
+        if user_data:
+            consent.check(connection)
         connect_s, silence_s = timeouts
         opened = False
         headers = _signature(connection, url)
@@ -147,6 +158,12 @@ class InferenceClient:
             forget(host_of(url))
             failure = from_exception(e, connection, opened=opened, silence_s=silence_s)
             raise RequestFailed(failure, again=_may_pass(e, connection)) from e
+
+
+def _refuse(connection: InferenceConnection, url: str) -> None:
+    problem = check_url(url)
+    if problem and problem.refused:
+        raise RequestFailed(from_problem(problem, connection), again=problem.kind == "not_found")
 
 
 def _signature(connection: InferenceConnection, url: str) -> dict[str, str]:
