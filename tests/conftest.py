@@ -82,6 +82,17 @@ def pytest_sessionfinish(session, exitstatus):
         os._exit(0)
 
 
+_KEPT = []  # the application, until ``pytest_unconfigure``
+
+
+def pytest_unconfigure(config):
+    """As ``qube_entry.run`` does before the application goes: PyQt's own clean-up can crash (CV76)."""
+    if getattr(sys.modules.get("PyQt6.QtCore"), "__file__", None):
+        from core.qt_exit import delete_qobjects
+
+        delete_qobjects()
+
+
 @pytest.fixture(autouse=True)
 def _restore_bootstrap_trace_switch():
     """Plan S40 (V37): undo a test's ``configure_bootstrap_trace`` for the next test.
@@ -163,6 +174,7 @@ def qapp_cls():
 def _qube_app(qapp_cls):
     """Create (or reuse) a QApplication before any widget construction."""
     app = qapp_cls.instance() or qapp_cls([])
+    _KEPT.append(app)
     yield app
 
 
@@ -232,6 +244,10 @@ def main_window(_qube_app, mock_workers):
     timer = getattr(win, "telemetry_timer", None)
     if timer is not None:
         timer.stop()
+    memory = win._memory_manager_view
+    if memory is not None:  # as ``Qube._graceful_shutdown`` does: a running thread can't be deleted
+        memory.worker.shutdown()
+        memory.worker.wait(5000)
     win.close()
     _qube_app.processEvents()
 
