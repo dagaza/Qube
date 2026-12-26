@@ -16,7 +16,7 @@ import requests
 from core.inference.client import Completion, InferenceClient, encode
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure, RequestFailed
-from core.inference.sse import Content, lines
+from core.inference.sse import Content, Usage, lines
 from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, completion, finish, stream, text
 
 CAPTURES = sorted(Path(__file__).parent.glob("fixtures/**/*.sse"))
@@ -115,7 +115,7 @@ def test_a_line_is_given_as_soon_as_it_is_whole() -> None:
 
 def test_a_reply_in_one_piece(server) -> None:
     server.reply = completion("Fine.", finish_reason="length")
-    assert InferenceClient().complete(_to(server.base_url), {"messages": []}, timeouts=(2, 2)) == Completion("Fine.", "length")
+    assert InferenceClient().complete(_to(server.base_url), {"messages": []}, timeouts=(2, 2)) == Completion("Fine.", "length", Usage(10, 1))
     assert InferenceClient().get_json(_to(server.base_url), f"{server.base_url}/models", timeouts=(2, 2))["data"][0]["id"] == "test-model"
 
 

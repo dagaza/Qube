@@ -59,6 +59,7 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
+from core.inference import telemetry
 from core.inference.capabilities import request_fields, uses_prompt_cache
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection
@@ -67,7 +68,7 @@ from core.inference.errors import RequestFailed, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import normalize_roles
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
-from core.inference.stream_consumer import StreamCallbacks, TurnStreamConsumer
+from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
 from core.message_lines import message_lines, one_line, restore_lines
 from core.prompt_history import strip_composer_tokens_from_history
@@ -583,6 +584,14 @@ def _with_one_server(job: Callable[..., Any]) -> Callable[..., Any]:
             return job(self, *args, **options)
 
     return whole
+
+
+def _log_helper(worker: Any, connection: InferenceConnection, task: PrimaryEngineTask, **how: Any) -> None:
+    """One log line for a helper job on an external server (external inference plan, §5.15)."""
+    try:
+        telemetry.log_helper(connection, task=getattr(task, "value", str(task)), model=worker._external_model_name(), **how)
+    except Exception:
+        logger.debug("[Inference] the helper's log line failed", exc_info=True)
 
 
 def _configured_window(worker: Any) -> int | None:
@@ -2780,7 +2789,7 @@ class LLMWorker(QThread):
             "stream": False,
         }
 
-        connection = _server_of(self).connection
+        connection, started = _server_of(self).connection, time.monotonic()
         try:
             connection = self._connection_for_request()
             payload["messages"] = _helper_messages(connection, messages)
@@ -2788,8 +2797,15 @@ class LLMWorker(QThread):
             reply = inference_client.complete(connection, payload, timeouts=(120, 120))
         except RequestFailed as e:
             logger.warning("[LLM] helper request failed (%s): %s", debug_caller, e.failure.for_log(connection))
+            _log_helper(self, connection, task, status=e.failure.kind, seconds=time.monotonic() - started)
             return ""
-        text = "".join(e.text for e in separate([Content(reply.text), Finish(reply.finish)]) if isinstance(e, Content))
+        parts = list(separate([Content(reply.text), Finish(reply.finish)]))
+        text = "".join(e.text for e in parts if isinstance(e, Content))
+        reasoned = reply.reasoned or any(isinstance(e, (Reasoning, WasReasoning)) for e in parts)
+        _log_helper(
+            self, connection, task, status="ok" if text.strip() else "empty", seconds=time.monotonic() - started, usage=reply.usage,
+            empty_after_reasoning=reasoned and not text.strip(),
+        )
         if not text.strip():
             logger.warning("[LLM] helper request (%s): %s gave no text (finish reason: %s)", debug_caller, connection.label, reply.finish or "none")
         return text
@@ -2859,7 +2875,7 @@ class LLMWorker(QThread):
                 threading.Thread(
                     target=copy_context().run,  # the thread asks this job's server
                     args=(self._stream_helper_over_http, messages, temperature, max_tokens, out, done, progress, job_cancel),
-                    kwargs={"read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
+                    kwargs={"task": task, "read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
                     name="helper-http-stream",
                     daemon=True,
                 ).start()
@@ -2935,6 +2951,7 @@ class LLMWorker(QThread):
         progress: dict,
         job_cancel: threading.Event,
         *,
+        task: PrimaryEngineTask,
         read_timeout_s: float,
     ) -> None:
         """External engine: stream one helper reply, filling ``progress`` like the native engine."""
@@ -2948,8 +2965,9 @@ class LLMWorker(QThread):
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
-        connection: InferenceConnection | None = None
+        connection = _server_of(self).connection
         reader = None
+        status, reasoned = "ok", False
         try:
             connection = self._connection_for_request()
             payload["messages"] = _helper_messages(connection, messages)
@@ -2957,6 +2975,7 @@ class LLMWorker(QThread):
             reader = inference_client.stream_chat(connection, payload, timeouts=(30, read_timeout_s))
             finished = False
             for event in separate(reader.events(job_cancel.is_set)):
+                reasoned = reasoned or isinstance(event, (Reasoning, WasReasoning))
                 if isinstance(event, Usage):
                     progress["usage"] = event
                 if finished:
@@ -2989,17 +3008,24 @@ class LLMWorker(QThread):
                     progress["text"] = text
             if job_cancel.is_set():
                 progress["cancelled"] = True
-                text = ""
+                text, status = "", "cancelled"
+            elif not text.strip():
+                status = "empty"
         except Exception as exc:
             progress["failed"] = True
             text = ""
-            why = exc.failure.for_log(connection or _server_of(self).connection) if isinstance(exc, RequestFailed) else exc
+            status = exc.failure.kind if isinstance(exc, RequestFailed) else "Internal"
+            why = exc.failure.for_log(connection) if isinstance(exc, RequestFailed) else exc
             logger.warning("[LLM] external helper stream failed: %s", why)
         finally:  # whatever happens, or the job waits for its longest limit
             if reader is not None:
                 reader.close()
             out.append(text)
             done.set()
+            _log_helper(
+                self, connection, task, status=status, seconds=time.monotonic() - now, usage=progress.get("usage"),
+                empty_after_reasoning=reasoned and status == "empty",
+            )
 
     # ============================================================
     @_with_one_server
@@ -6095,6 +6121,7 @@ class LLMWorker(QThread):
         finally:
             self._close_active_stream()
             self._emit_output_tps(reply.tokens, reply.first_text_at)
+            self._record_inference(connection, reply, messages)
 
         final_text = reply.text
         failure = None if self._cancel_requested else reply.failure  # the user ended it
@@ -6146,6 +6173,20 @@ class LLMWorker(QThread):
 
         self._persist_latest_routing_debug_record()
         return final_text
+
+    def _record_inference(self, connection: InferenceConnection, reply: TurnResult, messages: list[dict]) -> None:
+        """How the external reply went, for the turn's routing record and the server's summary (§5.15). Never its text."""
+        try:
+            record = telemetry.turn_record(
+                connection, reply, model=self._external_model_name(), messages=messages, stopped=self._cancel_requested,
+                seconds=time.time() - reply.started_at,
+            )
+            telemetry.remember(connection, record)
+            updated = self.routing_debug_buffer.merge_inference_into_latest(record, turn_id=self._routing_debug_turn_seq)
+            if updated is not None:
+                self.routing_debug_record_added.emit(dataclasses.asdict(updated))
+        except Exception:
+            logger.debug("[Inference] the turn's record failed", exc_info=True)
 
     def _stream_callbacks(self) -> StreamCallbacks:
         """What an external server's reply does to the chat and the voice."""

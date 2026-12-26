@@ -399,7 +399,7 @@ class TestGenerateWithProgress(unittest.TestCase):
                                   text("Findings "), text("[1]."), finish())
             w = _worker(mode="external", base_url=server.base_url)
             LLMWorker._stream_helper_over_http(
-                w, MSGS, 0.2, 100, out, done, progress, threading.Event(), read_timeout_s=5.0
+                w, MSGS, 0.2, 100, out, done, progress, threading.Event(), task=PrimaryEngineTask.deep_research_synthesis, read_timeout_s=5.0
             )
         self.assertEqual(out, ["Findings [1]."])
         self.assertEqual(progress.phases, ["reading", "thinking", "writing"])

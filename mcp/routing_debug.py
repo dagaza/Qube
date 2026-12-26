@@ -174,6 +174,9 @@ def serialize_record_for_log(
     instructions = trace.get("instructions")
     if isinstance(instructions, dict):
         payload["instructions"] = copy.deepcopy(instructions)
+    inference = trace.get("inference")
+    if isinstance(inference, dict):
+        payload["inference"] = copy.deepcopy(inference)
 
     if verbose:
         payload["trace"] = copy.deepcopy(_without_prompt_trace(record.trace))
@@ -495,6 +498,23 @@ class RoutingDebugBuffer:
             new_trace = dict(last.trace)
             new_trace["instructions"] = copy.deepcopy(instructions_payload)
             updated = replace(last, trace=new_trace, decision=new_decision)
+            self._deque[-1] = updated
+            return updated
+
+    def merge_inference_into_latest(
+        self, inference: Optional[dict[str, Any]], *, turn_id: int
+    ) -> Optional[RoutingDebugRecord]:
+        """Attach how the external server's reply went (external inference plan, §5.15): numbers and fixed words only.
+
+        Nothing changes when the newest record isn't this turn's.
+        """
+        if not inference:
+            return None
+        with self._lock:
+            if not self._deque or self._deque[-1].turn_id != turn_id:
+                return None
+            last = self._deque[-1]
+            updated = replace(last, trace={**last.trace, "inference": copy.deepcopy(inference)})
             self._deque[-1] = updated
             return updated
 

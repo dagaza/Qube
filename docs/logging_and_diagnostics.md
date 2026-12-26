@@ -361,6 +361,8 @@ User query
 
 Merge hooks also attach **model router**, **chat contract**, and **engine input trace** snapshots into the latest routing record when available.
 
+For a turn on an **external server** the record has an `inference` block (`core/inference/telemetry.py`): how the reply ended, retries, waiting times, and the server's token counts. It holds numbers and fixed words only: no text of the user or the server, and no address. Each helper job on an external server writes one `[Inference] helper …` line to the application log.
+
 ---
 
 ## Persistent diagnostic artifacts (`~/.qube`)

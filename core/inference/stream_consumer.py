@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from core.inference.connections import InferenceConnection
@@ -52,6 +52,10 @@ class TurnResult:
     guard: str = ""  # the guard that ended the reply, as the reason to teach the memory nothing
     tokens: int = 0  # of the answer, estimated
     first_text_at: float | None = None
+    started_at: float = 0.0
+    first_reasoning_at: float | None = None
+    first_answer_at: float | None = None  # later than ``first_text_at`` when the first text was reasoning
+    retries: list[str] = field(default_factory=list)  # why each earlier try failed, as a failure's kind
 
 
 class TurnStreamConsumer:
@@ -59,11 +63,10 @@ class TurnStreamConsumer:
 
     def __init__(self, on: StreamCallbacks, *, guards: Callable[[], tuple[Guard, Guard]], time_limit_s: float) -> None:
         """``guards`` makes a new repetition guard and degeneration observer: the answer may have to start afresh."""
-        self.result = TurnResult()
+        self.result = TurnResult(started_at=time.time())
         self._on = on
         self._new_guards = guards
         self._time_limit_s = time_limit_s
-        self._made_at = time.time()
         self._reasoning_since: float | None = None
         self._reasoning_tokens = 0
         self._reasoning_ended = False
@@ -96,6 +99,7 @@ class TurnStreamConsumer:
                 continue
             if isinstance(event, Retrying):
                 waited = True
+                result.retries.append(event.failure.kind)
                 self._on.retrying(event)
                 continue
             if time.time() - since > self._time_limit_s:
@@ -126,8 +130,10 @@ class TurnStreamConsumer:
         result = self.result
         self._end_reasoning()
         if result.first_text_at is None:
-            self._on.first_text((time.time() - self._made_at) * 1000)
+            self._on.first_text((time.time() - result.started_at) * 1000)
             result.first_text_at = time.time()
+        if result.first_answer_at is None:
+            result.first_answer_at = time.time()
         result.unspoken += piece
         result.text += piece
         result.tokens += _tokens(piece)
@@ -156,13 +162,14 @@ class TurnStreamConsumer:
             self._reasoning(thought, result.first_text_at or time.time())
             self._end_reasoning()
         result.text = result.unspoken = ""
+        result.first_answer_at = None
         self._replace_shown = result.first_text_at is not None
         self._repetition, self._degeneration = self._new_guards()
         self._on.speech_dropped()
 
     def _reasoning(self, piece: str, since: float) -> None:
         if self._reasoning_since is None:
-            self._reasoning_since = since
+            self._reasoning_since = self.result.first_reasoning_at = since
             self._time_limit_s += REASONING_STREAM_EXTRA_S
             self.result.reasoned = True
         self._reasoning_tokens += _tokens(piece)

@@ -282,6 +282,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV67 | **A Deep Research run begun on the built-in engine finishes on the external server when the user switches the engine meanwhile.** The run asks for the engine again before it writes the findings; a chat turn is stopped at a switch, a research run isn't | Reproduced with a fake server: the findings' request, with all sources in it, went to the external server | The user began something on their own computer, and it leaves it. CV54 is about servers only, so C7d doesn't cover it | CD52, C13b |
 | CV68 | **A server that says it has finished but doesn't close held the turn for 180 s, and the whole reply then counted as broken off.** The turn waited for `[DONE]` or the end of the connection | Reproduced with a fake server on `8c7a234` | Rare: a proxy or a small server that leaves the connection open | Fixed in C7e |
 | CV69 | **Stop is lost when it comes before the turn's thread has started.** `run()` cleared `_cancel_requested` as its first step, so an earlier Stop is forgotten and the whole reply is written | Reproduced by starting the thread late, on `c403628` and before; seen once in a busy test run | Both engines; needs a very busy computer, or a very quick Stop | Fixed for both engines in a commit of its own (agreed 2026-12-26): `generate_response` clears it, before the thread starts and only when no turn is running |
+| CV70 | **Qube's speed (tokens per second) counts words, not tokens.** It does so on the built-in engine and on external servers. Against the servers' own counts, in the recorded streams: 11 words for 15 tokens, 17 for 21, 68 for 109 | C14, C7c's captures | The speed shown is about 20% to 40% too low. §5.7 wants the server's count when there is one; then external replies would look faster than built-in ones for no reason but the counting | Owner's decision, proposed: leave the display as it is for now, and later count real tokens on both sides at once |
 
 ---
 
@@ -1530,6 +1531,7 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 | `InferenceConnection` as in §5.2, without `tls`, `proxy`, `extra_headers`, `helper_model`, `managed` and `locality_label` (C15–C21 add them) | C8a | All |
 | `ConnectionStore.all/find/add/update/remove`, `.capabilities(conn, model)`, `.learn(conn, model, **facts)` | C8a, C10a | C10–C12 |
 | `secrets.resolve(id, env_var="") -> str`, `.store(id, key) -> keychain \| file`, `.forget(id)`, `.where(id)`, `.redact(text)`; `KeyProblem` | C9 | C8b, C12b, C12d |
+| `telemetry.turn_record(...) -> dict`, `.remember(conn, record)`, `.summary(conn) -> dict`, `.log_helper(...)`; `RoutingDebugBuffer.merge_inference_into_latest(record, *, turn_id)` | C14 | C10c, C10d (their fields), C12a, C12d |
 | `ModelCapabilities` as in §5.3, plus `system_ok` (CD47) | C10a | C10–C12 |
 | `RequestBuilder.build(conn, caps, messages, params, *, task)` | C10b | C10c, C10d, C11 |
 | `turn_notice` kinds `message_shortened`, `prompt_cut` | C10e, C10d | C12c |
@@ -1973,6 +1975,17 @@ C7a–C7e and C10b–C10d all change the same part of `workers/llm_worker.py`: n
 - **Risks:** the server's own error text can quote the prompt, so only the kind is recorded. A host's name is not recorded either: the connection's id and its locality are enough.
 - **Tests:** each field for success, error, retry, reasoning and cached tokens; a marked text in question, reply and error never appears in the record.
 - **Acceptance:** the plan's two points. Self-heal and overflow fields are filled when C10c and C10d exist.
+- **As built (2026-12-26):** `telemetry.py`; the block is made as the reply ends, before the turn's record is written, so stopped and failed turns have it, too.
+  - **Fields:** `connection` (its id), `server_type`, `model`, `locality`, `sampling_mode`; `outcome` (`ok`, `failed`, `stopped`, `cut_by_guard`), `error_kind`, `status`, `retries` (the kind of each earlier failure, so that 429s can be told apart), `finish`, `guard`; `seconds`, `ttft_ms`, `reasoning_ttft_ms`; `estimated_prompt_tokens` beside the server's `prompt_tokens`, `completion_tokens`, `reasoning_tokens` and `cached_tokens`; `reasoned`, `empty_answer`. What a server doesn't report is null.
+  - **Not there yet:** self-heal (C10c), overflow retry and prompt truncation (C10d).
+  - **No words of the server:** an unknown finish reason is recorded as `other`. A model named by its file's path is recorded by the file's name (CV66). The address is left out.
+  - **Locality** is only what is known already: looking a name up could take seconds and hold back the reply. For an `https://` address with a name it is null until C13b looks it up for the consent.
+  - **The summary** (`telemetry.summary(connection)`) covers the last 100 turns since Qube started, by connection and address. It isn't saved. Turns that the user stopped count for neither success nor failure. C12a and C12d show it.
+  - **Helper jobs:** one INFO line each, in the application log, with the counts; the plain request now gives them, too (`Completion.usage`, `.reasoned`).
+  - **The shown speed is unchanged** (CV70).
+  - An error in the record is logged and costs nothing. The built-in engine's turns have no block.
+  - Tests: `tests/test_inference_telemetry.py`; 30 breakages were each caught. The raw requests are identical; of the signals of C7c's 56 streams only one is new, the updated record for the debug window. Suite: 25,848 JUnit tests, the 2 known failures. 0 of 128 goldens changed.
+  - For the Phase 1 docs: the help page on diagnostic logs should name the new block.
 
 **Phase 1 docs:**
 - `faq/connect-to-a-company-or-cloud-model.md`;
@@ -2559,11 +2572,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C8a is built: the user's own connections are kept in the settings and used, without a sign-in or a window yet.
 - C9 is built: keys go into the system's keychain, else into a file of their own. Windows, macOS and packaged builds are still to be checked.
 - C8b is built: Qube signs in with a key, as a bearer token or in a header with a name of its own.
-- **Next:** C14. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
+- C14 is built: each external turn's numbers are in its routing record.
+- **Next:** C10a. CD52 is agreed and is built with C13b. Beside it, the LAN machine's vLLM (Q6, Q11, Q12, CV65), needed before C10a; on 2026-12-26 its port wasn't reachable from the network yet.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV70, CD54, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV71, CD54, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2611,7 +2625,8 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | CV69 | Fixed | `4c86d73` | Stop just before a turn starts, both engines |
 | 2026-12-26 | C8a | Built | `259f731` | The user's own connections in the settings (CD7, CD23, CD50) |
 | 2026-12-26 | C9 | Built | `5e23af3` | Keys in the system's keychain, else in a file (CD4, CD6, CD16) |
-| 2026-12-26 | C8b | Built | — | Signing in: bearer or a named header (CV4) |
+| 2026-12-26 | C8b | Built | `cc41021` | Signing in: bearer or a named header (CV4) |
+| 2026-12-26 | C14 | Built | — | Numbers for each external turn and helper job (§5.15); CV70 is new |
 
 ---
 

@@ -62,6 +62,12 @@ def classify(host: str, *, fresh: bool = False) -> Locality:
     return place
 
 
+def known(host: str) -> Locality | None:
+    """Where the host is, if that is known without looking its name up."""
+    host = host.lower().removesuffix(".")
+    return Locality.THIS_COMPUTER if says_this_computer(host) else _of_address(host) or _known.get(host)
+
+
 def forget(host: str) -> None:
     """After a failed connection: this computer may be on another network now."""
     _known.pop(host.lower().removesuffix("."), None)

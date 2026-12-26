@@ -18,6 +18,7 @@ from core.inference import secrets
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure, RequestFailed, from_exception, from_problem, from_response, no_key, retry_after, unreadable
 from core.inference.locality import check_url, forget, host_of
+from core.inference.sse import Usage, usage_of
 from core.inference.stream_reader import Pause, StreamReader
 from core.inference.transport import Transport, keeps_open
 
@@ -36,6 +37,8 @@ _NAMES_COUNTS = re.compile(rb"stream_options|include_usage")
 class Completion:
     text: str
     finish: str  # the server's reason, if it gave one
+    usage: Usage | None = None
+    reasoned: bool = False  # in a field of its own
 
 
 class InferenceClient:
@@ -62,7 +65,10 @@ class InferenceClient:
         body = self._json(connection, connection.chat_url, payload, timeouts, _wait if retry else None)
         try:
             choice = body["choices"][0]
-            return Completion(str(choice["message"].get("content") or ""), str(choice.get("finish_reason") or ""))
+            message, usage = choice["message"], body.get("usage")
+            return Completion(str(message.get("content") or ""), str(choice.get("finish_reason") or ""),
+                              usage_of(usage) if isinstance(usage, dict) else None,
+                              bool(message.get("reasoning_content") or message.get("reasoning")))
         except (LookupError, TypeError, AttributeError) as e:
             raise RequestFailed(unreadable(connection)) from e
 

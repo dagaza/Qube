@@ -1,0 +1,128 @@
+"""How replies of external servers went, in numbers (external inference plan, §5.15, C14).
+
+Never what was asked or answered, nor anything a server says in words of its own: those can quote the user. A server is
+named by its connection's id. A turn's block is saved with its routing record; the last turns of each server are kept
+until Qube closes.
+"""
+from __future__ import annotations
+
+import logging
+import math
+import re
+import threading
+from collections import Counter, deque
+from collections.abc import Iterable, Mapping
+from typing import Any
+
+from core.inference.connections import InferenceConnection
+from core.inference.locality import host_of, known
+from core.inference.sse import Usage
+from core.inference.stream_consumer import TurnResult
+from core.retrieval_budget import message_tokens
+
+logger = logging.getLogger("Qube.LLM")
+
+_LAST_TURNS = 100
+_FINISHES = ("stop", "length", "content_filter", "tool_calls", "function_call")
+_ON_A_DISK = re.compile(r"[/~\\]|\.{1,2}[/\\]|[A-Za-z]:[/\\]")
+
+_turns: dict[tuple[str, str], deque[dict[str, Any]]] = {}  # by connection and address: a new address is another server
+_lock = threading.Lock()
+
+
+def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: str, messages: Iterable[Mapping[str, Any]],
+                stopped: bool, seconds: float) -> dict[str, Any]:
+    """The ``inference`` block of one turn. What the server didn't report is None."""
+    usage, failure = reply.usage or Usage(None, None), reply.failure
+    stopped = stopped and (failure is not None or reply.finish is None)  # Stop after the last word changes nothing
+    if stopped:
+        outcome, error = "stopped", ""
+    elif reply.guard:
+        outcome, error = "cut_by_guard", ""
+    elif failure is None and reply.finish is not None:
+        outcome, error = "ok", ""
+    else:
+        outcome, error = "failed", failure.kind if failure else "Internal"
+    place = known(host_of(connection.base_url))
+    return {
+        "connection": connection.id,
+        "server_type": connection.server_type,
+        "model": model_name(model),
+        "locality": place.value if place else None,
+        "sampling_mode": connection.sampling_mode,
+        "outcome": outcome,
+        "error_kind": error,
+        "status": failure.status if failure and error else None,
+        "retries": list(reply.retries),
+        "finish": _finish(reply.finish),
+        "guard": reply.guard,
+        "seconds": round(seconds, 2),
+        "ttft_ms": _ms(reply.first_answer_at, reply.started_at),
+        "reasoning_ttft_ms": _ms(reply.first_reasoning_at, reply.started_at),
+        "estimated_prompt_tokens": sum(message_tokens(m) for m in messages),
+        "prompt_tokens": usage.prompt_tokens,
+        "completion_tokens": usage.completion_tokens,
+        "reasoning_tokens": usage.reasoning_tokens,
+        "cached_tokens": usage.cached_tokens,
+        "reasoned": reply.reasoned,
+        "empty_answer": outcome != "stopped" and not reply.text.strip(),
+    }
+
+
+def remember(connection: InferenceConnection, record: dict[str, Any]) -> None:
+    with _lock:
+        _turns.setdefault((connection.id, connection.base_url), deque(maxlen=_LAST_TURNS)).append(record)
+
+
+def summary(connection: InferenceConnection) -> dict[str, Any]:
+    """The server's last turns, up to 100, since Qube started. Rates are None while there is nothing to count; turns
+    that the user stopped count for neither success nor failure."""
+    with _lock:
+        turns = list(_turns.get((connection.id, connection.base_url), ()))
+    ended = [t for t in turns if t["outcome"] != "stopped"]
+    waits = sorted(t["ttft_ms"] for t in turns if t["ttft_ms"] is not None)
+    counted = [t for t in turns if t["prompt_tokens"] and t["cached_tokens"] is not None]
+    return {
+        "turns": len(turns),
+        "stopped": len(turns) - len(ended),
+        "success_rate": _share(sum(t["outcome"] == "ok" for t in ended), len(ended)),
+        "ttft_ms_p50": _percentile(waits, 50),
+        "ttft_ms_p95": _percentile(waits, 95),
+        "errors": dict(Counter(t["error_kind"] for t in ended if t["error_kind"]).most_common()),
+        "cached_share": _share(sum(t["cached_tokens"] for t in counted), sum(t["prompt_tokens"] for t in counted)),
+        "empty_answer_rate": _share(sum(t["empty_answer"] for t in ended), len(ended)),
+    }
+
+
+def log_helper(connection: InferenceConnection, *, task: str, model: str, status: str, seconds: float,
+               usage: Usage | None = None, empty_after_reasoning: bool = False) -> None:
+    """One line for a helper job, such as memory extraction."""
+    usage = usage or Usage(None, None)
+    logger.info(
+        "[Inference] helper task=%s connection=%s model=%s status=%s seconds=%.1f prompt_tokens=%s completion_tokens=%s "
+        "reasoning_tokens=%s cached_tokens=%s empty_after_reasoning=%s",
+        task, connection.id, model_name(model) or None, status, seconds, usage.prompt_tokens, usage.completion_tokens,
+        usage.reasoning_tokens, usage.cached_tokens, empty_after_reasoning,
+    )
+
+
+def model_name(model: str) -> str:
+    """Some servers name a model by its file's whole path, which can hold a user's name (CV66)."""
+    return re.split(r"[/\\]", model.rstrip("/\\"))[-1] if _ON_A_DISK.match(model) else model
+
+
+def _finish(reason: str | None) -> str | None:
+    return reason if not reason or reason in _FINISHES else "other"
+
+
+def _ms(at: float | None, since: float) -> int | None:
+    return None if at is None else max(0, round((at - since) * 1000))
+
+
+def _share(part: float, whole: float) -> float | None:
+    return round(part / whole, 3) if whole else None
+
+
+def _percentile(values: list[int], percent: int) -> int | None:
+    """The smallest value that so many percent of the values don't exceed. ``values`` are sorted."""
+    return values[math.ceil(len(values) * percent / 100) - 1] if values else None

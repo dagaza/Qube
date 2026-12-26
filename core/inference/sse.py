@@ -103,10 +103,13 @@ def parse(lines: Iterable[bytes | str]) -> Iterator[StreamEvent]:
             finished = finished or isinstance(event, Finish)
             yield event
         if isinstance(packet.get("usage"), dict):
-            usage = packet["usage"]
-            yield Usage(_count(usage, "prompt_tokens"), _count(usage, "completion_tokens"),
-                        _count(usage.get("prompt_tokens_details"), "cached_tokens"),
-                        _count(usage.get("completion_tokens_details"), "reasoning_tokens"))
+            yield usage_of(packet["usage"])
+
+
+def usage_of(usage: dict[str, Any]) -> Usage:
+    return Usage(_count(usage, "prompt_tokens"), _count(usage, "completion_tokens"),
+                 _count(usage.get("prompt_tokens_details"), "cached_tokens"),
+                 _count(usage.get("completion_tokens_details"), "reasoning_tokens"))
 
 
 def _choice(choices: Any) -> Iterator[StreamEvent]:
