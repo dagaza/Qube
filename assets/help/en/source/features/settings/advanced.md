@@ -6,6 +6,7 @@
 - Is it safe to edit settings JSON directly?
 - Where do I view diagnostic logs now?
 - Where do I import a license?
+- Downloads or web search fail with a certificate error in my company's network. What can I do?
 
 ## What it is
 
@@ -17,9 +18,19 @@
 
 Open **Settings → Advanced** in the **System** sidebar group (settings section `advanced`). Press **?** for the guided tour (`settings.advanced`).
 
+## Your system's certificates
+
+Some company networks check encrypted traffic: a proxy opens it and signs it again with a **certificate of the company's own**. Programs that don't know this certificate then fail with a certificate error.
+
+If downloads, knowledge sources or web search fail that way, turn on **Use your system’s certificates everywhere** under **Network** and restart Qube. Qube then also trusts the certificates that are installed on this computer. It is off by default.
+
+- Your company's certificate has to be installed on this computer. Your IT department usually does that.
+- **Connections to AI servers** use the system's certificates in any case, so they don't need this setting.
+- On **macOS**, the setting covers downloads and knowledge sources, but not web search.
+
 ## Also called
 
-JSON settings, advanced preferences, JSON SETTINGS, power user settings
+certificate error, SSL error, TLS inspection, company proxy, root certificate, custom CA, JSON settings, advanced preferences, JSON SETTINGS, power user settings
 
 ## How to…
 

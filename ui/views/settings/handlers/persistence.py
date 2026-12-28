@@ -271,6 +271,13 @@ class PersistenceHandlersMixin:
         self.settings_file_status_lbl.setGraphicsEffect(None)
         self._settings_file_status_fade_anim = None
 
+    def _on_system_certificates_toggled(self, checked: bool) -> None:
+        from core.app_settings import set_use_system_certificates
+        from ui.views.settings.sections.advanced import sync_system_certificates
+
+        set_use_system_certificates(checked)
+        sync_system_certificates(self)
+
     def _on_open_settings_json_clicked(self) -> None:
         is_dark = getattr(self.window(), "_is_dark_theme", True)
         if self._settings_json_dialog is None:
@@ -400,6 +407,10 @@ class PersistenceHandlersMixin:
             self.memory_consolidation_toggle.blockSignals(True)
             self.memory_consolidation_toggle.setChecked(get_enable_memory_consolidation())
             self.memory_consolidation_toggle.blockSignals(False)
+        if hasattr(self, "system_certificates_toggle"):
+            from ui.views.settings.sections.advanced import sync_system_certificates
+
+            sync_system_certificates(self)
         if hasattr(self, "memory_promotion_preset_selector"):
             self._sync_memory_promotion_preset_selector()
         if hasattr(self, "memory_promotion_toggle"):

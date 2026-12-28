@@ -93,7 +93,7 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 **Addresses with http://** aren't encrypted. On your own network Qube warns you, because others there could read your chats and your key. For a server on the internet Qube refuses them: use `https://`.
 
-**Certificates:** for `https://` servers Qube trusts the certificates that your system trusts, with those that your company's IT has installed. If your company's own authority isn't installed on this computer, ask for its root certificate as a PEM file and choose it in **Manage connections…** → **More options** → **Certificate file of the server's issuer**. It counts for that connection only, beside the system's certificates. There is no way to switch the check off.
+**Certificates:** for `https://` servers Qube trusts the certificates that your system trusts, with those that your company's IT has installed. If your company's own authority isn't installed on this computer, ask for its root certificate as a PEM file and choose it in **Manage connections…** → **More options** → **Certificate file of the server's issuer**. It counts for that connection only, beside the system's certificates. There is no way to switch the check off. For downloads and web search there is a [setting of its own](../features/settings/advanced.md).
 
 **A client certificate** is for servers that let only known computers in. Choose its PEM file under **More options** → **Client certificate file**. If the key is in a file of its own, choose that under **Key file of the client certificate**. The key can't have a password, so make sure that only your account can read the file. Qube keeps the paths, not the files.
 

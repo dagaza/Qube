@@ -16,6 +16,8 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
+from core.system_certificates import web_search_list
+
 logger = logging.getLogger("Qube.Knowledge.Discovery.DdgHttp")
 
 DDG_HTML_ENDPOINT = "https://html.duckduckgo.com/html/"
@@ -115,7 +117,8 @@ class _DdgBrowserSession:
         if browser_impersonation_available():
             from curl_cffi import requests as curl_requests
 
-            self._session = curl_requests.Session(impersonate=_impersonate_target())
+            listed = web_search_list()  # empty unless the user wants the system's certificates
+            self._session = curl_requests.Session(impersonate=_impersonate_target(), **({"verify": listed} if listed else {}))
             self._transport = f"curl_cffi:{_impersonate_target()}"
         else:
             import requests

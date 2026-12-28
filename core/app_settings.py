@@ -55,6 +55,7 @@ KEY_ADVANCED_CHAT_TEMPLATE_UNLOCKED = "qube.settings.advanced_chat_template_unlo
 KEY_ADVANCED_MEMORY_UNLOCKED = "qube.settings.advanced_memory_unlocked"
 KEY_ROUTING_DEBUG_LOG_ENABLED = "qube.diagnostics.routing_debug_log_enabled"
 KEY_ROUTER_INTEGRATION_SUGGESTIONS = "qube.integrations.router_suggestions_enabled"
+KEY_USE_SYSTEM_CERTIFICATES = "qube.network.use_system_certificates"
 KEY_APP_LOG_FILE_ENABLED = "qube.diagnostics.app_log_file_enabled"
 KEY_LLM_DEBUG_LOG_FILE_ENABLED = "qube.diagnostics.llm_debug_log_file_enabled"
 KEY_WEB_SEARCH_AUDIT_LOG_ENABLED = "qube.diagnostics.web_search_audit_log_enabled"
@@ -349,6 +350,15 @@ def get_router_integration_suggestions_enabled() -> bool:
 
 def set_router_integration_suggestions_enabled(enabled: bool) -> None:
     _store().set(KEY_ROUTER_INTEGRATION_SUGGESTIONS, enabled)
+
+
+def get_use_system_certificates() -> bool:
+    """When True, all of Qube trusts the certificates that the system trusts, from the next start on. See core.system_certificates."""
+    return _store().get(KEY_USE_SYSTEM_CERTIFICATES, False) is True
+
+
+def set_use_system_certificates(enabled: bool) -> None:
+    _store().set(KEY_USE_SYSTEM_CERTIFICATES, bool(enabled))
 
 
 def get_app_log_file_enabled() -> bool:
