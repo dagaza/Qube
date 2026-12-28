@@ -268,11 +268,26 @@ def ensure_search_models_for_feature(
 
 
 def show_connections_after_first_start(window, first_start: bool) -> None:
-    """Who chose their own server at the first start goes on with its connection (CD69)."""
+    """Who chose their own server at the first start goes on with its connection (CD69). An organisation's may need nothing more."""
     from core.app_settings import get_engine_mode
 
-    if first_start and get_engine_mode() == "external":
+    if first_start and get_engine_mode() == "external" and not organisations_server_is_ready():
         window._open_settings_section("ai.models", anchor="engine")
+
+
+def organisations_server_is_ready() -> bool:
+    """Whether chats go to the server of the organisation's choice, and it needs neither a key nor a model from the user."""
+    from core import policy
+    from core.inference import secrets
+    from core.inference.capabilities import defaults_for
+    from core.inference.connections import ConnectionStore
+
+    given, active = policy.default(), ConnectionStore().active()
+    if given is None or active.id != given.connection.id:
+        return False
+    wants_key = active.auth.type in ("bearer", "header") and not active.auth.env_var and not secrets.where(active.id)
+    wants_model = not active.model and (active.server_type == "auto" or defaults_for(active.server_type).model_required)
+    return not wants_key and not wants_model
 
 
 def main_llm_model_available() -> bool:

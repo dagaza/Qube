@@ -36,7 +36,6 @@ from core.inference.capabilities import defaults_for
 from core.inference.connection_check import ConnectionCheck, Step, last_check, run_connection_test
 from core.inference.connections import (
     BUILTINS,
-    LMSTUDIO_ID,
     AddressRefused,
     AuthSpec,
     ConnectionStore,
@@ -111,7 +110,7 @@ def in_use_label(connection: InferenceConnection, active_id: str) -> str:
 
 def delete_message(connection: InferenceConnection, *, in_use: bool) -> str:
     key = " Its key is deleted, too." if secrets.where(connection.id) else ""
-    return f'Delete "{connection.label}"?{key}' + (f" It's in use: Qube goes back to {BUILTINS[LMSTUDIO_ID].label}." if in_use else "")
+    return f'Delete "{connection.label}"?{key}' + (f" It's in use: Qube goes back to {ConnectionStore().fallback().label}." if in_use else "")
 
 
 class _NotUsable(ValueError):

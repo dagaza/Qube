@@ -1221,12 +1221,17 @@ def set_inference_active_connection_id(connection_id: str) -> None:
 
 
 def ensure_engine_mode_initialized() -> str:
-    """Persist default engine mode on first launch (native / internal)."""
+    """Persist default engine mode on first launch (native / internal). A new installation starts with the organisation's server, if its
+    policy names one. The mode is also missing after "Reset this page": that isn't a new installation (CD73)."""
+    from core import policy
+    from core.bootstrap_selection import is_bootstrap_completed
+
     store = _store()
     if store.contains(KEY_ENGINE_MODE):
         return get_engine_mode()
-    store.set(KEY_ENGINE_MODE, DEFAULT_ENGINE_MODE, force=True)
-    return DEFAULT_ENGINE_MODE
+    mode = "external" if policy.default() and not is_bootstrap_completed() else DEFAULT_ENGINE_MODE
+    store.set(KEY_ENGINE_MODE, mode, force=True)
+    return mode
 
 
 def get_internal_model_path() -> str:

@@ -1,7 +1,7 @@
 """The first models from a folder instead of the internet (external inference plan, C15e; CV28, CD29, CD63).
 
 ``QUBE_MODEL_SOURCE_DIR`` names a folder or a share that is laid out like the ``models`` folder of a finished installation. What is
-there is copied, what isn't is downloaded as without the variable. A share can take long to answer: not on the UI thread.
+there is copied, what isn't is downloaded as without the variable. An organisation's policy can name one, too; the variable comes first. A share can take long to answer: not on the UI thread.
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 
+from core import policy
 from core.app_settings import get_llm_models_dir
 from core.paths import models_root
 
@@ -25,8 +26,17 @@ _missed: dict[str, None] = {}  # what was looked for in vain; in order
 
 
 def folder() -> Path | None:
-    named = os.environ.get(VARIABLE, "").strip().strip('"').strip()
+    named = _by_the_variable() or policy.current().model_source_dir
     return Path(os.path.expanduser(named)) if named else None
+
+
+def _by_the_variable() -> str:
+    return os.environ.get(VARIABLE, "").strip().strip('"').strip()
+
+
+def described() -> str:
+    """Who named the folder, for an error."""
+    return f"the folder that {VARIABLE} names" if _by_the_variable() else "your organisation's folder with models"
 
 
 def _names(dest: Path) -> list[Path]:

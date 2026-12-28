@@ -280,8 +280,15 @@ class ConnectionStore:
         return self.find(connection_id) or self.find(LMSTUDIO_ID)
 
     def active(self) -> InferenceConnection:
-        """The one in use. Without a saved choice it is LM Studio's, where requests always went (CD36)."""
-        return self.get(app_settings.get_inference_active_connection_id())
+        """The one in use. Without a saved choice it is ``fallback``; the same when the organisation took back the chosen one."""
+        chosen = app_settings.get_inference_active_connection_id()
+        return self.find(chosen) or (self.get(chosen) if chosen and not chosen.startswith(policy.MANAGED) else self.fallback())
+
+    def fallback(self) -> InferenceConnection:
+        """For whoever chose no server: the organisation's (CD73), else LM Studio's, where requests always went (CD36). It isn't
+        saved as a choice, so it follows the policy."""
+        given = policy.default()
+        return self.get(given.connection.id if given else LMSTUDIO_ID)
 
     def set_active(self, connection_id: str) -> InferenceConnection:
         if self.find(connection_id) is None:
@@ -290,8 +297,9 @@ class ConnectionStore:
         return self.active()
 
     def choose_if_none(self) -> InferenceConnection:
-        """For a user's first switch to the external engine: the server that answers, LM Studio before Ollama (CD36)."""
-        if not app_settings.get_inference_active_connection_id():
+        """For a user's first switch to the external engine: the server that answers, LM Studio before Ollama (CD36).
+        Nothing to choose with an organisation's server: ``fallback`` has it."""
+        if not policy.default() and not app_settings.get_inference_active_connection_id():
             answering = (c.id for c in BUILTINS.values() if c.port and is_port_open(c.port))
             self.set_active(next(answering, LMSTUDIO_ID))
         return self.active()
@@ -317,7 +325,7 @@ class ConnectionStore:
             return self._save(connection_id, entry, values)
 
     def remove(self, connection_id: str, *, with_key: bool = True) -> None:
-        """Delete a connection of the user's own, and its key. When it was in use, LM Studio's is used.
+        """Delete a connection of the user's own, and its key. When it was in use, ``fallback`` is used.
 
         For the key it asks the keychain, which can take long: not on the UI thread. That one calls it without
         ``with_key``, and then ``secrets.forget`` on another thread.
@@ -347,7 +355,7 @@ class ConnectionStore:
         return self.get(connection_id)
 
     def reset(self) -> None:
-        """Back to LM Studio, and the connections that the user can't change as they were. Their own stay, with their models (CD50)."""
+        """Back to ``fallback``, and the connections that the user can't change as they were. Their own stay, with their models (CD50)."""
         with _writing:
             connections = app_settings.get_inference_connections()
             app_settings.set_inference_connections({i: saved for i, saved in connections.items() if not i.startswith((_BUILTIN, policy.MANAGED))})

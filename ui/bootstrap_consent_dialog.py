@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import html
+
 from PyQt6.QtCore import Qt, QTimer, QSize, pyqtSignal
 from PyQt6.QtGui import QMouseEvent, QPixmap, QShowEvent
 from PyQt6.QtWidgets import (
@@ -18,7 +20,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from core.app_settings import set_engine_mode
+from core import policy
+from core.app_settings import get_inference_active_connection_id, set_engine_mode
 from core.bootstrap_feasibility import (
     BootstrapBlockReason,
     BootstrapModelFeasibility,
@@ -76,6 +79,11 @@ from ui.splash_widget import resolve_splash_logo_path
 # Estimated/Verified download-size chips — sizing logic stays; UI hidden for now.
 _SHOW_BOOTSTRAP_SIZE_CHIPS = False
 _MEMORY_BLOCK_CHIP_LABEL = "Not enough RAM"
+_LONGEST_LABEL = 36  # of a server, on a button
+
+
+def _use_text(label: str) -> str:
+    return f"Use {label if len(label) <= _LONGEST_LABEL else label[:_LONGEST_LABEL - 1].rstrip() + '…'}".replace("&", "&&")
 
 
 class _BootstrapModelScrollArea(QScrollArea):
@@ -359,10 +367,13 @@ class BootstrapConsentPanel(QWidget):
         own_server_bar.setObjectName("BootstrapBulkBar")
         own_server_layout = QHBoxLayout(own_server_bar)
         own_server_layout.setContentsMargins(10, 7, 10, 7)
-        own_server_caption = QLabel("Do your models run on LM Studio, Ollama or a company server?")
+        self._given = policy.default()  # the organisation's server is the suggested choice then (CD73)
+        own_server_caption = QLabel(f"{policy.organisation(first=True)} has set up a server for your chats." if self._given
+                                    else "Do your models run on LM Studio, Ollama or a company server?")
+        own_server_caption.setTextFormat(Qt.TextFormat.PlainText)
         own_server_caption.setObjectName("BootstrapBulkCaption")
         own_server_caption.setWordWrap(True)
-        self._own_server_btn = QPushButton("I use my own server")
+        self._own_server_btn = QPushButton(_use_text(self._given.connection.label) if self._given else "I use my own server")
         self._own_server_btn.setObjectName("BootstrapBulkPill")
         self._own_server_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._own_server_btn.clicked.connect(self._use_own_server)
@@ -472,7 +483,7 @@ class BootstrapConsentPanel(QWidget):
         self._recommended_btn = QPushButton("Use Recommended Settings")
         self._recommended_btn.clicked.connect(self._use_recommended)
         self._download_btn = QPushButton("Download && Continue")
-        self._download_btn.setDefault(True)
+        (self._own_server_btn if self._given else self._download_btn).setDefault(True)
         self._download_btn.clicked.connect(self._accept_selection)
         btn_row.addWidget(self._back_btn)
         btn_row.addWidget(self._advanced_btn)
@@ -799,6 +810,9 @@ class BootstrapConsentPanel(QWidget):
         self._download_btn.setObjectName("BootstrapPrimaryBtn")
         for btn in (self._back_btn, self._advanced_btn, self._recommended_btn):
             btn.setObjectName("BootstrapSecondaryBtn")
+        if self._given:
+            self._download_btn.setObjectName("BootstrapSecondaryBtn")
+            self._own_server_btn.setObjectName("BootstrapPrimaryBtn")
 
     def _apply_scrollbar_style(self) -> None:
         """Style the model-list scrollbar directly (dialog QSS does not reach it on Windows)."""
@@ -1210,7 +1224,8 @@ class BootstrapConsentPanel(QWidget):
         sizes = self._resolved_sizes()
         search = format_byte_size(sizes[BootstrapModelId.SEARCH_PRESET_BALANCED])
         self._own_server_btn.setToolTip(
-            f"Downloads only the search models ({search}), then opens the connection settings."
+            f"Your chats go to {html.escape(self._given.connection.label)}. Downloads only the search models ({search})." if self._given
+            else f"Downloads only the search models ({search}), then opens the connection settings."
         )
         selected = self._effective_selection()
         download_bytes = total_selected_bytes(selected, sizes=sizes)
@@ -1338,11 +1353,16 @@ class BootstrapConsentPanel(QWidget):
         if not self._confirm_selection({BootstrapModelId.SEARCH_PRESET_BALANCED}):
             return
         set_engine_mode("external")
-        ConnectionStore().choose_if_none()
+        store = ConnectionStore()
+        store.choose_if_none()
+        if self._given and store.active().id != self._given.connection.id:
+            store.set_active(self._given.connection.id)
         self.selection_confirmed.emit(set(self._selected))
 
     def _accept_selection(self) -> None:
         if self._confirm_selection(self._current_selection()):
+            if self._given and self._selected & MAIN_LLM_GROUP and not get_inference_active_connection_id():
+                set_engine_mode("internal")  # who downloads a chat model wants to use it, not the server that was suggested
             self.selection_confirmed.emit(set(self._selected))
 
     def _confirm_selection(self, selected: set[BootstrapModelId]) -> bool:
