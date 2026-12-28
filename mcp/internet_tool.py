@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from urllib.parse import parse_qs, unquote, urlparse
 
 import requests
+from core.log_text import size
 
 logger = logging.getLogger("Qube.MCP.Internet")
 
@@ -177,12 +178,12 @@ def _log_ddg_inspection(query: str, inspection: DdgInspectResult) -> None:
     signals = ",".join(inspection.get("bot_challenge_signals") or []) or "none"
     pace_wait_ms = int(inspection.get("pace_wait_ms") or 0)
     message = (
-        "[DDG] query=%r http_status=%s response_kind=%s body_len=%d "
+        "[DDG] query=%s http_status=%s response_kind=%s body_len=%d "
         "link_matches=%d snippet_matches=%d parsed_rows=%d urls_with_http=%d "
         "pace_wait_ms=%d bot_signals=%s"
     )
     args = (
-        query,
+        size(query),
         inspection["http_status"],
         inspection["response_kind"],
         inspection["body_len"],
@@ -246,8 +247,8 @@ def execute_internet_search(
     from core.knowledge.discovery.session_budget import record_ddg_live_request
 
     logger.info(
-        "Executing Internet Search for: '%s'%s",
-        query,
+        "Executing Internet Search (query=%s)%s",
+        size(query),
         f" on site: {target_site}" if target_site else "",
     )
 

@@ -34,7 +34,7 @@ For a problem with a connection, start with **Copy report** in **Settings → AI
 | **Web search log** | Full query text, result URLs, snippets | **Hash queries and omit snippet bodies** toggle, or `QUBE_WEB_SEARCH_AUDIT_REDACT=1` at launch |
 | **Routing debug log** | User query in JSONL per turn | **Hash user queries in this log** toggle, or `QUBE_ROUTING_DEBUG_LOG_REDACT_QUERY=1` at launch |
 | **LLM debug log** | Prompt excerpts, completion traces | Disable recording; avoid `QUBE_LOG_RAW_COMPLETION=1` unless needed |
-| **Application log** | General runtime; usually less query detail | Lower verbosity; clear before repro |
+| **Application log** | No text from your chats, memories or searches, only how long it was. Names of files, models and servers are in it, and so are questions you ask with **@help** | Clear before repro |
 | **Skills debug log** | Skill scores tied to turn context | Enable only for skill debugging |
 
 Redaction env vars **hash or omit** fields in the **file** — they do not change what Qube sends to search providers during chat.

@@ -8,6 +8,7 @@ from typing import Callable
 
 from PyQt6.QtCore import QObject, QTimer, pyqtSignal
 
+from core.log_text import size
 from core.notification_history import NotificationHistoryStore
 from core.notification_policy import plan_delivery
 from core.notification_types import NotificationEvent
@@ -139,7 +140,7 @@ class NotificationService(QObject):
             "info_tray_only",
             "no_channel",
         ):
-            logger.debug("Notification suppressed (%s): %s", plan.reason, event.title)
+            logger.debug("Notification suppressed (%s): %s", plan.reason, size(event.title))
             return
 
         self._history.append(

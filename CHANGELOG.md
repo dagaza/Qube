@@ -26,6 +26,7 @@
 - **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
 
 ### Fixed
+- **Privacy:** The application log no longer holds text from your chats, memories, voice input or searches, only how long it was. It used to contain the start of each message and whole questions, and after a failed web request the address with the question and sometimes a source's API key. Logs written before this update still contain them: use **Clear log** under **Settings → Diagnostics**. Questions you ask with **@help** are still logged.
 - **First start:** Qube no longer closes at the end of the first start in a network that leaves its questions about download sizes unanswered, such as behind some company firewalls.
 - **External Server:** Ollama now works. Qube didn't name a model, so Ollama refused every message.
 - **External Server:** Your choice of **External Provider** is now used and remembered. Messages always went to LM Studio after a restart. If you use Ollama, please choose it once more.

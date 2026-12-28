@@ -20,6 +20,7 @@ from core.cognition_prompt_adapter import (
     cognition_stop_tokens,
     is_qwen3_cognition_model,
 )
+from core.log_text import size
 from core.qwen3_sidecar_inference import (
     CompletionDiagnostics,
     chat_completion_complete,
@@ -103,13 +104,13 @@ def log_title_experiment_run(run: TitleExperimentRun) -> None:
     """Structured log for every title generation (logger + optional JSONL)."""
     payload = run.to_dict()
     logger.info(
-        "[TitleExperiment] session=%s profile=%s context=%s final=%r raw=%r "
+        "[TitleExperiment] session=%s profile=%s context=%s final=%s raw=%s "
         "path=%s source=%s fallback=%s rejected=%s think=%s finish=%s tokens=%s inference_ms=%.1f",
         run.session_id or "-",
         run.profile_id,
         run.context_mode,
-        run.final_title,
-        (run.raw_model_output or "").replace("\n", " ")[:120],
+        size(run.final_title),
+        size(run.raw_model_output),
         run.selection.get("path") or "",
         run.selection.get("winner_source") or "",
         run.used_fallback_repair,
