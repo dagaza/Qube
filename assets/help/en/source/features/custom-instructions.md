@@ -115,7 +115,7 @@ See [Instructions, skills, memory and preferences](../faq/instructions-skills-me
 - Your profiles are kept on your computer, in `instruction_profiles.json` in Qube's data folder, and included in Qube's backups (**Settings → Backup & restore**).
 - With the **Internal Engine**, they never leave your computer. With an **External Server**, they are sent to the server you configured, as part of each message, like the rest of the conversation.
 - Qube sends them to no other online service. Web searches are made from your question, not your instructions.
-- Qube's logs and **Under the hood** record whether a profile was active, its length and what it sets, never its text or name. The one exception is a detailed trace for troubleshooting, which records only when Qube is started with `QUBE_LLM_DEBUG=1`: it writes whole prompts, your instructions included, to the LLM debug log (see [Diagnostic logs](../faq/diagnostic-logs-advanced-settings.md)).
+- Qube's logs and **Under the hood** record whether a profile was active, its length and what it sets, never its text or name. The one exception is the **LLM debug log** for troubleshooting, which is off until you enable it under **Settings → Privacy & data**: it writes whole prompts, your instructions included, (see [Diagnostic logs](../faq/diagnostic-logs-advanced-settings.md)).
 
 ## If Qube can't read your saved instructions
 

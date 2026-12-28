@@ -80,7 +80,7 @@ python3 -m unittest tests.test_skills_registry tests.test_skills_activation test
 
 ### LLM debug log (prompt inspection)
 
-- **Path:** `~/.qube/logs/llm_debug.log`
+- **Path:** `~/.qube/logs/llm_debug.log` (switch it on first: **Settings → Privacy & data → LLM debug log**)
 - Search reconstructed prompt for:
 
 ```

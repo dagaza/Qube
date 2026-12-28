@@ -130,6 +130,46 @@ class DiagnosticFileSinkSettingsTests(unittest.TestCase):
             ):
                 self.assertFalse(effective_llm_debug_file_enabled())
 
+    def test_the_llm_debug_log_is_off_until_the_user_wants_it(self) -> None:
+        """It holds whole prompts and replies. No file is made, and what the logger gets goes nowhere."""
+        from core import app_settings, logging_bootstrap
+        from core.settings_store import get_settings_store
+
+        store, key = get_settings_store(), app_settings.KEY_LLM_DEBUG_LOG_FILE_ENABLED
+        had, before = store.contains(key), store.get(key)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "llm_debug.log"
+            try:
+                with patch("core.llm_debug_sink.default_llm_debug_log_path", return_value=path), \
+                        patch.object(logging_bootstrap, "_LLM_DEBUG_INIT", False), \
+                        patch("core.logging_bootstrap.llm_debug_log_env_override", return_value=None):
+                    store.remove(key)
+                    detach_llm_debug_file_sink()
+                    logging_bootstrap.init_llm_debug_logging()
+                    with patch.object(logging, "lastResort") as printed:
+                        logging.getLogger("Qube.NativeLLM.Debug").warning("made-up question")
+                    printed.handle.assert_not_called()
+                    self.assertFalse(app_settings.get_llm_debug_log_file_enabled())
+                    self.assertFalse(path.exists() or is_llm_debug_file_sink_attached())
+
+                    set_llm_debug_log_file_recording_enabled(True)
+                    logging.getLogger("Qube.NativeLLM.Debug").info("made-up answer")
+                    self.assertTrue(app_settings.get_llm_debug_log_file_enabled())
+                    self.assertIn("made-up answer", path.read_text(encoding="utf-8"))
+
+                    detach_llm_debug_file_sink()
+                    logging_bootstrap._LLM_DEBUG_INIT = False
+                    logging_bootstrap.init_llm_debug_logging()
+                    self.assertTrue(is_llm_debug_file_sink_attached(), "the next start keeps to it")
+                    detach_llm_debug_file_sink()
+            finally:
+                store.set(key, before, force=True) if had else store.remove(key)
+
+    def test_a_launch_setting_switches_the_llm_debug_log_on(self) -> None:
+        with patch.dict("os.environ", {"QUBE_LLM_DEBUG_LOG": "1"}, clear=False):
+            with patch("core.logging_bootstrap.get_llm_debug_log_file_enabled", return_value=False):
+                self.assertTrue(effective_llm_debug_file_enabled())
+
 
 if __name__ == "__main__":
     unittest.main()

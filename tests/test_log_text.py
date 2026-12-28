@@ -68,7 +68,81 @@ def test_a_search_in_memories_and_in_the_library(log: Any) -> None:
     assert sum(size(QUESTION) in line for line in log()) == 2 and _with_words(log()) == []
 
 
-def test_speaking_and_a_title(log: Any) -> None:
+@pytest.mark.parametrize(("wanted", "lines"), [(None, 0), ("0", 0), ("1", 1)])
+def test_a_title_leaves_no_file_unless_a_developer_wants_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, wanted: str | None, lines: int) -> None:
+    from core import title_generation_experiment as titles
+
+    path = tmp_path / "title_experiment.jsonl"
+    monkeypatch.setattr(titles, "_experiment_log_path", lambda: path)
+    monkeypatch.delenv("QUBE_TITLE_EVAL_MODE", raising=False)
+    monkeypatch.setenv("QUBE_TITLE_EXPERIMENT_LOG", wanted) if wanted else monkeypatch.delenv("QUBE_TITLE_EXPERIMENT_LOG", raising=False)
+    titles.log_title_experiment_run(titles.TitleExperimentRun(user_prompt=QUESTION, assistant_reply="Fine.", final_title="Accordions"))
+    assert (path.read_text(encoding="utf-8").count("Quillfeather") if path.exists() else 0) == lines
+
+
+@pytest.mark.parametrize(("name", "value"), [("", ""), ("QUBE_TITLE_EXPERIMENT_LOG", "1"), ("QUBE_TITLE_EVAL_MODE", "1"), ("QUBE_TITLE_EVAL_TOOL", "1")])
+def test_the_old_file_of_titles_is_deleted_unless_a_developer_wants_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log: Any, name: str, value: str) -> None:
+    from core.title_generation_experiment import remove_old_experiment_log
+
+    for variable in ("QUBE_TITLE_EXPERIMENT_LOG", "QUBE_TITLE_EVAL_MODE", "QUBE_TITLE_EVAL_TOOL"):
+        monkeypatch.delenv(variable, raising=False)
+    monkeypatch.setattr("os.path.expanduser", lambda path: path.replace("~", str(tmp_path)))
+    remove_old_experiment_log()
+    assert not (tmp_path / ".qube").exists(), "nothing there, nothing made"
+    logs = tmp_path / ".qube" / "logs"
+    logs.mkdir(parents=True)
+    old, other = logs / "title_experiment.jsonl", logs / "qube.log"
+    old.write_text(QUESTION, encoding="utf-8")
+    other.write_text("kept", encoding="utf-8")
+    if name:
+        monkeypatch.setenv(name, value)
+    remove_old_experiment_log()
+    assert old.exists() == bool(name) and other.read_text(encoding="utf-8") == "kept"
+    assert any("deleted title_experiment.jsonl" in line for line in log()) != bool(name)
+
+
+def test_a_file_that_is_in_use_doesnt_stop_the_start(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log: Any) -> None:
+    from core.title_generation_experiment import remove_old_experiment_log
+
+    for variable in ("QUBE_TITLE_EXPERIMENT_LOG", "QUBE_TITLE_EVAL_MODE", "QUBE_TITLE_EVAL_TOOL"):
+        monkeypatch.delenv(variable, raising=False)
+    monkeypatch.setattr("os.path.expanduser", lambda path: path.replace("~", str(tmp_path)))
+    logs = tmp_path / ".qube" / "logs"
+    logs.mkdir(parents=True)
+    (logs / "title_experiment.jsonl").write_text(QUESTION, encoding="utf-8")
+    monkeypatch.setattr(Path, "unlink", MagicMock(side_effect=PermissionError))
+    remove_old_experiment_log()
+    assert any("can't be deleted: PermissionError" in line for line in log()) and _with_words(log()) == []
+
+
+def test_only_a_real_start_deletes_it() -> None:
+    tree = ast.parse((ROOT / "main.py").read_text(encoding="utf-8"))
+    users = [node.name for node in tree.body if isinstance(node, ast.FunctionDef) and "remove_old_experiment_log()" in ast.unparse(node)]
+    assert users == ["run_application"]
+
+
+def test_no_log_with_text_from_chats_is_on_by_default() -> None:
+    """The schema decides, not the default in ``core.app_settings``."""
+    import json
+
+    from core import app_settings
+
+    schema = json.loads((ROOT / "assets/config/settings.schema.json").read_text(encoding="utf-8"))
+    keys = (app_settings.KEY_LLM_DEBUG_LOG_FILE_ENABLED, app_settings.KEY_ROUTING_DEBUG_LOG_ENABLED, app_settings.KEY_WEB_SEARCH_AUDIT_LOG_ENABLED)
+    assert [schema[key]["default"] for key in keys] == [False] * 3
+
+
+def test_the_routing_log_stays_off_when_the_setting_cant_be_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    from core import app_settings
+    from mcp.routing_debug import routing_debug_log_enabled
+
+    monkeypatch.delenv("QUBE_ROUTING_DEBUG_LOG", raising=False)
+    monkeypatch.setattr(app_settings, "get_routing_debug_log_enabled", MagicMock(side_effect=OSError))
+    assert not routing_debug_log_enabled()
+
+
+def test_speaking_and_a_title(log: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("QUBE_TITLE_EXPERIMENT_LOG", raising=False)  # else it writes a file of its own
     from core.title_generation_experiment import TitleExperimentRun, log_title_experiment_run
     from workers.stt_worker import STTWorker
 

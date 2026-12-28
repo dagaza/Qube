@@ -78,7 +78,7 @@ A skill is never cut part way: it is used whole or not at all. On a very small w
 
 - Qube stores your skills on your computer, in `instruction_profiles.json` in Qube's data folder, next to your custom instructions, and included in Qube's backups (**Settings → Backup & restore**). Resetting the AI & Models page keeps them.
 - With the **Internal Engine**, they never leave your computer. With an **External Server**, a skill is sent to the server you configured with each message that uses it.
-- Qube's logs record a skill of yours by an internal id, never its name or text. The one exception is a detailed trace for troubleshooting, which records only when Qube is started with `QUBE_LLM_DEBUG=1`: it writes whole prompts to the LLM debug log (see [Diagnostic logs](../faq/diagnostic-logs-advanced-settings.md)).
+- Qube's logs record a skill of yours by an internal id, never its name or text. The one exception is the **LLM debug log** for troubleshooting, which is off until you enable it under **Settings → Privacy & data**: it writes whole prompts (see [Diagnostic logs](../faq/diagnostic-logs-advanced-settings.md)).
 
 ## Related
 
