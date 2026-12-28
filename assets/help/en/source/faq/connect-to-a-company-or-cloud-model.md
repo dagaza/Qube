@@ -131,6 +131,7 @@ remote server, cloud API, Azure OpenAI, Azure AI Foundry, deployment, OpenAI-com
 
 ## Related
 
+- [Managed by your organisation](managed-by-your-organisation.md) — when your organisation has set up the connection
 - [Internal engine vs external server](internal-engine-vs-external-server.md) — which to use, context window, failed replies
 - [AI & Models settings](../features/settings/ai-models.md) — engine, connection and model
 - [Generation parameters](generation-parameters.md) — when Temperature applies

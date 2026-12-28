@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.67",
+  "corpus_version": "1.0.68",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -1555,7 +1555,40 @@
         "faq.internal_vs_external",
         "features.settings.ai_models",
         "faq.generation_parameters",
-        "features.settings.privacy_data"
+        "features.settings.privacy_data",
+        "faq.managed_by_organisation"
+      ]
+    },
+    {
+      "id": "faq.managed_by_organisation",
+      "path": "faq/managed-by-your-organisation.md",
+      "title": "Managed by your organisation",
+      "type": "faq",
+      "tags": [
+        "organisation",
+        "managed",
+        "policy",
+        "privacy"
+      ],
+      "synonyms": [
+        "set up by my organisation",
+        "my organisation has set up parts of qube",
+        "managed settings",
+        "company policy",
+        "group policy",
+        "locked setting",
+        "restricted by administrator",
+        "connection of your own switched off",
+        "address not allowed",
+        "egress record",
+        "can my company read my chats"
+      ],
+      "related": [
+        "index",
+        "faq.connect_other_server",
+        "features.settings.ai_models",
+        "features.settings.license",
+        "faq.audit_session_privacy"
       ]
     },
     {
@@ -2257,6 +2290,22 @@
       "doc_id": "faq.hardware_tuning_internal",
       "heading": "GPU layers above model depth",
       "answer": "If you set **GPU offload layers** **at or above** the layer count in your `.gguf`, llama.cpp offloads **every block that model has** — extra slider range is for **larger models**, not extra speed on a smaller file. Values above the model depth behave like **full offload** for that model. See **Hardware tuning (Internal Engine)**.",
+      "action_id": "open_settings_ai_models"
+    },
+    {
+      "id": "faq.managed_by_organisation.what",
+      "question_patterns": [
+        "set up by my organisation",
+        "managed by my organisation",
+        "organisation has set up",
+        "company policy",
+        "locked by administrator",
+        "why can't i change a connection",
+        "can my company read my chats"
+      ],
+      "doc_id": "faq.managed_by_organisation",
+      "heading": "What it is",
+      "answer": "If your organisation has set up parts of Qube, **Settings → AI & Models** says so at the top, with what is restricted. You can use its connections, but not change them. Your chats, memories and Library stay on this computer; a model server gets your messages and what a reply needs. For changes, ask whoever looks after your computer.",
       "action_id": "open_settings_ai_models"
     },
     {

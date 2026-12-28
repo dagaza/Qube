@@ -783,5 +783,24 @@
     "question": "Why does Temperature not apply to my company's server?",
     "expected_doc_ids": ["faq.internal_vs_external", "faq.generation_parameters", "features.settings.ai_models"],
     "must_mention": ["model's own settings"]
+  },
+  {
+    "category": "faq",
+    "question": "What does it mean that my organisation has set up parts of Qube?",
+    "expected_doc_ids": ["faq.managed_by_organisation"],
+    "must_mention": ["organisation", "administrator"],
+    "expected_canonical_id": "faq.managed_by_organisation.what"
+  },
+  {
+    "category": "faq",
+    "question": "Can my company read my chats in Qube?",
+    "expected_doc_ids": ["faq.managed_by_organisation", "faq.connect_other_server"],
+    "must_mention": ["server"]
+  },
+  {
+    "category": "faq",
+    "question": "What is the record of requests to servers that my organisation keeps?",
+    "expected_doc_ids": ["faq.managed_by_organisation", "faq.audit_session_privacy"],
+    "must_mention": ["inference_egress.jsonl"]
   }
 ]
