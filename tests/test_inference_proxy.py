@@ -1,4 +1,4 @@
-"""The way past a proxy: whose exceptions count, and what the user reads when it fails (external inference plan, C15a, CV77)."""
+"""The way past a proxy: whose exceptions count, and what the user reads when it fails (external inference plan, C15a, C15g, CV77)."""
 from __future__ import annotations
 
 import logging
@@ -7,17 +7,20 @@ import socket
 import threading
 import urllib.request
 from contextlib import contextmanager
+from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import httpx
 import pytest
 
+from core import app_settings
 from core.inference import consent, network
 from core.inference.client import InferenceClient
 from core.inference.connection_check import run_connection_test
-from core.inference.connections import InferenceConnection
+from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.errors import RequestFailed, from_exception
 from core.inference.network import ProxyUnusable, proxy_for
+from core.inference.report import connection_report
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error, model_list
 
 PASSWORD = "made-up-password"
@@ -418,3 +421,119 @@ def test_no_error_carries_the_password(monkeypatch) -> None:
     with pytest.raises(ProxyUnusable) as unusable:
         proxy_for(FAR)
     assert PASSWORD not in repr(unusable.value)
+
+
+# ---------------------------------------------------------------- the user's own choice (C15g)
+
+
+def _chosen(url: str, choice: str) -> InferenceConnection:
+    return replace(_to(url), proxy=choice)
+
+
+def _models(connection: InferenceConnection) -> None:
+    InferenceClient().get_json(connection, f"{connection.base_url}/models", timeouts=(2, 2))
+
+
+@pytest.mark.parametrize("system", ["http://127.0.0.1:9", "socks5://127.0.0.1:9", "http://127.0.0.1:port"])
+def test_no_proxy_whatever_the_system_says(server, monkeypatch, system) -> None:
+    monkeypatch.setenv("http_proxy", system)
+    _models(_chosen(server.base_url, "none"))
+    assert len(server.page_requests) == 1
+
+
+@pytest.mark.parametrize("exceptions", ["", "*"])
+def test_a_proxy_of_the_users_choice(server, proxy, monkeypatch, exceptions) -> None:
+    """It comes before the system's, and the system's exceptions are not for it."""
+    monkeypatch.setenv("http_proxy", "http://127.0.0.1:9")
+    monkeypatch.setenv("no_proxy", exceptions)
+    monkeypatch.setattr(network, "proxy_bypass", lambda _host: True)
+    _models(_chosen(server.base_url, f"http://{proxy.place}"))
+    assert proxy.asked == [("GET", f"{server.base_url}/models")] and len(server.page_requests) == 1
+
+
+def test_a_chosen_proxy_leads_to_an_encrypted_server(proxy) -> None:
+    with pytest.raises(RequestFailed):
+        _models(_chosen(FAR, f"http://{proxy.place}"))
+    assert proxy.asked == [("CONNECT", "llm.example.com:443")]
+
+
+@pytest.mark.parametrize("choice", ["", "none", "http://127.0.0.1:9"])
+def test_this_computer_is_always_asked_directly(server, monkeypatch, choice) -> None:
+    monkeypatch.setattr(InferenceConnection, "on_this_computer", True)
+    monkeypatch.setenv("http_proxy", "http://127.0.0.1:9")
+    _models(_chosen(server.base_url, choice))
+    assert len(server.page_requests) == 1
+
+
+def test_another_choice_counts_from_the_next_request(server, proxy) -> None:
+    client = InferenceClient()
+    for choice, through in (("none", 0), (f"http://{proxy.place}", 1), ("none", 1)):
+        client.get_json(_chosen(server.base_url, choice), f"{server.base_url}/models", timeouts=(2, 2))
+        assert len(proxy.asked) == through
+
+
+@pytest.mark.parametrize("typed, saved", [
+    ("", ""), ("  ", ""), ("none", "none"), (" None ", "none"), ("http://proxy.example.com:3128", "http://proxy.example.com:3128"),
+    (" proxy.example.com:3128/ ", "http://proxy.example.com:3128"), ("https://10.0.0.1:3128", "https://10.0.0.1:3128"),
+    ("HTTP://proxy:8080", "http://proxy:8080"), ("http://[fd00::1]:3128", "http://[fd00::1]:3128"),
+])
+def test_what_is_saved(typed, saved) -> None:
+    assert network.checked_choice(typed) == saved and network.checked_choice(saved) == saved
+
+
+@pytest.mark.parametrize("typed, says", [
+    (f"http://me:{PASSWORD}@proxy.example.com:3128", "Leave the name and the password out"), ("me@proxy.example.com", "Leave the name and the password out"),
+    ("socks5://127.0.0.1:1080", "can't use a SOCKS proxy"), ("ftp://127.0.0.1:9", "isn't a proxy's address"), ("http://", "isn't a proxy's address"),
+    ("http://127.0.0.1:port", "isn't a proxy's address"), ("http://proxy.example.com/proxy.pac", "isn't a proxy's address"),
+    ("http://proxy.example.com?x=1", "isn't a proxy's address"), ("http=10.0.0.1:80;https=10.0.0.1:81", "isn't a proxy's address"),
+    ("a proxy", "isn't a proxy's address"),
+])
+def test_what_is_refused(typed, says) -> None:
+    with pytest.raises(ValueError, match=says) as refused:
+        network.checked_choice(typed)
+    assert PASSWORD not in str(refused.value)
+
+
+def test_an_address_is_needed() -> None:
+    with pytest.raises(ValueError, match="isn't a proxy's address"):
+        network.checked_address(" ")
+
+
+@pytest.mark.parametrize("url, status", [(FAR, 407), (FAR, 502), (FAR, 403), ("http://10.0.0.1:8000/v1", 403), ("http://10.0.0.1:8000/v1", 502)])
+def test_whose_proxy_it_is(proxy, monkeypatch, url, status) -> None:
+    """The advice is about the system's proxy, or about the user's choice."""
+    proxy.status = status
+    chosen = _failed(_chosen(url, f"http://{proxy.place}"))
+    assert chosen.kind == "ProxyFailed" and "You chose this proxy in Manage connections → More options." in chosen.message
+    monkeypatch.setenv("all_proxy", f"http://{proxy.place}")
+    system = _failed(_to(url))
+    assert "choose “No proxy” in Manage connections → More options" in system.message and "You chose" not in system.message
+
+
+def test_a_chosen_proxy_that_is_not_there() -> None:
+    place = f"127.0.0.1:{_closed_port()}"
+    message = _failed(_chosen(FAR, f"http://{place}")).message
+    assert message.startswith(f"Can't reach the proxy {place}, which you chose for The server.") and message.endswith("Manage connections → More options.")
+
+
+def _failed(connection: InferenceConnection):
+    with pytest.raises(RequestFailed) as failed:
+        InferenceClient().complete(connection, {"messages": []}, timeouts=(2, 2))
+    return failed.value.failure
+
+
+def test_the_settings_and_the_report(_qube_app) -> None:
+    store = ConnectionStore()
+    before = app_settings.get_inference_connections()
+    try:
+        saved = store.add(FAR, proxy=" proxy.example.com:3128 ")
+        assert store.find(saved.id).proxy == "http://proxy.example.com:3128"
+        report = connection_report(saved)
+        assert "Proxy: one that the user chose" in report and "proxy.example.com" not in report
+        assert "Proxy: none" in connection_report(store.update(saved.id, proxy="none"))
+        with pytest.raises(ValueError, match="SOCKS"):
+            store.update(saved.id, proxy="socks5://127.0.0.1:1080")
+        assert "Proxy" not in connection_report(store.update(saved.id, proxy=""))
+        assert "proxy" not in app_settings.get_inference_connections()[saved.id]
+    finally:
+        app_settings.set_inference_connections(before)

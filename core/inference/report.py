@@ -20,6 +20,7 @@ from core.inference.connection_check import STEPS, TYPES, ConnectionCheck, reaso
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.errors import Failure
 from core.inference.locality import Locality, host_of, known
+from core.inference.network import NO_PROXY
 from core.inference.refusals import FIELDS
 from core.inference.thinking import STAYS, SWITCHES, thinks_by_itself
 
@@ -72,6 +73,8 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
         yield "Certificates: the system's, and a file"  # its path can hold a name
     if connection.client_cert_file:
         yield f"Client certificate: {'with a key file' if connection.client_key_file else 'one file'}"
+    if connection.proxy:
+        yield f"Proxy: {'none' if connection.proxy == NO_PROXY else 'one that the user chose'}"
     if failure:
         yield f"Now: {reason_of(failure)}"
 

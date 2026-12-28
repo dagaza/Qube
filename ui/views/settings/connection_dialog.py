@@ -44,6 +44,7 @@ from core.inference.connections import (
     clean_address,
 )
 from core.inference.locality import check_url, host_of
+from core.inference.network import NO_PROXY, checked_address
 from core.inference.report import connection_report
 from core.platform.frameless_window import apply_frameless_dialog_chrome, configure_frameless_dialog_host
 from core.theme.view_theme import view_resolved_theme
@@ -73,7 +74,8 @@ TYPES = [
     ("vLLM or SGLang", "vllm"), ("OpenAI-compatible", "openai"),
 ]
 SIGN_IN = [("None", "none"), ("API key", "bearer"), ("API key in a custom header", "header")]
-_MORE = ("env", "ca", "cert", "cert_key", "connect", "stall", "wall")  # the fields under "More options"
+PROXIES = [("The system's proxy", ""), ("No proxy", NO_PROXY), ("Another proxy", "own")]
+_MORE = ("env", "ca", "cert", "cert_key", "proxy_address", "connect", "stall", "wall")  # the fields under "More options"
 SAMPLING = [("Auto", "auto"), ("The model's own settings", "model_defaults"), ("Qube's settings", "qube_settings")]
 STEP_NAMES = {
     "address": "Address", "place": "Place", "reach": "Connection", "sign_in": "Sign-in", "server": "Server", "model": "Model",
@@ -327,6 +329,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.cert_key_edit = self._file(more, "cert_key", "Key file of the client certificate", "Only when the certificate file has no key",
                                         "Choose a key file", "Keys (*.key *.pem)")
         self.cert_key_edit.setToolTip("A PEM file without a password. Qube keeps only its path.")
+        self.proxy_btn = self._field(more, "proxy", "Proxy", _Choice(self, PROXIES))
+        self.proxy_btn.setToolTip("The way to a server elsewhere. Qube always asks a server on this computer directly.")
+        self.proxy_edit = self._line(more, "proxy_address", "Address of the proxy", "http://proxy.example.com:3128")
         self.connect_edit = self._line(more, "connect", "Longest wait for a connection, in seconds", "Auto")
         self.stall_edit = self._line(more, "stall", "Longest silence during a reply, in seconds", "Auto")
         self.wall_edit = self._line(more, "wall", "Longest reply, in seconds", "Auto")
@@ -344,9 +349,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._edits = {
             "name": self.name_edit, "address": self.address_edit, "header": self.header_edit, "key": self.key_edit, "model": self.model_edit,
             "window": self.window_edit, "env": self.env_edit, "ca": self.ca_edit, "cert": self.cert_edit,
-            "cert_key": self.cert_key_edit, "connect": self.connect_edit, "stall": self.stall_edit, "wall": self.wall_edit,
+            "cert_key": self.cert_key_edit, "proxy_address": self.proxy_edit, "connect": self.connect_edit, "stall": self.stall_edit, "wall": self.wall_edit,
         }
-        self._choices = {"type": self.type_btn, "auth": self.auth_btn, "sampling": self.sampling_btn}
+        self._choices = {"type": self.type_btn, "auth": self.auth_btn, "sampling": self.sampling_btn, "proxy": self.proxy_btn}
         for name, edit in self._edits.items():
             edit.textChanged.connect(lambda _text, name=name: self._on_edited(name))
         for name, choice in self._choices.items():
@@ -450,8 +455,10 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._end_test()
         self._shown_id, self._models = connection.id if connection else None, []
         c = connection or InferenceConnection("", "", "auto", "")
+        own_proxy = c.proxy not in ("", NO_PROXY)
         texts = {
             "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "model": c.model, "env": c.auth.env_var, "ca": c.ca_file, "cert": c.client_cert_file, "cert_key": c.client_key_file,
+            "proxy_address": c.proxy if own_proxy else "",
             "window": str(c.context_tokens or ""), "connect": _as_text(c.connect_timeout_s), "stall": _as_text(c.stall_timeout_s), "wall": _as_text(c.wall_timeout_s),
         }
         self._loading = True
@@ -459,12 +466,12 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             for name, text in texts.items():
                 self._edits[name].setText(text)
                 self._edits[name].setCursorPosition(0)
-            for name, value in (("type", c.server_type), ("auth", c.auth.type), ("sampling", c.sampling_mode)):
+            for name, value in (("type", c.server_type), ("auth", c.auth.type), ("sampling", c.sampling_mode), ("proxy", "own" if own_proxy else c.proxy)):
                 self._choices[name].show_value(value)
         finally:
             self._loading = False
         self._baseline = self._fields()
-        self.more_btn.setChecked(any(texts[n] for n in _MORE) or c.sampling_mode != "auto")
+        self.more_btn.setChecked(any(texts[n] for n in _MORE) or c.sampling_mode != "auto" or bool(c.proxy))
         self._builtin_note.setText(BUILTIN_TEXT.format(label=c.label))
         self._builtin_note.setVisible(self._is_builtin())
         self.key_edit.setPlaceholderText(STORED.get(secrets.where(c.id), "") if connection else "")
@@ -484,7 +491,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         """What can be used now, and which rows are there."""
         builtin, changed = self._is_builtin(), self.has_unsaved_changes()
         signs_in = self.auth_btn.value != "none"
-        for name, shown in (("header", self.auth_btn.value == "header"), ("key", signs_in), ("env", signs_in)):
+        for name, shown in (("header", self.auth_btn.value == "header"), ("key", signs_in), ("env", signs_in),
+                            ("proxy_address", self.proxy_btn.value == "own")):
             self._rows[name].setVisible(shown)
         for edit in self._edits.values():
             edit.setReadOnly(builtin or self._busy)
@@ -579,6 +587,12 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
                     ca_file, (cert_file, key_file) = certificates.checked(ca_file), certificates.checked_client(cert_file, key_file)
             except certificates.FileUnusable as e:
                 raise _NotUsable({"key": "cert_key"}.get(e.about, e.about), str(e)) from None
+            proxy = self.proxy_btn.value
+            if proxy == "own":
+                try:
+                    proxy = checked_address(text["proxy_address"])
+                except ValueError as e:
+                    raise _NotUsable("proxy_address", str(e)) from None
             connect, stall, wall = (_number(n, text[n], "Enter a number of seconds, or leave this empty.", at_least=1) for n in ("connect", "stall", "wall"))
         except _NotUsable as e:
             self._errors[e.field].setText(str(e))
@@ -590,7 +604,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             return None
         return InferenceConnection(
             self._shown_id or "", text["name"] or host_of(address), self.type_btn.value, address, text["model"], self.sampling_btn.value,
-            int(window) if window else None, connect, stall, wall, auth, ca_file, cert_file, key_file,
+            int(window) if window else None, connect, stall, wall, auth, ca_file, cert_file, key_file, proxy,
         ), key
 
     def _bring_into_view(self, widget: QWidget) -> None:
@@ -729,7 +743,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         connection, key = typed
         values = {name: getattr(connection, name) for name in (
             "server_type", "base_url", "model", "sampling_mode", "context_tokens", "connect_timeout_s", "stall_timeout_s", "wall_timeout_s", "auth", "ca_file",
-            "client_cert_file", "client_key_file")}
+            "client_cert_file", "client_key_file", "proxy")}
         values["label"] = self.name_edit.text()
         saved = self._store.update(connection.id, **values) if self._store.find(connection.id) else self._store.add(values.pop("base_url"), **values)
         failed = False

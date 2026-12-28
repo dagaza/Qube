@@ -108,8 +108,9 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
     if opened:
         return Failure("Incomplete", f"The connection to {label} broke; the reply may be incomplete.", detail=type(exc).__name__)
     if proxy and isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout)):
-        return Failure("ProxyFailed", f"Can't reach the proxy {proxy}, which your system uses for {label}. Check your network or VPN, and the "
-                                      "proxy in your system's settings.", detail=type(exc).__name__)
+        whose, where = ("you chose", _OPTIONS) if connection.proxy else ("your system uses", "your system's settings")
+        return Failure("ProxyFailed", f"Can't reach the proxy {proxy}, which {whose} for {label}. Check your network or VPN, and the proxy in {where}.",
+                       detail=type(exc).__name__)
     if timed_out:
         return Failure("Timeout", f"{label} didn't answer in time. It may be busy, or still loading its model.")
     if isinstance(exc, (httpx.ReadError, httpx.WriteError)) and connection.base_url.startswith("https://") and not connection.client_cert_file:
@@ -120,18 +121,25 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
 
 
 PROXY_MAY_PASS = ("502", "503", "504")  # the proxy didn't get through to the server
-_EXCEPT_IT = "If the server is on your network, add it to the proxy exceptions of your system."
+_OPTIONS = "Manage connections → More options"
+
+
+def _other_way(connection: InferenceConnection) -> str:
+    """What the user can do about the proxy."""
+    if connection.proxy:
+        return f"You chose this proxy in {_OPTIONS}."
+    return f"If the server is on your network, choose “No proxy” in {_OPTIONS}, or add it to the proxy exceptions of your system."
 
 
 def _from_proxy(status: str, connection: InferenceConnection, proxy: str) -> Failure:
     """The status isn't the server's, so it only goes into the detail."""
     label = connection.label
     if status == "407":
-        text = f"The proxy {proxy} wants a sign-in before it lets Qube through to {label}. Ask whoever runs your network. {_EXCEPT_IT}"
+        text = f"The proxy {proxy} wants a sign-in before it lets Qube through to {label}. Ask whoever runs your network. {_other_way(connection)}"
     elif status in PROXY_MAY_PASS:
-        text = f"The proxy {proxy} can't reach {label} ({status}). Check that the server is running. {_EXCEPT_IT}"
+        text = f"The proxy {proxy} can't reach {label} ({status}). Check that the server is running. {_other_way(connection)}"
     else:
-        text = f"The proxy {proxy} doesn't let Qube through to {label} ({status}). {_EXCEPT_IT}"
+        text = f"The proxy {proxy} doesn't let Qube through to {label} ({status}). {_other_way(connection)}"
     return Failure("ProxyFailed", text, detail=status)
 
 
@@ -166,7 +174,7 @@ def unusable_file(connection: InferenceConnection, why: FileUnusable) -> Failure
 def unusable_proxy(connection: InferenceConnection, socks_at: str) -> Failure:
     """Nothing was sent: Qube doesn't go round a proxy."""
     if socks_at:
-        return Failure("ProxyUnusable", f"Your system sends {connection.label} through a SOCKS proxy ({socks_at}), which Qube can't use. {_EXCEPT_IT}")
+        return Failure("ProxyUnusable", f"Your system sends {connection.label} through a SOCKS proxy ({socks_at}), which Qube can't use. {_other_way(connection)}")
     return Failure("ProxyUnusable", f"The proxy your system uses for {connection.label} isn't a valid address. Check your system's proxy settings.")
 
 
@@ -246,8 +254,8 @@ def from_response(response: httpx.Response, connection: InferenceConnection, *, 
     if proxy and status == 407:
         return _from_proxy("407", connection, proxy)
     if proxy and not detail and status in (403, 502, 503, 504):  # not in the words of such a server
-        text = (f"The proxy {proxy}, or something in front of {label}, refused the request (403). {_EXCEPT_IT}" if status == 403
-                else f"{label} didn't answer through the proxy {proxy} ({status}). Check that the server is running. {_EXCEPT_IT}")
+        text = (f"The proxy {proxy}, or something in front of {label}, refused the request (403). {_other_way(connection)}" if status == 403
+                else f"{label} didn't answer through the proxy {proxy} ({status}). Check that the server is running. {_other_way(connection)}")
         return Failure("ProxyFailed", text, detail=str(status))
     if status in (401, 403):  # its text can quote a part of the key
         return Failure("AuthRejected", f"{label} rejected the credentials ({status}).", status)

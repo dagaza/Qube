@@ -77,9 +77,10 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 Qube reaches servers through the **proxy** that your system is set to, as other programs do. A server on this computer is always asked directly.
 
-- **The server is on your network:** add it to the proxy exceptions in your system's settings, or on Linux to `NO_PROXY`. A name, an address and a range such as `10.0.0.0/8` all work there. On Windows and macOS a change counts from the next message on; on Linux, restart Qube.
+- **The server is on your network:** open the connection in **Manage connections…** and choose **More options** → **Proxy** → **No proxy**. Or add the server to the proxy exceptions in your system's settings, on Linux to `NO_PROXY`: that counts for other programs, too. A name, an address and a range such as `10.0.0.0/8` all work there. On Windows and macOS a change counts from the next message on; on Linux, restart Qube.
 - **The message names the proxy:** the proxy is off, refuses the way, or wants a sign-in. Ask whoever runs your network.
-- **SOCKS proxies** don't work with connections. An automatic setup script (**PAC**) is ignored: Qube then asks the server directly.
+- **Another proxy:** choose **Another proxy** in the same place and enter its address. It counts for that connection only, and the system's exceptions don't apply. A proxy that wants a name and a password works only as your system's proxy, because Qube doesn't save its password.
+- **SOCKS proxies** don't work with connections. An automatic setup script (**PAC**) is ignored: Qube then asks the server directly, unless you choose **Another proxy**.
 
 ## Get help with a connection
 

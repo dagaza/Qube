@@ -197,14 +197,16 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     dialog = open_dialog()
     dialog.new_btn.click()
     typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "model": "gemma", "window": "32,768",
-             "env": "LAB_KEY", "ca": ca.file, "cert": cert, "cert_key": key, "connect": "5", "stall": "60", "wall": "1200"}
+             "env": "LAB_KEY", "ca": ca.file, "cert": cert, "cert_key": key, "proxy_address": "http://proxy.example.com:3128", "connect": "5", "stall": "60", "wall": "1200"}
     for name, value in typed.items():
         dialog._edits[name].setText(value)
     _pick(dialog.type_btn, "OpenAI-compatible")
     _pick(dialog.auth_btn, "API key in a custom header")
     _pick(dialog.sampling_btn, "Qube's settings")
+    _pick(dialog.proxy_btn, "Another proxy")
     _save(dialog)
     own = store.all()[-1]
+    assert own.proxy == typed["proxy_address"]
     assert (own.label, own.server_type, own.model, own.sampling_mode, own.context_tokens) == ("Lab", "openai", "gemma", "qube_settings", 32768)
     assert (own.connect_timeout_s, own.stall_timeout_s, own.wall_timeout_s, own.auth) == (5, 60, 1200, AuthSpec("header", "X-API-Key", "LAB_KEY"))
     assert (own.ca_file, own.client_cert_file, own.client_key_file) == (ca.file, cert, key)
@@ -212,6 +214,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     _choose(dialog, "Lab")
     assert {n: e.text() for n, e in dialog._edits.items()} == typed | {"key": "", "window": "32768"}
     assert (dialog.type_btn.text(), dialog.auth_btn.text(), dialog.sampling_btn.text()) == ("OpenAI-compatible", "API key in a custom header", "Qube's settings")
+    assert dialog.proxy_btn.text() == "Another proxy"
     assert dialog._more.isVisible() and not dialog.has_unsaved_changes()
     dialog.window_edit.clear()
     dialog.wall_edit.clear()
@@ -757,3 +760,31 @@ def test_a_client_certificate_without_its_key(open_dialog, store, monkeypatch, t
     _choose(dialog, "LM Studio")
     _choose(dialog, "127.0.0.1")
     assert dialog.cert_edit.isVisible()
+
+
+def test_choosing_the_proxy(open_dialog, store) -> None:
+    """C15g. The address is asked for only when it is needed."""
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://127.0.0.1:9/v1")
+    dialog.more_btn.setChecked(True)
+    assert dialog.proxy_btn.text() == "The system's proxy" and not dialog.proxy_edit.isVisible()
+    _pick(dialog.proxy_btn, "Another proxy")
+    assert dialog.proxy_edit.isVisible()
+    dialog.more_btn.setChecked(False)
+    dialog.save_btn.click()
+    assert _error(dialog)[0] == "proxy_address" and "It looks like http://proxy.example.com:3128" in _error(dialog)[1] and dialog.proxy_edit.isVisible()
+    dialog.proxy_edit.setText("none")  # an address here, never a choice
+    _save(dialog)
+    assert store.all()[-1].proxy == "http://none"
+    _pick(dialog.proxy_btn, "No proxy")
+    assert not dialog.proxy_edit.isVisible() and dialog.has_unsaved_changes()
+    _save(dialog)
+    assert store.all()[-1].proxy == "none" and dialog.proxy_edit.text() == ""
+    _choose(dialog, "LM Studio")
+    assert not dialog.proxy_btn.isVisible()
+    _choose(dialog, "127.0.0.1")
+    assert dialog.proxy_btn.isVisible() and dialog.proxy_btn.text() == "No proxy"  # "More options" is open for it
+    _pick(dialog.proxy_btn, "The system's proxy")
+    _save(dialog)
+    assert store.all()[-1].proxy == ""

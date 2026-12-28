@@ -208,11 +208,11 @@ def _refuse(connection: InferenceConnection, url: str) -> None:
 
 
 def _proxy(connection: InferenceConnection) -> str | None:
-    """The one on the way to the server. Never to this computer, whatever the environment says (Q8)."""
+    """The one on the way to the server. Never to this computer, whatever the environment or the connection says (Q8)."""
     if connection.on_this_computer:
         return None
     try:
-        return proxy_for(connection.base_url)
+        return proxy_for(connection.base_url, connection.proxy)
     except ProxyUnusable as e:
         raise RequestFailed(unusable_proxy(connection, e.socks_at)) from None
 

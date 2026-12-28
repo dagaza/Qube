@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 from core import app_settings
 from core.inference import secrets
 from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
+from core.inference.network import checked_choice
 from core.network import is_port_open
 
 LMSTUDIO_ID = "builtin:lmstudio"
@@ -51,6 +52,7 @@ class InferenceConnection:
     ca_file: str = ""  # certificates that count beside the system's own; see core.inference.certificates
     client_cert_file: str = ""  # what shows the server who asks, for one that wants it
     client_key_file: str = ""  # empty: the key is in the certificate's file
+    proxy: str = ""  # empty: the system's; else see core.inference.network.checked_choice
 
     @property
     def chat_url(self) -> str:
@@ -163,6 +165,8 @@ def _checked(name: str, value: Any) -> Any:
     value = value.strip()
     if name == "base_url":
         return clean_address(value)
+    if name == "proxy":
+        return checked_choice(value)
     if name == "sampling_mode" and value not in SAMPLING_MODES:
         raise ValueError(f"sampling_mode: one of {', '.join(SAMPLING_MODES)}")
     return value or _DEFAULTS[name]
