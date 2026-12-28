@@ -934,7 +934,7 @@ No content is recorded. These are the measurements §7.7 and C19–C20 depend on
 3. Linux: the file `/etc/qube/policy.json`;
 4. `QUBE_POLICY_FILE`, only when none of these exists.
 
-A file (2 and 3) counts only if it and its folders belong to the system's administrator and nobody else can write them. Else it isn't used, and Settings says so. A policy from `QUBE_POLICY_FILE` works, but isn't trusted: consent given in advance, token commands and a licence in it don't count.
+A file (2 and 3) counts only if it and its folders belong to the system's administrator and nobody else can write them. Else it isn't used, and Settings says so. A policy from `QUBE_POLICY_FILE` works, but isn't trusted: consent given in advance, token commands, a licence and `allow_http_hosts` in it don't count.
 
 ```json
 {
@@ -2863,6 +2863,19 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a pattern that looks right and allows too much. So anything that can't be read exactly makes the policy invalid (`*` inside a host, a user name, a query).
 - **Tests:** `tests/test_policy_addresses.py`: a table of patterns and addresses, among them other ports, capital letters, IPv6, a dot at the end, `..` and `%2e`, `example.com.evil.example`, `notexample.com`.
 - **Acceptance:** C22's, and no request reaches a fake server that isn't on the list, for every kind of request.
+- **As built (2026-12-28, `3ce30857`):** `core/policy/addresses.py` reads a rule and compares it with a connection's address.
+  - **A rule that can't be read exactly** makes the policy unusable, as any wrong value does (CD71). `*` stands only for the port, or in front of the host as `*.`. Hosts are compared as they are asked for: small letters, no dot at the end, short IPv6 addresses, other scripts as `xn--…`. A test compares this with what `httpx` makes of the same address.
+  - **Exact also means:** `http://localhost:*` doesn't cover LM Studio and Ollama, whose connections use `127.0.0.1`. The guide (C23b) has to say so.
+  - **Connections that don't fit** aren't offered. They stay saved, as with C22b's. When the chosen one doesn't fit, `fallback` is used, and the client refuses that too if it doesn't fit.
+  - **When none is allowed,** the chat, Settings and the notice say so and send the user to whoever looks after the computer (moved here from C22b).
+  - **`require_tls`** is in `check_url`, so it holds wherever an address is judged. It doesn't concern servers on this computer, and it goes before `allow_http_hosts`.
+  - **`allow_http_hosts`** turns the refusal of a public `http://` address into a warning. The user is still asked for consent. It counts only from a trusted policy, like consent and token commands: otherwise anybody could switch that protection off with an environment variable.
+  - **Dots in a path** are refused for everybody, also as `%2e`, `%252e`, `..;x` or behind `%2f`.
+  - **Test connection** fails at its first step, before anything is sent.
+  - **For the administrator:** `Qube --check-policy` and the log name a mistake that is easy to make: a connection of the policy that its own rules shut out.
+  - **Found on the way (C22b):** with own servers switched off, a test of the organisation's connection with a key just typed was refused, because such a test has an id of its own. Fixed here.
+  - **Checked:** 166 new tests; 61 of 61 deliberate breakages noticed, one of them after a check was added; the CI imitation passes; 0 of 128 prompts changed; pictures looked at. Full suite: 27,461 tests, only the 2 known failures.
+  - **Not checked:** a real network with public addresses inside; the screens by hand.
 
 **C23 — Egress record (Team) and the deployment guide** (was C19, reduced per CD25).
 
@@ -3433,7 +3446,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C21d is built (`5f15a671`): a new installation starts with the organisation's server.
 - C22a is built (`8da4eeb9`): the policy can bring the organisation's licence.
 - C22b is built (`c66971f7`): the policy decides about the engine and the user's own servers.
-- **Next:** C22c.
+- C22c is built (`3ce30857`): the policy decides which addresses may be used.
+- **Next:** C23a.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3537,6 +3551,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C21d | Built | `5f15a671` | The first start with an organisation's server and folder with models (CD63, CD73) |
 | 2026-12-28 | C22a | Built | `8da4eeb9` | The organisation's licence in the policy (CD77) |
 | 2026-12-28 | C22b | Built | `c66971f7` | The engine and the user's own servers; the licence in `--check-policy` (CD76) |
+| 2026-12-28 | C22c | Built | `3ce30857` | Which addresses may be used (CD75, CD80) |
 
 ---
 
