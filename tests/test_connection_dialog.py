@@ -442,7 +442,7 @@ def test_a_typed_key_is_tested_without_touching_the_stored_one(open_dialog, stor
     meanwhile = []
     server.reply = lambda handler, body: (meanwhile.append(secrets.resolve(own.id)), FINE(handler, body))
     _test(dialog)
-    assert meanwhile == ["the-old-made-up-key"], "a chat goes on with the stored key"
+    assert meanwhile == ["the-old-made-up-key"] * 2, "a chat goes on with the stored key, during the reply and the question whether it can think"
     assert "works" in dialog.status.text() and keychain.kept == {own.id: "the-old-made-up-key"} and secrets._lent == {}
 
 

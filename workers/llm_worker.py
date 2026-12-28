@@ -70,7 +70,7 @@ from core.inference.request_builder import chat_request, normalize_roles, prompt
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
-from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, ask_without, not_known_to, switches_for
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, WHEN_ASKED, JobReply, ask, ask_without, asks_for, not_known_to, switches_for, thinks_by_itself
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
@@ -891,12 +891,14 @@ class LLMWorker(QThread):
         return model_name(server.model[1])
 
     def may_choose_to_think(self) -> bool:
-        """Whether the Think button means something for the external server's model: it was seen to think, and Qube doesn't
-        know that it always does. Asks no server (C17b)."""
+        """Whether the Think button means something for the external server's model: it was seen to think, by itself or when
+        asked, and Qube doesn't know that it always does. Asks no server (C17b, C17c)."""
         if not self._uses_external_http():
             return False
         connection, model = self.connection, self._external_model_name()
         facts = ConnectionStore().capabilities(connection, model)
+        if facts.get("thinks_when_asked"):
+            return True
         return bool(facts.get("thinks")) and facts.get("thinking_off") != STAYS and (connection.id, connection.base_url, model) not in self._always_thinks
 
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
@@ -1541,18 +1543,20 @@ class LLMWorker(QThread):
         if key in self._always_thinks:
             return first
         known = ConnectionStore().capabilities(connection, model).get("thinking_off")
-        for name in sorted(SWITCHES, key=lambda name: name != known):
+        asked = payload.items() >= WHEN_ASKED.items()  # then the same request without that is one without thinking
+        payload = {field: value for field, value in payload.items() if not asked or field not in WHEN_ASKED}
+        for name in ([""] if asked else []) + sorted(SWITCHES, key=lambda name: name != known):
             consumer = new_consumer()
             reply = consumer.result
             reply.started_at, reply.retries = first.started_at, [*first.retries, "EmptyAnswer"]
-            again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES[name]}
+            again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES.get(name, {})}
             reader = self._active_stream = inference_client.stream_chat(
                 connection, again, timeouts=self._turn_timeouts(connection), model=model
             )
             consumer.run(reader.events(lambda: self._cancel_requested), connection, unmarked=first.unmarked_reasoning, instead_of=first)
             self._close_active_stream()
             if reply.text.strip():
-                if name != known:
+                if name and name != known:
                     ConnectionStore().learn(connection, model, thinking_off=name)
                 reply.reasoned, reply.first_reasoning_at = True, first.first_reasoning_at
                 self._turn_reasoning_info = {**(self._turn_reasoning_info or {}), "cut_short": "ended" if first.finish == "stop" else "tokens"}
@@ -1577,6 +1581,13 @@ class LLMWorker(QThread):
             self._always_thinks.add((connection.id, connection.base_url, model))
         elif switch and reply.text.strip() and ConnectionStore().capabilities(connection, model).get("thinking_off") != switch:
             ConnectionStore().learn(connection, model, thinking_off=switch)
+
+    def _learn_whether_it_waits_to_be_asked(self, connection: InferenceConnection, reply: TurnResult) -> None:
+        """After a request that didn't ask a model to think which did so only when asked. It thinks by itself now, or the
+        user wanted thinking and the server refused to be asked: then that is forgotten (C17c)."""
+        counted = reply.usage.reasoning_tokens if reply.usage else None
+        if reply.reasoned or counted or (self._turn_think and reply.text.strip()):
+            ConnectionStore().learn(connection, self._external_model_name(), thinks_when_asked=None)
 
     def _learn_that_it_thinks(self, connection: InferenceConnection, known: str, reply: TurnResult) -> None:
         """The model's next replies get room for it (CD18). A server may only count the thinking, and not show it."""
@@ -3190,6 +3201,7 @@ class LLMWorker(QThread):
         progress.update(started_at=now, phase_at=now, phase="reading")
         connection = _server_of(self).connection
         status, only_thinking, room = "ok", False, 0
+        on: dict[str, Any] = {}  # what makes a model think that does so only when asked
         how: dict[str, Any] = {"tries": 0}
 
         def send(fields: dict[str, Any], times: int) -> JobReply:
@@ -3201,11 +3213,18 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times + (0 if fields else room), sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
-            reader = inference_client.stream_chat(connection, payload | fields, timeouts=(30, read_timeout_s), model=self._external_model_name())
+            reader = inference_client.stream_chat(connection, payload | (fields or on), timeouts=(30, read_timeout_s), model=self._external_model_name())
             try:
                 return read(reader.events(job_cancel.is_set), keep=think and not fields)
+            except RequestFailed as e:
+                if fields or not on or not not_known_to(e.failure):
+                    raise
+                on.clear()  # the server refuses to be asked
             finally:
                 reader.close()
+            reply = send(fields, times)
+            ConnectionStore().learn(connection, self._external_model_name(), thinks_when_asked=None)
+            return reply
 
         def read(events: Iterable[Any], *, keep: bool) -> JobReply:
             nonlocal n_tokens
@@ -3267,7 +3286,8 @@ class LLMWorker(QThread):
             connection = self._connection_for_request()
             asked = _helper_messages(connection, messages)
             facts = ConnectionStore().capabilities(connection, self._external_model_name())
-            room = CHAT_ALLOWANCE_TOKENS if facts.get("thinks") else 0  # as in a chat: the limit is for the report itself
+            on = dict(asks_for(facts, think))
+            room = CHAT_ALLOWANCE_TOKENS if on or thinks_by_itself(facts) else 0  # as in a chat: the limit is for the report itself
             reply = self._ask_for_a_job(connection, task, send, may_think=True, cancelled=job_cancel.is_set, think=think)
             text, only_thinking = reply.text, reply.only_thinking
             if job_cancel.is_set():
@@ -6363,7 +6383,9 @@ class LLMWorker(QThread):
         consumer = _new_consumer()
         reply = consumer.result
         answer_limit = max_tokens = int(gen_params["max_tokens"])
-        thinks = str(ConnectionStore().capabilities(connection, self._external_model_name()).get("thinks") or "")
+        facts = ConnectionStore().capabilities(connection, self._external_model_name())
+        on = asks_for(facts, self._turn_think)  # C17c: what makes a model think that does so only when asked
+        thinks = str(facts.get("thinks") or "marked") if on else thinks_by_itself(facts)
         wished = answer_limit + (CHAT_ALLOWANCE_TOKENS if thinks else 0)
         wanted = max(answer_limit, min(wished, self._most_the_context_limit_allows()))
         complete, count, cut = messages, _token_estimate(self), False
@@ -6394,7 +6416,7 @@ class LLMWorker(QThread):
                     sampling={"temperature": gen_params["temperature"], **gen_params["sampling_overrides"]},
                     window=_window_of(_server_of(self)), stream=True, count=count,
                 )
-                payload.update(SWITCHES.get(switch, {}))
+                payload.update(on or SWITCHES.get(switch, {}))
                 max_tokens = payload["max_tokens"]
                 self._safe_truth_diff_l1_engine_request(payload)
                 reader = self._active_stream = inference_client.stream_chat(
@@ -6407,6 +6429,10 @@ class LLMWorker(QThread):
                     off=("known" if switch == known_way else "trial") if switch else "",
                 )
                 refused = reply.failure is not None and not_known_to(reply.failure)
+                if on and refused and not self._cancel_requested:
+                    on = {}
+                    consumer, reply = _afresh(reply.failure.kind)
+                    continue
                 if switch and reply.first_text_at is None and not self._cancel_requested and (refused or reply.reasoned):
                     ways.pop(0)
                     self._turn_reasoning_text = ""  # of a switch that has worked until now
@@ -6423,7 +6449,9 @@ class LLMWorker(QThread):
                 messages, count = again
                 consumer, reply = _afresh("ContextOverflow")
             cut = self._learn_from_count(connection, messages, reply)
-            self._learn_that_it_thinks(connection, thinks, reply)
+            self._learn_that_it_thinks(connection, str(facts.get("thinks") or ""), reply)
+            if facts.get("thinks_when_asked") and not on:
+                self._learn_whether_it_waits_to_be_asked(connection, reply)
             if asked_without:
                 self._learn_about_the_switch(connection, switch, reply)
             if reply.answer_as_reasoning:

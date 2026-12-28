@@ -73,6 +73,11 @@ def test_a_click_is_kept_for_both_engines(bench) -> None:
     assert not app_settings.is_think_on() and not bench.view.think_btn.isChecked()
 
 
+def test_a_model_that_thinks_only_when_asked(bench) -> None:
+    learn(bench, thinks_when_asked=True)
+    assert shown(bench) and not bench.view.think_btn.isChecked()
+
+
 @pytest.mark.parametrize("facts", [{}, {"thinks": "marked", "thinking_off": "stays"}, {"thinking_off": "effort"}])
 def test_no_button_without_a_choice(bench, facts) -> None:
     learn(bench, **facts)

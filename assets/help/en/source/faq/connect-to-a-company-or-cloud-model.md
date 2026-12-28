@@ -31,7 +31,7 @@ A **connection** tells Qube which server answers your chats. LM Studio and Ollam
 
 ## Connection test: what each step means
 
-The test sends a short, fixed text and nothing of yours.
+The test sends a few short, fixed texts and nothing of yours.
 
 | Step | When it fails, or has a note |
 |---|---|
@@ -41,7 +41,7 @@ The test sends a short, fixed text and nothing of yours.
 | **Server**, **Model** | Something else answers there, the server is still loading, or it doesn't have this model |
 | **Reply** | The line says what the server objected to. If it refuses a setting such as Top-K, Qube leaves that out from then on |
 | **Context window** | The server doesn't say how large it is. Enter it if you know it; otherwise Qube finds out when a chat gets too long |
-| **Thinking** | Whether the model thinks before it answers, and whether Qube can switch that off. If it can, the **Think** button in **Conversations** decides for your chats |
+| **Thinking** | Whether the model thinks before it answers: by itself, only when asked, or not at all. If Qube can switch that on or off, the **Think** button in **Conversations** decides for your chats |
 
 You can save a connection that fails the test, for example while the server is off.
 

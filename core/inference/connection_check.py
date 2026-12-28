@@ -21,11 +21,12 @@ from core.inference.locality import Locality, check_url, classify, host_of
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.request_builder import chat_request
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
-from core.inference.thinking import SWITCHES, not_known_to
+from core.inference.thinking import SWITCHES, WHEN_ASKED, not_known_to
 from core.inference.waiting import unless
 
 STEPS = ("address", "place", "reach", "sign_in", "server", "model", "reply", "window", "thinking")
 MESSAGES = [{"role": "system", "content": "This is a connection test."}, {"role": "user", "content": "Reply with the word OK."}]
+A_SUM = [MESSAGES[0], {"role": "user", "content": "What is 17 times 24, minus 9?"}]  # nothing to think about in the other (CV88)
 _REPLY_TOKENS = 64  # some services refuse a limit that leaves a thinking model no room at all
 _PAGES = (10.0, 20.0)  # to connect, and to answer: a gateway far away may be slow
 _CONNECT_S, _SILENCE_S = 20.0, 180.0  # as in a chat
@@ -78,7 +79,7 @@ class ConnectionCheck:
         if self.connection.model and not now.model:
             store.set_model(now.id, self.connection.model)
         if "reply" in self.steps and self.steps["reply"].state in ("ok", "note"):
-            store.learn(now, self.model, **{"refused": None, "no_system": None, **self.facts})
+            store.learn(now, self.model, **{"refused": None, "no_system": None, "thinks_when_asked": None, **self.facts})
 
 
 _last: dict[str, ConnectionCheck] = {}  # by the connection's id, until Qube closes
@@ -246,10 +247,10 @@ class _Run:
         self.say("reply", "ok", f"It answered after {check.first_word_s or 0:.1f} s."
                  + (" Qube leaves out what this model refuses." if refused else ""))
 
-    def _ask(self, extra: dict[str, Any], facts: dict[str, Any]) -> tuple[str, str | None]:
+    def _ask(self, extra: dict[str, Any], facts: dict[str, Any], messages: list[dict[str, str]] = MESSAGES) -> tuple[str, str | None]:
         """The reply's text and why it ended. The request is one that Qube really sends, for the server may refuse a part of it."""
         connection = self._check.connection
-        payload = chat_request(connection, MESSAGES, max_tokens=_REPLY_TOKENS, sampling=_sampling(connection), window=None, stream=True, job=True)
+        payload = chat_request(connection, messages, max_tokens=_REPLY_TOKENS, sampling=_sampling(connection), window=None, stream=True, job=True)
         timeouts = connection.connect_timeout_s or _CONNECT_S, connection.stall_timeout_s or _SILENCE_S
         self._reasoned, started, text, finish = False, time.monotonic(), "", None
         first: float | None = None
@@ -300,7 +301,11 @@ class _Run:
     def thinking(self) -> None:
         check = self._check
         if not self._reasoned:
-            self.say("thinking", "ok", "The model answers without thinking first.")
+            if self._thinks_when_asked():
+                check.facts["thinks_when_asked"] = True
+                self.say("thinking", "ok", "The model thinks only when asked to. The Think button decides that for your chats.")
+            else:
+                self.say("thinking", "ok", "The model answers without thinking first.")
             return
         self.say("thinking", "running", "The model thinks before it answers. Trying to switch that off.")
         check.facts["thinking_off"] = None
@@ -317,6 +322,17 @@ class _Run:
                 self.say("thinking", "ok", "The model thinks before it answers. Qube can switch that off: for chats with the Think button, for background jobs by itself.")
                 return
         self.say("thinking", "note", "The model thinks before it answers, and that can't be switched off. Background jobs take longer.", "stays")
+
+    def _thinks_when_asked(self) -> bool:
+        """One more short request (C17c). Ollama's and LM Studio's models think by themselves, or can't be asked this way."""
+        if self._check.connection.server_type in ("ollama", "lmstudio"):
+            return False
+        self.say("thinking", "running", "Trying whether the model can think before it answers.")
+        try:
+            self._ask(WHEN_ASKED, dict(self._check.facts), A_SUM)
+        except RequestFailed:
+            return False  # a server that refuses the field; the model has just answered without it
+        return self._reasoned
 
 
 def _sampling(connection: InferenceConnection) -> dict[str, Any]:

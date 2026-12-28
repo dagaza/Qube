@@ -11,7 +11,7 @@ import pytest
 
 from core import app_settings
 from core.inference import connection_check, locality
-from core.inference.connection_check import MESSAGES, STEPS, run_connection_test
+from core.inference.connection_check import A_SUM, MESSAGES, STEPS, run_connection_test
 from core.inference.connections import AuthSpec, ConnectionStore, InferenceConnection
 from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import (
@@ -74,7 +74,7 @@ def test_a_server_that_works(server) -> None:
     assert {n: s.text for n, s in check.steps.items() if n in ("place", "sign_in", "server", "model", "window")} == {
         "place": "On this computer.", "sign_in": "No key is used.", "server": "vLLM or SGLang, with 1 chat model.", "model": "m.", "window": "8,192 tokens."}
     ended = [s.name for s in heard if s.state != "running"]
-    assert ended == list(STEPS) and [s.name for s in heard if s.state == "running"] == ["address", "reach", "model", "reply", "window"]
+    assert ended == list(STEPS) and [s.name for s in heard if s.state == "running"] == ["address", "reach", "model", "reply", "window", "thinking"]
 
 
 def test_only_fixed_words_are_sent(server, monkeypatch) -> None:
@@ -84,6 +84,11 @@ def test_only_fixed_words_are_sent(server, monkeypatch) -> None:
     run_connection_test(at(server))
     assert len(server.requests) == 3 and all(r.body["messages"] == MESSAGES for r in server.requests)
     assert [m["content"] for m in MESSAGES] == ["This is a connection test.", "Reply with the word OK."]
+    server.reset()
+    server.reply = FINE
+    run_connection_test(at(server))
+    assert [r.body["messages"] for r in server.requests] == [MESSAGES, A_SUM]
+    assert [m["content"] for m in A_SUM] == ["This is a connection test.", "What is 17 times 24, minus 9?"]
 
 
 def test_it_sends_what_qube_sends(server) -> None:
@@ -272,6 +277,45 @@ def test_thinking(server, field, learned, state) -> None:
 def test_a_switch_the_server_refuses(server) -> None:
     server.reply = lambda handler, body: (error(400, "bad") if "reasoning_effort" in body else switched_off_by("chat_template_kwargs"))(handler, body)
     assert run_connection_test(at(server)).facts["thinking_off"] == "template"
+
+
+def shy(name: str):
+    """As Gemma 4 E2B: asked to think, it still answers the simplest question at once (CV88)."""
+    return lambda handler, body: (THOUGHT if body.get("chat_template_kwargs", {}).get(name) is True
+                                  and "OK" not in body["messages"][-1]["content"] else FINE)(handler, body)
+
+
+@pytest.mark.parametrize("name", ["enable_thinking", "thinking"])
+def test_a_model_that_thinks_only_when_asked(server, name) -> None:
+    """One more request finds that out, whichever name its template knows (CV87)."""
+    server.reply = shy(name)
+    check = run_connection_test(at(server))
+    assert check.works and check.facts == {"thinks_when_asked": True} and "only when asked" in check.steps["thinking"].text
+    assert [r.body.get("chat_template_kwargs") for r in server.requests] == [None, {"enable_thinking": True, "thinking": True}]
+
+
+@pytest.mark.parametrize("reply", [FINE, error(400, "Unknown field"), error(500, "Out of order")])
+def test_a_model_that_never_thinks(server, reply) -> None:
+    """The answer without the field stands, whatever the server says to the other one."""
+    server.reply = lambda handler, body: (reply if "chat_template_kwargs" in body else FINE)(handler, body)
+    check = run_connection_test(at(server))
+    assert check.works and check.facts == {} and check.steps["thinking"].text == "The model answers without thinking first."
+    assert len(server.requests) == 2
+
+
+@pytest.mark.parametrize("kind", ["ollama", "lmstudio"])
+def test_programs_whose_models_are_not_asked(server, kind) -> None:
+    server.reply = shy("enable_thinking")
+    assert "thinks_when_asked" not in run_connection_test(at(server, server_type=kind)).facts and len(server.requests) == 1
+
+
+def test_a_later_test_forgets_it(server) -> None:
+    store = ConnectionStore()
+    saved = store.add(server.base_url, label="Mine", server_type="openai", model="m")
+    for reply, kept in ((shy("thinking"), True), (FINE, None)):
+        server.reply = reply
+        run_connection_test(saved).keep(store)
+        assert store.capabilities(saved, "m").get("thinks_when_asked") is kept
 
 
 def test_thinking_that_only_shows_in_the_numbers(server) -> None:

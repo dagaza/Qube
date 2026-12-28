@@ -233,7 +233,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.test_btn = QPushButton("Test connection")
-        self.test_btn.setToolTip("Sends the server a short, fixed text, and nothing of yours.")
+        self.test_btn.setToolTip("Sends the server a few short, fixed texts, and nothing of yours.")
         self.test_btn.clicked.connect(self._on_test)
         self.report_btn = QPushButton(COPY_REPORT)
         self.report_btn.setToolTip(REPORT_TIP)

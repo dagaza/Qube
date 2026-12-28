@@ -21,7 +21,7 @@ from core.inference.connections import ConnectionStore, InferenceConnection, mod
 from core.inference.errors import Failure
 from core.inference.locality import Locality, host_of, known
 from core.inference.refusals import FIELDS
-from core.inference.thinking import STAYS, SWITCHES
+from core.inference.thinking import STAYS, SWITCHES, thinks_by_itself
 
 _ERRORS = 10
 _LONGEST_NAME = 120
@@ -83,10 +83,12 @@ def _model(connection: InferenceConnection, model: str, facts: dict[str, Any], w
                                                        ("whole reply", connection.wall_timeout_s)) if value]
     if limits:
         yield f"Longest waits set by the user: {', '.join(limits)}"
-    if facts.get("thinks") in ("marked", "unmarked"):
+    if thinks_by_itself(facts) in ("marked", "unmarked"):
         off = facts.get("thinking_off")
         yield (f"Thinks before it answers: yes, {facts['thinks']}"
                + (f"; switched off with {off}" if off in tuple(SWITCHES) else "; can't be switched off" if off == STAYS else ""))
+    if facts.get("thinks_when_asked") is True:
+        yield "Thinks before it answers: only when asked"
     refused = facts.get("refused")
     if isinstance(refused, dict) and (fields := [_refused(n, refused[n]) for n in FIELDS if refused.get(n)]):
         yield f"Refuses: {', '.join(fields)}"

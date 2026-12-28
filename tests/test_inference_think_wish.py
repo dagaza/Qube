@@ -465,3 +465,104 @@ def test_other_background_jobs_do_not_follow_the_button(bench) -> None:
     finally:
         get_settings_store().remove(app_settings.KEY_NATIVE_REASONING_DISPLAY)
     assert switches(bench) == [{}] and limits(bench) == [1000]
+
+
+# ---------------------------------------------------------------- models that think only when asked (C17c)
+
+
+ON = {"chat_template_kwargs": {"enable_thinking": True, "thinking": True}}
+
+
+def shy(name: str = "enable_thinking", fine=FINE, thinks=THINKS):
+    """Thinks only when asked to, by the name its template knows."""
+    return lambda h, body: (thinks if body.get("chat_template_kwargs", {}).get(name) is True else fine)(h, body)
+
+
+@pytest.mark.parametrize("name", ["enable_thinking", "thinking"])
+def test_it_is_asked_to_think(bench, name) -> None:
+    """Gemma 4 knows the first name, Granite 3.2 and DeepSeek-V3.1 the second (CV87)."""
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = shy(name)
+    turn = bench.ask(think=True)
+    assert switches(bench) == [ON] and limits(bench) == [4096 + ROOM]
+    assert (turn.reasoning, turn.saved_reply) == ("Hm. Well.", "Thought through.") and record(bench)["think"] is True
+    bench.ask(think=True)
+    assert switches(bench, 1) == [ON] and limits(bench)[-1] == 4096 + ROOM
+
+
+@pytest.mark.parametrize("thinks", [None, "marked"])
+@pytest.mark.parametrize("wish", [False, None])
+def test_otherwise_nothing_is_sent_to_it(bench, wish, thinks) -> None:
+    learn(bench, thinks_when_asked=True, thinks=thinks)
+    bench.server.reply = shy()
+    assert bench.ask(think=wish).saved_reply == "Fine." and switches(bench) == [{}] and limits(bench) == [4096]
+    assert fact(bench, "thinks_when_asked") is True
+
+
+def test_a_server_that_does_not_take_the_question_any_more(bench) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = lambda h, body: (REFUSED if "chat_template_kwargs" in body else FINE)(h, body)
+    turn = bench.ask(think=True)
+    assert switches(bench) == [ON, {}] and turn.shown == "Fine." and not turn.explained
+    assert fact(bench, "thinks_when_asked") is None and record(bench)["retries"] == ["Refused"]
+
+
+def test_trouble_does_not_make_qube_forget_it(bench) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = error(500, "model requires more system memory")
+    assert "more system memory" in bench.ask(think=True).explained and fact(bench, "thinks_when_asked") is True
+    assert report(bench, True).status == "failed" and fact(bench, "thinks_when_asked") is True
+
+
+def test_a_question_it_did_not_think_about(bench) -> None:
+    """Such a model may answer an easy one at once. It is asked again the next time."""
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = FINE
+    assert bench.ask(think=True).saved_reply == "Fine." and fact(bench, "thinks_when_asked") is True
+
+
+def test_a_server_that_was_started_with_thinking_on(bench) -> None:
+    """The model thinks by itself now, so "off" needs a switch from the next reply on."""
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = thinker("reasoning_effort")
+    assert bench.ask(think=False).reasoning and fact(bench, "thinks_when_asked") is None and fact(bench, "thinks") == "marked"
+    assert bench.ask(think=False).saved_reply == "Fine." and switches(bench) == [{}, EFFORT]
+
+
+@pytest.mark.parametrize("end", ["length", "stop"])
+def test_only_thinking_then_it_is_not_asked_again(bench, end) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = shy(thinks=stream(reasoning("Hm."), finish(end)))
+    turn = bench.ask(think=True)
+    assert switches(bench) == [ON, {}] and turn.saved_reply == "Fine." and fact(bench) is None and not bench.worker._always_thinks
+    assert [n["kind"] for n in turn.notices] == ["answered_without_thinking"]
+
+
+@pytest.mark.parametrize("think", [True, False])
+def test_a_report_of_such_a_model(bench, think) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = shy()
+    result = report(bench, think)
+    assert switches(bench) == [ON if think else {}] and limits(bench) == [1000 + ROOM if think else 1000]
+    assert result.text == ("Thought through." if think else "Fine.") and bool(result.reasoning) is think
+
+
+def test_a_report_that_was_only_thinking_is_not_asked_to_think_again(bench) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = shy(thinks=ALL_THOUGHT)
+    result = report(bench, True)
+    assert switches(bench) == [ON, EFFORT] and result.text == "Fine." and result.reasoning["text"] == "Hm."
+
+
+def test_a_report_when_the_question_is_refused(bench) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = lambda h, body: (REFUSED if "chat_template_kwargs" in body else FINE)(h, body)
+    result = report(bench, True)
+    assert result.text == "Fine." and switches(bench) == [ON, {}] and fact(bench, "thinks_when_asked") is None
+
+
+def test_background_jobs_never_ask_it_to_think(bench) -> None:
+    learn(bench, thinks_when_asked=True)
+    bench.server.reply = lambda h, body: completion("[]")(h, body)
+    bench.worker.generate(task=PrimaryEngineTask.memory_extraction, system="s", user="u", max_tokens=1000)
+    assert switches(bench) == [{}]

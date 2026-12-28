@@ -286,6 +286,8 @@ def test_settings_and_the_toolbar_agree(window, asked) -> None:
      "Connected · on this computer · answers with gemma · context window: 8,192 tokens"),
     (InferenceConnection("x", "X", "vllm", "http://192.168.1.2/v1", "m"), Loaded(32768), {"thinks": "marked"},
      "Connected · on your private network · context window: 32,768 tokens · thinks before it answers"),
+    (InferenceConnection("x", "X", "vllm", "http://192.168.1.2/v1", "m"), Loaded(), {"thinks": "marked", "thinks_when_asked": True},
+     "Connected · on your private network · can think before it answers"),
     (InferenceConnection("x", "X", "openai", "https://8.8.8.8/v1", "m"), Loaded(), {"context_tokens": 4096}, "Connected · on the internet · context window: 4,096 tokens"),
     (InferenceConnection("x", "X", "openai", "https://8.8.8.8/v1", "m", context_tokens=2048), Loaded(4096), {}, "Connected · on the internet · context window: 2,048 tokens"),
     (InferenceConnection("x", "X", "ollama", "http://127.0.0.1:9/v1", "m"), Loaded(0), {}, "Connected · on this computer"),

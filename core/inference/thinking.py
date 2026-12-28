@@ -16,6 +16,9 @@ SWITCHES: dict[str, dict[str, Any]] = {
     "effort": {"reasoning_effort": "none"},  # new vLLM, SGLang, llama-server, Ollama; LM Studio where the model allows it
     "template": {"chat_template_kwargs": {"enable_thinking": False}},  # older vLLM and llama-server
 }
+WHEN_ASKED: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": True, "thinking": True}}
+"""For models that think only when a request asks for it (``thinks_when_asked``): Gemma 4 knows the first name, Granite 3.2 and
+DeepSeek-V3.1 the second (CV87). Servers ignore the other. Never ``reasoning_effort``, which others refuse (CV82)."""
 STAYS = "stays"  # neither turns it off
 CHAT_ALLOWANCE_TOKENS = 4096  # a chat reply's room for thinking, on top of its limit (CD18)
 
@@ -37,10 +40,20 @@ def not_known_to(failure: Failure) -> bool:
     return failure.kind in ("Refused", "ServerError")
 
 
+def thinks_by_itself(facts: Mapping[str, Any]) -> str:
+    """How the model's thinking arrives when a request doesn't mention it: "marked", "unmarked" or, if it doesn't think, ""."""
+    return "" if facts.get("thinks_when_asked") else str(facts.get("thinks") or "")
+
+
+def asks_for(facts: Mapping[str, Any], wanted: bool | None) -> dict[str, Any]:
+    """What a request holds so that the model thinks, when the user wants that and it does so only when asked (C17c)."""
+    return WHEN_ASKED if wanted and facts.get("thinks_when_asked") else {}
+
+
 def switches_for(facts: Mapping[str, Any], wanted: bool | None) -> list[str]:
     """The switches to try for a chat reply, the one that is known to work first. ``wanted``: whether the user wants the model
-    to think, None when nobody asked them. Only "no" needs a switch, and only for a model that was seen to think."""
-    if wanted is not False or not facts.get("thinks"):
+    to think, None when nobody asked them. Only "no" needs a switch, and only for a model that thinks by itself."""
+    if wanted is not False or not thinks_by_itself(facts):
         return []
     return sorted(SWITCHES, key=lambda name: name != facts.get("thinking_off"))
 
