@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import hashlib
 
-from core import app_settings
+from core import app_settings, policy
 from core.inference.connections import InferenceConnection
 from core.inference.errors import Failure, RequestFailed
 from core.inference.locality import Locality, classify, host_of, known
@@ -33,17 +33,23 @@ def agree(connection: InferenceConnection, place: Locality) -> None:
     })
 
 
+def given_by_organisation(connection: InferenceConnection) -> bool:
+    """The organisation agreed for its people (CD13). It counts for this address, wherever that is, and as long as the policy says so."""
+    given = policy.managed(connection.id)
+    return bool(given and given.consent_given and policy.current().trusted and given.connection.base_url == connection.base_url)
+
+
 def must_ask(connection: InferenceConnection) -> bool:
     """Whether the user has to be asked, as far as that is known without looking a name up: the UI thread may call this."""
     host, place = host_of(connection.base_url), _agreed_place(connection)
-    if connection.on_this_computer or not host or known(host) is Locality.THIS_COMPUTER:
+    if connection.on_this_computer or not host or known(host) is Locality.THIS_COMPUTER or given_by_organisation(connection):
         return False
     return place is None or (place == Locality.PRIVATE.value and known(host) is Locality.INTERNET)
 
 
 def check(connection: InferenceConnection) -> None:
     """Raise unless something of the user's may go to this server. It may look up a name: never on the UI thread."""
-    if connection.on_this_computer:
+    if connection.on_this_computer or given_by_organisation(connection):
         return
     agreed = _agreed_place(connection)
     if agreed == Locality.INTERNET.value:

@@ -4,9 +4,13 @@ What the user chose is kept in the settings: ``qube.inference.activeConnectionId
 an object keyed by the connection's id. For the two built-in connections it holds only what differs from them, for the
 user's own the whole connection, and for both what Qube learned about the server's models (``learned``). Entries and
 fields this version can't read are left as they are. Keys never go in there.
+
+An organisation's own come from its policy (C21b; CD72). For them the settings hold only what Qube learned and, where the
+policy names no model, the user's.
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 import threading
@@ -15,7 +19,7 @@ from dataclasses import asdict, dataclass, fields, replace
 from typing import Any
 from urllib.parse import urlsplit
 
-from core import app_settings
+from core import app_settings, policy
 from core.inference import secrets
 from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
 from core.inference.network import checked_choice
@@ -77,6 +81,11 @@ class InferenceConnection:
     def place(self) -> str:
         """What tells it from others, beside its label: the port on this computer, else the host."""
         return f"Port {self.port}" if self.on_this_computer and self.port else host_of(self.base_url)
+
+    @property
+    def managed(self) -> bool:
+        """An organisation has set it up: the user can't change it."""
+        return self.id.startswith(policy.MANAGED)
 
     @property
     def on_azure(self) -> bool:
@@ -220,7 +229,7 @@ def checked_field(name: str, value: Any) -> Any:
 
 def _read(connection_id: str, saved: Any) -> InferenceConnection | None:
     """The user's own connection, or None when it can't be used. A field that can't be read counts as not there."""
-    if connection_id.startswith(_BUILTIN) or not isinstance(saved, dict):
+    if connection_id.startswith((_BUILTIN, policy.MANAGED)) or not isinstance(saved, dict):
         return None
     found = dict(FIELD_DEFAULTS)
     for name in FIELD_DEFAULTS:
@@ -241,17 +250,17 @@ class ConnectionStore:
     """The connections in the settings. It keeps no copy, so an edit of the settings file is seen at the next call."""
 
     def all(self) -> list[InferenceConnection]:
-        """The built-in ones, then the user's own by their labels."""
+        """The organisation's, the built-in ones, then the user's own by their labels."""
         own = [c for i, saved in app_settings.get_inference_connections().items() if (c := _read(i, saved))]
-        return [self.get(i) for i in BUILTINS] + sorted(own, key=lambda c: (c.label.lower(), c.id))
+        return [self.get(i) for i in (*(m.connection.id for m in policy.current().connections), *BUILTINS)] + sorted(own, key=lambda c: (c.label.lower(), c.id))
 
     def find(self, connection_id: str) -> InferenceConnection | None:
-        saved = app_settings.get_inference_connections().get(connection_id)
-        builtin = BUILTINS.get(connection_id)
-        if builtin is None:
-            return _read(connection_id, saved)
-        model = saved.get("model") if isinstance(saved, dict) else None
-        return replace(builtin, model=model.strip()) if isinstance(model, str) else builtin
+        given = policy.managed(connection_id)
+        fixed = given.connection if given else BUILTINS.get(connection_id)
+        if fixed is None:
+            return _read(connection_id, app_settings.get_inference_connections().get(connection_id))
+        model = _entry(connection_id).get("model")
+        return replace(fixed, model=model.strip()) if isinstance(model, str) and not fixed.model else fixed
 
     def get(self, connection_id: str) -> InferenceConnection:
         """The connection, or LM Studio's when there is no such one."""
@@ -287,7 +296,7 @@ class ConnectionStore:
         was learned about the old one goes."""
         with _writing:
             before = None if connection_id in BUILTINS else self.find(connection_id)
-            if before is None:
+            if before is None or before.managed:
                 raise KeyError(connection_id)
             entry = app_settings.get_inference_connections()[connection_id]
             if "base_url" in values and checked_field("base_url", values["base_url"] or "") != before.base_url:
@@ -302,7 +311,7 @@ class ConnectionStore:
         """
         with _writing:
             connections = app_settings.get_inference_connections()
-            if connection_id.startswith(_BUILTIN) or connection_id not in connections:
+            if connection_id.startswith((_BUILTIN, policy.MANAGED)) or connection_id not in connections:
                 raise KeyError(connection_id)
             del connections[connection_id]
             app_settings.set_inference_connections(connections)
@@ -315,29 +324,32 @@ class ConnectionStore:
             secrets.forget(connection_id)
 
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:
-        """Save the model for a connection. An empty name goes back to the server's loaded model."""
+        """Save the model for a connection. An empty name goes back to the server's loaded model. A model that the organisation
+        chose stays."""
         if self.find(connection_id) is None:
             raise KeyError(connection_id)
-        self._change(connection_id, "model", model.strip())
+        given = policy.managed(connection_id)
+        if not (given and given.connection.model):
+            self._change(connection_id, "model", model.strip())
         return self.get(connection_id)
 
     def reset(self) -> None:
-        """Back to LM Studio, and the built-in connections as they were. The user's own stay, with their models (CD50)."""
+        """Back to LM Studio, and the connections that the user can't change as they were. Their own stay, with their models (CD50)."""
         with _writing:
             connections = app_settings.get_inference_connections()
-            app_settings.set_inference_connections({i: saved for i, saved in connections.items() if not i.startswith(_BUILTIN)})
+            app_settings.set_inference_connections({i: saved for i, saved in connections.items() if not i.startswith((_BUILTIN, policy.MANAGED))})
             app_settings.set_inference_active_connection_id("")
 
     # ------------------------------------------------ what was learned about a server's models (CD7, CD23)
 
     def capabilities(self, connection: InferenceConnection, model: str) -> dict[str, Any]:
         """What was learned about this model on this server: one gateway serves models that differ."""
-        found = _models(app_settings.get_inference_connections().get(connection.id)).get(model)
+        found = _models(_entry(connection.id)).get(model)
         return found if isinstance(found, dict) else {}
 
     def learned_windows(self, connection: InferenceConnection) -> dict[str, int]:
         """The context windows that were learned when a chat got too long, by model."""
-        models = _models(app_settings.get_inference_connections().get(connection.id))
+        models = _models(_entry(connection.id))
         return {m: w for m, facts in models.items() if isinstance(facts, dict) and isinstance(w := facts.get("context_tokens"), int)}
 
     def learn(self, connection: InferenceConnection, model: str, **facts: Any) -> None:
@@ -347,8 +359,8 @@ class ConnectionStore:
             now = self.find(connection.id)
             if not model or now is None or now.base_url != connection.base_url:
                 return
-            entry = app_settings.get_inference_connections().get(connection.id)
-            learned = entry.get("learned") if isinstance(entry, dict) else None
+            entry = _entry(connection.id)
+            learned = entry.get("learned")
             known = self.capabilities(connection, model)
             after = {k: v for k, v in {**known, **facts}.items() if v is not None}
             if after != known:
@@ -358,8 +370,7 @@ class ConnectionStore:
     def loaded_model(self, connection: InferenceConnection) -> str:
         """The model that the server had loaded when a turn or a test last asked, or nothing. It can have another one now,
         so this is only for what may be wrong until the next reply (C17d)."""
-        entry = app_settings.get_inference_connections().get(connection.id)
-        learned = entry.get("learned") if isinstance(entry, dict) else None
+        learned = _entry(connection.id).get("learned")
         found = learned.get("loaded_model") if isinstance(learned, dict) else None
         return found if isinstance(found, str) else ""
 
@@ -369,8 +380,8 @@ class ConnectionStore:
             now = self.find(connection.id)
             if not model or now is None or now.model or now.base_url != connection.base_url or self.loaded_model(now) == model:
                 return
-            entry = app_settings.get_inference_connections().get(connection.id)
-            learned = entry.get("learned") if isinstance(entry, dict) else None
+            entry = _entry(connection.id)
+            learned = entry.get("learned")
             self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "loaded_model": model})
 
     # ------------------------------------------------
@@ -381,7 +392,7 @@ class ConnectionStore:
             return connection
         now = self.find(connection.id)
         same = now is not None and now.base_url == connection.base_url
-        learned = app_settings.get_inference_connections().get(connection.id, {}).get("learned") if same else None
+        learned = _entry(connection.id).get("learned") if same else None
         found = learned.get("server_type") if isinstance(learned, dict) else None
         return replace(connection, server_type=found) if isinstance(found, str) and found else connection
 
@@ -392,7 +403,7 @@ class ConnectionStore:
             now = self.find(connection.id)
             if now is None or now.server_type != "auto" or now.base_url != connection.base_url or connection.server_type == server_type:
                 return connection
-            learned = app_settings.get_inference_connections()[connection.id].get("learned")
+            learned = _entry(connection.id).get("learned")
             kept = {k: v for k, v in (learned if isinstance(learned, dict) else {}).items() if k != "server_type"}
             self._change(connection.id, "learned", kept if server_type == "auto" else {**kept, "server_type": server_type})
         return replace(connection, server_type=server_type)
@@ -414,14 +425,29 @@ class ConnectionStore:
         """Write one field of an entry, or take it out when it is empty."""
         with _writing:
             connections = app_settings.get_inference_connections()
-            saved = connections.get(connection_id)
-            entry = {k: v for k, v in saved.items() if k != name} if isinstance(saved, dict) else {}
+            entry = {k: v for k, v in _entry(connection_id).items() if k != name}
             if value:
                 entry[name] = value
+            if entry and (given := policy.managed(connection_id)):
+                entry["server"] = _server_mark(given.connection)
             connections[connection_id] = entry
-            if not entry:
+            if not entry or entry.keys() == {"server"}:
                 del connections[connection_id]
             app_settings.set_inference_connections(connections)
+
+
+def _entry(connection_id: str) -> dict[str, Any]:
+    """What the settings hold for a connection. For an organisation's, nothing once its policy names another address: that is
+    another server, and what was learned and chosen was about the old one."""
+    entry = app_settings.get_inference_connections().get(connection_id)
+    if not isinstance(entry, dict):
+        return {}
+    given = policy.managed(connection_id)
+    return {} if given and entry.get("server") != _server_mark(given.connection) else entry
+
+
+def _server_mark(connection: InferenceConnection) -> str:
+    return hashlib.sha256(connection.base_url.encode()).hexdigest()
 
 
 def _models(entry: Any) -> dict[str, Any]:

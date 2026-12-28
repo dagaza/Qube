@@ -12,9 +12,9 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from core.policy import sources
-from core.policy.document import Policy, check, read
+from core.policy.document import MANAGED, ManagedConnection, Policy, check, read
 
-__all__ = ["Policy", "State", "check_file", "check_requested", "current", "log_state", "state"]
+__all__ = ["MANAGED", "ManagedConnection", "Policy", "State", "check_file", "check_requested", "current", "log_state", "managed", "state"]
 
 logger = logging.getLogger("Qube.Policy")
 
@@ -49,6 +49,13 @@ def state() -> State:
 def current() -> Policy:
     """What counts now. Empty without a policy, and when it can't be used."""
     return state().policy
+
+
+def managed(connection_id: str) -> ManagedConnection | None:
+    """The organisation's connection with this id."""
+    if not connection_id.startswith(MANAGED):
+        return None
+    return next((m for m in current().connections if m.connection.id == connection_id), None)
 
 
 def _read() -> State:
