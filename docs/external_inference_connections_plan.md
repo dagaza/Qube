@@ -1010,6 +1010,8 @@ request_bytes, response_bytes, prompt_tokens, completion_tokens, cached_tokens (
 status, error_kind, duration_ms, first_byte_ms
 ```
 
+`task` can also be `other`: a request that didn't say. No caller leaves it out, and a test checks that.
+
 - **When it is written:** when the policy sets `egress_record` and a Team licence is present.
 - **What it is:** the inference half of the planned session egress export (`audit.session_egress_export`, capability `team.audit_export`).
 - **How it is presented (CD25):** as an egress record for the privacy report. The file is on the user's own machine and the user can edit it, so compliance audit stays on the customer's gateway. The deployment guide says so.
@@ -2890,6 +2892,17 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Depends on / unblocks:** C22b's `restrictions()` / C23b.
 - **Tests:** `tests/test_inference_egress.py`: each task, a retry, Stop, a refusal, a server that breaks off; the file searched for the chat, the key and the token.
 - **Acceptance:** C23's; no measurable difference in the time to the first word.
+- **As built (2026-12-28, `9d87f51f`):** `core/inference/egress.py` writes `logs/inference_egress.jsonl`: at most 10 MB, and five older files.
+  - **One line for each try,** written when the try ends, however it ends: also when a field, the token counts or a token was refused and Qube asks again. A try that is still running when Qube closes gets its line then (`QubeClosed`).
+  - **What never left has no line:** no consent, no key, an address that isn't allowed, a certificate file that can't be read. A try that reaches nobody has one, without a status.
+  - **`request_bytes`** is the body without headers; `response_bytes` is what came over the network, so it is less than the text when the server compresses.
+  - **`error_kind`** is one of the client's kinds, or `Stopped` (nobody wanted the rest), `Incomplete` (the reply ended without its end), `QubeClosed`, `Internal`. Never words of the server's.
+  - **Stop while a server says nothing:** the line is written when the server speaks again or the wait runs out, with what happened then.
+  - **The user is told:** the notice about the policy says that Qube keeps this record, what is in it, where it is, and that Qube doesn't send it anywhere. Backups leave it out, like all logs. It isn't in Settings → Diagnostics with the other logs, since it can't be switched off there.
+  - **A file that can't be written** stops nothing; the log says so once. When Windows won't rename the full file because somebody has it open, Qube goes on in it.
+  - **Without the policy** nothing is counted or written.
+  - **Checked:** 32 new tests; 46 of 46 deliberate breakages noticed, three of them after tests were added; the CI imitation passes; 0 of 128 prompts changed. Time to the first word over 300 replies each from a fake server on this computer, in turns: median 1.63 ms without and 1.57 ms with the record; whole reply 8.56 and 8.40 ms. Full suite: 27,494 tests, only the 2 known failures.
+  - **Not checked:** a real Windows with the file open in another program; the notice by hand.
 
 **Brief (2026-12-28): C23b — the guide, the help and the CHANGELOG.** Size S.
 - **Change and why:** an administrator can roll Qube out from it, without asking us. CD29, CD80.
@@ -3447,7 +3460,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C22a is built (`8da4eeb9`): the policy can bring the organisation's licence.
 - C22b is built (`c66971f7`): the policy decides about the engine and the user's own servers.
 - C22c is built (`3ce30857`): the policy decides which addresses may be used.
-- **Next:** C23a.
+- C23a is built (`9d87f51f`): with a policy that asks for it, each request to a server has a line in a file.
+- **Next:** C23b.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3552,6 +3566,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C22a | Built | `8da4eeb9` | The organisation's licence in the policy (CD77) |
 | 2026-12-28 | C22b | Built | `c66971f7` | The engine and the user's own servers; the licence in `--check-policy` (CD76) |
 | 2026-12-28 | C22c | Built | `3ce30857` | Which addresses may be used (CD75, CD80) |
+| 2026-12-28 | C23a | Built | `9d87f51f` | The egress record (CD25, CD79) |
 
 ---
 
