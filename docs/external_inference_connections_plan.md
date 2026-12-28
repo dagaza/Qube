@@ -314,6 +314,9 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV92 | **`truststore` lets one handshake at a time through for each connection.** While one server connection hung in its handshake, a second one waited 1.87 s of the 2 s limit; with Python's own context, 0.04 s. In Qube the limit is 20 s. A new connection costs 57 ms instead of 44 ms on Linux, where the list is read again each time; making a client 0.2 ms instead of 11 ms | measured on Linux, 2026-12-28 | Accepted: it takes a server that answers one connection and not another | C15b |
 | CV93 | **nginx lets a client without a certificate in, and answers with a page:** 400 with "No required SSL certificate was sent" or "The SSL certificate error". Apache, HAProxy and Go servers break off the handshake instead | nginx's source, 2026-12-28; the others from memory | Qube recognises both ways. The page alone would have looked like a refused question | C15c |
 | CV94 | **The switch for system certificates can't be reached before the first start's downloads.** Settings opens only after them | Read in the code; the first start offers **Continue without models** | In a network that opens encrypted connections the first downloads fail. The user can skip them, turn the switch on and download later; a company needs the policy key | C15d, C21 |
+| CV95 | **Who chooses no model at the first start is asked again at every start,** also with a server in use | Measured 2026-12-28: three starts in a row. `maybe_reset_stale_shell_bootstrap_completion` forgets the answer when no model was chosen and none is on disk; it was added in 1.3.43 against answers left by test starts. The server and the engine stay as set | A thin client meets the first-start screen every day | C15f |
+| CV96 | **Memory works without the sidecar, but its switch refuses to go on without it, and the reviews then doubt every memory** | Measured with the whole program and a made-up server: "Memories saved" came without a sidecar; the switch in Settings asks for the 1.40 GB download and goes back off. `MemoryReflectionWorker` takes a failed answer as "unclear" and flags the memory: 5 of 5 made-up ones. Flagged ones are left out of promotion and consolidation | The two must be fixed together | C15f |
+| CV97 | **The first start warns of "app instability" without the sidecar. None was seen** | Four questions each in three new homes, without a crash. With the default settings, retrieval uses nothing from the sidecar: the rewrite and the digest are off, and the slots and the answer type are only logged. Its verdict on contradictions is unusable as shipped, so the simple rule decides with it too (S19, V45) | The warning scares off lean installs. Lost: titles, chat summaries for the memory, the one-line description of a document, the companion's own lines, memory reviews | C15f |
 
 ---
 
@@ -2425,6 +2428,8 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** the first run is the same for everyone who uses the built-in engine: any change to it is shown to the owner first.
 - **Tests:** the §7.5 scenarios in both setups against the fake server; what the sidecar's absence costs, on the memory and Library questions in `eval/`.
 - **Acceptance:** the plan's fifth point, and a list of what is lost, in the help.
+- **Measured (2026-12-28, no product code changed):** CV95, CV96, CV97; CV81 confirmed on screen (after four questions the title is still "New Conversation"; "Model required" names no server; the first-start screen names none). The whole program ran in new homes with the made-up server and no model. The memory and Library questions in `eval/` were not run: with the default settings the sidecar adds nothing to retrieval (read in the code).
+- **Open for the owner:** the titles, the first-start screen, and whether the memory switch changes for everybody or only with a server in use.
 
 **Brief (2026-12-28): C15g — choosing the proxy.** Size S.
 - **Change and why:** §5.12's other two modes: no proxy, or an address of its own.
@@ -3182,12 +3187,12 @@ Stop, report, and wait for the owner when any of these happens:
 - C16b is built (`c440b54`): a token from a command, CD68.
 - C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
 - C15e is built (`8013841`): the first models from a folder.
-- **Next:** C15f.
+- **Next:** C15f: measured, the owner decides what to change.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV95, CD69, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV98, CD69, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
