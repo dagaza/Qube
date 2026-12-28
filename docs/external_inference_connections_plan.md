@@ -2843,6 +2843,17 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Assumptions to check first:** nobody reads the engine past `get_engine_mode()` (checked: only `app_settings` reads the key; the worker keeps a copy of its own).
 - **Tests:** `tests/test_policy_restrictions.py`; both engines, with and without licence, changed settings file while Qube runs.
 - **Acceptance:** neither the UI, nor the settings file, nor a restored backup gets another engine or an own server into use.
+- **As built (2026-12-28, `c66971f7`):** `core/policy/restrictions.py` decides, and everything asks it when it matters.
+  - **The engine:** `get_engine_mode` returns the policy's. While there is one, `set_engine_mode` saves nothing, so the user's choice comes back with the policy's end.
+  - **The user's own servers:** the connection store doesn't find them, and refuses new ones. When one was in use, the policy's default is used, else LM Studio's.
+  - **LM Studio and Ollama on this computer** don't count as the user's own: they come with Qube. `allowed_base_urls` (C22c) can shut them out.
+  - **The client refuses before each request** (`_refuse`), Test connection's and the list of models included, whatever its caller believes. The failure is `NotAllowed` and says who decided.
+  - **Settings:** the engine's menu is off, with the reason. The notice on top of AI & Models lists what counts, or that a Team licence is missing. **New** in the connections' window is off, and so is the replay of the built-in engine's tour. A licence that is entered or removed takes effect at once.
+  - **The first start:** with only servers, no chat model is offered. With only the built-in engine, the button for a server is gone.
+  - **`Qube --check-policy`** names the licence's tier and its end, or why it doesn't count, and says when the restrictions lack one. The exit code still only says whether Qube can use the file.
+  - **Moved to C22c:** the message when `engine` is `external` and nothing may be used. Until there are address rules, LM Studio and Ollama always may.
+  - **Checked:** 51 new tests; 48 of 48 deliberate breakages noticed, after tests were added for five that weren't at first; the CI imitation passes; 0 of 128 prompts changed; pictures looked at (one showed a button that had lost its look, fixed). Full suite: 27,295 tests, only the 2 known failures.
+  - **Not checked:** the screens by hand; a restored backup as such (it is a settings file, and that is tested); a real licence.
 
 **Brief (2026-12-28): C22c — which addresses may be used.** Size M.
 - **Change and why:** `allowed_base_urls`, `require_tls`, `allow_http_hosts`. CD75, CD80; CV103, CV104.
@@ -3421,7 +3432,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C21c is built (`a3cd89a7`): the user sees what their organisation set up.
 - C21d is built (`5f15a671`): a new installation starts with the organisation's server.
 - C22a is built (`8da4eeb9`): the policy can bring the organisation's licence.
-- **Next:** C22b.
+- C22b is built (`c66971f7`): the policy decides about the engine and the user's own servers.
+- **Next:** C22c.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3524,6 +3536,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C21c | Built | `a3cd89a7` | What the user sees of a policy: read-only fields, a notice, a line in the chat, the report (CD13, CD71, CD74) |
 | 2026-12-28 | C21d | Built | `5f15a671` | The first start with an organisation's server and folder with models (CD63, CD73) |
 | 2026-12-28 | C22a | Built | `8da4eeb9` | The organisation's licence in the policy (CD77) |
+| 2026-12-28 | C22b | Built | `c66971f7` | The engine and the user's own servers; the licence in `--check-policy` (CD76) |
 
 ---
 
