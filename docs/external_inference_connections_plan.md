@@ -2735,6 +2735,15 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a broken policy must never stop the start (any exception = no policy, with a message). A tester's own `/etc/qube/policy.json` must not reach the tests.
 - **Tests:** `tests/test_policy_sources.py`: each channel, their order, owner and rights (faked `stat`), a share that hangs, a broken file. `tests/test_policy_document.py`: every key, right and wrong; unknown keys; an unknown schema version.
 - **Acceptance:** every key and channel covered; each wrong value makes the policy invalid with a message that names its key; the start without a policy isn't measurably slower.
+- **As built (2026-12-28, `a3c5d049`):** the package `core/policy/`: `sources.py` finds the policy, `document.py` checks it, `policy.state()` and `policy.current()` give it. Nothing but the log uses it yet.
+  - `connections.checked_field` and `FIELD_DEFAULTS` are the store's own checks, now with public names. A new field of a connection is a key of the policy at once, and a test asks for its place in §5.16.
+  - Stricter than for the user's own connections: a value of the wrong kind, an unknown server type, `null`, a path that isn't whole, a key that is there twice, and an invisible character in a name each make the policy invalid.
+  - What a sign-in doesn't use, such as a key written into the policy, is named and not used.
+  - JSON may be UTF-8 or UTF-16, with or without a mark at the beginning, as Windows' tools write it. A file is read up to 1 MB.
+  - On macOS the groups `wheel` and `admin` may write a folder, because the system sets some up like that.
+  - **Different from the brief:** the line in the log is written from `main.py`, where the log is opened. `qube.spec` needs nothing, since every module is imported by name. `allowed_base_urls` is only checked for being a list of texts: C22c reads the rules. `ManagedConnection` holds the place's name and the consent beside the connection.
+  - **Checked:** 133 new tests; 49 of 49 deliberate breakages noticed; `Qube --check-policy` run for real; the start takes 16 to 22 ms longer without a policy, 46 ms with one; 0 of 128 prompts changed; the CI imitation passes. Full suite: 27,152 tests, only the 2 known failures.
+  - **Not checked:** a real registry (a test for it runs in CI on Windows), a real Mac, a packaged build.
 
 **Brief (2026-12-28): C21b — managed connections.** Size M.
 - **Change and why:** the policy's connections are there, can be used, and can't be changed. CD3, CD72, CD74.
@@ -3376,7 +3385,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C17d is built (`f037e67`): the Think button is there from the start, also without a chosen model.
 - Phase 2's PR #155 is merged (`100ee07`, 2026-12-28, CI green). It isn't released yet. The owner's checks on screen are open (`../qube-scratch/inference/gate2/ONSCREEN.md`); what they find is fixed on a branch of its own.
 - Phase 3's kick-off review is written (§6), on `feat/inference-connections-phase3`. No product code. The owner agreed to CD70–CD80 on 2026-12-28.
-- **Next:** C21a.
+- C21a is built (`a3c5d049`): a policy is found and checked. Nothing uses it yet.
+- **Next:** C21b.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3473,7 +3483,8 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Phase 2 gate, step 2 | Passed | — | llama-server on the test machine with Qwen3.5 4B, which thinks by itself: the same Think turns and reports as in step 1, 8 memory jobs and 2 decompositions; then one chat of 52 messages with Think on for every fourth, and five faults. All 47 plain messages answered as Think said, one after thinking had used up the whole reply; each fault with its own notice; no tags, no key in the log. Found: CV98 |
 | 2026-12-28 | C17d | Built; the screen is open | `f037e67` | CV98: the loaded model's name is kept for the Think button |
 | 2026-12-28 | Phase 2 | Merged | #155, `100ee07` | By the owner; CI green. Not released yet; the checks on screen are open |
-| 2026-12-28 | Phase 3 kick-off review | Approved by the owner; CD70–CD80 agreed | — | Code reference `100ee07`. CV99–CV106 and Q17 added, Q10 closed; §5.16 rewritten; briefs for nine stages; no code |
+| 2026-12-28 | Phase 3 kick-off review | Approved by the owner; CD70–CD80 agreed | `5e33692` | Code reference `100ee07`. CV99–CV106 and Q17 added, Q10 closed; §5.16 rewritten; briefs for nine stages; no code |
+| 2026-12-28 | C21a | Built; a Mac and a packaged build are open | `a3c5d049` | A policy is found and checked (CD70, CD71) |
 
 ---
 
