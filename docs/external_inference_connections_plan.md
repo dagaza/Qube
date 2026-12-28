@@ -2472,6 +2472,15 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** today every external report thinks where its model does; from now on it follows the button. Nothing is asked of a server to draw the button. The first reply of a new model comes before Qube knows that it thinks, so the button appears after it.
 - **Tests:** the main window with each engine, in one process; a change of model, of server and of engine; the report with Think on and off; both themes.
 - **Acceptance:** the plan's three points. On screen with Ollama and one LAN server.
+- **As built (2026-12-28, `80dcade`):** `LLMWorker.may_choose_to_think()` decides whether the button shows, from what is known; no server is asked. `app_settings.is_think_on()` is the setting on both engines. Every way of asking passes it on: typed, spoken, and again after a blocked web search.
+  - The button is drawn anew after each reply and report, and when the engine, the server or its model changes, also from the settings file.
+  - Deep Research's report follows the button through `thinking.ask_without`. With Think off, a report that the model thought about all the same is kept, since it took minutes.
+  - With Think on, the thinking comes back with the report and is saved above it, as on the built-in engine. A report of a model that thinks has 4,096 tokens of room for that, as a chat has; until now its limit held both.
+  - `reasoning_skipped="external"` is gone: with Think on and no thinking, it is `"model"`.
+- **Found on the way:** Stop while a switch was being tried marked the model as one that always thinks, until Qube closed. Fixed for the report and for the chat turn of C17a.
+- **Checked:** 41 new tests (21 for the button, 20 for the report and Stop); 37 breakages, 36 caught; the last one changes nothing, since no request goes out after Stop. Live on vLLM (Qwen3.5 4B): a short report took 1.2 s with Think off and 59 s with it on. Turns without a wish still send the same 108 raw requests. Suite: 26,526 JUnit tests, the 2 known failures; 0 of 128 goldens changed; the five help checks pass. Help 1.0.57 (1.0.56 is C15a's, in #154).
+- **Tests that changed:** those of the report assumed that it always thinks first. They now say so with Think on; Think off has tests of its own.
+- **Open:** on screen (the owner).
 
 **Brief (2026-12-28): C17c — models that think only when asked.** Size S.
 - **Change and why:** CV82. On vLLM, some templates keep thinking off until the request switches it on. Such a model never shows any, so C17b's button would never appear.
@@ -3071,7 +3080,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C15a is built (`72ef5e1`), on the branch `fix/inference-proxy-exceptions` from `main`.
 - C17a is built (`4bc13c1`) and measured, on `feat/inference-connections-phase2`. Nothing asks for it yet.
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
-- **Next:** C17b.
+- C17b is built (`80dcade`): the Think button for external servers. Open: the owner's check on screen.
+- **Next:** C17c, which needs a server with a model that thinks only when asked; without one, C15b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3151,6 +3161,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Phase 2 kick-off review | Approved by the owner; CD58–CD67 agreed | `5ca1e6e` | Code reference `846db24`. CV77–CV86 added; Q5, Q8 and Q14 answered, Q4 for Linux; briefs for 13 stages; the LAN machine wasn't available; no code |
 | 2026-12-28 | C15a | Built | `72ef5e1` | On a branch of its own from `main`; CV77 fixed. Help 1.0.56 |
 | 2026-12-28 | C17a | Built and measured; CD59 settled | `4bc13c1` | A chat turn can go without thinking; no one asks for it until C17b. Qwen3.5 4B: the first word after 0.09 s instead of 39 s; 35 instead of 39 of 40 harder questions right |
+| 2026-12-28 | C17b | Built; the check on screen is open | `80dcade` | The Think button for external servers, off until switched on. Deep Research's report follows it. Help 1.0.57 |
 
 ---
 
