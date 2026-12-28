@@ -375,7 +375,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD56 | *(agreed 2026-12-26)* **Thinking is switched off only for the kinds of helper job that ran out of room on that model.** The others keep it until it happens to them. *Why:* CV73 |
 | CD57 | *(agreed 2026-12-26)* **A chat reply that is nothing but thinking is asked for once more without thinking, and the user is told to check it.** Replaces §5.10's "shown, not retried". *Why:* C11b's measurement |
 | CD58 | *(agreed 2026-12-28)* **C15a is a fix on a branch of its own, before Phase 1 is released. After it comes C17, then the rest of C15.** *Why:* CV77 is in Phase 1's code. C17 helps everybody whose model thinks, C15 those behind a company's own certificate |
-| CD59 | *(agreed 2026-12-28)* **Think is one button and one setting on both engines. Never touched means off,** as on the built-in engine. Settled only with C17a's numbers. *Why:* One meaning everywhere; today such a model can take 40 s to answer a greeting. It changes what users of LM Studio and Ollama get from a model that thinks: faster, perhaps worse |
+| CD59 | *(agreed 2026-12-28)* **Think is one button and one setting on both engines. Never touched means off,** as on the built-in engine. Settled by the owner on 2026-12-28 with C17a's numbers. *Why:* One meaning everywhere; today such a model can take 40 s to answer a greeting. It changes what users of LM Studio and Ollama get from a model that thinks: faster, perhaps worse. **C17a's numbers:** the first word after 0.09 s instead of 39 s, 35 instead of 39 of 40 harder questions right |
 | CD60 | *(agreed 2026-12-28)* **"On" sends nothing where the model thinks by itself, else `enable_thinking: true`.** With "off" and a switch that is known to work, a whole reply that arrives as reasoning is the answer, in chats too (extends CD48). *Why:* CV82; CV53: nobody asked for thinking |
 | CD61 | *(agreed 2026-12-28)* **Certificates: the system's list, and one optional file beside it.** The mode `bundled` goes, and `file` isn't `certifi` plus a file. `SSL_CERT_FILE` keeps working. A client key with a password is refused. *Why:* One field instead of three modes; a second secret would need the keychain, too |
 | CD62 | *(agreed 2026-12-28)* **`truststore` comes in, `trustme` doesn't.** `truststore` 0.10.5: MIT, 19 kB, pure Python, needs nothing else, no known vulnerability (PyPI, 2026-12-28); `pip` carries it, too. Test certificates are made with `cryptography`, a dependency already. *Why:* One package fewer to keep an eye on |
@@ -733,7 +733,7 @@ Not carried over from native: prompt-contract validation and template-level retr
   - reasoning isn't shown as the answer in chat until C11b has measured how often it is one, and the owner has decided (CD48).
 
 **Phase 2 (C17), the Think toggle for external connections:**
-- One button and one setting for both engines (CD59). Whether "never touched" means off here too is settled with C17a's numbers.
+- One button and one setting for both engines (CD59). Never touched means off here too.
 - It appears once the chosen model was seen to think, also without Test connection, and goes away when the model turns out to think always.
 - **Off** sends the switch that is known to work, else the first one that isn't refused, and no extra room for thinking. A whole reply that arrives as reasoning is then the answer (CD60).
 - **On** sends nothing where the model thinks by itself. A model that thinks only when asked gets `chat_template_kwargs: {"enable_thinking": true}`; Test connection finds out (C17c). `reasoning_effort` isn't used for "on" (CV82).
@@ -2276,7 +2276,7 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 | Error kinds `ProxyFailed`, `ProxyUnusable`; later `ClientCertificate` | C15a, C15c | C12a's hints, the report |
 | `transport.ssl_context(connection)` | C15b | C15c |
 | `InferenceConnection.ca_file`, `.client_cert_file`, `.client_key_file`, `.proxy` (`""` = the system's, `none`, or an address). They replace §5.2's `TlsSpec` and `ProxySpec` | C15b, C15c, C15g | C21 |
-| `thinking.switch_for(facts, wanted) -> dict`; learned fact `thinks_when_asked` | C17a, C17c | C17b, C18 |
+| `thinking.switches_for(facts, wanted) -> list[str]`, names in `SWITCHES`, the one to try first in front; learned fact `thinks_when_asked` | C17a, C17c | C17b, C18 |
 | `AuthSpec.type = "token_command"`, `.command: tuple[str, ...]` | C16b | C21, C24 |
 
 **Common to every brief below:** as in Phase 1's review: the native engine, the sidecar and saved chats stay as they are, 0 of 128 goldens change, `core/inference/` imports no Qt, each new check is seen to fail once, and window tests also run in one process in CI's order. Requests to LM Studio and Ollama stay byte-identical, except where C17 says otherwise. New fields are left out of the settings while they hold their default, so an older build ignores them. **Rollback:** revert the stage's commit, later stages first. Exceptions are named.
@@ -2441,6 +2441,27 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a refused switch costs one more request, once for each model. The wish belongs to the turn: a click during the reply counts from the next one on.
 - **Tests:** fake models that honour the first switch, the second, none, or refuse them; one whose thinking looks like the answer (CV18); C7c's 56 streams without a wish.
 - **Acceptance:** without a wish, the raw requests and all signals are identical. With "off", a model whose switch works shows no thinking in 20 of 20 live turns, on two servers.
+- **As built (2026-12-28, `4bc13c1`):** `generate_response(..., think=None)` takes the wish; `True` and `None` send the same.
+  - The interface became `switches_for`, a list instead of one switch: the first may be refused, and the turn then needs the next.
+  - Until a switch has worked once, its reply is a try: thinking makes Qube leave it and ask with the next one, and nothing of it is shown. A switch known to work streams at once. If it thinks all the same, its reply is shown, and the model counts as one that always thinks until Qube closes.
+  - When a known switch brings nothing but thinking, the next one is tried, then the request goes out without any and with room for thinking. So the user always gets an answer.
+  - Thinking that the server only counts (`reasoning_tokens`) also means that the switch doesn't work.
+  - The record has `think` and `thinking_off`, only for a turn with a wish.
+- **Measured (Qwen3.5 4B on vLLM, made-up questions, `../qube-scratch/inference/c17a`):**
+
+  | | Without thinking | With thinking |
+  |---|---|---|
+  | First word, median (100 everyday questions) | 0.09 s | 39 s |
+  | Tokens for these 100 | 25,451 | 409,687 |
+  | Without an answer | 0 | 6 |
+  | Sums / programs right | 9 / 10 of 10 | 10 / 10 of 10 |
+  | 40 harder questions right | 35 | 39 |
+  | First word on those, median | 0.09 s | 37 s, at most 138 s |
+
+  - The harder ones (sums of several steps, dates, order in a queue, counting letters, products, reading a program) have one right answer each. Without thinking, 3 of the 5 mistakes are counted letters and 2 are programs read wrong. With it, one letter count is wrong.
+  - Each question was asked once, so a difference of 4 in 40 is a hint, not a proof. The runs weren't equally busy: the harder questions went out four at a time.
+  - No answer without thinking landed in the field for reasoning: 0 of 170 on this model, 0 of 130 on Qwen3 4B.
+- **Checked:** 38 tests; 32 breakages, all caught. Without a wish, 108 raw requests (72 cases) and the signals of the 56 streams are identical to `2990957`. With "off", 20 of 20 live turns without thinking on vLLM (Qwen3 4B) and 20 of 20 on Ollama (`qwen3:0.6b`). Suite: 26,485 JUnit tests, the 2 known failures; 0 of 128 goldens changed.
 
 **Brief (2026-12-28): C17b — the Think button for external servers.** Size M.
 - **Change and why:** CV11, CD59. The button shows when the chosen model was seen to think and isn't known to do so always.
@@ -2640,7 +2661,7 @@ Read from telemetry (§5.15), per connection, with targets:
   - `engine.mode = external` with no `qube.inference.*` keys makes `builtin:lmstudio` active, which is today's real target. That holds whatever answers (CD36).
   - The built-ins use `qube_settings` sampling, so local users' requests change only by gaining `model`, history hygiene, the reasoning split, the question for token counts (CD51) and, from C17b on, the thinking switch for a model that thinks. `max_tokens` shrinks when the reply can't fit in the window.
   - Internal-engine users see one change: a message that was shortened says so (CD45).
-  - From C17b on, the Think button also decides for external servers. What a user gets who never touched it is settled with C17a's numbers (CD59).
+  - From C17b on, the Think button also decides for external servers. A user who never touched it gets no thinking (CD59).
 - **Downgrade.** Older builds ignore the new keys and go back to `localhost:1234`.
 - **Dependencies (CD16).**
   - `httpx` is already pinned. It is pure Python; check that PyInstaller collects `httpx`, `httpcore` and `h11` in each platform build.
@@ -2955,9 +2976,9 @@ Stop, report, and wait for the owner when any of these happens:
   - OpenAlex's keyless quota is about 100 searches per UTC day.
 - **LAN test machine (the remote server for Phase 1 and later).** The owner's second computer: Windows 11 (Atlas OS), an NVIDIA RTX 5070 Ti (16 GB, Blackwell), 64 GB RAM.
   - **Who sets it up.** The owner sets it up. An agent on this computer only sends requests to it over the LAN. The owner provides its address and key at run time; neither goes into the repo.
-  - **What it runs (2026-12-27), one model at a time:** llama-server b13368 on port 8080, last with Mistral 7B v0.3 as `test-model`; vLLM 0.36.0 in WSL2 on port 8000, last with Qwen3.5 4B and a window of 32,768, and in front of it the LiteLLM gateway 1.114.1 on port 4000. All three passed Phase 1's gate.
+  - **What it runs (2026-12-27), one model at a time:** llama-server b13368 on port 8080, last with Mistral 7B v0.3 as `test-model`; vLLM 0.36.0 in WSL2 on port 8000, last with Qwen3.5 4B and a window of 32,768 (again on 2026-12-28), and in front of it the LiteLLM gateway 1.114.1 on port 4000. All three passed Phase 1's gate.
   - **How an agent reaches it.** The address and the keys are in the environment variables `LAN_LLM_HOST`, `LAN_LLM_KEY` and `LAN_GATEWAY_KEY` (LiteLLM's), set before the agent's session starts. They are never printed or written down. The owner switches between the servers. Never call vLLM's control endpoints, such as `/pause`.
-  - **What Phase 2 needs from it:** C17a's 100 questions (vLLM with Qwen3.5 4B, 5 to 6 minutes), C17b and C17c on screen, and for C15b and C15c a reverse proxy with HTTPS and a private CA, which the owner sets up.
+  - **What Phase 2 needs from it:** C17b and C17c on screen (C17a's questions are done), and for C15b and C15c a reverse proxy with HTTPS and a private CA, which the owner sets up.
   - **Native Windows servers, the reliable first step:**
     - llama.cpp's own `llama-server` (the official Windows CUDA release, port 8080) for the matrix's "llama-server on another LAN machine" row;
     - optionally Ollama or LM Studio for Windows.
@@ -3048,7 +3069,9 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 2's kick-off review is written (§6), on `feat/inference-connections-phase2`. No product code. The LAN machine wasn't available to that session.
 - The owner agreed to CD58–CD67 on 2026-12-28; §5, §7.8 and §8 follow them.
 - C15a is built (`72ef5e1`), on the branch `fix/inference-proxy-exceptions` from `main`.
-- **Next:** C17a, on the owner's go. Its measurement needs the LAN machine.
+- C17a is built (`4bc13c1`) and measured, on `feat/inference-connections-phase2`. Nothing asks for it yet.
+- CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
+- **Next:** C17b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3127,6 +3150,7 @@ Update this paragraph at the end of every session.
 | 2026-12-27 | Beside the plan | Merged | #152, `a700c51` | A memory fact with a category that doesn't exist is kept as context |
 | 2026-12-28 | Phase 2 kick-off review | Approved by the owner; CD58–CD67 agreed | `5ca1e6e` | Code reference `846db24`. CV77–CV86 added; Q5, Q8 and Q14 answered, Q4 for Linux; briefs for 13 stages; the LAN machine wasn't available; no code |
 | 2026-12-28 | C15a | Built | `72ef5e1` | On a branch of its own from `main`; CV77 fixed. Help 1.0.56 |
+| 2026-12-28 | C17a | Built and measured; CD59 settled | `4bc13c1` | A chat turn can go without thinking; no one asks for it until C17b. Qwen3.5 4B: the first word after 0.09 s instead of 39 s; 35 instead of 39 of 40 harder questions right |
 
 ---
 
