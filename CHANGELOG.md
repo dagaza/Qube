@@ -5,9 +5,18 @@
 - **External Server:** Choose which model answers with **Model** in **Settings → AI & Models**. The list comes from LM Studio or Ollama, and Qube remembers your choice for each. With **Loaded model**, LM Studio answers with the model it has loaded, as before.
 - **External Server:** When a model thinks before it answers, its thinking now appears in a folded block above the reply, as with the Internal Engine.
 - **External Server:** **Copy report** copies what somebody who helps you needs to know about a connection: the server, the model, the last test and recent errors. It holds no key and nothing from your chats.
+- **External Server:** The **Think** button now works with external servers, too. It appears once Qube has seen that the model can think, from **Test connection** or from a reply, and it also switches on models that think only when asked.
+- **External Server:** Qube now works with servers inside company networks. It trusts the certificates that your system trusts, and under **More options** in **Manage connections…** you can add a certificate file, a client certificate or a proxy for one connection.
+- **External Server:** Azure OpenAI: enter your resource's address, its key and the name of your deployment. Qube adds the rest of the address. This hasn't been tried with a real Azure resource yet.
+- **External Server:** A connection can sign in with a token from a command, such as `gcloud auth print-access-token`. Qube runs the command again when it needs a new token.
+- **External Server:** **Model for background jobs** under **More options** lets a smaller model find what Qube remembers from your chats and plan the searches of Deep Research. Your chats and the reports stay with the connection's model.
+- **First start:** If you have a server that runs models, choose **I use my own server**. Qube then downloads only the search models and opens the connection settings.
+- **First start:** The first models can come from a folder instead of the internet, for computers without internet or for many computers at once. Set `QUBE_MODEL_SOURCE_DIR` to a copy of another computer's **models** folder.
+- **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default.
 
 ### Changed
 - **External Server:** The tools panel now shows which of the server's models answers, and you can pick another one there. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
+- **External Server:** **Think** is off until you switch it on, as with the Internal Engine. Models that used to think before every reply now answer at once. Switch **Think** on for hard questions. Your choice counts for both engines, and for Deep Research's reports.
 - **Privacy:** **What leaves your device** in **Settings → Privacy & data** now also says where the AI model runs, or which server gets your chats. The help has a new page, **Connect to a company or cloud model**.
 - **External Server:** **External Provider** is now called **Connection**, because it also lists the servers you add.
 - **External Server:** If LM Studio or llama.cpp answers with another model than the one you chose, a line in the chat says so.
@@ -21,6 +30,10 @@
 - **External Server:** Your choice of **External Provider** is now used and remembered. Messages always went to LM Studio after a restart. If you use Ollama, please choose it once more.
 - **External Server:** **Stop** now ends a reply at once and keeps the text so far. It could show an error and lose the text, or go on for up to three minutes.
 - **External Server:** After a failed reply, the next question in the same chat works again. Some models, such as Mistral, refused every later message.
+- **External Server:** Requests to a server on this computer no longer go through a proxy that is set for your system.
+- **External Server:** Qube no longer shows its first-start screen at every start when you use a server and chose no models. Switching on memories no longer asks for the helper model.
+- **Conversations:** Without the helper model, a chat now takes its title from its first question instead of staying **New Conversation**.
+- **Memories:** Without the helper model, Qube no longer marks every memory it reviews as doubtful.
 - **External Server:** A model's thinking no longer ends up in the reply, in what is read aloud or in memories. If a model only shows at the end that it was thinking, the first sentences may still be read aloud.
 - **Backup & restore:** On Windows, backups now also hold your settings, user profile, notification history, per-model settings, deleted memories and the companion's data. They were left out without a word, and restoring a backup from another computer didn't bring them back. Please make a new backup after updating.
 - **Backup & restore:** Qube now refuses a manipulated backup that would write files outside its own folders on Windows.
