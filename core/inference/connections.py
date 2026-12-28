@@ -58,6 +58,7 @@ class InferenceConnection:
     client_cert_file: str = ""  # what shows the server who asks, for one that wants it
     client_key_file: str = ""  # empty: the key is in the certificate's file
     proxy: str = ""  # empty: the system's; else see core.inference.network.checked_choice
+    helper_model: str = ""  # for memory extraction and the steps of Deep Research; empty: the chat's (CD31)
 
     @property
     def chat_url(self) -> str:

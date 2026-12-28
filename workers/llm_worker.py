@@ -13,7 +13,7 @@ import threading
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar, copy_context
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable
 
 from core.app_settings import (
@@ -578,6 +578,10 @@ def _with_one_server(job: Callable[..., Any]) -> Callable[..., Any]:
     return whole
 
 
+# The jobs whose text the user doesn't read. Deep Research's report stays with the chat's model (CD31).
+_FOR_HELPER_MODEL = (PrimaryEngineTask.memory_extraction, PrimaryEngineTask.deep_research_decompose)
+
+
 def _log_helper(worker: Any, connection: InferenceConnection, task: PrimaryEngineTask, **how: Any) -> None:
     """One log line for a helper job on an external server (external inference plan, §5.15)."""
     try:
@@ -838,6 +842,14 @@ class LLMWorker(QThread):
             self.connection = ready
         server.connection = ready
         return ready
+
+    def _with_helper_model(self, connection: InferenceConnection) -> InferenceConnection:
+        """For the rest of this job, the connection with its model for background jobs (C18). What the server told or the
+        user said about the chat's model, such as its window, isn't true for this one. The job's ``one_server`` ends it."""
+        helper = replace(connection, model=connection.helper_model, context_tokens=None)
+        window = what_is_loaded(helper).window or self._learned_window(helper, model_name(helper.model))
+        _held_server.set(_Server(helper, (helper, window) if window else None, None))
+        return helper
 
     def _uses_external_http(self) -> bool:
         return getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal"
@@ -2988,10 +3000,13 @@ class LLMWorker(QThread):
 
         try:
             connection = self._connection_for_request()
+            if task in _FOR_HELPER_MODEL and connection.helper_model not in ("", connection.model):
+                connection = self._with_helper_model(connection)
             asked = _helper_messages(connection, messages)
             reply = self._ask_for_a_job(connection, task, send)
         except RequestFailed as e:
-            logger.warning("[LLM] helper request failed (%s): %s", debug_caller, e.failure.for_log(connection))
+            model = self._external_model_name() or "the one the server has loaded"
+            logger.warning("[LLM] helper request failed (%s, model: %s): %s", debug_caller, model, e.failure.for_log(connection))
             _log_helper(self, connection, task, status=e.failure.kind, seconds=time.monotonic() - started, **how)
             return ""
         text = reply.text

@@ -196,7 +196,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     cert, key = ca.client()
     dialog = open_dialog()
     dialog.new_btn.click()
-    typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "command": "", "model": "gemma", "window": "32,768",
+    typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "command": "", "model": "gemma", "helper": "gemma-small", "window": "32,768",
              "env": "LAB_KEY", "ca": ca.file, "cert": cert, "cert_key": key, "proxy_address": "http://proxy.example.com:3128", "connect": "5", "stall": "60", "wall": "1200"}
     for name, value in typed.items():
         dialog._edits[name].setText(value)
@@ -206,7 +206,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     _pick(dialog.proxy_btn, "Another proxy")
     _save(dialog)
     own = store.all()[-1]
-    assert own.proxy == typed["proxy_address"]
+    assert own.proxy == typed["proxy_address"] and own.helper_model == "gemma-small"
     assert (own.label, own.server_type, own.model, own.sampling_mode, own.context_tokens) == ("Lab", "openai", "gemma", "qube_settings", 32768)
     assert (own.connect_timeout_s, own.stall_timeout_s, own.wall_timeout_s, own.auth) == (5, 60, 1200, AuthSpec("header", "X-API-Key", "LAB_KEY"))
     assert (own.ca_file, own.client_cert_file, own.client_key_file) == (ca.file, cert, key)
@@ -819,3 +819,58 @@ def test_an_azure_address_leaves_a_chosen_sign_in(open_dialog, store) -> None:
     _pick(dialog.auth_btn, "API key")
     dialog.address_edit.setText("https://my-resource.openai.azure.com")
     assert dialog.auth_btn.value == "bearer" and dialog.header_edit.text() == ""
+
+
+# ---------------------------------------------------------------- the model for background jobs (C18)
+
+
+def test_choosing_the_model_for_background_jobs(open_dialog, store, server) -> None:
+    server.pages["/v1/models"] = model_list("big", "small", owned_by="vllm")
+    own = store.add(server.base_url, label="Mine", model="big")
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    assert not dialog.helper_edit.isVisible() and not dialog.helper_btn.isVisible()
+    dialog.more_btn.click()
+    assert dialog.helper_edit.placeholderText() == "The same as for chats" and not dialog.helper_btn.isVisible(), "the names come with a test"
+    _test(dialog)
+    _pick(dialog.helper_btn, "small")
+    assert (dialog.model_edit.text(), dialog.helper_edit.text()) == ("big", "small")
+    _save(dialog)
+    assert (store.find(own.id).model, store.find(own.id).helper_model) == ("big", "small")
+    _choose(dialog, "LM Studio")
+    _choose(dialog, "Mine")
+    assert dialog._more.isVisible() and dialog.helper_edit.text() == "small", "\"More options\" is open for it"
+    dialog.helper_edit.clear()
+    _save(dialog)
+    assert store.find(own.id).helper_model == "" and "helper_model" not in app_settings.get_inference_connections()[own.id]
+
+
+def test_a_server_that_may_unload_the_chat_s_model(open_dialog, store) -> None:
+    found = store.add("http://127.0.0.1:9/v1", label="Found")
+    store.learn_type(found, "ollama")
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.more_btn.click()
+    said = {}
+    for label in ("Auto-detect", "LM Studio", "Ollama", "llama.cpp server", "vLLM or SGLang", "OpenAI-compatible"):
+        _pick(dialog.type_btn, label)
+        said[label] = dialog.unloads_label.text().split(" may unload")[0] if dialog.unloads_label.isVisible() else ""
+    assert {k: v for k, v in said.items() if v} == {"LM Studio": "LM Studio", "Ollama": "Ollama"}
+    dialog._baseline = dialog._fields()
+    _choose(dialog, "Found")
+    dialog.more_btn.setChecked(True)
+    assert dialog.unloads_label.isVisible() and dialog.unloads_label.text().startswith("Ollama may unload")
+    dialog.address_edit.setText("http://127.0.0.1:10/v1")
+    assert not dialog.unloads_label.isVisible(), "another server"
+
+
+def test_a_test_finds_out_that_the_server_may_unload(open_dialog, server) -> None:
+    server.pages["/v1/models"] = model_list("m")
+    server.pages["/api/v0/models"] = {"data": [{"id": "m", "type": "llm", "state": "loaded", "loaded_context_length": 4096}]}
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.more_btn.click()
+    dialog.address_edit.setText(server.base_url)
+    assert not dialog.unloads_label.isVisible()
+    _test(dialog)
+    assert dialog.unloads_label.isVisible() and dialog.unloads_label.text().startswith("LM Studio may unload")

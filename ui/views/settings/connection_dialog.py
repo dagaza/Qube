@@ -77,7 +77,8 @@ TYPES = [
 ]
 SIGN_IN = [("None", "none"), ("API key", "bearer"), ("API key in a custom header", "header"), ("Token from a command", "token_command")]
 PROXIES = [("The system's proxy", ""), ("No proxy", NO_PROXY), ("Another proxy", "own")]
-_MORE = ("env", "ca", "cert", "cert_key", "proxy_address", "connect", "stall", "wall")  # the fields under "More options"
+_MORE = ("env", "helper", "ca", "cert", "cert_key", "proxy_address", "connect", "stall", "wall")  # the fields under "More options"
+UNLOADS_TEXT = ("{server} may unload the chat's model to load this one, and your next message waits until it is loaded again.")
 SAMPLING = [("Auto", "auto"), ("The model's own settings", "model_defaults"), ("Qube's settings", "qube_settings")]
 STEP_NAMES = {
     "address": "Address", "place": "Place", "reach": "Connection", "sign_in": "Sign-in", "server": "Server", "model": "Model",
@@ -258,7 +259,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         for button in (self.use_btn, self.save_btn, self.close_btn):
             buttons.addWidget(button)
         root.addLayout(buttons)
-        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.model_btn):
+        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn):
             button.setAutoDefault(False)
         self.save_btn.setDefault(True)  # Enter in a field saves
 
@@ -282,20 +283,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.command_edit = self._line(form, "command", "Command that prints the token", "gcloud auth print-access-token")
         self.command_edit.setToolTip("Qube runs it, without a shell, whenever it needs a new token. Don't write a key into it: Qube saves the command as it is.")
 
-        self.model_edit = QLineEdit()
-        self.model_btn = SelectorButton("Choose…", is_dark=self._is_dark_theme)
-        self.model_btn.setMenu(QMenu(self.model_btn))
-        self.model_btn.setAccessibleName("Choose one of the server's models")
-        self._build_prestige_menu(self.model_btn, lambda: [(m, m) for m in self._models], self._on_model_picked)
-        self.model_btn.setProperty(SETTINGS_SELECTOR_LABELS_PROP, ["Choose…"])  # it keeps its own text
-        fit_settings_selector_width(self.model_btn, "Choose…")
-        models = QWidget()
-        model_row = QHBoxLayout(models)
-        model_row.setContentsMargins(0, 0, 0, 0)
-        model_row.setSpacing(8)
-        model_row.addWidget(self.model_edit, stretch=1)
-        model_row.addWidget(self.model_btn)
-        self._field(form, "model", "Model", models, buddy=self.model_edit)
+        self.model_edit, self.model_btn = self._model(form, "model", "Model", "Choose one of the server's models")
 
         self.window_edit = self._line(form, "window", "Context window, in tokens", "Auto: what the server says")
         self.window_edit.setToolTip("How much text the model takes at once. Enter it when the server doesn't say.")
@@ -321,6 +309,13 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         more.setSpacing(10)
         self.env_edit = self._line(more, "env", "Read the key from an environment variable", "MY_SERVER_KEY")
         self.env_edit.setToolTip("When the variable is set, it comes before a stored key.")
+        self.helper_edit, self.helper_btn = self._model(more, "helper", "Model for background jobs", "Choose the model for background jobs")
+        self.helper_edit.setPlaceholderText("The same as for chats")
+        self.helper_edit.setToolTip("For finding what Qube remembers from your chats, and for planning the searches of Deep Research. "
+                                    "Your chats and the reports stay with the model above.")
+        self.unloads_label = NoticeLabel()
+        self.unloads_label.setWordWrap(True)
+        more.addWidget(self.unloads_label)
         self.sampling_btn = self._field(more, "sampling", "Temperature and other sampling", _Choice(self, SAMPLING))
         self.sampling_btn.setToolTip("Auto: the model's own settings for a server elsewhere, Qube's settings for one on this computer.")
         self._file_btns: list[QPushButton] = []
@@ -353,7 +348,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
         self._edits = {
             "name": self.name_edit, "address": self.address_edit, "header": self.header_edit, "key": self.key_edit, "command": self.command_edit, "model": self.model_edit,
-            "window": self.window_edit, "env": self.env_edit, "ca": self.ca_edit, "cert": self.cert_edit,
+            "helper": self.helper_edit, "window": self.window_edit, "env": self.env_edit, "ca": self.ca_edit, "cert": self.cert_edit,
             "cert_key": self.cert_key_edit, "proxy_address": self.proxy_edit, "connect": self.connect_edit, "stall": self.stall_edit, "wall": self.wall_edit,
         }
         self._choices = {"type": self.type_btn, "auth": self.auth_btn, "sampling": self.sampling_btn, "proxy": self.proxy_btn}
@@ -387,6 +382,23 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         edit.setPlaceholderText(placeholder)
         return self._field(form, name, text, edit)
 
+    def _model(self, form: QVBoxLayout, name: str, text: str, choose: str) -> tuple[QLineEdit, SelectorButton]:
+        """A field for a model's name, with a button for those that a test has found."""
+        edit, button, both = QLineEdit(), SelectorButton("Choose…", is_dark=self._is_dark_theme), QWidget()
+        button.setMenu(QMenu(button))
+        button.setAccessibleName(choose)
+        button.setAutoDefault(False)
+        self._build_prestige_menu(button, lambda: [(m, m) for m in self._models], edit.setText)
+        button.setProperty(SETTINGS_SELECTOR_LABELS_PROP, ["Choose…"])  # it keeps its own text
+        fit_settings_selector_width(button, "Choose…")
+        row = QHBoxLayout(both)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(8)
+        row.addWidget(edit, stretch=1)
+        row.addWidget(button)
+        self._field(form, name, text, both, buddy=edit)
+        return edit, button
+
     def _file(self, form: QVBoxLayout, name: str, text: str, placeholder: str, title: str, kinds: str) -> QLineEdit:
         """A field for a file's path, with a button beside it."""
         edit, button, both = QLineEdit(), QPushButton("Choose…"), QWidget()
@@ -413,7 +425,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             label.setStyleSheet(label_style)
         for label in self._errors.values():
             label.setStyleSheet(self._warning_style)
-        for label in (self.learned_label, *self.step_labels.values()):
+        for label in (self.learned_label, self.unloads_label, *self.step_labels.values()):
             label.setStyleSheet(self._hint_style)
         self._scroll.setStyleSheet(
             "QScrollArea { background: transparent; border: none; } QWidget#ConnectionsForm { background: transparent; }"
@@ -462,7 +474,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         c = connection or InferenceConnection("", "", "auto", "")
         own_proxy = c.proxy not in ("", NO_PROXY)
         texts = {
-            "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "command": token_command.join(c.auth.command), "model": c.model, "env": c.auth.env_var, "ca": c.ca_file, "cert": c.client_cert_file, "cert_key": c.client_key_file,
+            "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "command": token_command.join(c.auth.command), "model": c.model, "helper": c.helper_model, "env": c.auth.env_var, "ca": c.ca_file, "cert": c.client_cert_file, "cert_key": c.client_key_file,
             "proxy_address": c.proxy if own_proxy else "",
             "window": str(c.context_tokens or ""), "connect": _as_text(c.connect_timeout_s), "stall": _as_text(c.stall_timeout_s), "wall": _as_text(c.wall_timeout_s),
         }
@@ -508,10 +520,14 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             button.setEnabled(not builtin and not self._busy)
         self.more_btn.setVisible(not builtin)
         self._more.setVisible(self.more_btn.isChecked() and not builtin)
-        self.model_btn.setVisible(bool(self._models) and not builtin)
-        self.model_btn.ensurePolished()
-        fit_settings_selector_width(self.model_btn, "Choose…")  # its font was another one before it was in the window
-        self.model_btn.setEnabled(not self._busy)
+        for button in (self.model_btn, self.helper_btn):
+            button.setVisible(bool(self._models) and not builtin)
+            button.ensurePolished()
+            fit_settings_selector_width(button, "Choose…")  # its font was another one before it was in the window
+            button.setEnabled(not self._busy)
+        kind = self._server_type()
+        self.unloads_label.setText(UNLOADS_TEXT.format(server=self.type_btn._labels.get(kind, "")))
+        self.unloads_label.setVisible(kind in ("ollama", "lmstudio"))
         self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
@@ -527,6 +543,15 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.learned_label.setText("Qube fits chats to what the server said when one got too long: "
                                    + ", ".join(f"{window:,} tokens for {model}" for model, window in known.items()) + ".")
         self._learned.setVisible(bool(known))
+
+    def _server_type(self) -> str:
+        """The type chosen, or the one that a test or a chat found."""
+        saved = self._store.find(self._shown_id) if self._shown_id else None
+        if self.type_btn.value != "auto":
+            return self.type_btn.value
+        if self._check:
+            return self._check.connection.server_type
+        return self._store.typed(saved).server_type if saved and saved.base_url == self.address_edit.text().strip() else "auto"
 
     # -- editing ----------------------------------------------------------------
 
@@ -560,9 +585,6 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         path, _ = QFileDialog.getOpenFileName(self, title, edit.text().strip(), f"{kinds};;All files (*)")
         if path:
             edit.setText(path)
-
-    def _on_model_picked(self, model: str) -> None:
-        self.model_edit.setText(model)
 
     def _clear_errors(self) -> None:
         for label in self._errors.values():
@@ -623,6 +645,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         return InferenceConnection(
             self._shown_id or "", text["name"] or host_of(address), self.type_btn.value, address, text["model"], self.sampling_btn.value,
             int(window) if window else None, connect, stall, wall, auth, ca_file, cert_file, key_file, proxy,
+            text["helper"],
         ), key
 
     def _bring_into_view(self, widget: QWidget) -> None:
@@ -767,7 +790,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         typed_command = connection.auth.type == "token_command" and self._typed_command(connection)
         values = {name: getattr(connection, name) for name in (
             "server_type", "base_url", "model", "sampling_mode", "context_tokens", "connect_timeout_s", "stall_timeout_s", "wall_timeout_s", "auth", "ca_file",
-            "client_cert_file", "client_key_file", "proxy")}
+            "client_cert_file", "client_key_file", "proxy", "helper_model")}
         values["label"] = self.name_edit.text()
         saved = self._store.update(connection.id, **values) if self._store.find(connection.id) else self._store.add(values.pop("base_url"), **values)
         failed = False

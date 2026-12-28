@@ -225,13 +225,20 @@ class _Run:
             self.say("model", "ok", f"The one the server has loaded{f': {check.model}' if check.model else ''}.")
             return
         check.model = model_name(name)
-        listed = check.models is None or connection.on_azure or any(name.lower() in (m.id.lower(), m.id.lower().removesuffix(":latest")) for m in check.models)
-        if listed:
+        helper = connection.helper_model
+        if self._listed(name) and helper and not self._listed(helper):  # a job that fails says so only in the log
+            self.say("model", "note", f"{check.model}. The server doesn't list {model_name(helper)}, the model for background jobs.", "helper_not_listed")
+        elif self._listed(name):
             self.say("model", "ok", f"{check.model}.")
         elif connection.server_type in ("lmstudio", "llamacpp"):
             self.say("model", "note", f"The server doesn't list {check.model}. It may answer with the model it has loaded.", "not_listed")
         else:
             self.say("model", "note", f"The server doesn't list {check.model}. Qube tries it all the same.", "not_listed")
+
+    def _listed(self, name: str) -> bool:
+        """Whether the server lists the model, or can't be asked: on Azure the list isn't about what is deployed."""
+        check = self._check
+        return check.models is None or check.connection.on_azure or any(name.lower() in (m.id.lower(), m.id.lower().removesuffix(":latest")) for m in check.models)
 
     # ------------------------------------------------ what costs the model work
 

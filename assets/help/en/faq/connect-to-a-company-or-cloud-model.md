@@ -31,6 +31,14 @@ A **connection** tells Qube which server answers your chats. LM Studio and Ollam
 
 **Name** is what Qube calls the connection. Leave **Context window, in tokens** empty unless the test says that the server doesn't tell. Under **More options** you can read the key from an environment variable, choose whose sampling settings apply, and change how long Qube waits.
 
+## A smaller model for background jobs
+
+If the server has several models, a smaller or cheaper one can do two jobs whose text you don't read: finding what Qube remembers from your chats, and planning the searches of Deep Research. Enter its name under **More options** → **Model for background jobs**. Leave the field empty to use the same model as for chats. Your chats and the reports of Deep Research always use the connection's **Model**.
+
+- **Ollama and LM Studio** may unload the chat's model to load this one. Your next message then waits until it is loaded again.
+- The **LM Studio** and **Ollama** connections that come with Qube don't have this field. Add the server as a connection of your own to use it.
+- **Test connection** says when the server doesn't list this model. Without it, Qube learns nothing new from your chats, and Deep Research plans its searches with simple rules. The chats go on.
+
 ## Azure OpenAI
 
 1. Enter the resource's address, such as `https://my-resource.openai.azure.com`. Qube adds `/openai/v1` and sets **Sign-in** to a key in the header `api-key`.

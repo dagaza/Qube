@@ -84,6 +84,8 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
 def _model(connection: InferenceConnection, model: str, facts: dict[str, Any], window: int | None) -> Iterator[str]:
     name = _name(model_name(model)) or "not known"
     yield f"Model: {name}{'' if connection.model else ' (the user chose none)'}"
+    if connection.helper_model:
+        yield f"Model for background jobs: {_name(model_name(connection.helper_model))}"
     windows = (("from the server", window), ("set by the user", connection.context_tokens),
                ("learned when a chat got too long", facts.get("context_tokens")))
     yield f"Context window: {', '.join(f'{_whole(w)} tokens ({source})' for source, w in windows if _whole(w)) or 'not known'}"
