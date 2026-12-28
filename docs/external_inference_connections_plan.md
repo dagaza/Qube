@@ -2311,6 +2311,14 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a proxy's address can hold a name and a password: it's never shown, logged or put in the report. A 407 comes as an exception for `https://` and as a reply for `http://`.
 - **Tests:** each row of the review's table, first seen to fail; the Windows and macOS lists through stand-ins; a proxy that changes between two turns; the log searched for the proxy's password.
 - **Acceptance:** a server on any of the four kinds of exception list is asked directly; nothing but `RequestFailed` leaves the client; each proxy failure names the proxy.
+- **As built (2026-12-28, `72ef5e1`):** `core/inference/network.py` chooses the proxy before each request; the transport makes a new client when the answer changes.
+  - `ProxyFailed` carries the proxy's status only in its detail. As the failure's status, a proxy's 404 or 405 would have been read as "this server has no list of models".
+  - For `http://`, a 403, 502, 503 or 504 without an API's error text may come from the proxy or from something in front of the server. The message says so.
+  - `SSL_CERT_FILE` and `SSL_CERT_DIR` count as before: `httpx` would have dropped them together with its own choice of proxy.
+  - Automatic setup scripts (PAC) are ignored, so the server is asked directly. The help says so.
+- **Checked:** `tests/test_inference_proxy.py`, 84 tests; 48 breakages, all caught (one only after a case was added). The lists of Windows and macOS are read with Python's own functions for them, on Linux. A real `https://` tunnel through a proxy with a sign-in works. Suite: 26,532 JUnit tests, the 2 known failures; 0 of 128 goldens changed; the five help checks pass.
+- **Not checked:** a real company proxy, and Windows and macOS themselves. CI runs the tests on Windows.
+- **Left for C15b:** `SSL_CERT_FILE` naming a file that doesn't exist leaves the client as `FileNotFoundError`, past `RequestFailed`. Older than this stage.
 
 **Brief (2026-12-28): C15b — the system's certificates, and a CA file.** Size M.
 - **Change and why:** CV14, CD8, CD16, CD61. A company's CA that IT has installed is trusted without any setting. For one that isn't installed, the connection can name a file.
@@ -3039,7 +3047,8 @@ Stop, report, and wait for the owner when any of these happens:
 - Merged after it, beside the plan: #151 (CV74), #152 (a fact with a made-up category is kept as context) and #153 (Windows backups).
 - Phase 2's kick-off review is written (§6), on `feat/inference-connections-phase2`. No product code. The LAN machine wasn't available to that session.
 - The owner agreed to CD58–CD67 on 2026-12-28; §5, §7.8 and §8 follow them.
-- **Next:** C15a, on a branch of its own from `main`, on the owner's go.
+- C15a is built (`72ef5e1`), on the branch `fix/inference-proxy-exceptions` from `main`.
+- **Next:** C17a, on the owner's go. Its measurement needs the LAN machine.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3116,7 +3125,8 @@ Update this paragraph at the end of every session.
 | 2026-12-27 | Phase 1 | Merged | #150, `09fa874` | By the owner; CI on `main` passed. Not released yet |
 | 2026-12-27 | CV74 | Merged | #151, `e2a003e` | The memory prompt shows its examples with single braces; both engines |
 | 2026-12-27 | Beside the plan | Merged | #152, `a700c51` | A memory fact with a category that doesn't exist is kept as context |
-| 2026-12-28 | Phase 2 kick-off review | Approved by the owner; CD58–CD67 agreed | — | Code reference `846db24`. CV77–CV86 added; Q5, Q8 and Q14 answered, Q4 for Linux; briefs for 13 stages; the LAN machine wasn't available; no code |
+| 2026-12-28 | Phase 2 kick-off review | Approved by the owner; CD58–CD67 agreed | `5ca1e6e` | Code reference `846db24`. CV77–CV86 added; Q5, Q8 and Q14 answered, Q4 for Linux; briefs for 13 stages; the LAN machine wasn't available; no code |
+| 2026-12-28 | C15a | Built | `72ef5e1` | On a branch of its own from `main`; CV77 fixed. Help 1.0.56 |
 
 ---
 
