@@ -2823,6 +2823,13 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** everybody on that computer can read the serial. It is a signed statement and gives access to nothing; the guide says so.
 - **Tests:** `tests/test_license_store.py`, with a key made for the tests.
 - **Acceptance:** the Team features are on with only a policy present, and off when its licence has expired.
+- **As built (2026-12-28, `8da4eeb9`):** `get_active_license` and `license_summary` ask the policy first (`_organisations_license`). Nothing of it is written to the device.
+  - **Settings → License** says who set the licence up. The key's field, importing and removing are off while it counts: another licence wouldn't count beside it.
+  - **One that doesn't count** (expired, changed, not readable, or from a policy for trying out) is named with the reason, above what the user's own licence says. That one counts then.
+  - **Tests** are in a file of their own, `tests/test_policy_license.py`.
+  - **Checked:** 12 new tests, with a key made for them; 15 of 15 deliberate breakages noticed; the CI imitation passes; 0 of 128 prompts changed. Full suite: 27,244 tests, only the 2 known failures.
+  - **Not checked:** a real licence; the page by hand.
+  - **As before:** Qube looks at the date when it starts, so a licence that expires while Qube runs counts until the next start.
 
 **Brief (2026-12-28): C22b — the engine and the user's own servers.** Size M.
 - **Change and why:** `engine` and `allow_user_connections`. CD76.
@@ -3413,7 +3420,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C21b is built (`e638d184`): the policy's connections can be used.
 - C21c is built (`a3cd89a7`): the user sees what their organisation set up.
 - C21d is built (`5f15a671`): a new installation starts with the organisation's server.
-- **Next:** C22a.
+- C22a is built (`8da4eeb9`): the policy can bring the organisation's licence.
+- **Next:** C22b.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3515,6 +3523,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C21b | Built | `e638d184` | The policy's connections, read-only (CD72, CD74) |
 | 2026-12-28 | C21c | Built | `a3cd89a7` | What the user sees of a policy: read-only fields, a notice, a line in the chat, the report (CD13, CD71, CD74) |
 | 2026-12-28 | C21d | Built | `5f15a671` | The first start with an organisation's server and folder with models (CD63, CD73) |
+| 2026-12-28 | C22a | Built | `8da4eeb9` | The organisation's licence in the policy (CD77) |
 
 ---
 
