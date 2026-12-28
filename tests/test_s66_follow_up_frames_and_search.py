@@ -208,7 +208,7 @@ class TestWorkerWiring(unittest.TestCase):
         self.assertRegex(
             block.group(0),
             r"if asks_about_something_new\(self\.prompt, history, discourse_state\.subject\):\s*\n\s*logger\.info\(\s*\n"
-            r"\s*\"\[Discourse\] follow-up on subject %r asks about something new; keeping route %s\",",
+            r"\s*\"\[Discourse\] follow-up on a subject \(%s\) asks about something new; keeping route %s\",",
         )
         # The assignment sits in the else block, indented under it.
         self.assertRegex(

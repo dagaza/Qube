@@ -49,7 +49,7 @@ Default **recording** states reflect fresh installs (Settings toggle unless a la
 | Log | File | Default recording | Logger / purpose |
 |-----|------|-------------------|------------------|
 | **Application log** | `qube.log` | **On** | **Settings → Diagnostics** — general `Qube.*` runtime: boot, workers, voice, model load, ingestion errors (**INFO** in file; use `QUBE_APP_LOG_LEVEL=DEBUG` for verbose capture). **Excludes** the four dedicated debug loggers below so they are not duplicated here. |
-| **LLM debug log** | `llm_debug.log` | **On** | **Settings → Privacy & data** — `Qube.NativeLLM.Debug` — structured JSON events (discourse, validation, completion traces, router one-liners, etc.). **Heavy native prompt reconstruction** additionally requires `QUBE_LLM_DEBUG=1` at launch (observer-only; does not change inference). The Settings toggle controls **file recording only** — introspection may still run when `QUBE_LLM_DEBUG` is on. |
+| **LLM debug log** | `llm_debug.log` | **Off** | **Settings → Privacy & data** — `Qube.NativeLLM.Debug` — your questions and the replies **in full**, and events around them (follow-ups, checks of the reply, timing). With the **Internal Engine** also **whole prompts**: your instructions, memories and passages from your documents. Enable recording only while you look for a problem. |
 | **Routing debug log** | `routing_debug.log` | **Off** | **Settings → Privacy & data** — `Qube.RoutingDebug` — one compact **JSONL line per chat turn**: route, strategy, intent scores, retrieval outcome blocks, policy trace. With an **External Server**, an `inference` block says how the reply went: waiting times, token counts, retries and the kind of error, without the server's address or its words. Enable recording, send a message, then **View** or grep the file. |
 | **Web search log** | `web_search.log` | **Off** | **Settings → Privacy & data** — `Qube.WebSearchAudit` — DuckDuckGo SERP audit: trigger reason, query text, result URLs, relevance-gate outcomes, and optional **`retrieval_trace`** events (powers **Knowledge → Diagnostics** refresh). Snippets only — result pages are not fetched. |
 | **Skills debug log** | `skills_debug.log` | **Off** | **Settings → Diagnostics** — `Qube.SkillsDebug` — per-turn skill activation scores and prompt injection telemetry. Requires **Skills** enabled under **Settings → AI & Models**; with Skills off, no activation telemetry is produced regardless of this toggle. |
@@ -87,7 +87,7 @@ Skills debug recording is controlled only via Settings (no launch override).
 ## Privacy before sharing
 
 - **Web search log** and **routing debug log** can contain **full query text** unless you launch with redact flags (`QUBE_WEB_SEARCH_AUDIT_REDACT=1`, `QUBE_ROUTING_DEBUG_LOG_REDACT_QUERY=1`).
-- **LLM debug log** may contain **prompt excerpts**, retrieved context markers, and completion traces — review before attaching to feedback.
+- **LLM debug log** contains **whole questions, prompts and replies** — review before attaching to feedback, and switch recording off again.
 - Use **Clear log** between reproduction runs so excerpts are easy to find; clear again before sharing if old sessions remain.
 
 See [Log redaction before sharing logs](log-redaction-sharing-logs.md) for the full workflow and launch examples.
@@ -104,7 +104,7 @@ See [Log redaction before sharing logs](log-redaction-sharing-logs.md) for the f
 | Symptom | Start here |
 |---------|------------|
 | Crash, worker error, model load failure, voice/STT | **Application log** (`QUBE_APP_LOG_LEVEL=DEBUG` if needed) |
-| Wrong prompt, missing context in Internal Engine, token/stop issues | **LLM debug log** + `QUBE_LLM_DEBUG=1` for full native dumps |
+| Wrong prompt, missing context in Internal Engine, token/stop issues | **LLM debug log** — enable recording, then send one chat turn |
 | Wrong route (MEMORY/RAG/WEB/HYBRID), retrieval phase oddities | **Routing debug log** — send one chat turn after enabling. Interpret routes with [Cognitive Router — how routing works](cognitive-router-how-routing-works.md) |
 | Web search misfires, empty SERP, relevance gate | **Web search log** — trigger a search after enabling |
 | Skill not activating or wrong skill injected | **Skills debug log** — confirm Skills enabled, send one turn |

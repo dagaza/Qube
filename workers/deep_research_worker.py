@@ -36,6 +36,7 @@ from core.knowledge.observability import build_retrieval_trace, record_retrieval
 from core.knowledge.types import SERVICE_SCIENTIFIC_EVIDENCE
 from core.knowledge.ui_adapter import bundle_to_ui_sources
 from core.llm_execution_contract import PrimaryEngineTask
+from core.log_text import size
 from core.user_instructions.prompt import resolve_turn_instructions
 from core.user_instructions.types import TurnInstructions
 
@@ -426,11 +427,11 @@ class DeepResearchWorker(QThread):
         # U6 (§5.5): one snapshot of the user's instructions for the whole job.
         instructions = self._job_instructions()
         logger.info(
-            "[DeepResearch] start request_id=%s session_id=%s profile=%s query=%r",
+            "[DeepResearch] start request_id=%s session_id=%s profile=%s query=%s",
             request_id,
             session_id,
             profile_spec.id,
-            query[:120],
+            size(query),
         )
 
         try:

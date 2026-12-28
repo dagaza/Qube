@@ -331,8 +331,9 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV104 | **An address with dots gets past a rule for its path.** `…/team-a/../team-b/v1` is saved as typed, and `httpx` sends it to `/team-b/v1`. `%2e%2e` is sent as it is, and the server may resolve it | httpx 0.28.1, measured | `allowed_base_urls` with a path wouldn't hold | C22c |
 | CV105 | **The client doesn't know what §5.17's record needs:** not what a request is for, nor, for a streamed reply, its token counts, which are read later. "Time to the first token" is known only to the reader as well | `client.py`, `stream_reader.py` | Callers have to name the task; the record takes the time to the first piece of the reply | C23a |
 | CV106 | **OpenAI has replaced the field `user`,** which §5.12 wants for attribution, by `safety_identifier` and `prompt_cache_key`; `user` still works | OpenAI's API reference and help pages, 2026-12-28 | The field is on its way out before Qube has used it | CD78 |
-| CV107 | **The application log holds text from chats.** `qube.log`, on by default, gets the first 80 characters of each message, whole questions in searches of memories and the Library, the start of spoken replies, what was dictated, new titles and facts to remember. An error of a web request brings its whole address, with the question and, for some sources, an API key | Phase 3's gate, point 5; then every log call read through the syntax tree. In `main` too, and older than this plan | People attach this log to feedback, and an administrator may collect it | A branch of its own from `main`, `fix/no-chat-text-in-the-log` (agreed 2026-12-28) |
+| CV107 | **The application log holds text from chats.** `qube.log`, on by default, gets the first 80 characters of each message, whole questions in searches of memories and the Library, the start of spoken replies, what was dictated, new titles and facts to remember. An error of a web request brings its whole address, with the question and, for some sources, an API key | Phase 3's gate, point 5; then every log call read through the syntax tree. In `main` too, and older than this plan | People attach this log to feedback, and an administrator may collect it | Fixed in `main`: the log's lines give only lengths (PR #156, `8b321e35`). `llm_debug.log`, `routing_debug.log` and `title_experiment.jsonl` held whole questions or replies and were on for everybody; now they are off by default (PR #158, `1111dc74`). Questions with **@help** are still logged, as the owner decided |
 | CV108 | **Where the organisation's model thinks, each user's first message takes half a minute or more.** Qube learns that a model thinks from its first reply or from **Test connection**, which nobody has to run there | llama-server with Qwen3.5 4B, whole program from a policy: 28 to 37 s for the first message, about 0.5 s for the next | The first impression of every new user | C21e (CD81) |
+| CV109 | **Qube crashes at the end of a first start where the network leaves connections unanswered.** The first-start screen asked Hugging Face for sizes in a `QThread` that belonged to it. When the screen was deleted before the last answer, Qt ended the program. The same worker, left over from other tests, made `test_a_whole_first_start_without_internet` fail on CI now and then | CI of PR #156; then a real first start with "I use my own server", mock downloads and connections that hang for 10 s: exit 134. Since 1.0.1 | "I use my own server", models from a folder (CD63) and a policy (C21d) make it likelier, and they are for just such networks | Fixed in `main` (PR #157, `612cb0d2`) |
 
 ---
 
@@ -3041,7 +3042,7 @@ Read from telemetry (§5.15), per connection, with targets:
     2. Passed: the whole program, offscreen, twice, with the policy in `/etc/qube` (put there by the owner) and llama-server b13368 on the test machine. The first start copied only the search models. Chats with Think off and on, memories, a research plan and report and **Test connection** worked, the user's own server and LM Studio got nothing, and the record had one line for each request that arrived, with the same sizes. The licence was signed with a key made for the test.
     3. Open: CI reads the registry only in a PR.
     4. Passed: 108 forbidden requests of 14 kinds, in 8 ways of forbidding. None arrived; each kind arrives when it is allowed.
-    5. The record and the report are clean, also with a token from a command and a server that repeats it in its errors. `qube.log` holds no key or token of a model server and nothing new from chats, but older lines do (CV107).
+    5. The record and the report are clean, also with a token from a command and a server that repeats it in its errors. `qube.log` holds no key or token of a model server and nothing new from chats, but older lines did (CV107). Fixed in `main` since, and merged into this branch.
     6. Open, as above.
 
 ---
@@ -3491,15 +3492,16 @@ Stop, report, and wait for the owner when any of these happens:
 - C22c is built (`3ce30857`): the policy decides which addresses may be used.
 - C23a is built (`9d87f51f`): with a policy that asks for it, each request to a server has a line in a file.
 - C23b is built (`ed113b38`): the guide for administrators and the help page for users.
-- The Phase 3 gate (§7.8) is passed but for the registry, which needs a PR, and the log's older lines (CV107), which have a branch of their own. What waits for other people's computers stays open.
+- The Phase 3 gate (§7.8) is passed but for the registry, which needs a PR. What waits for other people's computers stays open.
 - C21e is built (`4901d9cf`): a policy can say that the model thinks.
+- Found on the way and fixed in `main`, which is merged in: text from chats in the logs (CV107, PRs #156 and #158), and a crash at the end of a first start on a silent network (CV109, PR #157).
 - **Next:** the PR for Phase 3, when the owner asks for it; then the owner's checks on screen.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV109, CD82, Q18. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV110, CD82, Q18. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3602,6 +3604,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C23b | Built | `ed113b38` | The guide, the help page, the privacy policy (CD29, CD80) |
 | 2026-12-28 | Gate | Phase 3's closing check | — | Passed but for the registry (needs a PR) and the log's older lines (CV107) |
 | 2026-12-28 | C21e | Built | `4901d9cf` | The policy says that the model thinks (CV108, CD81) |
+| 2026-12-28 | Fixes in `main` | Merged by the owner, then merged into Phase 3 | #156, #157, #158 | Logs without text from chats (CV107); the crash at a first start (CV109) |
 
 ---
 

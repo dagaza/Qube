@@ -77,7 +77,7 @@ class LLMDebugLogPanel(QFrame):
         if not mono.exactMatch():
             mono = QFont("Consolas", 10)
         self._text.setFont(mono)
-        self._text.setPlaceholderText("~/.qube/logs/llm_debug.log — enable native LLM debug env vars to populate.")
+        self._text.setPlaceholderText("~/.qube/logs/llm_debug.log — switch on the LLM debug log in Settings → Privacy & data to fill it.")
         layout.addWidget(self._text)
 
         self._refresh()

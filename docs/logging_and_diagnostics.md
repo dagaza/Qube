@@ -9,8 +9,8 @@ This document is the canonical reference for **where logs go**, **how to turn ob
 | Destination | Logger name | Default path | Terminal? | Always created? |
 |-------------|-------------|--------------|-----------|-----------------|
 | **Application log** | `Qube.*` (except dedicated debug loggers) | `~/.qube/logs/qube.log` | Yes | Yes (INFO default; disable with `QUBE_APP_LOG=0`) |
-| **LLM debug file** | `Qube.NativeLLM.Debug` | `~/.qube/logs/llm_debug.log` | No (file only) | Yes (sink attached at boot) |
-| **Routing debug file** | `Qube.RoutingDebug` | `~/.qube/logs/routing_debug.log` | No (file only) | Yes (sink attached at boot) |
+| **LLM debug file** | `Qube.NativeLLM.Debug` | `~/.qube/logs/llm_debug.log` | No (file only) | No: only with **Settings → Privacy & data → LLM debug log**, or `QUBE_LLM_DEBUG_LOG=1` |
+| **Routing debug file** | `Qube.RoutingDebug` | `~/.qube/logs/routing_debug.log` | No (file only) | The file, yes; lines only with **Settings → Privacy & data → Routing debug log**, or `QUBE_ROUTING_DEBUG_LOG=1` |
 | **Skills debug file** | `Qube.SkillsDebug` | `~/.qube/logs/skills_debug.log` | No (file only) | Yes (sink attached at boot) |
 
 **Note:** The terminal still receives all loggers (including third-party DEBUG noise when `logging.basicConfig(level=DEBUG)`). The **application log file** records `Qube.*` at **INFO** by default so post-mortems stay readable without duplicating LLM/routing/skills debug files.
@@ -36,7 +36,7 @@ Also at startup:
 
 - `logging.basicConfig(level=logging.DEBUG, …)` — most `Qube.*` loggers print to the **terminal**
 - `init_app_logging()` — routes general `Qube.*` → `~/.qube/logs/qube.log` (INFO default; terminal unchanged)
-- `init_llm_debug_logging()` — routes `Qube.NativeLLM.Debug` → `~/.qube/logs/llm_debug.log` only
+- `init_llm_debug_logging()` — routes `Qube.NativeLLM.Debug` → `~/.qube/logs/llm_debug.log` only, when that log is switched on (off by default, since it holds whole prompts and replies)
 - `init_routing_debug_logging()` — routes `Qube.RoutingDebug` → `~/.qube/logs/routing_debug.log` only
 - `init_skills_debug_logging()` — routes `Qube.SkillsDebug` → `~/.qube/logs/skills_debug.log` only
 
@@ -97,6 +97,8 @@ grep -i "Manual voice" ~/.qube/logs/qube.log
 Also available in **Settings → Diagnostics** (“Application log”) and **Settings → Privacy & data** (audit logs).
 
 ### View LLM debug log
+
+Switch it on first: **Settings → Privacy & data → LLM debug log**, or start Qube with `QUBE_LLM_DEBUG_LOG=1`.
 
 ```bash
 python3 tools/view_llm_logs.py --last 200

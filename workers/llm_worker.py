@@ -342,6 +342,7 @@ from core.help_corpus_retrieval import (
     log_help_query,
     match_canonical_answer,
 )
+from core.log_text import size
 
 from mcp.rag_tool import SCOPED_SOURCE_MISSING_KEY, rag_search
 from mcp.memory_tool import memory_search
@@ -2035,13 +2036,13 @@ class LLMWorker(QThread):
             discourse_state.referent_confidence if discourse_state else 0.0
         )
         logger.info(
-            "[Discourse] follow_up=%s conf=%.2f topic=%r referent=%r "
+            "[Discourse] follow_up=%s conf=%.2f topic=%s referent=%s "
             "source=%s ref_conf=%.2f wrapper=%s core_memory_suppressed=%s "
             "roles=%s hist_chars=%d retrieval_chars=%d query_chars=%d",
             follow_up.kind.value,
             follow_up.confidence,
-            topic,
-            referent,
+            size(topic),
+            size(referent),
             ref_source,
             ref_conf,
             retrieval_wrapper_mode,
@@ -2924,11 +2925,10 @@ class LLMWorker(QThread):
         self._input_source = source
         prompt = (text or "").strip()
         logger.info(
-            "[LLM] generate_response accepted input_source=%s session_id=%s prompt_len=%d preview=%r",
+            "[LLM] generate_response accepted input_source=%s session_id=%s prompt_len=%d",
             source,
             session_id,
             len(prompt),
-            prompt[:80],
         )
         self.prompt = prompt
         self._persist_content = (persist_content or self.prompt).strip()
@@ -3539,7 +3539,7 @@ class LLMWorker(QThread):
         )
         if retry_question:
             clean_prompt = retry_question.lower().strip()
-            logger.info("[Discourse] retry of earlier question %r", retry_question[:120])
+            logger.info("[Discourse] retry of earlier question (%s)", size(retry_question))
 
         if discourse_enabled:
             prior = (
@@ -3619,17 +3619,17 @@ class LLMWorker(QThread):
             retrieval_query = resolved_retrieval.retrieval_text
             if follow_up.active:
                 logger.info(
-                    "[Discourse] follow_up=%s conf=%.2f topic=%r",
+                    "[Discourse] follow_up=%s conf=%.2f topic=%s",
                     follow_up.kind.value,
                     follow_up.confidence,
-                    discourse_state.active_topic if discourse_state else None,
+                    size(discourse_state.active_topic if discourse_state else None),
                 )
             elif follow_up.kind.value != "none":
                 logger.info(
-                    "[Discourse] follow_up=%s conf=%.2f (below suppress threshold) topic=%r",
+                    "[Discourse] follow_up=%s conf=%.2f (below suppress threshold) topic=%s",
                     follow_up.kind.value,
                     follow_up.confidence,
-                    discourse_state.active_topic if discourse_state else None,
+                    size(discourse_state.active_topic if discourse_state else None),
                 )
 
         if resolved_retrieval is None:
@@ -4029,14 +4029,14 @@ class LLMWorker(QThread):
             # does not hold ("… about the bed behind the shed?").
             if asks_about_something_new(self.prompt, history, discourse_state.subject):
                 logger.info(
-                    "[Discourse] follow-up on subject %r asks about something new; keeping route %s",
-                    discourse_state.continued_subject(),
+                    "[Discourse] follow-up on a subject (%s) asks about something new; keeping route %s",
+                    size(discourse_state.continued_subject()),
                     execution_route,
                 )
             else:
                 logger.info(
-                    "[Discourse] follow-up on subject %r; downgrading route %s -> NONE",
-                    discourse_state.continued_subject(),
+                    "[Discourse] follow-up on a subject (%s); downgrading route %s -> NONE",
+                    size(discourse_state.continued_subject()),
                     execution_route,
                 )
                 execution_route = "NONE"
@@ -4312,9 +4312,9 @@ class LLMWorker(QThread):
         )
         if query_expansion:
             logger.info(
-                "[Sidecar] assistive expansion conf=%.2f expanded=%r route=%s",
+                "[Sidecar] assistive expansion conf=%.2f expanded=%s route=%s",
                 query_expansion.confidence,
-                query_expansion.expanded_query[:120],
+                size(query_expansion.expanded_query),
                 execution_route,
             )
 
@@ -4934,28 +4934,28 @@ class LLMWorker(QThread):
 
             if search_target.rewritten:
                 logger.info(
-                    "[WebPipeline] query_resolved raw=%r resolved=%r reason=%s",
-                    raw_prompt[:120],
-                    web_semantic[:120],
+                    "[WebPipeline] query_resolved raw=%s resolved=%s reason=%s",
+                    size(raw_prompt),
+                    size(web_semantic),
                     search_target.rewrite_reason,
                 )
                 if search_target.rewrite_reason == "topic_expansion":
                     logger.info(
                         "[Discourse] web search query expanded for follow-up "
-                        "(topic=%r)",
-                        discourse_state.active_topic if discourse_state else None,
+                        "(topic=%s)",
+                        size(discourse_state.active_topic if discourse_state else None),
                     )
                 elif search_target.rewrite_reason == "meta_prior_turn":
                     logger.info(
                         "[Discourse] web search query rewritten from meta "
-                        "web request (prior=%r)",
-                        web_semantic[:120],
+                        "web request (prior=%s)",
+                        size(web_semantic),
                     )
             if rewrite_failed:
                 logger.warning(
                     "[WebPipeline] unresolved meta web request; search may be "
-                    "off-topic (raw=%r)",
-                    raw_prompt[:120],
+                    "off-topic (raw=%s)",
+                    size(raw_prompt),
                 )
 
             try:
@@ -6689,11 +6689,11 @@ class LLMWorker(QThread):
         )
         self._active_generation_debug_recorder = gen_debug
         logger.info(
-            "[ChatFormatMode] input_source=%s mode=%s route=%s query_preview=%r risk=%s",
+            "[ChatFormatMode] input_source=%s mode=%s route=%s query=%s risk=%s",
             getattr(self, "_input_source", "text"),
             chat_format_mode,
             execution_route,
-            (str(self.prompt or "")[:80]),
+            size(self.prompt),
             (
                 turn_ctx.generation_risk.risk_tier
                 if turn_ctx is not None

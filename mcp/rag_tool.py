@@ -6,6 +6,7 @@ from core.chunking.rag_mmr import apply_mmr_to_rag_hits
 from core.chunking.chunk_metadata import format_rag_source_header
 from core.chunking.precision_rerank import apply_precision_rerank_to_rag_hits
 from core.library_pro_features import precision_rerank_enabled
+from core.log_text import size
 from core.retrieval_fusion import fuse_ranked_results
 from core.memory_retrieval_policy import fts_query_token_overlap
 from core.reindex_state import is_reindex_in_progress
@@ -368,7 +369,7 @@ def _rag_search(
         scope = f" source={source_filter!r}"
     elif source_prefix_filter:
         scope = f" source_prefix={source_prefix_filter!r}"
-    logger.info(f"[RAG v2.3] Query: {query}{scope}")
+    logger.info(f"[RAG v2.3] Query: {size(query)}{scope}")
 
     if is_reindex_in_progress():
         logger.info("[RAG] Retrieval suppressed while library reprocessing is active.")

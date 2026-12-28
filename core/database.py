@@ -16,6 +16,7 @@ from core.library_folder_policy import (
     is_protected_library_document,
     is_qube_managed_document_filename,
 )
+from core.log_text import size
 from core.paths import default_db_path
 from core.rag_trigger_routing import DEFAULT_RAG_TRIGGERS
 
@@ -1504,7 +1505,7 @@ class DatabaseManager:
                 conn.commit()
                 return cur.rowcount > 0
         except Exception as e:
-            logger.error(f"Failed to add RAG trigger '{phrase}': {e}")
+            logger.error(f"Failed to add RAG trigger ({size(phrase)}): {e}")
             return False
 
     def reset_rag_triggers_to_defaults(self) -> None:
@@ -1525,7 +1526,7 @@ class DatabaseManager:
                 conn.commit()
                 return True
         except Exception as e:
-            logger.error(f"Failed to remove RAG trigger '{phrase}': {e}")
+            logger.error(f"Failed to remove RAG trigger ({size(phrase)}): {e}")
             return False
 
     # --------------------------------------------------------- #

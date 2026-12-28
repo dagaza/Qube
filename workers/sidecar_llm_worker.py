@@ -46,6 +46,7 @@ from core.sidecar_prompts import (
 from core.sidecar_types import SidecarResult, SidecarTask
 
 from core.llama_cpp_import import get_llama_class
+from core.log_text import size
 
 logger = logging.getLogger("Qube.SidecarLLMWorker")
 
@@ -635,19 +636,19 @@ class SidecarLlmWorker(QThread):
         selection = run.selection or {}
         if ok:
             logger.info(
-                "[Sidecar] Title session=%s profile=%s context=%s title=%r path=%s "
-                "source=%s score=%.1f runner_up=%r (%s %.1f) raw=%r",
+                "[Sidecar] Title session=%s profile=%s context=%s title=%s path=%s "
+                "source=%s score=%.1f runner_up=%s (%s %.1f) raw=%s",
                 session_id,
                 run.profile_id,
                 run.context_mode,
-                new_title,
+                size(new_title),
                 selection.get("path") or "",
                 selection.get("winner_source") or "",
                 float(selection.get("winner_score") or 0.0),
-                selection.get("runner_up") or "",
+                size(selection.get("runner_up")),
                 selection.get("runner_up_source") or "",
                 float(selection.get("runner_up_score") or 0.0),
-                (raw_title or "").strip().replace("\n", " ")[:120],
+                size(raw_title),
             )
         if new_title and self.db and session_id:
             # Only replace a placeholder: a title the user set meanwhile wins.
@@ -657,18 +658,17 @@ class SidecarLlmWorker(QThread):
                 self.title_generated.emit(session_id, new_title)
             else:
                 logger.info(
-                    "[Sidecar] Title not applied session=%s title=%r: "
+                    "[Sidecar] Title not applied session=%s title=%s: "
                     "renamed meanwhile, deleted, or database error",
                     session_id,
-                    new_title,
+                    size(new_title),
                 )
         elif not ok:
-            snippet = (raw_title or "").strip().replace("\n", " ")[:120]
             logger.info(
-                "[Sidecar] Title empty for session=%s profile=%s raw=%r",
+                "[Sidecar] Title empty for session=%s profile=%s raw=%s",
                 session_id,
                 run.profile_id,
-                snippet,
+                size(raw_title),
             )
         self.telemetry.record(
             SidecarTask.title,

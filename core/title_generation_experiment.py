@@ -20,6 +20,7 @@ from core.cognition_prompt_adapter import (
     cognition_stop_tokens,
     is_qwen3_cognition_model,
 )
+from core.log_text import size
 from core.qwen3_sidecar_inference import (
     CompletionDiagnostics,
     chat_completion_complete,
@@ -93,6 +94,23 @@ class TitleExperimentRun:
         return asdict(self)
 
 
+def _file_wanted() -> bool:
+    """Only a developer wants the file with the first question and reply of each chat."""
+    return is_title_evaluation_mode() or os.environ.get("QUBE_TITLE_EXPERIMENT_LOG", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def remove_old_experiment_log() -> None:
+    """Until 1.5.0 every installation wrote the file, and nothing in Qube shows or clears it. So Qube deletes it at its start."""
+    path = Path(os.path.expanduser("~/.qube/logs")) / "title_experiment.jsonl"
+    if _file_wanted() or not path.is_file():
+        return
+    try:
+        path.unlink()
+        logger.info("[TitleExperiment] deleted title_experiment.jsonl, which held text from chats")
+    except OSError as exc:  # open in another program; the next start tries again
+        logger.warning("[TitleExperiment] title_experiment.jsonl can't be deleted: %s", type(exc).__name__)
+
+
 def _experiment_log_path() -> Path:
     base = Path(os.path.expanduser("~/.qube/logs"))
     base.mkdir(parents=True, exist_ok=True)
@@ -100,16 +118,17 @@ def _experiment_log_path() -> Path:
 
 
 def log_title_experiment_run(run: TitleExperimentRun) -> None:
-    """Structured log for every title generation (logger + optional JSONL)."""
+    """One line in the log without any text. The first question and reply go into a file only when a developer wants that:
+    in the title evaluation, or with QUBE_TITLE_EXPERIMENT_LOG=1."""
     payload = run.to_dict()
     logger.info(
-        "[TitleExperiment] session=%s profile=%s context=%s final=%r raw=%r "
+        "[TitleExperiment] session=%s profile=%s context=%s final=%s raw=%s "
         "path=%s source=%s fallback=%s rejected=%s think=%s finish=%s tokens=%s inference_ms=%.1f",
         run.session_id or "-",
         run.profile_id,
         run.context_mode,
-        run.final_title,
-        (run.raw_model_output or "").replace("\n", " ")[:120],
+        size(run.final_title),
+        size(run.raw_model_output),
         run.selection.get("path") or "",
         run.selection.get("winner_source") or "",
         run.used_fallback_repair,
@@ -119,12 +138,7 @@ def log_title_experiment_run(run: TitleExperimentRun) -> None:
         run.completion_tokens,
         run.inference_ms,
     )
-    if is_title_evaluation_mode() or os.environ.get("QUBE_TITLE_EXPERIMENT_LOG", "1").strip().lower() not in {
-        "0",
-        "false",
-        "no",
-        "off",
-    }:
+    if _file_wanted():
         try:
             with _experiment_log_path().open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(payload, ensure_ascii=False) + "\n")

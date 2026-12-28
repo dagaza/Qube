@@ -14,6 +14,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Optional
 
+from core.log_text import without_questions
 from core.paths import logs_dir
 
 APP_LOG_PREFIX = "Qube"
@@ -72,8 +73,15 @@ def _ensure_logs_dir(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
 
 
+class _Formatter(logging.Formatter):
+    """An error of a web request, or its traceback, holds the address that was asked, question included."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        return without_questions(super().format(record), record.name)
+
+
 def _make_formatter() -> logging.Formatter:
-    return logging.Formatter(
+    return _Formatter(
         fmt="[%(asctime)s] [%(levelname)s] [%(name)s] %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )

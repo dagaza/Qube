@@ -32,6 +32,7 @@ from core.knowledge.search_outcome import (
     SearchOutcomeKind,
     with_discovery_fallback,
 )
+from core.log_text import size
 
 logger = logging.getLogger("Qube.Knowledge.Discovery")
 
@@ -89,9 +90,9 @@ def _provider_discover_full(
         )
         if cached is not None:
             logger.info(
-                "[Discovery] cache_hit provider=%s query=%r",
+                "[Discovery] cache_hit provider=%s query=%s",
                 provider_id,
-                query[:120],
+                size(query),
             )
             return cached
 
@@ -380,7 +381,7 @@ def discover_full_with_fallback(
                 site_bias,
             )
             logger.warning(
-                "[Discovery] primary=%s outcome=%s cause=%s → fallback=%s query=%r",
+                "[Discovery] primary=%s outcome=%s cause=%s → fallback=%s query=%s",
                 primary_id,
                 (
                     primary_result.search_outcome.kind.value
@@ -394,7 +395,7 @@ def discover_full_with_fallback(
                 )
                 or "-",
                 fallback_id,
-                fallback_query[:120],
+                size(fallback_query),
             )
             fallback_result = _provider_discover_full(
                 fallback,
