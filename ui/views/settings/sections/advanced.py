@@ -6,6 +6,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from core import system_certificates
+from core import policy
 from core.app_settings import get_use_system_certificates
 from core.settings_store import default_user_settings_path
 from ui.components.brand_buttons import apply_brand_primary
@@ -36,7 +37,10 @@ def sync_system_certificates(host) -> None:
     host.system_certificates_toggle.blockSignals(True)
     host.system_certificates_toggle.setChecked(wanted)
     host.system_certificates_toggle.blockSignals(False)
-    host.system_certificates_hint.setText(system_certificates_text(wanted))
+    given = policy.current().use_system_certificates is not None
+    host.system_certificates_toggle.setEnabled(not given)
+    text = system_certificates_text(wanted)
+    host.system_certificates_hint.setText(f"{policy.organisation(first=True)} has set this.\n\n{text}" if given else text)
 
 
 def build_section(host, *, is_dark: bool) -> QWidget:

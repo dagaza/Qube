@@ -29,7 +29,7 @@ FILES: dict[str, tuple[tuple[str, str], ...]] = {
 
 _LARGEST = 1024 * 1024
 _LONGEST_S = 5.0  # for a share that doesn't answer
-_NOT_ADMINS = "Somebody who isn't an administrator could have written it: the file and all its folders have to belong to root, and only root may write them"
+NOT_ADMINS = "Somebody who isn't an administrator could have written it: the file and all its folders have to belong to root, and only root may write them"
 
 
 @dataclass(frozen=True)
@@ -87,7 +87,7 @@ def _from_file(channel: str, path: str) -> Found | None:
                 return Found(channel, problem="It isn't a file")
             folders = {folder for start in (path, real) for folder in Path(start).parents}  # whoever can write one can replace the file
             if not all(map(_only_admins_write, (status, *map(os.stat, folders)))):
-                return Found(channel, problem=_NOT_ADMINS)
+                return Found(channel, problem=NOT_ADMINS)
             raw = file.read(_LARGEST + 1)
     except OSError as e:
         return Found(channel, problem=f"It can't be read ({type(e).__name__})")

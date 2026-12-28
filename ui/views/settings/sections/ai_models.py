@@ -58,6 +58,7 @@ from ui.views.settings.knowledge_list_table import (
     apply_borderless_list_table_theme,
     configure_borderless_list_table,
 )
+from ui.views.settings.policy_notice import policy_notice
 from ui.views.settings.settings_card_style import begin_settings_section_card
 from ui.views.settings.widgets import (
     add_subsection_to_form,
@@ -88,6 +89,10 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     section_layout = QVBoxLayout(ai_widget)
     section_layout.setContentsMargins(15, 0, 15, 10)
     section_layout.setSpacing(15)
+
+    notice = policy_notice(host, is_dark=is_dark)
+    if notice:
+        section_layout.addWidget(notice)
 
     # --- Engine & routing card ---
     engine_card, engine_card_layout = begin_settings_section_card(host, is_dark=is_dark)

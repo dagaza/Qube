@@ -14,7 +14,7 @@ from pathlib import Path
 from core.policy import sources
 from core.policy.document import MANAGED, ManagedConnection, Policy, check, read
 
-__all__ = ["MANAGED", "ManagedConnection", "Policy", "State", "check_file", "check_requested", "current", "log_state", "managed", "state"]
+__all__ = ["MANAGED", "ManagedConnection", "Policy", "State", "check_file", "check_requested", "current", "log_state", "managed", "organisation", "state"]
 
 logger = logging.getLogger("Qube.Policy")
 
@@ -56,6 +56,11 @@ def managed(connection_id: str) -> ManagedConnection | None:
     if not connection_id.startswith(MANAGED):
         return None
     return next((m for m in current().connections if m.connection.id == connection_id), None)
+
+
+def organisation(*, first: bool = False) -> str:
+    """How a text names it. ``first``: at the beginning of a sentence."""
+    return current().organisation or ("Your organisation" if first else "your organisation")
 
 
 def _read() -> State:

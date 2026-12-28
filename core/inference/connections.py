@@ -88,6 +88,19 @@ class InferenceConnection:
         return self.id.startswith(policy.MANAGED)
 
     @property
+    def model_given(self) -> bool:
+        """The organisation chose the model, so the user can't (CD72)."""
+        given = policy.managed(self.id)
+        return bool(given and given.connection.model)
+
+    @property
+    def place_given(self) -> str:
+        """What the organisation calls the server's place, for this address. Only an administrator's word counts: it stands where
+        Qube would say "on the internet"."""
+        given = policy.managed(self.id)
+        return given.locality_label if given and policy.current().trusted and given.connection.base_url == self.base_url else ""
+
+    @property
     def on_azure(self) -> bool:
         return is_azure(self.base_url)
 
@@ -407,6 +420,14 @@ class ConnectionStore:
             kept = {k: v for k, v in (learned if isinstance(learned, dict) else {}).items() if k != "server_type"}
             self._change(connection.id, "learned", kept if server_type == "auto" else {**kept, "server_type": server_type})
         return replace(connection, server_type=server_type)
+
+    def first_message(self, connection: InferenceConnection) -> bool:
+        """True once for each managed connection and address: the user is told then who agreed for them (CD74)."""
+        with _writing:
+            if not policy.managed(connection.id) or _entry(connection.id).get("told"):
+                return False
+            self._change(connection.id, "told", True)
+        return True
 
     def _save(self, connection_id: str, entry: dict[str, Any], values: dict[str, Any]) -> InferenceConnection:
         unknown = set(values) - set(FIELD_DEFAULTS)

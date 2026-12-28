@@ -16,7 +16,7 @@ from core.app_settings import get_engine_mode
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.discovery import NO_LIST, ListedModel, list_models, only_choice, with_type
 from core.inference.errors import RequestFailed
-from ui.views.settings.external_model_row import TYPE_A_NAME_ID, active_connection, ask_for_a_name, model_entries, model_text, model_tooltip
+from ui.views.settings.external_model_row import TYPE_A_NAME_ID, active_connection, ask_for_a_name, given_model_text, model_entries, model_text, model_tooltip
 
 logger = logging.getLogger("Qube.UI.MainWindow")
 _ROW_HEIGHT = 32
@@ -69,10 +69,12 @@ class ExternalModelMenu(QObject):
             item = QListWidgetItem(label)
             item.setData(Qt.ItemDataRole.UserRole, model)
             self._list.addItem(item)
-        if self._note:
-            item = QListWidgetItem(self._note)
+        given = self._connection.model_given
+        note = given_model_text() if given else self._note
+        if note:
+            item = QListWidgetItem(note)
             item.setFlags(Qt.ItemFlag.NoItemFlags)  # only to be read
-            self._list.insertItem(self._list.count() - 1, item)
+            self._list.insertItem(self._list.count() - (0 if given else 1), item)
         self._list.ensurePolished()
         height = max(_ROW_HEIGHT, self._list.sizeHintForRow(0))
         self._list.setFixedHeight(min(self._list.count() * height + 10, int(self._window.height() * 0.5)))
@@ -80,6 +82,8 @@ class ExternalModelMenu(QObject):
         self._menu.actions()[0].setData(self._fills)  # a changed entry makes Qt measure the menu again, also one that was open before
 
     def _on_open(self) -> None:
+        if self._connection.model_given:
+            return  # there is nothing to choose
         self._question += 1
         if self._models is None:
             self._note = f"Asking {self._connection.label}…"

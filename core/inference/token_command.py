@@ -84,14 +84,19 @@ def _fingerprint(connection: InferenceConnection) -> str:
     return hashlib.sha256(json.dumps(what).encode()).hexdigest()
 
 
+def given_by_administrator(connection: InferenceConnection) -> bool:
+    """Whether the connection's command is in a policy that only an administrator can have written (CD74)."""
+    given = policy.managed(connection.id)
+    return bool(connection.auth.type == "token_command" and given and policy.current().trusted and _fingerprint(given.connection) == _fingerprint(connection))
+
+
 def must_ask(connection: InferenceConnection) -> bool:
     """Whether the user has to agree to the connection's command first. The UI thread may ask."""
     if connection.auth.type != "token_command":
         return False
+    if given_by_administrator(connection):
+        return False
     mark = _fingerprint(connection)
-    given = policy.managed(connection.id)
-    if given and policy.current().trusted and _fingerprint(given.connection) == mark:
-        return False  # an administrator wrote it (CD74)
     return (connection.id, mark) not in _for_now and secrets.agreed_command(connection.id) != mark
 
 

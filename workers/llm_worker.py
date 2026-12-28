@@ -59,7 +59,7 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
-from core.inference import telemetry
+from core.inference import consent, telemetry
 from core.inference.capabilities import answers_for_another, request_fields, uses_prompt_cache
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
@@ -6420,6 +6420,7 @@ class LLMWorker(QThread):
             if self._cancel_requested:
                 return ""  # Stop, before anything was sent
             connection = self._connection_for_request()
+            self._tell_what_was_not_asked(connection)
             facts = ConnectionStore().capabilities(connection, self._external_model_name())
             always = (connection.id, connection.base_url, self._external_model_name()) in self._always_thinks
             ways = [] if always else switches_for(facts, self._turn_think)
@@ -6538,6 +6539,12 @@ class LLMWorker(QThread):
 
         self._persist_latest_routing_debug_record()
         return final_text
+
+    def _tell_what_was_not_asked(self, connection: InferenceConnection) -> None:
+        """Before the first message to a server that an organisation approved for the user (CD74). Once for each address."""
+        message = consent.what_was_not_asked(connection)
+        if message and ConnectionStore().first_message(connection):
+            self.turn_notice.emit(self.session_id or "", {"kind": "managed_server", "message_id": str(self._turn_last_user_msg_id or ""), "message": message})
 
     def _tell_other_model(self, connection: InferenceConnection, reply: TurnResult) -> None:
         """The server answered with another model than the chosen one (CV41). The user is told, once for each pair."""

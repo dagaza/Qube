@@ -353,7 +353,13 @@ def set_router_integration_suggestions_enabled(enabled: bool) -> None:
 
 
 def get_use_system_certificates() -> bool:
-    """When True, all of Qube trusts the certificates that the system trusts, from the next start on. See core.system_certificates."""
+    """When True, all of Qube trusts the certificates that the system trusts, from the next start on. See core.system_certificates.
+    An organisation's policy comes before the user's choice."""
+    from core import policy  # it is read before the settings are
+
+    given = policy.current().use_system_certificates
+    if given is not None:
+        return given
     return _store().get(KEY_USE_SYSTEM_CERTIFICATES, False) is True
 
 
