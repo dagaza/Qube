@@ -22,7 +22,7 @@ _KEPT_S = 3.0  # without use; vLLM and llama-server close after 5 s, and a reque
 
 @dataclass
 class _Shared:
-    base_url: str  # what the client was made for
+    made_for: tuple[str, str | None] = field(repr=False)  # the address and the proxy, which can hold a password
     client: httpx.Client
     users: int = 0
     replaced: bool = False
@@ -34,15 +34,16 @@ class Transport:
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     @contextmanager
-    def client(self, connection: InferenceConnection) -> Iterator[httpx.Client]:
-        """The connection's client. One that was replaced meanwhile closes when its last user is done."""
+    def client(self, connection: InferenceConnection, proxy: str | None) -> Iterator[httpx.Client]:
+        """The connection's client, which goes through ``proxy``. One that was replaced meanwhile closes when its last user is done."""
+        made_for = (connection.base_url, proxy)
         with self._lock:
             shared = self._clients.get(connection.id)
-            if shared is None or shared.base_url != connection.base_url:
+            if shared is None or shared.made_for != made_for:
                 if shared is not None:
                     shared.replaced = True
                     self._close_if_done(shared)
-                shared = self._clients[connection.id] = _Shared(connection.base_url, _new_client(connection))
+                shared = self._clients[connection.id] = _Shared(made_for, _new_client(connection, proxy))
             shared.users += 1
         try:
             yield shared.client
@@ -62,14 +63,15 @@ def keeps_open(connection: InferenceConnection) -> bool:
     return not connection.on_this_computer
 
 
-def _new_client(connection: InferenceConnection) -> httpx.Client:
+def _new_client(connection: InferenceConnection, proxy: str | None) -> httpx.Client:
     local = connection.on_this_computer
     plain = connection.base_url.lower().startswith("http://")
     return httpx.Client(
-        # Never through a proxy to this computer, whatever the environment says (Q8).
-        trust_env=not local,
-        # Loading the certificates takes 60 ms, for nothing here. An empty context trusts no one.
-        verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT) if local and plain else True,
+        trust_env=False,  # which proxy it is, if any, was decided before (CV77)
+        proxy=proxy,
+        # Loading the certificates takes 60 ms, for nothing here. An empty context trusts no one. For a server elsewhere
+        # SSL_CERT_FILE and SSL_CERT_DIR count.
+        verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT) if local and plain else httpx.create_ssl_context(trust_env=not local),
         headers={"User-Agent": f"Qube/{__version__}"} | ({} if keeps_open(connection) else {"Connection": "close"}),
         limits=httpx.Limits(keepalive_expiry=_KEPT_S),
         follow_redirects=False,  # a question must not go on to another address (CV57)

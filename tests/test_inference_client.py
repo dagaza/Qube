@@ -142,7 +142,7 @@ def test_an_address_changed_during_a_reply(server) -> None:
     reading = threading.Thread(target=lambda: old.append(_read(client, _to(server.base_url))))
     reading.start()
     assert server.wait_for_requests(1)
-    with client._transport.client(_to(server.base_url)) as before:
+    with client._transport.client(_to(server.base_url), None) as before:
         pass
     with FakeInferenceServer() as other:
         assert _read(client, _to(other.base_url)) == "Hello there."
@@ -220,6 +220,10 @@ SENDS_NOTHING_ITSELF = [
 def test_requests_to_a_server_go_through_the_client(file) -> None:
     """So that sign-in, consent and retries can't be forgotten in one place (C7b)."""
     tree = ast.parse((ROOT / file).read_text(encoding="utf-8"))
+    if file == "core/inference/network.py":  # these two read the system's settings and send nothing
+        from_urllib = [n for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module == "urllib.request"]
+        assert [[a.name for a in n.names] for n in from_urllib] == [["getproxies", "proxy_bypass"]]
+        tree.body = [n for n in tree.body if n not in from_urllib]
     imported = {a.name for node in ast.walk(tree) if isinstance(node, ast.Import) for a in node.names}
     imported |= {node.module or "" for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
     assert not {name for name in imported if name.split(".")[0] in ("requests", "httpx", "aiohttp", "urllib3") or name in ("urllib.request", "http.client")}

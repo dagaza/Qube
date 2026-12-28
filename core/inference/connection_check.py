@@ -29,7 +29,7 @@ MESSAGES = [{"role": "system", "content": "This is a connection test."}, {"role"
 _REPLY_TOKENS = 64  # some services refuse a limit that leaves a thinking model no room at all
 _PAGES = (10.0, 20.0)  # to connect, and to answer: a gateway far away may be slow
 _CONNECT_S, _SILENCE_S = 20.0, 180.0  # as in a chat
-_NO_ANSWER = ("Unreachable", "TlsUntrusted", "NotEncrypted", "Incomplete")
+_NO_ANSWER = ("Unreachable", "ProxyFailed", "ProxyUnusable", "TlsUntrusted", "NotEncrypted", "Incomplete")
 _WHERE = {Locality.THIS_COMPUTER: "On this computer.", Locality.PRIVATE: "On your private network.", Locality.INTERNET: "On the internet."}
 TYPES = {"lmstudio": "LM Studio", "ollama": "Ollama", "llamacpp": "llama.cpp server", "vllm": "vLLM or SGLang", "openai": "OpenAI-compatible"}
 
