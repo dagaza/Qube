@@ -25,7 +25,7 @@ FULL: dict[str, Any] = {
                 "stall_timeout_s": 90.5, "wall_timeout_s": 600, "auth": {"type": "bearer", "env_var": "EXAMPLE_LLM_KEY"},
                 "ca_file": "/etc/ssl/example-ca.pem", "client_cert_file": "C:\\certs\\me.pem", "client_key_file": "~/me.key",
                 "proxy": "http://proxy.example.com:3128", "helper_model": "llama-3.1-8b-instruct",
-                "locality_label": "Example Ltd network", "consent": "preacknowledged",
+                "locality_label": "Example Ltd network", "consent": "preacknowledged", "thinks": True,
             },
             {"id": "gateway", "label": "Gateway", "base_url": "https://gw.example.com", "consent": "ask",
              "auth": {"type": "token_command", "command": ["az", "account", "get-access-token"]}},
@@ -70,9 +70,9 @@ def test_every_key_is_read() -> None:
         assert getattr(first.connection, name) == given[name], name
     assert (first.connection.id, first.connection.base_url) == ("managed:example-gpu", "https://llm.example.com/v1")
     assert first.connection.auth == AuthSpec("bearer", env_var="EXAMPLE_LLM_KEY")
-    assert (first.locality_label, first.consent_given) == ("Example Ltd network", True)
+    assert (first.locality_label, first.consent_given, first.thinks) == ("Example Ltd network", True, True)
     assert second.connection.auth == AuthSpec("token_command", command=("az", "account", "get-access-token"))
-    assert (second.locality_label, second.consent_given) == ("", False)
+    assert (second.locality_label, second.consent_given, second.thinks) == ("", False, False)
     assert p.trusted is False  # that is for whoever found it to say
     assert "MADE-UP" not in repr(p)
 
@@ -98,7 +98,7 @@ WRONG = [
     ("inference.connections.1.auth.command", "az account"), ("inference.connections.1.auth.command", []),
     ("inference.connections.0.ca_file", "ca.pem"), ("inference.connections.0.client_cert_file", "certs/me.pem"), ("inference.connections.0.client_key_file", 1),
     ("inference.connections.0.proxy", "socks5://p.example.com"), ("inference.connections.0.helper_model", ""),
-    ("inference.connections.0.locality_label", 3), ("inference.connections.0.consent", True),
+    ("inference.connections.0.locality_label", 3), ("inference.connections.0.consent", True), ("inference.connections.0.thinks", "yes"),
     ("inference.default_connection", "somebody-else"), ("inference.default_connection", 1),
     ("inference.allow_http_hosts", "old.example.com"), ("inference.allow_http_hosts.0", "http://old.example.com"), ("inference.allow_http_hosts.0", "a..b"),
     ("inference.allow_http_hosts.0", "old.example.com:80"), ("inference.allow_http_hosts.0", "*"),

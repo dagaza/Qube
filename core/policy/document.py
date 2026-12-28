@@ -35,6 +35,7 @@ class ManagedConnection:
     connection: InferenceConnection
     locality_label: str = ""  # what the organisation calls the server's place
     consent_given: bool = False  # by the organisation, for its people (CD13)
+    thinks: bool = False  # its model does so before it answers, unless a request switches that off (CD81)
 
 
 @dataclass(frozen=True)
@@ -205,7 +206,7 @@ class _Checker:
         from core.inference.connections import FIELD_DEFAULTS, InferenceConnection
 
         before = len(self.problems)
-        part = self._part(value, where, "id", "locality_label", "consent", *FIELD_DEFAULTS)
+        part = self._part(value, where, "id", "locality_label", "consent", "thinks", *FIELD_DEFAULTS)
         if not isinstance(value, Mapping):
             return None
         for needed in ("id", "label", "base_url"):
@@ -217,10 +218,14 @@ class _Checker:
             self._wrong(f"{where}.client_cert_file", "it is needed with client_key_file")
         label = self._value(part, where, "locality_label", _name, "")
         consent = self._value(part, where, "consent", _consent, False)
+        thinks = self._value(part, where, "thinks", _yes_or_no, False)
         if len(self.problems) > before:
             return None
         self._unused_in(part.get("auth", {}), fields["auth"], f"{where}.auth")
-        return ManagedConnection(InferenceConnection(id=MANAGED + name, **fields), label, consent)
+        if thinks and not fields["model"]:
+            self.ignored.append(f"{where}.thinks")  # of which model?
+            thinks = False
+        return ManagedConnection(InferenceConnection(id=MANAGED + name, **fields), label, consent, thinks)
 
     def _unused_in(self, auth: Mapping[str, Any], kept: AuthSpec, where: str) -> None:
         """Note what the sign-in doesn't use, such as a key: a policy is no place for one."""

@@ -189,6 +189,7 @@ Everything but `schema` is optional. A policy with every key:
         "server_type": "vllm",
         "base_url": "https://llm.example.com/v1",
         "model": "llama-3.3-70b-instruct",
+        "thinks": false,
         "helper_model": "llama-3.1-8b-instruct",
         "context_tokens": 32768,
         "sampling_mode": "auto",
@@ -230,6 +231,7 @@ Any server with an OpenAI-compatible API works, such as vLLM, SGLang, llama.cpp,
 | `base_url` | Needed. The address, up to `/v1`. Never put a key into it |
 | `model` | The model's name on the server. Without it, users choose |
 | `helper_model` | A smaller model on the same server for background jobs: finding what Qube remembers, and planning Deep Research |
+| `thinks` | `true` if `model` thinks before it answers, as many newer models do. Without it, Qube finds out from each user's first reply, which can take half a minute or more |
 | `server_type` | `auto` (Qube finds out), `vllm` (also for SGLang), `llamacpp`, `lmstudio`, `ollama` or `openai` (everything else) |
 | `context_tokens` | The model's context window, if the server doesn't tell |
 | `sampling_mode` | Whose settings count for temperature and the like: `auto`, `model_defaults` or `qube_settings` |

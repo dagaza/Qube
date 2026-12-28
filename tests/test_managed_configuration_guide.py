@@ -79,7 +79,7 @@ def test_every_key_is_in_the_table_and_in_the_full_example() -> None:
     assert {_in_ticks(row[0])[0] for row in _rows("Every key")} == wanted
     whole = next(json.loads(text) for text in EXAMPLES if "wall_timeout_s" in text)
     assert _paths(whole) == wanted
-    assert set(whole["inference"]["connections"][0]) == {"id", "locality_label", "consent", *FIELD_DEFAULTS}
+    assert set(whole["inference"]["connections"][0]) == {"id", "locality_label", "consent", "thinks", *FIELD_DEFAULTS}
 
 
 def test_a_new_key_needs_its_place_in_the_guide() -> None:
@@ -87,7 +87,7 @@ def test_a_new_key_needs_its_place_in_the_guide() -> None:
 
 
 def test_every_key_of_a_connection_is_explained() -> None:
-    assert {key for row in _rows("Connections") for key in _in_ticks(row[0])} == {"id", "locality_label", "consent", *FIELD_DEFAULTS}
+    assert {key for row in _rows("Connections") for key in _in_ticks(row[0])} == {"id", "locality_label", "consent", "thinks", *FIELD_DEFAULTS}
     table = _section("Connections")
     for value in (*SERVER_TYPES, *SAMPLING_MODES):
         assert f"`{value}`" in table

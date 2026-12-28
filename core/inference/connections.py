@@ -392,7 +392,13 @@ class ConnectionStore:
     # ------------------------------------------------ what was learned about a server's models (CD7, CD23)
 
     def capabilities(self, connection: InferenceConnection, model: str) -> dict[str, Any]:
-        """What was learned about this model on this server: one gateway serves models that differ."""
+        """What was learned about this model on this server: one gateway serves models that differ. That a model thinks can
+        come from the organisation, so that nobody's first reply takes long to find it out (CD81)."""
+        given = policy.managed(connection.id)
+        said = bool(given and given.thinks and model_name(given.connection.model) == model and given.connection.base_url == connection.base_url)
+        return ({"thinks": "marked"} if said else {}) | self._learned(connection, model)
+
+    def _learned(self, connection: InferenceConnection, model: str) -> dict[str, Any]:
         found = _models(_entry(connection.id)).get(model)
         return found if isinstance(found, dict) else {}
 
@@ -410,7 +416,7 @@ class ConnectionStore:
                 return
             entry = _entry(connection.id)
             learned = entry.get("learned")
-            known = self.capabilities(connection, model)
+            known = self._learned(connection, model)
             after = {k: v for k, v in {**known, **facts}.items() if v is not None}
             if after != known:
                 models = {**_models(entry), model: after}
