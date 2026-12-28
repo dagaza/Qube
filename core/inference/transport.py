@@ -39,7 +39,8 @@ class Transport:
         """The connection's client, which goes through ``proxy``. One that was replaced meanwhile closes when its last user is done.
 
         Raises ``certificates.FileUnusable``."""
-        made_for = (connection.base_url, proxy, connection.ca_file, certificates.version_of(connection.ca_file))
+        files = connection.ca_file, connection.client_cert_file, connection.client_key_file
+        made_for = (connection.base_url, proxy, *((file, certificates.version_of(file)) for file in files))
         with self._lock:
             shared = self._clients.get(connection.id)
             if shared is None or shared.made_for != made_for:
@@ -68,12 +69,19 @@ def keeps_open(connection: InferenceConnection) -> bool:
 
 
 def _new_client(connection: InferenceConnection, proxy: str | None) -> httpx.Client:
-    encrypted = any(url.lower().startswith("https://") for url in (connection.base_url, proxy or ""))
-    # Without encryption there is nothing to check. An empty context trusts no one.
-    checks = certificates.context(connection.ca_file) if encrypted else ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    if connection.base_url.lower().startswith("https://"):
+        checks = certificates.context(connection.ca_file)
+        if connection.client_cert_file:
+            certificates.show_client(checks, connection.client_cert_file, connection.client_key_file)
+    else:  # there is nothing to check; an empty context trusts no one
+        checks = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    through = None
+    if proxy:  # one with encryption has a context of its own: the client certificate is for the server
+        encrypted = proxy.lower().startswith("https://")
+        through = httpx.Proxy(proxy, ssl_context=certificates.context(connection.ca_file) if encrypted else None)
     return httpx.Client(
         trust_env=False,  # which proxy it is, if any, was decided before (CV77)
-        proxy=httpx.Proxy(proxy, ssl_context=checks if proxy.lower().startswith("https://") else None) if proxy else None,
+        proxy=through,
         verify=checks,
         headers={"User-Agent": f"Qube/{__version__}"} | ({} if keeps_open(connection) else {"Connection": "close"}),
         limits=httpx.Limits(keepalive_expiry=_KEPT_S),

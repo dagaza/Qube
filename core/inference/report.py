@@ -70,6 +70,8 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
         yield f"Sign-in: API key{' in a custom header' if auth.type == 'header' else ''}, {', '.join(where) or 'not stored'}"
     if connection.ca_file:
         yield "Certificates: the system's, and a file"  # its path can hold a name
+    if connection.client_cert_file:
+        yield f"Client certificate: {'with a key file' if connection.client_key_file else 'one file'}"
     if failure:
         yield f"Now: {reason_of(failure)}"
 

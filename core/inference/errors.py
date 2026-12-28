@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.inference.certificates import why_refused
+from core.inference.certificates import FileUnusable, wants_client, why_refused
 from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import Problem
 from core.inference.secrets import redact
@@ -30,6 +30,11 @@ _PROMPT = re.compile(r"\((\d+) in the messages|resulted in (\d+) tokens|at least
                      r"|(\d+) tokens > ", re.IGNORECASE)
 _NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found|invalid model name",
                        re.IGNORECASE)
+
+_MAY_BE_ABOUT_CLIENTS = (400, 403, 495, 496)
+# nginx lets everyone in, then answers with a page; IIS likewise.
+_WANTS_CLIENT = re.compile(r"no required ssl certificate was sent|the ssl certificate error|requires? a client certificate|client certificate required",
+                           re.IGNORECASE)
 
 _ALL_THOUGHT = {  # what helps when the whole reply was reasoning, by what limited it (CD46)
     "setting": f"Try again, or raise Max reply tokens in {_PICK}.",
@@ -93,6 +98,8 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
     if isinstance(tls, ssl.SSLCertVerificationError):
         why = _UNTRUSTED[why_refused(tls, connection.ca_file)].format(file=", nor in the certificate file" if connection.ca_file else "")
         return Failure("TlsUntrusted", f"Qube doesn't trust the certificate of {label} ({_host(connection)}){why}", detail=type(exc).__name__)
+    if not opened and (wants := wants_client(tls)):
+        return _client_certificate(connection, certain=wants == "yes")
     if tls is not None and not opened:
         return Failure("Unreachable", f"{label} ({_host(connection)}) doesn't answer over https://. Check the address and the port; some servers "
                                       "only take http://.", detail=type(tls).__name__)
@@ -105,6 +112,9 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
                                       "proxy in your system's settings.", detail=type(exc).__name__)
     if timed_out:
         return Failure("Timeout", f"{label} didn't answer in time. It may be busy, or still loading its model.")
+    if isinstance(exc, (httpx.ReadError, httpx.WriteError)) and connection.base_url.startswith("https://") and not connection.client_cert_file:
+        return Failure("Unreachable", f"{label} ({_host(connection)}) closed the connection without an answer. Check that it is running, and ask "
+                                      "whoever runs it whether it wants a client certificate.", detail=type(exc).__name__)
     way = f" through the proxy {proxy}" if proxy else ""
     return Failure("Unreachable", f"Can't reach {label} ({_host(connection)}){way}. Check that it is running.", detail=type(exc).__name__)
 
@@ -135,9 +145,22 @@ _UNTRUSTED = {  # by certificates.why_refused
 }
 
 
-def unusable_file(connection: InferenceConnection, why: str) -> Failure:
+def _client_certificate(connection: InferenceConnection, *, certain: bool, status: int | None = None) -> Failure:
+    """The server lets only those in who show a certificate."""
+    label, host = connection.label, _host(connection)
+    if connection.client_cert_file:
+        text = (f"{label} ({host}) doesn't accept the client certificate" if certain
+                else f"{label} ({host}) broke off the encrypted connection. It may not accept the client certificate")
+        text += ": it can have expired, or come from an issuer that the server doesn't know. Ask whoever runs the server."
+    else:
+        text = f"{label} ({host}) " + ("wants a client certificate." if certain else "broke off the encrypted connection. It may want a client certificate.")
+        text += " Ask whoever runs the server for one, and choose its file in Manage connections → More options."
+    return Failure("ClientCertificate", text, status)
+
+
+def unusable_file(connection: InferenceConnection, why: FileUnusable) -> Failure:
     """Nothing was sent."""
-    return Failure("CaFileUnusable", f"{why} See {connection.label} in Manage connections → More options.")
+    return Failure("CaFileUnusable" if why.about == "ca" else "ClientFileUnusable", f"{why} See {connection.label} in Manage connections → More options.")
 
 
 def unusable_proxy(connection: InferenceConnection, socks_at: str) -> Failure:
@@ -218,6 +241,8 @@ def from_response(response: httpx.Response, connection: InferenceConnection, *, 
         return Failure("Redirected", f"{label} points Qube to {where} instead of answering ({status}).", status)
     error = _body_error(response)
     detail = _tidy(error.message)
+    if status in _MAY_BE_ABOUT_CLIENTS and _WANTS_CLIENT.search(response.text):
+        return _client_certificate(connection, certain=True, status=status)
     if proxy and status == 407:
         return _from_proxy("407", connection, proxy)
     if proxy and not detail and status in (403, 502, 503, 504):  # not in the words of such a server

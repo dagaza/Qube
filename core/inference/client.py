@@ -194,7 +194,7 @@ class InferenceClient:
                 opened = streamed
                 yield reply
         except certificates.FileUnusable as e:  # nothing was sent
-            raise RequestFailed(unusable_file(connection, str(e))) from None
+            raise RequestFailed(unusable_file(connection, e)) from None
         except (httpx.HTTPError, httpx.InvalidURL) as e:
             forget(host_of(url))
             failure = from_exception(e, connection, opened=opened, silence_s=silence_s, tls=_tls_error(e), proxy=through)
@@ -239,12 +239,14 @@ def _may_pass(exc: Exception, connection: InferenceConnection) -> bool:
     """Whether a failed connection may work a moment later.
 
     Not when nothing listens on this computer (CD43), when the server is at work or can't be reached at all (both have
-    taken their time already), or when its certificate isn't trusted.
+    taken their time already), when its certificate isn't trusted, or when it wants one from Qube.
     """
     if isinstance(exc, httpx.ProxyError):
         return str(exc)[:3] in PROXY_MAY_PASS
     if isinstance(exc, httpx.ConnectError):
         return not connection.on_this_computer and _tls_error(exc) is None
+    if certificates.wants_client(_tls_error(exc)):  # with TLS 1.3 it says so only when the reply is read
+        return False
     return isinstance(exc, (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError))
 
 

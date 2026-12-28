@@ -1,4 +1,4 @@
-"""Certificates for tests, made on the spot: an authority of one's own, and servers that it vouches for."""
+"""Certificates for tests, made on the spot: an authority of one's own, and servers and clients that it vouches for."""
 from __future__ import annotations
 
 import datetime
@@ -44,12 +44,22 @@ class MadeUpCa:
 
     def server(self, name: str = NAME, days: tuple[int, int] = (-1, 30)) -> ssl.SSLContext:
         """What a server needs to be ``name``, from ``days[0]`` to ``days[1]`` from now."""
+        certificate, key = self._leaf(name, days, x509.ExtendedKeyUsageOID.SERVER_AUTH)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(self._write("server.pem", certificate + key))
+        return context
+
+    def client(self, name: str = "a-client", days: tuple[int, int] = (-1, 30), password: bytes = b"") -> tuple[str, str]:
+        """The files of a client certificate and of its key."""
+        certificate, key = self._leaf(name, days, x509.ExtendedKeyUsageOID.CLIENT_AUTH, password)
+        return str(self._write(f"{name}.pem", certificate)), str(self._write(f"{name}.key", key))
+
+    def _leaf(self, name: str, days: tuple[int, int], use: x509.ObjectIdentifier, password: bytes = b"") -> tuple[bytes, bytes]:
         key = ec.generate_private_key(ec.SECP256R1())
         certificate = self._sign(x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, name)]), key.public_key(), days, [
             (x509.BasicConstraints(ca=False, path_length=None), True), (x509.SubjectAlternativeName([x509.DNSName(name)]), False),
-            (x509.ExtendedKeyUsage([x509.ExtendedKeyUsageOID.SERVER_AUTH]), False),
+            (x509.ExtendedKeyUsage([use]), False),
         ])
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        context.load_cert_chain(self._write("server.pem", certificate.public_bytes(serialization.Encoding.PEM) + key.private_bytes(
-            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())))
-        return context
+        how = serialization.BestAvailableEncryption(password) if password else serialization.NoEncryption()
+        return (certificate.public_bytes(serialization.Encoding.PEM),
+                key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, how))

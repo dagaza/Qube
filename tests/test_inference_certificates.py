@@ -1,4 +1,4 @@
-"""Whose word counts for a server's certificate (external inference plan, C15b, CD61). All certificates are made up."""
+"""Whose word counts for a server's certificate, and the client certificate (external inference plan, C15b, C15c, CD61). All are made up."""
 from __future__ import annotations
 
 import os
@@ -7,6 +7,7 @@ import socket
 import ssl
 import sys
 from dataclasses import replace
+from pathlib import Path
 
 import httpx
 import pytest
@@ -17,12 +18,12 @@ from core.inference import certificates, locality
 from core.inference.client import InferenceClient
 from core.inference.connection_check import run_connection_test
 from core.inference.connections import ConnectionStore, InferenceConnection
-from core.inference.errors import RequestFailed
+from core.inference.errors import RequestFailed, from_exception
 from core.inference.report import connection_report
 from core.inference.sse import Content
 from core.inference.transport import _new_client
 from core.settings_store import get_settings_store
-from tests.fixtures.fake_inference_server import FakeInferenceServer, finish, model_list, stream, text
+from tests.fixtures.fake_inference_server import FakeInferenceServer, error, finish, model_list, stream, text
 from tests.fixtures.made_up_ca import NAME, MadeUpCa
 
 BY_THE_SYSTEM = sys.platform in ("win32", "darwin")
@@ -244,8 +245,8 @@ def test_a_system_without_a_list(ca, served, monkeypatch) -> None:
 
 
 BAD = {
-    "gone": (None, "isn't there any more"), "text": (b"hello", "There is no certificate"), "empty": (b"", "There is no certificate"),
-    "binary": ("der", "binary format (DER or PKCS)"), "damaged": (b"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n", "can't read a certificate"),
+    "gone": (None, "isn't there any more"), "text": (b"hello", "There is nothing in the certificate file"), "empty": (b"", "There is nothing in the certificate file"),
+    "binary": ("der", "binary format (DER, .p12 or .pfx)"), "damaged": (b"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n", "can't read a certificate"),
     "a folder": ("dir", "This is a folder"),
 }
 
@@ -336,3 +337,203 @@ def test_the_report_doesnt_name_the_file(ca, store) -> None:
     report = connection_report(connection)
     assert "Certificates: the system's, and a file" in report and ca.file not in report
     assert "Certificates" not in connection_report(InferenceConnection("x", "My server", "openai", "https://models.example.test/v1"))
+
+
+# ---------------------------------------------------------------- a client certificate (C15c)
+
+
+TLS = [ssl.TLSVersion.TLSv1_2, ssl.TLSVersion.TLSv1_3]
+
+
+def _asks_who(ca: MadeUpCa, version: ssl.TLSVersion = ssl.TLSVersion.TLSv1_3, name: str = NAME) -> ssl.SSLContext:
+    """A server that lets only those in who show a certificate of this authority."""
+    context = ca.server(name)
+    context.minimum_version = context.maximum_version = version
+    context.verify_mode = ssl.CERT_REQUIRED
+    context.load_verify_locations(cafile=ca.file)
+    return context
+
+
+@pytest.fixture
+def tries(monkeypatch) -> list:
+    """One for each request that was tried."""
+    found, real = [], InferenceClient._one_try
+    monkeypatch.setattr(InferenceClient, "_one_try", lambda self, *a, **kw: found.append(a[1]) or real(self, *a, **kw))
+    return found
+
+
+@pytest.mark.parametrize("version", TLS)
+@pytest.mark.parametrize("files", ["two", "one", "one that is typed with ~"])
+def test_the_server_sees_the_client_certificate(ca, served, tmp_path, monkeypatch, version, files) -> None:
+    cert, key = ca.client()
+    if files != "two":
+        Path(cert).write_bytes(Path(cert).read_bytes() + Path(key).read_bytes())
+        key = ""
+    if "~" in files:
+        monkeypatch.setenv("HOME", str(tmp_path / "ca"))
+        monkeypatch.setenv("USERPROFILE", str(tmp_path / "ca"))
+        cert = "~/a-client.pem"
+    assert certificates.checked_client(f' "{cert}"', key) == (cert, key)
+    assert _ask(replace(_to(served(_asks_who(ca, version)), ca.file), client_cert_file=cert, client_key_file=key)) == "OK"
+
+
+@pytest.mark.parametrize("version", TLS)
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows can drop the server's reason when the server closes at once")
+def test_a_server_that_wants_a_client_certificate(ca, served, tries, version) -> None:
+    """It was asked three times, and the message was "doesn't answer over https://" (CV78)."""
+    failure = _refused(_to(served(_asks_who(ca, version)), ca.file))
+    assert failure.kind == "ClientCertificate" and len(tries) == 1
+    says = "wants a client certificate." if version is ssl.TLSVersion.TLSv1_3 else "broke off the encrypted connection. It may want a client certificate."
+    assert says in failure.message and "choose its file in Manage connections → More options" in failure.message
+
+
+@pytest.mark.parametrize("version", TLS)
+@pytest.mark.parametrize("wrong", ["another authority", "out of date"])
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows can drop the server's reason when the server closes at once")
+def test_a_client_certificate_that_the_server_refuses(ca, served, tries, tmp_path, version, wrong) -> None:
+    cert, key = MadeUpCa(tmp_path / "other", "Another made-up authority").client() if wrong == "another authority" else ca.client(days=(-30, -2))
+    failure = _refused(replace(_to(served(_asks_who(ca, version)), ca.file), client_cert_file=cert, client_key_file=key))
+    assert failure.kind == "ClientCertificate" and len(tries) == 1 and "doesn't accept the client certificate" in failure.message
+
+
+@pytest.mark.parametrize("status, page", [
+    (400, "<center>No required SSL certificate was sent</center>"), (400, "<center>The SSL certificate error</center>"),
+    (403, "This page requires a client certificate."),
+])
+@pytest.mark.parametrize("has_one", [False, True])
+def test_a_gateway_that_says_it_with_a_page(ca, served, tries, status, page, has_one) -> None:
+    server = served(ca.server())
+    server.reply = error(status, page, shape="html")
+    cert, key = ca.client() if has_one else ("", "")
+    failure = _refused(replace(_to(server, ca.file), client_cert_file=cert, client_key_file=key))
+    assert (failure.kind, failure.status, len(tries)) == ("ClientCertificate", status, 1)
+    assert ("doesn't accept the client certificate" if has_one else "wants a client certificate") in failure.message
+
+
+def test_other_pages_are_no_matter_of_certificates(ca, served) -> None:
+    server = served(ca.server())
+    server.reply = error(400, "The certificate of merit is not a valid field.")
+    assert _refused(_to(server, ca.file)).kind == "Refused"
+    server.reply = error(500, "No required SSL certificate was sent")
+    assert _refused(_to(server, ca.file)).kind == "ServerError"
+
+
+@pytest.mark.parametrize("said, wants", [
+    ("[SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2580)", "yes"), ("ssl/tls alert bad certificate", "yes"),
+    ("[SSL: TLSV1_ALERT_UNKNOWN_CA]", "yes"), ("[SSL: SSLV3_ALERT_CERTIFICATE_EXPIRED]", "yes"), ("[SSL: TLSV1_ALERT_ACCESS_DENIED]", "yes"),
+    ("[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure", "maybe"), ("ssl/tls alert handshake failure", "maybe"),
+    ("[SSL: WRONG_VERSION_NUMBER] wrong version number", ""), ("[SSL: TLSV1_ALERT_PROTOCOL_VERSION]", ""), ("EOF occurred in violation of protocol", ""),
+])
+def test_what_a_server_can_mean(said, wants) -> None:
+    assert certificates.wants_client(ssl.SSLError(1, said)) == wants
+
+
+def test_nothing_without_an_error() -> None:
+    assert certificates.wants_client(None) == ""
+
+
+@pytest.mark.parametrize("url, has_one, hint", [("https://models.example.test/v1", False, True), ("https://models.example.test/v1", True, False),
+                                                ("http://models.example.test/v1", False, False)])
+def test_a_connection_closed_without_a_reason(url, has_one, hint) -> None:
+    """All that Windows may leave of the server's answer."""
+    connection = InferenceConnection("x", "My server", "openai", url, client_cert_file="/me.pem" if has_one else "")
+    failure = from_exception(httpx.ReadError("[WinError 10054]"), connection)
+    assert failure.kind == "Unreachable" and ("whether it wants a client certificate" in failure.message) is hint
+
+
+def _client_files(kind: str, ca: MadeUpCa, folder: Path) -> tuple[str, str]:
+    cert, key = ca.client()
+    path = folder / "file.pem"
+    if kind == "no key":
+        return cert, ""
+    if kind == "a locked key":
+        return ca.client(password=b"made-up")
+    if kind == "a locked key in one file":
+        cert, key = ca.client(password=b"made-up")
+        path.write_bytes(Path(cert).read_bytes() + Path(key).read_bytes())
+        return str(path), ""
+    if kind == "another key":
+        return cert, ca.client("another")[1]
+    if kind == "two certificates":
+        return cert, ca.file
+    if kind == "a .pfx file":
+        path.write_bytes(b"\x30\x82\x01\x02")
+        return str(path), ""
+    if kind == "a damaged key":
+        path.write_bytes(b"-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n")
+        return cert, str(path)
+    return (str(folder / "none.pem"), key) if kind == "no certificate there" else (cert, str(folder / "none.key"))
+
+
+@pytest.mark.parametrize("kind, says, about", [
+    ("no key", "There is no key in the client certificate file. Choose the key file, too.", "key"),
+    ("a locked key", "The key is protected with a password, which Qube can't use.", "key"),
+    ("a locked key in one file", "The key is protected with a password, which Qube can't use.", "cert"),
+    ("another key", "The key doesn't belong to the client certificate.", "key"),
+    ("two certificates", "There is no key in the key file.", "key"),
+    ("a .pfx file", "The client certificate file is in a binary format (DER, .p12 or .pfx).", "cert"),
+    ("a damaged key", "Qube can't use the client certificate and its key.", "cert"),
+    ("no certificate there", "The client certificate file isn't there any more", "cert"),
+    ("no key there", "The key file isn't there any more", "key"),
+])
+def test_client_files_that_cant_be_used(ca, served, tmp_path, monkeypatch, kind, says, about) -> None:
+    """Before anything is sent, and without a question on the terminal."""
+    monkeypatch.setattr(sys, "stdin", None)
+    server = served(ca.server())
+    cert, key = _client_files(kind, ca, tmp_path)
+    with pytest.raises(certificates.FileUnusable) as refused:
+        certificates.checked_client(cert, key)
+    assert str(refused.value).startswith(says) and refused.value.about == about
+    connection = replace(_to(server, ca.file), client_cert_file=cert, client_key_file=key)
+    failure = _refused(connection)
+    assert failure.kind == "ClientFileUnusable" and not server.requests and says in failure.message and str(tmp_path) not in failure.message
+    assert run_connection_test(connection).steps["reach"].reason == "ClientFileUnusable"
+
+
+def test_no_client_certificate() -> None:
+    assert certificates.checked_client(" ", "") == ("", "")
+    with pytest.raises(certificates.FileUnusable, match="Choose the client certificate, too"):
+        certificates.checked_client("", "/a.key")
+
+
+def test_a_renewed_client_certificate_counts_at_once(ca, served, tmp_path) -> None:
+    client, (cert, key) = InferenceClient(), MadeUpCa(tmp_path / "other", "Another made-up authority").client()
+    connection = replace(_to(served(_asks_who(ca)), ca.file), client_cert_file=cert, client_key_file=key)
+    with pytest.raises(RequestFailed):
+        _ask(connection, client)
+    for old, new in zip((cert, key), ca.client("a-new-client"), strict=True):
+        shutil.copy(new, old)
+    assert _ask(connection, client) == "OK"
+
+
+def test_the_client_certificate_is_for_the_server_alone(ca, monkeypatch) -> None:
+    """Neither for a proxy nor over http://."""
+    shown, real = [], certificates.show_client
+    monkeypatch.setattr(certificates, "show_client", lambda to, *files: shown.append(to) or real(to, *files))
+    proxies, make = [], httpx.Proxy
+    monkeypatch.setattr(httpx, "Proxy", lambda *a, **kw: proxies.append(kw["ssl_context"]) or make(*a, **kw))
+    cert, key = ca.client()
+    connection = InferenceConnection("x", "My server", "openai", f"https://{NAME}/v1", client_cert_file=cert, client_key_file=key)
+    _new_client(connection, "https://10.0.0.1:3128").close()
+    assert len(shown) == 1 and len(proxies) == 1 and proxies[0] is not None and proxies[0] is not shown[0]
+    _new_client(replace(connection, base_url=f"http://{NAME}/v1"), "https://10.0.0.1:3128").close()
+    assert len(shown) == 1
+
+
+def test_the_connection_test_with_a_client_certificate(ca, served, tries) -> None:
+    server = served(_asks_who(ca))
+    cert, key = ca.client()
+    assert run_connection_test(replace(_to(server, ca.file), client_cert_file=cert, client_key_file=key)).works
+    if sys.platform != "win32":
+        tries.clear()
+        step = run_connection_test(_to(server, ca.file)).steps["reach"]
+        assert (step.state, step.reason, len(tries)) == ("failed", "ClientCertificate", 1)
+
+
+def test_the_settings_and_the_report_with_a_client_certificate(store) -> None:
+    saved = store.add("https://models.example.test/v1", client_cert_file="/somewhere/me.pem", client_key_file="/somewhere/me.key")
+    assert (store.find(saved.id).client_cert_file, store.find(saved.id).client_key_file) == ("/somewhere/me.pem", "/somewhere/me.key")
+    report = connection_report(store.find(saved.id))
+    assert "Client certificate: with a key file" in report and "somewhere" not in report
+    assert "Client certificate: one file" in connection_report(store.update(saved.id, client_key_file=""))
+    assert "Client certificate" not in connection_report(store.update(saved.id, client_cert_file=""))

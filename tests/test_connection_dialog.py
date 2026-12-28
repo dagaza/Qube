@@ -192,10 +192,12 @@ def test_with_the_address_and_the_key_only(open_dialog, store, server, keychain)
 
 
 def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> None:
+    ca = MadeUpCa(tmp_path)
+    cert, key = ca.client()
     dialog = open_dialog()
     dialog.new_btn.click()
     typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "model": "gemma", "window": "32,768",
-             "env": "LAB_KEY", "ca": MadeUpCa(tmp_path).file, "connect": "5", "stall": "60", "wall": "1200"}
+             "env": "LAB_KEY", "ca": ca.file, "cert": cert, "cert_key": key, "connect": "5", "stall": "60", "wall": "1200"}
     for name, value in typed.items():
         dialog._edits[name].setText(value)
     _pick(dialog.type_btn, "OpenAI-compatible")
@@ -205,7 +207,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     own = store.all()[-1]
     assert (own.label, own.server_type, own.model, own.sampling_mode, own.context_tokens) == ("Lab", "openai", "gemma", "qube_settings", 32768)
     assert (own.connect_timeout_s, own.stall_timeout_s, own.wall_timeout_s, own.auth) == (5, 60, 1200, AuthSpec("header", "X-API-Key", "LAB_KEY"))
-    assert own.ca_file == typed["ca"]
+    assert (own.ca_file, own.client_cert_file, own.client_key_file) == (ca.file, cert, key)
     _choose(dialog, "LM Studio")
     _choose(dialog, "Lab")
     assert {n: e.text() for n, e in dialog._edits.items()} == typed | {"key": "", "window": "32768"}
@@ -224,7 +226,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     ("header", "Host", "This can't be the name of the header"), ("key", "schlüssel", "a character that no key has"), ("window", "lots", "such as 32768"),
     ("window", "32", "such as 32768"), ("window", "nan", "such as 32768"), ("env", "not a name", "isn't the name of an environment variable"),
     ("connect", "0", "a number of seconds"), ("stall", "-3", "a number of seconds"), ("wall", "inf", "a number of seconds"),
-    ("ca", "ca.pem", "Enter the whole path"),
+    ("ca", "ca.pem", "Enter the whole path of the certificate file"), ("cert", "me.pem", "Enter the whole path of the client certificate file"),
 ])
 @pytest.mark.parametrize("button", ["save_btn", "test_btn"])
 def test_what_can_t_be_used_is_said_beside_its_field(open_dialog, store, field, value, says, button) -> None:
@@ -710,15 +712,15 @@ def test_choosing_a_certificate_file(open_dialog, store, monkeypatch, tmp_path) 
     dialog.new_btn.click()
     dialog.address_edit.setText("https://127.0.0.1:9/v1")
     dialog.more_btn.setChecked(True)
-    dialog.ca_btn.click()
+    dialog._file_btns[0].click()
     assert dialog.ca_edit.text() == file
-    dialog.ca_btn.click()  # cancelled
+    dialog._file_btns[0].click()  # cancelled
     _save(dialog)
     assert store.all()[-1].ca_file == file
     _choose(dialog, "LM Studio")
-    assert not dialog.ca_btn.isEnabled() and dialog.ca_edit.text() == ""
+    assert not dialog._file_btns[0].isEnabled() and dialog.ca_edit.text() == ""
     _choose(dialog, "127.0.0.1")
-    assert dialog.ca_btn.isEnabled() and dialog.ca_btn.isVisible() and dialog.ca_edit.text() == file  # "More options" is open for it
+    assert dialog._file_btns[0].isEnabled() and dialog._file_btns[0].isVisible() and dialog.ca_edit.text() == file  # "More options" is open for it
 
 
 def test_a_report_when_the_certificate_file_has_gone(open_dialog, store, tmp_path) -> None:
@@ -731,3 +733,27 @@ def test_a_report_when_the_certificate_file_has_gone(open_dialog, store, tmp_pat
     dialog.report_btn.click()
     said = QApplication.clipboard().text()
     assert "Certificates: the system's, and a file" in said and "gone.pem" not in said
+
+
+def test_a_client_certificate_without_its_key(open_dialog, store, monkeypatch, tmp_path) -> None:
+    """Each trouble is said beside the field that it is about."""
+    cert, key = MadeUpCa(tmp_path).client()
+    titles = []
+    monkeypatch.setattr(mod.QFileDialog, "getOpenFileName", lambda _self, title, *_a: titles.append(title) or (key if "key" in title else cert, ""))
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://127.0.0.1:9/v1")
+    dialog.cert_key_edit.setText(key)
+    dialog.save_btn.click()
+    assert _error(dialog) == ("cert", "Choose the client certificate, too, or leave both empty.") and dialog.cert_edit.isVisible()  # it opened "More options"
+    dialog.cert_key_edit.clear()
+    dialog._file_btns[1].click()
+    dialog.save_btn.click()
+    assert _error(dialog) == ("cert_key", "There is no key in the client certificate file. Choose the key file, too.")
+    dialog._file_btns[2].click()
+    _save(dialog)
+    own = store.all()[-1]
+    assert (own.client_cert_file, own.client_key_file) == (cert, key) and titles == ["Choose a client certificate file", "Choose a key file"]
+    _choose(dialog, "LM Studio")
+    _choose(dialog, "127.0.0.1")
+    assert dialog.cert_edit.isVisible()

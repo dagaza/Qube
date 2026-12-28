@@ -49,6 +49,8 @@ class InferenceConnection:
     wall_timeout_s: float | None = None
     auth: AuthSpec = AuthSpec()
     ca_file: str = ""  # certificates that count beside the system's own; see core.inference.certificates
+    client_cert_file: str = ""  # what shows the server who asks, for one that wants it
+    client_key_file: str = ""  # empty: the key is in the certificate's file
 
     @property
     def chat_url(self) -> str:
