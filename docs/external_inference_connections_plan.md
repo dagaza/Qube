@@ -312,6 +312,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV90 | **On Windows `truststore` can give the wrong reason.** When a file is trusted beside the system's list, it raises what the system said and drops what was wrong with the file's: an expired certificate looks like an unknown issuer | truststore 0.10.5, source | There the message names all three reasons | C15b |
 | CV91 | **An `https://` proxy was checked against `certifi`'s list**, whatever Qube gave the client: `httpx` makes a context of its own for it | httpx 0.28.1; test | It gets the same certificates as the server | C15b |
 | CV92 | **`truststore` lets one handshake at a time through for each connection.** While one server connection hung in its handshake, a second one waited 1.87 s of the 2 s limit; with Python's own context, 0.04 s. In Qube the limit is 20 s. A new connection costs 57 ms instead of 44 ms on Linux, where the list is read again each time; making a client 0.2 ms instead of 11 ms | measured on Linux, 2026-12-28 | Accepted: it takes a server that answers one connection and not another | C15b |
+| CV93 | **nginx lets a client without a certificate in, and answers with a page:** 400 with "No required SSL certificate was sent" or "The SSL certificate error". Apache, HAProxy and Go servers break off the handshake instead | nginx's source, 2026-12-28; the others from memory | Qube recognises both ways. The page alone would have looked like a refused question | C15c |
 
 ---
 
@@ -2358,6 +2359,16 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** without a callback, OpenSSL asks for the password on the terminal, and an app that was started from one could wait there for ever. Certificates that Windows keeps in its own store can't be used; the help says so.
 - **Tests:** no certificate, the right one, one from another CA, a locked key, a key that doesn't fit its certificate.
 - **Acceptance:** the plan's second point; one request, not three, to a server that refuses.
+- **As built (2026-12-28, `7f8e3e4`):** `client_cert_file` and `client_key_file` of the connection; `certificates.checked_client`, `show_client` and `wants_client`.
+  - What a refusal looks like (measured): with TLS 1.3 the server names the reason with the first reply; with TLS 1.2 it only breaks off, so the message says "may". Both are `ClientCertificate`, after one request. The text differs when the connection has a certificate already.
+  - nginx's page counts, too (CV93).
+  - `ClientFileUnusable` covers the files: no key, a key with a password, a key of another certificate, a binary format such as .pfx, a file that has gone. The dialog says it beside the field that it is about. OpenSSL never asks for a password on the terminal.
+  - The certificate is for the server alone: an `https://` proxy gets a context of its own, and nothing is loaded for `http://`.
+  - A renewed certificate counts at once, as in C15b.
+  - Where Windows drops the server's reason, a connection that closes without an answer names the client certificate as a possible cause; it is tried three times then.
+- **Checked:** 50 new tests; 52 breakages, 51 caught; the last one had no effect, and its code is gone. Suite: 26,752 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** a real gateway, Windows and macOS. Two tests about the server's reason don't run on Windows.
+- **Open:** the owner's reverse proxy, with and without a client certificate; on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C15d — system certificates for all of Qube.** Size S.
 - **Change and why:** CV79, CD30. Off by default, needs a restart.
@@ -3106,16 +3117,18 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c and C15b.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b and C15c.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
-- **Next:** C15c, a client certificate. For its live check and C15b's, the owner sets up a reverse proxy with HTTPS and a private CA.
+- C15c is built (`7f8e3e4`): a client certificate.
+- **Open live:** C15b and C15c with the owner's reverse proxy (HTTPS, a private CA).
+- **Next:** C15g.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV93, CD68, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV94, CD68, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3193,6 +3206,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C17b | Built; the check on screen is open | `80dcade` | The Think button for external servers, off until switched on. Deep Research's report follows it. Help 1.0.57 |
 | 2026-12-28 | C17c | Built; the check on screen is open | `9472bfb` | Test connection finds models that think only when asked, and Think on asks them. CV87, CV88 |
 | 2026-12-28 | C15b | Built; the check with a private CA and on screen is open | `727a2d9` | `truststore`, and one file for each connection. CV89–CV92 |
+| 2026-12-28 | C15c | Built; the checks with a real gateway and on screen are open | `7f8e3e4` | A client certificate, with its key in the same file or beside it. CV93 |
 
 ---
 
