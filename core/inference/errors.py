@@ -82,10 +82,12 @@ class ModelNotChosen(RequestFailed):
 
 
 def from_exception(exc: Exception, connection: InferenceConnection, *, opened: bool = False, silence_s: float = 0,
-                   tls: ssl.SSLError | None = None) -> Failure:
+                   tls: ssl.SSLError | None = None, proxy: str = "") -> Failure:
     """Why a request failed. ``opened``: the server had accepted it. ``silence_s``: how long Qube waits between two pieces.
-    ``tls``: the encryption is the reason."""
+    ``tls``: the encryption is the reason. ``proxy``: the place of the one on the way."""
     label = connection.label
+    if isinstance(exc, httpx.ProxyError):  # it refused the way to an https:// server; its text begins with the status
+        return _from_proxy(str(exc)[:3], connection, proxy)
     timed_out = isinstance(exc, httpx.TimeoutException)
     if isinstance(tls, ssl.SSLCertVerificationError):
         return Failure("TlsUntrusted", f"Qube doesn't trust the certificate of {label} ({_host(connection)}). Check the address, or ask "
@@ -97,9 +99,36 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
         return Failure("Stall", f"{label} stopped sending for {silence_s:.0f} s; the reply may be incomplete.")
     if opened:
         return Failure("Incomplete", f"The connection to {label} broke; the reply may be incomplete.", detail=type(exc).__name__)
+    if proxy and isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout)):
+        return Failure("ProxyFailed", f"Can't reach the proxy {proxy}, which your system uses for {label}. Check your network or VPN, and the "
+                                      "proxy in your system's settings.", detail=type(exc).__name__)
     if timed_out:
         return Failure("Timeout", f"{label} didn't answer in time. It may be busy, or still loading its model.")
-    return Failure("Unreachable", f"Can't reach {label} ({_host(connection)}). Check that it is running.", detail=type(exc).__name__)
+    way = f" through the proxy {proxy}" if proxy else ""
+    return Failure("Unreachable", f"Can't reach {label} ({_host(connection)}){way}. Check that it is running.", detail=type(exc).__name__)
+
+
+PROXY_MAY_PASS = ("502", "503", "504")  # the proxy didn't get through to the server
+_EXCEPT_IT = "If the server is on your network, add it to the proxy exceptions of your system."
+
+
+def _from_proxy(status: str, connection: InferenceConnection, proxy: str) -> Failure:
+    """The status isn't the server's, so it only goes into the detail."""
+    label = connection.label
+    if status == "407":
+        text = f"The proxy {proxy} wants a sign-in before it lets Qube through to {label}. Ask whoever runs your network. {_EXCEPT_IT}"
+    elif status in PROXY_MAY_PASS:
+        text = f"The proxy {proxy} can't reach {label} ({status}). Check that the server is running. {_EXCEPT_IT}"
+    else:
+        text = f"The proxy {proxy} doesn't let Qube through to {label} ({status}). {_EXCEPT_IT}"
+    return Failure("ProxyFailed", text, detail=status)
+
+
+def unusable_proxy(connection: InferenceConnection, socks_at: str) -> Failure:
+    """Nothing was sent: Qube doesn't go round a proxy."""
+    if socks_at:
+        return Failure("ProxyUnusable", f"Your system sends {connection.label} through a SOCKS proxy ({socks_at}), which Qube can't use. {_EXCEPT_IT}")
+    return Failure("ProxyUnusable", f"The proxy your system uses for {connection.label} isn't a valid address. Check your system's proxy settings.")
 
 
 def from_problem(problem: Problem, connection: InferenceConnection) -> Failure:
@@ -164,8 +193,8 @@ def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, fini
     return None
 
 
-def from_response(response: httpx.Response, connection: InferenceConnection) -> Failure:
-    """Why the server didn't accept a request."""
+def from_response(response: httpx.Response, connection: InferenceConnection, *, proxy: str = "") -> Failure:
+    """Why the server didn't accept a request. ``proxy``: the place of the one on the way, which may have answered itself."""
     label, status = connection.label, response.status_code
     if 300 <= status < 400:  # not followed: the question would go to an address nobody chose (CV57)
         host = urlsplit(response.headers.get("Location") or "").netloc.rpartition("@")[2]
@@ -173,6 +202,12 @@ def from_response(response: httpx.Response, connection: InferenceConnection) -> 
         return Failure("Redirected", f"{label} points Qube to {where} instead of answering ({status}).", status)
     error = _body_error(response)
     detail = _tidy(error.message)
+    if proxy and status == 407:
+        return _from_proxy("407", connection, proxy)
+    if proxy and not detail and status in (403, 502, 503, 504):  # not in the words of such a server
+        text = (f"The proxy {proxy}, or something in front of {label}, refused the request (403). {_EXCEPT_IT}" if status == 403
+                else f"{label} didn't answer through the proxy {proxy} ({status}). Check that the server is running. {_EXCEPT_IT}")
+        return Failure("ProxyFailed", text, detail=str(status))
     if status in (401, 403):  # its text can quote a part of the key
         return Failure("AuthRejected", f"{label} rejected the credentials ({status}).", status)
     if status == 429:

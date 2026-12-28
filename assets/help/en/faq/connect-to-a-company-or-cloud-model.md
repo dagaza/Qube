@@ -8,6 +8,7 @@
 - Where does Qube keep my API key?
 - What is sent to the server, and does Qube ask me first?
 - The connection test fails. What now?
+- Does Qube use my company's proxy?
 - What can I send to somebody who helps me with a connection?
 
 ## What it is
@@ -36,7 +37,7 @@ The test sends a short, fixed text and nothing of yours.
 | Step | When it fails, or has a note |
 |---|---|
 | **Address**, **Place** | The address has a mistake, or its name isn't found. An `http://` address isn't encrypted (see below) |
-| **Connection** | The server isn't running, the port is wrong, or a firewall is in the way |
+| **Connection** | The server isn't running, the port is wrong, or a firewall or a proxy is in the way (see below) |
 | **Sign-in** | The key is missing, wrong or no longer valid |
 | **Server**, **Model** | Something else answers there, the server is still loading, or it doesn't have this model |
 | **Reply** | The line says what the server objected to. If it refuses a setting such as Top-K, Qube leaves that out from then on |
@@ -68,6 +69,14 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 **Addresses with http://** aren't encrypted. On your own network Qube warns you, because others there could read your chats and your key. For a server on the internet Qube refuses them: use `https://`.
 
+## Behind a proxy
+
+Qube reaches servers through the **proxy** that your system is set to, as other programs do. A server on this computer is always asked directly.
+
+- **The server is on your network:** add it to the proxy exceptions in your system's settings, or on Linux to `NO_PROXY`. A name, an address and a range such as `10.0.0.0/8` all work there. On Windows and macOS a change counts from the next message on; on Linux, restart Qube.
+- **The message names the proxy:** the proxy is off, refuses the way, or wants a sign-in. Ask whoever runs your network.
+- **SOCKS proxies** don't work with connections. An automatic setup script (**PAC**) is ignored: Qube then asks the server directly.
+
 ## Get help with a connection
 
 **Copy report**, beside **Test connection** and under the status line in Settings, copies what somebody who helps you needs to know: the kind and address of the server, the model, the last test and recent errors. It holds no key and nothing from your chats. Look through it before you send it, because it names the server.
@@ -81,7 +90,7 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 ## Also called
 
-remote server, cloud API, OpenAI-compatible API, API key, base URL, endpoint, company LLM, vLLM, SGLang, LiteLLM, llama-server, self-hosted model, another computer, LAN server
+remote server, cloud API, OpenAI-compatible API, API key, base URL, endpoint, company LLM, company proxy, HTTP_PROXY, NO_PROXY, vLLM, SGLang, LiteLLM, llama-server, self-hosted model, another computer, LAN server
 
 ## Related
 

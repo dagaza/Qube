@@ -17,9 +17,11 @@ import httpx
 from core.inference import consent, secrets
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.errors import (
-    Failure, RequestFailed, from_exception, from_problem, from_response, no_key, refusal_of, retry_after, unreadable,
+    PROXY_MAY_PASS, Failure, RequestFailed, from_exception, from_problem, from_response, no_key, refusal_of, retry_after, unreadable,
+    unusable_proxy,
 )
 from core.inference.locality import check_url, forget, host_of
+from core.inference.network import ProxyUnusable, place_of, proxy_for
 from core.inference.refusals import adapt, lesson
 from core.inference.sse import Usage, usage_of
 from core.inference.stream_reader import Pause, StreamReader
@@ -165,6 +167,8 @@ class InferenceClient:
         _refuse(connection, url)  # before each request: a name can lead elsewhere meanwhile
         if user_data:
             consent.check(connection)
+        proxy = _proxy(connection)
+        through = place_of(proxy) if proxy else ""
         connect_s, silence_s = timeouts
         opened = False
         headers = _signature(connection, url)
@@ -173,7 +177,7 @@ class InferenceClient:
             sent = {"content": encode(body), "headers": {"Content-Type": "application/json", **headers}}
         try:
             with (
-                self._transport.client(connection) as http,
+                self._transport.client(connection, proxy) as http,
                 http.stream(
                     "GET" if body is None else "POST", url, **sent,
                     timeout=httpx.Timeout(silence_s, connect=connect_s, write=_WRITE_S, pool=_POOL_S),
@@ -183,7 +187,7 @@ class InferenceClient:
                     said = reply.read()  # what the server says, before the connection closes
                     if reply.status_code in (400, 422) and body and "stream_options" in body and _NAMES_COUNTS.search(said):
                         raise _CountsRefused
-                    failure = from_response(reply, connection)
+                    failure = from_response(reply, connection, proxy=through)
                     raise RequestFailed(
                         failure, again=reply.status_code in _BUSY, retry_after_s=retry_after(reply), refusal=refusal_of(reply, failure)
                     )
@@ -191,7 +195,7 @@ class InferenceClient:
                 yield reply
         except (httpx.HTTPError, httpx.InvalidURL) as e:
             forget(host_of(url))
-            failure = from_exception(e, connection, opened=opened, silence_s=silence_s, tls=_tls_error(e))
+            failure = from_exception(e, connection, opened=opened, silence_s=silence_s, tls=_tls_error(e), proxy=through)
             raise RequestFailed(failure, again=_may_pass(e, connection)) from e
 
 
@@ -199,6 +203,16 @@ def _refuse(connection: InferenceConnection, url: str) -> None:
     problem = check_url(url)
     if problem and problem.refused:
         raise RequestFailed(from_problem(problem, connection), again=problem.kind == "not_found")
+
+
+def _proxy(connection: InferenceConnection) -> str | None:
+    """The one on the way to the server. Never to this computer, whatever the environment says (Q8)."""
+    if connection.on_this_computer:
+        return None
+    try:
+        return proxy_for(connection.base_url)
+    except ProxyUnusable as e:
+        raise RequestFailed(unusable_proxy(connection, e.socks_at)) from None
 
 
 def _signature(connection: InferenceConnection, url: str) -> dict[str, str]:
@@ -225,6 +239,8 @@ def _may_pass(exc: Exception, connection: InferenceConnection) -> bool:
     Not when nothing listens on this computer (CD43), when the server is at work or can't be reached at all (both have
     taken their time already), or when its certificate isn't trusted.
     """
+    if isinstance(exc, httpx.ProxyError):
+        return str(exc)[:3] in PROXY_MAY_PASS
     if isinstance(exc, httpx.ConnectError):
         return not connection.on_this_computer and _tls_error(exc) is None
     return isinstance(exc, (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError))
