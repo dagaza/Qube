@@ -32,7 +32,7 @@ For a problem with a connection, start with **Copy report** in **Settings → AI
 | Log | Risk | Redaction option |
 |-----|------|------------------|
 | **Web search log** | Full query text, result URLs, snippets | **Hash queries and omit snippet bodies** toggle, or `QUBE_WEB_SEARCH_AUDIT_REDACT=1` at launch |
-| **Routing debug log** | User query in JSONL per turn | **Hash user queries in this log** toggle, or `QUBE_ROUTING_DEBUG_LOG_REDACT_QUERY=1` at launch |
+| **Routing debug log** | Your question, with every message. Off until you enable recording | **Hash user queries in this log** toggle, or `QUBE_ROUTING_DEBUG_LOG_REDACT_QUERY=1` at launch |
 | **LLM debug log** | Whole questions, prompts and replies. Off until you enable recording | None: copy only the lines you need, and read them first |
 | **Application log** | No text from your chats, memories or searches, only how long it was. Names of files, models and servers are in it, and so are questions you ask with **@help** | Clear before repro |
 | **Skills debug log** | Skill scores tied to turn context | Enable only for skill debugging |

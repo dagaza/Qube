@@ -101,7 +101,8 @@ def _experiment_log_path() -> Path:
 
 
 def log_title_experiment_run(run: TitleExperimentRun) -> None:
-    """Structured log for every title generation (logger + optional JSONL)."""
+    """One line in the log without any text. The first question and reply go into a file only when a developer wants that:
+    in the title evaluation, or with QUBE_TITLE_EXPERIMENT_LOG=1."""
     payload = run.to_dict()
     logger.info(
         "[TitleExperiment] session=%s profile=%s context=%s final=%s raw=%s "
@@ -120,11 +121,11 @@ def log_title_experiment_run(run: TitleExperimentRun) -> None:
         run.completion_tokens,
         run.inference_ms,
     )
-    if is_title_evaluation_mode() or os.environ.get("QUBE_TITLE_EXPERIMENT_LOG", "1").strip().lower() not in {
-        "0",
-        "false",
-        "no",
-        "off",
+    if is_title_evaluation_mode() or os.environ.get("QUBE_TITLE_EXPERIMENT_LOG", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
     }:
         try:
             with _experiment_log_path().open("a", encoding="utf-8") as fh:

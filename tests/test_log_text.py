@@ -68,7 +68,40 @@ def test_a_search_in_memories_and_in_the_library(log: Any) -> None:
     assert sum(size(QUESTION) in line for line in log()) == 2 and _with_words(log()) == []
 
 
-def test_speaking_and_a_title(log: Any) -> None:
+@pytest.mark.parametrize(("wanted", "lines"), [(None, 0), ("0", 0), ("1", 1)])
+def test_a_title_leaves_no_file_unless_a_developer_wants_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, wanted: str | None, lines: int) -> None:
+    from core import title_generation_experiment as titles
+
+    path = tmp_path / "title_experiment.jsonl"
+    monkeypatch.setattr(titles, "_experiment_log_path", lambda: path)
+    monkeypatch.delenv("QUBE_TITLE_EVAL_MODE", raising=False)
+    monkeypatch.setenv("QUBE_TITLE_EXPERIMENT_LOG", wanted) if wanted else monkeypatch.delenv("QUBE_TITLE_EXPERIMENT_LOG", raising=False)
+    titles.log_title_experiment_run(titles.TitleExperimentRun(user_prompt=QUESTION, assistant_reply="Fine.", final_title="Accordions"))
+    assert (path.read_text(encoding="utf-8").count("Quillfeather") if path.exists() else 0) == lines
+
+
+def test_no_log_with_text_from_chats_is_on_by_default() -> None:
+    """The schema decides, not the default in ``core.app_settings``."""
+    import json
+
+    from core import app_settings
+
+    schema = json.loads((ROOT / "assets/config/settings.schema.json").read_text(encoding="utf-8"))
+    keys = (app_settings.KEY_LLM_DEBUG_LOG_FILE_ENABLED, app_settings.KEY_ROUTING_DEBUG_LOG_ENABLED, app_settings.KEY_WEB_SEARCH_AUDIT_LOG_ENABLED)
+    assert [schema[key]["default"] for key in keys] == [False] * 3
+
+
+def test_the_routing_log_stays_off_when_the_setting_cant_be_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    from core import app_settings
+    from mcp.routing_debug import routing_debug_log_enabled
+
+    monkeypatch.delenv("QUBE_ROUTING_DEBUG_LOG", raising=False)
+    monkeypatch.setattr(app_settings, "get_routing_debug_log_enabled", MagicMock(side_effect=OSError))
+    assert not routing_debug_log_enabled()
+
+
+def test_speaking_and_a_title(log: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("QUBE_TITLE_EXPERIMENT_LOG", raising=False)  # else it writes a file of its own
     from core.title_generation_experiment import TitleExperimentRun, log_title_experiment_run
     from workers.stt_worker import STTWorker
 

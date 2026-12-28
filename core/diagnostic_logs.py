@@ -86,8 +86,8 @@ DIAGNOSTIC_LOGS: tuple[DiagnosticLogSpec, ...] = (
         id="routing_debug",
         title="Routing debug log",
         description=(
-            "Per-turn routing explainability as compact JSONL. Enable recording below "
-            "to capture new chat turns; existing lines stay in the log file."
+            "One line for each message: which sources Qube chose and why, with your question. "
+            "Off until you enable recording below; existing lines stay in the log file."
         ),
         path_fn=default_routing_debug_log_path,
         category="audit",

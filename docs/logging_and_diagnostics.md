@@ -10,7 +10,7 @@ This document is the canonical reference for **where logs go**, **how to turn ob
 |-------------|-------------|--------------|-----------|-----------------|
 | **Application log** | `Qube.*` (except dedicated debug loggers) | `~/.qube/logs/qube.log` | Yes | Yes (INFO default; disable with `QUBE_APP_LOG=0`) |
 | **LLM debug file** | `Qube.NativeLLM.Debug` | `~/.qube/logs/llm_debug.log` | No (file only) | No: only with **Settings → Privacy & data → LLM debug log**, or `QUBE_LLM_DEBUG_LOG=1` |
-| **Routing debug file** | `Qube.RoutingDebug` | `~/.qube/logs/routing_debug.log` | No (file only) | Yes (sink attached at boot) |
+| **Routing debug file** | `Qube.RoutingDebug` | `~/.qube/logs/routing_debug.log` | No (file only) | The file, yes; lines only with **Settings → Privacy & data → Routing debug log**, or `QUBE_ROUTING_DEBUG_LOG=1` |
 | **Skills debug file** | `Qube.SkillsDebug` | `~/.qube/logs/skills_debug.log` | No (file only) | Yes (sink attached at boot) |
 
 **Note:** The terminal still receives all loggers (including third-party DEBUG noise when `logging.basicConfig(level=DEBUG)`). The **application log file** records `Qube.*` at **INFO** by default so post-mortems stay readable without duplicating LLM/routing/skills debug files.
