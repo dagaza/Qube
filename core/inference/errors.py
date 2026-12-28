@@ -28,7 +28,8 @@ _WINDOW = re.compile(r"maximum context length is (\d+)|context size \((\d+) toke
                      re.IGNORECASE)
 _PROMPT = re.compile(r"\((\d+) in the messages|resulted in (\d+) tokens|at least (\d+) input tokens|request \((\d+) tokens|n_keep: ?(\d+)"
                      r"|(\d+) tokens > ", re.IGNORECASE)
-_NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found|invalid model name",
+_NO_MODEL = re.compile(r"model.{0,100}(not found|does not exist|is required|not loaded)|no models? (is |are )?loaded|model_not_found|invalid model name"
+                       r"|deployment.{0,60}(not found|does not exist)|DeploymentNotFound",
                        re.IGNORECASE)
 
 _MAY_BE_ABOUT_CLIENTS = (400, 403, 495, 496)
@@ -295,6 +296,9 @@ def _known(error: StreamError, status: int | None, connection: InferenceConnecti
         return Failure("ContextOverflow", "This is longer than the model's context window. Give the model a larger one in "
                                           f"{label}, lower Context limit in {_PICK}, or start a new chat.", status, detail,
                        error.window or _number(_WINDOW, error.message), error.prompt_tokens or _number(_PROMPT, error.message))
+    if _NO_MODEL.search(said) and connection.on_azure and connection.model:
+        return Failure("ModelMissing", f"{label} has no deployment named “{connection.model}”. Enter the deployment's name, not the model's, in Manage "
+                                       "connections. A new one can take a few minutes.", status, detail)
     if _NO_MODEL.search(said):
         what = f"no model named “{model_name(connection.model)}”. Pick another" if connection.model else "no model loaded. Load one there, or pick one"
         return Failure("ModelMissing", f"{label} has {what} in {_PICK}.", status, detail)

@@ -788,3 +788,34 @@ def test_choosing_the_proxy(open_dialog, store) -> None:
     _pick(dialog.proxy_btn, "The system's proxy")
     _save(dialog)
     assert store.all()[-1].proxy == ""
+
+
+def test_an_azure_address_suggests_its_sign_in(open_dialog, store) -> None:
+    """C16a. A suggestion, once: what the user chooses stays."""
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://models.example.com")
+    assert dialog.auth_btn.value == "none"
+    dialog.address_edit.setText("https://my-resource.openai.azure.com")
+    assert (dialog.auth_btn.value, dialog.auth_btn.text(), dialog.header_edit.text()) == ("header", "API key in a custom header", "api-key")
+    assert dialog.header_edit.isVisible() and dialog.key_edit.isVisible() and dialog.model_edit.placeholderText() == "The name of your deployment"
+    _pick(dialog.auth_btn, "None")
+    dialog.address_edit.setText("https://my-resource.openai.azure.com/openai/v1")
+    assert dialog.auth_btn.value == "none"
+    _save(dialog)
+    own = store.all()[-1]
+    assert (own.base_url, own.auth) == ("https://my-resource.openai.azure.com/openai/v1", AuthSpec())
+    _choose(dialog, "LM Studio")
+    assert dialog.model_edit.placeholderText() != "The name of your deployment"
+    _choose(dialog, "my-resource")
+    assert dialog.auth_btn.value == "none" and not dialog.has_unsaved_changes() and dialog.model_edit.placeholderText() == "The name of your deployment"
+    dialog.address_edit.setText("https://my-resource.openai.azure.com/openai")
+    assert dialog.auth_btn.value == "none"  # it was one of Azure's before
+
+
+def test_an_azure_address_leaves_a_chosen_sign_in(open_dialog, store) -> None:
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    _pick(dialog.auth_btn, "API key")
+    dialog.address_edit.setText("https://my-resource.openai.azure.com")
+    assert dialog.auth_btn.value == "bearer" and dialog.header_edit.text() == ""

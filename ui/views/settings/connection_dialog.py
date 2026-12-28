@@ -42,6 +42,7 @@ from core.inference.connections import (
     InferenceConnection,
     checked_auth,
     clean_address,
+    is_azure,
 )
 from core.inference.locality import check_url, host_of
 from core.inference.network import NO_PROXY, checked_address
@@ -161,6 +162,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._connections: list[InferenceConnection] = []
         self._shown_id: str | None = None  # the saved connection in the fields; None: a new one
         self._baseline: tuple[str, ...] = ()
+        self._azure = False  # whether the address is one of Azure's
         self._loading = self._busy = False
         self._models: list[str] = []
         self._test = 0
@@ -470,6 +472,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
                 self._choices[name].show_value(value)
         finally:
             self._loading = False
+        self._azure = is_azure(c.base_url)
         self._baseline = self._fields()
         self.more_btn.setChecked(any(texts[n] for n in _MORE) or c.sampling_mode != "auto" or bool(c.proxy))
         self._builtin_note.setText(BUILTIN_TEXT.format(label=c.label))
@@ -506,7 +509,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.model_btn.ensurePolished()
         fit_settings_selector_width(self.model_btn, "Choose…")  # its font was another one before it was in the window
         self.model_btn.setEnabled(not self._busy)
-        self.model_edit.setPlaceholderText("Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
+        self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
         self.new_btn.setEnabled(not self._busy)
@@ -533,11 +536,22 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
     def _on_edited(self, name: str) -> None:
         if self._loading:
             return
+        if name == "address":
+            self._suggest_for_azure()
         if name != "name":  # what a test found is about another connection now
             self._end_test()
         self._clear_errors()
         self._set_status("")
         self._sync()
+
+    def _suggest_for_azure(self) -> None:
+        """Azure wants the key in a header of its own. Only when the address becomes one of Azure's, so that the user's choice stays."""
+        before, self._azure = self._azure, is_azure(self.address_edit.text().strip())
+        if self._azure and not before and self.auth_btn.value == "none":
+            self.auth_btn.show_value("header")
+            self._loading = True
+            self.header_edit.setText("api-key")
+            self._loading = False
 
     def _on_choose_file(self, edit: QLineEdit, title: str, kinds: str) -> None:
         path, _ = QFileDialog.getOpenFileName(self, title, edit.text().strip(), f"{kinds};;All files (*)")

@@ -30,6 +30,14 @@ A **connection** tells Qube which server answers your chats. LM Studio and Ollam
 
 **Name** is what Qube calls the connection. Leave **Context window, in tokens** empty unless the test says that the server doesn't tell. Under **More options** you can read the key from an environment variable, choose whose sampling settings apply, and change how long Qube waits.
 
+## Azure OpenAI
+
+1. Enter the resource's address, such as `https://my-resource.openai.azure.com`. Qube adds `/openai/v1` and sets **Sign-in** to a key in the header `api-key`.
+2. Enter one of the resource's keys under **Key**.
+3. Enter the name of your **deployment** under **Model**. It can differ from the model's name, and the server's list may name models that you haven't deployed.
+
+The longer addresses with `/deployments/` or `?api-version=` don't work in Qube. If Azure's content filter stops a question or a reply, the chat says so. This follows Microsoft's documentation and hasn't been tried with a real Azure resource yet.
+
 ## Connection test: what each step means
 
 The test sends a few short, fixed texts and nothing of yours.
@@ -88,14 +96,14 @@ Qube reaches servers through the **proxy** that your system is set to, as other 
 
 ## What doesn't work yet
 
-- **Azure OpenAI**, and sign-in with a company account or a token that is renewed. An API key is needed.
+- Sign-in with a **company account** (such as Microsoft Entra ID) or a token that is renewed. An API key is needed.
 - **Client certificates** that Windows or macOS keeps itself, or whose key has a password. Qube needs them as PEM files.
 - APIs that aren't compatible with OpenAI's. A gateway such as LiteLLM can translate for them.
 - **Embeddings, search, voice** and the small background models always run on this computer.
 
 ## Also called
 
-remote server, cloud API, OpenAI-compatible API, API key, base URL, endpoint, company LLM, company proxy, HTTP_PROXY, NO_PROXY, vLLM, SGLang, LiteLLM, llama-server, self-hosted model, another computer, LAN server
+remote server, cloud API, Azure OpenAI, Azure AI Foundry, deployment, OpenAI-compatible API, API key, base URL, endpoint, company LLM, company proxy, HTTP_PROXY, NO_PROXY, vLLM, SGLang, LiteLLM, llama-server, self-hosted model, another computer, LAN server
 
 ## Related
 

@@ -73,6 +73,10 @@ class InferenceConnection:
         return f"Port {self.port}" if self.on_this_computer and self.port else host_of(self.base_url)
 
     @property
+    def on_azure(self) -> bool:
+        return is_azure(self.base_url)
+
+    @property
     def on_this_computer(self) -> bool:
         """By the address alone, so the UI thread may ask. A name that leads here isn't looked up."""
         return says_this_computer(host_of(self.base_url))
@@ -101,6 +105,27 @@ class AddressRefused(ValueError):
     """Qube can't use this address. The text is for the user, and doesn't repeat the address."""
 
 
+# Azure's own hosts. The last one is for the government of the United States. Another company's gateway has paths of its own.
+_AZURE = (".openai.azure.com", ".services.ai.azure.com", ".cognitiveservices.azure.com", ".openai.azure.us")
+_AZURE_V1 = "/openai/v1"
+_OLD_AZURE = ("Qube can't use this kind of Azure address. Enter only its beginning, such as https://my-resource.openai.azure.com: Qube adds the "
+              "rest. The deployment's name goes into the field for the model.")
+
+
+def is_azure(url: str) -> bool:
+    return host_of(url).endswith(_AZURE)
+
+
+def _azure_path(path: str) -> str:
+    """Where Azure has its OpenAI-compatible pages (CV83, CD65). Raises ``AddressRefused`` for a path of the older kind."""
+    path = path.removesuffix("/chat/completions").removesuffix("/responses")
+    if path.endswith(_AZURE_V1):  # a project's address has more in front
+        return path
+    if path not in ("", "/openai", "/v1"):
+        raise AddressRefused(_OLD_AZURE)
+    return _AZURE_V1
+
+
 def clean_address(text: str) -> str:
     """The address as it is saved: it ends where ``/chat/completions`` goes on. Raises ``AddressRefused``.
 
@@ -116,9 +141,13 @@ def clean_address(text: str) -> str:
         raise AddressRefused("Leave the name and the password out of the address. A key goes into the sign-in fields.")
     if parts.scheme not in ("http", "https") or not host or port == 0 or "\\" in text or any(c.isspace() or not c.isprintable() for c in text):
         raise AddressRefused(NOT_AN_ADDRESS)
+    azure = is_azure(text)
     if "?" in text or "#" in text:
+        if azure:  # "?api-version=…"
+            raise AddressRefused(_OLD_AZURE)
         raise AddressRefused("The address has to end before “?” or “#”. A key goes into the sign-in fields.")
-    path = parts.path.rstrip("/").removesuffix("/chat/completions") or "/v1"
+    path = parts.path.rstrip("/")
+    path = _azure_path(path) if azure else path.removesuffix("/chat/completions") or "/v1"
     return f"{parts.scheme}://{f'[{host}]' if ':' in host else host}{f':{port}' if port else ''}{path}"
 
 

@@ -211,6 +211,8 @@ class _Run:
         name = connection.model
         if not name and defaults_for(connection.server_type).model_required:
             name = only_choice(connection, check.models or [])
+            if not name and connection.on_azure:
+                self._fail("model", "Enter the name of your deployment.", "not_chosen")
             if not name:
                 self._fail("model", f"The server has {len(chat)} chat models. Choose one." if chat
                            else "Ollama has no chat model yet. Download one in Ollama." if connection.server_type == "ollama"
@@ -222,7 +224,7 @@ class _Run:
             self.say("model", "ok", f"The one the server has loaded{f': {check.model}' if check.model else ''}.")
             return
         check.model = model_name(name)
-        listed = check.models is None or any(name.lower() in (m.id.lower(), m.id.lower().removesuffix(":latest")) for m in check.models)
+        listed = check.models is None or connection.on_azure or any(name.lower() in (m.id.lower(), m.id.lower().removesuffix(":latest")) for m in check.models)
         if listed:
             self.say("model", "ok", f"{check.model}.")
         elif connection.server_type in ("lmstudio", "llamacpp"):

@@ -120,9 +120,9 @@ def with_model(connection: InferenceConnection, store: ConnectionStore) -> Infer
 
 
 def only_choice(connection: InferenceConnection, models: list[ListedModel]) -> str:
-    """The model Qube may choose for the user, or nothing."""
+    """The model Qube may choose for the user, or nothing. On Azure the list may name what isn't deployed."""
     chat = [m.id for m in models if m.is_chat]
-    return chat[0] if _needs_choice(connection) and len(chat) == 1 else ""
+    return chat[0] if _needs_choice(connection) and len(chat) == 1 and not connection.on_azure else ""
 
 
 def _needs_choice(connection: InferenceConnection) -> bool:
