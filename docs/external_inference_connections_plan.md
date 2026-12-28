@@ -2434,7 +2434,10 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **As built (2026-12-28, `bdfe05d`):** `maybe_reset_stale_shell_bootstrap_completion` keeps the answer in external mode. `_on_memory_enrichment_toggled` asks for the sidecar only with the internal engine. `MemoryReflectionWorker._reflect_one` returns False when the sidecar gave nothing and isn't loaded, and the round ends there. `title_from_question` (`core/session_titling.py`): the first line that says something, up to 50 characters, cut between words; a greeting makes no title, and the next question is tried. `SidecarLlmWorker._title_without_model` uses it when no model can be loaded, not during a reload. Help: "External Server: without local models" (1.0.65).
 - **Checked:** `tests/test_lean_install.py` (38 tests); 29 of 29 breakages were noticed, four after examples were added; the full suite: 26,973 tests, the 2 known failures; the CI imitation, the five help checks, and 0 of 128 prompts changed; the whole program again in new homes: a title after the first question, no second first start, and the switch asks for the search models only. With the internal engine it asks as before.
 - **Not checked:** the memory and Library questions in `eval/`; a sidecar file that is damaged (the same path as a missing one).
-- **Open:** the first-start screen itself ("I use my own server", the texts about the sidecar and "Model required"): pictures are with the owner. On screen: see the list for the end of the phase.
+- **As built, the first start (2026-12-28, `fb5f693`):** agreed on pictures. A line with **I use my own server** on both views: `BootstrapConsentPanel._use_own_server` asks for the search models only, saves the external engine and takes the server that answers on this computer (`choose_if_none`). `show_connections_after_first_start` then opens Settings → AI & Models. New texts: what is lost without the sidecar in place of "app instability", the question when no model was chosen, and "Model required" names a server.
+- **Found while building:** the tour of the Internal Engine opened over the connection settings, and its third step waits until the Internal Engine is chosen. It no longer starts by itself in external mode (`_maybe_start_local_llm_onboarding`); Settings → Help still starts it.
+- **Checked, the first start:** both ways through it with the whole program, in new homes and with pretended downloads; 19 of 19 breakages were noticed; the full suite: 26,988 tests, the 2 known failures; the CI imitation, the five help checks (1.0.66), and 0 of 128 prompts changed.
+- **Not checked, the first start:** the real downloads; a server that is running at that moment (its choice is tested with a made-up answer).
 
 **Brief (2026-12-28): C15g — choosing the proxy.** Size S.
 - **Change and why:** §5.12's other two modes: no proxy, or an address of its own.
@@ -3192,8 +3195,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C16b is built (`c440b54`): a token from a command, CD68.
 - C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
 - C15e is built (`8013841`): the first models from a folder.
-- C15f is built (`bdfe05d`) but for the first-start screen: without the sidecar, chats get titles, memory goes on, and nothing is flagged by mistake.
-- **Next:** the first-start screen of C15f, after the owner saw the pictures; then C18.
+- C15f is built (`bdfe05d`, the first-start screen `fb5f693`): without the sidecar, chats get titles, memory goes on, and nothing is flagged by mistake.
+- **Next:** C18.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3283,6 +3286,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C15d | Built; a certificate that is installed in Windows or macOS, and the screen are open | `ad7acc4` | System certificates for all of Qube, CV94 |
 | 2026-12-28 | C15e | Built; a first start with the real models and the screen are open | `8013841` | First-run models from a folder |
 | 2026-12-28 | C15f | Built but for the first-start screen; its pictures are with the owner | `bdfe05d` | Qube without the helper model |
+| 2026-12-28 | C15f | The first-start screen is built; a real download and the screen are open | `fb5f693` | "I use my own server" |
 
 ---
 
