@@ -396,6 +396,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD66 | *(agreed 2026-12-28)* **C19 and C20 are postponed, and Phase 2 closes without them.** *Why:* CV84, CV86, and the reviews under C19 and C20 |
 | CD67 | *(agreed 2026-12-28)* **C18 stays, as the last stage.** *Why:* Small, useful for gateways, and nothing depends on it |
 | CD68 | **A token command runs only after the user's yes on this computer** (C16b; agreed 2026-12-28). A setting that starts a program can come from someone else's backup. Qube shows the command and asks when the connection is first used, not during the restore. What the user types is a yes. |
+| CD69 | **Lean installs keep working without a request or a download the user didn't ask for** (C15f; agreed 2026-12-28). With a server in use, "no models" at the first start is a lasting answer, and the memory switch asks for the search models only. Without the sidecar, on either engine, the start of the question makes a chat's title, and memory reviews change nothing. |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -2429,7 +2430,11 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Tests:** the §7.5 scenarios in both setups against the fake server; what the sidecar's absence costs, on the memory and Library questions in `eval/`.
 - **Acceptance:** the plan's fifth point, and a list of what is lost, in the help.
 - **Measured (2026-12-28, no product code changed):** CV95, CV96, CV97; CV81 confirmed on screen (after four questions the title is still "New Conversation"; "Model required" names no server; the first-start screen names none). The whole program ran in new homes with the made-up server and no model. The memory and Library questions in `eval/` were not run: with the default settings the sidecar adds nothing to retrieval (read in the code).
-- **Open for the owner:** the titles, the first-start screen, and whether the memory switch changes for everybody or only with a server in use.
+- **Decided (owner, 2026-12-28):** CD69: with a server in use, "no models" is a lasting answer; the memory switch then asks for the search models only; reviews leave the memories as they are when there is no sidecar, with either engine; without a sidecar the start of the question makes the title, with either engine and without a request to the server.
+- **As built (2026-12-28, `bdfe05d`):** `maybe_reset_stale_shell_bootstrap_completion` keeps the answer in external mode. `_on_memory_enrichment_toggled` asks for the sidecar only with the internal engine. `MemoryReflectionWorker._reflect_one` returns False when the sidecar gave nothing and isn't loaded, and the round ends there. `title_from_question` (`core/session_titling.py`): the first line that says something, up to 50 characters, cut between words; a greeting makes no title, and the next question is tried. `SidecarLlmWorker._title_without_model` uses it when no model can be loaded, not during a reload. Help: "External Server: without local models" (1.0.65).
+- **Checked:** `tests/test_lean_install.py` (38 tests); 29 of 29 breakages were noticed, four after examples were added; the full suite: 26,973 tests, the 2 known failures; the CI imitation, the five help checks, and 0 of 128 prompts changed; the whole program again in new homes: a title after the first question, no second first start, and the switch asks for the search models only. With the internal engine it asks as before.
+- **Not checked:** the memory and Library questions in `eval/`; a sidecar file that is damaged (the same path as a missing one).
+- **Open:** the first-start screen itself ("I use my own server", the texts about the sidecar and "Model required"): pictures are with the owner. On screen: see the list for the end of the phase.
 
 **Brief (2026-12-28): C15g — choosing the proxy.** Size S.
 - **Change and why:** §5.12's other two modes: no proxy, or an address of its own.
@@ -3176,7 +3181,7 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d and C15e.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e and C15f.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
@@ -3187,12 +3192,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C16b is built (`c440b54`): a token from a command, CD68.
 - C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
 - C15e is built (`8013841`): the first models from a folder.
-- **Next:** C15f: measured, the owner decides what to change.
+- C15f is built (`bdfe05d`) but for the first-start screen: without the sidecar, chats get titles, memory goes on, and nothing is flagged by mistake.
+- **Next:** the first-start screen of C15f, after the owner saw the pictures; then C18.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV98, CD69, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV98, CD70, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3276,6 +3282,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C16b | Built; a check with `gcloud` or `az`, on Windows and on screen is open | `c440b54` | A token from a command, CD68 |
 | 2026-12-28 | C15d | Built; a certificate that is installed in Windows or macOS, and the screen are open | `ad7acc4` | System certificates for all of Qube, CV94 |
 | 2026-12-28 | C15e | Built; a first start with the real models and the screen are open | `8013841` | First-run models from a folder |
+| 2026-12-28 | C15f | Built but for the first-start screen; its pictures are with the owner | `bdfe05d` | Qube without the helper model |
 
 ---
 
