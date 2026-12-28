@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -165,8 +166,9 @@ def resolve_bootstrap_size(model_id: BootstrapModelId) -> ResolvedBootstrapSize:
     )
 
 
-def resolve_all_bootstrap_sizes() -> dict[BootstrapModelId, ResolvedBootstrapSize]:
-    return {model_id: resolve_bootstrap_size(model_id) for model_id in BootstrapModelId}
+def resolve_all_bootstrap_sizes(go_on: Callable[[], bool] = lambda: True) -> dict[BootstrapModelId, ResolvedBootstrapSize]:
+    """``go_on`` is asked before each model; the rest is left out once it says no."""
+    return {model_id: resolve_bootstrap_size(model_id) for model_id in BootstrapModelId if go_on()}
 
 
 def size_map(resolved: dict[BootstrapModelId, ResolvedBootstrapSize]) -> dict[BootstrapModelId, int]:

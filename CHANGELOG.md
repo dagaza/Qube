@@ -30,6 +30,7 @@
 - **Privacy:** The **LLM debug log** is off until you switch it on under **Settings → Privacy & data**. It was on for everybody and recorded whole questions, prompts and replies on your computer. If you had never changed the switch, recording stops now. The old file stays until you choose **Clear log**.
 - **Privacy:** The **Routing debug log** is off by default, too, as the help already said. It recorded each question. If you had never changed the switch, recording stops now.
 - **Privacy:** Qube no longer keeps the first question and reply of each new chat in `title_experiment.jsonl`, a file for developing the chat titles. The old file is deleted at the next start.
+- **First start:** Qube no longer closes at the end of the first start in a network that leaves its questions about download sizes unanswered, such as behind some company firewalls.
 - **External Server:** Ollama now works. Qube didn't name a model, so Ollama refused every message.
 - **External Server:** Your choice of **External Provider** is now used and remembered. Messages always went to LM Studio after a restart. If you use Ollama, please choose it once more.
 - **External Server:** **Stop** now ends a reply at once and keeps the text so far. It could show an error and lose the text, or go on for up to three minutes.
