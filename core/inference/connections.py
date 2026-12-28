@@ -163,7 +163,7 @@ _NOT_FOR_KEYS = {"host", "content-length", "content-type", "transfer-encoding", 
 _VARIABLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 # What the settings hold for a connection of the user's own, with the value that needn't be written.
-_DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""} | {
+FIELD_DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""} | {
     f.name: f.default for f in fields(InferenceConnection) if f.name not in ("id", "label", "server_type", "base_url")
 }
 
@@ -195,10 +195,10 @@ def checked_auth(value: Any) -> AuthSpec:
     return AuthSpec(value.type, header, env_var)
 
 
-def _checked(name: str, value: Any) -> Any:
-    """The value as it is kept. Raises ``ValueError`` for one that can't be used."""
+def checked_field(name: str, value: Any) -> Any:
+    """One field of a connection as it is kept. Raises ``ValueError``, whose text never repeats the value."""
     if value is None:
-        return _DEFAULTS[name]
+        return FIELD_DEFAULTS[name]
     if name == "auth":
         return checked_auth(value)
     if name == "context_tokens" or name.endswith("_timeout_s"):
@@ -215,17 +215,17 @@ def _checked(name: str, value: Any) -> Any:
         return checked_choice(value)
     if name == "sampling_mode" and value not in SAMPLING_MODES:
         raise ValueError(f"sampling_mode: one of {', '.join(SAMPLING_MODES)}")
-    return value or _DEFAULTS[name]
+    return value or FIELD_DEFAULTS[name]
 
 
 def _read(connection_id: str, saved: Any) -> InferenceConnection | None:
     """The user's own connection, or None when it can't be used. A field that can't be read counts as not there."""
     if connection_id.startswith(_BUILTIN) or not isinstance(saved, dict):
         return None
-    found = dict(_DEFAULTS)
-    for name in _DEFAULTS:
+    found = dict(FIELD_DEFAULTS)
+    for name in FIELD_DEFAULTS:
         try:
-            found[name] = _checked(name, saved.get(name))
+            found[name] = checked_field(name, saved.get(name))
         except ValueError:
             pass
     if not found["base_url"]:
@@ -290,7 +290,7 @@ class ConnectionStore:
             if before is None:
                 raise KeyError(connection_id)
             entry = app_settings.get_inference_connections()[connection_id]
-            if "base_url" in values and _checked("base_url", values["base_url"] or "") != before.base_url:
+            if "base_url" in values and checked_field("base_url", values["base_url"] or "") != before.base_url:
                 entry.pop("learned", None)
             return self._save(connection_id, entry, values)
 
@@ -398,11 +398,11 @@ class ConnectionStore:
         return replace(connection, server_type=server_type)
 
     def _save(self, connection_id: str, entry: dict[str, Any], values: dict[str, Any]) -> InferenceConnection:
-        unknown = set(values) - set(_DEFAULTS)
+        unknown = set(values) - set(FIELD_DEFAULTS)
         if unknown:
             raise TypeError(f"no such field: {', '.join(sorted(unknown))}")
-        entry = entry | {name: _checked(name, value) for name, value in values.items()}
-        entry = {k: v for k, v in entry.items() if k == "base_url" or k not in _DEFAULTS or v != _DEFAULTS[k]}
+        entry = entry | {name: checked_field(name, value) for name, value in values.items()}
+        entry = {k: v for k, v in entry.items() if k == "base_url" or k not in FIELD_DEFAULTS or v != FIELD_DEFAULTS[k]}
         if isinstance(entry.get("auth"), AuthSpec):
             entry["auth"] = {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(entry["auth"]).items() if v}
         with _writing:

@@ -26,6 +26,7 @@ _BY_TYPE = {
     "vllm": ServerCapabilities(model_required=True, sampling=frozenset({"temperature", "top_p", "top_k", "min_p", "presence_penalty"})),
     "openai": ServerCapabilities(model_required=True),
 }
+SERVER_TYPES = tuple(_BY_TYPE)
 
 
 def defaults_for(server_type: str) -> ServerCapabilities:

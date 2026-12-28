@@ -94,6 +94,15 @@ def pytest_unconfigure(config):
 
 
 @pytest.fixture(autouse=True)
+def _no_policy(monkeypatch):
+    """No test follows the policy of the computer that it runs on (external inference plan, C21a)."""
+    from core import policy
+
+    monkeypatch.delenv("QUBE_POLICY_FILE", raising=False)
+    monkeypatch.setattr(policy, "_kept", policy.State())
+
+
+@pytest.fixture(autouse=True)
 def _restore_bootstrap_trace_switch():
     """Plan S40 (V37): undo a test's ``configure_bootstrap_trace`` for the next test.
 
