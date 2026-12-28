@@ -2798,6 +2798,14 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Depends on / unblocks:** C21b / the gate.
 - **Tests:** `tests/test_policy_first_start.py`: new, used before with either engine, default gone from the policy.
 - **Acceptance:** a first start with a policy downloads only the search models, from the policy's folder, and the first message goes to the default server. Somebody on the built-in engine stays there.
+- **As built (2026-12-28, `5f15a671`):** `policy.default()` is the connection for whoever has not chosen one; `ConnectionStore.fallback()` gives it, else LM Studio.
+  - **The default isn't saved as a choice**, so it follows the policy. A chosen server stays, and so does LM Studio. When the organisation takes back a managed one that was chosen, the default takes its place.
+  - **A new installation** is one without a saved engine whose first start was never finished. So "Reset this page" doesn't move anybody: it goes back to the built-in engine, as for all users.
+  - **The first window** names the organisation and suggests its server (**Use {label}**, the main button). Whoever downloads a chat model there instead uses the built-in engine.
+  - **Afterwards** Settings opens only when the server needs a key or a model from the user.
+  - **The folder with models** can come from the policy; the variable comes first. Errors say which of the two it was.
+  - **Checked:** 31 new tests, one of them a copy of the search models from the policy's folder without internet; 30 of 30 deliberate breakages noticed; 0 of 128 prompts changed; pictures looked at. The CI imitation passes but for `test_the_record_shows_the_first_try` (C17a), which compares two times without any slack and missed by 2 ms on the busy computer; 7 of 7 alone. Full suite: 27,232 tests, only the 2 known failures.
+  - **Not checked:** a first start by hand, a real share, a packaged build.
 
 **C22 — Enforcement (Team)** (was C18).
 
@@ -3404,7 +3412,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C21a is built (`a3c5d049`): a policy is found and checked. Nothing uses it yet.
 - C21b is built (`e638d184`): the policy's connections can be used.
 - C21c is built (`a3cd89a7`): the user sees what their organisation set up.
-- **Next:** C21d.
+- C21d is built (`5f15a671`): a new installation starts with the organisation's server.
+- **Next:** C22a.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3505,6 +3514,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C21a | Built; a Mac and a packaged build are open | `a3c5d049` | A policy is found and checked (CD70, CD71) |
 | 2026-12-28 | C21b | Built | `e638d184` | The policy's connections, read-only (CD72, CD74) |
 | 2026-12-28 | C21c | Built | `a3cd89a7` | What the user sees of a policy: read-only fields, a notice, a line in the chat, the report (CD13, CD71, CD74) |
+| 2026-12-28 | C21d | Built | `5f15a671` | The first start with an organisation's server and folder with models (CD63, CD73) |
 
 ---
 
