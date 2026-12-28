@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
+from core import policy
 from core.capabilities import invalidate_capabilities_cache
 from core.licensing.license_schema import (
     LICENSE_SCHEMA_VERSION,
@@ -118,8 +119,27 @@ def _validate_active_document(raw_document: dict[str, Any]) -> LicenseDocument:
     return document
 
 
+def _organisations_license() -> tuple[LicenseDocument | None, str]:
+    """The license that an organisation's policy brings, or why the one it brings doesn't count (external inference plan, C22a;
+    CD77). It is checked as an imported one is, and never written to this device."""
+    from core.licensing.serial_key import decode_license_serial
+
+    now = policy.current()
+    if not now.license:
+        return None, ""
+    if not now.trusted:
+        return None, "Only a policy that an administrator has set up can bring one"
+    try:
+        return _validate_active_document(decode_license_serial(now.license)), ""
+    except (LicenseError, PackSignatureError, ValueError, TypeError) as exc:
+        return None, str(exc)
+
+
 def get_active_license(*, verify: bool = True) -> LicenseDocument | None:
-    """Return the cached license when present, valid, and not expired."""
+    """The organisation's license, else the cached one when present, valid, and not expired."""
+    given, _problem = _organisations_license()
+    if given is not None:
+        return given
     path = license_cache_path()
     try:
         record = _load_cache_record(path)
@@ -213,7 +233,27 @@ def remove_license() -> bool:
 
 
 def license_summary() -> dict[str, Any]:
-    """Lightweight license status for Settings UI (Phase 1.8)."""
+    """Lightweight license status for Settings UI (Phase 1.8). ``given_by``: the organisation whose license counts, so that the
+    user can't change it here. ``given_problem``: why the one it brings doesn't count."""
+    given, problem = _organisations_license()
+    if given is not None:
+        return {**_summary_of(given), "active": True, "cached": True, "given_by": policy.organisation(first=True)}
+    return {**_cached_summary(), **({"given_problem": problem} if problem else {})}
+
+
+def _summary_of(document: LicenseDocument) -> dict[str, Any]:
+    return {
+        "tier": document.tier.value,
+        "org_id": document.org_id,
+        "seats": document.seats,
+        "entitlements": list(document.entitlements),
+        "issued": document.issued.isoformat(),
+        "expires": document.expires.isoformat() if document.expires else None,
+        "license_schema": LICENSE_SCHEMA_VERSION,
+    }
+
+
+def _cached_summary() -> dict[str, Any]:
     record = load_license_cache_metadata()
     if record is None:
         return {"active": False, "cached": False}
@@ -229,17 +269,11 @@ def license_summary() -> dict[str, Any]:
             "source_file": record.source_file,
         }
     return {
+        **_summary_of(document),
         "active": not expired,
         "cached": True,
-        "tier": document.tier.value,
-        "org_id": document.org_id,
-        "seats": document.seats,
-        "entitlements": list(document.entitlements),
-        "issued": document.issued.isoformat(),
-        "expires": document.expires.isoformat() if document.expires else None,
         "source_file": record.source_file,
         "imported_at": record.imported_at or None,
-        "license_schema": LICENSE_SCHEMA_VERSION,
     }
 
 

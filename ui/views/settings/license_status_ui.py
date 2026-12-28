@@ -121,6 +121,7 @@ def build_license_status_banner(host, *, is_dark: bool) -> QWidget:
     host.license_status_banner_body = QLabel(banner)
     host.license_status_banner_body.setObjectName("LicenseStatusBannerBody")
     host.license_status_banner_body.setWordWrap(True)
+    host.license_status_banner_body.setTextFormat(Qt.TextFormat.PlainText)  # it can name an organisation
 
     text_col.addLayout(title_row)
     text_col.addWidget(host.license_status_banner_body)

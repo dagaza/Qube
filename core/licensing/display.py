@@ -74,6 +74,11 @@ def license_banner_body(summary: Mapping[str, Any]) -> str:
             "file to restore Pro and Team capabilities."
         )
     tier = edition_tier_label(str(summary.get("tier") or ""))
+    if summary.get("given_by"):
+        return (
+            f"{summary['given_by']} has set up this {tier} license on this computer, so it can't be changed or removed here. "
+            "A license of your own stays saved, and counts again without it."
+        )
     if is_paid_edition_tier(str(summary.get("tier"))):
         return (
             f"Your {tier} license is verified on this device. Pro capabilities — "
@@ -95,6 +100,14 @@ def license_edition_chip_text(summary: Mapping[str, Any]) -> str | None:
 
 def format_license_details_text(summary: Mapping[str, Any]) -> str:
     """Secondary license metadata beneath the status banner."""
+    problem = summary.get("given_problem")
+    if problem:
+        own = _own_details_text(summary)
+        return f"Your organisation's license doesn't count: {problem}. Tell whoever looks after your computer.\n\n{own}"
+    return _own_details_text(summary)
+
+
+def _own_details_text(summary: Mapping[str, Any]) -> str:
     state = license_presentation_state(summary)
     if state == "home":
         return (
