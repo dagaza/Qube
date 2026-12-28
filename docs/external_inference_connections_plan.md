@@ -2348,7 +2348,8 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
   - The bundle's self-check makes a context, so a build without `truststore`'s modules fails its smoke test.
 - **Checked:** 63 new tests, with handshakes against a made-up authority; they replace two older ones that only looked at which list `httpx` loads; 48 breakages, all caught, one only after a test was changed. From this laptop: a public site is trusted, and four public test sites with bad certificates get the right reason. Suite: 26,702 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
 - **Not checked:** Windows and macOS themselves (CI runs the handshakes on Windows; the numbers of the reasons are from Microsoft's and Apple's lists), a frozen build, and a CA installed in the system. On Windows and macOS only a certificate that is marked as an authority's counts from a file (`truststore`'s source), so a server that signed its own without that mark stays untrusted there. An intermediate certificate alone isn't enough on any system.
-- **Open:** the owner's reverse proxy with a private CA, once with the CA installed and once with the file; on screen at the end of Phase 2.
+- **Live (2026-12-28):** the owner's nginx with a private CA in front of vLLM. Without the file the certificate is refused after one request, with the right reason; with the file the connection test works.
+- **Open:** the same CA installed in the system in place of the file (the owner); on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C15c — a client certificate.** Size S.
 - **Change and why:** CV78. Some company gateways let only known computers in.
@@ -2367,8 +2368,9 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
   - A renewed certificate counts at once, as in C15b.
   - Where Windows drops the server's reason, a connection that closes without an answer names the client certificate as a possible cause; it is tried three times then.
 - **Checked:** 50 new tests; 52 breakages, 51 caught; the last one had no effect, and its code is gone. Suite: 26,752 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
-- **Not checked:** a real gateway, Windows and macOS. Two tests about the server's reason don't run on Windows.
-- **Open:** the owner's reverse proxy, with and without a client certificate; on screen at the end of Phase 2.
+- **Live (2026-12-28):** nginx in front of vLLM, `ssl_verify_client on`. Without a client certificate it answers with its page (CV93), and Qube says after one request that the server wants one. With it the connection test works, and three streamed chats. A client certificate that the server doesn't ask for does no harm.
+- **Not checked:** a gateway that breaks off the handshake, other than in the tests; Windows and macOS. Two tests about the server's reason don't run on Windows.
+- **Open:** on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C15d — system certificates for all of Qube.** Size S.
 - **Change and why:** CV79, CD30. Off by default, needs a restart.
@@ -2407,6 +2409,15 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** an address with a password is refused, as for a server (it would end up in the settings and in backups). A proxy that wants a sign-in is then only possible through the environment; the help says so.
 - **Tests:** the plan's proxy fixture for each mode; this computer's servers with each mode.
 - **Acceptance:** the plan's third point.
+- **As built (2026-12-28, `efafa86`):** `InferenceConnection.proxy`: `""` for the system's, `none`, or an address. `network.checked_choice` and `checked_address`; `proxy_for(url, chosen)`.
+  - A proxy that the user chose comes before the system's, and the system's exceptions don't apply to it. A server on this computer is asked directly with every choice.
+  - Refused: an address with a name or a password, SOCKS, a PAC file's address.
+  - The messages tell the system's proxy from the user's own. For the system's, they now offer "No proxy" in Qube as the first way out; before, only the system's exceptions.
+  - In the dialog: "Proxy" under More options, with a field for the address when it is needed. The report says that there is a choice, not the address.
+- **Checked:** 38 new tests; 29 breakages, all caught, one only after a test was extended. Suite: 26,790 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Live (2026-12-28):** a small proxy on the laptop on the way to the owner's nginx: used when it is chosen or the system's, and not with "No proxy".
+- **Not checked:** a company's real proxy, and Windows and macOS.
+- **Open:** on screen at the end of Phase 2.
 
 **C16 — More authentication** (was C13, plus CD24).
 
@@ -3117,13 +3128,14 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b and C15c.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c and C15g.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
 - C15c is built (`7f8e3e4`): a client certificate.
-- **Open live:** C15b and C15c with the owner's reverse proxy (HTTPS, a private CA).
-- **Next:** C15g.
+- C15b, C15c and C15g are checked live with the owner's nginx (HTTPS on 8443, with a client certificate on 8444, a private CA for 30 days). Open: the CA installed in the system.
+- C15g is built (`efafa86`): the proxy for each connection.
+- **Next:** C16a.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3205,8 +3217,9 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C17a | Built and measured; CD59 settled | `4bc13c1` | A chat turn can go without thinking; no one asks for it until C17b. Qwen3.5 4B: the first word after 0.09 s instead of 39 s; 35 instead of 39 of 40 harder questions right |
 | 2026-12-28 | C17b | Built; the check on screen is open | `80dcade` | The Think button for external servers, off until switched on. Deep Research's report follows it. Help 1.0.57 |
 | 2026-12-28 | C17c | Built; the check on screen is open | `9472bfb` | Test connection finds models that think only when asked, and Think on asks them. CV87, CV88 |
-| 2026-12-28 | C15b | Built; the check with a private CA and on screen is open | `727a2d9` | `truststore`, and one file for each connection. CV89–CV92 |
-| 2026-12-28 | C15c | Built; the checks with a real gateway and on screen are open | `7f8e3e4` | A client certificate, with its key in the same file or beside it. CV93 |
+| 2026-12-28 | C15b | Built, checked live; the check on screen is open | `727a2d9` | `truststore`, and one file for each connection. CV89–CV92 |
+| 2026-12-28 | C15c | Built, checked live; the check on screen is open | `7f8e3e4` | A client certificate, with its key in the same file or beside it. CV93 |
+| 2026-12-28 | C15g | Built; the check on screen is open | `efafa86` | The system's proxy, none, or another one, for each connection |
 
 ---
 
