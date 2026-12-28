@@ -2927,7 +2927,7 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Touches:** `core/policy/document.py`; `ConnectionStore.capabilities()`; the guide.
 - **Leaves alone:** users' own connections, where **Test connection** finds it out; background jobs, whose first try still leaves thinking on (CD18).
 - **Tests:** the first reply with Think off and on, with and without the key; what was learned counts more; another model, address or connection; no model.
-- **As built (2026-12-28, —):** `capabilities()` begins with `thinks` where the policy says so, for this model at this address, and what was learned goes on top. It isn't saved, so it ends with the policy. All else follows from C17a: the switch goes with the first request, the button shows from the start, and with Think on the first reply has room for thinking.
+- **As built (2026-12-28, `4901d9cf`):** `capabilities()` begins with `thinks` where the policy says so, for this model at this address, and what was learned goes on top. It isn't saved, so it ends with the policy. All else follows from C17a: the switch goes with the first request, the button shows from the start, and with Think on the first reply has room for thinking.
   - Without `model` the key is named as unused: Qube couldn't tell which model is meant.
   - If the model doesn't think, or the server refuses the switch, the reply comes all the same.
   - **Measured** as in CV108: the first message took 0.4 s.
@@ -3492,7 +3492,7 @@ Stop, report, and wait for the owner when any of these happens:
 - C23a is built (`9d87f51f`): with a policy that asks for it, each request to a server has a line in a file.
 - C23b is built (`ed113b38`): the guide for administrators and the help page for users.
 - The Phase 3 gate (§7.8) is passed but for the registry, which needs a PR, and the log's older lines (CV107), which have a branch of their own. What waits for other people's computers stays open.
-- C21e is built (—): a policy can say that the model thinks.
+- C21e is built (`4901d9cf`): a policy can say that the model thinks.
 - **Next:** the PR for Phase 3, when the owner asks for it; then the owner's checks on screen.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
@@ -3601,7 +3601,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C23a | Built | `9d87f51f` | The egress record (CD25, CD79) |
 | 2026-12-28 | C23b | Built | `ed113b38` | The guide, the help page, the privacy policy (CD29, CD80) |
 | 2026-12-28 | Gate | Phase 3's closing check | — | Passed but for the registry (needs a PR) and the log's older lines (CV107) |
-| 2026-12-28 | C21e | Built | — | The policy says that the model thinks (CV108, CD81) |
+| 2026-12-28 | C21e | Built | `4901d9cf` | The policy says that the model thinks (CV108, CD81) |
 
 ---
 
