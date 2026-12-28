@@ -2403,6 +2403,18 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a slow or missing share must not freeze the start screen. A half-copied file never counts as whole: it's written beside its place and renamed, as downloads are.
 - **Tests:** all files there, one missing, a share that goes away, not enough room, Stop; no request leaves the computer when all are there.
 - **Acceptance:** the plan's fourth point.
+- **As built (2026-12-28, `8013841`):** `core/bootstrap_model_folder.py`. `QUBE_MODEL_SOURCE_DIR` names a folder laid out like `~/.qube/models`, so an administrator copies a finished installation's.
+  - Both functions that download in `core/bootstrap_download.py` ask the folder first. So the first start and the same downloads from Settings use it, with the voice, both rerankers and the other search presets. The Model Manager and the wake words don't.
+  - A copy is written beside its place and renamed when it is whole. When the file is missing or empty, can't be read, breaks off or is still growing, it is downloaded. When there's no room, there is no second try.
+  - Language models that the user keeps elsewhere are taken from `llm` in the folder.
+  - The start screen measures the chat model, the small model and the voice in the folder instead of asking online. Search and Whisper have fixed estimates, as before.
+  - The progress line names the folder as the source. When the download fails, too, the message names the files that the folder lacks.
+  - The copy runs on the thread that downloads, so a slow share delays the progress bar but doesn't freeze the window. As before, the start screen has no Stop for a download.
+  - **CV80 stays open for the guide (C23):** the Model Manager's check whether Hugging Face can be reached doesn't know `HF_ENDPOINT`. Nothing of the first start uses it.
+- **Checked:** 18 new tests, one with a whole first start of 18 made-up files where every request to the internet is an error; 29 breakages, all caught, eight only after tests were added. Suite: 26,935 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Tried with real files:** the search models and the voice (575 MB) were copied into an empty installation without a request. The small model and Whisper were missing in that folder, and the messages named them.
+- **Not checked:** the other models, and a real network share.
+- **Open:** on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C15f — lean installs.** Size M; measure first, then fix.
 - **Change and why:** CD28, CV81. Two setups are walked through: the external engine without the sidecar, and a first run without a main model.
@@ -3159,7 +3171,7 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b and C15d.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d and C15e.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
@@ -3169,7 +3181,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C16a is built (`1f7cb2b`): Azure's addresses, against a made-up server.
 - C16b is built (`c440b54`): a token from a command, CD68.
 - C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
-- **Next:** C15e.
+- C15e is built (`8013841`): the first models from a folder.
+- **Next:** C15f.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3257,6 +3270,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C16a | Built; a check with a real resource and on screen is open | `1f7cb2b` | Azure OpenAI: the address, the header, the deployment's name |
 | 2026-12-28 | C16b | Built; a check with `gcloud` or `az`, on Windows and on screen is open | `c440b54` | A token from a command, CD68 |
 | 2026-12-28 | C15d | Built; a certificate that is installed in Windows or macOS, and the screen are open | `ad7acc4` | System certificates for all of Qube, CV94 |
+| 2026-12-28 | C15e | Built; a first start with the real models and the screen are open | `8013841` | First-run models from a folder |
 
 ---
 
