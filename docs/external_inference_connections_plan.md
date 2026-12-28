@@ -2778,10 +2778,19 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** the organisation's name and labels are shown as plain text, on one line, cut at 80 characters.
 - **Tests:** window tests in light and dark, in CI's order; `tests/test_inference_report.py`; pictures for the owner.
 - **Acceptance:** no field of a managed connection can be edited but the two; each state of the policy shows its text; without a policy the pages look as before.
+- **As built (2026-12-28, `a3cd89a7`):** the connection window, the Model row, the toolbar's menu, the certificates switch, a notice on top of AI & Models (`ui/views/settings/policy_notice.py`), the report, and a line in the chat.
+  - **The window** says who set the connection up and what the user may still do. Saving writes only the model, and the key where keys go. The key's field is there only when the policy says nothing about where the key comes from.
+  - **A model that the policy names** is the only entry in the toolbar's menu, and the button in Settings is off. Messages that say "choose another model" say who chose it instead.
+  - **The line in the chat** comes once for each server and address, also over restarts: the settings keep `told` beside the mark of the address. It names the token command, too, when Qube runs one without asking.
+  - **`locality_label`** stands in place of "on the internet", but only from a trusted policy.
+  - **Moved here from C21d:** `get_use_system_certificates` asks the policy first. Else the switch would have shown what didn't count yet.
+  - **The notice** names up to three problems; the report has up to ten.
+  - **Checked:** 32 new tests, in light and dark; 49 deliberate breakages, all noticed after one test was made stricter; the CI imitation passes; 0 of 128 prompts changed; pictures looked at. Full suite: 27,201 tests, only the 2 known failures.
+  - **Not checked:** the screens by hand; the owner's list for the end of the phase.
 
 **Brief (2026-12-28): C21d — before the first start.** Size S.
 - **Change and why:** a new computer is ready for the company's server without a question that only IT can answer. CD73; CV94, CV101; the key that CD63 promised.
-- **Touches:** `core/app_settings.py:355` (certificates), `:1173–1223` (engine at the first start); `core/bootstrap_model_folder.py:27`; `connections.py` (`active`, `choose_if_none`); `ui/bootstrap_consent_dialog.py:1336` (**I use my own server** as the suggested choice, named after the organisation's server).
+- **Touches:** `core/app_settings.py:1173–1223` (engine at the first start); `core/bootstrap_model_folder.py:27`; `connections.py` (`active`, `choose_if_none`); `ui/bootstrap_consent_dialog.py:1336` (**I use my own server** as the suggested choice, named after the organisation's server).
 - **Rules:**
   - A new installation with `default_connection` starts on the external engine with that server.
   - An installation that has been started before keeps its engine. If it uses External and no server was ever chosen, it gets the default.
@@ -3394,7 +3403,8 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 3's kick-off review is written (§6), on `feat/inference-connections-phase3`. No product code. The owner agreed to CD70–CD80 on 2026-12-28.
 - C21a is built (`a3c5d049`): a policy is found and checked. Nothing uses it yet.
 - C21b is built (`e638d184`): the policy's connections can be used.
-- **Next:** C21c.
+- C21c is built (`a3cd89a7`): the user sees what their organisation set up.
+- **Next:** C21d.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3494,6 +3504,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Phase 3 kick-off review | Approved by the owner; CD70–CD80 agreed | `5e33692` | Code reference `100ee07`. CV99–CV106 and Q17 added, Q10 closed; §5.16 rewritten; briefs for nine stages; no code |
 | 2026-12-28 | C21a | Built; a Mac and a packaged build are open | `a3c5d049` | A policy is found and checked (CD70, CD71) |
 | 2026-12-28 | C21b | Built | `e638d184` | The policy's connections, read-only (CD72, CD74) |
+| 2026-12-28 | C21c | Built | `a3cd89a7` | What the user sees of a policy: read-only fields, a notice, a line in the chat, the report (CD13, CD71, CD74) |
 
 ---
 
