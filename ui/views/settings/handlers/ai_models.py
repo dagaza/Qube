@@ -158,6 +158,7 @@ ENGINE_TIP = ("Internal runs downloaded .gguf models on this device. "
               "External sends your messages to a server that runs models, such as LM Studio or Ollama.")
 ENGINE_MODES = [("Internal Engine (native)", "internal"), ("External Server", "external")]  # the menu's entries
 MANAGE_CONNECTIONS = "__manage_connections__"
+NO_CONNECTION = "None is allowed"  # by the organisation
 _MAX_PROVIDER_WIDTH = 420  # as the Model row's
 
 
@@ -183,7 +184,7 @@ class AiModelsHandlersMixin:
         if hasattr(self, "provider_selector"):
             active = ConnectionStore().active().id
             labels = {connection_id: text for text, connection_id in provider_choices() if connection_id != MANAGE_CONNECTIONS}
-            self.provider_selector.setText(labels[active])
+            self.provider_selector.setText(labels.get(active, NO_CONNECTION))
             self.provider_selector.setProperty(SETTINGS_SELECTOR_MAX_WIDTH_PROP, _MAX_PROVIDER_WIDTH)
             register_settings_selector_width(self.provider_selector, *labels.values())
             self.external_model_row.sync()

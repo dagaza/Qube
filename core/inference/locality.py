@@ -7,6 +7,9 @@ from dataclasses import dataclass
 from enum import Enum
 from urllib.parse import urlsplit
 
+from core import policy
+from core.policy import restrictions
+
 
 class Locality(Enum):
     THIS_COMPUTER = "this_computer"
@@ -85,9 +88,14 @@ def check_url(url: str) -> Problem | None:
         return None
     if place is Locality.UNKNOWN:
         return Problem("not_found", f"Can't find “{host}”. Check the address, and that this computer is online.", refused=True)
+    who = policy.organisation(first=True)
+    if restrictions.requires_tls():
+        return Problem("not_encrypted", f"This address isn't encrypted (http://). {who} allows only addresses that start with https://.", refused=True)
     if place is Locality.PRIVATE:
         return Problem("not_encrypted", "This address isn't encrypted (http://). Others on the same network could read your chats "
                                         "and your key.", refused=False)
+    if restrictions.allows_http(host):
+        return Problem("not_encrypted", f"This address isn't encrypted (http://). {who} allows that for this server.", refused=False)
     return Problem("not_encrypted", "This address isn't encrypted (http://), and the server is on the internet. Use an address that "
                                     "starts with https://.", refused=True)
 

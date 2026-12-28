@@ -25,10 +25,12 @@ from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
 from core.inference.network import checked_choice
 from core.network import is_port_open
 from core.policy import restrictions
+from core.policy.addresses import has_dots
 
 LMSTUDIO_ID = "builtin:lmstudio"
 OLLAMA_ID = "builtin:ollama"
 _BUILTIN = "builtin:"
+TRIAL = "test:"  # begins the id that a test has when its key isn't saved yet
 SAMPLING_MODES = ("auto", "model_defaults", "qube_settings")  # CD20
 
 _LONGEST_COMMAND = 1_000
@@ -175,6 +177,8 @@ def clean_address(text: str) -> str:
         raise AddressRefused("Leave the name and the password out of the address. A key goes into the sign-in fields.")
     if parts.scheme not in ("http", "https") or not host or port == 0 or "\\" in text or any(c.isspace() or not c.isprintable() for c in text):
         raise AddressRefused(NOT_AN_ADDRESS)
+    if has_dots(parts.path):  # it isn't the path that is asked for (CV104)
+        raise AddressRefused("No part of the address's path can be “.” or “..”.")
     azure = is_azure(text)
     if "?" in text or "#" in text:
         if azure:  # "?api-version=…"
@@ -184,6 +188,8 @@ def clean_address(text: str) -> str:
     path = _azure_path(path) if azure else path.removesuffix("/chat/completions") or "/v1"
     return f"{parts.scheme}://{f'[{host}]' if ':' in host else host}{f':{port}' if port else ''}{path}"
 
+
+ADDRESS_NOT_ALLOWED = "{who} doesn't allow this address."
 
 _HEADER = re.compile(r"[A-Za-z0-9!#$%&'*+.^_`|~-]+")
 _NOT_FOR_KEYS = {"host", "content-length", "content-type", "transfer-encoding", "connection", "keep-alive", "te", "trailer", "upgrade", "expect",
@@ -247,7 +253,7 @@ def checked_field(name: str, value: Any) -> Any:
 
 
 def _is_own(connection_id: str) -> bool:
-    return not connection_id.startswith((_BUILTIN, policy.MANAGED))
+    return not connection_id.startswith((_BUILTIN, policy.MANAGED, TRIAL))
 
 
 def _read(connection_id: str, saved: Any) -> InferenceConnection | None:
@@ -273,12 +279,17 @@ class ConnectionStore:
     """The connections in the settings. It keeps no copy, so an edit of the settings file is seen at the next call."""
 
     def all(self) -> list[InferenceConnection]:
-        """The organisation's, the built-in ones, then the user's own by their labels, if they may be used."""
+        """The organisation's, the built-in ones, then the user's own by their labels: those that may be used."""
         own = [c for i in app_settings.get_inference_connections() if _is_own(i) and (c := self.find(i))]
-        return [self.get(i) for i in (*(m.connection.id for m in policy.current().connections), *BUILTINS)] + sorted(own, key=lambda c: (c.label.lower(), c.id))
+        fixed = [c for i in (*(m.connection.id for m in policy.current().connections), *BUILTINS) if (c := self.find(i))]
+        return fixed + sorted(own, key=lambda c: (c.label.lower(), c.id))
 
     def find(self, connection_id: str) -> InferenceConnection | None:
-        """None as well for one of the user's own that the organisation doesn't allow. It stays in the settings (C22b)."""
+        """None as well for one that the organisation doesn't allow. One of the user's own stays in the settings (C22b, C22c)."""
+        found = self._saved(connection_id)
+        return found if found and restrictions.allows_address(found.base_url) else None
+
+    def _saved(self, connection_id: str) -> InferenceConnection | None:
         given = policy.managed(connection_id)
         fixed = given.connection if given else BUILTINS.get(connection_id)
         if fixed is None:
@@ -287,8 +298,8 @@ class ConnectionStore:
         return replace(fixed, model=model.strip()) if isinstance(model, str) and not fixed.model else fixed
 
     def get(self, connection_id: str) -> InferenceConnection:
-        """The connection, or LM Studio's when there is no such one."""
-        return self.find(connection_id) or self.find(LMSTUDIO_ID)
+        """The connection, or LM Studio's when there is no such one. When that isn't allowed either, the client says so."""
+        return self.find(connection_id) or self._saved(LMSTUDIO_ID)
 
     def active(self) -> InferenceConnection:
         """The one in use. Without a saved choice it is ``fallback``; the same when the organisation took back the chosen one, or
@@ -313,8 +324,10 @@ class ConnectionStore:
         """For a user's first switch to the external engine: the server that answers, LM Studio before Ollama (CD36).
         Nothing to choose with an organisation's server: ``fallback`` has it."""
         if not policy.default() and not app_settings.get_inference_active_connection_id():
-            answering = (c.id for c in BUILTINS.values() if c.port and is_port_open(c.port))
-            self.set_active(next(answering, LMSTUDIO_ID))
+            allowed = [c for c in BUILTINS.values() if self.find(c.id)]
+            answering = (c.id for c in allowed if c.port and is_port_open(c.port))
+            if chosen := next(answering, allowed[0].id if allowed else ""):
+                self.set_active(chosen)
         return self.active()
 
     def add(self, base_url: str, **values: Any) -> InferenceConnection:
@@ -362,7 +375,7 @@ class ConnectionStore:
     def set_model(self, connection_id: str, model: str) -> InferenceConnection:
         """Save the model for a connection. An empty name goes back to the server's loaded model. A model that the organisation
         chose stays."""
-        if self.find(connection_id) is None:
+        if self._saved(connection_id) is None:
             raise KeyError(connection_id)
         given = policy.managed(connection_id)
         if not (given and given.connection.model):
@@ -457,6 +470,8 @@ class ConnectionStore:
         if unknown:
             raise TypeError(f"no such field: {', '.join(sorted(unknown))}")
         entry = entry | {name: checked_field(name, value) for name, value in values.items()}
+        if not restrictions.allows_address(entry["base_url"]):
+            raise AddressRefused(ADDRESS_NOT_ALLOWED.format(who=policy.organisation(first=True)))
         entry = {k: v for k, v in entry.items() if k == "base_url" or k not in FIELD_DEFAULTS or v != FIELD_DEFAULTS[k]}
         if isinstance(entry.get("auth"), AuthSpec):
             entry["auth"] = {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(entry["auth"]).items() if v}

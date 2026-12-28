@@ -23,6 +23,7 @@ from core.inference.request_builder import chat_request
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.thinking import SWITCHES, WHEN_ASKED, not_known_to
 from core.inference.waiting import unless
+from core.policy import restrictions
 
 STEPS = ("address", "place", "reach", "sign_in", "server", "model", "reply", "window", "thinking")
 MESSAGES = [{"role": "system", "content": "This is a connection test."}, {"role": "user", "content": "Reply with the word OK."}]
@@ -146,6 +147,9 @@ class _Run:
     def address(self) -> None:
         url = self._check.connection.base_url
         self.say("address", "running")
+        not_allowed = restrictions.why_not(own=self._check.connection.own, url=url)
+        if not_allowed:
+            self._fail("address", not_allowed, "not_allowed")
         place, problem = self._wait_for(lambda: (classify(host_of(url), fresh=True), check_url(url)))
         if problem and problem.kind == "not_found":
             self.say("address", "ok", "The address can be used.")

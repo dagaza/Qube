@@ -36,6 +36,8 @@ from core.inference.capabilities import defaults_for
 from core.inference.connection_check import ConnectionCheck, Step, last_check, run_connection_test
 from core.inference.connections import (
     BUILTINS,
+    ADDRESS_NOT_ALLOWED,
+    TRIAL,
     AddressRefused,
     AuthSpec,
     ConnectionStore,
@@ -189,7 +191,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._tested.connect(self._on_tested)
         self._done_waiting.connect(self._on_done_waiting)
         self._reload()
-        self._show(self._store.active())
+        self._show(self._store.find(self._store.active().id))  # None when the organisation allows none of them
 
     # -- set-up -------------------------------------------------------------
 
@@ -518,7 +520,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
     def _open_fields(self) -> set[str]:
         """The fields that the user may change. On an organisation's connection their own key, where the policy says nothing about
         where it comes from, and the model, where the policy names none (CD72)."""
-        if self._is_builtin():
+        if self._is_builtin() or (self._shown_id is None and not self._own_allowed):
             return set()
         given = policy.managed(self._shown_id or "")
         if given is None:
@@ -563,9 +565,10 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.connection_list.setEnabled(not self._busy)
         self.new_btn.setEnabled(not self._busy and self._own_allowed)
         self.delete_btn.setEnabled(not self._busy and not builtin and not managed and self._shown_id is not None)
-        self.save_btn.setEnabled(changed and not self._busy)
+        nothing = self._shown_id is None and not self._own_allowed  # none is allowed, and none can be added
+        self.save_btn.setEnabled(changed and not self._busy and not nothing)
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))
-        self.test_btn.setEnabled(not self._busy)
+        self.test_btn.setEnabled(not self._busy and not nothing)
         self.report_btn.setEnabled(not self._busy and self._stop is None)
         self.test_btn.setText("Cancel the test" if self._stop else "Test connection")
         saved = self._store.find(self._shown_id) if self._shown_id else None
@@ -643,6 +646,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
                 address = clean_address(text["address"])
             except AddressRefused as e:
                 raise _NotUsable("address", str(e)) from None
+            if not for_a_report and not restrictions.allows_address(address):
+                raise _NotUsable("address", ADDRESS_NOT_ALLOWED.format(who=policy.organisation(first=True)))
             by_command = kind == "token_command"
             try:
                 auth = checked_auth(AuthSpec(kind, text["header"], command=token_command.split(text["command"]) if by_command else ()))
@@ -702,7 +707,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._end_test()
         connection, key = typed
         if key or not connection.id:  # an id of its own, so that a typed key reaches this test and nothing else
-            connection = replace(connection, id=f"test:{uuid.uuid4()}")
+            connection = replace(connection, id=f"{TRIAL}{uuid.uuid4()}")
         number, stop = self._test, threading.Event()
         self._stop = stop
         self._set_status("")

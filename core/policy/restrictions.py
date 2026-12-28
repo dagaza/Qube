@@ -9,7 +9,9 @@ from __future__ import annotations
 from typing import Any
 
 from core import policy
+from core.policy.addresses import fits, plain_host
 
+NONE_ALLOWED = "None of the connections here is allowed. Ask whoever looks after your computer."
 _PROFILE, _ADDRESSES = "policy.org_profile_enforce", "policy.external_server_allowlist"
 
 
@@ -60,15 +62,54 @@ def own_connections() -> bool:
     return policy.current().allow_user_connections or not _has(_PROFILE)
 
 
-def why_not(*, own: bool) -> str:
-    """Why no request may go to a server, ``own`` or not; empty when it may. The client asks before each one, so what was
-    switched off gets nothing, whatever its caller believes."""
+def allows_address(url: str) -> bool:
+    """Whether a connection may have this address. The organisation's own connections need one that is allowed, too."""
+    rules = policy.current().allowed_base_urls
+    return rules is None or not _has(_ADDRESSES) or any(fits(rule, url) for rule in rules)
+
+
+def requires_tls() -> bool:
+    """Whether every server but those on this computer needs https://."""
+    return policy.current().require_tls and _has(_PROFILE)
+
+
+def allows_http(host: str) -> bool:
+    """Whether the organisation vouches for a server without encryption that Qube would take for one on the internet (CD75). It
+    permits something, so it needs no licence, but an administrator's word."""
+    now = policy.current()
+    return now.trusted and plain_host(host) in map(plain_host, now.allow_http_hosts)
+
+
+def why_not(*, own: bool, url: str) -> str:
+    """Why no request may go to a server, ``own`` or not, at this address; empty when it may. The client asks before each one, so
+    what isn't allowed gets nothing, whatever its caller believes."""
     who = policy.organisation(first=True)
     if engine() == "internal":
         return f"{who} allows only the built-in engine."
     if own and not own_connections():
-        return f"{who} has switched off connections of your own. Choose another one in Settings → AI & Models."
-    return ""
+        reason = f"{who} has switched off connections of your own."
+    elif not allows_address(url):
+        reason = f"{who} doesn't allow this server's address."
+    else:
+        return ""
+    return f"{reason} {'Choose another one in Settings → AI & Models.' if _any_connection() else NONE_ALLOWED}"
+
+
+def _any_connection() -> bool:
+    from core.inference.connections import ConnectionStore
+
+    return bool(ConnectionStore().all())
+
+
+def shut_out(now: policy.Policy) -> list[str]:
+    """The ids of a policy's connections that its own restrictions don't allow: a mistake, which the policy's check names."""
+    from core.inference.locality import host_of, says_this_computer
+
+    def allowed(url: str) -> bool:
+        listed = now.allowed_base_urls is None or any(fits(rule, url) for rule in now.allowed_base_urls)
+        return listed and not (now.require_tls and url.startswith("http://") and not says_this_computer(host_of(url)))
+
+    return [m.connection.id.removeprefix(policy.MANAGED) for m in now.connections if not allowed(m.connection.base_url)]
 
 
 def described() -> list[str]:
@@ -80,6 +121,11 @@ def described() -> list[str]:
         texts.append("Chats stay on this computer, with the built-in engine. Servers are switched off.")
     if not own_connections() and engine() != "internal":
         texts.append("Connections of your own are switched off. Those that you had stay saved.")
+    if engine() != "internal":
+        if policy.current().allowed_base_urls is not None and _has(_ADDRESSES):
+            texts.append("Only servers with certain addresses can be used." + ("" if _any_connection() else f" {NONE_ALLOWED}"))
+        if requires_tls():
+            texts.append("Servers that aren't on this computer need an address that starts with https://.")
     if lacks_license():
         texts.append("Your organisation's restrictions need a Qube Team license. They are not enforced on this device.")
     return texts

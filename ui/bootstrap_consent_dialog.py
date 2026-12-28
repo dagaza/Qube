@@ -379,7 +379,9 @@ class BootstrapConsentPanel(QWidget):
         own_server_layout = QHBoxLayout(own_server_bar)
         own_server_layout.setContentsMargins(10, 7, 10, 7)
         self._only = restrictions.engine()  # what the organisation allows
-        self._given = policy.default() if self._only != "internal" else None  # the organisation's server is the suggested choice then (CD73)
+        given = policy.default()
+        allowed = given and self._only != "internal" and ConnectionStore().find(given.connection.id)
+        self._given = given if allowed else None  # the organisation's server is the suggested choice then (CD73)
         own_server_caption = QLabel(f"{policy.organisation(first=True)} has set up a server for your chats." if self._given
                                     else "Do your models run on LM Studio, Ollama or a company server?")
         own_server_caption.setTextFormat(Qt.TextFormat.PlainText)

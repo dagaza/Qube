@@ -73,7 +73,7 @@ def test_only_restrictions_need_a_licence(saved: Any, team: Any, monkeypatch: py
 def test_without_a_policy_no_licence_is_read(saved: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(capabilities, "has_feature", lambda _feature: pytest.fail("read the licence"))
     assert app_settings.get_engine_mode() == "internal" and ConnectionStore().active().id == LMSTUDIO_ID
-    assert not restrictions.lacks_license() and restrictions.described() == [] and restrictions.why_not(own=True) == ""
+    assert not restrictions.lacks_license() and restrictions.described() == [] and restrictions.why_not(own=True, url="http://a.example.com/v1") == ""
 
 
 def test_each_has_its_own_feature(saved: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -157,7 +157,7 @@ def test_own_servers_are_put_aside_and_come_back(saved: Any, team: Any, monkeypa
 
 def test_the_ones_that_come_with_qube_stay(saved: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     use_policy(monkeypatch, allow_user_connections=False)
-    assert ConnectionStore().set_active(OLLAMA_ID).id == OLLAMA_ID and restrictions.why_not(own=False) == ""
+    assert ConnectionStore().set_active(OLLAMA_ID).id == OLLAMA_ID and restrictions.why_not(own=False, url="http://127.0.0.1:1234/v1") == ""
 
 
 # ---------------------------------------------------------------- nothing is sent, whoever asks
@@ -185,7 +185,7 @@ def test_no_request_leaves(saved: Any, team: Any, monkeypatch: pytest.MonkeyPatc
             with pytest.raises(RequestFailed) as failed:
                 ask()
             assert failed.value.failure.kind == "NotAllowed" and str(failed.value.failure.message) == f"Nothing was sent to My server. {why}"
-        assert server.requests == []
+        assert server.connections == 0, "not even a page was asked for"
         team(False)
         client.may_ask(held)
 

@@ -93,6 +93,8 @@ def log_state() -> None:
 
     if restrictions.lacks_license():
         logger.warning("[Policy] its restrictions need a Team license, so they aren't enforced")
+    elif restrictions.shut_out(now.policy):
+        logger.warning("[Policy] its restrictions don't allow %d of its own connections", len(restrictions.shut_out(now.policy)))
     if now.ignored:
         logger.warning("[Policy] keys that this version doesn't know: %s", ", ".join(now.ignored))
 
@@ -129,7 +131,13 @@ def _verdict(path: str) -> tuple[list[str], bool]:
     if checked.problems:
         return [f"Qube can't use this policy. Problems: {len(checked.problems)}", *(f"- {p}" for p in checked.problems), *lines], False
     names = [managed.connection.id.partition(":")[2] for managed in checked.policy.connections]
-    return ["Qube can use this policy.", f"Connections: {', '.join(names) or 'none'}", *_about_its_license(checked.policy), *lines], True
+    return ["Qube can use this policy.", f"Connections: {', '.join(names) or 'none'}", *_shut_out(checked.policy), *_about_its_license(checked.policy), *lines], True
+
+
+def _shut_out(found: Policy) -> list[str]:
+    from core.policy.restrictions import shut_out
+
+    return [f"Connection {one}: allowed_base_urls or require_tls doesn't allow its address, so nobody can use it." for one in shut_out(found)]
 
 
 def _about_its_license(found: Policy) -> list[str]:

@@ -15,6 +15,8 @@ from pathlib import PurePosixPath, PureWindowsPath
 from typing import TYPE_CHECKING, Any
 from xml.parsers.expat import ExpatError
 
+from core.policy.addresses import checked_rule
+
 if TYPE_CHECKING:
     from core.inference.connections import AuthSpec, InferenceConnection
 
@@ -132,7 +134,7 @@ class _Checker:
             allow_http_hosts=self._list(inference, "allow_http_hosts", _host) or (),
             engine=self._value(inference, "inference", "engine", _engine, "any"),
             allow_user_connections=self._value(inference, "inference", "allow_user_connections", _yes_or_no, True),
-            allowed_base_urls=self._list(inference, "allowed_base_urls", _text),
+            allowed_base_urls=self._list(inference, "allowed_base_urls", lambda value: checked_rule(_text(value))),
             require_tls=self._value(inference, "inference", "require_tls", _yes_or_no, False),
             egress_record=self._value(inference, "inference", "egress_record", _yes_or_no, False),
             use_system_certificates=self._value(network, "network", "use_system_certificates", _yes_or_no, None),
