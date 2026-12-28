@@ -6,6 +6,7 @@ import os
 import requests
 import time
 import logging
+from core.log_text import size
 logger = logging.getLogger("Qube.Audio")
 
 # Queued after the last sentence of an LLM turn so playback_finished tracks real end-of-audio.
@@ -415,7 +416,7 @@ class TTSWorker(QThread):
                 else:
                     text, session_id = item, "default"
 
-                logger.info(f"[TTS] Preparing to speak: '{text[:40]}...'")
+                logger.info("[TTS] Preparing to speak (%s)", size(text))
 
                 if (
                     not voice_preview

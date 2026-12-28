@@ -40,6 +40,7 @@ from core.memory_usage_recorder import (
 )
 from core.memory_usage_drain import apply_usage_deltas_to_payload
 from core.app_settings import get_enable_memory_v7_salvage
+from core.log_text import size
 from core.memory_negative_list import (
     DEFAULT_REJECT_DISTANCE,
     get_memory_negative_list,
@@ -749,8 +750,8 @@ Return JSON ONLY:
             if body:
                 facts = list(facts) + [explicit_fact(body, user_text)]
                 logger.info(
-                    "[Memory v6] explicit-remember bypass seeded: %r",
-                    body[:80],
+                    "[Memory v6] explicit-remember bypass seeded (%s)",
+                    size(body),
                 )
 
         if not facts:
@@ -927,8 +928,8 @@ Return JSON ONLY:
             neg_list = get_memory_negative_list()
             if neg_list.is_negative(vector, threshold=DEFAULT_REJECT_DISTANCE):
                 logger.info(
-                    "[Memory v6] episode summary dropped (negative_list): %r",
-                    summary_clean[:80],
+                    "[Memory v6] episode summary dropped (negative_list, %s)",
+                    size(summary_clean),
                 )
                 return
         except Exception:
@@ -1019,11 +1020,11 @@ Return JSON ONLY:
                 "chunk_id": 0,
             }])
             logger.info(
-                "[Memory v6] wrote episode summary session=%s turns=%d reason=%s topics=%s",
+                "[Memory v6] wrote episode summary session=%s turns=%d reason=%s topics=%d",
                 safe_session,
                 turn_count,
                 reason,
-                ",".join(topics) or "-",
+                len(topics),
             )
         except Exception as e:
             logger.error(f"[Memory v6] episode write failed: {e}")
@@ -1363,9 +1364,9 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
                 ok, reason = self._validate_fact(fact, conversation_text=conversation_text)
                 if not ok:
                     logger.debug(
-                        "[Memory v6] dropped candidate (%s): %r",
+                        "[Memory v6] dropped candidate (%s): %s",
                         reason,
-                        (fact.get("content") or "")[:80],
+                        size(fact.get("content")),
                     )
                     continue
 
@@ -1388,8 +1389,8 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
                     neg_list = get_memory_negative_list()
                     if not fact.get("_explicit_remember") and neg_list.is_negative(vector, threshold=DEFAULT_REJECT_DISTANCE):
                         logger.info(
-                            "[Memory v6] dropped candidate (negative_list): %r",
-                            content[:80],
+                            "[Memory v6] dropped candidate (negative_list, %s)",
+                            size(content),
                         )
                         continue
                 except Exception:
@@ -1464,8 +1465,8 @@ POSITIVE EXAMPLES (illustrative only — do NOT copy these facts verbatim):
                     # Phase B two-stage judge (Jaccard fast-path + LLM micro-call).
                     verdict = self._judge_contradiction(old_content, content)
                     logger.debug(
-                        "[Memory v6] contradiction judge verdict=%s old=%r new=%r",
-                        verdict, old_content[:60], content[:60],
+                        "[Memory v6] contradiction judge verdict=%s old=%s new=%s",
+                        verdict, size(old_content), size(content),
                     )
 
                     if verdict == "duplicate" and is_requested_memory(old_payload):

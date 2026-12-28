@@ -6,6 +6,7 @@ from faster_whisper import WhisperModel
 import logging
 import os
 
+from core.log_text import size
 from core.stt_models import (
     BUNDLED_STT_MODEL_ID,
     get_stt_models_dir,
@@ -154,13 +155,11 @@ class STTWorker(QThread):
             full_text += segment.text + " "
 
         text = full_text.strip()
-        preview = text[:80]
         logger.info(
-            "[STT] Transcription complete (job_epoch=%s, latency_ms=%.0f, chars=%d, preview=%r).",
+            "[STT] Transcription complete (job_epoch=%s, latency_ms=%.0f, chars=%d).",
             job_epoch,
             latency_ms,
             len(text),
-            preview,
         )
         self.stt_latency.emit(latency_ms)
         self.transcription_ready.emit(text, job_epoch)

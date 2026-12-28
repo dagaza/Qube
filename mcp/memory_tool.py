@@ -5,6 +5,7 @@ import time
 import numpy as np
 
 from core.lance_row_id import LANCE_ROW_ID_SELECT, lance_row_id
+from core.log_text import size
 from core.memory_filters import is_memory_actionable
 # The policy functions are aliased: ``memory_search`` takes boolean
 # arguments named ``apply_core_memory_gate`` and ``apply_mmr``, which would
@@ -451,8 +452,8 @@ def _memory_search(
         return {"memory_context": "", "memory_sources": []}
 
     logger.info(
-        "[Memory v6] Searching: %r (prefer_episode=%s pref=%s know=%s ep=%s ctx=%s)",
-        query,
+        "[Memory v6] Searching (query=%s, prefer_episode=%s pref=%s know=%s ep=%s ctx=%s)",
+        size(query),
         prefer_episode,
         include_preference,
         include_knowledge,
@@ -657,7 +658,7 @@ def _memory_search(
 
             if trace:
                 logger.debug(
-                    f"[Memory TRACE] content='{content[:40]}...' "
+                    f"[Memory TRACE] content={size(content)} "
                     f"channels={channels} dist={distance:.3f} "
                     f"semantic={semantic_score:.3f} score={final_score:.3f}"
                 )
@@ -684,8 +685,8 @@ def _memory_search(
             ):
                 if trace:
                     logger.debug(
-                        "[Memory TRACE] dropped (no proper-noun overlap with %r)",
-                        query_proper_nouns,
+                        "[Memory TRACE] dropped (no overlap with %d proper nouns)",
+                        len(query_proper_nouns),
                     )
                 continue
 

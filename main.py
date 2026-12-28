@@ -104,6 +104,7 @@ from core.logging_bootstrap import (
     sync_diagnostic_file_sinks_from_settings,
 )
 from core.boot_args import parse_boot_args
+from core.log_text import size
 from core.paths import install_root, resource_path, configure_user_model_paths
 
 # --- QUBE TERMINAL LOGGER SETUP ---
@@ -1008,10 +1009,10 @@ class Qube:
         if not is_voice_stt_job_current(int(job_epoch), int(self._voice_stt_epoch)):
             logger.info(
                 "[Main] Ignoring stale voice transcription "
-                "(job_epoch=%s, current=%s, preview=%r).",
+                "(job_epoch=%s, current=%s, %s).",
                 job_epoch,
                 self._voice_stt_epoch,
-                (text or "")[:80],
+                size(text),
             )
             return
 
@@ -1055,10 +1056,10 @@ class Qube:
         from core.composer_skills import parse_composer_input
 
         logger.info(
-            "[Main] Voice prompt accepted (job_epoch=%s, session_id=%s, preview=%r).",
+            "[Main] Voice prompt accepted (job_epoch=%s, session_id=%s, %s).",
             job_epoch,
             session_id,
-            cleaned[:80],
+            size(cleaned),
         )
         conv.log_user_message(text, pending_assistant=True)
         clean, attachments, enforced_skills = parse_composer_input(cleaned)

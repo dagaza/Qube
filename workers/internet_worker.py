@@ -4,6 +4,7 @@ import time
 
 from PyQt6.QtCore import QThread, pyqtSignal
 
+from core.log_text import size
 from core.web_search_audit import build_standalone_audit_event, record_web_search_audit
 from mcp.internet_tool import search_internet
 
@@ -32,7 +33,7 @@ class InternetWorker(QThread):
             if self._stop_flag:
                 return
                 
-            logger.info(f"Executing manual web search for: '{self.query}'")
+            logger.info("Executing manual web search (query=%s)", size(self.query))
 
             t0 = time.time()
             # 🔑 FIX 1: Call the standalone function directly! 
