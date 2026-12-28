@@ -25,6 +25,7 @@ logger = logging.getLogger("Qube.Inference.Secrets")
 KEYCHAIN, FILE = "keychain", "file"
 _SERVICE = "Qube.Inference"  # and the connection's id as the user's name
 _WAIT_S = 30.0
+_COMMANDS = "agreed commands"  # beside the connections' ids: the token commands that may run on this computer (C16b)
 _SHORTEST_REDACTED = 8  # a shorter key is a word like "none", and would tear holes in every text
 
 _file = threading.RLock()
@@ -55,7 +56,7 @@ def resolve(connection_id: str, *, env_var: str = "") -> str:
     if not key:
         entry = _entry(connection_id)
         key = str(entry.get("key") or "") if entry.get("stored") == FILE else _keychain_key(connection_id, entry)
-    _remember(key)
+    remember(key)
     return key
 
 
@@ -74,7 +75,7 @@ def store(connection_id: str, key: str) -> str:
     key = checked(key)
     if not key:
         raise KeyProblem("There is no key to keep.")
-    _remember(key)
+    remember(key)
     place = KEYCHAIN if _keychain_keeps(connection_id, key) else FILE
     try:
         with _file:
@@ -96,7 +97,12 @@ def where(connection_id: str) -> str:
 
 
 def forget(connection_id: str) -> bool:
-    """Delete the key wherever it is. False when it may still be somewhere."""
+    """Delete the key wherever it is, and the yes to a token command. False when a key may still be somewhere."""
+    if agreed_command(connection_id):
+        try:
+            agree_to_command(connection_id, "")
+        except OSError:
+            pass
     if not _entry(connection_id):
         return True
     gone = _keychain_forgets(connection_id) or where(connection_id) == FILE  # an older one may be in the keychain, too
@@ -111,6 +117,24 @@ def forget(connection_id: str) -> bool:
     return gone
 
 
+def agreed_command(connection_id: str) -> str:
+    """The fingerprint of the token command that the user agreed to, or empty. No backup has it, so a restored command asks again."""
+    with _file:
+        agreed = _read().get(_COMMANDS)
+    return str(agreed.get(connection_id) or "") if isinstance(agreed, dict) else ""
+
+
+def agree_to_command(connection_id: str, fingerprint: str) -> None:
+    """Keep the user's yes, or with an empty fingerprint forget it."""
+    with _file:
+        entries = _read()
+        agreed = entries.pop(_COMMANDS, None)
+        agreed = {i: f for i, f in agreed.items() if i != connection_id} if isinstance(agreed, dict) else {}
+        if fingerprint:
+            agreed[connection_id] = fingerprint
+        _write(entries | ({_COMMANDS: agreed} if agreed else {}))
+
+
 def redact(text: str) -> str:
     """The text without any key that was used or stored in this session."""
     for key in sorted(_seen, key=len, reverse=True):
@@ -118,7 +142,8 @@ def redact(text: str) -> str:
     return text
 
 
-def _remember(key: str) -> None:
+def remember(key: str) -> None:
+    """Take this key, or token, out of every text from now on."""
     if len(key) >= _SHORTEST_REDACTED:
         _seen.add(key)
 

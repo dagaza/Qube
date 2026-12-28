@@ -30,7 +30,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from core.inference import certificates, secrets
+from core.inference import certificates, secrets, token_command
 from core.inference.capabilities import defaults_for
 from core.inference.connection_check import ConnectionCheck, Step, last_check, run_connection_test
 from core.inference.connections import (
@@ -59,6 +59,7 @@ from core.theme.widget_styles import (
     SETTINGS_WARNING_LABEL,
 )
 from ui.components.brand_buttons import BRAND_SECONDARY, apply_brand_danger, apply_brand_primary, apply_brand_style
+from ui.components.inference_consent_dialog import may_run_command
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog, _frame_dialog_within_host, _resolve_is_dark_from_parent
 from ui.components.selector_button import SelectorButton
@@ -74,7 +75,7 @@ TYPES = [
     ("Auto-detect", "auto"), ("LM Studio", "lmstudio"), ("Ollama", "ollama"), ("llama.cpp server", "llamacpp"),
     ("vLLM or SGLang", "vllm"), ("OpenAI-compatible", "openai"),
 ]
-SIGN_IN = [("None", "none"), ("API key", "bearer"), ("API key in a custom header", "header")]
+SIGN_IN = [("None", "none"), ("API key", "bearer"), ("API key in a custom header", "header"), ("Token from a command", "token_command")]
 PROXIES = [("The system's proxy", ""), ("No proxy", NO_PROXY), ("Another proxy", "own")]
 _MORE = ("env", "ca", "cert", "cert_key", "proxy_address", "connect", "stall", "wall")  # the fields under "More options"
 SAMPLING = [("Auto", "auto"), ("The model's own settings", "model_defaults"), ("Qube's settings", "qube_settings")]
@@ -278,6 +279,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.header_edit = self._line(form, "header", "Name of the header", "X-API-Key")
         self.key_edit = self._line(form, "key", "Key", "")
         self.key_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.command_edit = self._line(form, "command", "Command that prints the token", "gcloud auth print-access-token")
+        self.command_edit.setToolTip("Qube runs it, without a shell, whenever it needs a new token. Don't write a key into it: Qube saves the command as it is.")
 
         self.model_edit = QLineEdit()
         self.model_btn = SelectorButton("Choose…", is_dark=self._is_dark_theme)
@@ -349,7 +352,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         form.addStretch(1)
 
         self._edits = {
-            "name": self.name_edit, "address": self.address_edit, "header": self.header_edit, "key": self.key_edit, "model": self.model_edit,
+            "name": self.name_edit, "address": self.address_edit, "header": self.header_edit, "key": self.key_edit, "command": self.command_edit, "model": self.model_edit,
             "window": self.window_edit, "env": self.env_edit, "ca": self.ca_edit, "cert": self.cert_edit,
             "cert_key": self.cert_key_edit, "proxy_address": self.proxy_edit, "connect": self.connect_edit, "stall": self.stall_edit, "wall": self.wall_edit,
         }
@@ -459,7 +462,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         c = connection or InferenceConnection("", "", "auto", "")
         own_proxy = c.proxy not in ("", NO_PROXY)
         texts = {
-            "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "model": c.model, "env": c.auth.env_var, "ca": c.ca_file, "cert": c.client_cert_file, "cert_key": c.client_key_file,
+            "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "command": token_command.join(c.auth.command), "model": c.model, "env": c.auth.env_var, "ca": c.ca_file, "cert": c.client_cert_file, "cert_key": c.client_key_file,
             "proxy_address": c.proxy if own_proxy else "",
             "window": str(c.context_tokens or ""), "connect": _as_text(c.connect_timeout_s), "stall": _as_text(c.stall_timeout_s), "wall": _as_text(c.wall_timeout_s),
         }
@@ -493,8 +496,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
     def _sync(self) -> None:
         """What can be used now, and which rows are there."""
         builtin, changed = self._is_builtin(), self.has_unsaved_changes()
-        signs_in = self.auth_btn.value != "none"
-        for name, shown in (("header", self.auth_btn.value == "header"), ("key", signs_in), ("env", signs_in),
+        signs_in = self.auth_btn.value in ("bearer", "header")
+        for name, shown in (("header", self.auth_btn.value == "header"), ("key", signs_in), ("env", signs_in), ("command", self.auth_btn.value == "token_command"),
                             ("proxy_address", self.proxy_btn.value == "own")):
             self._rows[name].setVisible(shown)
         for edit in self._edits.values():
@@ -581,18 +584,19 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
                 address = clean_address(text["address"])
             except AddressRefused as e:
                 raise _NotUsable("address", str(e)) from None
+            by_command = kind == "token_command"
             try:
-                checked_auth(AuthSpec(kind, text["header"], ""))
+                auth = checked_auth(AuthSpec(kind, text["header"], command=token_command.split(text["command"]) if by_command else ()))
             except ValueError as e:
-                raise _NotUsable("header", str(e)) from None
+                raise _NotUsable("command" if by_command else "header", str(e)) from None
             try:
-                key = secrets.checked(text["key"]) if kind != "none" else ""
+                key = secrets.checked(text["key"]) if kind in ("bearer", "header") else ""
             except secrets.KeyProblem as e:
                 raise _NotUsable("key", str(e)) from None
             window = _number("window", text["window"].replace(".", "").replace(",", "").replace(" ", ""),
                              "Enter the number of tokens, such as 32768, or leave this empty.", at_least=_SMALLEST_WINDOW)
             try:
-                auth = checked_auth(AuthSpec(kind, text["header"], text["env"]))
+                auth = auth if by_command else checked_auth(AuthSpec(kind, text["header"], text["env"]))
             except ValueError as e:
                 raise _NotUsable("env", str(e)) from None
             try:
@@ -633,7 +637,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             self._sync()
             return
         typed = self._typed()
-        if typed is None:
+        if typed is None or not (self._typed_command(typed[0]) or may_run_command(self, typed[0])):
             return
         self._end_test()
         connection, key = typed
@@ -647,7 +651,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         def work() -> None:
             check = None
             try:
-                with secrets.lent(connection.id, key) if key else nullcontext():
+                with secrets.lent(connection.id, key) if key else nullcontext(), token_command.allowed(connection):
                     check = run_connection_test(connection, lambda step: self._tell(self._stepped, number, step), stop.is_set)
             except Exception:
                 logger.exception("[Connections] the test broke down")
@@ -746,6 +750,11 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._set_status(status, warns=warns)
         self._sync()
 
+    def _typed_command(self, connection: InferenceConnection) -> bool:
+        """Whether the user typed the connection's token command here or agreed to it before. One that was restored asks first (CD68)."""
+        saved = self._store.find(self._shown_id) if self._shown_id else None
+        return saved is None or saved.auth.command != connection.auth.command or not token_command.must_ask(saved) or not token_command.must_ask(connection)
+
     def _on_save(self) -> None:
         if self._busy or not self.has_unsaved_changes():
             return
@@ -755,6 +764,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         if self._stop:
             self._end_test()
         connection, key = typed
+        typed_command = connection.auth.type == "token_command" and self._typed_command(connection)
         values = {name: getattr(connection, name) for name in (
             "server_type", "base_url", "model", "sampling_mode", "context_tokens", "connect_timeout_s", "stall_timeout_s", "wall_timeout_s", "auth", "ca_file",
             "client_cert_file", "client_key_file", "proxy")}
@@ -778,8 +788,11 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             try:
                 if key:
                     text += SAVED_KEY[secrets.store(saved.id, key)]
-                elif saved.auth.type == "none" and not secrets.forget(saved.id):
-                    text, warns = f"{text} The old key may still be in your system's keychain.", True
+                elif saved.auth.type in ("none", "token_command"):
+                    if not secrets.forget(saved.id):
+                        text, warns = f"{text} The old key may still be in your system's keychain.", True
+                    if typed_command:
+                        token_command.agree(saved)
             except secrets.KeyProblem as e:
                 text, warns = f"The connection is saved, but its key isn't. {e}", True
             problem = check_url(saved.base_url)
@@ -820,6 +833,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             self._in_background("Deleting the key…", lambda: ("Deleted.", False) if secrets.forget(connection.id)
                                 else ("Deleted, but its key may still be in your system's keychain.", True))
         else:
+            secrets.forget(connection.id)  # without a key it asks no keychain; a yes to a token command may be there
             self._set_status("Deleted.")
 
     # -- leaving ----------------------------------------------------------------

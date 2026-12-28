@@ -6,6 +6,7 @@
 - How do I connect Qube to vLLM, llama.cpp or LiteLLM?
 - How do I use a model from my company, or a cloud service?
 - Where does Qube keep my API key?
+- How do I sign in with a token that expires, or with a company account?
 - What is sent to the server, and does Qube ask me first?
 - The connection test fails. What now?
 - Does Qube use my company's proxy?
@@ -38,6 +39,21 @@ A **connection** tells Qube which server answers your chats. LM Studio and Ollam
 
 The longer addresses with `/deployments/` or `?api-version=` don't work in Qube. If Azure's content filter stops a question or a reply, the chat says so. This follows Microsoft's documentation and hasn't been tried with a real Azure resource yet.
 
+## A token from a command
+
+Some services take a **token** that lasts an hour or so instead of a key, for example with a company account at Microsoft Entra ID or Google Cloud. If a program on this computer can print such a token, Qube can use it:
+
+1. Sign in with that program in a terminal once, for example with `gcloud auth login` or `az login`.
+2. In **Manage connections…**, set **Sign-in** to **Token from a command**.
+3. Enter the command under **Command that prints the token**, for example `gcloud auth print-access-token`. The service's documentation says which command it needs.
+
+- Qube runs the command when it needs a token, for up to 30 seconds. It keeps the token in memory only, and gets a new one after 50 minutes or when the server refuses the old one.
+- The command has to print the token alone, or JSON with `token` and, if you like, `expires_at`.
+- Qube runs one program without a shell, so `|`, `>` and `&&` don't work. Put them into a script and enter that.
+- If Qube can't find the program, enter its whole path. Put a path with spaces in quotation marks.
+- Don't write a password or a key into the command: it is saved in Qube's settings and in backups.
+- **After you restore a backup** on another computer, Qube shows you the command and asks before it runs it for the first time.
+
 ## Connection test: what each step means
 
 The test sends a few short, fixed texts and nothing of yours.
@@ -46,7 +62,7 @@ The test sends a few short, fixed texts and nothing of yours.
 |---|---|
 | **Address**, **Place** | The address has a mistake, or its name isn't found. An `http://` address isn't encrypted (see below) |
 | **Connection** | The server isn't running, the port is wrong, or a firewall or a proxy is in the way (see below) |
-| **Sign-in** | The key is missing, wrong or no longer valid |
+| **Sign-in** | The key is missing, wrong or no longer valid, or the command gave no token |
 | **Server**, **Model** | Something else answers there, the server is still loading, or it doesn't have this model |
 | **Reply** | The line says what the server objected to. If it refuses a setting such as Top-K, Qube leaves that out from then on |
 | **Context window** | The server doesn't say how large it is. Enter it if you know it; otherwise Qube finds out when a chat gets too long |
@@ -96,14 +112,14 @@ Qube reaches servers through the **proxy** that your system is set to, as other 
 
 ## What doesn't work yet
 
-- Sign-in with a **company account** (such as Microsoft Entra ID) or a token that is renewed. An API key is needed.
+- Sign-in with a **company account** in a browser window that Qube opens. Use a key, or a [token from a command](#a-token-from-a-command).
 - **Client certificates** that Windows or macOS keeps itself, or whose key has a password. Qube needs them as PEM files.
 - APIs that aren't compatible with OpenAI's. A gateway such as LiteLLM can translate for them.
 - **Embeddings, search, voice** and the small background models always run on this computer.
 
 ## Also called
 
-remote server, cloud API, Azure OpenAI, Azure AI Foundry, deployment, OpenAI-compatible API, API key, base URL, endpoint, company LLM, company proxy, HTTP_PROXY, NO_PROXY, vLLM, SGLang, LiteLLM, llama-server, self-hosted model, another computer, LAN server
+remote server, cloud API, Azure OpenAI, Azure AI Foundry, deployment, OpenAI-compatible API, API key, access token, bearer token, Entra ID, gcloud, az, base URL, endpoint, company LLM, company proxy, HTTP_PROXY, NO_PROXY, vLLM, SGLang, LiteLLM, llama-server, self-hosted model, another computer, LAN server
 
 ## Related
 

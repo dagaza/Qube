@@ -183,7 +183,7 @@ class _Run:
                 self._fail("sign_in", failure.message.removesuffix(WHERE_KEYS_GO), failure)  # the user is there
             self.say("reach", "ok", "The server answers.")
             if failure.kind == "AuthRejected":
-                hint = "Check the key." if before.auth.type != "none" else "It needs a key."
+                hint = {"none": "It needs a key.", "token_command": "Check that the command's account may use this server."}.get(before.auth.type, "Check the key.")
                 self._fail("sign_in", f"{failure.message} {hint}", failure)
             self.say("sign_in", "ok", self._signed_in())
             if failure.kind == "Unreadable":
@@ -202,7 +202,8 @@ class _Run:
             self.say("server", "ok", f"{kind}, with {chat} chat model{'' if chat == 1 else 's'}.")
 
     def _signed_in(self) -> str:
-        return "No key is used." if self._check.connection.auth.type == "none" else "The server answers with this key."
+        return {"none": "No key is used.", "token_command": "The server answers with the command's token."}.get(
+            self._check.connection.auth.type, "The server answers with this key.")
 
     def which_model(self) -> None:
         check, connection = self._check, self._check.connection

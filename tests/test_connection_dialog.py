@@ -196,7 +196,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> N
     cert, key = ca.client()
     dialog = open_dialog()
     dialog.new_btn.click()
-    typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "model": "gemma", "window": "32,768",
+    typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "command": "", "model": "gemma", "window": "32,768",
              "env": "LAB_KEY", "ca": ca.file, "cert": cert, "cert_key": key, "proxy_address": "http://proxy.example.com:3128", "connect": "5", "stall": "60", "wall": "1200"}
     for name, value in typed.items():
         dialog._edits[name].setText(value)

@@ -65,6 +65,8 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
     auth = connection.auth
     if auth.type == "none":
         yield "Sign-in: none"
+    elif auth.type == "token_command":
+        yield "Sign-in: a token from a command"  # its words can name an account
     else:
         where = [f"environment variable ({'set' if os.environ.get(auth.env_var) else 'not set'})"] if auth.env_var else []
         where += [f"stored ({at})"] if (at := secrets.where(connection.id)) else []

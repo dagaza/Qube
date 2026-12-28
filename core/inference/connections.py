@@ -26,14 +26,19 @@ OLLAMA_ID = "builtin:ollama"
 _BUILTIN = "builtin:"
 SAMPLING_MODES = ("auto", "model_defaults", "qube_settings")  # CD20
 
+_LONGEST_COMMAND = 1_000
+
 
 @dataclass(frozen=True)
 class AuthSpec:
     """How Qube signs in. The key itself is never in here: see ``core.inference.secrets``."""
 
-    type: str = "none"  # none; bearer: "Authorization: Bearer <key>"; header: the key alone, in the header named here
+    # none; bearer: "Authorization: Bearer <key>"; header: the key alone, in the header named here;
+    # token_command: as bearer, with what the command prints (core.inference.token_command)
+    type: str = "none"
     header: str = ""
     env_var: str = ""  # an environment variable that holds the key; it comes before a stored one
+    command: tuple[str, ...] = ()  # the program and its arguments, run without a shell
 
 
 @dataclass(frozen=True)
@@ -162,14 +167,25 @@ _DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""}
 }
 
 
+def _checked_command(words: Any) -> tuple[str, ...]:
+    """Qube shows a command before it runs one, so nothing in it may be invisible or push the rest out of sight."""
+    if not isinstance(words, (list, tuple)) or not all(isinstance(w, str) for w in words) or not words or not words[0].strip():
+        raise ValueError("Enter the command that prints the token.")
+    if not all(w.isprintable() for w in words) or sum(map(len, words)) + len(words) > _LONGEST_COMMAND:
+        raise ValueError("The command is too long, or has a line break or an invisible character. Put it into a script, and enter that.")
+    return tuple(words)
+
+
 def checked_auth(value: Any) -> AuthSpec:
     """The sign-in as it is kept. The text of its ``ValueError`` is for the user."""
     if isinstance(value, dict):
         value = AuthSpec(**{f.name: value.get(f.name) or f.default for f in fields(AuthSpec)})
-    if not isinstance(value, AuthSpec) or value.type not in ("none", "bearer", "header") or not isinstance(value.header, str) or not isinstance(value.env_var, str):
-        raise ValueError("auth: none, bearer or header is needed")
+    if not isinstance(value, AuthSpec) or value.type not in ("none", "bearer", "header", "token_command") or not isinstance(value.header, str) or not isinstance(value.env_var, str):
+        raise ValueError("auth: none, bearer, header or token_command is needed")
     if value.type == "none":
         return AuthSpec()
+    if value.type == "token_command":
+        return AuthSpec(value.type, command=_checked_command(value.command))
     header, env_var = value.header.strip() if value.type == "header" else "", value.env_var.strip()
     if value.type == "header" and (not _HEADER.fullmatch(header) or header.lower() in _NOT_FOR_KEYS):
         raise ValueError("This can't be the name of the header for a key. It looks like X-API-Key.")
@@ -369,7 +385,7 @@ class ConnectionStore:
         entry = entry | {name: _checked(name, value) for name, value in values.items()}
         entry = {k: v for k, v in entry.items() if k == "base_url" or k not in _DEFAULTS or v != _DEFAULTS[k]}
         if isinstance(entry.get("auth"), AuthSpec):
-            entry["auth"] = {k: v for k, v in asdict(entry["auth"]).items() if v}
+            entry["auth"] = {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(entry["auth"]).items() if v}
         with _writing:
             app_settings.set_inference_connections({**app_settings.get_inference_connections(), connection_id: entry})
         return self.get(connection_id)
