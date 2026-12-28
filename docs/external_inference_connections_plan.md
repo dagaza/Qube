@@ -391,6 +391,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD65 | *(agreed 2026-12-28)* **Azure: the v1 path only,** no server type of its own. **`user` attribution moves to C21; `extra_headers` waits** until somebody needs one. *Why:* CV83. Attribution can only be switched on by a policy |
 | CD66 | *(agreed 2026-12-28)* **C19 and C20 are postponed, and Phase 2 closes without them.** *Why:* CV84, CV86, and the reviews under C19 and C20 |
 | CD67 | *(agreed 2026-12-28)* **C18 stays, as the last stage.** *Why:* Small, useful for gateways, and nothing depends on it |
+| CD68 | **A token command runs only after the user's yes on this computer** (C16b; agreed 2026-12-28). A setting that starts a program can come from someone else's backup. Qube shows the command and asks when the connection is first used, not during the restore. What the user types is a yes. |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -2464,6 +2465,16 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a command in the settings file runs a program. It isn't taken from a restored backup without asking the user again.
 - **Tests:** a stand-in command: plain token, JSON with an expiry, a failure, silence for 30 s, a token in its error text, a 401 and then a new token, Stop.
 - **Acceptance:** the plan's second and third points.
+- **As built (2026-12-28, `c440b54`):** `auth.type = token_command` with `auth.command`, a list of words. `core/inference/token_command.py` runs it, reads what it prints and keeps the token in memory.
+  - `client._signature` gets the token where it gets a key, so Stop works. Requests at the same time share one run. After a 401 a token that was made before the request is renewed once; one that the command has only just printed isn't, and neither is one after a 403.
+  - It reads the token alone, JSON with `token` and `expires_at`, and what `az account get-access-token` prints without `--query` (`accessToken`, `expires_on`).
+  - After 30 s the command is ended with the programs that it started. It gets the user's environment without the library folders of Qube's bundle and of llama.cpp, and a few more folders for programs, such as Homebrew's.
+  - A failed command is `NoKey`, not `AuthRejected` as the brief said: nothing was sent, and the connection test would otherwise say that the server answers. Its standard error is shown to the user, masked and cut to 300 characters. The log gets the program's name and the exit code only, because such a text can hold an account's name.
+  - **CD68:** a command runs only after a yes, which holds for the command, the server, the proxy and the certificate file. What the user types and saves is a yes. For any other one, such as a restored one, Qube shows the command before the first message or Test connection, and asks. The yes is in `~/.qube/secrets/inference.json`, which no backup takes. A background job never asks: it fails and says so.
+  - A command with a line break, an invisible character or more than 1,000 characters isn't used, so that the question shows all of it.
+- **Checked:** 63 new tests with a made-up command and the made-up server; 69 breakages, all caught, seven only after tests were added. Two older tests changed: one used `token_command` as a sign-in that Qube doesn't know yet, the other lists every field. Suite: 26,897 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** `gcloud` and `az` themselves, and a run on Windows (`az.cmd`, no console window) or macOS.
+- **Open:** on screen at the end of Phase 2.
 
 **C17 — The Think toggle for external connections** (rest of the old C14).
 
@@ -3137,7 +3148,7 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g and C16a.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a and C16b.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
@@ -3145,12 +3156,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C15b, C15c and C15g are checked live with the owner's nginx (HTTPS on 8443, with a client certificate on 8444, a private CA for 30 days). Open: the CA installed in the system.
 - C15g is built (`efafa86`): the proxy for each connection.
 - C16a is built (`1f7cb2b`): Azure's addresses, against a made-up server.
-- **Next:** C16b.
+- C16b is built (`c440b54`): a token from a command, CD68.
+- **Next:** C15d.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV94, CD68, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV94, CD69, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3231,6 +3243,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C15c | Built, checked live; the check on screen is open | `7f8e3e4` | A client certificate, with its key in the same file or beside it. CV93 |
 | 2026-12-28 | C15g | Built; the check on screen is open | `efafa86` | The system's proxy, none, or another one, for each connection |
 | 2026-12-28 | C16a | Built; a check with a real resource and on screen is open | `1f7cb2b` | Azure OpenAI: the address, the header, the deployment's name |
+| 2026-12-28 | C16b | Built; a check with `gcloud` or `az`, on Windows and on screen is open | `c440b54` | A token from a command, CD68 |
 
 ---
 
