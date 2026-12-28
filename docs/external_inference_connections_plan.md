@@ -308,6 +308,10 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV86 | **§7.6's question set doesn't exist.** `eval/` has documents, retrieval questions and labelled citations, but no questions with their expected points | `eval/`, `tools/` | C19 needs a stage of its own before it can begin | C19 (CD66) |
 | CV87 | **Models that think only when asked use two different names for the switch.** Gemma 4 takes `enable_thinking: true`; IBM Granite 3.2 and DeepSeek-V3.1 take `thinking: true`. C17c's brief has only the first | vLLM's page "Reasoning Outputs" (latest, read on 2026-12-28); the chat templates of Gemma 4 E2B and E4B, line 186: `enable_thinking` is false by default | C17c sends both names in the one extra request (agreed 2026-12-28). vLLM 0.36.0 takes a name that the template doesn't know, checked with Qwen3.5 and Gemma 4 | C17c |
 | CV88 | **Such a model doesn't think about every question.** Asked to think, Gemma 4 E2B did so for 1 of 30 requests with "Reply with the word OK", the connection test's text, but for 30 of 30 with a sum, a small riddle and counting letters. Without being asked: 0 of 120 | `../qube-scratch/inference/c17c/questions.py`, vLLM 0.36.0, 64 tokens, three temperatures | The extra request asks "What is 17 times 24, minus 9?". In a chat, a reply without thinking doesn't make Qube forget that the model can | C17c |
+| CV89 | **On Linux, `SSL_CERT_FILE` and `SSL_CERT_DIR` replace the system's list in `truststore`**, for OpenSSL reads them so. On Windows and macOS it ignores them. CD61 wants them beside the list | truststore 0.10.5, source; live, 2026-12-28 | Qube loads the system's list itself when one of them is set, and the files on every system | C15b |
+| CV90 | **On Windows `truststore` can give the wrong reason.** When a file is trusted beside the system's list, it raises what the system said and drops what was wrong with the file's: an expired certificate looks like an unknown issuer | truststore 0.10.5, source | There the message names all three reasons | C15b |
+| CV91 | **An `https://` proxy was checked against `certifi`'s list**, whatever Qube gave the client: `httpx` makes a context of its own for it | httpx 0.28.1; test | It gets the same certificates as the server | C15b |
+| CV92 | **`truststore` lets one handshake at a time through for each connection.** While one server connection hung in its handshake, a second one waited 1.87 s of the 2 s limit; with Python's own context, 0.04 s. In Qube the limit is 20 s. A new connection costs 57 ms instead of 44 ms on Linux, where the list is read again each time; making a client 0.2 ms instead of 11 ms | measured on Linux, 2026-12-28 | Accepted: it takes a server that answers one connection and not another | C15b |
 
 ---
 
@@ -755,7 +759,7 @@ Servers apply their own chat templates, so the default `system_ok` holds unless 
 ### 5.12 Network, security and credentials
 
 - **TLS.** Each connection has its own `ssl.SSLContext`, passed to its `httpx.Client` as `verify=`:
-  - until C15b: `certifi`'s list, or the file in `SSL_CERT_FILE`;
+  - before C15b: `certifi`'s list, or the file in `SSL_CERT_FILE`;
   - from C15b on: `truststore.SSLContext`, so the system's list is used, including any company CA that IT installed. The connection's `ca_file` and `SSL_CERT_FILE` are trusted beside it (CD61).
 
   A client certificate (mTLS) is loaded with `load_cert_chain`. A key with a password is refused (CD61).
@@ -2334,6 +2338,16 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** a Linux system without a list of CAs trusts nobody, where `certifi` works today: then the message names the missing list. A file that moved or isn't PEM is said before anything is sent. Certificates in the Windows format (DER) are refused with a hint.
 - **Tests:** a test CA made with `cryptography`, which Qube already has (CD62). Untrusted, trusted by file, another name, out of date, the file missing, `SSL_CERT_FILE`. Two connections with different files don't share trust. On CI all of them run on Windows.
 - **Acceptance:** the plan's first point; making a client is no slower than today. By hand: the owner's reverse proxy with a private CA, once with the CA installed on this laptop and once with the file.
+- **As built (2026-12-28, `727a2d9`):** `core/inference/certificates.py`: `context(ca_file)`, `checked(path)`, `version_of(ca_file)`, `why_refused(error, ca_file)`, `FileUnusable`. The field is `InferenceConnection.ca_file`.
+  - Whether anything is checked depends on the address alone: `https://` for the server or its proxy. A server on this computer with `https://` is checked against the same list; that was `certifi`'s without the environment.
+  - A file that changes makes a new client, so a renewed certificate counts at once.
+  - A connection's file that can't be used is `CaFileUnusable`, before anything is sent. One that `SSL_CERT_FILE` names is left out with a line in the log; before, a missing one was an error that nobody caught.
+  - The messages: unknown issuer, another address, out of date, no list on this system (Linux), or all three where it isn't clear (CV90). None repeats the file's path, nor does the report.
+  - In the dialog: "Certificate file of the server's issuer" under More options, with "Choose…". The file is read on Save and Test connection. Copy report works without it.
+  - The bundle's self-check makes a context, so a build without `truststore`'s modules fails its smoke test.
+- **Checked:** 63 new tests, with handshakes against a made-up authority; they replace two older ones that only looked at which list `httpx` loads; 48 breakages, all caught, one only after a test was changed. From this laptop: a public site is trusted, and four public test sites with bad certificates get the right reason. Suite: 26,702 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** Windows and macOS themselves (CI runs the handshakes on Windows; the numbers of the reasons are from Microsoft's and Apple's lists), a frozen build, and a CA installed in the system. On Windows and macOS only a certificate that is marked as an authority's counts from a file (`truststore`'s source), so a server that signed its own without that mark stays untrusted there. An intermediate certificate alone isn't enough on any system.
+- **Open:** the owner's reverse proxy with a private CA, once with the CA installed and once with the file; on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C15c — a client certificate.** Size S.
 - **Change and why:** CV78. Some company gateways let only known computers in.
@@ -3092,14 +3106,16 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b and C17c.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c and C15b.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
-- **Next:** merge `main` into the branch, then C15b, which builds on C15a.
+- `main` is merged into the branch (`fcd2d74`).
+- C15b is built (`727a2d9`): the system's certificates, and a file beside them.
+- **Next:** C15c, a client certificate. For its live check and C15b's, the owner sets up a reverse proxy with HTTPS and a private CA.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV89, CD68, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV93, CD68, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3176,6 +3192,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C17a | Built and measured; CD59 settled | `4bc13c1` | A chat turn can go without thinking; no one asks for it until C17b. Qwen3.5 4B: the first word after 0.09 s instead of 39 s; 35 instead of 39 of 40 harder questions right |
 | 2026-12-28 | C17b | Built; the check on screen is open | `80dcade` | The Think button for external servers, off until switched on. Deep Research's report follows it. Help 1.0.57 |
 | 2026-12-28 | C17c | Built; the check on screen is open | `9472bfb` | Test connection finds models that think only when asked, and Think on asks them. CV87, CV88 |
+| 2026-12-28 | C15b | Built; the check with a private CA and on screen is open | `727a2d9` | `truststore`, and one file for each connection. CV89–CV92 |
 
 ---
 
