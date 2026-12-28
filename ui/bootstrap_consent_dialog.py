@@ -620,7 +620,7 @@ class BootstrapConsentPanel(QWidget):
 
     def _size_tag_for(self, model_id: BootstrapModelId) -> tuple[str, str]:
         entry = self._assessment.resolved_sizes.get(model_id)
-        if entry and entry.source is BootstrapSizeSource.HUGGINGFACE:
+        if entry and entry.source is not BootstrapSizeSource.ESTIMATE:
             return "Verified", "BootstrapSizeTagVerified"
         return "Estimated", "BootstrapSizeTagEstimate"
 

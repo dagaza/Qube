@@ -62,6 +62,11 @@ class BootstrapDownloadProgress:
         self._file_done = 0
         self._file_total = max(0, int(total_bytes))
 
+    def file_given_up(self) -> None:
+        """What came of this file doesn't count: it is fetched again from its beginning."""
+        self._file_done = 0
+        self._file_total = 0
+
     def add_bytes(self, count: int) -> None:
         if self._current is None or count <= 0:
             return

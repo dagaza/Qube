@@ -60,6 +60,9 @@ class BootstrapSessionAssessment:
         )
 
     def size_source_summary(self) -> str:
+        copied = sum(entry.source is BootstrapSizeSource.FOLDER for entry in self.resolved_sizes.values())
+        if copied:
+            return f"{copied} of {len(self.resolved_sizes)} models are in your folder with models and are copied from there."
         if self.estimate_count == 0:
             return "Download sizes verified with Hugging Face."
         if self.hf_verified_count == 0:

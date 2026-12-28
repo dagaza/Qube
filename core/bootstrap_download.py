@@ -13,6 +13,7 @@ from pathlib import Path
 import requests
 from huggingface_hub import hf_hub_url
 
+from core import bootstrap_model_folder
 from core.app_settings import get_llm_models_dir
 from core.auxiliary_cognition import get_cognition_models_dir
 from core.bootstrap_download_progress import BootstrapDownloadProgress, OverallProgressCallback
@@ -298,6 +299,33 @@ def infer_installed_selection() -> set[BootstrapModelId] | None:
     return None
 
 
+def _copied_from_folder(dest_path: Path, on_progress: DownloadProgressCallback, step_label: str, filename: str) -> bool:
+    """Whether the file came from the folder that ``QUBE_MODEL_SOURCE_DIR`` names, so that nothing has to be downloaded (C15e)."""
+    meter = _byte_meter.get()
+    total = done = 0
+
+    def started(size: int) -> None:
+        nonlocal total
+        total = size
+        on_progress(step_label, filename, 0, bootstrap_model_folder.SHOWN_AS)
+        if meter is not None:
+            meter.file_started(size)
+
+    def got(count: int) -> None:
+        nonlocal done
+        done += count
+        if meter is not None:
+            meter.add_bytes(count)
+        on_progress(step_label, filename, min(99, int(done * 100 / total)), bootstrap_model_folder.SHOWN_AS)
+
+    if bootstrap_model_folder.copy(dest_path, started, got):
+        on_progress(step_label, filename, 100, bootstrap_model_folder.SHOWN_AS)
+        return True
+    if done and meter is not None:
+        meter.file_given_up()
+    return False
+
+
 def _download_url_streaming(
     *,
     url: str,
@@ -312,6 +340,8 @@ def _download_url_streaming(
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     if dest_path.is_file():
         on_progress(step_label, filename, 100, source_display)
+        return
+    if _copied_from_folder(dest_path, on_progress, step_label, filename):
         return
 
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
@@ -372,6 +402,8 @@ def _download_hf_hub_file(
     display_name = progress_label or dest_path.name
     if dest_path.is_file():
         on_progress(step_label, display_name, 100, source_display)
+        return
+    if _copied_from_folder(dest_path, on_progress, step_label, display_name):
         return
 
     repo = _sanitize_repo_id(repo_id)
@@ -713,6 +745,7 @@ def download_bootstrap_models(
 
         record_bootstrap_trace("download_model_start", model_id=model_id.value, label=spec.label)
         overall.begin_model(model_id)
+        bootstrap_model_folder.missed()  # what an earlier download didn't find
         meter_token = _byte_meter.set(overall)
         try:
             if model_id == BootstrapModelId.WHISPER_SMALL:
@@ -755,7 +788,9 @@ def download_bootstrap_models(
                 model_id=model_id.value,
                 error=str(exc),
             )
-            errors.append(f"{spec.label}: {exc}")
+            lacking = bootstrap_model_folder.missed()
+            note = f" (not in the folder that {bootstrap_model_folder.VARIABLE} names, or not readable there: {', '.join(lacking)})" if lacking else ""
+            errors.append(f"{spec.label}: {exc}{note}")
         finally:
             _byte_meter.reset(meter_token)
             overall.finish_model(model_id)
