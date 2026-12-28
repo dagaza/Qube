@@ -80,6 +80,47 @@ def test_a_title_leaves_no_file_unless_a_developer_wants_it(tmp_path: Path, monk
     assert (path.read_text(encoding="utf-8").count("Quillfeather") if path.exists() else 0) == lines
 
 
+@pytest.mark.parametrize(("name", "value"), [("", ""), ("QUBE_TITLE_EXPERIMENT_LOG", "1"), ("QUBE_TITLE_EVAL_MODE", "1"), ("QUBE_TITLE_EVAL_TOOL", "1")])
+def test_the_old_file_of_titles_is_deleted_unless_a_developer_wants_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log: Any, name: str, value: str) -> None:
+    from core.title_generation_experiment import remove_old_experiment_log
+
+    for variable in ("QUBE_TITLE_EXPERIMENT_LOG", "QUBE_TITLE_EVAL_MODE", "QUBE_TITLE_EVAL_TOOL"):
+        monkeypatch.delenv(variable, raising=False)
+    monkeypatch.setattr("os.path.expanduser", lambda path: path.replace("~", str(tmp_path)))
+    remove_old_experiment_log()
+    assert not (tmp_path / ".qube").exists(), "nothing there, nothing made"
+    logs = tmp_path / ".qube" / "logs"
+    logs.mkdir(parents=True)
+    old, other = logs / "title_experiment.jsonl", logs / "qube.log"
+    old.write_text(QUESTION, encoding="utf-8")
+    other.write_text("kept", encoding="utf-8")
+    if name:
+        monkeypatch.setenv(name, value)
+    remove_old_experiment_log()
+    assert old.exists() == bool(name) and other.read_text(encoding="utf-8") == "kept"
+    assert any("deleted title_experiment.jsonl" in line for line in log()) != bool(name)
+
+
+def test_a_file_that_is_in_use_doesnt_stop_the_start(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log: Any) -> None:
+    from core.title_generation_experiment import remove_old_experiment_log
+
+    for variable in ("QUBE_TITLE_EXPERIMENT_LOG", "QUBE_TITLE_EVAL_MODE", "QUBE_TITLE_EVAL_TOOL"):
+        monkeypatch.delenv(variable, raising=False)
+    monkeypatch.setattr("os.path.expanduser", lambda path: path.replace("~", str(tmp_path)))
+    logs = tmp_path / ".qube" / "logs"
+    logs.mkdir(parents=True)
+    (logs / "title_experiment.jsonl").write_text(QUESTION, encoding="utf-8")
+    monkeypatch.setattr(Path, "unlink", MagicMock(side_effect=PermissionError))
+    remove_old_experiment_log()
+    assert any("can't be deleted: PermissionError" in line for line in log()) and _with_words(log()) == []
+
+
+def test_only_a_real_start_deletes_it() -> None:
+    tree = ast.parse((ROOT / "main.py").read_text(encoding="utf-8"))
+    users = [node.name for node in tree.body if isinstance(node, ast.FunctionDef) and "remove_old_experiment_log()" in ast.unparse(node)]
+    assert users == ["run_application"]
+
+
 def test_no_log_with_text_from_chats_is_on_by_default() -> None:
     """The schema decides, not the default in ``core.app_settings``."""
     import json

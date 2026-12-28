@@ -94,6 +94,23 @@ class TitleExperimentRun:
         return asdict(self)
 
 
+def _file_wanted() -> bool:
+    """Only a developer wants the file with the first question and reply of each chat."""
+    return is_title_evaluation_mode() or os.environ.get("QUBE_TITLE_EXPERIMENT_LOG", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def remove_old_experiment_log() -> None:
+    """Until 1.5.0 every installation wrote the file, and nothing in Qube shows or clears it. So Qube deletes it at its start."""
+    path = Path(os.path.expanduser("~/.qube/logs")) / "title_experiment.jsonl"
+    if _file_wanted() or not path.is_file():
+        return
+    try:
+        path.unlink()
+        logger.info("[TitleExperiment] deleted title_experiment.jsonl, which held text from chats")
+    except OSError as exc:  # open in another program; the next start tries again
+        logger.warning("[TitleExperiment] title_experiment.jsonl can't be deleted: %s", type(exc).__name__)
+
+
 def _experiment_log_path() -> Path:
     base = Path(os.path.expanduser("~/.qube/logs"))
     base.mkdir(parents=True, exist_ok=True)
@@ -121,12 +138,7 @@ def log_title_experiment_run(run: TitleExperimentRun) -> None:
         run.completion_tokens,
         run.inference_ms,
     )
-    if is_title_evaluation_mode() or os.environ.get("QUBE_TITLE_EXPERIMENT_LOG", "").strip().lower() in {
-        "1",
-        "true",
-        "yes",
-        "on",
-    }:
+    if _file_wanted():
         try:
             with _experiment_log_path().open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(payload, ensure_ascii=False) + "\n")

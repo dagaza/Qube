@@ -1755,6 +1755,9 @@ def run_application(
 ) -> int:
     args = parse_boot_args()
     configure_user_model_paths()
+    from core.title_generation_experiment import remove_old_experiment_log
+
+    remove_old_experiment_log()  # here, so that a test or a tool that only imports this module deletes nothing
 
     logger.info(
         "[GPUDriverPreload] system libs pinned: %s",
