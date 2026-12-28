@@ -317,7 +317,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV95 | **Who chooses no model at the first start is asked again at every start,** also with a server in use | Measured 2026-12-28: three starts in a row. `maybe_reset_stale_shell_bootstrap_completion` forgets the answer when no model was chosen and none is on disk; it was added in 1.3.43 against answers left by test starts. The server and the engine stay as set | A thin client meets the first-start screen every day | C15f |
 | CV96 | **Memory works without the sidecar, but its switch refuses to go on without it, and the reviews then doubt every memory** | Measured with the whole program and a made-up server: "Memories saved" came without a sidecar; the switch in Settings asks for the 1.40 GB download and goes back off. `MemoryReflectionWorker` takes a failed answer as "unclear" and flags the memory: 5 of 5 made-up ones. Flagged ones are left out of promotion and consolidation | The two must be fixed together | C15f |
 | CV97 | **The first start warns of "app instability" without the sidecar. None was seen** | Four questions each in three new homes, without a crash. With the default settings, retrieval uses nothing from the sidecar: the rewrite and the digest are off, and the slots and the answer type are only logged. Its verdict on contradictions is unusable as shipped, so the simple rule decides with it too (S19, V45) | The warning scares off lean installs. Lost: titles, chat summaries for the memory, the one-line description of a document, the companion's own lines, memory reviews | C15f |
-| CV98 | **Without a chosen model, the Think button is missing until the first reply, after every start** | llama-server b13368 with Qwen3.5 4B, 2026-12-28: Test connection learned that the model thinks, and the button stayed away. What was learned is kept under the model's name, and Qube asks for the loaded model's name only in a turn. The first question follows the saved Think setting all the same | Users of llama-server and LM Studio who leave **Model** empty can't change Think before their first question. With a chosen model, and on vLLM, where Qube chooses the only one, the button is there at once | Open: the owner decides |
+| CV98 | **Without a chosen model, the Think button is missing until the first reply, after every start** | llama-server b13368 with Qwen3.5 4B, 2026-12-28: Test connection learned that the model thinks, and the button stayed away. What was learned is kept under the model's name, and Qube asks for the loaded model's name only in a turn. The first question follows the saved Think setting all the same | Users of llama-server and LM Studio who leave **Model** empty can't change Think before their first question. With a chosen model, and on vLLM, where Qube chooses the only one, the button is there at once | C17d |
 
 ---
 
@@ -2595,6 +2595,11 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Not checked:** Granite 3.2 and DeepSeek-V3.1, and any server but vLLM. A model whose thinking arrives as plain text isn't recognised.
 - **Open:** on screen (the owner, at the end of Phase 2).
 
+**C17d — the Think button without a chosen model** (CV98; agreed 2026-12-28). Size S.
+- **As built (2026-12-28, `f037e67`):** Qube keeps the name of the model that the server had loaded last, beside what else it learned (`learned.loaded_model`; `ConnectionStore.learn_loaded`, `loaded_model`). A turn and Test connection save it, only for a connection without a chosen model, and a new address forgets it. `may_choose_to_think` uses it while no turn has asked since the start. Nothing else does, and no request is added. When the server has another model by then, the button follows after the next reply.
+- **Checked:** seven new tests in `tests/test_inference_think_button.py`, one with four cases; 11 of 11 breakages were noticed, one after a test was added; the full suite: 27,018 tests, the 2 known failures; the CI imitation. Live on llama-server: no button before the test, one after it, and one after a chat and a new start.
+- **Open:** on screen (the owner, at the end of Phase 2).
+
 **C18 — Helper model** (was C16).
 
 - `helper_model` is used for memory extraction and deep research decomposition. Synthesis stays on the main model (CD31).
@@ -3192,7 +3197,7 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f and C18.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C17d, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f and C18.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
@@ -3206,7 +3211,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C15f is built (`bdfe05d`, the first-start screen `fb5f693`): without the sidecar, chats get titles, memory goes on, and nothing is flagged by mistake.
 - C18 is built (`06fdad0`): a model of its own for memory extraction and decomposition.
 - **The Phase 2 gate passed** (2026-12-28) on vLLM and on llama-server. The scripts are in `../qube-scratch/inference/gate2/`: `gate2.py think|network|jobs <port>`, and `long.py` for the long chat.
-- **Next:** the owner's checks on screen, and CV98.
+- C17d is built (`f037e67`): the Think button is there from the start, also without a chosen model.
+- **Next:** the owner's checks on screen: `../qube-scratch/inference/gate2/ONSCREEN.md`.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3300,6 +3306,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C18 | Built; two real models on one server and the screen are open | `06fdad0` | A model for background jobs |
 | 2026-12-28 | Phase 2 gate, step 1 | Passed | — | vLLM 0.36.0 with Gemma 4 E2B: Think off (7 turns) and on (4 turns) in one chat, Deep Research's report with both; HTTPS with a private authority and a client certificate, a proxy, a token command, each also with its error; 8 memory jobs and 2 decompositions, half of them on a helper model; the 537 tests for certificates, proxy, sign-in and Think. Open: a second server |
 | 2026-12-28 | Phase 2 gate, step 2 | Passed | — | llama-server on the test machine with Qwen3.5 4B, which thinks by itself: the same Think turns and reports as in step 1, 8 memory jobs and 2 decompositions; then one chat of 52 messages with Think on for every fourth, and five faults. All 47 plain messages answered as Think said, one after thinking had used up the whole reply; each fault with its own notice; no tags, no key in the log. Found: CV98 |
+| 2026-12-28 | C17d | Built; the screen is open | `f037e67` | CV98: the loaded model's name is kept for the Think button |
 
 ---
 
