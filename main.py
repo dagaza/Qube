@@ -1983,6 +1983,9 @@ def run_application(
                 qube.window._setup_trace_diff_debug_window()
             qube.window.schedule_scenario_replay()
         qube.show()
+        from ui.bootstrap_feature_prompts import show_connections_after_first_start
+
+        show_connections_after_first_start(qube.window, needs_consent)
         outcome = getattr(qube, "_startup_autoload_outcome", None)
         if outcome is not None and hasattr(qube.window, "handle_startup_autoload_outcome"):
             from PyQt6.QtCore import QTimer

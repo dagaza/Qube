@@ -3,16 +3,20 @@ from __future__ import annotations
 
 import threading
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, call
 
 import pytest
 
-from core import bootstrap_download, bootstrap_selection as selection
+from core import app_settings, bootstrap_download, bootstrap_selection as selection
+from core.bootstrap_manifest import BOOTSTRAP_MODELS, BootstrapModelId, format_byte_size
 from core.database import DatabaseManager
+from core.inference import connections
 from core.session_titling import MAX_QUESTION_TITLE_CHARS, title_from_question
 from core.settings_store import get_settings_store
 from core.sidecar_llm import SidecarLlmClient
 from core.sidecar_types import SidecarResult, SidecarTask
+from ui.bootstrap_consent_dialog import BootstrapConsentPanel
+from ui.bootstrap_feature_prompts import show_connections_after_first_start
 from ui.views.settings.handlers.memory import MemoryHandlersMixin
 from workers.memory_reflection_worker import REFLECT_INTERVAL_SEC, MemoryReflectionWorker
 from workers.sidecar_llm_worker import SidecarLlmWorker
@@ -224,3 +228,99 @@ def test_the_first_start_is_not_repeated_with_a_server(nothing_chosen, monkeypat
     monkeypatch.setattr(selection, "get_engine_mode", lambda: engine)
     assert selection.should_show_bootstrap_consent() is asks
     assert selection.should_show_bootstrap_consent() is asks  # and at the start after that
+
+
+SEARCH_ONLY = {BootstrapModelId.SEARCH_PRESET_BALANCED}
+
+
+@pytest.fixture
+def panel(qtbot, monkeypatch):
+    """The first-start screen. Its engine and its connection go into ``told``, not into the settings."""
+    module = "ui.bootstrap_consent_dialog."
+    told: dict = {"confirmed": [], "engine": [], "picked": 0, "warned": []}
+
+    class Store:
+        def choose_if_none(self):
+            told["picked"] += 1
+
+    monkeypatch.setattr(module + "set_engine_mode", told["engine"].append)
+    monkeypatch.setattr(module + "ConnectionStore", Store)
+    monkeypatch.setattr(module + "preflight_download", lambda *_a, **_k: (True, ""))
+    monkeypatch.setattr(module + "QMessageBox.warning", lambda _p, title, _m: told["warned"].append(title))
+    screen = BootstrapConsentPanel()
+    qtbot.addWidget(screen)
+    screen.selection_confirmed.connect(told["confirmed"].append)
+    screen.told = told
+    return screen
+
+
+@pytest.mark.parametrize("advanced", [False, True])
+def test_my_own_server_needs_only_the_search_models(panel, advanced):
+    if advanced:
+        panel._open_advanced()
+    panel._own_server_btn.click()
+    assert panel.told["confirmed"] == [SEARCH_ONLY] and panel.selected_models() == SEARCH_ONLY
+    assert panel.told["engine"] == ["external"] and panel.told["picked"] == 1
+
+
+def test_the_button_says_what_it_downloads(panel):
+    size = format_byte_size(BOOTSTRAP_MODELS[BootstrapModelId.SEARCH_PRESET_BALANCED].size_bytes)
+    assert size in panel._own_server_btn.toolTip() and "connection settings" in panel._own_server_btn.toolTip()
+
+
+def test_my_own_server_without_room_on_the_disk_changes_nothing(panel, monkeypatch):
+    monkeypatch.setattr("ui.bootstrap_consent_dialog.preflight_download", lambda *_a, **_k: (False, "Not enough disk space."))
+    panel._own_server_btn.click()
+    assert panel.told["warned"] == ["Insufficient disk space"]
+    assert (panel.told["confirmed"], panel.told["engine"], panel.told["picked"]) == ([], [], 0)
+
+
+def test_the_other_way_through_the_first_start_is_unchanged(panel):
+    chosen = panel._current_selection()
+    panel._download_btn.click()
+    assert panel.told["confirmed"] == [chosen] and BootstrapModelId.SIDECAR_QWEN17 in chosen
+    assert panel.told["engine"] == [] and panel.told["picked"] == 0
+
+
+@pytest.mark.parametrize("yes", [False, True])
+def test_no_model_at_all_still_asks(panel, monkeypatch, yes):
+    monkeypatch.setattr(panel, "_confirm_shell_install", lambda: yes)
+    panel._open_advanced()
+    panel._deselect_all_visible()
+    panel._download_btn.click()
+    assert panel.told["confirmed"] == ([set()] if yes else [])
+
+
+@pytest.mark.parametrize("first_start, engine, opens", [
+    (True, "external", True), (True, "internal", False), (False, "external", False),
+])
+def test_the_connection_settings_open_after_that_first_start_only(monkeypatch, first_start, engine, opens):
+    monkeypatch.setattr(app_settings, "get_engine_mode", lambda: engine)
+    window = MagicMock()
+    show_connections_after_first_start(window, first_start)
+    assert window._open_settings_section.call_args_list == ([call("ai.models", anchor="engine")] if opens else [])
+
+
+@pytest.mark.parametrize("engine, starts", [("internal", True), ("external", False)])
+def test_the_tour_of_the_internal_engine_leaves_server_users_alone(monkeypatch, engine, starts):
+    from ui import main_window
+
+    monkeypatch.setattr(main_window, "get_engine_mode", lambda: engine)
+    monkeypatch.setattr(main_window, "get_onboarding_local_llm_tour_completed", lambda: False)
+    window = MagicMock(_active_tour=None)
+    main_window.MainWindow._maybe_start_local_llm_onboarding(window)
+    assert window._start_tour.called is starts
+    main_window.MainWindow.start_local_llm_onboarding_tour(window)  # Settings → Help starts it in any case
+    assert window._start_tour.called
+
+
+@pytest.mark.parametrize("answers, server", [("ollama", "ollama"), ("lmstudio", "lmstudio"), (None, "lmstudio")])
+def test_the_server_on_this_computer_that_answers_is_picked(monkeypatch, answers, server):
+    ports = {key: c.port for key, c in connections.BUILTINS.items()}
+    chosen: list[str] = []
+    monkeypatch.setattr(app_settings, "get_inference_active_connection_id", lambda: "")
+    monkeypatch.setattr(connections, "is_port_open", lambda port: answers is not None and port == next(p for key, p in ports.items() if answers in key))
+    monkeypatch.setattr(connections.ConnectionStore, "set_active", lambda _self, cid: chosen.append(cid))
+    monkeypatch.setattr(connections.ConnectionStore, "active", lambda _self: None)
+    connections.ConnectionStore().choose_if_none()
+    assert len(chosen) == 1 and server in chosen[0]

@@ -614,6 +614,8 @@ class MainWindow(QMainWindow):
     def _maybe_start_local_llm_onboarding(self) -> None:
         if get_onboarding_local_llm_tour_completed():
             return
+        if get_engine_mode() == "external":
+            return  # it leads to the Internal Engine and waits until that is chosen (CD69)
         if not hasattr(self, "_local_llm_tour"):
             return
         active = getattr(self, "_active_tour", None)

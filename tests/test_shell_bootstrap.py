@@ -73,10 +73,10 @@ def test_format_shell_install_warning_message():
     from core.bootstrap_feasibility import format_shell_install_warning_message
 
     body = format_shell_install_warning_message()
-    assert "barebones" in body.lower()
-    assert "Sidecar" in body
-    assert "instability" in body.lower()
-    assert "crashes" in body.lower()
+    assert "Settings → AI & Models" in body  # where a server is chosen
+    for lost in ("Library", "memories", "chat titles", "chat summaries", "document descriptions", "memory reviews", "companion lines"):
+        assert lost in body
+    assert "instability" not in body.lower()  # none was seen (CV97)
 
 
 def test_format_bootstrap_model_confirm_body():
@@ -126,6 +126,7 @@ def test_ensure_main_llm_for_chat_prompts_model_manager(monkeypatch):
     assert title == "Model required"
     assert body == MAIN_LLM_REQUIRED_BODY
     assert "Qwen" not in body
+    assert "External Server" in body
     assert dlg_cls.call_args[1]["confirm_text"] == "Open Model Manager"
 
 
