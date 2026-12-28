@@ -254,24 +254,6 @@ def test_the_same_proxy_keeps_the_client(server, proxy, monkeypatch) -> None:
     assert client._transport._clients["x"] is first
 
 
-@pytest.mark.parametrize("variable", ["SSL_CERT_FILE", "SSL_CERT_DIR"])
-def test_a_certificate_from_the_environment_still_counts(monkeypatch, tmp_path, variable) -> None:
-    """``httpx`` reads it only together with the proxies, which Qube chooses itself."""
-    import ssl
-
-    import certifi
-
-    from core.inference.transport import _new_client
-
-    asked = []
-    real = ssl.create_default_context
-    monkeypatch.setattr(ssl, "create_default_context", lambda *a, **kw: asked.append(kw) or real(*a, **kw))
-    where = certifi.where() if variable == "SSL_CERT_FILE" else str(tmp_path)
-    monkeypatch.setenv(variable, where)
-    _new_client(_to(FAR), None).close()
-    assert asked == [{"cafile" if variable == "SSL_CERT_FILE" else "capath": where}]
-
-
 # ---------------------------------------------------------------- what the user reads
 
 

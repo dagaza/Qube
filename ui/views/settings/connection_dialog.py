@@ -17,6 +17,7 @@ from PyQt6.QtGui import QShowEvent
 from PyQt6.QtWidgets import (
     QApplication,
     QDialog,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -29,7 +30,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from core.inference import secrets
+from core.inference import certificates, secrets
 from core.inference.capabilities import defaults_for
 from core.inference.connection_check import ConnectionCheck, Step, last_check, run_connection_test
 from core.inference.connections import (
@@ -251,7 +252,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         for button in (self.use_btn, self.save_btn, self.close_btn):
             buttons.addWidget(button)
         root.addLayout(buttons)
-        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.model_btn):
+        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.model_btn, self.ca_btn):
             button.setAutoDefault(False)
         self.save_btn.setDefault(True)  # Enter in a field saves
 
@@ -314,6 +315,20 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.env_edit.setToolTip("When the variable is set, it comes before a stored key.")
         self.sampling_btn = self._field(more, "sampling", "Temperature and other sampling", _Choice(self, SAMPLING))
         self.sampling_btn.setToolTip("Auto: the model's own settings for a server elsewhere, Qube's settings for one on this computer.")
+        self.ca_edit = QLineEdit()
+        self.ca_edit.setPlaceholderText("Only when this computer doesn't know the server's issuer")
+        self.ca_edit.setToolTip("A PEM file with the root certificate of your company's own authority. It counts beside the system's certificates, "
+                                "for this connection only.")
+        self.ca_btn = QPushButton("Choose…")
+        self.ca_btn.setAccessibleName("Choose a certificate file")
+        self.ca_btn.clicked.connect(self._on_choose_ca)
+        files = QWidget()
+        file_row = QHBoxLayout(files)
+        file_row.setContentsMargins(0, 0, 0, 0)
+        file_row.setSpacing(8)
+        file_row.addWidget(self.ca_edit, stretch=1)
+        file_row.addWidget(self.ca_btn)
+        self._field(more, "ca", "Certificate file of the server's issuer", files, buddy=self.ca_edit)
         self.connect_edit = self._line(more, "connect", "Longest wait for a connection, in seconds", "Auto")
         self.stall_edit = self._line(more, "stall", "Longest silence during a reply, in seconds", "Auto")
         self.wall_edit = self._line(more, "wall", "Longest reply, in seconds", "Auto")
@@ -330,7 +345,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
         self._edits = {
             "name": self.name_edit, "address": self.address_edit, "header": self.header_edit, "key": self.key_edit, "model": self.model_edit,
-            "window": self.window_edit, "env": self.env_edit, "connect": self.connect_edit, "stall": self.stall_edit, "wall": self.wall_edit,
+            "window": self.window_edit, "env": self.env_edit, "ca": self.ca_edit, "connect": self.connect_edit, "stall": self.stall_edit, "wall": self.wall_edit,
         }
         self._choices = {"type": self.type_btn, "auth": self.auth_btn, "sampling": self.sampling_btn}
         for name, edit in self._edits.items():
@@ -384,7 +399,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             edit.setStyleSheet(theme.style(SETTINGS_LINE_EDIT))
         apply_brand_primary(self.save_btn, theme=theme)
         apply_brand_danger(self.delete_btn, theme=theme)
-        for button in (self.new_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn):
+        for button in (self.new_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.ca_btn):
             apply_brand_style(button, BRAND_SECONDARY, theme=theme)
 
     def showEvent(self, event: QShowEvent) -> None:  # noqa: N802 (Qt)
@@ -421,7 +436,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._shown_id, self._models = connection.id if connection else None, []
         c = connection or InferenceConnection("", "", "auto", "")
         texts = {
-            "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "model": c.model, "env": c.auth.env_var,
+            "name": c.label, "address": c.base_url, "header": c.auth.header, "key": "", "model": c.model, "env": c.auth.env_var, "ca": c.ca_file,
             "window": str(c.context_tokens or ""), "connect": _as_text(c.connect_timeout_s), "stall": _as_text(c.stall_timeout_s), "wall": _as_text(c.wall_timeout_s),
         }
         self._loading = True
@@ -434,7 +449,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         finally:
             self._loading = False
         self._baseline = self._fields()
-        self.more_btn.setChecked(any(texts[n] for n in ("env", "connect", "stall", "wall")) or c.sampling_mode != "auto")
+        self.more_btn.setChecked(any(texts[n] for n in ("env", "ca", "connect", "stall", "wall")) or c.sampling_mode != "auto")
         self._builtin_note.setText(BUILTIN_TEXT.format(label=c.label))
         self._builtin_note.setVisible(self._is_builtin())
         self.key_edit.setPlaceholderText(STORED.get(secrets.where(c.id), "") if connection else "")
@@ -460,6 +475,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             edit.setReadOnly(builtin or self._busy)
         for choice in self._choices.values():
             choice.setEnabled(not builtin and not self._busy)
+        self.ca_btn.setEnabled(not builtin and not self._busy)
         self.more_btn.setVisible(not builtin)
         self._more.setVisible(self.more_btn.isChecked() and not builtin)
         self.model_btn.setVisible(bool(self._models) and not builtin)
@@ -499,6 +515,12 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._set_status("")
         self._sync()
 
+    def _on_choose_ca(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, "Choose a certificate file", self.ca_edit.text().strip(),
+                                              "Certificates (*.pem *.crt *.cer);;All files (*)")
+        if path:
+            self.ca_edit.setText(path)
+
     def _on_model_picked(self, model: str) -> None:
         self.model_edit.setText(model)
 
@@ -511,8 +533,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.status.setText(text)
         self.status.setStyleSheet(self._warning_style if warns else self._hint_style)
 
-    def _typed(self) -> tuple[InferenceConnection, str] | None:
-        """The connection in the fields, not saved, and the key typed for it. None when a field says why it can't be used."""
+    def _typed(self, *, for_a_report: bool = False) -> tuple[InferenceConnection, str] | None:
+        """The connection in the fields, not saved, and the key typed for it. None when a field says why it can't be used.
+        A report is wanted all the more when the certificate file has gone."""
         text = {name: edit.text().strip() for name, edit in self._edits.items()}
         kind, key = self.auth_btn.value, ""
         self._clear_errors()
@@ -535,18 +558,22 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
                 auth = checked_auth(AuthSpec(kind, text["header"], text["env"]))
             except ValueError as e:
                 raise _NotUsable("env", str(e)) from None
+            try:
+                ca_file = text["ca"] if for_a_report else certificates.checked(text["ca"])
+            except certificates.FileUnusable as e:
+                raise _NotUsable("ca", str(e)) from None
             connect, stall, wall = (_number(n, text[n], "Enter a number of seconds, or leave this empty.", at_least=1) for n in ("connect", "stall", "wall"))
         except _NotUsable as e:
             self._errors[e.field].setText(str(e))
             self._errors[e.field].setVisible(True)
-            if e.field in ("env", "connect", "stall", "wall"):
+            if e.field in ("env", "ca", "connect", "stall", "wall"):
                 self.more_btn.setChecked(True)
             self._edits[e.field].setFocus()
             self._bring_into_view(self._rows[e.field])
             return None
         return InferenceConnection(
             self._shown_id or "", text["name"] or host_of(address), self.type_btn.value, address, text["model"], self.sampling_btn.value,
-            int(window) if window else None, connect, stall, wall, auth,
+            int(window) if window else None, connect, stall, wall, auth, ca_file,
         ), key
 
     def _bring_into_view(self, widget: QWidget) -> None:
@@ -642,7 +669,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     def _on_report(self) -> None:
         """About the fields as they are, saved or not."""
-        typed = self._typed()
+        typed = self._typed(for_a_report=True)
         if typed is None:
             return
         connection, _key = typed
@@ -684,7 +711,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             self._end_test()
         connection, key = typed
         values = {name: getattr(connection, name) for name in (
-            "server_type", "base_url", "model", "sampling_mode", "context_tokens", "connect_timeout_s", "stall_timeout_s", "wall_timeout_s", "auth")}
+            "server_type", "base_url", "model", "sampling_mode", "context_tokens", "connect_timeout_s", "stall_timeout_s", "wall_timeout_s", "auth", "ca_file")}
         values["label"] = self.name_edit.text()
         saved = self._store.update(connection.id, **values) if self._store.find(connection.id) else self._store.add(values.pop("base_url"), **values)
         failed = False

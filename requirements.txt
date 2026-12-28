@@ -102,6 +102,7 @@ tokenizers==0.22.2
 tqdm==4.67.3
 trafilatura==2.0.0
 recipe-scrapers==15.9.0
+truststore==0.10.5
 typer==0.24.1
 typing-inspection==0.4.2
 typing_extensions==4.15.0

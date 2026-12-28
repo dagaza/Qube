@@ -69,6 +69,8 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 **Addresses with http://** aren't encrypted. On your own network Qube warns you, because others there could read your chats and your key. For a server on the internet Qube refuses them: use `https://`.
 
+**Certificates:** for `https://` servers Qube trusts the certificates that your system trusts, with those that your company's IT has installed. If your company's own authority isn't installed on this computer, ask for its root certificate as a PEM file and choose it in **Manage connections…** → **More options** → **Certificate file of the server's issuer**. It counts for that connection only, beside the system's certificates. There is no way to switch the check off.
+
 ## Behind a proxy
 
 Qube reaches servers through the **proxy** that your system is set to, as other programs do. A server on this computer is always asked directly.
@@ -84,7 +86,7 @@ Qube reaches servers through the **proxy** that your system is set to, as other 
 ## What doesn't work yet
 
 - **Azure OpenAI**, and sign-in with a company account or a token that is renewed. An API key is needed.
-- Servers whose certificate comes from your **company's own authority**, and servers that ask for a **client certificate**.
+- Servers that ask for a **client certificate**.
 - APIs that aren't compatible with OpenAI's. A gateway such as LiteLLM can translate for them.
 - **Embeddings, search, voice** and the small background models always run on this computer.
 

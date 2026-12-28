@@ -14,11 +14,11 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.inference import consent, secrets
+from core.inference import certificates, consent, secrets
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.errors import (
     PROXY_MAY_PASS, Failure, RequestFailed, from_exception, from_problem, from_response, no_key, refusal_of, retry_after, unreadable,
-    unusable_proxy,
+    unusable_file, unusable_proxy,
 )
 from core.inference.locality import check_url, forget, host_of
 from core.inference.network import ProxyUnusable, place_of, proxy_for
@@ -193,6 +193,8 @@ class InferenceClient:
                     )
                 opened = streamed
                 yield reply
+        except certificates.FileUnusable as e:  # nothing was sent
+            raise RequestFailed(unusable_file(connection, str(e))) from None
         except (httpx.HTTPError, httpx.InvalidURL) as e:
             forget(host_of(url))
             failure = from_exception(e, connection, opened=opened, silence_s=silence_s, tls=_tls_error(e), proxy=through)

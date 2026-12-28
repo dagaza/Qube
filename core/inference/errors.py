@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from core.inference.certificates import why_refused
 from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import Problem
 from core.inference.secrets import redact
@@ -90,8 +91,8 @@ def from_exception(exc: Exception, connection: InferenceConnection, *, opened: b
         return _from_proxy(str(exc)[:3], connection, proxy)
     timed_out = isinstance(exc, httpx.TimeoutException)
     if isinstance(tls, ssl.SSLCertVerificationError):
-        return Failure("TlsUntrusted", f"Qube doesn't trust the certificate of {label} ({_host(connection)}). Check the address, or ask "
-                                       "whoever runs the server.", detail=type(exc).__name__)
+        why = _UNTRUSTED[why_refused(tls, connection.ca_file)].format(file=", nor in the certificate file" if connection.ca_file else "")
+        return Failure("TlsUntrusted", f"Qube doesn't trust the certificate of {label} ({_host(connection)}){why}", detail=type(exc).__name__)
     if tls is not None and not opened:
         return Failure("Unreachable", f"{label} ({_host(connection)}) doesn't answer over https://. Check the address and the port; some servers "
                                       "only take http://.", detail=type(tls).__name__)
@@ -122,6 +123,21 @@ def _from_proxy(status: str, connection: InferenceConnection, proxy: str) -> Fai
     else:
         text = f"The proxy {proxy} doesn't let Qube through to {label} ({status}). {_EXCEPT_IT}"
     return Failure("ProxyFailed", text, detail=status)
+
+
+_UNTRUSTED = {  # by certificates.why_refused
+    "issuer": ": its issuer isn't among those that this computer trusts{file}. If your company issued it, ask for its root certificate and "
+              "choose the file in Manage connections → More options. Otherwise check the address.",
+    "name": ": it was issued for another address. Check the address, or ask whoever runs the server.",
+    "date": ": it has expired, or isn't valid yet. Check this computer's date, or ask whoever runs the server.",
+    "no_list": ": this computer has no list of trusted authorities. On Linux, install the package ca-certificates.",
+    "": ". Its issuer may be unknown here, or it was issued for another address or has expired. Check the address, or ask whoever runs the server.",
+}
+
+
+def unusable_file(connection: InferenceConnection, why: str) -> Failure:
+    """Nothing was sent."""
+    return Failure("CaFileUnusable", f"{why} See {connection.label} in Manage connections → More options.")
 
 
 def unusable_proxy(connection: InferenceConnection, socks_at: str) -> Failure:

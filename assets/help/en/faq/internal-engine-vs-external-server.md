@@ -102,7 +102,8 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 |---|---|
 | **Can't reach** the server | Start the server, then ask again. For one elsewhere, check the address in **Manage connections…** |
 | **Needs a key**, or **rejected the credentials** | Enter the key again in **Manage connections…** |
-| **Doesn't trust the certificate** | Check the address, or ask whoever runs the server |
+| **Doesn't trust the certificate** | Follow the reason in the line. For your company's own authority, choose its certificate file under **More options** in **Manage connections…** |
+| Can't read the **certificate file** | Choose the file again under **More options** in **Manage connections…** |
 | **Is busy** | Qube has already tried again. Wait a moment |
 | **No model loaded**, or no model with that name | Load it on the server, or pick one under **Model** in **Settings → AI & Models** |
 | **Longer than the model's context window** | Give the model a longer context on the server, lower **Context limit**, or start a new chat |

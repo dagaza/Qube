@@ -20,6 +20,7 @@ from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, AuthSpe
 from core.paths import user_data_root
 from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error, finish, model_list, stream, text
+from tests.fixtures.made_up_ca import MadeUpCa
 from ui.views.settings.connection_dialog import ConnectionDialog
 from ui.views.settings.handlers.ai_models import MANAGE_CONNECTIONS, AiModelsHandlersMixin, provider_choices
 
@@ -190,11 +191,11 @@ def test_with_the_address_and_the_key_only(open_dialog, store, server, keychain)
 # ---------------------------------------------------------------- adding and changing
 
 
-def test_every_field_is_saved_and_shown_again(open_dialog, store) -> None:
+def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> None:
     dialog = open_dialog()
     dialog.new_btn.click()
     typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "model": "gemma", "window": "32,768",
-             "env": "LAB_KEY", "connect": "5", "stall": "60", "wall": "1200"}
+             "env": "LAB_KEY", "ca": MadeUpCa(tmp_path).file, "connect": "5", "stall": "60", "wall": "1200"}
     for name, value in typed.items():
         dialog._edits[name].setText(value)
     _pick(dialog.type_btn, "OpenAI-compatible")
@@ -204,6 +205,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store) -> None:
     own = store.all()[-1]
     assert (own.label, own.server_type, own.model, own.sampling_mode, own.context_tokens) == ("Lab", "openai", "gemma", "qube_settings", 32768)
     assert (own.connect_timeout_s, own.stall_timeout_s, own.wall_timeout_s, own.auth) == (5, 60, 1200, AuthSpec("header", "X-API-Key", "LAB_KEY"))
+    assert own.ca_file == typed["ca"]
     _choose(dialog, "LM Studio")
     _choose(dialog, "Lab")
     assert {n: e.text() for n, e in dialog._edits.items()} == typed | {"key": "", "window": "32768"}
@@ -222,6 +224,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store) -> None:
     ("header", "Host", "This can't be the name of the header"), ("key", "schlüssel", "a character that no key has"), ("window", "lots", "such as 32768"),
     ("window", "32", "such as 32768"), ("window", "nan", "such as 32768"), ("env", "not a name", "isn't the name of an environment variable"),
     ("connect", "0", "a number of seconds"), ("stall", "-3", "a number of seconds"), ("wall", "inf", "a number of seconds"),
+    ("ca", "ca.pem", "Enter the whole path"),
 ])
 @pytest.mark.parametrize("button", ["save_btn", "test_btn"])
 def test_what_can_t_be_used_is_said_beside_its_field(open_dialog, store, field, value, says, button) -> None:
@@ -694,3 +697,37 @@ def test_the_menu_opens_it_and_the_worker_follows(store, monkeypatch) -> None:
     assert opened == [], "once the menu is closed"
     _wait(lambda: opened)
     assert opened == [(host, False)] and happened == ["reload", "label"] and set(BUILTINS) == {LMSTUDIO_ID, OLLAMA_ID}
+
+
+# ---------------------------------------------------------------- a certificate file (C15b)
+
+
+def test_choosing_a_certificate_file(open_dialog, store, monkeypatch, tmp_path) -> None:
+    file = MadeUpCa(tmp_path).file
+    answers = iter([(file, ""), ("", "")])
+    monkeypatch.setattr(mod.QFileDialog, "getOpenFileName", lambda *_a, **_kw: next(answers))
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://127.0.0.1:9/v1")
+    dialog.more_btn.setChecked(True)
+    dialog.ca_btn.click()
+    assert dialog.ca_edit.text() == file
+    dialog.ca_btn.click()  # cancelled
+    _save(dialog)
+    assert store.all()[-1].ca_file == file
+    _choose(dialog, "LM Studio")
+    assert not dialog.ca_btn.isEnabled() and dialog.ca_edit.text() == ""
+    _choose(dialog, "127.0.0.1")
+    assert dialog.ca_btn.isEnabled() and dialog.ca_btn.isVisible() and dialog.ca_edit.text() == file  # "More options" is open for it
+
+
+def test_a_report_when_the_certificate_file_has_gone(open_dialog, store, tmp_path) -> None:
+    store.add("https://127.0.0.1:9/v1", label="Lab", ca_file=str(tmp_path / "gone.pem"))
+    dialog = open_dialog()
+    _choose(dialog, "Lab")
+    dialog.test_btn.click()
+    assert _error(dialog)[0] == "ca" and "isn't there any more" in _error(dialog)[1] and dialog._stop is None
+    QApplication.clipboard().clear()
+    dialog.report_btn.click()
+    said = QApplication.clipboard().text()
+    assert "Certificates: the system's, and a file" in said and "gone.pem" not in said

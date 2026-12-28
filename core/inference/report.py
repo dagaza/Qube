@@ -68,6 +68,8 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
         where = [f"environment variable ({'set' if os.environ.get(auth.env_var) else 'not set'})"] if auth.env_var else []
         where += [f"stored ({at})"] if (at := secrets.where(connection.id)) else []
         yield f"Sign-in: API key{' in a custom header' if auth.type == 'header' else ''}, {', '.join(where) or 'not stored'}"
+    if connection.ca_file:
+        yield "Certificates: the system's, and a file"  # its path can hold a name
     if failure:
         yield f"Now: {reason_of(failure)}"
 
