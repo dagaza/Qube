@@ -490,8 +490,7 @@ class InferenceConnection:
     wall_timeout_s: float = 900
     context_tokens: int | None = None        # declared by the user or the policy
     # learned: only in the settings, not in here (C8a): {models: {model_id: ModelCapabilities}}
-    managed: bool = False                    # from managed config: read-only in the UI
-    locality_label: str = ""                 # policy override for the §5.13 label
+    # managed: a property, from the id "managed:…"; the §5.13 label of its place is in the policy (C21b)
 ```
 
 - **Storage (CD7):**
@@ -2704,7 +2703,7 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 | Package `core/policy/`, without Qt and without `core.app_settings`, which reads it. Not in `core/inference/`: certificates and first-run models need it too | C21a | All |
 | `policy.current() -> Policy`, read once and kept; `policy.state()`: where it came from, its error, the keys that were ignored | C21a | All |
 | `Policy.trusted`: only an administrator can have written it (CD70) | C21a | C21b, C22c |
-| `InferenceConnection.managed: bool`, `.locality_label: str`; ids `managed:<id>` | C21b | C21c, C22b, C22c |
+| `policy.managed(id) -> ManagedConnection or None`, with `.connection`, `.locality_label`, `.consent_given`; `InferenceConnection.managed` (from the id); ids `managed:<id>` | C21b | C21c, C22b, C22c |
 | `policy.restrictions() -> Restrictions`: empty without the licence | C22b | C22c, C23a |
 | Error kind `PolicyBlocked`; `restrictions().problem_with(connection) -> Problem or None` | C22c | The report, Test connection |
 | `client.stream_chat(…, task=)`, `.complete(…, task=)`, `.get_json(…, task=)` | C23a | — |
@@ -2759,6 +2758,14 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** the user's key goes to another server when the policy changes the address. That is meant (a server moves), and only an administrator can do it. With a policy from the variable it is the user's own doing.
 - **Tests:** `tests/test_policy_connections.py`; the existing store tests unchanged.
 - **Acceptance:** a turn, a helper job and Test connection work on a managed connection against the fake server; an edited settings file can't change its address; a backup holds nothing of it but what was learned.
+- **As built (2026-12-28, `e638d184`):** the store lists the policy's connections first, then the built-in ones, then the user's own.
+  - `policy.managed(id)` gives the policy's part. `InferenceConnection.managed` is read from the id, and the settings can't make up such an id. The place's name stays in `ManagedConnection`, so neither is a new field.
+  - **Not in the brief:** when the policy gives a connection another address, what was learned and the user's model belong to another server, and are forgotten. The settings keep a mark of the address for that, not the address.
+  - A model that the policy names stays, whatever is chosen. The user's earlier choice is kept, and counts again when the policy leaves the model open.
+  - Consent and command count for exactly the policy's address and command, and are written nowhere. Without a trusted policy Qube asks, as for the user's own.
+  - When the policy is gone, Qube uses LM Studio. When it comes back, so does the choice.
+  - **Until C21c** the connection dialog shows managed connections as if they could be changed, and saving one fails.
+  - **Checked:** 17 new tests, three of them with a chat, a helper job and Test connection each (key from a variable, the user's own key, a command); 22 of 22 deliberate breakages noticed; the CI imitation passes with all 1,737 connection and policy tests; 0 of 128 prompts changed. Full suite: 27,169 tests, only the 2 known failures.
 
 **Brief (2026-12-28): C21c — what the user sees.** Size M.
 - **Change and why:** the user can tell what their organisation set up, and why something can't be changed. CD13, CD71, CD74.
@@ -3386,7 +3393,8 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 2's PR #155 is merged (`100ee07`, 2026-12-28, CI green). It isn't released yet. The owner's checks on screen are open (`../qube-scratch/inference/gate2/ONSCREEN.md`); what they find is fixed on a branch of its own.
 - Phase 3's kick-off review is written (§6), on `feat/inference-connections-phase3`. No product code. The owner agreed to CD70–CD80 on 2026-12-28.
 - C21a is built (`a3c5d049`): a policy is found and checked. Nothing uses it yet.
-- **Next:** C21b.
+- C21b is built (`e638d184`): the policy's connections can be used.
+- **Next:** C21c.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3485,6 +3493,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Phase 2 | Merged | #155, `100ee07` | By the owner; CI green. Not released yet; the checks on screen are open |
 | 2026-12-28 | Phase 3 kick-off review | Approved by the owner; CD70–CD80 agreed | `5e33692` | Code reference `100ee07`. CV99–CV106 and Q17 added, Q10 closed; §5.16 rewritten; briefs for nine stages; no code |
 | 2026-12-28 | C21a | Built; a Mac and a packaged build are open | `a3c5d049` | A policy is found and checked (CD70, CD71) |
+| 2026-12-28 | C21b | Built | `e638d184` | The policy's connections, read-only (CD72, CD74) |
 
 ---
 
