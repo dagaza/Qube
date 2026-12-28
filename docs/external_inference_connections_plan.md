@@ -2910,6 +2910,13 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Content:** every channel with an example that a test reads and checks; what is free and what needs Team; keys through variables or a token command; CD29's variables, with their gaps (CV80); lean installs (CD28); checking a policy before the roll-out (`--check-policy`); what restrictions and the record don't do: they guard against mistakes, not against an administrator, and cover only the chat model's server.
 - **Tests:** the guide's examples are run through C21a's validation; the five help checks.
 - **Acceptance:** each example passes as printed.
+- **As built (2026-12-28, `ed113b38`):** `docs/managed-configuration.md` for administrators, the help page `faq/managed-by-your-organisation.md` for users (help 1.0.68), a part of its own in the privacy policy, a line in the README, three entries in the CHANGELOG.
+  - **The guide is tested against the code** (`tests/test_managed_configuration_guide.py`): its five policies and the macOS profile are run through the check, the rules' table through `fits`, and the lists of keys, editions, places, sign-ins, record fields and quoted messages are compared with the code. A new key without a place in the guide fails a test.
+  - **Measured for the guide (CD29),** with a made-up authority on this computer: `SSL_CERT_FILE` counts for model servers, web search and the check for updates, but not for downloads; `REQUESTS_CA_BUNDLE` for downloads and web search, but not for the other two. So the guide recommends `use_system_certificates`. `HF_ENDPOINT` reaches downloads and the Model Manager's search; `HF_HUB_OFFLINE=1` stops that search. CV80's gaps are named.
+  - **Not in the brief:** the guide says that a record of requests may need a works council's consent or a notice, depending on the country.
+  - **Known limit of the help's search:** a question with the word "Settings" lifts all settings pages, so "Why does Settings say that my organisation …" finds the new page third. Its ready-made answer is found. As before for all pages; not changed.
+  - **Checked:** 19 new tests and 3 new questions for the help's search; 24 deliberate breakages in guide, help, README and code: all noticed but one, which left the text true; the five help checks pass; the CI imitation passes; 0 of 128 prompts changed. Full suite: 27,513 tests, the 2 known failures and `test_stale_socket_without_ack_allows_listen`, whose socket was taken while the eight parts ran side by side; it passes alone (8 of 8), and so does its whole part.
+  - **Not checked:** the commands for Windows and macOS on such computers; the profile on a Mac; `--check-policy` in a packaged build.
 
 ### Phase 4 — Enterprise (C24–C25)
 
@@ -3461,7 +3468,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C22b is built (`c66971f7`): the policy decides about the engine and the user's own servers.
 - C22c is built (`3ce30857`): the policy decides which addresses may be used.
 - C23a is built (`9d87f51f`): with a policy that asks for it, each request to a server has a line in a file.
-- **Next:** C23b.
+- C23b is built (`ed113b38`): the guide for administrators and the help page for users.
+- **Next:** the Phase 3 gate (§7.8).
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3567,6 +3575,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C22b | Built | `c66971f7` | The engine and the user's own servers; the licence in `--check-policy` (CD76) |
 | 2026-12-28 | C22c | Built | `3ce30857` | Which addresses may be used (CD75, CD80) |
 | 2026-12-28 | C23a | Built | `9d87f51f` | The egress record (CD25, CD79) |
+| 2026-12-28 | C23b | Built | `ed113b38` | The guide, the help page, the privacy policy (CD29, CD80) |
 
 ---
 
