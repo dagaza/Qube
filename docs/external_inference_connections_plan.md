@@ -2440,6 +2440,15 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** another company's gateway has another path: only Azure's own host names are treated so.
 - **Tests:** pasted addresses of each kind; a fake server that behaves as Microsoft's pages say: `api-key` only, `max_completion_tokens` only, no temperature, a first chunk with an empty `choices`, a content filter at both places.
 - **Acceptance:** the contract tests, and one manual check when a resource is there. Until then the help calls it untested.
+- **As built (2026-12-28, `1f7cb2b`):** `connections.is_azure(url)` and `InferenceConnection.on_azure`, by the host's name alone.
+  - Hosts: `.openai.azure.com`, `.services.ai.azure.com`, `.cognitiveservices.azure.com`, and `.openai.azure.us` for the government of the United States (Microsoft's list of its endpoints). Microsoft's pages show the v1 path for the first two.
+  - `clean_address` gives `/openai/v1` for the host alone, `/openai`, `/v1` and what follows `/openai/v1`. A connection saved with `/v1` is read with the right path. An older address (`/deployments/`, `?api-version=`, a project's) is refused with advice, which doesn't repeat it.
+  - The dialog suggests the header `api-key` when the address becomes one of Azure's and no sign-in is chosen, once.
+  - The deployment is never guessed from the list of models, and a name that the list lacks is no note. `DeploymentNotFound` is `ModelMissing`, with advice of its own.
+  - A content filter needed nothing new, on a question or in a reply.
+- **Checked:** 43 new tests against a made-up server that behaves as Microsoft's pages say (read 2026-12-28); 25 breakages, all caught, two only after a test was added. Suite: 26,833 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** a real resource. Open there: which header takes the key (one page says `api-key`, another a bearer token), what the list of models names, and the v1 path on the other two hosts. The help says that it is untested.
+- **Open:** on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C16b — a token from a command.** Size M.
 - **Change and why:** CD24: Entra ID, gcloud and secret managers, whose tokens last an hour or so.
@@ -3128,14 +3137,15 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c and C15g.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g and C16a.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
 - C15c is built (`7f8e3e4`): a client certificate.
 - C15b, C15c and C15g are checked live with the owner's nginx (HTTPS on 8443, with a client certificate on 8444, a private CA for 30 days). Open: the CA installed in the system.
 - C15g is built (`efafa86`): the proxy for each connection.
-- **Next:** C16a.
+- C16a is built (`1f7cb2b`): Azure's addresses, against a made-up server.
+- **Next:** C16b.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3220,6 +3230,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C15b | Built, checked live; the check on screen is open | `727a2d9` | `truststore`, and one file for each connection. CV89–CV92 |
 | 2026-12-28 | C15c | Built, checked live; the check on screen is open | `7f8e3e4` | A client certificate, with its key in the same file or beside it. CV93 |
 | 2026-12-28 | C15g | Built; the check on screen is open | `efafa86` | The system's proxy, none, or another one, for each connection |
+| 2026-12-28 | C16a | Built; a check with a real resource and on screen is open | `1f7cb2b` | Azure OpenAI: the address, the header, the deployment's name |
 
 ---
 
