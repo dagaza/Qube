@@ -41,7 +41,9 @@ def _compact_assessment():
 
 
 @pytest.fixture
-def bootstrap_panel(qtbot):
+def bootstrap_panel(qtbot, monkeypatch):
+    # Else each run asks the internet for the sizes, and goes on doing so during the tests after these.
+    monkeypatch.setattr("ui.bootstrap_consent_dialog.BootstrapMetadataWorker.start", lambda _self: None)
     panel = BootstrapConsentPanel()
     qtbot.addWidget(panel)
     return panel

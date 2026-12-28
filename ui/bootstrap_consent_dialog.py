@@ -493,7 +493,8 @@ class BootstrapConsentPanel(QWidget):
             finalize_window_branding(self)
         QTimer.singleShot(0, self._refresh_list_section_layout)
         if self._metadata_worker is None:
-            self._metadata_worker = BootstrapMetadataWorker(self)
+            self._metadata_worker = BootstrapMetadataWorker()  # no parent: it may outlive this screen
+            self.destroyed.connect(self._metadata_worker.stop)
             self._metadata_worker.finished_ok.connect(self._on_metadata_resolved)
             self._metadata_worker.failed.connect(self._on_metadata_failed)
             self._metadata_worker.start()
