@@ -1654,6 +1654,11 @@ def set_native_reasoning_display_enabled(enabled: bool) -> None:
     _store().set(KEY_NATIVE_REASONING_DISPLAY, bool(enabled))
 
 
+def is_think_on() -> bool:
+    """The Think button's state, on both engines: off until the user switches it on (external inference plan, CD59)."""
+    return bool(get_native_reasoning_display_user_override())
+
+
 def effective_native_reasoning_display_enabled(
     *,
     engine_mode: str = "external",

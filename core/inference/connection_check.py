@@ -314,7 +314,7 @@ class _Run:
                 return
             if text.strip() and not self._reasoned:
                 check.facts["thinking_off"] = name
-                self.say("thinking", "ok", "The model thinks before it answers. Qube can switch that off for background jobs.")
+                self.say("thinking", "ok", "The model thinks before it answers. Qube can switch that off: for chats with the Think button, for background jobs by itself.")
                 return
         self.say("thinking", "note", "The model thinks before it answers, and that can't be switched off. Background jobs take longer.", "stays")
 

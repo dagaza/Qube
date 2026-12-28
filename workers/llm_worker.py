@@ -70,7 +70,7 @@ from core.inference.request_builder import chat_request, normalize_roles, prompt
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
-from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, not_known_to, switches_for
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, ask_without, not_known_to, switches_for
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
@@ -86,7 +86,7 @@ from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
 from core.prompt_renderers import render_messages
 from core.prompt_layout import PromptLayoutResolution, resolve_prompt_layout
-from core.reasoning_channel import REASONING_STREAM_EXTRA_S, strip_saved_reasoning
+from core.reasoning_channel import CUT_SHORT_ENDED, CUT_SHORT_TOKENS, REASONING_STREAM_EXTRA_S, strip_saved_reasoning
 from core.redacted_thinking_filter import RedactedThinkingStreamFilter
 from core.native_meta_leading_strip import LeadingMetaInstructionStripper
 from core.output_degeneration import OutputDegenerationStreamObserver
@@ -890,6 +890,15 @@ class LLMWorker(QThread):
             return model_name(server.connection.model)
         return model_name(server.model[1])
 
+    def may_choose_to_think(self) -> bool:
+        """Whether the Think button means something for the external server's model: it was seen to think, and Qube doesn't
+        know that it always does. Asks no server (C17b)."""
+        if not self._uses_external_http():
+            return False
+        connection, model = self.connection, self._external_model_name()
+        facts = ConnectionStore().capabilities(connection, model)
+        return bool(facts.get("thinks")) and facts.get("thinking_off") != STAYS and (connection.id, connection.base_url, model) not in self._always_thinks
+
     def _resolve_turn_prompt_layout(self) -> PromptLayoutResolution:
         """
         Resolved layout for this turn (PR1: observability only; messages unchanged).
@@ -1560,6 +1569,8 @@ class LLMWorker(QThread):
     def _learn_about_the_switch(self, connection: InferenceConnection, switch: str, reply: TurnResult) -> None:
         """What a reply teaches that the user wanted without thinking. ``switch``: the one it was asked for with; empty when
         none of them worked."""
+        if self._cancel_requested and not reply.text.strip():
+            return  # not every switch was tried
         model = self._external_model_name()
         counted = reply.usage.reasoning_tokens if reply.usage and not reply.answer_as_reasoning else None
         if reply.reasoned or counted:
@@ -3007,7 +3018,8 @@ class LLMWorker(QThread):
 
         ``think`` (S63, D149): the user had Think on as the request started. On the internal
         engine the job reasons when the model can and the context holds the budget; the result
-        carries the reasoning, or why there was none. An external engine never gets Qube's Think.
+        carries the reasoning, or why there was none. On an external server a model that thinks
+        by itself does so with Think on, and is asked not to with Think off (C17b).
         """
         from core import helper_progress_wait as hpw
 
@@ -3046,7 +3058,7 @@ class LLMWorker(QThread):
                 threading.Thread(
                     target=copy_context().run,  # the thread asks this job's server
                     args=(self._stream_helper_over_http, messages, temperature, max_tokens, out, done, progress, job_cancel),
-                    kwargs={"task": task, "read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
+                    kwargs={"task": task, "think": bool(think), "read_timeout_s": float(wait_kw.get("quiet_phase_s", hpw.QUIET_PHASE_S)) + 60.0},
                     name="helper-http-stream",
                     daemon=True,
                 ).start()
@@ -3060,11 +3072,11 @@ class LLMWorker(QThread):
 
         seconds = time.monotonic() - t0
         tokens = int(progress.get("tokens") or 0)
-        reasoning = progress.get("reasoning") if internal else None
+        reasoning = progress.get("reasoning")
         if not think:
             skipped = ""
         elif not internal:
-            skipped = "external"
+            skipped = "" if reasoning else "model"
         else:
             skipped = str(progress.get("reasoning_skipped") or "")
         if ended == hpw.WAIT_DONE:
@@ -3115,11 +3127,11 @@ class LLMWorker(QThread):
         )
 
     def _ask_for_a_job(self, connection: InferenceConnection, task: PrimaryEngineTask, send: Callable[[dict[str, Any], int], JobReply], *,
-                       may_think: bool = False, cancelled: Callable[[], bool] = lambda: False) -> JobReply:
+                       may_think: bool = False, cancelled: Callable[[], bool] = lambda: False, think: bool | None = None) -> JobReply:
         """Send a helper job, again if need be until it brings more than thinking, and keep what that teaches about the model.
 
         Only a kind of job whose limit was too small for this model's thinking goes without it from then on (CD56): the
-        others may do better with it (CV73).
+        others may do better with it (CV73). ``think``: the user's wish for the report (C17b).
         """
         model, kind = self._external_model_name(), str(getattr(task, "value", task))
         key = (connection.id, connection.base_url, model)
@@ -3141,7 +3153,12 @@ class LLMWorker(QThread):
         saved = facts.get("jobs_without_thinking")
         without = [name for name in saved if isinstance(name, str)] if isinstance(saved, list) else []
         known = STAYS if key in self._always_thinks else str(facts.get("thinking_off") or "")
-        reply = ask(watched, known, learn, may_think=may_think or kind not in without, cancelled=cancelled)
+        ways = [] if known == STAYS else switches_for(facts, think)
+        reply = ask_without(watched, ways, known, learn, cancelled=cancelled)
+        if reply is None:  # no such wish, or no switch helps
+            reply = ask(watched, STAYS if ways else known, learn, may_think=may_think or kind not in without, cancelled=cancelled)
+            if ways and reply.reasoned:
+                learn(STAYS)
         if ran_out and not may_think and not cancelled() and kind not in without:
             ConnectionStore().learn(connection, model, jobs_without_thinking=sorted([*without, kind]))
         if thought and not facts.get("thinks"):
@@ -3160,18 +3177,19 @@ class LLMWorker(QThread):
         *,
         task: PrimaryEngineTask,
         read_timeout_s: float,
+        think: bool = False,
     ) -> None:
         """External engine: stream one helper reply, filling ``progress`` like the native engine.
 
-        This is Deep Research's report. It may think, until the user can choose (C17); it is asked for again without
-        thinking only when nothing else came.
+        This is Deep Research's report, and ``think`` the user's choice for it. With thinking on it is asked for again
+        without only when nothing else came; what the model thought until then is kept.
         """
         text = ""
         n_tokens = 0
         now = time.monotonic()
         progress.update(started_at=now, phase_at=now, phase="reading")
         connection = _server_of(self).connection
-        status, only_thinking = "ok", False
+        status, only_thinking, room = "ok", False, 0
         how: dict[str, Any] = {"tries": 0}
 
         def send(fields: dict[str, Any], times: int) -> JobReply:
@@ -3180,19 +3198,21 @@ class LLMWorker(QThread):
                 progress.update(phase_at=time.monotonic(), phase="reading", text="")
             progress.pop("usage", None)
             payload = chat_request(
-                connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
+                connection, asked, max_tokens=max_tokens * times + (0 if fields else room), sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
             reader = inference_client.stream_chat(connection, payload | fields, timeouts=(30, read_timeout_s), model=self._external_model_name())
             try:
-                return read(reader.events(job_cancel.is_set))
+                return read(reader.events(job_cancel.is_set), keep=think and not fields)
             finally:
                 reader.close()
 
-        def read(events: Iterable[Any]) -> JobReply:
+        def read(events: Iterable[Any], *, keep: bool) -> JobReply:
             nonlocal n_tokens
             text, end, reasoned, finished = "", "", False, False
             thoughts: list[str] = []
+            shown: list[str] = []  # the thinking wherever it came, for the block above the report
+            began = ended = 0.0
 
             def noted() -> Iterator[Any]:
                 for event in events:
@@ -3202,6 +3222,11 @@ class LLMWorker(QThread):
 
             for event in separate(noted()):
                 reasoned = reasoned or isinstance(event, (Reasoning, WasReasoning))
+                if isinstance(event, (Content, Reasoning, WasReasoning)) and event.text:
+                    began = began or time.monotonic()
+                    if not isinstance(event, Content):
+                        shown.append(event.text)
+                        ended = time.monotonic()
                 if isinstance(event, Usage):
                     progress["usage"] = event
                 if finished:
@@ -3232,12 +3257,18 @@ class LLMWorker(QThread):
                 if isinstance(event, Content) and event.text:
                     text += event.text
                     progress["text"] = text
-            return JobReply(text, end, reasoned, "".join(thoughts))
+            reply = JobReply(text, end, reasoned, "".join(thoughts))
+            if keep and (thinking := "".join(shown).strip()):
+                cut = "" if not reply.only_thinking else CUT_SHORT_ENDED if end == "stop" else CUT_SHORT_TOKENS
+                progress["reasoning"] = {"text": thinking, "seconds": ended - began, "tokens": len(shown), "cut_short": cut}
+            return reply
 
         try:
             connection = self._connection_for_request()
             asked = _helper_messages(connection, messages)
-            reply = self._ask_for_a_job(connection, task, send, may_think=True, cancelled=job_cancel.is_set)
+            facts = ConnectionStore().capabilities(connection, self._external_model_name())
+            room = CHAT_ALLOWANCE_TOKENS if facts.get("thinks") else 0  # as in a chat: the limit is for the report itself
+            reply = self._ask_for_a_job(connection, task, send, may_think=True, cancelled=job_cancel.is_set, think=think)
             text, only_thinking = reply.text, reply.only_thinking
             if job_cancel.is_set():
                 progress["cancelled"] = True

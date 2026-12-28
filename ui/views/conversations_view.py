@@ -176,7 +176,7 @@ from core.composer_mention_trigger import (
 )
 from core.app_settings import (
     get_engine_mode,
-    get_native_reasoning_display_user_override,
+    is_think_on,
     get_ui_assistant_message_background,
     set_native_reasoning_display_enabled,
 )
@@ -4947,6 +4947,7 @@ class ConversationsView(QWidget):
                 enforced_skills=enforced_skills,
                 persist_content=raw,
                 input_source=INPUT_SOURCE_TEXT,
+                think=is_think_on(),
             )
             self._sync_telemetry_session_egress(str(self.active_session_id))
 
@@ -4975,6 +4976,7 @@ class ConversationsView(QWidget):
             enforced_skills=enforced_skills,
             persist_content=raw,
             input_source=INPUT_SOURCE_TEXT,
+            think=is_think_on(),
         )
         self._sync_telemetry_session_egress(str(self.active_session_id))
         return True
@@ -5036,7 +5038,7 @@ class ConversationsView(QWidget):
                 "knowledge_service": SERVICE_SCIENTIFIC_EVIDENCE,
                 "deep_research_force_thorough": force_thorough,
                 # S63 (D149): the synthesis follows the Think setting the user has now.
-                "think": bool(get_native_reasoning_display_user_override()),
+                "think": is_think_on(),
             }
         )
 
@@ -5098,6 +5100,8 @@ class ConversationsView(QWidget):
             self._deep_research_session_id = None
             self._deep_research_in_progress = False
             self._refresh_send_stop_button()
+        if get_engine_mode() == "external":
+            self.refresh_think_toggle()  # as after a reply
 
         status = str(payload.get("status") or "")
         if status == "cancelled":
@@ -5738,7 +5742,8 @@ class ConversationsView(QWidget):
             return False
 
     def refresh_think_toggle(self) -> None:
-        """Sync Think button from native engine telemetry (ExecutionPolicy projection only)."""
+        """Sync the Think button: from the native engine's telemetry (ExecutionPolicy projection only), or for an external
+        server from what Qube has learned about its model (C17b). One setting for both."""
         if not hasattr(self, "think_btn"):
             return
         eng = self.workers.get("native_engine") if self.workers else None
@@ -5751,6 +5756,8 @@ class ConversationsView(QWidget):
             and bool(snap.get("supports_thinking_tokens"))
         )
         eff_on = bool((snap or {}).get("ui_display_thinking", False))
+        if mode == "external":
+            capable, eff_on = bool(self.llm and self.llm.may_choose_to_think()), is_think_on()
         self.think_btn.blockSignals(True)
         try:
             self.think_btn.setVisible(capable)
@@ -6568,6 +6575,8 @@ class ConversationsView(QWidget):
         self._restore_send_mode_if_idle()
 
     def on_llm_response_finished(self, session_id: str, final_text: str = "") -> None:
+        if get_engine_mode() == "external":
+            self.refresh_think_toggle()  # the reply may have shown that the model thinks, or that it always does
         sid = str(session_id or "")
         if sid:
             self._pending_stream_tokens_by_session.pop(sid, None)

@@ -36,7 +36,7 @@ The line under **Model** says whether the server is connected, where it is, and 
 | **Temperature** and the other sampling settings | Apply to every reply | Apply to a server on this computer. A server elsewhere uses the model's own settings (see below) |
 | **Max reply tokens** | Applies | Applies |
 | **Chat history** window | Qube trims messages before the request | Qube trims messages before the request |
-| **Think** button | Shown for models that can reason | Not shown; the thinking still appears (see below) |
+| **Think** button | Shown for models that can reason | Shown once the model was seen to think, unless it always does (see below) |
 | VRAM while chatting | Qube holds the loaded `.gguf` | Qube **unloads** native model when you switch to External |
 
 ## External Server: context limit quirks
@@ -86,7 +86,10 @@ Reasoning models such as Qwen3 or gpt-oss think before they answer.
 
 - **On screen:** the thinking goes in a folded block above the reply. It says **Thinking…** with the seconds, then **Thought for** and the time. Click it to read the thinking.
 - **Apart from the answer:** the thinking isn't copied with the reply, sent back to the model with your next message, or used for memories. It isn't read aloud either. Some models only show at the end that a text was thinking; Qube then moves it to the block, but may already have read a few sentences aloud.
-- **Turning it off:** the **Think** button is for the Internal Engine. For an External Server, look for a setting on the server, or choose a model that doesn't reason. For its background jobs, such as picking out memories, Qube switches the thinking off by itself where the server allows it.
+- **Turning it on or off:** use the **Think** button under the message field. It's off until you switch it on, and it's the same setting as on the Internal Engine. With **Think** off, Qube asks the server for a reply without thinking, which starts much sooner. With **Think** on, the model thinks first, which can help with hard questions. A click during a reply counts from your next message.
+- **When the button appears:** Qube can't know beforehand whether a model thinks. The first reply of a new model may therefore come with thinking, and the button appears after it. **Test connection** finds out earlier.
+- **Models that always think:** some models, or their servers, don't let Qube switch the thinking off. The button then goes away, and Qube tries again after a restart. Look for a setting on the server, or choose another model.
+- **Background jobs:** for jobs such as picking out memories, Qube switches the thinking off by itself where the server allows it. The button doesn't change that. Deep research's report follows the button.
 - **Its length:** Qube gives such a model extra room for thinking, so that **Max reply tokens** counts for the answer.
 - **No answer after the thinking:** Qube asks once more without the thinking, where the server allows it. Otherwise see **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
 

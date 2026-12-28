@@ -16,7 +16,7 @@
 
 **AI & Models** is the control centre for how Qube runs language models. Choose between **Internal Engine (native)** (local `.gguf` models on your machine) and **External Server** (LM Studio, Ollama and other OpenAI-compatible servers, on this computer or elsewhere). Configure startup behaviour, generation limits, chat style, reasoning skills, hardware tuning, chat templates, and optional auxiliary cognition models.
 
-With the Internal Engine, your chats stay on this computer. With an External Server, they go to the server you chose; if it isn't on this computer, Qube asks you first. **Think** mode and reasoning display live in **Conversations**, not on this page. The **Think** button is for the internal engine; when a model on an external server thinks before it answers, its thinking appears in the same folded block above the reply.
+With the Internal Engine, your chats stay on this computer. With an External Server, they go to the server you chose; if it isn't on this computer, Qube asks you first. **Think** mode and reasoning display live in **Conversations**, not on this page. On an external server, the **Think** button appears once the model was seen to think before it answers; its thinking appears in the same folded block above the reply.
 
 ## Generation parameters (how Qube uses them)
 

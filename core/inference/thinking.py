@@ -92,6 +92,28 @@ def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Call
     return send({}, 2)
 
 
+def ask_without(send: Callable[[dict[str, Any], int], JobReply], ways: list[str], known: str, learn: Callable[[str], None], *,
+                cancelled: Callable[[], bool] = lambda: False) -> JobReply | None:
+    """The reply to a job that the user wants without thinking, asked for with each of ``ways`` until one brings text; None
+    when none did. A text that the model thought about all the same is kept: a report takes minutes."""
+    for name in ways:
+        reply = _with(name, send)
+        if reply is None:
+            continue
+        if cancelled():
+            return reply
+        if reply.only_thinking:
+            if name == known and (answer := _as_answer(reply)) is not None:
+                return answer
+            continue
+        if reply.reasoned:
+            learn(STAYS)
+        elif name != known and reply.text.strip():
+            learn(name)
+        return reply
+    return None
+
+
 def _with(name: str, send: Callable[[dict[str, Any], int], JobReply]) -> JobReply | None:
     """None when the server refuses the switch."""
     try:

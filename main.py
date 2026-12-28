@@ -46,6 +46,7 @@ from core.app_settings import (
     get_enable_memory_consolidation,
     get_enable_memory_v7_salvage,
     get_engine_mode,
+    is_think_on,
     get_auto_load_last_model_on_startup,
     get_internal_model_path,
     get_audio_input_device_index,
@@ -1069,6 +1070,7 @@ class Qube:
             enforced_skills=enforced_skills,
             persist_content=cleaned.strip(),
             input_source=INPUT_SOURCE_VOICE,
+            think=is_think_on(),
         )
 
     def _on_audio_status(self, message: str) -> None:
@@ -1461,6 +1463,7 @@ class Qube:
                 self.memory_reflection_worker.set_enabled(enabled)
         if {KEY_INFERENCE_ACTIVE_CONNECTION_ID, KEY_INFERENCE_CONNECTIONS} & changed and hasattr(self, "llm_worker"):
             self.llm_worker.reload_connection()
+            self._refresh_conversations_think_toggle()
         if KEY_ENGINE_MODE in changed:
             self._on_engine_mode_changed(get_engine_mode())
             return

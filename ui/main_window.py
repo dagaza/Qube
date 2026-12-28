@@ -3152,6 +3152,9 @@ class MainWindow(QMainWindow):
 
                     self._external_model_menu = ExternalModelMenu(self, btn)
                 self._external_model_menu.show()
+                cv = getattr(self, "conversations_view", None)
+                if cv is not None and hasattr(cv, "refresh_think_toggle"):
+                    cv.refresh_think_toggle()  # another server or model
                 return
 
             btn.setEnabled(True)

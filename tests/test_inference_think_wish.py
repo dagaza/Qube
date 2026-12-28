@@ -1,6 +1,8 @@
 """The user's wish for a turn, to think first or not, on an external server (external inference plan, C17a; CD60)."""
 from __future__ import annotations
 
+import threading
+
 import pytest
 
 from core import app_settings
@@ -303,6 +305,7 @@ def test_stop_while_the_known_switch_fails(bench) -> None:
     bench.server.reply = stream(reasoning("Hm."), Pause(5), text("never"))
     assert bench.ask(think=False, stop_after=0.3).seconds < 2
     assert switches(bench) == [EFFORT], "nothing is asked after Stop"
+    assert not bench.worker._always_thinks, "the other switch wasn't tried"
 
 
 def test_the_time_counts_from_the_first_try(bench) -> None:
@@ -317,3 +320,148 @@ def test_a_long_answer_ends_at_the_user_s_limit(bench) -> None:
     bench.server.reply = stream(text("Half. A"), finish("length"))
     turn = bench.ask(think=False)
     assert [n["kind"] for n in turn.notices] == ["max_tokens"] and turn.saved_reply == "Half. A"
+
+
+# ---------------------------------------------------------------- Deep Research's report (C17b)
+
+
+REPORT = {"task": PrimaryEngineTask.deep_research_synthesis, "system": "s", "user": "u", "max_tokens": 1000}
+ROOM = 4096  # for thinking
+
+
+def report(bench, think: bool, **options):
+    return bench.worker.generate_with_progress(**REPORT, think=think, **options)
+
+
+def limits(bench) -> list[int]:
+    return [r.body["max_tokens"] for r in bench.server.requests]
+
+
+def test_a_report_with_thinking_brings_it_along(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = stream(reasoning("Hm. "), Pause(0.3), reasoning("Well."), text("Findings [1]."), finish())
+    result = report(bench, True)
+    assert switches(bench) == [{}] and limits(bench) == [1000 + ROOM], "the limit is for the report itself"
+    assert result.text == "Findings [1]." and result.reasoning_skipped == ""
+    seconds = result.reasoning.pop("seconds")
+    assert result.reasoning == {"text": "Hm. Well.", "tokens": 2, "cut_short": ""} and 0.25 < seconds < 3
+
+
+@pytest.mark.parametrize("pieces", [("<think>\nHm.\n</think>\n\n", "Findings [1]."), ("Hm.\n", "</think>\n\n", "Findings [1].")])
+def test_thinking_in_the_text_comes_along_too(bench, pieces) -> None:
+    bench.server.reply = stream(*map(text, pieces), finish())
+    result = report(bench, True)
+    assert result.text == "Findings [1]." and result.reasoning["text"] == "Hm."
+
+
+def test_a_report_without_thinking(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = thinker("reasoning_effort")
+    result = report(bench, False)
+    assert switches(bench) == [EFFORT] and limits(bench) == [1000] and result.text == "Fine."
+    assert result.reasoning is None and result.reasoning_skipped == ""
+
+
+@pytest.mark.parametrize("otherwise", [ALL_THOUGHT, REFUSED])
+def test_a_report_finds_the_switch(bench, otherwise) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = thinker("chat_template_kwargs", otherwise=otherwise)
+    assert report(bench, False).text == "Fine." and switches(bench) == [EFFORT, TEMPLATE] and fact(bench) == "template"
+
+
+def test_a_report_that_was_thought_about_all_the_same_is_kept(bench) -> None:
+    """It took minutes. The next one gets room for thinking at once."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = THINKS
+    result = report(bench, False)
+    assert result.text == "Thought through." and result.reasoning is None and switches(bench) == [EFFORT]
+    assert fact(bench) is None and bench.worker._always_thinks
+    report(bench, False)
+    assert switches(bench, 1) == [{}] and limits(bench)[-1] == 1000 + ROOM
+
+
+def test_a_report_of_a_model_that_always_thinks(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = thinker("nothing", otherwise=ALL_THOUGHT)
+    assert report(bench, False).text == "Thought through."
+    assert switches(bench) == [EFFORT, TEMPLATE, {}] and bench.worker._always_thinks
+
+
+def test_a_report_on_a_server_in_trouble(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = error(500, "model requires more system memory")
+    assert report(bench, False).status == "failed" and fact(bench) == "effort" and not bench.worker._always_thinks
+
+
+@pytest.mark.parametrize("end, cut", [("length", "tokens"), ("stop", "ended")])
+def test_only_thinking_then_the_report_without(bench, end, cut) -> None:
+    """What the model thought stays, as in a chat (CD57)."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = lambda h, body: (FINE if "reasoning_effort" in body else stream(reasoning("Hm."), finish(end)))(h, body)
+    result = report(bench, True)
+    assert result.text == "Fine." and switches(bench) == [{}, EFFORT]
+    assert (result.reasoning["text"], result.reasoning["cut_short"]) == ("Hm.", cut)
+
+
+def test_an_answer_in_the_field_for_reasoning_is_the_report(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = stream(reasoning("Findings [1]."), finish())
+    assert report(bench, False).text == "Findings [1]." and switches(bench) == [EFFORT] and fact(bench) == "effort"
+
+
+@pytest.mark.parametrize("think", [True, False])
+def test_a_report_of_a_model_that_does_not_think(bench, think) -> None:
+    bench.server.reply = FINE
+    result = report(bench, think)
+    assert switches(bench) == [{}] and limits(bench) == [1000] and result.reasoning is None
+    assert result.reasoning_skipped == ("model" if think else "")
+
+
+def test_nothing_is_tried_twice(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = ALL_THOUGHT
+    assert report(bench, False).text == ""
+    assert switches(bench) == [EFFORT, TEMPLATE, {}, {}] and limits(bench)[2:] == [1000 + ROOM, 2000 + ROOM]
+
+
+def test_both_switches_refused_by_a_model_that_did_not_think_this_time(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = lambda h, body: (REFUSED if {*EFFORT, *TEMPLATE} & body.keys() else FINE)(h, body)
+    assert report(bench, False).text == "Fine." and not bench.worker._always_thinks
+
+
+def test_thinking_that_nobody_wanted_is_not_brought_along(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="stays")
+    bench.worker._always_thinks.add((bench.worker.connection.id, bench.worker.connection.base_url, "m"))
+    bench.server.reply = THINKS
+    result = report(bench, False)
+    assert result.text == "Thought through." and result.reasoning is None
+
+
+def test_the_report_is_not_shown_as_thinking_too(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = lambda h, body: stream(reasoning("Findings [1]." if "reasoning_effort" in body else "Hm."), finish())(h, body)
+    result = report(bench, True)
+    assert result.text == "Findings [1]." and result.reasoning["text"] == "Hm."
+
+
+def test_stop_while_a_switch_is_tried_for_a_report(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = stream(reasoning("Hm."), Pause(20), finish("length"))
+    stop = threading.Event()
+    result = report(bench, False, should_stop=stop.is_set, on_progress=lambda p: p.phase == "thinking" and stop.set())
+    for thread in threading.enumerate():
+        if thread.name == "helper-http-stream":  # it goes on for a moment after the job was given up
+            thread.join(10)
+    assert result.status == "stopped" and switches(bench) == [EFFORT] and not bench.worker._always_thinks
+
+
+def test_other_background_jobs_do_not_follow_the_button(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    app_settings.set_native_reasoning_display_enabled(False)
+    try:
+        bench.server.reply = lambda h, _body: completion("[]", reasoning="Hm.")(h, _body)
+        bench.worker.generate(task=PrimaryEngineTask.memory_extraction, system="s", user="u", max_tokens=1000)
+    finally:
+        get_settings_store().remove(app_settings.KEY_NATIVE_REASONING_DISPLAY)
+    assert switches(bench) == [{}] and limits(bench) == [1000]

@@ -382,12 +382,13 @@ class TestGenerateWithProgress(unittest.TestCase):
         self.assertEqual(res.status, hpw.STATUS_OK)
         self.assertEqual(res.reasoning_skipped, "context")
 
-    def test_an_external_engine_never_gets_qubes_think(self) -> None:
+    def test_an_external_model_that_does_not_reason(self) -> None:
+        """Nothing is sent to switch thinking on, and the result says that there was none (C17b)."""
         with FakeInferenceServer() as server:
             server.reply = stream(text("Findings [1]."))
             res = _call(_worker(mode="external", base_url=server.base_url), think=True)
         self.assertEqual(res.text, "Findings [1].")
-        self.assertEqual(res.reasoning_skipped, "external")
+        self.assertEqual(res.reasoning_skipped, "model")
         self.assertIsNone(res.reasoning)
         self.assertNotIn("chat_template_kwargs", server.requests[0].body)
 
@@ -559,7 +560,7 @@ class TestChatView(unittest.TestCase):
         view._begin_deep_research_progress = lambda *a, **k: None
         view.workers = {"deep_research": SimpleNamespace(enqueue=calls["enqueue"].append)}
         for setting, expected in ((True, True), (False, False), (None, False)):
-            with patch("ui.views.conversations_view.get_native_reasoning_display_user_override",
+            with patch("core.app_settings.get_native_reasoning_display_user_override",
                        return_value=setting):
                 cls._submit_deep_research(view, raw="Q", query="Q", enforced_skills=())
             self.assertIs(calls["enqueue"][-1]["think"], expected)
