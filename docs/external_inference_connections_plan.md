@@ -2608,6 +2608,13 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** Ollama and LM Studio may unload the chat model to load the helper, and the next message waits for it. The field says so for these two.
 - **Tests:** each task's request names the right model; two models with different windows and switches; a helper that is gone from the server gives one clear line in the log, and the chat goes on.
 - **Acceptance:** the plan's.
+- **As built (2026-12-28, `06fdad0`):** `InferenceConnection.helper_model`, empty by default. In `LLMWorker.generate`, memory extraction and decomposition go on with a copy of the connection that names it (`_with_helper_model`), for that job only: the job has a `_Server` of its own, so what the chats know about their model stays as it is. The copy has the helper's own window, from the server or learned; the user's `context_tokens` is for the chat's model. Learned facts were kept by model already.
+  - The dialog: **Model for background jobs** under **More options**, with the same **Choose…** as the model, and a line for Ollama and LM Studio that the next message may wait. It isn't called "helper model" there, for that is what Qube calls the sidecar.
+  - Added to the brief: Test connection says when the server doesn't list it, without a request to that model (`helper_not_listed`), because a job that fails is only in the log. The log's warning names the model for every helper job. The connection report has a line for it.
+  - The built-in connections don't have the field, as they have none of the others. The help says to add the server as a connection of one's own.
+- **Checked:** `tests/test_inference_helper_model.py` and three tests of the dialog; 30 of 30 breakages were noticed, one after a test was added; the full suite: 27,008 tests, the 2 known failures; the CI imitation, the five help checks (1.0.67), and 0 of 128 prompts changed. Live on the owner's vLLM with a made-up name on either side: both jobs reach the helper, the report doesn't; a helper that is gone gives one warning, and the chat goes on.
+- **Not checked:** two real models on one server; how well a small model finds memories (Phase 1's figures are for the chat's model).
+- **Open:** on screen (the owner, at the end of Phase 2).
 
 **C19 — Experiment: large-context profile** (CD26).
 
@@ -3184,7 +3191,7 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e and C15f.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f and C18.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
@@ -3196,7 +3203,8 @@ Stop, report, and wait for the owner when any of these happens:
 - C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
 - C15e is built (`8013841`): the first models from a folder.
 - C15f is built (`bdfe05d`, the first-start screen `fb5f693`): without the sidecar, chats get titles, memory goes on, and nothing is flagged by mistake.
-- **Next:** C18.
+- C18 is built (`06fdad0`): a model of its own for memory extraction and decomposition.
+- **Next:** the Phase 2 gate (§7.8), then the owner's checks on screen.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
@@ -3287,6 +3295,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C15e | Built; a first start with the real models and the screen are open | `8013841` | First-run models from a folder |
 | 2026-12-28 | C15f | Built but for the first-start screen; its pictures are with the owner | `bdfe05d` | Qube without the helper model |
 | 2026-12-28 | C15f | The first-start screen is built; a real download and the screen are open | `fb5f693` | "I use my own server" |
+| 2026-12-28 | C18 | Built; two real models on one server and the screen are open | `06fdad0` | A model for background jobs |
 
 ---
 
