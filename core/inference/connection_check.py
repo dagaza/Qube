@@ -12,6 +12,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from core import app_settings
+from core.inference import egress
 from core.inference.capabilities import defaults_for, follows_model_defaults
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
@@ -272,7 +273,7 @@ class _Run:
         first: float | None = None
         if self._cancelled():
             raise _Cancelled
-        reader = inference_client.stream_chat(connection, payload | extra, timeouts=timeouts, user_data=False, trial=facts)
+        reader = inference_client.stream_chat(connection, payload | extra, timeouts=timeouts, user_data=False, trial=facts, task=egress.TEST)
         try:
             for event in separate(reader.events(self._cancelled)):
                 if isinstance(event, StreamError):

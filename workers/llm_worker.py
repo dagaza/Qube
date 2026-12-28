@@ -61,6 +61,7 @@ from core.app_settings import (
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference import consent, telemetry
 from core.inference.capabilities import answers_for_another, request_fields, uses_prompt_cache
+from core.inference import egress
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
@@ -965,7 +966,7 @@ class LLMWorker(QThread):
         def _send() -> None:
             logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
             try:
-                inference_client.complete(connection, body, timeouts=(5, 25), retry=False)
+                inference_client.complete(connection, body, timeouts=(5, 25), retry=False, task=egress.HINT)
             except RequestFailed as e:
                 logger.debug("[LLM] KV hint failed (safe to ignore): %s", e.failure.for_log(connection))
 
@@ -1566,7 +1567,7 @@ class LLMWorker(QThread):
             reply.started_at, reply.retries = first.started_at, [*first.retries, "EmptyAnswer"]
             again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES.get(name, {})}
             reader = self._active_stream = inference_client.stream_chat(
-                connection, again, timeouts=self._turn_timeouts(connection), model=model
+                connection, again, timeouts=self._turn_timeouts(connection), model=model, task=egress.CHAT
             )
             consumer.run(reader.events(lambda: self._cancel_requested), connection, unmarked=first.unmarked_reasoning, instead_of=first)
             self._close_active_stream()
@@ -2994,7 +2995,7 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=False, job=True, count=_token_estimate(self),
             )
-            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120), model=self._external_model_name())
+            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120), model=self._external_model_name(), task=task)
             how["usage"] = whole.usage
             parts = list(separate([Content(whole.text), Finish(whole.finish)]))
             text = "".join(e.text for e in parts if isinstance(e, Content))
@@ -3231,7 +3232,7 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times + (0 if fields else room), sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
-            reader = inference_client.stream_chat(connection, payload | (fields or on), timeouts=(30, read_timeout_s), model=self._external_model_name())
+            reader = inference_client.stream_chat(connection, payload | (fields or on), timeouts=(30, read_timeout_s), model=self._external_model_name(), task=task)
             try:
                 return read(reader.events(job_cancel.is_set), keep=think and not fields)
             except RequestFailed as e:
@@ -6439,7 +6440,7 @@ class LLMWorker(QThread):
                 max_tokens = payload["max_tokens"]
                 self._safe_truth_diff_l1_engine_request(payload)
                 reader = self._active_stream = inference_client.stream_chat(
-                    connection, payload, timeouts=self._turn_timeouts(connection), model=self._external_model_name()
+                    connection, payload, timeouts=self._turn_timeouts(connection), model=self._external_model_name(), task=egress.CHAT
                 )
                 consumer.run(
                     reader.events(lambda: self._cancel_requested), connection,

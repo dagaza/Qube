@@ -73,6 +73,11 @@ def requires_tls() -> bool:
     return policy.current().require_tls and _has(_PROFILE)
 
 
+def records_egress() -> bool:
+    """Whether each request to a server gets a line in a file here (C23a)."""
+    return policy.current().egress_record and _has(_PROFILE)
+
+
 def allows_http(host: str) -> bool:
     """Whether the organisation vouches for a server without encryption that Qube would take for one on the internet (CD75). It
     permits something, so it needs no licence, but an administrator's word."""
@@ -126,6 +131,9 @@ def described() -> list[str]:
             texts.append("Only servers with certain addresses can be used." + ("" if _any_connection() else f" {NONE_ALLOWED}"))
         if requires_tls():
             texts.append("Servers that aren't on this computer need an address that starts with https://.")
+        if records_egress():
+            texts.append("Qube keeps a record of its requests to servers: when, to which server, what for, and how much was sent. Your messages "
+                         "aren't in it. It is in the file logs/inference_egress.jsonl in Qube's folder, and Qube doesn't send it anywhere.")
     if lacks_license():
         texts.append("Your organisation's restrictions need a Qube Team license. They are not enforced on this device.")
     return texts

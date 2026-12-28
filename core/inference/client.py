@@ -7,14 +7,14 @@ import re
 import ssl
 import time
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, replace
 from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
 
-from core.inference import certificates, consent, secrets, token_command
+from core.inference import certificates, consent, egress, secrets, token_command
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.errors import (
     PROXY_MAY_PASS, Failure, RequestFailed, from_exception, from_problem, from_response, no_key, refusal_of, retry_after, unreadable,
@@ -67,23 +67,25 @@ class InferenceClient:
         _signature(connection, connection.base_url)
 
     def stream_chat(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts, model: str = "",
-                    user_data: bool = True, trial: dict[str, Any] | None = None) -> StreamReader:
+                    user_data: bool = True, trial: dict[str, Any] | None = None, task: str = egress.OTHER) -> StreamReader:
         """Send a chat request now, and read its reply on a thread of its own. ``model``: the name of the one that answers,
         if it is known, for what the server refuses is remembered by it. ``trial``: Test connection's, which begins without
-        what is known and gets what is learned."""
+        what is known and gets what is learned. ``task``: what the request is for, for the organisation's record (CD79)."""
+
+        record = egress.Record(connection, task)
 
         @contextmanager
         def send(pause: Pause) -> Iterator[Iterator[bytes]]:
-            with self._reply(connection, connection.chat_url, payload, timeouts, pause=pause, streamed=True, user_data=user_data, model=model,
+            with self._reply(connection, connection.chat_url, payload, timeouts, record, pause=pause, streamed=True, user_data=user_data, model=model,
                              trial=trial) as reply:
-                yield reply.iter_bytes()
+                yield record.pieces(reply) if record.on else reply.iter_bytes()
 
-        return StreamReader(send, to_the_end=keeps_open(connection))
+        return StreamReader(send, to_the_end=keeps_open(connection), note=record.note if record.on else None)
 
     def complete(self, connection: InferenceConnection, payload: dict[str, Any], *, timeouts: Timeouts, retry: bool = True,
-                 user_data: bool = True, model: str = "") -> Completion:
+                 user_data: bool = True, model: str = "", task: str = egress.OTHER) -> Completion:
         """A chat request whose reply comes in one piece."""
-        body = self._json(connection, connection.chat_url, payload, timeouts, _wait if retry else None, user_data, model)
+        body = self._json(connection, connection.chat_url, payload, timeouts, egress.Record(connection, task), _wait if retry else None, user_data, model)
         try:
             choice = body["choices"][0]
             message, usage = choice["message"], body.get("usage")
@@ -94,22 +96,25 @@ class InferenceClient:
             raise RequestFailed(unreadable(connection)) from e
 
     def get_json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None = None, *, timeouts: Timeouts,
-                 user_data: bool = True) -> Any:
+                 user_data: bool = True, task: str = egress.SERVER_INFO) -> Any:
         """What one of the server's pages says. With a ``body`` it is a POST. Asked once: somebody waits for it."""
-        return self._json(connection, url, body, timeouts, None, user_data)
+        return self._json(connection, url, body, timeouts, egress.Record(connection, task), None, user_data)
 
-    def _json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, pause: Pause | None,
-              user_data: bool, model: str | None = None) -> Any:
-        with self._reply(connection, url, body, timeouts, pause=pause, user_data=user_data, model=model) as reply:
-            text = reply.read()
-        try:
-            return json.loads(text)
-        except ValueError as e:
-            raise RequestFailed(unreadable(connection)) from e
+    def _json(self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, record: egress.Record,
+              pause: Pause | None, user_data: bool, model: str | None = None) -> Any:
+        with self._reply(connection, url, body, timeouts, record, pause=pause, user_data=user_data, model=model) as reply:
+            text = b"".join(record.pieces(reply))
+            try:
+                found = json.loads(text)
+            except ValueError as e:
+                raise RequestFailed(unreadable(connection)) from e
+            if record.on and isinstance(found, dict) and isinstance(found.get("usage"), dict):
+                record.note(usage_of(found["usage"]))
+            return found
 
     @contextmanager
     def _reply(
-        self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts,
+        self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, record: egress.Record,
         *, pause: Pause | None, user_data: bool, model: str | None = None, streamed: bool = False,
         trial: dict[str, Any] | None = None,
     ) -> Iterator[httpx.Response]:
@@ -131,7 +136,7 @@ class InferenceClient:
             count = streamed and connection not in self._no_counts
             accepted = False
             try:
-                with self._one_try(connection, url, {**body, **_COUNTS} if count else body, timeouts, streamed, user_data) as reply:
+                with record.kept(), self._one_try(connection, url, {**body, **_COUNTS} if count else body, timeouts, record, streamed, user_data) as reply:
                     accepted = True
                     if learned and trial is not None:
                         trial.update(learned)
@@ -169,7 +174,8 @@ class InferenceClient:
 
     @contextmanager
     def _one_try(
-        self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, streamed: bool, user_data: bool
+        self, connection: InferenceConnection, url: str, body: dict[str, Any] | None, timeouts: Timeouts, record: egress.Record, streamed: bool,
+        user_data: bool,
     ) -> Iterator[httpx.Response]:
         _refuse(connection, url)  # before each request: a name can lead elsewhere meanwhile
         if user_data:
@@ -185,11 +191,13 @@ class InferenceClient:
         try:
             with (
                 self._transport.client(connection, proxy) as http,
+                nullcontext(record.begin(body, sent.get("content", b""), streamed=streamed)),  # the next line sends it
                 http.stream(
                     "GET" if body is None else "POST", url, **sent,
                     timeout=httpx.Timeout(silence_s, connect=connect_s, write=_WRITE_S, pool=_POOL_S),
                 ) as reply,
             ):
+                record.answered(reply)
                 if not reply.is_success:
                     said = reply.read()  # what the server says, before the connection closes
                     if reply.status_code in (400, 422) and body and "stream_options" in body and _NAMES_COUNTS.search(said):
@@ -259,6 +267,8 @@ class _TokenRefused(Exception):
 
 class _CountsRefused(Exception):
     """The server doesn't know ``stream_options``."""
+
+    failure = Failure("UnsupportedParam", "")
 
 
 def _may_pass(exc: Exception, connection: InferenceConnection) -> bool:
