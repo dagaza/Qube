@@ -8,7 +8,7 @@
   "qube.inference.connections": {
     "type": "object",
     "default": {},
-    "description": "Your inference connections, and what you changed on the built-in ones, by id: { \"my-server\": { \"label\": \"My server\", \"base_url\": \"https://models.example.com/v1\", \"model\": \"name\" }, \"builtin:ollama\": { \"model\": \"name\" } }. Built-in ids: builtin:lmstudio, builtin:ollama. Never put a key or a password in here."
+    "description": "Your inference connections, and what you changed on the built-in ones, by id: { \"my-server\": { \"label\": \"My server\", \"base_url\": \"https://models.example.com/v1\", \"model\": \"name\" }, \"builtin:ollama\": { \"model\": \"name\" } }. Built-in ids: builtin:lmstudio, builtin:ollama. To sign in with a token from a command: \"auth\": { \"type\": \"token_command\", \"command\": [\"gcloud\", \"auth\", \"print-access-token\"] }; Qube asks you before it first runs one that you put in here. Never put a key or a password in here."
   },
   "qube.inference.activeConnectionId": {
     "type": "string",
@@ -274,6 +274,11 @@
     "type": "boolean",
     "default": false,
     "description": "When true, routing debug may list read-only integration capability suggestions (never auto-invokes)."
+  },
+  "qube.network.use_system_certificates": {
+    "type": "boolean",
+    "default": false,
+    "description": "When true, downloads, knowledge sources and web search also trust the certificates that are installed on this computer, such as your company's. Needs a restart. On macOS, web search isn't covered. Inference connections use the system's certificates in any case."
   },
   "qube.diagnostics.app_log_file_enabled": {
     "type": "boolean",

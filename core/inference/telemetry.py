@@ -32,9 +32,11 @@ _lock = threading.Lock()
 
 
 def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: str, messages: Iterable[Mapping[str, Any]],
-                stopped: bool, seconds: float, count: TokenCounter | None = None, dropped: int = 0, cut: bool = False) -> dict[str, Any]:
+                stopped: bool, seconds: float, count: TokenCounter | None = None, dropped: int = 0, cut: bool = False,
+                think: bool | None = None, thinking_off: str = "") -> dict[str, Any]:
     """The ``inference`` block of one turn. What the server didn't report is None. ``dropped``: messages left out after an
-    overflow; ``cut``: the server seems to have cut the prompt without a word (CD21)."""
+    overflow; ``cut``: the server seems to have cut the prompt without a word (CD21). ``think``: whether the user
+    wants this model to think, None when nobody asked them; ``thinking_off``: the switch the reply was asked for with."""
     usage, failure = reply.usage or Usage(None, None), reply.failure
     stopped = stopped and (failure is not None or reply.finish is None)  # Stop after the last word changes nothing
     if stopped:
@@ -70,6 +72,7 @@ def turn_record(connection: InferenceConnection, reply: TurnResult, *, model: st
         "cached_tokens": usage.cached_tokens,
         "reasoned": reply.reasoned,
         "empty_answer": outcome != "stopped" and not reply.text.strip(),
+        **({} if think is None else {"think": think, "thinking_off": thinking_off or None}),
     }
 
 

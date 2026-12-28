@@ -20,6 +20,7 @@ from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, AuthSpe
 from core.paths import user_data_root
 from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error, finish, model_list, stream, text
+from tests.fixtures.made_up_ca import MadeUpCa
 from ui.views.settings.connection_dialog import ConnectionDialog
 from ui.views.settings.handlers.ai_models import MANAGE_CONNECTIONS, AiModelsHandlersMixin, provider_choices
 
@@ -190,24 +191,30 @@ def test_with_the_address_and_the_key_only(open_dialog, store, server, keychain)
 # ---------------------------------------------------------------- adding and changing
 
 
-def test_every_field_is_saved_and_shown_again(open_dialog, store) -> None:
+def test_every_field_is_saved_and_shown_again(open_dialog, store, tmp_path) -> None:
+    ca = MadeUpCa(tmp_path)
+    cert, key = ca.client()
     dialog = open_dialog()
     dialog.new_btn.click()
-    typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "model": "gemma", "window": "32,768",
-             "env": "LAB_KEY", "connect": "5", "stall": "60", "wall": "1200"}
+    typed = {"name": "Lab", "address": "http://127.0.0.1:9/v1", "header": "X-API-Key", "key": KEY, "command": "", "model": "gemma", "helper": "gemma-small", "window": "32,768",
+             "env": "LAB_KEY", "ca": ca.file, "cert": cert, "cert_key": key, "proxy_address": "http://proxy.example.com:3128", "connect": "5", "stall": "60", "wall": "1200"}
     for name, value in typed.items():
         dialog._edits[name].setText(value)
     _pick(dialog.type_btn, "OpenAI-compatible")
     _pick(dialog.auth_btn, "API key in a custom header")
     _pick(dialog.sampling_btn, "Qube's settings")
+    _pick(dialog.proxy_btn, "Another proxy")
     _save(dialog)
     own = store.all()[-1]
+    assert own.proxy == typed["proxy_address"] and own.helper_model == "gemma-small"
     assert (own.label, own.server_type, own.model, own.sampling_mode, own.context_tokens) == ("Lab", "openai", "gemma", "qube_settings", 32768)
     assert (own.connect_timeout_s, own.stall_timeout_s, own.wall_timeout_s, own.auth) == (5, 60, 1200, AuthSpec("header", "X-API-Key", "LAB_KEY"))
+    assert (own.ca_file, own.client_cert_file, own.client_key_file) == (ca.file, cert, key)
     _choose(dialog, "LM Studio")
     _choose(dialog, "Lab")
     assert {n: e.text() for n, e in dialog._edits.items()} == typed | {"key": "", "window": "32768"}
     assert (dialog.type_btn.text(), dialog.auth_btn.text(), dialog.sampling_btn.text()) == ("OpenAI-compatible", "API key in a custom header", "Qube's settings")
+    assert dialog.proxy_btn.text() == "Another proxy"
     assert dialog._more.isVisible() and not dialog.has_unsaved_changes()
     dialog.window_edit.clear()
     dialog.wall_edit.clear()
@@ -222,6 +229,7 @@ def test_every_field_is_saved_and_shown_again(open_dialog, store) -> None:
     ("header", "Host", "This can't be the name of the header"), ("key", "schlüssel", "a character that no key has"), ("window", "lots", "such as 32768"),
     ("window", "32", "such as 32768"), ("window", "nan", "such as 32768"), ("env", "not a name", "isn't the name of an environment variable"),
     ("connect", "0", "a number of seconds"), ("stall", "-3", "a number of seconds"), ("wall", "inf", "a number of seconds"),
+    ("ca", "ca.pem", "Enter the whole path of the certificate file"), ("cert", "me.pem", "Enter the whole path of the client certificate file"),
 ])
 @pytest.mark.parametrize("button", ["save_btn", "test_btn"])
 def test_what_can_t_be_used_is_said_beside_its_field(open_dialog, store, field, value, says, button) -> None:
@@ -442,7 +450,7 @@ def test_a_typed_key_is_tested_without_touching_the_stored_one(open_dialog, stor
     meanwhile = []
     server.reply = lambda handler, body: (meanwhile.append(secrets.resolve(own.id)), FINE(handler, body))
     _test(dialog)
-    assert meanwhile == ["the-old-made-up-key"], "a chat goes on with the stored key"
+    assert meanwhile == ["the-old-made-up-key"] * 2, "a chat goes on with the stored key, during the reply and the question whether it can think"
     assert "works" in dialog.status.text() and keychain.kept == {own.id: "the-old-made-up-key"} and secrets._lent == {}
 
 
@@ -694,3 +702,175 @@ def test_the_menu_opens_it_and_the_worker_follows(store, monkeypatch) -> None:
     assert opened == [], "once the menu is closed"
     _wait(lambda: opened)
     assert opened == [(host, False)] and happened == ["reload", "label"] and set(BUILTINS) == {LMSTUDIO_ID, OLLAMA_ID}
+
+
+# ---------------------------------------------------------------- a certificate file (C15b)
+
+
+def test_choosing_a_certificate_file(open_dialog, store, monkeypatch, tmp_path) -> None:
+    file = MadeUpCa(tmp_path).file
+    answers = iter([(file, ""), ("", "")])
+    monkeypatch.setattr(mod.QFileDialog, "getOpenFileName", lambda *_a, **_kw: next(answers))
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://127.0.0.1:9/v1")
+    dialog.more_btn.setChecked(True)
+    dialog._file_btns[0].click()
+    assert dialog.ca_edit.text() == file
+    dialog._file_btns[0].click()  # cancelled
+    _save(dialog)
+    assert store.all()[-1].ca_file == file
+    _choose(dialog, "LM Studio")
+    assert not dialog._file_btns[0].isEnabled() and dialog.ca_edit.text() == ""
+    _choose(dialog, "127.0.0.1")
+    assert dialog._file_btns[0].isEnabled() and dialog._file_btns[0].isVisible() and dialog.ca_edit.text() == file  # "More options" is open for it
+
+
+def test_a_report_when_the_certificate_file_has_gone(open_dialog, store, tmp_path) -> None:
+    store.add("https://127.0.0.1:9/v1", label="Lab", ca_file=str(tmp_path / "gone.pem"))
+    dialog = open_dialog()
+    _choose(dialog, "Lab")
+    dialog.test_btn.click()
+    assert _error(dialog)[0] == "ca" and "isn't there any more" in _error(dialog)[1] and dialog._stop is None
+    QApplication.clipboard().clear()
+    dialog.report_btn.click()
+    said = QApplication.clipboard().text()
+    assert "Certificates: the system's, and a file" in said and "gone.pem" not in said
+
+
+def test_a_client_certificate_without_its_key(open_dialog, store, monkeypatch, tmp_path) -> None:
+    """Each trouble is said beside the field that it is about."""
+    cert, key = MadeUpCa(tmp_path).client()
+    titles = []
+    monkeypatch.setattr(mod.QFileDialog, "getOpenFileName", lambda _self, title, *_a: titles.append(title) or (key if "key" in title else cert, ""))
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://127.0.0.1:9/v1")
+    dialog.cert_key_edit.setText(key)
+    dialog.save_btn.click()
+    assert _error(dialog) == ("cert", "Choose the client certificate, too, or leave both empty.") and dialog.cert_edit.isVisible()  # it opened "More options"
+    dialog.cert_key_edit.clear()
+    dialog._file_btns[1].click()
+    dialog.save_btn.click()
+    assert _error(dialog) == ("cert_key", "There is no key in the client certificate file. Choose the key file, too.")
+    dialog._file_btns[2].click()
+    _save(dialog)
+    own = store.all()[-1]
+    assert (own.client_cert_file, own.client_key_file) == (cert, key) and titles == ["Choose a client certificate file", "Choose a key file"]
+    _choose(dialog, "LM Studio")
+    _choose(dialog, "127.0.0.1")
+    assert dialog.cert_edit.isVisible()
+
+
+def test_choosing_the_proxy(open_dialog, store) -> None:
+    """C15g. The address is asked for only when it is needed."""
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://127.0.0.1:9/v1")
+    dialog.more_btn.setChecked(True)
+    assert dialog.proxy_btn.text() == "The system's proxy" and not dialog.proxy_edit.isVisible()
+    _pick(dialog.proxy_btn, "Another proxy")
+    assert dialog.proxy_edit.isVisible()
+    dialog.more_btn.setChecked(False)
+    dialog.save_btn.click()
+    assert _error(dialog)[0] == "proxy_address" and "It looks like http://proxy.example.com:3128" in _error(dialog)[1] and dialog.proxy_edit.isVisible()
+    dialog.proxy_edit.setText("none")  # an address here, never a choice
+    _save(dialog)
+    assert store.all()[-1].proxy == "http://none"
+    _pick(dialog.proxy_btn, "No proxy")
+    assert not dialog.proxy_edit.isVisible() and dialog.has_unsaved_changes()
+    _save(dialog)
+    assert store.all()[-1].proxy == "none" and dialog.proxy_edit.text() == ""
+    _choose(dialog, "LM Studio")
+    assert not dialog.proxy_btn.isVisible()
+    _choose(dialog, "127.0.0.1")
+    assert dialog.proxy_btn.isVisible() and dialog.proxy_btn.text() == "No proxy"  # "More options" is open for it
+    _pick(dialog.proxy_btn, "The system's proxy")
+    _save(dialog)
+    assert store.all()[-1].proxy == ""
+
+
+def test_an_azure_address_suggests_its_sign_in(open_dialog, store) -> None:
+    """C16a. A suggestion, once: what the user chooses stays."""
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText("https://models.example.com")
+    assert dialog.auth_btn.value == "none"
+    dialog.address_edit.setText("https://my-resource.openai.azure.com")
+    assert (dialog.auth_btn.value, dialog.auth_btn.text(), dialog.header_edit.text()) == ("header", "API key in a custom header", "api-key")
+    assert dialog.header_edit.isVisible() and dialog.key_edit.isVisible() and dialog.model_edit.placeholderText() == "The name of your deployment"
+    _pick(dialog.auth_btn, "None")
+    dialog.address_edit.setText("https://my-resource.openai.azure.com/openai/v1")
+    assert dialog.auth_btn.value == "none"
+    _save(dialog)
+    own = store.all()[-1]
+    assert (own.base_url, own.auth) == ("https://my-resource.openai.azure.com/openai/v1", AuthSpec())
+    _choose(dialog, "LM Studio")
+    assert dialog.model_edit.placeholderText() != "The name of your deployment"
+    _choose(dialog, "my-resource")
+    assert dialog.auth_btn.value == "none" and not dialog.has_unsaved_changes() and dialog.model_edit.placeholderText() == "The name of your deployment"
+    dialog.address_edit.setText("https://my-resource.openai.azure.com/openai")
+    assert dialog.auth_btn.value == "none"  # it was one of Azure's before
+
+
+def test_an_azure_address_leaves_a_chosen_sign_in(open_dialog, store) -> None:
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    _pick(dialog.auth_btn, "API key")
+    dialog.address_edit.setText("https://my-resource.openai.azure.com")
+    assert dialog.auth_btn.value == "bearer" and dialog.header_edit.text() == ""
+
+
+# ---------------------------------------------------------------- the model for background jobs (C18)
+
+
+def test_choosing_the_model_for_background_jobs(open_dialog, store, server) -> None:
+    server.pages["/v1/models"] = model_list("big", "small", owned_by="vllm")
+    own = store.add(server.base_url, label="Mine", model="big")
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    assert not dialog.helper_edit.isVisible() and not dialog.helper_btn.isVisible()
+    dialog.more_btn.click()
+    assert dialog.helper_edit.placeholderText() == "The same as for chats" and not dialog.helper_btn.isVisible(), "the names come with a test"
+    _test(dialog)
+    _pick(dialog.helper_btn, "small")
+    assert (dialog.model_edit.text(), dialog.helper_edit.text()) == ("big", "small")
+    _save(dialog)
+    assert (store.find(own.id).model, store.find(own.id).helper_model) == ("big", "small")
+    _choose(dialog, "LM Studio")
+    _choose(dialog, "Mine")
+    assert dialog._more.isVisible() and dialog.helper_edit.text() == "small", "\"More options\" is open for it"
+    dialog.helper_edit.clear()
+    _save(dialog)
+    assert store.find(own.id).helper_model == "" and "helper_model" not in app_settings.get_inference_connections()[own.id]
+
+
+def test_a_server_that_may_unload_the_chat_s_model(open_dialog, store) -> None:
+    found = store.add("http://127.0.0.1:9/v1", label="Found")
+    store.learn_type(found, "ollama")
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.more_btn.click()
+    said = {}
+    for label in ("Auto-detect", "LM Studio", "Ollama", "llama.cpp server", "vLLM or SGLang", "OpenAI-compatible"):
+        _pick(dialog.type_btn, label)
+        said[label] = dialog.unloads_label.text().split(" may unload")[0] if dialog.unloads_label.isVisible() else ""
+    assert {k: v for k, v in said.items() if v} == {"LM Studio": "LM Studio", "Ollama": "Ollama"}
+    dialog._baseline = dialog._fields()
+    _choose(dialog, "Found")
+    dialog.more_btn.setChecked(True)
+    assert dialog.unloads_label.isVisible() and dialog.unloads_label.text().startswith("Ollama may unload")
+    dialog.address_edit.setText("http://127.0.0.1:10/v1")
+    assert not dialog.unloads_label.isVisible(), "another server"
+
+
+def test_a_test_finds_out_that_the_server_may_unload(open_dialog, server) -> None:
+    server.pages["/v1/models"] = model_list("m")
+    server.pages["/api/v0/models"] = {"data": [{"id": "m", "type": "llm", "state": "loaded", "loaded_context_length": 4096}]}
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.more_btn.click()
+    dialog.address_edit.setText(server.base_url)
+    assert not dialog.unloads_label.isVisible()
+    _test(dialog)
+    assert dialog.unloads_label.isVisible() and dialog.unloads_label.text().startswith("LM Studio may unload")

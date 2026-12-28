@@ -9,6 +9,7 @@ import pytest
 
 from core import app_settings
 from core.inference.connections import LMSTUDIO_ID, ConnectionStore
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS
 from core.llm_execution_contract import PrimaryEngineTask
 from core.settings_store import get_settings_store
 from tests.external_engine_bench import ExternalBench, worker_log
@@ -17,6 +18,7 @@ from workers.deep_research_worker import DeepResearchWorker
 
 JOB = {"task": PrimaryEngineTask.memory_extraction, "system": "s", "user": "u", "max_tokens": 180}
 EFFORT, TEMPLATE = {"reasoning_effort": "none"}, {"chat_template_kwargs": {"enable_thinking": False}}
+ROOM = CHAT_ALLOWANCE_TOKENS  # for the thinking of a report
 BOTH = pytest.mark.parametrize("job", ["generate", "generate_with_progress"])
 
 
@@ -63,7 +65,9 @@ def thinker(*honours: str, refuses: str = "", status: int = 400, needs: int = 10
 
 
 def run(bench, job: str = "generate", **options) -> str:
+    """The report runs with Think on, unless told otherwise: with it off, a known switch goes first (C17b)."""
     bench.before = len(bench.server.requests)
+    options = options if job == "generate" else {"think": True, **options}
     result = getattr(bench.worker, job)(**{**JOB, **options})
     return result if job == "generate" else result.text
 
@@ -101,7 +105,7 @@ def test_the_switch_that_works_is_found_and_kept(bench, job, model, tried, learn
         assert run(bench) == "Fine." and sent(bench) == [({}, 180), (tried[-1], 180)], "the switch is known, so no other is tried"
     assert run(bench) == "Fine." and sent(bench) == [(tried[-1], 180)], "from then on it goes with the first request"
     assert run(bench, "generate_with_progress") == "Fine."
-    assert sent(bench) == [({}, 180), (tried[-1], 180)], "the report may think first, and then goes straight to the switch"
+    assert sent(bench) == [({}, 180 + ROOM), (tried[-1], 180)], "the report may think first, and then goes straight to the switch"
 
 
 @BOTH
@@ -112,7 +116,7 @@ def test_where_no_switch_works_the_limit_is_doubled(bench, job) -> None:
     if job == "generate_with_progress":
         assert run(bench) == "Fine." and sent(bench) == [({}, 180), ({}, 360)]
     assert run(bench) == "Fine." and sent(bench) == [({}, 360)]
-    assert run(bench, "generate_with_progress") == "Fine." and sent(bench) == [({}, 180), ({}, 360)]
+    assert run(bench, "generate_with_progress") == "Fine." and sent(bench) == [({}, 180 + ROOM)], "it was seen to think, so it has room"
 
 
 @BOTH
@@ -184,7 +188,8 @@ def test_an_answer_in_the_field_for_reasoning(bench) -> None:
     bench.server.reply = lambda handler, body: said(body, None, "An answer.")(handler, body)
     assert run(bench) == "An answer." and len(sent(bench)) == 1
     assert run(bench, "generate_with_progress") == "An answer.", "once it was asked for without thinking"
-    assert sent(bench) == [({}, 180), (EFFORT, 180)]
+    assert sent(bench) == [({}, 180 + ROOM), (EFFORT, 180)]
+    assert run(bench, "generate_with_progress", think=False) == "An answer." and sent(bench) == [(EFFORT, 180)]
 
 
 @BOTH

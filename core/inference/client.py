@@ -14,11 +14,11 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.inference import consent, secrets
+from core.inference import certificates, consent, secrets, token_command
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.inference.errors import (
     PROXY_MAY_PASS, Failure, RequestFailed, from_exception, from_problem, from_response, no_key, refusal_of, retry_after, unreadable,
-    unusable_proxy,
+    unusable_file, unusable_proxy,
 )
 from core.inference.locality import check_url, forget, host_of
 from core.inference.network import ProxyUnusable, place_of, proxy_for
@@ -122,6 +122,7 @@ class InferenceClient:
         most = _MOST_LESSONS if trial is None else _MOST_LESSONS_IN_A_TRIAL
         learned: dict[str, Any] = {}
         lessons = 0
+        renewed, asked = False, time.time()
         whole = body
         while True:
             if model is not None:
@@ -139,6 +140,11 @@ class InferenceClient:
                     return
             except _CountsRefused:
                 self._no_counts.add(connection)
+            except _TokenRefused as e:
+                if renewed or not token_command.refused(connection, e.token, since=asked):
+                    raise e.failed from None
+                renewed = True
+                logger.info("[LLM] %s; trying again with a new token", e.failed.failure.for_log(connection))
             except RequestFailed as e:
                 more = None
                 if model is not None and e.refusal and not accepted and lessons < most:
@@ -188,11 +194,16 @@ class InferenceClient:
                     if reply.status_code in (400, 422) and body and "stream_options" in body and _NAMES_COUNTS.search(said):
                         raise _CountsRefused
                     failure = from_response(reply, connection, proxy=through)
-                    raise RequestFailed(
+                    failed = RequestFailed(
                         failure, again=reply.status_code in _BUSY, retry_after_s=retry_after(reply), refusal=refusal_of(reply, failure)
                     )
+                    if failure.kind == "AuthRejected" and reply.status_code == 401 and connection.auth.type == "token_command" and headers:
+                        raise _TokenRefused(failed, headers["Authorization"].removeprefix("Bearer "))
+                    raise failed
                 opened = streamed
                 yield reply
+        except certificates.FileUnusable as e:  # nothing was sent
+            raise RequestFailed(unusable_file(connection, e)) from None
         except (httpx.HTTPError, httpx.InvalidURL) as e:
             forget(host_of(url))
             failure = from_exception(e, connection, opened=opened, silence_s=silence_s, tls=_tls_error(e), proxy=through)
@@ -206,11 +217,11 @@ def _refuse(connection: InferenceConnection, url: str) -> None:
 
 
 def _proxy(connection: InferenceConnection) -> str | None:
-    """The one on the way to the server. Never to this computer, whatever the environment says (Q8)."""
+    """The one on the way to the server. Never to this computer, whatever the environment or the connection says (Q8)."""
     if connection.on_this_computer:
         return None
     try:
-        return proxy_for(connection.base_url)
+        return proxy_for(connection.base_url, connection.proxy)
     except ProxyUnusable as e:
         raise RequestFailed(unusable_proxy(connection, e.socks_at)) from None
 
@@ -220,6 +231,11 @@ def _signature(connection: InferenceConnection, url: str) -> dict[str, str]:
     auth = connection.auth
     if auth.type == "none" or urlsplit(url)[:2] != urlsplit(connection.base_url)[:2]:
         return {}
+    if auth.type == "token_command":
+        try:
+            return {"Authorization": f"Bearer {token_command.token(connection)}"}
+        except token_command.CommandProblem as e:
+            raise RequestFailed(no_key(connection, str(e))) from None
     try:
         key = secrets.resolve(connection.id, env_var=auth.env_var)
     except secrets.KeyProblem as e:
@@ -227,6 +243,14 @@ def _signature(connection: InferenceConnection, url: str) -> dict[str, str]:
     if not key:
         raise RequestFailed(no_key(connection))
     return {"Authorization": f"Bearer {key}"} if auth.type == "bearer" else {auth.header: key}
+
+
+class _TokenRefused(Exception):
+    """The server doesn't take a token that a command printed earlier. Another one may do (CD24)."""
+
+    def __init__(self, failed: RequestFailed, token: str) -> None:
+        super().__init__()
+        self.failed, self.token = failed, token
 
 
 class _CountsRefused(Exception):
@@ -237,12 +261,14 @@ def _may_pass(exc: Exception, connection: InferenceConnection) -> bool:
     """Whether a failed connection may work a moment later.
 
     Not when nothing listens on this computer (CD43), when the server is at work or can't be reached at all (both have
-    taken their time already), or when its certificate isn't trusted.
+    taken their time already), when its certificate isn't trusted, or when it wants one from Qube.
     """
     if isinstance(exc, httpx.ProxyError):
         return str(exc)[:3] in PROXY_MAY_PASS
     if isinstance(exc, httpx.ConnectError):
         return not connection.on_this_computer and _tls_error(exc) is None
+    if certificates.wants_client(_tls_error(exc)):  # with TLS 1.3 it says so only when the reply is read
+        return False
     return isinstance(exc, (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError))
 
 

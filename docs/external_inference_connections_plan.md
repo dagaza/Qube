@@ -1,7 +1,7 @@
 # Qube External Inference Connections — Design and Implementation Plan
 
-**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. **Phase 0 is built and merged** (PR #147, `aa91c63`, 2026-12-26), and not released yet. Phase 1's kick-off review was written on 2026-12-26 (§6, "Phase 1 kick-off review"); the owner agreed to CD43–CD51 the same day. The LAN machine's llama-server has been probed; vLLM is still to come.
-**Code reference:** Phase 0's review and briefs (§6) use `main` at `74a980c` (Release 1.5.0). Phase 1's review and briefs use `main` at `aa91c63`. Line numbers in every other section are still from `389c026` (Release 1.4.9); Phase 0's review has a table of the ones that moved. Re-check them before editing.
+**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. **Phase 0 is built and merged** (PR #147, `aa91c63`, 2026-12-26), and not released yet. Phase 1's kick-off review was written on 2026-12-26 (§6, "Phase 1 kick-off review"); the owner agreed to CD43–CD51 the same day. **Phase 1 is built, its gate passed, and it is merged** (PR #150, `09fa874`, 2026-12-27), not released yet. Phase 2's kick-off review was written on 2026-12-28 (§6, "Phase 2 kick-off review"); the owner agreed to CD58–CD67 the same day.
+**Code reference:** Phase 0's review and briefs (§6) use `main` at `74a980c` (Release 1.5.0). Phase 1's review and briefs use `main` at `aa91c63`, Phase 2's `846db24`. Line numbers in every other section are still from `389c026` (Release 1.4.9); Phase 0's review has a table of the ones that moved. Re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -12,7 +12,7 @@
 | CV1+ | Verified findings |
 | Q1+ | Questions to verify during the build |
 
-**Last reviewed:** 2026-12-26 (Phase 1's kick-off review: CV54–CV64, CD43–CD51). Before that: 2026-12-25 (Phase 0's kick-off review) and 2026-12-14 (revision 2).
+**Last reviewed:** 2026-12-28 (Phase 2's kick-off review: CV77–CV86, CD58–CD67). Before that: 2026-12-26 (Phase 1's kick-off review: CV54–CV64, CD43–CD51), 2026-12-25 (Phase 0's kick-off review) and 2026-12-14 (revision 2).
 
 This repository is public. This document holds no customer names, no real conversation text, no keys and no commercial terms. Examples use `example.com`.
 
@@ -286,9 +286,38 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV71 | **vLLM doesn't say how much too long a prompt is.** Whatever its length, the 400 says "your prompt contains at least 32769 input tokens" for a window of 32,768. llama-server and LM Studio give the real count | Live, vLLM 0.36.0, prompts of about 33,000 and 40,000 tokens | What must leave the request depends on Qube's own count (CV65). A count that is too low makes the only retry fail too | C10d (CD55) |
 | CV72 | **§5.9's threshold for a prompt that was cut silently gives false alarms.** It warns when the server counts less than 0.6 of Qube's estimate. For Russian and Arabic today's estimate is 2.4 times the real count on Qwen2.5 | Live, vLLM 0.36.0: 28 made-up texts of different kinds. Today's estimate as a share of the real count: lowest 25 % (figures), median 96 %, highest 241 %, under 80 % for 10 of 28 | A warning on every long chat in Russian | C10d (CD55) |
 | CV73 | **Thinking off can empty a job that worked with thinking.** C11a saves the switch for the model, so a planning that needed it also takes the thinking from memory extraction, whose limit left room for it | Live, 2026-12-26, Ollama with qwen3 0.6B, made-up text. Plannings with text: 3 of 20 before, 20 of 20 with C11a. Memory jobs: 20 of 20 gave text both ways, but in a second run of 6 each, read one by one, 3 of 6 held facts with thinking and 0 of 6 without: every reply was `[]` | "Gives text" is too weak a test for memory jobs. The switch goes only with the kinds of job that ran out of room on that model (CD56). The built-in engine never thinks in helper jobs; Qwen3.5 4B on vLLM finds the facts without thinking (20 of 20) | C11a |
-| CV74 | **The memory prompt shows its examples with doubled braces** (`{{ … }}`, three times), left over from a format string. A small model copies them, and `_extract_json_facts` then finds nothing. Older than this plan, both engines | `workers/enrichment_worker.py`; live, 2 of the 3 replies with facts in CV73's run were written that way, and lost | Facts are found and dropped. The fix changes the built-in engine's prompt, or only the reading of the reply: the owner's decision | — (a branch of its own) |
+| CV74 | **The memory prompt shows its examples with doubled braces** (`{{ … }}`, three times), left over from a format string. A small model copies them, and `_extract_json_facts` then finds nothing. Older than this plan, both engines | `workers/enrichment_worker.py`; live, 2 of the 3 replies with facts in CV73's run were written that way, and lost | Facts are found and dropped. **Fixed 2026-12-27:** the examples have single braces, in the prompt of both engines | #151, `e2a003e` |
 | CV75 | **What a LiteLLM gateway does with Qube's requests.** Both kinds of route pass every field on: the sampling fields, `max_completion_tokens`, `stream_options`, `chat_template_kwargs`, a made-up one, and `reasoning_effort`, which the source (CV60) had suggested an `openai/…` route refuses. Refusals of vLLM come through as 400 with `param` kept, `body.` before it at times. **After a 404 (a model vLLM doesn't have) the route is shut for 5 s:** every request gets a 429 with `Retry-After: 5`. A 400 doesn't shut it | Live, 2026-12-26, LiteLLM 1.114.1, vLLM 0.36.0, 15 requests on each route | A retry right after a refused field works. A 500 from LiteLLM itself wasn't seen; the rule for it stays, with the wait for a 429 after it | C10c |
 | CV76 | **Qube could crash while it quit, after everything was saved.** When the application goes, PyQt walks through its table of wrapped objects and deletes those that Python owns. Deleting windows runs Python code (an event filter on the application is enough; Qube has four), which adds objects. When that fills the table, PyQt replaces it, and the walk goes on in the old, freed one. Nothing to do with C12c, whose tests only made the table larger | The source of `PyQt6_sip` 13.11.1 (`sip_api_visit_wrappers`, `reorganiseMap`) and PyQt6 6.11.0; the freed table seen in the debugger; a program of 25 lines without Qube crashes the same way. With `PYTHONMALLOC=debug`, part 3 of the suite crashed 4 of 4 times before the fix and 0 of 3 after | Fixed: `core/qt_exit.py` deletes the same objects from a list, before the application goes (`qube_entry.run`, and `tests/conftest.py`). PyQt's walk then changes nothing in its table. The bug itself is PyQt's; it isn't reported there yet | A fix of its own |
+
+### 3.5 Findings added by Phase 2's kick-off review (2026-12-28, `846db24`)
+
+"Reproduced" means on fake servers on one Linux computer, without a model. "Source" means read in the named version. "[docs]" means Microsoft's pages, not seen live.
+
+| ID | Finding | Evidence | Effect | Fixed in |
+|---|---|---|---|---|
+| CV77 | **A request can go to the system's proxy although the server is on its list of exceptions.** `httpx` 0.28.1 reads only `NO_PROXY`, and no ranges of addresses in it. The lists that Windows and macOS keep are known only to Python's `proxy_bypass()`, which it never asks. A SOCKS proxy ends in an `ImportError` or `ValueError` that no caller expects, and a proxy that refuses is reported as a server that isn't running | Reproduced for `NO_PROXY` and SOCKS; the two systems' lists from source, and imitated. `requests`, which Qube used before C7a, honours all of these lists | On a company network, a server inside it can't be reached, or an `http://` one gets the chat and the key by way of the proxy, unencrypted. Only servers that aren't on this computer; in no release yet | C15a |
+| CV78 | **A server that wants a client certificate is asked three times, and the message is wrong:** "doesn't answer over https://… some servers only take http://". With TLS 1.3 the refusal comes only while the reply is read, so it looks like a broken connection | Reproduced | Nobody could guess the reason | C15c |
+| CV79 | **The app-wide switch of CD30 doesn't reach web search.** `inject_into_ssl()` changes Python's encryption; web search uses `curl_cffi`, which has its own and takes only a file (`SSL_CERT_FILE`, `CURL_CA_BUNDLE`, `REQUESTS_CA_BUNDLE`, else `certifi`'s) | Reproduced: `requests` and `urllib` accept a server with a private CA after the call, `curl_cffi` doesn't | Behind a proxy that opens encrypted connections, web search would go on failing with the switch on | C15d |
+| CV80 | **A mirror of Hugging Face doesn't cover the whole first run.** `HF_ENDPOINT` reaches the language, search and Whisper models. The voice comes from GitHub, and the check whether Hugging Face can be reached has its address built in | `core/tts_models.py:26`, `workers/hf_connectivity_probe_worker.py:14` | With a mirror, voice output is missing, and Qube may say that it is offline. Adds to CV28 | C15e; the guide (C23) |
+| CV81 | **Without the sidecar, chats keep "New Conversation" as their title,** and the first run doesn't expect somebody who has a server: only its advanced view lets the sidecar be left out, and "Model required" speaks of a local model only | Code. Memory works without the sidecar: the chat model finds the facts, and a simple rule decides about contradictions | CD28's lean installs work, but not well | C15f |
+| CV82 | **`reasoning_effort: "medium"` is the wrong way to switch thinking on** (§5.10). Ollama refuses it with a 400 for a model that can't think. llama-server only hands it to the template and doesn't switch thinking on. vLLM does switch it on. Without any field, Ollama and llama-server let a model think that can | Source: Ollama 0.20.2, llama-server b13368, vLLM 0.36.0 | "On" needs nothing where the model thinks by itself, else `enable_thinking: true` | C17a, C17c |
+| CV83 | **Azure OpenAI's v1 path works with what Qube has:** the address, the key in `api-key`, the deployment as `model`, `max_completion_tokens` once the server asks for it. Pasting only the resource's address gives `/v1`, where Azure has `/openai/v1`. The older path with `?api-version=` is refused | Reproduced for the address and the header; the rest [docs]. Azure API Management also offers the v1 path, with the deployment in the body [docs] | C16 is mostly done | C16a |
+| CV84 | **A steady first message alone does little for a server's prompt cache.** The history holds ten messages, so in a longer chat the oldest leaves on every turn, and everything after it moves | Counted on 300 turns of Phase 1's gate, made-up chats. Share of the prompt equal to the start of the one before, median: 8 % today; 84 % in the first five messages and 38 % later when the first message never changes; 87 % when the history doesn't slide either | C20's layout can't reach its aim alone | C20 (CD66) |
+| CV85 | **Q14 can't be answered from the routing records.** They leave the prompt out on purpose, and hold no fingerprint of it either | `mcp/routing_debug.py:122` | Counted on made-up chats instead | — |
+| CV86 | **§7.6's question set doesn't exist.** `eval/` has documents, retrieval questions and labelled citations, but no questions with their expected points | `eval/`, `tools/` | C19 needs a stage of its own before it can begin | C19 (CD66) |
+| CV87 | **Models that think only when asked use two different names for the switch.** Gemma 4 takes `enable_thinking: true`; IBM Granite 3.2 and DeepSeek-V3.1 take `thinking: true`. C17c's brief has only the first | vLLM's page "Reasoning Outputs" (latest, read on 2026-12-28); the chat templates of Gemma 4 E2B and E4B, line 186: `enable_thinking` is false by default | C17c sends both names in the one extra request (agreed 2026-12-28). vLLM 0.36.0 takes a name that the template doesn't know, checked with Qwen3.5 and Gemma 4 | C17c |
+| CV88 | **Such a model doesn't think about every question.** Asked to think, Gemma 4 E2B did so for 1 of 30 requests with "Reply with the word OK", the connection test's text, but for 30 of 30 with a sum, a small riddle and counting letters. Without being asked: 0 of 120 | `../qube-scratch/inference/c17c/questions.py`, vLLM 0.36.0, 64 tokens, three temperatures | The extra request asks "What is 17 times 24, minus 9?". In a chat, a reply without thinking doesn't make Qube forget that the model can | C17c |
+| CV89 | **On Linux, `SSL_CERT_FILE` and `SSL_CERT_DIR` replace the system's list in `truststore`**, for OpenSSL reads them so. On Windows and macOS it ignores them. CD61 wants them beside the list | truststore 0.10.5, source; live, 2026-12-28 | Qube loads the system's list itself when one of them is set, and the files on every system | C15b |
+| CV90 | **On Windows `truststore` can give the wrong reason.** When a file is trusted beside the system's list, it raises what the system said and drops what was wrong with the file's: an expired certificate looks like an unknown issuer | truststore 0.10.5, source | There the message names all three reasons | C15b |
+| CV91 | **An `https://` proxy was checked against `certifi`'s list**, whatever Qube gave the client: `httpx` makes a context of its own for it | httpx 0.28.1; test | It gets the same certificates as the server | C15b |
+| CV92 | **`truststore` lets one handshake at a time through for each connection.** While one server connection hung in its handshake, a second one waited 1.87 s of the 2 s limit; with Python's own context, 0.04 s. In Qube the limit is 20 s. A new connection costs 57 ms instead of 44 ms on Linux, where the list is read again each time; making a client 0.2 ms instead of 11 ms | measured on Linux, 2026-12-28 | Accepted: it takes a server that answers one connection and not another | C15b |
+| CV93 | **nginx lets a client without a certificate in, and answers with a page:** 400 with "No required SSL certificate was sent" or "The SSL certificate error". Apache, HAProxy and Go servers break off the handshake instead | nginx's source, 2026-12-28; the others from memory | Qube recognises both ways. The page alone would have looked like a refused question | C15c |
+| CV94 | **The switch for system certificates can't be reached before the first start's downloads.** Settings opens only after them | Read in the code; the first start offers **Continue without models** | In a network that opens encrypted connections the first downloads fail. The user can skip them, turn the switch on and download later; a company needs the policy key | C15d, C21 |
+| CV95 | **Who chooses no model at the first start is asked again at every start,** also with a server in use | Measured 2026-12-28: three starts in a row. `maybe_reset_stale_shell_bootstrap_completion` forgets the answer when no model was chosen and none is on disk; it was added in 1.3.43 against answers left by test starts. The server and the engine stay as set | A thin client meets the first-start screen every day | C15f |
+| CV96 | **Memory works without the sidecar, but its switch refuses to go on without it, and the reviews then doubt every memory** | Measured with the whole program and a made-up server: "Memories saved" came without a sidecar; the switch in Settings asks for the 1.40 GB download and goes back off. `MemoryReflectionWorker` takes a failed answer as "unclear" and flags the memory: 5 of 5 made-up ones. Flagged ones are left out of promotion and consolidation | The two must be fixed together | C15f |
+| CV97 | **The first start warns of "app instability" without the sidecar. None was seen** | Four questions each in three new homes, without a crash. With the default settings, retrieval uses nothing from the sidecar: the rewrite and the digest are off, and the slots and the answer type are only logged. Its verdict on contradictions is unusable as shipped, so the simple rule decides with it too (S19, V45) | The warning scares off lean installs. Lost: titles, chat summaries for the memory, the one-line description of a document, the companion's own lines, memory reviews | C15f |
+| CV98 | **Without a chosen model, the Think button is missing until the first reply, after every start** | llama-server b13368 with Qwen3.5 4B, 2026-12-28: Test connection learned that the model thinks, and the button stayed away. What was learned is kept under the model's name, and Qube asks for the loaded model's name only in a turn. The first question follows the saved Think setting all the same | Users of llama-server and LM Studio who leave **Model** empty can't change Think before their first question. With a chosen model, and on vLLM, where Qube chooses the only one, the button is there at once | C17d |
 
 ---
 
@@ -357,6 +386,18 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD55 | *(agreed 2026-12-26)* **On external servers Qube counts tokens by kind of character, and lets the server's own counts correct it upwards** (replaces §5.9's characters a token and their floor of 3.0). (1) A Latin word without accents counts a token for each 4 letters, at least one; digits, signs and line breaks one each; other letters 1 for each 1.4; Chinese, Japanese and Korean one each; other symbols two. (2) When a server counts more than that for a model, the ratio is kept for the model, up to 2, and applied from the next turn. It never goes below 1. (3) A silent cut is suspected below 0.5 of the estimate, not 0.6. The built-in engine keeps its real tokenizer. *Why:* CV65, CV71, CV72. On the 28 texts: lowest 72 % (Greek), median 115 %, highest 188 % (technical English), under 80 % for 1 of 28. Code and some languages are counted too high, so somewhat less of a long chat goes along. One tokenizer for the 28 texts, two for nine others |
 | CD56 | *(agreed 2026-12-26)* **Thinking is switched off only for the kinds of helper job that ran out of room on that model.** The others keep it until it happens to them. *Why:* CV73 |
 | CD57 | *(agreed 2026-12-26)* **A chat reply that is nothing but thinking is asked for once more without thinking, and the user is told to check it.** Replaces §5.10's "shown, not retried". *Why:* C11b's measurement |
+| CD58 | *(agreed 2026-12-28)* **C15a is a fix on a branch of its own, before Phase 1 is released. After it comes C17, then the rest of C15.** *Why:* CV77 is in Phase 1's code. C17 helps everybody whose model thinks, C15 those behind a company's own certificate |
+| CD59 | *(agreed 2026-12-28)* **Think is one button and one setting on both engines. Never touched means off,** as on the built-in engine. Settled by the owner on 2026-12-28 with C17a's numbers. *Why:* One meaning everywhere; today such a model can take 40 s to answer a greeting. It changes what users of LM Studio and Ollama get from a model that thinks: faster, perhaps worse. **C17a's numbers:** the first word after 0.09 s instead of 39 s, 35 instead of 39 of 40 harder questions right |
+| CD60 | *(agreed 2026-12-28)* **"On" sends nothing where the model thinks by itself, else `enable_thinking: true`.** With "off" and a switch that is known to work, a whole reply that arrives as reasoning is the answer, in chats too (extends CD48). *Why:* CV82; CV53: nobody asked for thinking |
+| CD61 | *(agreed 2026-12-28)* **Certificates: the system's list, and one optional file beside it.** The mode `bundled` goes, and `file` isn't `certifi` plus a file. `SSL_CERT_FILE` keeps working. A client key with a password is refused. *Why:* One field instead of three modes; a second secret would need the keychain, too |
+| CD62 | *(agreed 2026-12-28)* **`truststore` comes in, `trustme` doesn't.** `truststore` 0.10.5: MIT, 19 kB, pure Python, needs nothing else, no known vulnerability (PyPI, 2026-12-28); `pip` carries it, too. Test certificates are made with `cryptography`, a dependency already. *Why:* One package fewer to keep an eye on |
+| CD63 | *(agreed 2026-12-28)* **The folder with first-run models is set by the variable `QUBE_MODEL_SOURCE_DIR` for now;** the policy key comes with C21. *Why:* Before the first run there are no settings yet |
+| CD64 | *(agreed 2026-12-28)* **The switch for app-wide certificates says what it covers.** Web search is covered only if C15d finds a way that keeps its browser disguise. *Why:* CV79 |
+| CD65 | *(agreed 2026-12-28)* **Azure: the v1 path only,** no server type of its own. **`user` attribution moves to C21; `extra_headers` waits** until somebody needs one. *Why:* CV83. Attribution can only be switched on by a policy |
+| CD66 | *(agreed 2026-12-28)* **C19 and C20 are postponed, and Phase 2 closes without them.** *Why:* CV84, CV86, and the reviews under C19 and C20 |
+| CD67 | *(agreed 2026-12-28)* **C18 stays, as the last stage.** *Why:* Small, useful for gateways, and nothing depends on it |
+| CD68 | **A token command runs only after the user's yes on this computer** (C16b; agreed 2026-12-28). A setting that starts a program can come from someone else's backup. Qube shows the command and asks when the connection is first used, not during the restore. What the user types is a yes. |
+| CD69 | **Lean installs keep working without a request or a download the user didn't ask for** (C15f; agreed 2026-12-28). With a server in use, "no models" at the first start is a lasting answer, and the memory switch asks for the search models only. Without the sidecar, on either engine, the start of the question makes a chat's title, and memory reviews change nothing. |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -410,15 +451,16 @@ New package `core/inference/`. It doesn't import Qt, so it can be tested without
 class InferenceConnection:
     id: str                      # "builtin:lmstudio", "builtin:ollama", or a uuid
     label: str                   # "Company GPU server"
-    server_type: ServerType      # auto | llamacpp | lmstudio | ollama | vllm | openai | azure_openai (a hint, §5.3)
-    base_url: str                # "https://llm.example.com/v1" (normalised: /v1 added if missing, except Azure)
+    server_type: ServerType      # auto | llamacpp | lmstudio | ollama | vllm | openai (a hint, §5.3)
+    base_url: str                # "https://llm.example.com/v1" (normalised: /v1 added if missing; /openai/v1 for Azure's own hosts, C16a)
     model: str = ""              # required unless the server serves its loaded model
     helper_model: str = ""       # optional model for memory extraction and decomposition (C18, CD31)
     sampling_mode: SamplingMode = "auto"  # auto | model_defaults | qube_settings (auto: by locality, CD20)
-    auth: AuthSpec = AuthSpec()  # type: none | bearer | header(name) | azure_key | token_command ; env_var ; command
-    extra_headers: tuple[tuple[str, str], ...] = ()   # non-secret headers only
-    tls: TlsSpec = TlsSpec()     # ca: system | bundled | file ; ca_file ; client_cert_file ; client_key_file
-    proxy: ProxySpec = ProxySpec()  # mode: system | none | url ; url
+    auth: AuthSpec = AuthSpec()  # type: none | bearer | header(name) | token_command ; env_var ; command
+    ca_file: str = ""            # trusted beside the system's certificates (CD61, C15b)
+    client_cert_file: str = ""   # and client_key_file, unless one file holds both (C15c)
+    client_key_file: str = ""
+    proxy: str = ""              # "" the system's | "none" | an address without a password (C15g)
     connect_timeout_s: float = 20
     stall_timeout_s: float = 180 # longest gap between stream chunks
     wall_timeout_s: float = 900
@@ -459,8 +501,7 @@ The server type seeds defaults. The capabilities learned per (connection, model)
 | `lmstudio` | LM Studio | Optional (loaded model; LM Studio may load one on demand) | As `llamacpp` | As `llamacpp` | `GET /api/v0/models` (Q3) |
 | `ollama` | Ollama | **Required** | temperature, top_p, presence_penalty, frequency_penalty, seed | — | `GET /api/ps` for the loaded runtime context; `POST /api/show` for the maximum (Q1) |
 | `vllm` | vLLM, SGLang, NIM | Always sent (vLLM 0.35.0 doesn't require it, CV59) | temperature, top_p, top_k, min_p, presence_penalty (**not** `repetition_penalty`, CD20) | `stream_options.include_usage` | `max_model_len` in `/v1/models` |
-| `openai` | OpenAI, LiteLLM and other gateways, TGI, hosted providers | Required | temperature, top_p, presence_penalty, frequency_penalty | `max_completion_tokens` where required; `stream_options.include_usage` | None: a declared `context_tokens`, or learned from an overflow error. TGI gets no code of its own (CV61) |
-| `azure_openai` | Azure OpenAI | The deployment name | As `openai` | `api-key` header; the v1 path, or the deployment path plus `api-version` (Q5) | Declared, or learned from an overflow error |
+| `openai` | OpenAI, Azure OpenAI (v1 path, CD65), LiteLLM and other gateways, TGI, hosted providers | Required; on Azure the deployment's name | temperature, top_p, presence_penalty, frequency_penalty | `max_completion_tokens` where required; `stream_options.include_usage` | None: a declared `context_tokens`, or learned from an overflow error. TGI gets no code of its own (CV61) |
 
 **Detection (`auto`).**
 1. `GET {base}/models` is needed anyway, for auth and the model list.
@@ -505,11 +546,11 @@ class InferenceClient:
   - One `httpx.Client` per connection, shared by all threads and rebuilt when the connection changes.
   - Timeouts: connect `connect_timeout_s`, read `stall_timeout_s`, write 30 s, pool 10 s. The wall clock is enforced by the consumer.
   - **Connections to this computer:** `trust_env=False`, so they are never proxied, and `Connection: close`.
-  - **Remote connections:** a keep-alive pool. An unused connection is closed after 3 s, before the server does it (CV56). `trust_env` follows the proxy mode, and `verify=` takes the connection's SSL context (§5.12).
+  - **Remote connections:** a keep-alive pool. An unused connection is closed after 3 s, before the server does it (CV56). `trust_env` is off here too: Qube picks the proxy itself (§5.12, C15a). `verify=` takes the connection's SSL context (§5.12).
 - **Headers.**
   - Always: `Content-Type` and `User-Agent: Qube/<version>`.
   - Auth from `secrets.resolve(conn)`.
-  - `extra_headers`.
+  - No others until somebody needs one (CD65).
 - **Lines and JSON are Qube's own work,** not `httpx`'s (CV55): lines are split on bytes at `\n`, and the body is `json.dumps(payload)` encoded.
 - **Redirects** are not followed (CV57). The error says where the server pointed.
 - **Request body.** The body comes from `RequestBuilder` (§5.5). The client adds nothing except `stream_options.include_usage`, sent to every server, LM Studio and Ollama too (CD51), unless that one has refused it. Usage is requested from the start, because CD21, TPS and the egress record all need it.
@@ -706,8 +747,10 @@ Not carried over from native: prompt-contract validation and template-level retr
   - reasoning isn't shown as the answer in chat until C11b has measured how often it is one, and the owner has decided (CD48).
 
 **Phase 2 (C17), the Think toggle for external connections:**
-- It appears when `reasoning.switch_works` for the connection's model.
-- On, it sends the switch "on" (`enable_thinking: true`, `reasoning_effort: "medium"`). Off, it sends the switch "off".
+- One button and one setting for both engines (CD59). Never touched means off here too.
+- It appears once the chosen model was seen to think, also without Test connection, and goes away when the model turns out to think always.
+- **Off** sends the switch that is known to work, else the first one that isn't refused, and no extra room for thinking. A whole reply that arrives as reasoning is then the answer (CD60).
+- **On** sends nothing where the model thinks by itself. A model that thinks only when asked gets `chat_template_kwargs: {"enable_thinking": true, "thinking": true}` (CV87); Test connection finds out (C17c). `reasoning_effort` isn't used for "on" (CV82).
 - Where the dialect supports it, `generate_with_progress(think=True)` stops returning `reasoning_skipped="external"`.
 
 ### 5.11 Prompt layout
@@ -724,12 +767,11 @@ Servers apply their own chat templates, so the default `system_ok` holds unless 
 ### 5.12 Network, security and credentials
 
 - **TLS.** Each connection has its own `ssl.SSLContext`, passed to its `httpx.Client` as `verify=`:
-  - `system` (default from Phase 2): `truststore.SSLContext`, so the OS trust store is used, including any company CA that IT installed;
-  - `bundled`: certifi, today's behaviour, and the only mode until C15;
-  - `file`: certifi plus a PEM file.
+  - before C15b: `certifi`'s list, or the file in `SSL_CERT_FILE`;
+  - from C15b on: `truststore.SSLContext`, so the system's list is used, including any company CA that IT installed. The connection's `ca_file` and `SSL_CERT_FILE` are trusted beside it (CD61).
 
-  A client certificate (mTLS) is loaded with `load_cert_chain`.
-- **App-wide system certificates (CD30).** A setting under Advanced and a policy key, `network.use_system_certificates`, off by default. When on, `truststore.inject_into_ssl()` runs at startup, so downloads, web search and knowledge adapters also use the OS trust store.
+  A client certificate (mTLS) is loaded with `load_cert_chain`. A key with a password is refused (CD61).
+- **App-wide system certificates (CD30).** A setting under Advanced and a policy key, `network.use_system_certificates`, off by default. When on, `truststore.inject_into_ssl()` runs at startup, so downloads and knowledge adapters also use the OS trust store. Web search has an encryption of its own (CV79): C15d looks for a way, else the setting says that it isn't covered (CD64).
 - **Plain HTTP (CD8).**
   - Allowed for this computer.
   - Allowed with a warning on private networks.
@@ -737,9 +779,9 @@ Servers apply their own chat templates, so the default `system_ok` holds unless 
   - Built in C13a, before any key can be sent (CD44).
   - A Team policy may require HTTPS for everything except this computer.
 - **Proxy.** Three modes:
-  - `system`: environment variables and the OS proxy settings. `httpx` reads them through `urllib.request.getproxies()`, as `requests` does.
+  - `system`: environment variables and the OS proxy settings, with their exceptions. Qube reads them itself through `urllib.request.getproxies()` and `proxy_bypass()`, for `httpx` misses some exceptions (CV77, C15a).
   - `none`.
-  - an explicit URL.
+  - an explicit URL, without a password in it (C15g).
 
   Loopback is never proxied (`trust_env=False`; Q8). PAC files aren't supported, and the help says so.
 - **Secrets (CD4, CD6).** Qube looks for a credential in this order:
@@ -757,7 +799,7 @@ Servers apply their own chat templates, so the default `system_ok` holds unless 
   - The command comes from managed config or is typed by the user, and Settings shows it.
 
   Examples: `["az", "account", "get-access-token", "--resource", "https://cognitiveservices.azure.com", "--query", "accessToken", "-o", "tsv"]`; `["gcloud", "auth", "print-access-token"]`.
-- **Gateway attribution (CD24).** A policy key, `inference.attribution`, off by default. When on, requests carry the OpenAI `user` field with an opaque per-install id (a random UUID stored in settings, never the OS user name), so a gateway can rate-limit and attribute per seat.
+- **Gateway attribution (CD24; built in C21, CD65).** A policy key, `inference.attribution`, off by default. When on, requests carry the OpenAI `user` field with an opaque per-install id (a random UUID stored in settings, never the OS user name), so a gateway can rate-limit and attribute per seat.
 - **What Qube sends.** Only what §2.3 lists. Test connection sends fixed test prompts, never user data. Qube sends no telemetry to the endpoint beyond the requests themselves.
 
 ### 5.13 Locality, consent and transparency
@@ -955,7 +997,9 @@ status, error_kind, duration_ms, ttft_ms
   - This is for gateways that accept the user's identity-provider token when the token command (CD24) isn't enough: no suitable CLI on the machine, or a sign-in the CLI can't do.
 - **Policy server** (`enterprise.policy_server`). It fetches the §5.16 document from an HTTPS URL and verifies its signature, with the licence signing in `core/licensing/sign.py` as the model. It needs its own decision on hosting and key management before any build.
 
-### 5.19 Measured experiments (Phase 2)
+### 5.19 Measured experiments (postponed)
+
+**Postponed on 2026-12-28 (CD66);** the reasons, and when to come back, are in §6 under C19 and C20.
 
 Both experiments run on the quality harness (§7.6) against at least one remote model of 30B+ parameters with a 32k+ context. Their results go in §13 with the data.
 
@@ -2187,55 +2231,420 @@ llama-server on this computer, which §7.5 lists, is left out (the owner agreed,
 
 ### Phase 2 — Company networks, Think, measured quality (C15–C20)
 
+#### Phase 2 kick-off review (2026-12-28, code reference `846db24`)
+
+**Result.** Phase 2 is still right, but smaller than planned: Phase 1 already built the header sign-in, the rule for `http://`, and switching thinking off. What is left is 13 small stages. Ten findings are new (CV77–CV86), and ten decisions came out of it (CD58–CD67, §4.1; agreed the same day). Two of the plan's stages, C19 and C20, are postponed. **Not checked:** anything on the LAN test machine. Its address wasn't available to this session.
+
+**What Phase 1 already did, and what is left:**
+
+| Stage | Done in Phase 1 | Left | Changed by this review |
+|---|---|---|---|
+| C15 | The rule for `http://` (C13a); no proxy for this computer (C7a) | System certificates, CA file, client certificate, proxies, the app-wide switch, first-run models, lean installs | Seven parts. Proxies come first: today's code gets them wrong (CV77) |
+| C16 | A key in a header of any name (C8b); `max_completion_tokens` (C10c) | A pasted Azure address, the token command | Two parts. No deployment path, no server type of its own (CV83). `user` attribution goes to C21, which has the only switch for it |
+| C17 | Switching thinking off, and remembering what works (C11a, C11c); the room for thinking (C11b) | The button, the choice in chats and in Deep Research's report | Three parts, before most of C15. "On" isn't sent as §5.10 says (CV82) |
+| C18 | — | All | Unchanged, size S, last |
+| C19 | A small attached file goes in whole (1.5.0) | A question set with labels, a larger model | Postponed (CV86) |
+| C20 | Cached tokens are recorded (C14) | — | Not now (CV84) |
+
+**Findings the phase fixes:** CV11 (the Think half), CV14, CV27 and CV28 still hold. CV23 holds but for attached files (its note of 2026-12-25). `main` has moved past Phase 1 (`09fa874`) only in the memory prompt, memory categories and backups; no file of Phase 2 changed.
+
+**Questions:**
+
+| Q | State |
+|---|---|
+| Q4 | **Linux: yes, measured.** `truststore` 0.10.4 (the copy inside `pip`) as `httpx`'s `verify=`: an unknown CA is refused, a CA file on top is accepted, a certificate for another name is refused, a client certificate works. Making a context takes 0.2 ms, against 12 ms for `certifi`'s. **Windows and macOS: from source**, the same call, with an error that Qube already recognises (`SSLCertVerificationError`). CI proves the call on Windows (C15b). macOS and the packaged builds need a release build |
+| Q5 | **Answered from Microsoft's pages:** the v1 path, `https://<resource>.openai.azure.com/openai/v1/`. It needs no `api-version`; `model` is the deployment's name; the key goes into `api-key`. Today's code accepts all of that. Not seen live |
+| Q8 | **Answered for every system, from source:** with `trust_env=False`, `httpx` never asks for the system's proxies, whichever system it is. C7a sets it for this computer |
+| Q14 | **The planned way can't work:** the routing records leave the prompt out on purpose (CV85). Measured on the made-up chats of Phase 1's gate instead: the first message changed on 232 of 300 turns (77 %). Those chats mix subjects on purpose; real ones may change less |
+| Q16 | **Azure API Management stays open.** Its import guide offers the v1 path, with the deployment's name in the body. Whether a company's own rules there pass the fields on can only be seen at that company; what Qube learns from refusals (C10c) has to do |
+
+**What can't be confirmed without an Azure resource:** that the key works in both headers (one Microsoft page says `api-key`, another a bearer token), whether `/models` lists deployments or everything on offer, how a content filter's reply looks, and signing in with Entra ID.
+
+**Measured for this review** (fake servers, no model; scripts in `../qube-scratch/inference/phase2_review/`):
+
+| What | Result |
+|---|---|
+| A proxy is set, and the server is on its list of exceptions | By address: direct. By a range of addresses: **the request goes to the proxy.** By the system's own list, as Windows and macOS keep it (imitated): **the same.** `requests` goes direct in both cases |
+| A SOCKS proxy in the environment | `ImportError` or `ValueError` leaves the client, past `RequestFailed` |
+| The proxy refuses, wants a sign-in or is dead | "Can't reach {label}. Check that it is running." |
+| A server that wants a client certificate | Asked three times, then "doesn't answer over https://… some servers only take http://" |
+| `inject_into_ssl()`, the app-wide switch | Reaches `requests` and `urllib` (that one only when nothing was opened before), **not web search** |
+| How much of a prompt a server's cache could keep | Today 8 % (median). With a first message that never changes 38 %, for the ten-message history slides on every turn. With a history that doesn't slide either, 87 % |
+
+**Why C17 comes before most of C15.** With Qwen3.5 4B on vLLM an answer begins after 39 to 51 s (Phase 1's gate). In C11b's 100 questions, 94 % of all tokens were thinking, 3,325 of them in the median reply, and even small talk waited 40 s. This touches everybody whose model thinks, on LM Studio and Ollama too, and there is no button for it. C15 helps people behind a company's own certificate, who can't connect at all today, but have `SSL_CERT_FILE` as a way round. C17 needs nothing from C15.
+
+**Order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18, then the gate.
+
+**What can run side by side** (different files; each on a worktree of its own, only if the owner wants it):
+- C15a with C17a;
+- C15e with anything;
+- C16b with C17b or C17c.
+
+C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the connection dialog: never side by side. Nor C17a, C17b and C18, which share `workers/llm_worker.py`.
+
+**Interfaces fixed by this review:**
+
+| Interface | Made in | Used by |
+|---|---|---|
+| `network.proxy_for(url) -> str or None`, raises `ProxyUnusable`; the client is made anew when its answer changes | C15a | C15g |
+| Error kinds `ProxyFailed`, `ProxyUnusable`; later `ClientCertificate` | C15a, C15c | C12a's hints, the report |
+| `transport.ssl_context(connection)` | C15b | C15c |
+| `InferenceConnection.ca_file`, `.client_cert_file`, `.client_key_file`, `.proxy` (`""` = the system's, `none`, or an address). They replace §5.2's `TlsSpec` and `ProxySpec` | C15b, C15c, C15g | C21 |
+| `thinking.switches_for(facts, wanted) -> list[str]`, names in `SWITCHES`, the one to try first in front; `thinking.asks_for(facts, wanted) -> dict`; learned fact `thinks_when_asked` | C17a, C17c | C17b, C18 |
+| `AuthSpec.type = "token_command"`, `.command: tuple[str, ...]` | C16b | C21, C24 |
+
+**Common to every brief below:** as in Phase 1's review: the native engine, the sidecar and saved chats stay as they are, 0 of 128 goldens change, `core/inference/` imports no Qt, each new check is seen to fail once, and window tests also run in one process in CI's order. Requests to LM Studio and Ollama stay byte-identical, except where C17 says otherwise. New fields are left out of the settings while they hold their default, so an older build ignores them. **Rollback:** revert the stage's commit, later stages first. Exceptions are named.
+
+**The help page** `faq/connect-to-a-company-or-cloud-model.md` lists what doesn't work yet. Each stage that adds one of those corrects it in the same commit.
+
 **C15 — Company networks and lean installs** (was C12, plus CD28–CD30).
 
-- **TLS.** `truststore` (CD16) as the `system` CA mode, now the default for new remote connections. Also CA files and client certificates.
+- **TLS.** The system's certificates through `truststore` (CD16) for every remote connection. Also a CA file and client certificates (CD61).
 - **Proxies.** The proxy modes. Loopback is never proxied (Q8).
 - **Plain HTTP.** The rule itself is in C13a (CD44). What is left is the exception a policy can make, `allow_http_hosts`, which comes with C21.
 - **System certificates.** The app-wide setting (CD30).
-- **First-run models.** `bootstrap.model_source_dir`: first-run downloads copy from a folder or share when it is set (CD29).
+- **First-run models.** First-run downloads copy from a folder or share when `QUBE_MODEL_SOURCE_DIR` is set (CD29, CD63); the policy key `bootstrap.model_source_dir` comes with C21.
 - **Lean installs.** Test and fix two setups: external mode with the sidecar off, and a first run without a main model (CD28). Measure what turning the sidecar off costs, using the §7.6 harness on retrieval-heavy items.
 - **Acceptance:**
-  - With `trustme` CAs, a server signed by a test CA fails as `TlsUntrusted` until its CA file is set.
+  - A server signed by a test CA fails as `TlsUntrusted` until its CA file is set.
   - An mTLS server accepts the client certificate.
   - Each proxy mode is checked with a local proxy fixture.
-  - First run with `model_source_dir` downloads nothing from the internet.
+  - First run with `QUBE_MODEL_SOURCE_DIR` downloads nothing from the internet.
   - External mode with the sidecar off completes the §7.5 scenarios.
+
+**Brief (2026-12-28): C15a — the right way past a proxy.** Size S.
+- **Change and why:** CV77. Qube decides itself whether a server is asked through the system's proxy, and tells the user when the proxy is the reason. It's a fix of Phase 1's code, which isn't released yet: on a branch of its own from `main`, so that it can go out with Phase 1 (CD58).
+- **Touches:** new `core/inference/network.py`; `transport.py:24–76` (`_Shared`, `_new_client`: always `trust_env=False`, with `proxy=`); `client.py:192–195, 222–230`; `errors.py:84–102, 167–188`; the hints in `connection_check.py:158–201`.
+- **Rules:**
+  - `urllib.request.getproxies()` and `proxy_bypass()` decide, as they know the lists of Windows and macOS. Ranges (`10.0.0.0/8`) and `host:port` in `NO_PROXY` are added.
+  - Asked before each request: the answer changes with the network or a VPN. When it changes, the client is made anew, as for a new address.
+  - A proxy that Qube can't use (SOCKS) is an error that says so. Qube never goes round it silently.
+- **Leaves alone:** this computer (never a proxy); web search and downloads, which use `requests`; PAC files, which stay unsupported.
+- **Depends on / unblocks:** — / C15b, C15g.
+- **Assumptions to check first:** `trust_env=False` also stops `httpx` from reading `SSL_CERT_FILE`, so this stage has to pass that on itself until C15b; how long `getproxies()` takes on Windows (CI can tell).
+- **Risks:** a proxy's address can hold a name and a password: it's never shown, logged or put in the report. A 407 comes as an exception for `https://` and as a reply for `http://`.
+- **Tests:** each row of the review's table, first seen to fail; the Windows and macOS lists through stand-ins; a proxy that changes between two turns; the log searched for the proxy's password.
+- **Acceptance:** a server on any of the four kinds of exception list is asked directly; nothing but `RequestFailed` leaves the client; each proxy failure names the proxy.
+- **As built (2026-12-28, `72ef5e1`):** `core/inference/network.py` chooses the proxy before each request; the transport makes a new client when the answer changes.
+  - `ProxyFailed` carries the proxy's status only in its detail. As the failure's status, a proxy's 404 or 405 would have been read as "this server has no list of models".
+  - For `http://`, a 403, 502, 503 or 504 without an API's error text may come from the proxy or from something in front of the server. The message says so.
+  - `SSL_CERT_FILE` and `SSL_CERT_DIR` count as before: `httpx` would have dropped them together with its own choice of proxy.
+  - Automatic setup scripts (PAC) are ignored, so the server is asked directly. The help says so.
+- **Checked:** `tests/test_inference_proxy.py`, 84 tests; 48 breakages, all caught (one only after a case was added). The lists of Windows and macOS are read with Python's own functions for them, on Linux. A real `https://` tunnel through a proxy with a sign-in works. Suite: 26,532 JUnit tests, the 2 known failures; 0 of 128 goldens changed; the five help checks pass.
+- **Not checked:** a real company proxy, and Windows and macOS themselves. CI runs the tests on Windows.
+- **Left for C15b:** `SSL_CERT_FILE` naming a file that doesn't exist leaves the client as `FileNotFoundError`, past `RequestFailed`. Older than this stage.
+
+**Brief (2026-12-28): C15b — the system's certificates, and a CA file.** Size M.
+- **Change and why:** CV14, CD8, CD16, CD61. A company's CA that IT has installed is trusted without any setting. For one that isn't installed, the connection can name a file.
+- **Touches:** `transport.py:65–76` (`ssl_context`); `connections.py:38–50, 124–165`; `errors.py:90–92`; `connection_dialog.py:258–340, 487` ("More options"); `requirements.txt` (`truststore`, CD62); `core/bundle_self_check.py`; the report's lines about the server.
+- **Rules:**
+  - The file is trusted beside the system's list, not in its place. `SSL_CERT_FILE` counts as such a file on every system, as today.
+  - `TlsUntrusted` says which of three it is: an unknown issuer, another name, or out of date.
+- **Leaves alone:** `http://` and this computer's servers get no list at all, as now. There is no way to switch the check off (CD8).
+- **Depends on / unblocks:** C15a, CD61, CD62 / C15c, C15d.
+- **Assumptions to check first:** the reasons for a refusal have other numbers on Windows and macOS (source): map them there, else use the general text. PyInstaller finds `truststore`'s Windows and macOS modules without a hook.
+- **Risks:** a Linux system without a list of CAs trusts nobody, where `certifi` works today: then the message names the missing list. A file that moved or isn't PEM is said before anything is sent. Certificates in the Windows format (DER) are refused with a hint.
+- **Tests:** a test CA made with `cryptography`, which Qube already has (CD62). Untrusted, trusted by file, another name, out of date, the file missing, `SSL_CERT_FILE`. Two connections with different files don't share trust. On CI all of them run on Windows.
+- **Acceptance:** the plan's first point; making a client is no slower than today. By hand: the owner's reverse proxy with a private CA, once with the CA installed on this laptop and once with the file.
+- **As built (2026-12-28, `727a2d9`):** `core/inference/certificates.py`: `context(ca_file)`, `checked(path)`, `version_of(ca_file)`, `why_refused(error, ca_file)`, `FileUnusable`. The field is `InferenceConnection.ca_file`.
+  - Whether anything is checked depends on the address alone: `https://` for the server or its proxy. A server on this computer with `https://` is checked against the same list; that was `certifi`'s without the environment.
+  - A file that changes makes a new client, so a renewed certificate counts at once.
+  - A connection's file that can't be used is `CaFileUnusable`, before anything is sent. One that `SSL_CERT_FILE` names is left out with a line in the log; before, a missing one was an error that nobody caught.
+  - The messages: unknown issuer, another address, out of date, no list on this system (Linux), or all three where it isn't clear (CV90). None repeats the file's path, nor does the report.
+  - In the dialog: "Certificate file of the server's issuer" under More options, with "Choose…". The file is read on Save and Test connection. Copy report works without it.
+  - The bundle's self-check makes a context, so a build without `truststore`'s modules fails its smoke test.
+- **Checked:** 63 new tests, with handshakes against a made-up authority; they replace two older ones that only looked at which list `httpx` loads; 48 breakages, all caught, one only after a test was changed. From this laptop: a public site is trusted, and four public test sites with bad certificates get the right reason. Suite: 26,702 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** Windows and macOS themselves (CI runs the handshakes on Windows; the numbers of the reasons are from Microsoft's and Apple's lists), a frozen build, and a CA installed in the system. On Windows and macOS only a certificate that is marked as an authority's counts from a file (`truststore`'s source), so a server that signed its own without that mark stays untrusted there. An intermediate certificate alone isn't enough on any system.
+- **Live (2026-12-28):** the owner's nginx with a private CA in front of vLLM. Without the file the certificate is refused after one request, with the right reason; with the file the connection test works.
+- **Open:** the same CA installed in the system in place of the file (the owner); on screen at the end of Phase 2.
+
+**Brief (2026-12-28): C15c — a client certificate.** Size S.
+- **Change and why:** CV78. Some company gateways let only known computers in.
+- **Touches:** `transport.py` (`load_cert_chain`), `connections.py`, `client.py:222–230`, `errors.py:93–95`, `connection_dialog.py`.
+- **Rules:** a certificate file and a key file, or one file with both. A key with a password is refused with an explanation (CD61): Qube would have to keep one more secret. "Wants a client certificate" is an error of its own and isn't tried again.
+- **Depends on / unblocks:** C15b / C21.
+- **Assumptions to check first:** what a server's refusal looks like with TLS 1.2, and through `truststore` on Windows. With TLS 1.3 it comes only with the first reply, as `ReadError` (measured).
+- **Risks:** without a callback, OpenSSL asks for the password on the terminal, and an app that was started from one could wait there for ever. Certificates that Windows keeps in its own store can't be used; the help says so.
+- **Tests:** no certificate, the right one, one from another CA, a locked key, a key that doesn't fit its certificate.
+- **Acceptance:** the plan's second point; one request, not three, to a server that refuses.
+- **As built (2026-12-28, `7f8e3e4`):** `client_cert_file` and `client_key_file` of the connection; `certificates.checked_client`, `show_client` and `wants_client`.
+  - What a refusal looks like (measured): with TLS 1.3 the server names the reason with the first reply; with TLS 1.2 it only breaks off, so the message says "may". Both are `ClientCertificate`, after one request. The text differs when the connection has a certificate already.
+  - nginx's page counts, too (CV93).
+  - `ClientFileUnusable` covers the files: no key, a key with a password, a key of another certificate, a binary format such as .pfx, a file that has gone. The dialog says it beside the field that it is about. OpenSSL never asks for a password on the terminal.
+  - The certificate is for the server alone: an `https://` proxy gets a context of its own, and nothing is loaded for `http://`.
+  - A renewed certificate counts at once, as in C15b.
+  - Where Windows drops the server's reason, a connection that closes without an answer names the client certificate as a possible cause; it is tried three times then.
+- **Checked:** 50 new tests; 52 breakages, 51 caught; the last one had no effect, and its code is gone. Suite: 26,752 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Live (2026-12-28):** nginx in front of vLLM, `ssl_verify_client on`. Without a client certificate it answers with its page (CV93), and Qube says after one request that the server wants one. With it the connection test works, and three streamed chats. A client certificate that the server doesn't ask for does no harm.
+- **Not checked:** a gateway that breaks off the handshake, other than in the tests; Windows and macOS. Two tests about the server's reason don't run on Windows.
+- **Open:** on screen at the end of Phase 2.
+
+**Brief (2026-12-28): C15d — system certificates for all of Qube.** Size S.
+- **Change and why:** CV79, CD30. Off by default, needs a restart.
+- **Touches:** `qube_entry.py:10` (before anything opens a connection), `core/app_settings.py`, the settings schema, Settings → Advanced, `core/knowledge/discovery/ddg_http.py:113–135`.
+- **Leaves alone:** everything while it is off.
+- **Depends on / unblocks:** C15b / C21.
+- **Assumptions to check first:** whether web search can get the system's list. It uses `curl_cffi` with an encryption of its own, which takes a file only. To try: a file made from the system's list at the start (Linux has one; Windows and macOS need an export), or libcurl's own switch for it.
+- **Risks:** plain `requests` for web search would meet far more bot checks. If neither way works, the setting's text says that web search isn't covered, and names `SSL_CERT_FILE`.
+- **Tests:** the review's three libraries against a server with a test CA, on and off; nothing is changed in `ssl` while it's off.
+- **Acceptance:** with a private CA in the system's list, a download, a knowledge source and web search work, or the setting says which doesn't.
+- **As built (2026-12-28, `ad7acc4`):** the setting `qube.network.use_system_certificates`, off by default, as **Use your system’s certificates everywhere** under Settings → Advanced → Network. The page says what it covers and when a restart is due.
+  - `core/system_certificates.py`: `apply()` runs in `qube_entry.py` before anything that opens a connection is imported, and calls `truststore.inject_into_ssl()`. Off, it changes nothing. If it fails, Qube starts without it.
+  - **Web search is covered on Linux and Windows (CV79, CD64).** `curl_cffi` takes a file and nothing else: libcurl's switch for the system's list has no effect on Linux, and it refuses a list in memory. Qube writes the file before the first search of a run, to `~/.qube/tmp`, which no backup takes. The hello that web search sends is the same with it, so its browser disguise stays.
+  - On Windows the file has the system's roots for servers, `certifi`'s, because Windows fetches public roots only when it needs them, and nothing that Windows distrusts. What `SSL_CERT_FILE`, `CURL_CA_BUNDLE` and the like name is in it on both.
+  - **On macOS web search isn't covered**, and the setting says so. A keychain holds certificates that aren't trusted, too, and there was no Mac to check a way to tell them apart.
+  - The settings schema now names C16b's token command, too.
+- **CV94:** somebody whose network opens encrypted connections can't reach this setting before the downloads at the first start. They can skip those and turn it on; a company needs the policy key (C21).
+- **Checked:** 19 new tests, one of them for Windows only; 39 breakages, all caught, one only after a test was added. `requests`, `httpx` and web search against a server with a private CA, on and off. The 346 tests of certificates, proxies, Azure and the dialog also pass with the switch on. Suite: 26,917 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** a certificate that is really installed in Windows or macOS; `hf-xet`, which brings its own encryption for some downloads from Hugging Face. It names the system's certificates in its program file, but no download was tried.
+- **Open:** on screen at the end of Phase 2.
+
+**Brief (2026-12-28): C15e — first-run models from a folder.** Size S.
+- **Change and why:** CV28, CV80, CD29. With `QUBE_MODEL_SOURCE_DIR` set (CD63), each first-run file is copied from there; a file that isn't there is downloaded as today.
+- **Touches:** `core/bootstrap_download.py:290–345, 358–402` (the two places that fetch), `core/bootstrap_hf_metadata.py:46, 58` (sizes are asked online), the same downloads from Settings.
+- **Leaves alone:** without the variable, everything; the Model Manager's own downloads.
+- **Depends on / unblocks:** CD63 / C21 (the policy key).
+- **Assumptions to check first:** the list of files is complete: the language models, the search models with their reranker, Whisper, and the voice, which comes from GitHub. The folder has the names that Qube uses on disk, so that an administrator can copy a finished installation's `models` folder.
+- **Risks:** a slow or missing share must not freeze the start screen. A half-copied file never counts as whole: it's written beside its place and renamed, as downloads are.
+- **Tests:** all files there, one missing, a share that goes away, not enough room, Stop; no request leaves the computer when all are there.
+- **Acceptance:** the plan's fourth point.
+- **As built (2026-12-28, `8013841`):** `core/bootstrap_model_folder.py`. `QUBE_MODEL_SOURCE_DIR` names a folder laid out like `~/.qube/models`, so an administrator copies a finished installation's.
+  - Both functions that download in `core/bootstrap_download.py` ask the folder first. So the first start and the same downloads from Settings use it, with the voice, both rerankers and the other search presets. The Model Manager and the wake words don't.
+  - A copy is written beside its place and renamed when it is whole. When the file is missing or empty, can't be read, breaks off or is still growing, it is downloaded. When there's no room, there is no second try.
+  - Language models that the user keeps elsewhere are taken from `llm` in the folder.
+  - The start screen measures the chat model, the small model and the voice in the folder instead of asking online. Search and Whisper have fixed estimates, as before.
+  - The progress line names the folder as the source. When the download fails, too, the message names the files that the folder lacks.
+  - The copy runs on the thread that downloads, so a slow share delays the progress bar but doesn't freeze the window. As before, the start screen has no Stop for a download.
+  - **CV80 stays open for the guide (C23):** the Model Manager's check whether Hugging Face can be reached doesn't know `HF_ENDPOINT`. Nothing of the first start uses it.
+- **Checked:** 18 new tests, one with a whole first start of 18 made-up files where every request to the internet is an error; 29 breakages, all caught, eight only after tests were added. Suite: 26,935 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Tried with real files:** the search models and the voice (575 MB) were copied into an empty installation without a request. The small model and Whisper were missing in that folder, and the messages named them.
+- **Not checked:** the other models, and a real network share.
+- **Open:** on screen at the end of Phase 2.
+
+**Brief (2026-12-28): C15f — lean installs.** Size M; measure first, then fix.
+- **Change and why:** CD28, CV81. Two setups are walked through: the external engine without the sidecar, and a first run without a main model.
+- **Known from the code:** without the sidecar, chats keep the title "New Conversation"; there are no episode summaries, no digests and no companion lines; a simple rule decides whether two memories contradict each other; memory itself works, for the chat model finds the facts. In the first run, only the advanced view lets the sidecar be left out, nothing asks whether the user has a server, and "Model required" speaks of a local model only.
+- **Touches (expected):** `ui/bootstrap_consent_dialog.py`, `ui/bootstrap_feature_prompts.py:17–23`, `core/session_titling.py`. Titles by the external model would be a new helper job: the owner decides after the measurement.
+- **Depends on / unblocks:** — / the deployment guide (C23).
+- **Assumptions to check first:** the list above, on screen, with a new home folder and a fake server.
+- **Risks:** the first run is the same for everyone who uses the built-in engine: any change to it is shown to the owner first.
+- **Tests:** the §7.5 scenarios in both setups against the fake server; what the sidecar's absence costs, on the memory and Library questions in `eval/`.
+- **Acceptance:** the plan's fifth point, and a list of what is lost, in the help.
+- **Measured (2026-12-28, no product code changed):** CV95, CV96, CV97; CV81 confirmed on screen (after four questions the title is still "New Conversation"; "Model required" names no server; the first-start screen names none). The whole program ran in new homes with the made-up server and no model. The memory and Library questions in `eval/` were not run: with the default settings the sidecar adds nothing to retrieval (read in the code).
+- **Decided (owner, 2026-12-28):** CD69: with a server in use, "no models" is a lasting answer; the memory switch then asks for the search models only; reviews leave the memories as they are when there is no sidecar, with either engine; without a sidecar the start of the question makes the title, with either engine and without a request to the server.
+- **As built (2026-12-28, `bdfe05d`):** `maybe_reset_stale_shell_bootstrap_completion` keeps the answer in external mode. `_on_memory_enrichment_toggled` asks for the sidecar only with the internal engine. `MemoryReflectionWorker._reflect_one` returns False when the sidecar gave nothing and isn't loaded, and the round ends there. `title_from_question` (`core/session_titling.py`): the first line that says something, up to 50 characters, cut between words; a greeting makes no title, and the next question is tried. `SidecarLlmWorker._title_without_model` uses it when no model can be loaded, not during a reload. Help: "External Server: without local models" (1.0.65).
+- **Checked:** `tests/test_lean_install.py` (38 tests); 29 of 29 breakages were noticed, four after examples were added; the full suite: 26,973 tests, the 2 known failures; the CI imitation, the five help checks, and 0 of 128 prompts changed; the whole program again in new homes: a title after the first question, no second first start, and the switch asks for the search models only. With the internal engine it asks as before.
+- **Not checked:** the memory and Library questions in `eval/`; a sidecar file that is damaged (the same path as a missing one).
+- **As built, the first start (2026-12-28, `fb5f693`):** agreed on pictures. A line with **I use my own server** on both views: `BootstrapConsentPanel._use_own_server` asks for the search models only, saves the external engine and takes the server that answers on this computer (`choose_if_none`). `show_connections_after_first_start` then opens Settings → AI & Models. New texts: what is lost without the sidecar in place of "app instability", the question when no model was chosen, and "Model required" names a server.
+- **Found while building:** the tour of the Internal Engine opened over the connection settings, and its third step waits until the Internal Engine is chosen. It no longer starts by itself in external mode (`_maybe_start_local_llm_onboarding`); Settings → Help still starts it.
+- **Checked, the first start:** both ways through it with the whole program, in new homes and with pretended downloads; 19 of 19 breakages were noticed; the full suite: 26,988 tests, the 2 known failures; the CI imitation, the five help checks (1.0.66), and 0 of 128 prompts changed.
+- **Not checked, the first start:** the real downloads; a server that is running at that moment (its choice is tested with a made-up answer).
+
+**Brief (2026-12-28): C15g — choosing the proxy.** Size S.
+- **Change and why:** §5.12's other two modes: no proxy, or an address of its own.
+- **Touches:** `connections.py`, `network.py`, `connection_dialog.py`.
+- **Depends on / unblocks:** C15a / C21.
+- **Risks:** an address with a password is refused, as for a server (it would end up in the settings and in backups). A proxy that wants a sign-in is then only possible through the environment; the help says so.
+- **Tests:** the plan's proxy fixture for each mode; this computer's servers with each mode.
+- **Acceptance:** the plan's third point.
+- **As built (2026-12-28, `efafa86`):** `InferenceConnection.proxy`: `""` for the system's, `none`, or an address. `network.checked_choice` and `checked_address`; `proxy_for(url, chosen)`.
+  - A proxy that the user chose comes before the system's, and the system's exceptions don't apply to it. A server on this computer is asked directly with every choice.
+  - Refused: an address with a name or a password, SOCKS, a PAC file's address.
+  - The messages tell the system's proxy from the user's own. For the system's, they now offer "No proxy" in Qube as the first way out; before, only the system's exceptions.
+  - In the dialog: "Proxy" under More options, with a field for the address when it is needed. The report says that there is a choice, not the address.
+- **Checked:** 38 new tests; 29 breakages, all caught, one only after a test was extended. Suite: 26,790 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Live (2026-12-28):** a small proxy on the laptop on the way to the owner's nginx: used when it is chosen or the system's, and not with "No proxy".
+- **Not checked:** a company's real proxy, and Windows and macOS.
+- **Open:** on screen at the end of Phase 2.
 
 **C16 — More authentication** (was C13, plus CD24).
 
 - Custom header names.
-- Azure OpenAI: the key header, plus both the v1 and deployment paths (Q5).
+- Azure OpenAI: the v1 path only (CD65).
 - The token command (§5.12).
-- Gateway attribution (`user` field, policy-controlled).
+- Gateway attribution moved to C21 (CD65).
 - **Acceptance:**
   - Contract tests on the fake server.
   - A token command that prints JSON with an expiry is cached, and re-run once on a 401.
   - A command that fails gives `AuthRejected` with its stderr, with the token masked.
   - One manual check against a real Azure resource when one is available.
 
+**Brief (2026-12-28): C16a — Azure OpenAI without a manual.** Size S.
+- **Change and why:** CV83, CD65. Azure's v1 path works with what Qube has. What is missing: somebody who pastes the resource's address gets `/v1`, where Azure has `/openai/v1`; and the list of models may name some that aren't deployed.
+- **Touches:** `connections.py:99–119` (Azure's three host names); `connection_check.py:206–232`; `connection_dialog.py` (for such a host: `api-key` as the header, "Deployment" in the hint for the model); the help page.
+- **Leaves alone:** server types: it stays `openai`. An address with `?api-version=` stays refused; the message then names the v1 address.
+- **Depends on / unblocks:** C15b's dialog fields / C21.
+- **Assumptions to check first:** the parts listed above as open without a resource.
+- **Risks:** another company's gateway has another path: only Azure's own host names are treated so.
+- **Tests:** pasted addresses of each kind; a fake server that behaves as Microsoft's pages say: `api-key` only, `max_completion_tokens` only, no temperature, a first chunk with an empty `choices`, a content filter at both places.
+- **Acceptance:** the contract tests, and one manual check when a resource is there. Until then the help calls it untested.
+- **As built (2026-12-28, `1f7cb2b`):** `connections.is_azure(url)` and `InferenceConnection.on_azure`, by the host's name alone.
+  - Hosts: `.openai.azure.com`, `.services.ai.azure.com`, `.cognitiveservices.azure.com`, and `.openai.azure.us` for the government of the United States (Microsoft's list of its endpoints). Microsoft's pages show the v1 path for the first two.
+  - `clean_address` gives `/openai/v1` for the host alone, `/openai`, `/v1` and what follows `/openai/v1`. A connection saved with `/v1` is read with the right path. An older address (`/deployments/`, `?api-version=`, a project's) is refused with advice, which doesn't repeat it.
+  - The dialog suggests the header `api-key` when the address becomes one of Azure's and no sign-in is chosen, once.
+  - The deployment is never guessed from the list of models, and a name that the list lacks is no note. `DeploymentNotFound` is `ModelMissing`, with advice of its own.
+  - A content filter needed nothing new, on a question or in a reply.
+- **Checked:** 43 new tests against a made-up server that behaves as Microsoft's pages say (read 2026-12-28); 25 breakages, all caught, two only after a test was added. Suite: 26,833 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** a real resource. Open there: which header takes the key (one page says `api-key`, another a bearer token), what the list of models names, and the v1 path on the other two hosts. The help says that it is untested.
+- **Open:** on screen at the end of Phase 2.
+
+**Brief (2026-12-28): C16b — a token from a command.** Size M.
+- **Change and why:** CD24: Entra ID, gcloud and secret managers, whose tokens last an hour or so.
+- **Touches:** new `core/inference/token_command.py`; `connections.py:29–35, 131–144`; `client.py:204–215` and the 401 in `_reply`; `secrets.py` (`redact` also masks these tokens); `connection_dialog.py`; the schema's text.
+- **Rules:** §5.12's, with these additions:
+  - The command runs on the thread that waits for the keychain today, so Stop works.
+  - Two requests at once share one run.
+  - On Windows no console window opens, and `az` is found as `az.cmd`.
+  - Standard error goes to the user masked, as `AuthRejected`; the token never goes anywhere but the header.
+- **Leaves alone:** the built-in connections.
+- **Depends on / unblocks:** C16a / C21, C24.
+- **Assumptions to check first:** Microsoft's v1 examples ask for the scope `https://ai.azure.com/.default`, while §5.12's example has `cognitiveservices.azure.com`: the help's example needs a real resource. An app started from the menu has a shorter `PATH` than a terminal, above all on macOS.
+- **Risks:** a command in the settings file runs a program. It isn't taken from a restored backup without asking the user again.
+- **Tests:** a stand-in command: plain token, JSON with an expiry, a failure, silence for 30 s, a token in its error text, a 401 and then a new token, Stop.
+- **Acceptance:** the plan's second and third points.
+- **As built (2026-12-28, `c440b54`):** `auth.type = token_command` with `auth.command`, a list of words. `core/inference/token_command.py` runs it, reads what it prints and keeps the token in memory.
+  - `client._signature` gets the token where it gets a key, so Stop works. Requests at the same time share one run. After a 401 a token that was made before the request is renewed once; one that the command has only just printed isn't, and neither is one after a 403.
+  - It reads the token alone, JSON with `token` and `expires_at`, and what `az account get-access-token` prints without `--query` (`accessToken`, `expires_on`).
+  - After 30 s the command is ended with the programs that it started. It gets the user's environment without the library folders of Qube's bundle and of llama.cpp, and a few more folders for programs, such as Homebrew's.
+  - A failed command is `NoKey`, not `AuthRejected` as the brief said: nothing was sent, and the connection test would otherwise say that the server answers. Its standard error is shown to the user, masked and cut to 300 characters. The log gets the program's name and the exit code only, because such a text can hold an account's name.
+  - **CD68:** a command runs only after a yes, which holds for the command, the server, the proxy and the certificate file. What the user types and saves is a yes. For any other one, such as a restored one, Qube shows the command before the first message or Test connection, and asks. The yes is in `~/.qube/secrets/inference.json`, which no backup takes. A background job never asks: it fails and says so.
+  - A command with a line break, an invisible character or more than 1,000 characters isn't used, so that the question shows all of it.
+- **Checked:** 63 new tests with a made-up command and the made-up server; 69 breakages, all caught, seven only after tests were added. Two older tests changed: one used `token_command` as a sign-in that Qube doesn't know yet, the other lists every field. Suite: 26,897 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** `gcloud` and `az` themselves, and a run on Windows (`az.cmd`, no console window) or macOS.
+- **Open:** on screen at the end of Phase 2.
+
 **C17 — The Think toggle for external connections** (rest of the old C14).
 
 - As designed in §5.10, Phase 2.
 - **Acceptance:**
-  - Think appears only for connections whose model's switch works.
+  - Think appears once the model was seen to think, and not for one that always does.
   - On and off change the request, and are reflected in whether reasoning appears.
   - Deep research synthesis honours Think on external.
+
+**Brief (2026-12-28): C17a — the chat turn can go without thinking.** Size M. Nothing on screen yet.
+- **Change and why:** CV11, CV82, CD18, CD60. The turn takes a wish, on or off, when it starts. Until C17b no one gives one, and every request stays as it is.
+- **Measure first, on the LAN machine:** C11b's 100 made-up questions to Qwen3.5 4B once more, with thinking off. The answers with thinking are there already. Counted: when the answer begins, and how many of the 10 sums and 10 programs are right. About 26,000 tokens: 5 to 6 minutes one after another. With the numbers the owner settles CD59.
+- **Rules:**
+  - **Off**, for a model that was seen to think: the switch that is known to work goes along, or the first one that isn't refused. It gets no extra room for thinking.
+  - If it thinks all the same, the reply is shown as today, and the model counts as one that always thinks until Qube closes (`_always_thinks`).
+  - **On:** nothing is sent. The model thinks by itself, or it wouldn't be known to.
+  - Off with a switch that is known to work, and a whole reply that arrives as reasoning: that is the answer (CD48's rule for helper jobs; CD60).
+- **Touches:** `thinking.py`; `workers/llm_worker.py:1525–1565, 6315–6372`; `stream_consumer.py:74–110`; `telemetry.py` (the wish, and whether it was followed).
+- **Leaves alone:** helper jobs (C11a); a turn without a wish.
+- **Depends on / unblocks:** — / C17b, C17c.
+- **Assumptions to check first:** on vLLM, whether an answer without thinking can land in the field for reasoning.
+- **Risks:** a refused switch costs one more request, once for each model. The wish belongs to the turn: a click during the reply counts from the next one on.
+- **Tests:** fake models that honour the first switch, the second, none, or refuse them; one whose thinking looks like the answer (CV18); C7c's 56 streams without a wish.
+- **Acceptance:** without a wish, the raw requests and all signals are identical. With "off", a model whose switch works shows no thinking in 20 of 20 live turns, on two servers.
+- **As built (2026-12-28, `4bc13c1`):** `generate_response(..., think=None)` takes the wish; `True` and `None` send the same.
+  - The interface became `switches_for`, a list instead of one switch: the first may be refused, and the turn then needs the next.
+  - Until a switch has worked once, its reply is a try: thinking makes Qube leave it and ask with the next one, and nothing of it is shown. A switch known to work streams at once. If it thinks all the same, its reply is shown, and the model counts as one that always thinks until Qube closes.
+  - When a known switch brings nothing but thinking, the next one is tried, then the request goes out without any and with room for thinking. So the user always gets an answer.
+  - Thinking that the server only counts (`reasoning_tokens`) also means that the switch doesn't work.
+  - The record has `think` and `thinking_off`, only for a turn with a wish.
+- **Measured (Qwen3.5 4B on vLLM, made-up questions, `../qube-scratch/inference/c17a`):**
+
+  | | Without thinking | With thinking |
+  |---|---|---|
+  | First word, median (100 everyday questions) | 0.09 s | 39 s |
+  | Tokens for these 100 | 25,451 | 409,687 |
+  | Without an answer | 0 | 6 |
+  | Sums / programs right | 9 / 10 of 10 | 10 / 10 of 10 |
+  | 40 harder questions right | 35 | 39 |
+  | First word on those, median | 0.09 s | 37 s, at most 138 s |
+
+  - The harder ones (sums of several steps, dates, order in a queue, counting letters, products, reading a program) have one right answer each. Without thinking, 3 of the 5 mistakes are counted letters and 2 are programs read wrong. With it, one letter count is wrong.
+  - Each question was asked once, so a difference of 4 in 40 is a hint, not a proof. The runs weren't equally busy: the harder questions went out four at a time.
+  - No answer without thinking landed in the field for reasoning: 0 of 170 on this model, 0 of 130 on Qwen3 4B.
+- **Checked:** 38 tests; 32 breakages, all caught. Without a wish, 108 raw requests (72 cases) and the signals of the 56 streams are identical to `2990957`. With "off", 20 of 20 live turns without thinking on vLLM (Qwen3 4B) and 20 of 20 on Ollama (`qwen3:0.6b`). Suite: 26,485 JUnit tests, the 2 known failures; 0 of 128 goldens changed.
+
+**Brief (2026-12-28): C17b — the Think button for external servers.** Size M.
+- **Change and why:** CV11, CD59. The button shows when the chosen model was seen to think and isn't known to do so always.
+- **Touches:** `ui/views/conversations_view.py:5698–5765, 5039`; the calls of `refresh_think_toggle` (after a reply, a new model, another connection); `workers/llm_worker.py:2970–3100, 3135–3246` (Deep Research's report; `reasoning_skipped="external"` goes); `ui/onboarding/tours/conversations.py:170–180`, which says "on the Internal Engine"; four help pages.
+- **Leaves alone:** the button on the built-in engine.
+- **Depends on / unblocks:** C17a, CD59 / —.
+- **Assumptions to check first:** the report's thinking can be saved with it, as on the built-in engine (S63).
+- **Risks:** today every external report thinks where its model does; from now on it follows the button. Nothing is asked of a server to draw the button. The first reply of a new model comes before Qube knows that it thinks, so the button appears after it.
+- **Tests:** the main window with each engine, in one process; a change of model, of server and of engine; the report with Think on and off; both themes.
+- **Acceptance:** the plan's three points. On screen with Ollama and one LAN server.
+- **As built (2026-12-28, `80dcade`):** `LLMWorker.may_choose_to_think()` decides whether the button shows, from what is known; no server is asked. `app_settings.is_think_on()` is the setting on both engines. Every way of asking passes it on: typed, spoken, and again after a blocked web search.
+  - The button is drawn anew after each reply and report, and when the engine, the server or its model changes, also from the settings file.
+  - Deep Research's report follows the button through `thinking.ask_without`. With Think off, a report that the model thought about all the same is kept, since it took minutes.
+  - With Think on, the thinking comes back with the report and is saved above it, as on the built-in engine. A report of a model that thinks has 4,096 tokens of room for that, as a chat has; until now its limit held both.
+  - `reasoning_skipped="external"` is gone: with Think on and no thinking, it is `"model"`.
+- **Found on the way:** Stop while a switch was being tried marked the model as one that always thinks, until Qube closed. Fixed for the report and for the chat turn of C17a.
+- **Checked:** 41 new tests (21 for the button, 20 for the report and Stop); 37 breakages, 36 caught; the last one changes nothing, since no request goes out after Stop. Live on vLLM (Qwen3.5 4B): a short report took 1.2 s with Think off and 59 s with it on. Turns without a wish still send the same 108 raw requests. Suite: 26,526 JUnit tests, the 2 known failures; 0 of 128 goldens changed; the five help checks pass. Help 1.0.57 (1.0.56 is C15a's, in #154).
+- **Tests that changed:** those of the report assumed that it always thinks first. They now say so with Think on; Think off has tests of its own.
+- **Open:** on screen (the owner).
+
+**Brief (2026-12-28): C17c — models that think only when asked.** Size S.
+- **Change and why:** CV82. On vLLM, some templates keep thinking off until the request switches it on. Such a model never shows any, so C17b's button would never appear.
+- **Rules:** Test connection sends one more short request with `chat_template_kwargs: {"enable_thinking": true}` when the reply showed no thinking. If some comes now, that is kept (`thinks_when_asked`), and the button's "on" sends the field. `reasoning_effort` isn't used for "on".
+- **Touches:** `connection_check.py:300–320`, `thinking.py`, the test's texts.
+- **Leaves alone:** Ollama and LM Studio, which need no such switch or can't be told this way.
+- **Depends on / unblocks:** C17a, C17b / —.
+- **Assumptions to check first:** Gemma 4's template keeps thinking off by default: **confirmed on 2026-12-28** (CV87). It needs a server with such a model; without one the stage waits. Gemma 4 E2B (10.2 GB of weights) should fit the LAN machine; E4B (16 GB) doesn't.
+- **Tests:** a fake model that thinks only when asked; one that refuses the field; one that ignores it.
+- **Acceptance:** the test finds it in one more request, and on and off change what comes back.
+- **As built (2026-12-28, `9472bfb`):** `thinking.WHEN_ASKED` holds both names (CV87), and `asks_for(facts, wanted)` says when they go along. The request asks for a sum (CV88).
+  - With Think off, or without a wish, nothing is sent and nothing is tried.
+  - A server that refuses the question is asked again without it, and the fact is forgotten once that works. It is also forgotten when the model thinks without being asked: the server was started with thinking on.
+  - After a reply that is nothing but thinking, the next request simply doesn't ask for it.
+  - Only Test connection finds such a model. The help says so, and that the test sends a few short texts. The status line says "can think before it answers", the report "only when asked".
+- **Checked:** 28 new tests; 38 breakages, all caught, one only after a test was added. Two older tests that count the connection test's requests and steps have one more of each. Live on vLLM with Gemma 4 E2B: the test finds it, 5 of 5 turns think with Think on and 0 of 20 with it off, and the report follows. Turns without a wish still send the same 108 raw requests. Suite: 26,554 JUnit tests, the 2 known failures; 0 of 128 goldens changed; the five help checks pass.
+- **Not checked:** Granite 3.2 and DeepSeek-V3.1, and any server but vLLM. A model whose thinking arrives as plain text isn't recognised.
+- **Open:** on screen (the owner, at the end of Phase 2).
+
+**C17d — the Think button without a chosen model** (CV98; agreed 2026-12-28). Size S.
+- **As built (2026-12-28, `f037e67`):** Qube keeps the name of the model that the server had loaded last, beside what else it learned (`learned.loaded_model`; `ConnectionStore.learn_loaded`, `loaded_model`). A turn and Test connection save it, only for a connection without a chosen model, and a new address forgets it. `may_choose_to_think` uses it while no turn has asked since the start. Nothing else does, and no request is added. When the server has another model by then, the button follows after the next reply.
+- **Checked:** seven new tests in `tests/test_inference_think_button.py`, one with four cases; 11 of 11 breakages were noticed, one after a test was added; the full suite: 27,018 tests, the 2 known failures; the CI imitation. Live on llama-server: no button before the test, one after it, and one after a chat and a new start.
+- **Open:** on screen (the owner, at the end of Phase 2).
 
 **C18 — Helper model** (was C16).
 
 - `helper_model` is used for memory extraction and deep research decomposition. Synthesis stays on the main model (CD31).
 - **Acceptance:** each task's requests carry the right model.
 
+**Brief (2026-12-28): C18 — a smaller model for background jobs.** Size S.
+- **Change and why:** CD31. For gateways with several models, where the chat model is dear or slow. Phase 1's gate had 132 of 132 memory jobs right on the chat model, so nobody needs it for quality: last in the order (CD67).
+- **Touches:** `connections.py` (`helper_model`), `workers/llm_worker.py:822–840, 2901–2968`, `connection_dialog.py`, the report.
+- **Leaves alone:** the report of Deep Research and every chat turn. Empty means the chat's model, as today.
+- **Depends on / unblocks:** C17b (same functions) / —.
+- **Assumptions to check first:** what is learned is kept for each model already (CD7). The window isn't: a job must not be fitted to the chat model's.
+- **Risks:** Ollama and LM Studio may unload the chat model to load the helper, and the next message waits for it. The field says so for these two.
+- **Tests:** each task's request names the right model; two models with different windows and switches; a helper that is gone from the server gives one clear line in the log, and the chat goes on.
+- **Acceptance:** the plan's.
+- **As built (2026-12-28, `06fdad0`):** `InferenceConnection.helper_model`, empty by default. In `LLMWorker.generate`, memory extraction and decomposition go on with a copy of the connection that names it (`_with_helper_model`), for that job only: the job has a `_Server` of its own, so what the chats know about their model stays as it is. The copy has the helper's own window, from the server or learned; the user's `context_tokens` is for the chat's model. Learned facts were kept by model already.
+  - The dialog: **Model for background jobs** under **More options**, with the same **Choose…** as the model, and a line for Ollama and LM Studio that the next message may wait. It isn't called "helper model" there, for that is what Qube calls the sidecar.
+  - Added to the brief: Test connection says when the server doesn't list it, without a request to that model (`helper_not_listed`), because a job that fails is only in the log. The log's warning names the model for every helper job. The connection report has a line for it.
+  - The built-in connections don't have the field, as they have none of the others. The help says to add the server as a connection of one's own.
+- **Checked:** `tests/test_inference_helper_model.py` and three tests of the dialog; 30 of 30 breakages were noticed, one after a test was added; the full suite: 27,008 tests, the 2 known failures; the CI imitation, the five help checks (1.0.67), and 0 of 128 prompts changed. Live on the owner's vLLM with a made-up name on either side: both jobs reach the helper, the report doesn't; a helper that is gone gives one warning, and the chat goes on.
+- **Not checked:** two real models on one server; how well a small model finds memories (Phase 1's figures are for the chat's model).
+- **Open:** on screen (the owner, at the end of Phase 2).
+
 **C19 — Experiment: large-context profile** (CD26).
 
 - As designed in §5.19; ship only on the decision rule.
 - **Acceptance:** results recorded in §13 with the data; the owner decides from them.
 
+**Review (2026-12-28): not now (CD66).**
+- **There is nothing to measure with yet (CV86).** The question set of §7.6 doesn't exist, nor do its labels. The parts do: the documents in `eval/fixtures`, the citation scorer, and a way to run whole turns. A set of about 40 questions with their expected points is a stage of its own, size M.
+- **What the test machine can run:** 16 GB of graphics memory and 64 GB of RAM. A 30B mixture-of-experts model in 4 bits takes about 19 GB (from memory, not checked), and its context of 32k about 3 GB more (48 layers, 4 key/value heads of 128, 16 bits), so about a third runs on the processor. A 70B model would run mostly there.
+- **How long:** 40 questions, four variants, twice each: 320 replies, one at a time. With about 5,000 tokens in and 400 out, that is **2 to 6 hours**, if the machine reads 150 to 500 tokens a second and writes 15 to 40. Those speeds are assumptions; ten requests would replace them by facts.
+- **What it would prove:** little. Such a model has only about 3B of its 30B parameters at work for each token, and the question is what a company's 70B or larger model does with more text. A hosted model, asked with the same made-up questions, would answer that better: about 1.7 million tokens in all, with a key from the owner.
+- **When to come back:** once somebody uses Qube with a large model and a large window, or when the question set is built for another reason.
+
 **C20 — Experiment: cache-friendly layout** (CD26).
 
 - As designed in §5.19; Q14's measurement first.
 - **Acceptance:** results recorded in §13 with the data; the owner decides from them.
+
+**Review (2026-12-28): not now (CD66).**
+- **The condition is met:** the first message changes on 77 % of the turns, far above 20 % (Q14).
+- **The remedy isn't enough (CV84).** Steady instructions alone would raise the share a cache can keep from 8 % to 38 %, for in a longer chat the ten-message history loses its oldest message on every turn. Only both together give 87 %, and the second changes what the model sees of every long chat.
+- **There is little to gain where it can be measured:** on vLLM the first piece came after 0.1 s without it. OpenAI and Azure cache nothing under 1,024 tokens; these prompts had about 500 in the median and 1,500 at most, by Qube's rule of thumb of 4 characters. The gain would show with long prompts on a busy server.
+- **The risk is real:** instructions would move from the system message into the question, for every remote model.
+- **When to come back:** when `cached_tokens` and the time to the first piece (C14) show long waits on a real server. Together with C19, whose longer prompts would change these numbers.
 
 ### Phase 3 — Managed configuration and governance (C21–C23)
 
@@ -2365,7 +2774,8 @@ Read from telemetry (§5.15), per connection, with targets:
   - the connection report is reviewed for secrets.
 - **Phase 2 gate:**
   - the TLS, proxy and auth fixtures pass;
-  - C19 and C20 have their decisions recorded.
+  - Think on and off work on two servers (C17);
+  - the decision to postpone C19 and C20 is recorded (CD66, done).
 
 ---
 
@@ -2373,12 +2783,13 @@ Read from telemetry (§5.15), per connection, with targets:
 
 - **Existing users.**
   - `engine.mode = external` with no `qube.inference.*` keys makes `builtin:lmstudio` active, which is today's real target. That holds whatever answers (CD36).
-  - The built-ins use `qube_settings` sampling, so local users' requests change only by gaining `model`, history hygiene, the reasoning split and the question for token counts (CD51). `max_tokens` shrinks when the reply can't fit in the window.
+  - The built-ins use `qube_settings` sampling, so local users' requests change only by gaining `model`, history hygiene, the reasoning split, the question for token counts (CD51) and, from C17b on, the thinking switch for a model that thinks. `max_tokens` shrinks when the reply can't fit in the window.
   - Internal-engine users see one change: a message that was shortened says so (CD45).
+  - From C17b on, the Think button also decides for external servers. A user who never touched it gets no thinking (CD59).
 - **Downgrade.** Older builds ignore the new keys and go back to `localhost:1234`.
 - **Dependencies (CD16).**
   - `httpx` is already pinned. It is pure Python; check that PyInstaller collects `httpx`, `httpcore` and `h11` in each platform build.
-  - `keyring` (MIT) and `truststore` (MIT) are new.
+  - `keyring` (MIT) is new since C9. `truststore` (MIT) comes with C15b (CD62). Tests make their certificates with `cryptography`, already a dependency; `trustme` isn't needed.
   - `keyring` uses Windows Credential Manager, the macOS Keychain, or the Secret Service over D-Bus on Linux. PyInstaller needs hidden imports for the keyring backends (`qube.spec`).
   - Flatpak needs `--talk-name=org.freedesktop.secrets` (Q10). AppImage relies on the host's Secret Service, else the fallback file.
   - Add them to `requirements.txt`, `pyproject.toml` and `uv.lock`, and check CI's security audit.
@@ -2431,17 +2842,17 @@ Each answer becomes a CV row once verified.
 | Q1 | How to read Ollama's *runtime* context through its API: `/api/show`'s maximum vs `OLLAMA_CONTEXT_LENGTH` and `num_ctx`, and the `/api/ps` field. Whether its OpenAI endpoint accepts any context option **Answered 2026-12-26** (§6, Phase 1 review): `/api/ps`; `/api/show` for the maximum; no | C10 |
 | Q2 | The exact `/props` field for the context in current llama.cpp builds **2026-12-26:** `default_generation_settings.n_ctx`, and `meta.n_ctx` in `/v1/models` (CV58, source and live) | C10a |
 | Q3 | LM Studio's context fields (`/api/v0/models` or newer REST endpoints), and loaded vs maximum context **2026-12-25:** `max_context_length` is the model's maximum (CV39). **Answered** (C1b, 0.4.9): the running window is `loaded_context_length` in `/api/v0/models`, there only while `state` is `loaded`, and `loaded_instances[].config.context_length` in `/api/v1/models` | C10 |
-| Q4 | `truststore.SSLContext` passed as `httpx`'s `verify=` on Windows, macOS and Linux (a smoke test per OS) | C15 |
-| Q5 | Azure OpenAI's v1 path vs the deployment path plus `api-version`; which to default to | C16 |
+| Q4 | `truststore.SSLContext` passed as `httpx`'s `verify=` on Windows, macOS and Linux (a smoke test per OS) **2026-12-28:** Linux yes, measured. Windows and macOS from source; CI proves Windows in C15b, macOS needs a release build | C15b |
+| Q5 | Azure OpenAI's v1 path vs the deployment path plus `api-version`; which to default to **Answered 2026-12-28** from Microsoft's pages: v1 (CV83). Not seen live | C16a |
 | Q6 | Whether vLLM, SGLang, NIM and TGI require `model`, and which sampling fields each accepts; TGI's `/info` **2026-12-26:** answered from source for vLLM (CV59); TGI is dropped (CV61). Confirmed live for vLLM 0.36.0 | C10a |
 | Q7 | *Withdrawn in revision 2:* `/tokenize` is not planned (CD21) | — |
-| Q8 | Whether loopback requests go through `HTTP_PROXY` on each OS today, and that `trust_env=False` prevents it **2026-12-26:** yes and yes on Linux, reproduced. Windows and macOS stay open | C15 |
+| Q8 | Whether loopback requests go through `HTTP_PROXY` on each OS today, and that `trust_env=False` prevents it **2026-12-26:** yes and yes on Linux, reproduced. **2026-12-28, answered from source for all systems:** with `trust_env=False`, `httpx` never asks for a proxy | C7a |
 | Q9 | The reasoning switch on Ollama's OpenAI endpoint (`think` or `reasoning_effort`) **2026-12-25:** `reasoning_effort: "none"` (CV40), from the source, and live in C1b. | C11 |
 | Q10 | Flatpak access to `/etc/qube/policy.json` (through `/run/host/etc`?) and to the Secret Service **2026-12-26:** Qube ships no Flatpak, so C9 doesn't need it | C21 |
 | Q11 | What `/v1/models` returns on each server type (fields, `owned_by`, `meta`, `max_model_len`), to confirm §5.3 detection **2026-12-25:** answered for Ollama and llama-server (CV39). answered for LM Studio too, live (CV39). vLLM, SGLang and llama-server from source on 2026-12-26 (CV58, CV59); llama-server and vLLM confirmed live on the LAN machine the same day | C10a |
 | Q12 | Which reasoning switch each server honours, per model family, and what each server does with an unknown switch field **2026-12-25:** answered from source for Ollama and llama-server (CV40). **Answered** for LM Studio 0.4.9 and Ollama 0.20.2, both live (CV40). **2026-12-26:** vLLM, SGLang and llama-server from source (CV60); vLLM live before C11a | C11a |
 | Q13 | Whether Ollama reports `usage.prompt_tokens` after it truncates, so CD21's detection works. **Answered for Ollama 0.20.2 (2026-12-25): yes.** For a prompt of 11,819 tokens and a window of 4,096 it reports 4,096 | C10 |
-| Q14 | How often the system message changes between consecutive turns of a session (offline, from routing-debug records) | C20 |
+| Q14 | How often the system message changes between consecutive turns of a session (offline, from routing-debug records) **2026-12-28:** the records can't tell (CV85). On 300 turns of made-up chats: 77 % (CV84) | C20 |
 | Q15 | What Stop does to today's external stream: is the partial text kept, or replaced by the error text? **2026-12-25:** **settled: neither.** The text is replaced by an error, and in a silence Stop does nothing until the read times out (CV31). | C5 |
 | Q16 | Whether common gateways (LiteLLM, Azure API Management) pass `chat_template_kwargs`, `reasoning_effort` and `stream_options` through **2026-12-26:** LiteLLM in part, from source (CV60). **Live: LiteLLM passes all three on (CV75).** Azure API Management stays open | C10c, C11a |
 
@@ -2635,12 +3046,12 @@ Stop, report, and wait for the owner when any of these happens:
 | C12 | C10d, C11a, C13b | — | Split into C12a–C12d. Test connection fills what C10 and C11 learn |
 | C13 | C13a: —; C13b: C7d, C13a; C13c: C12c | — | Split into C13a–C13c. C13a and C13b must be done before Phase 1 ships |
 | C14 | C7e | — | Before C10d and C11b, whose values it helps to set |
-| C15 | C7 | Q4, Q8 | |
-| C16 | C8, C9 | Q5 | |
-| C17 | C11, C12 | Q12 | |
-| C18 | C8, C11 | — | |
-| C19 | C10, C14 | — | Needs the §7.6 harness and a remote model of 30B+ |
-| C20 | C14 | Q14 | |
+| C15 | C7; C15c and C15d need C15b; C15b and C15g need C15a | Q4 (C15b) | Split into C15a–C15g (§6). C15a before Phase 1 is released (CD58) |
+| C16 | C8, C9 | — | Split into C16a and C16b |
+| C17 | C11, C12 | C17a's measurement (CD59) | Split into C17a–C17c. Before C15b |
+| C18 | C8, C11, C17b | — | Last (CD67) |
+| C19 | C10, C14 | — | Needs the §7.6 question set, which doesn't exist (CV86), and a remote model of 30B+. Postponed (CD66) |
+| C20 | C14 | — | Postponed (CD66) |
 | C21 | C8, C15, C16 | Q10 | |
 | C22 | C21 | — | |
 | C23 | C14, C22 | — | |
@@ -2652,16 +3063,17 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 0 ships alone (CD32). Its stages use nothing from Phase 1, and they change nothing for internal-engine users.
 - C8 makes remote endpoints reachable, so Phase 1 must not ship before C9 (secrets) and C13 (consent, and since 2026-12-26 the HTTP rule, CV62) are done.
 
-### 12.9 Test bed (as of 2026-12-26)
+### 12.9 Test bed (as of 2026-12-28)
 
 - **The suite.**
   - CI's command (`.github/workflows/ci.yml`): `.venv/bin/python -m pytest tests/ -v --tb=short -m "not packaging"`. CI is one Windows job of 30 to 40 minutes; the owner reports its result.
   - Locally, the same tests in parallel parts, 3 to 6 minutes: `bash ../qube-scratch/instructions/tray/suite.sh`. Run it in the background, and don't change the tree meanwhile. "INCOMPLETE RUN" means a part crashed and the result doesn't count.
-  - The last run of Phase 0 gave 25,439 JUnit tests. It splits the tests and so hides problems of their order; CI runs them in one process, in alphabetical order, on Windows. Run new tests that use the main window in one process in that order too.
+  - The last run of Phase 1 gave 26,393 JUnit tests; `main` has a few more since #151–#153. It splits the tests and so hides problems of their order; CI runs them in one process, in alphabetical order, on Windows. Run new tests that use the main window in one process in that order too.
   - Windows takes about 2 s to refuse a closed port.
   - `tests/conftest.py` gives every test a temporary `HOME`.
   - Never create a `QApplication`, or set `QT_QPA_PLATFORM`, at module level in a test. Use the `_qube_app` fixture or `setUpClass`.
-- **Known local failures on the owner's Linux machine:** `test_type_to_search` ×2. `test_single_instance` can also fail while Qube is running.
+  - Two things failed only on CI in Phase 1. To imitate them: `--log-level=INFO` (an earlier test left detailed logging on), and `-p winpaths` with `PYTHONPATH=../qube-scratch/inference/ci150` (on Windows, Qube's files are in two folders).
+- **Known local failures on the owner's Linux machine:** `test_type_to_search` ×2. `test_single_instance` can also fail while Qube is running, and `test_transcript_wallpaper_async_build_applies_cache` on a busy computer: run it again alone.
 - **Prompts for the built-in engine must not change:** `.venv/bin/python -m tools.regen_prompt_goldens` reports 128 cases and 0 changed. `--write` needs the owner's approval.
 - **Help pages:** edit `assets/help/en/source/`, never the composed pages, then run the five help checks in §12.11 of `docs/user_instructions_plan.md`.
 - **Baseline.** Confirm any other failure on a detached `main` worktree in a temporary folder (`git worktree add --detach <tmp>/qube-main origin/main`), run with this repo's `.venv/bin/python`. Remove the worktree afterwards.
@@ -2688,16 +3100,15 @@ Stop, report, and wait for the owner when any of these happens:
   - OpenAlex's keyless quota is about 100 searches per UTC day.
 - **LAN test machine (the remote server for Phase 1 and later).** The owner's second computer: Windows 11 (Atlas OS), an NVIDIA RTX 5070 Ti (16 GB, Blackwell), 64 GB RAM.
   - **Who sets it up.** The owner sets it up. An agent on this computer only sends requests to it over the LAN. The owner provides its address and key at run time; neither goes into the repo.
-  - **What is planned on it (2026-12-26), one server at a time:** llama-server b13368 on port 8080 with Mistral 7B v0.3 as `mistral-7b-instruct-v0.3`, and vLLM 0.35.0 in WSL2 on port 8000 with `Qwen/Qwen3-8B-AWQ`, both with a context of 16,384. **llama-server was probed on 2026-12-26;** it ran without an alias and with the model's full window of 32,768. vLLM not yet.
-  - **How an agent reaches it.** The address and the key are in the environment variables `LAN_LLM_HOST` and `LAN_LLM_KEY`, set before the agent's session starts. They are never printed or written down. The owner switches between the servers. Never call vLLM's control endpoints, such as `/pause`.
-  - **When.** Before C10a at the latest: `../qube-scratch/inference/phase1_review/lan_probe.py <port>` answers Q2, Q6, Q11, Q12 and Q13 there. Q16 needs a LiteLLM proxy, before C10c.
-  - **Optional earlier use.** During Phase 0, recorded vLLM streams can be added to C1's corpus.
+  - **What it runs (2026-12-27), one model at a time:** llama-server b13368 on port 8080, last with Mistral 7B v0.3 as `test-model`; vLLM 0.36.0 in WSL2 on port 8000, last with Qwen3.5 4B and a window of 32,768 (again on 2026-12-28), and in front of it the LiteLLM gateway 1.114.1 on port 4000. All three passed Phase 1's gate.
+  - **How an agent reaches it.** The address and the keys are in the environment variables `LAN_LLM_HOST`, `LAN_LLM_KEY` and `LAN_GATEWAY_KEY` (LiteLLM's), set before the agent's session starts. They are never printed or written down. The owner switches between the servers. Never call vLLM's control endpoints, such as `/pause`.
+  - **What Phase 2 needs from it:** C17b and C17c on screen (their checks from the terminal are done), and for C15b and C15c a reverse proxy with HTTPS and a private CA, which the owner sets up.
   - **Native Windows servers, the reliable first step:**
     - llama.cpp's own `llama-server` (the official Windows CUDA release, port 8080) for the matrix's "llama-server on another LAN machine" row;
     - optionally Ollama or LM Studio for Windows.
 
     Each needs a Windows Firewall inbound rule for its port, on the Private profile only.
-  - **vLLM.** vLLM has no native Windows support, so it runs in WSL2 (Ubuntu 24.04). These points are unverified as of 2026-12-14; check each in this order:
+  - **vLLM.** vLLM has no native Windows support, so it runs in WSL2 (Ubuntu 24.04). It works there (2026-12-26). The points below were written before that and stay as help for a new set-up:
     1. **WSL2 on Atlas OS.** Check that WSL2 installs and runs (`wsl --install -d Ubuntu-24.04`). Atlas OS's own test checklist lists WSL and Hyper-V; whether they work by default isn't confirmed.
     2. **The GPU inside WSL.** `nvidia-smi` inside WSL must show the GPU. WSL gets CUDA from the Windows driver: install no Linux driver.
     3. **vLLM on Blackwell (sm_120).** Community reports in late 2025 and early 2026 say a current vLLM release works under WSL2, with gaps:
@@ -2721,7 +3132,7 @@ Stop, report, and wait for the owner when any of these happens:
     The context is deliberately small, so the overflow cases are easy to trigger.
   - **Security.** Keep it on the home LAN only: set an API key, open the firewall on the Private profile only, and forward no router port.
   - **Later layers on the same machine:**
-    - Phase 1: a LiteLLM gateway in front of vLLM, for gateway behaviour (Q16) and keys;
+    - Phase 1: a LiteLLM gateway in front of vLLM (done);
     - Phase 2: a reverse proxy with HTTPS from a private CA, for C15.
 - **Paid and company endpoints** (OpenAI, Azure, a gateway):
   - only with keys the owner provides for the purpose;
@@ -2729,7 +3140,7 @@ Stop, report, and wait for the owner when any of these happens:
 
 ### 12.10 Resume point
 
-**2026-12-26.**
+**2026-12-28.**
 - Phase 0's kick-off review is written (§6), on `feat/inference-connections-phase0`, with `main` at `74a980c` (1.5.0) merged in.
 - The owner agreed to the review and to CD33–CD38; §5 matches them. LM Studio's lists were read live (CV39).
 - C1a is built: the fake server and the characterisation tests. No product code.
@@ -2777,11 +3188,36 @@ Stop, report, and wait for the owner when any of these happens:
 - The Phase 1 gate's step 1 (vLLM and the gateway) passed. Its script is `../qube-scratch/inference/gate1/run.sh`.
 - The gate's step 2 (llama-server with Mistral 7B under a neutral name) passed, and with it the Phase 1 gate.
 - **Phase 1 is closed** (the owner's decision, 2026-12-26) and goes into one PR. The owner does the checks on screen that are still open later: C7b–C7e, C8a, C10d, C10e, C11c, C12b–C12d, C13b, C13c and quitting (CV76). What they find is fixed on a branch of its own.
-- **Next:** Phase 2's kick-off review (C15–C20), once the PR is merged. Beside the plan: CV74, on a branch of its own.
+- Phase 1's PR #150 is merged (`09fa874`, 2026-12-27). It isn't released yet; 1.5.0 is the latest release.
+- Merged after it, beside the plan: #151 (CV74), #152 (a fact with a made-up category is kept as context) and #153 (Windows backups).
+- Phase 2's kick-off review is written (§6), on `feat/inference-connections-phase2`. No product code. The LAN machine wasn't available to that session.
+- The owner agreed to CD58–CD67 on 2026-12-28; §5, §7.8 and §8 follow them.
+- C15a is built (`72ef5e1`), on the branch `fix/inference-proxy-exceptions` from `main`.
+- C17a is built (`4bc13c1`) and measured, on `feat/inference-connections-phase2`. Nothing asks for it yet.
+- CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
+- C17b is built (`80dcade`): the Think button for external servers.
+- C17c is built (`9472bfb`): models that think only when asked.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C17d, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f and C18.
+- PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
+- `main` is merged into the branch (`fcd2d74`).
+- C15b is built (`727a2d9`): the system's certificates, and a file beside them.
+- C15c is built (`7f8e3e4`): a client certificate.
+- C15b, C15c and C15g are checked live with the owner's nginx (HTTPS on 8443, with a client certificate on 8444, a private CA for 30 days). Open: the CA installed in the system.
+- C15g is built (`efafa86`): the proxy for each connection.
+- C16a is built (`1f7cb2b`): Azure's addresses, against a made-up server.
+- C16b is built (`c440b54`): a token from a command, CD68.
+- C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
+- C15e is built (`8013841`): the first models from a folder.
+- C15f is built (`bdfe05d`, the first-start screen `fb5f693`): without the sidecar, chats get titles, memory goes on, and nothing is flagged by mistake.
+- C18 is built (`06fdad0`): a model of its own for memory extraction and decomposition.
+- **The Phase 2 gate passed** (2026-12-28) on vLLM and on llama-server. The scripts are in `../qube-scratch/inference/gate2/`: `gate2.py think|network|jobs <port>`, and `long.py` for the long chat.
+- C17d is built (`f037e67`): the Think button is there from the start, also without a chosen model.
+- **Next:** the owner's checks on screen: `../qube-scratch/inference/gate2/ONSCREEN.md`.
+- **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV77, CD58, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV99, CD70, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -2850,6 +3286,27 @@ Update this paragraph at the end of every session.
 | 2026-12-26 | Phase 1 gate, step 1 | Passed | — | vLLM 0.36.0 and LiteLLM 1.114.1 with Qwen3.5 4B: four chats of 52 messages, scenarios, 132 memory jobs; llama-server on this computer left out by the owner's decision; no code |
 | 2026-12-26 | Phase 1 gate, step 2 | Passed | — | llama-server b13368 with Mistral 7B under a neutral name: a chat of 52 messages, scenarios, 26 memory jobs. The Phase 1 gate is passed; no code |
 | 2026-12-26 | Phase 1 | Closed | — | All stages built, the gate passed; the owner's remaining checks on screen follow |
+| 2026-12-27 | Phase 1 | Merged | #150, `09fa874` | By the owner; CI on `main` passed. Not released yet |
+| 2026-12-27 | CV74 | Merged | #151, `e2a003e` | The memory prompt shows its examples with single braces; both engines |
+| 2026-12-27 | Beside the plan | Merged | #152, `a700c51` | A memory fact with a category that doesn't exist is kept as context |
+| 2026-12-28 | Phase 2 kick-off review | Approved by the owner; CD58–CD67 agreed | `5ca1e6e` | Code reference `846db24`. CV77–CV86 added; Q5, Q8 and Q14 answered, Q4 for Linux; briefs for 13 stages; the LAN machine wasn't available; no code |
+| 2026-12-28 | C15a | Built | `72ef5e1` | On a branch of its own from `main`; CV77 fixed. Help 1.0.56 |
+| 2026-12-28 | C17a | Built and measured; CD59 settled | `4bc13c1` | A chat turn can go without thinking; no one asks for it until C17b. Qwen3.5 4B: the first word after 0.09 s instead of 39 s; 35 instead of 39 of 40 harder questions right |
+| 2026-12-28 | C17b | Built; the check on screen is open | `80dcade` | The Think button for external servers, off until switched on. Deep Research's report follows it. Help 1.0.57 |
+| 2026-12-28 | C17c | Built; the check on screen is open | `9472bfb` | Test connection finds models that think only when asked, and Think on asks them. CV87, CV88 |
+| 2026-12-28 | C15b | Built, checked live; the check on screen is open | `727a2d9` | `truststore`, and one file for each connection. CV89–CV92 |
+| 2026-12-28 | C15c | Built, checked live; the check on screen is open | `7f8e3e4` | A client certificate, with its key in the same file or beside it. CV93 |
+| 2026-12-28 | C15g | Built; the check on screen is open | `efafa86` | The system's proxy, none, or another one, for each connection |
+| 2026-12-28 | C16a | Built; a check with a real resource and on screen is open | `1f7cb2b` | Azure OpenAI: the address, the header, the deployment's name |
+| 2026-12-28 | C16b | Built; a check with `gcloud` or `az`, on Windows and on screen is open | `c440b54` | A token from a command, CD68 |
+| 2026-12-28 | C15d | Built; a certificate that is installed in Windows or macOS, and the screen are open | `ad7acc4` | System certificates for all of Qube, CV94 |
+| 2026-12-28 | C15e | Built; a first start with the real models and the screen are open | `8013841` | First-run models from a folder |
+| 2026-12-28 | C15f | Built but for the first-start screen; its pictures are with the owner | `bdfe05d` | Qube without the helper model |
+| 2026-12-28 | C15f | The first-start screen is built; a real download and the screen are open | `fb5f693` | "I use my own server" |
+| 2026-12-28 | C18 | Built; two real models on one server and the screen are open | `06fdad0` | A model for background jobs |
+| 2026-12-28 | Phase 2 gate, step 1 | Passed | — | vLLM 0.36.0 with Gemma 4 E2B: Think off (7 turns) and on (4 turns) in one chat, Deep Research's report with both; HTTPS with a private authority and a client certificate, a proxy, a token command, each also with its error; 8 memory jobs and 2 decompositions, half of them on a helper model; the 537 tests for certificates, proxy, sign-in and Think. Open: a second server |
+| 2026-12-28 | Phase 2 gate, step 2 | Passed | — | llama-server on the test machine with Qwen3.5 4B, which thinks by itself: the same Think turns and reports as in step 1, 8 memory jobs and 2 decompositions; then one chat of 52 messages with Think on for every fourth, and five faults. All 47 plain messages answered as Think said, one after thinking had used up the whole reply; each fault with its own notice; no tags, no key in the log. Found: CV98 |
+| 2026-12-28 | C17d | Built; the screen is open | `f037e67` | CV98: the loaded model's name is kept for the Think button |
 
 ---
 

@@ -67,6 +67,13 @@ def says_nothing_it_should_not(text: str) -> None:
 # ---------------------------------------------------------------- what is in it
 
 
+def test_a_model_that_thinks_only_when_asked(bench) -> None:
+    at = bench.add(server_type="vllm")
+    ConnectionStore().learn(at, "m", thinks="marked", thinks_when_asked=True)
+    model = lines_of(connection_report(at), "Model")
+    assert "Thinks before it answers: only when asked" in model and sum("Thinks" in line for line in model) == 1
+
+
 def test_everything_there_is_to_say(bench) -> None:
     server = bench.server
     server.pages |= {"/v1/models": {"data": [{"id": "m", "owned_by": "vllm", "max_model_len": 8192}, {"id": "bge-m3"}]}, "/version": {"version": "0.36.0"}}

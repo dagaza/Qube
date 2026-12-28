@@ -79,7 +79,7 @@ class HelperCallResult:
     S63: ``reasoning`` is the call's reasoning when it reasoned (``text``, ``seconds``,
     ``tokens``, ``cut_short``), shown folded above the report and never part of its text;
     ``reasoning_skipped`` says why a call asked to reason did not (``"model"``,
-    ``"context"``, ``"external"``).
+    ``"context"``).
     """
 
     text: str

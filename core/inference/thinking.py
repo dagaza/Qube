@@ -1,4 +1,4 @@
-"""Helper jobs on models that think before they answer (external inference plan, §5.10, C11a; CD18, CD48).
+"""Models that think before they answer: helper jobs, and the switches (external inference plan, §5.10, C11a, C17a; CD18, CD48, CD60).
 
 A helper job has a small limit, and such a model can use all of it for thinking (CV19). No server says beforehand whether
 its model thinks, so nothing is sent to find out: only after a reply that was all thinking is the job sent again, with the
@@ -6,7 +6,7 @@ switches that servers know for turning it off (CV60).
 """
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -16,6 +16,9 @@ SWITCHES: dict[str, dict[str, Any]] = {
     "effort": {"reasoning_effort": "none"},  # new vLLM, SGLang, llama-server, Ollama; LM Studio where the model allows it
     "template": {"chat_template_kwargs": {"enable_thinking": False}},  # older vLLM and llama-server
 }
+WHEN_ASKED: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": True, "thinking": True}}
+"""For models that think only when a request asks for it (``thinks_when_asked``): Gemma 4 knows the first name, Granite 3.2 and
+DeepSeek-V3.1 the second (CV87). Servers ignore the other. Never ``reasoning_effort``, which others refuse (CV82)."""
 STAYS = "stays"  # neither turns it off
 CHAT_ALLOWANCE_TOKENS = 4096  # a chat reply's room for thinking, on top of its limit (CD18)
 
@@ -35,6 +38,24 @@ class JobReply:
 def not_known_to(failure: Failure) -> bool:
     """Whether the server refused a switch. LiteLLM does so with a 500 (CV60)."""
     return failure.kind in ("Refused", "ServerError")
+
+
+def thinks_by_itself(facts: Mapping[str, Any]) -> str:
+    """How the model's thinking arrives when a request doesn't mention it: "marked", "unmarked" or, if it doesn't think, ""."""
+    return "" if facts.get("thinks_when_asked") else str(facts.get("thinks") or "")
+
+
+def asks_for(facts: Mapping[str, Any], wanted: bool | None) -> dict[str, Any]:
+    """What a request holds so that the model thinks, when the user wants that and it does so only when asked (C17c)."""
+    return WHEN_ASKED if wanted and facts.get("thinks_when_asked") else {}
+
+
+def switches_for(facts: Mapping[str, Any], wanted: bool | None) -> list[str]:
+    """The switches to try for a chat reply, the one that is known to work first. ``wanted``: whether the user wants the model
+    to think, None when nobody asked them. Only "no" needs a switch, and only for a model that thinks by itself."""
+    if wanted is not False or not thinks_by_itself(facts):
+        return []
+    return sorted(SWITCHES, key=lambda name: name != facts.get("thinking_off"))
 
 
 def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Callable[[str], None], *,
@@ -82,6 +103,28 @@ def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Call
             return answer
     learn(STAYS)
     return send({}, 2)
+
+
+def ask_without(send: Callable[[dict[str, Any], int], JobReply], ways: list[str], known: str, learn: Callable[[str], None], *,
+                cancelled: Callable[[], bool] = lambda: False) -> JobReply | None:
+    """The reply to a job that the user wants without thinking, asked for with each of ``ways`` until one brings text; None
+    when none did. A text that the model thought about all the same is kept: a report takes minutes."""
+    for name in ways:
+        reply = _with(name, send)
+        if reply is None:
+            continue
+        if cancelled():
+            return reply
+        if reply.only_thinking:
+            if name == known and (answer := _as_answer(reply)) is not None:
+                return answer
+            continue
+        if reply.reasoned:
+            learn(STAYS)
+        elif name != known and reply.text.strip():
+            learn(name)
+        return reply
+    return None
 
 
 def _with(name: str, send: Callable[[dict[str, Any], int], JobReply]) -> JobReply | None:

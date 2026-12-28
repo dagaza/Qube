@@ -110,6 +110,7 @@ def test_advanced_json_card_stays_compact(_qube_app):
     host._settings_section_cards = []
     host._settings_collapsible_cards_by_section = {}
     host._on_open_settings_json_clicked = lambda: None
+    host._on_system_certificates_toggled = lambda _on: None
 
     page = QWidget()
     page.resize(900, 700)

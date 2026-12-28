@@ -20,8 +20,9 @@ from core.inference.connection_check import STEPS, TYPES, ConnectionCheck, reaso
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.errors import Failure
 from core.inference.locality import Locality, host_of, known
+from core.inference.network import NO_PROXY
 from core.inference.refusals import FIELDS
-from core.inference.thinking import STAYS, SWITCHES
+from core.inference.thinking import STAYS, SWITCHES, thinks_by_itself
 
 _ERRORS = 10
 _LONGEST_NAME = 120
@@ -64,10 +65,18 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
     auth = connection.auth
     if auth.type == "none":
         yield "Sign-in: none"
+    elif auth.type == "token_command":
+        yield "Sign-in: a token from a command"  # its words can name an account
     else:
         where = [f"environment variable ({'set' if os.environ.get(auth.env_var) else 'not set'})"] if auth.env_var else []
         where += [f"stored ({at})"] if (at := secrets.where(connection.id)) else []
         yield f"Sign-in: API key{' in a custom header' if auth.type == 'header' else ''}, {', '.join(where) or 'not stored'}"
+    if connection.ca_file:
+        yield "Certificates: the system's, and a file"  # its path can hold a name
+    if connection.client_cert_file:
+        yield f"Client certificate: {'with a key file' if connection.client_key_file else 'one file'}"
+    if connection.proxy:
+        yield f"Proxy: {'none' if connection.proxy == NO_PROXY else 'one that the user chose'}"
     if failure:
         yield f"Now: {reason_of(failure)}"
 
@@ -75,6 +84,8 @@ def _server(typed: InferenceConnection, connection: InferenceConnection, check: 
 def _model(connection: InferenceConnection, model: str, facts: dict[str, Any], window: int | None) -> Iterator[str]:
     name = _name(model_name(model)) or "not known"
     yield f"Model: {name}{'' if connection.model else ' (the user chose none)'}"
+    if connection.helper_model:
+        yield f"Model for background jobs: {_name(model_name(connection.helper_model))}"
     windows = (("from the server", window), ("set by the user", connection.context_tokens),
                ("learned when a chat got too long", facts.get("context_tokens")))
     yield f"Context window: {', '.join(f'{_whole(w)} tokens ({source})' for source, w in windows if _whole(w)) or 'not known'}"
@@ -83,10 +94,12 @@ def _model(connection: InferenceConnection, model: str, facts: dict[str, Any], w
                                                        ("whole reply", connection.wall_timeout_s)) if value]
     if limits:
         yield f"Longest waits set by the user: {', '.join(limits)}"
-    if facts.get("thinks") in ("marked", "unmarked"):
+    if thinks_by_itself(facts) in ("marked", "unmarked"):
         off = facts.get("thinking_off")
         yield (f"Thinks before it answers: yes, {facts['thinks']}"
                + (f"; switched off with {off}" if off in tuple(SWITCHES) else "; can't be switched off" if off == STAYS else ""))
+    if facts.get("thinks_when_asked") is True:
+        yield "Thinks before it answers: only when asked"
     refused = facts.get("refused")
     if isinstance(refused, dict) and (fields := [_refused(n, refused[n]) for n in FIELDS if refused.get(n)]):
         yield f"Refuses: {', '.join(fields)}"

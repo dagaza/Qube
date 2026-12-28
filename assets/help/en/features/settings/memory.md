@@ -13,7 +13,7 @@
 
 **Memory pipeline** starts with one everyday control:
 
-- **Enable Memory Enrichment & Reflection** — extracts durable facts, session episodic summaries, and periodic LLM audits that flag suspicious memories (uses more RAM). Off by default. With it off, Qube still saves what you ask it to with “Remember that…”, without using more RAM
+- **Enable Memory Enrichment & Reflection** — extracts durable facts, session episodic summaries, and periodic LLM audits that flag suspicious memories (uses more RAM). Off by default. With it off, Qube still saves what you ask it to with “Remember that…”, without using more RAM. On the **Internal Engine**, turning it on asks for the helper model (**Qwen 1.7B Sidecar**) if it's missing. With an **External Server** it works without that model, but without chat summaries and audits
 
 Turn on **Show advanced memory settings** to reveal optional background workers:
 

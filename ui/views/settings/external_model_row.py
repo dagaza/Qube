@@ -81,7 +81,7 @@ def describe(connection: InferenceConnection, loaded: Loaded | None = None) -> s
     window = min((w for w in (loaded.window or facts.get("context_tokens"), connection.context_tokens) if w), default=None)
     place = _PLACES.get(classify(host_of(connection.base_url)))
     parts = ["Connected", place, f"answers with {model}" if model and not connection.model else "",
-             f"context window: {window:,} tokens" if window else "", "thinks before it answers" if facts.get("thinks") else ""]
+             f"context window: {window:,} tokens" if window else "", "can think before it answers" if facts.get("thinks_when_asked") else "thinks before it answers" if facts.get("thinks") else ""]
     return " · ".join(part for part in parts if part)
 
 

@@ -76,7 +76,8 @@ BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
         size_bytes=int(1.4 * _GB),
         description_recommended="Powers titles, cognition, and core features (Required)",
         description_advanced=(
-            "Core app logic. (Unchecking causes app instability and breaks core features)"
+            "Chat titles, chat summaries for memory, document descriptions, memory reviews "
+            "and companion lines. (Unchecking turns these off)"
         ),
         locked_in_recommended=True,
         default_recommended=True,

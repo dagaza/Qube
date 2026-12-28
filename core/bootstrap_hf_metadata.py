@@ -9,6 +9,7 @@ from enum import StrEnum
 import requests
 from huggingface_hub import hf_hub_url
 
+from core import bootstrap_model_folder
 from core.bootstrap_manifest import BOOTSTRAP_MODELS, BootstrapModelId
 
 logger = logging.getLogger("Qube.Bootstrap.HFMetadata")
@@ -17,6 +18,7 @@ logger = logging.getLogger("Qube.Bootstrap.HFMetadata")
 class BootstrapSizeSource(StrEnum):
     HUGGINGFACE = "huggingface"
     ESTIMATE = "estimate"
+    FOLDER = "folder"  # measured in the folder that QUBE_MODEL_SOURCE_DIR names
 
 
 @dataclass(frozen=True)
@@ -65,9 +67,31 @@ def _fetch_url_content_length(url: str) -> int | None:
     return None
 
 
+def _size_in_folder(model_id: BootstrapModelId) -> int | None:
+    """For the models whose size is asked online otherwise. None: not every file is in the folder, or there is no folder."""
+    if bootstrap_model_folder.folder() is None:
+        return None
+    from core.bootstrap_download import resolve_model_destination
+
+    dest = resolve_model_destination(model_id)
+    if dest is None:
+        return None
+    if model_id == BootstrapModelId.KOKORO_TTS:
+        from core.tts_models import KOKORO_BUNDLED_ASSETS
+
+        return bootstrap_model_folder.size_of(*(dest.with_name(name) for name, _url in KOKORO_BUNDLED_ASSETS))
+    return bootstrap_model_folder.size_of(dest)
+
+
 def resolve_bootstrap_size(model_id: BootstrapModelId) -> ResolvedBootstrapSize:
     spec = BOOTSTRAP_MODELS[model_id]
     fallback = int(spec.size_bytes)
+
+    copied = _size_in_folder(model_id)
+    if copied is not None:
+        return ResolvedBootstrapSize(
+            model_id=model_id, size_bytes=copied, source=BootstrapSizeSource.FOLDER, detail=bootstrap_model_folder.SHOWN_AS
+        )
 
     if model_id == BootstrapModelId.KOKORO_TTS:
         from core.tts_models import KOKORO_BUNDLED_ASSETS, KOKORO_DOWNLOAD_SOURCE_DISPLAY
@@ -160,6 +184,8 @@ def format_bootstrap_size_tag_tooltip(entry: ResolvedBootstrapSize) -> str:
             f"Technical: confirmed via Hugging Face file metadata ({detail}). "
             "Disk totals and feasibility use this byte count."
         )
+    if entry.source is BootstrapSizeSource.FOLDER:
+        return "Exact size — copied, not downloaded\nQube takes this model from your folder with models."
     if detail.lower().startswith("loading"):
         return (
             "Estimated — checking online\n"

@@ -17,6 +17,10 @@ def run() -> int:
 
         return bundle_self_check_main(sys.argv)
 
+    from core import system_certificates
+
+    system_certificates.apply()  # before anything opens a connection
+
     from core.winget_validation import record_validation_entry
 
     record_validation_entry()

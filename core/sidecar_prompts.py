@@ -788,7 +788,7 @@ def _format_single_token_title(line: str) -> str:
     return token.capitalize()
 
 
-def _clean_title_line(candidate: str) -> str:
+def clean_title_line(candidate: str) -> str:
     """Strip decoration around a title; keep apostrophes inside words (Python's GIL)."""
     line = (candidate or "").replace('"', "").replace("“", "").replace("”", "")
     line = line.replace("**", "").replace("`", "")
@@ -806,7 +806,7 @@ def _clean_title_line(candidate: str) -> str:
 def _polish_title_candidate(candidate: str) -> str:
     if re.search(r"<\s*/?\s*think", candidate or "", re.IGNORECASE):
         return ""
-    line = _clean_title_line(candidate)
+    line = clean_title_line(candidate)
     if not line:
         return ""
     words = line.split()

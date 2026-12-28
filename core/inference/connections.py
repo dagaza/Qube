@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 from core import app_settings
 from core.inference import secrets
 from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
+from core.inference.network import checked_choice
 from core.network import is_port_open
 
 LMSTUDIO_ID = "builtin:lmstudio"
@@ -25,14 +26,19 @@ OLLAMA_ID = "builtin:ollama"
 _BUILTIN = "builtin:"
 SAMPLING_MODES = ("auto", "model_defaults", "qube_settings")  # CD20
 
+_LONGEST_COMMAND = 1_000
+
 
 @dataclass(frozen=True)
 class AuthSpec:
     """How Qube signs in. The key itself is never in here: see ``core.inference.secrets``."""
 
-    type: str = "none"  # none; bearer: "Authorization: Bearer <key>"; header: the key alone, in the header named here
+    # none; bearer: "Authorization: Bearer <key>"; header: the key alone, in the header named here;
+    # token_command: as bearer, with what the command prints (core.inference.token_command)
+    type: str = "none"
     header: str = ""
     env_var: str = ""  # an environment variable that holds the key; it comes before a stored one
+    command: tuple[str, ...] = ()  # the program and its arguments, run without a shell
 
 
 @dataclass(frozen=True)
@@ -48,6 +54,11 @@ class InferenceConnection:
     stall_timeout_s: float | None = None
     wall_timeout_s: float | None = None
     auth: AuthSpec = AuthSpec()
+    ca_file: str = ""  # certificates that count beside the system's own; see core.inference.certificates
+    client_cert_file: str = ""  # what shows the server who asks, for one that wants it
+    client_key_file: str = ""  # empty: the key is in the certificate's file
+    proxy: str = ""  # empty: the system's; else see core.inference.network.checked_choice
+    helper_model: str = ""  # for memory extraction and the steps of Deep Research; empty: the chat's (CD31)
 
     @property
     def chat_url(self) -> str:
@@ -66,6 +77,10 @@ class InferenceConnection:
     def place(self) -> str:
         """What tells it from others, beside its label: the port on this computer, else the host."""
         return f"Port {self.port}" if self.on_this_computer and self.port else host_of(self.base_url)
+
+    @property
+    def on_azure(self) -> bool:
+        return is_azure(self.base_url)
 
     @property
     def on_this_computer(self) -> bool:
@@ -96,6 +111,27 @@ class AddressRefused(ValueError):
     """Qube can't use this address. The text is for the user, and doesn't repeat the address."""
 
 
+# Azure's own hosts. The last one is for the government of the United States. Another company's gateway has paths of its own.
+_AZURE = (".openai.azure.com", ".services.ai.azure.com", ".cognitiveservices.azure.com", ".openai.azure.us")
+_AZURE_V1 = "/openai/v1"
+_OLD_AZURE = ("Qube can't use this kind of Azure address. Enter only its beginning, such as https://my-resource.openai.azure.com: Qube adds the "
+              "rest. The deployment's name goes into the field for the model.")
+
+
+def is_azure(url: str) -> bool:
+    return host_of(url).endswith(_AZURE)
+
+
+def _azure_path(path: str) -> str:
+    """Where Azure has its OpenAI-compatible pages (CV83, CD65). Raises ``AddressRefused`` for a path of the older kind."""
+    path = path.removesuffix("/chat/completions").removesuffix("/responses")
+    if path.endswith(_AZURE_V1):  # a project's address has more in front
+        return path
+    if path not in ("", "/openai", "/v1"):
+        raise AddressRefused(_OLD_AZURE)
+    return _AZURE_V1
+
+
 def clean_address(text: str) -> str:
     """The address as it is saved: it ends where ``/chat/completions`` goes on. Raises ``AddressRefused``.
 
@@ -111,9 +147,13 @@ def clean_address(text: str) -> str:
         raise AddressRefused("Leave the name and the password out of the address. A key goes into the sign-in fields.")
     if parts.scheme not in ("http", "https") or not host or port == 0 or "\\" in text or any(c.isspace() or not c.isprintable() for c in text):
         raise AddressRefused(NOT_AN_ADDRESS)
+    azure = is_azure(text)
     if "?" in text or "#" in text:
+        if azure:  # "?api-version=…"
+            raise AddressRefused(_OLD_AZURE)
         raise AddressRefused("The address has to end before “?” or “#”. A key goes into the sign-in fields.")
-    path = parts.path.rstrip("/").removesuffix("/chat/completions") or "/v1"
+    path = parts.path.rstrip("/")
+    path = _azure_path(path) if azure else path.removesuffix("/chat/completions") or "/v1"
     return f"{parts.scheme}://{f'[{host}]' if ':' in host else host}{f':{port}' if port else ''}{path}"
 
 
@@ -128,14 +168,25 @@ _DEFAULTS: dict[str, Any] = {"label": "", "server_type": "auto", "base_url": ""}
 }
 
 
+def _checked_command(words: Any) -> tuple[str, ...]:
+    """Qube shows a command before it runs one, so nothing in it may be invisible or push the rest out of sight."""
+    if not isinstance(words, (list, tuple)) or not all(isinstance(w, str) for w in words) or not words or not words[0].strip():
+        raise ValueError("Enter the command that prints the token.")
+    if not all(w.isprintable() for w in words) or sum(map(len, words)) + len(words) > _LONGEST_COMMAND:
+        raise ValueError("The command is too long, or has a line break or an invisible character. Put it into a script, and enter that.")
+    return tuple(words)
+
+
 def checked_auth(value: Any) -> AuthSpec:
     """The sign-in as it is kept. The text of its ``ValueError`` is for the user."""
     if isinstance(value, dict):
         value = AuthSpec(**{f.name: value.get(f.name) or f.default for f in fields(AuthSpec)})
-    if not isinstance(value, AuthSpec) or value.type not in ("none", "bearer", "header") or not isinstance(value.header, str) or not isinstance(value.env_var, str):
-        raise ValueError("auth: none, bearer or header is needed")
+    if not isinstance(value, AuthSpec) or value.type not in ("none", "bearer", "header", "token_command") or not isinstance(value.header, str) or not isinstance(value.env_var, str):
+        raise ValueError("auth: none, bearer, header or token_command is needed")
     if value.type == "none":
         return AuthSpec()
+    if value.type == "token_command":
+        return AuthSpec(value.type, command=_checked_command(value.command))
     header, env_var = value.header.strip() if value.type == "header" else "", value.env_var.strip()
     if value.type == "header" and (not _HEADER.fullmatch(header) or header.lower() in _NOT_FOR_KEYS):
         raise ValueError("This can't be the name of the header for a key. It looks like X-API-Key.")
@@ -160,6 +211,8 @@ def _checked(name: str, value: Any) -> Any:
     value = value.strip()
     if name == "base_url":
         return clean_address(value)
+    if name == "proxy":
+        return checked_choice(value)
     if name == "sampling_mode" and value not in SAMPLING_MODES:
         raise ValueError(f"sampling_mode: one of {', '.join(SAMPLING_MODES)}")
     return value or _DEFAULTS[name]
@@ -302,6 +355,24 @@ class ConnectionStore:
                 models = {**_models(entry), model: after}
                 self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "models": models})
 
+    def loaded_model(self, connection: InferenceConnection) -> str:
+        """The model that the server had loaded when a turn or a test last asked, or nothing. It can have another one now,
+        so this is only for what may be wrong until the next reply (C17d)."""
+        entry = app_settings.get_inference_connections().get(connection.id)
+        learned = entry.get("learned") if isinstance(entry, dict) else None
+        found = learned.get("loaded_model") if isinstance(learned, dict) else None
+        return found if isinstance(found, str) else ""
+
+    def learn_loaded(self, connection: InferenceConnection, model: str) -> None:
+        """Keep the loaded model's name for a connection that chooses none."""
+        with _writing:
+            now = self.find(connection.id)
+            if not model or now is None or now.model or now.base_url != connection.base_url or self.loaded_model(now) == model:
+                return
+            entry = app_settings.get_inference_connections().get(connection.id)
+            learned = entry.get("learned") if isinstance(entry, dict) else None
+            self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "loaded_model": model})
+
     # ------------------------------------------------
 
     def typed(self, connection: InferenceConnection) -> InferenceConnection:
@@ -333,7 +404,7 @@ class ConnectionStore:
         entry = entry | {name: _checked(name, value) for name, value in values.items()}
         entry = {k: v for k, v in entry.items() if k == "base_url" or k not in _DEFAULTS or v != _DEFAULTS[k]}
         if isinstance(entry.get("auth"), AuthSpec):
-            entry["auth"] = {k: v for k, v in asdict(entry["auth"]).items() if v}
+            entry["auth"] = {k: list(v) if isinstance(v, tuple) else v for k, v in asdict(entry["auth"]).items() if v}
         with _writing:
             app_settings.set_inference_connections({**app_settings.get_inference_connections(), connection_id: entry})
         return self.get(connection_id)

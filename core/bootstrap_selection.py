@@ -8,6 +8,7 @@ import os
 import shutil
 
 from core.app_settings import (
+    get_engine_mode,
     get_settings_store,
     set_internal_model_path,
     set_sidecar_enabled,
@@ -246,6 +247,8 @@ def maybe_reset_stale_shell_bootstrap_completion() -> bool:
         return False
     if get_selected_model_ids():
         return False
+    if get_engine_mode() == "external":
+        return False  # choosing no model is a real answer when a server does the chatting (CV95)
     from core.bootstrap_download import infer_installed_selection, model_is_present
 
     if infer_installed_selection():

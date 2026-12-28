@@ -427,7 +427,8 @@ def extract_settings_controls(section_id: str) -> list[SettingsControlEntry]:
         _append_unique(blocks, "Web discovery privacy", "What leaves your device")
 
     if section_id == "advanced":
-        pass  # JSON editor action buttons are intentionally omitted from generated lists
+        # The JSON editor's button is intentionally omitted from generated lists, and an empty part is dropped before the next one.
+        blocks.insert(0, _ControlBlock(subsection="JSON settings", items=[]))
 
     entries: list[SettingsControlEntry] = []
     for block in blocks:

@@ -32,6 +32,10 @@ PLACEHOLDER_SESSION_TITLES: frozenset[str] = frozenset(
 # follow-ups ("tell me more") that make poor titles.
 MAX_TITLING_USER_TURNS = 3
 
+# Without the helper model, the question itself makes the title (CV81).
+MIN_QUESTION_TITLE_CHARS = 8
+MAX_QUESTION_TITLE_CHARS = 50
+
 # Saved assistant turns that are not answers. The native engine's load error is
 # persisted as the assistant turn on purpose (workers/llm_worker.py) so history
 # keeps alternating roles.
@@ -60,6 +64,22 @@ def is_titleable_reply(text: str | None) -> bool:
     if reply == HISTORY_SUPPRESSION_PLACEHOLDER:
         return False
     return True
+
+
+def title_from_question(question: str) -> str:
+    """A title without a model: the start of the question's first line. "" when that says nothing ("Hi")."""
+    from core.sidecar_prompts import clean_title_line, normalize_title_user_prompt
+
+    lines = (clean_title_line(normalize_title_user_prompt(line)) for line in (question or "").splitlines())
+    title = next((line for line in lines if any(c.isalnum() for c in line)), "")
+    # One short word is mostly a greeting. Scripts without spaces (Chinese, Japanese) say more in fewer characters.
+    if len(title) < MIN_QUESTION_TITLE_CHARS and " " not in title and title < "\u2e80":
+        return ""
+    if len(title) > MAX_QUESTION_TITLE_CHARS:
+        cut = title[: MAX_QUESTION_TITLE_CHARS - 1]
+        head, _, _ = cut.rpartition(" ")
+        title = (head if len(head) > MAX_QUESTION_TITLE_CHARS // 2 else cut).rstrip(" ,;:.-") + "…"
+    return title[:1].upper() + title[1:]
 
 
 def title_request_for_session(
@@ -97,5 +117,6 @@ __all__ = [
     "TitleRequest",
     "is_placeholder_title",
     "is_titleable_reply",
+    "title_from_question",
     "title_request_for_session",
 ]

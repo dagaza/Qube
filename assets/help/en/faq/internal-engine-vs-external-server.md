@@ -9,6 +9,7 @@
 - Do **GPU offload layers** apply on External Server?
 - Which model answers when I use LM Studio or Ollama?
 - Can Qube use a server on another computer?
+- Can I use Qube without downloading models?
 - Where does an External Server model’s thinking appear, and can I turn it off?
 
 ## What it is
@@ -36,8 +37,26 @@ The line under **Model** says whether the server is connected, where it is, and 
 | **Temperature** and the other sampling settings | Apply to every reply | Apply to a server on this computer. A server elsewhere uses the model's own settings (see below) |
 | **Max reply tokens** | Applies | Applies |
 | **Chat history** window | Qube trims messages before the request | Qube trims messages before the request |
-| **Think** button | Shown for models that can reason | Not shown; the thinking still appears (see below) |
+| **Think** button | Shown for models that can reason | Shown once the model was seen to think, unless it always does (see below) |
 | VRAM while chatting | Qube holds the loaded `.gguf` | Qube **unloads** native model when you switch to External |
+
+## External Server: without local models
+
+With a server you don't need a chat model on this computer. You can also leave out the small helper model (**Qwen 1.7B Sidecar**, called **Auxiliary cognition** in Settings), which does small jobs in the background.
+
+**At the first start,** click **I use my own server**. Qube then downloads only the search models, which the Library and memories need, and opens the connection settings. If LM Studio or Ollama is running on this computer, it's already chosen there. You can add voice models later in **Settings → Voice & Audio**.
+
+For another choice of models, open **Advanced Configuration** and clear those you don't want.
+
+**Without the helper model,** chats, the Library, web search and memories work. This is missing:
+
+- **Chat titles** written by a model. A chat is named after the start of your question instead.
+- **Summaries of whole chats** in your memories. Single facts are still saved.
+- **The short description** under a new document in the Library.
+- **Memory reviews,** which flag doubtful memories in **Memory Manager**.
+- **The desktop companion's own lines.**
+
+To get these back, download the helper model in **Settings → AI & Models → Auxiliary cognition**.
 
 ## External Server: context limit quirks
 
@@ -86,7 +105,11 @@ Reasoning models such as Qwen3 or gpt-oss think before they answer.
 
 - **On screen:** the thinking goes in a folded block above the reply. It says **Thinking…** with the seconds, then **Thought for** and the time. Click it to read the thinking.
 - **Apart from the answer:** the thinking isn't copied with the reply, sent back to the model with your next message, or used for memories. It isn't read aloud either. Some models only show at the end that a text was thinking; Qube then moves it to the block, but may already have read a few sentences aloud.
-- **Turning it off:** the **Think** button is for the Internal Engine. For an External Server, look for a setting on the server, or choose a model that doesn't reason. For its background jobs, such as picking out memories, Qube switches the thinking off by itself where the server allows it.
+- **Turning it on or off:** use the **Think** button under the message field. It's off until you switch it on, and it's the same setting as on the Internal Engine. With **Think** off, Qube asks the server for a reply without thinking, which starts much sooner. With **Think** on, the model thinks first, which can help with hard questions. A click during a reply counts from your next message.
+- **When the button appears:** Qube can't know beforehand whether a model thinks. The first reply of a new model may therefore come with thinking, and the button appears after it. **Test connection** finds out earlier.
+- **Models that think only when asked:** some models, such as Gemma 4 on vLLM, never think until a request asks them to. Only **Test connection** finds that out, so run it once for such a model to get the button.
+- **Models that always think:** some models, or their servers, don't let Qube switch the thinking off. The button then goes away, and Qube tries again after a restart. Look for a setting on the server, or choose another model.
+- **Background jobs:** for jobs such as picking out memories, Qube switches the thinking off by itself where the server allows it. The button doesn't change that. Deep research's report follows the button.
 - **Its length:** Qube gives such a model extra room for thinking, so that **Max reply tokens** counts for the answer.
 - **No answer after the thinking:** Qube asks once more without the thinking, where the server allows it. Otherwise see **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
 
@@ -98,7 +121,9 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 |---|---|
 | **Can't reach** the server | Start the server, then ask again. For one elsewhere, check the address in **Manage connections…** |
 | **Needs a key**, or **rejected the credentials** | Enter the key again in **Manage connections…** |
-| **Doesn't trust the certificate** | Check the address, or ask whoever runs the server |
+| **Doesn't trust the certificate** | Follow the reason in the line. For your company's own authority, choose its certificate file under **More options** in **Manage connections…** |
+| Wants, or doesn't accept, a **client certificate** | Ask whoever runs the server for one, and choose its file under **More options** in **Manage connections…** |
+| Can't use a **certificate file** or **key file** | Choose the file again under **More options** in **Manage connections…** |
 | **Is busy** | Qube has already tried again. Wait a moment |
 | **No model loaded**, or no model with that name | Load it on the server, or pick one under **Model** in **Settings → AI & Models** |
 | **Longer than the model's context window** | Give the model a longer context on the server, lower **Context limit**, or start a new chat |
@@ -124,7 +149,7 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 
 ## Also called
 
-local vs external LLM, native engine vs Ollama, on-device vs server inference, GGUF vs API server, LM Studio localhost, remote server, OpenAI-compatible server
+local vs external LLM, native engine vs Ollama, on-device vs server inference, GGUF vs API server, LM Studio localhost, remote server, thin client, no local models, without sidecar, OpenAI-compatible server
 
 ## How to…
 

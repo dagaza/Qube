@@ -5,6 +5,7 @@
 - How do I run a local LLM in Qube?
 - Where do I download GGUF models?
 - How many GPU layers should I use?
+- How do I install Qube's first models on a computer without internet?
 
 ## What it is
 
@@ -16,7 +17,7 @@ Start in **Model Manager** (main navigation) and **Settings → AI & Models**. S
 
 ## Also called
 
-install local LLM, load GGUF, offline model setup, native engine setup, local inference
+install local LLM, load GGUF, offline model setup, native engine setup, local inference, air-gapped computer, no internet, QUBE_MODEL_SOURCE_DIR, company rollout
 
 ## How to…
 
@@ -25,6 +26,19 @@ install local LLM, load GGUF, offline model setup, native engine setup, local in
 3. Wait for the load to finish, then open the tools panel in **Conversations** and choose the model from **LOCAL LLM** (**Select AI Model**).
 4. If performance is poor or load fails, turn on **Show advanced hardware settings** under **Hardware tuning**, then lower **GPU offload layers** or choose a smaller quant.
 5. If replies look malformed, turn on **Show advanced chat template settings** and pick a **Chat template (internal)** that matches your model family (**Auto** is the default).
+
+## Install the first models without internet
+
+At its first start Qube downloads the models that it needs for search, titles and voice, and a chat model if you want one. For computers without internet, or for many computers at once, it can copy them from a folder:
+
+1. On a computer with internet, install Qube, let the first start finish, and close Qube.
+2. Copy its **models** folder to a drive or a network share. It is `~/.qube/models` on Linux and macOS, and `%LOCALAPPDATA%\Qube\models` on Windows. Keep the folders in it as they are.
+3. On the other computer, set the environment variable `QUBE_MODEL_SOURCE_DIR` to the full path of that copy, before Qube starts for the first time.
+4. Start Qube and choose the same models. Under the progress bar it says **Source: your folder with models**.
+
+- Only what is missing in the folder is downloaded. If that fails, the message names the missing files.
+- The folder also counts when you download these models in **Settings** later. Downloads in **Model Manager** always use the internet.
+- Give people read access only: Qube uses the files as they are in the folder.
 
 ## Related
 

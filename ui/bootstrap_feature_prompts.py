@@ -17,9 +17,10 @@ logger = logging.getLogger("Qube.UI.BootstrapFeaturePrompts")
 
 MAIN_LLM_REQUIRED_TITLE = "Model required"
 MAIN_LLM_REQUIRED_BODY = (
-    "Chat needs a local conversational model.\n\n"
-    "Open Model Manager to download a model that fits your hardware, "
-    "then select it from the toolbar."
+    "Chat needs a model.\n\n"
+    "Open Model Manager to download one that fits your hardware, "
+    "then select it from the toolbar. If your models run on a server, such as LM Studio "
+    "or Ollama, choose External Server in Settings → AI & Models."
 )
 
 
@@ -264,6 +265,14 @@ def ensure_search_models_for_feature(
         except Exception:
             logger.debug("Embedder reload after search warmup failed", exc_info=True)
     return probe_embedding_preset_available()
+
+
+def show_connections_after_first_start(window, first_start: bool) -> None:
+    """Who chose their own server at the first start goes on with its connection (CD69)."""
+    from core.app_settings import get_engine_mode
+
+    if first_start and get_engine_mode() == "external":
+        window._open_settings_section("ai.models", anchor="engine")
 
 
 def main_llm_model_available() -> bool:

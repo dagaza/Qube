@@ -614,6 +614,8 @@ class MainWindow(QMainWindow):
     def _maybe_start_local_llm_onboarding(self) -> None:
         if get_onboarding_local_llm_tour_completed():
             return
+        if get_engine_mode() == "external":
+            return  # it leads to the Internal Engine and waits until that is chosen (CD69)
         if not hasattr(self, "_local_llm_tour"):
             return
         active = getattr(self, "_active_tour", None)
@@ -3152,6 +3154,9 @@ class MainWindow(QMainWindow):
 
                     self._external_model_menu = ExternalModelMenu(self, btn)
                 self._external_model_menu.show()
+                cv = getattr(self, "conversations_view", None)
+                if cv is not None and hasattr(cv, "refresh_think_toggle"):
+                    cv.refresh_think_toggle()  # another server or model
                 return
 
             btn.setEnabled(True)

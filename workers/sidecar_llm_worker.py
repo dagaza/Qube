@@ -33,7 +33,7 @@ from core.app_settings import (
 )
 from core.title_generation_experiment import log_title_experiment_run, run_title_generation
 from core.title_inference_profiles import get_title_profile
-from core.session_titling import PLACEHOLDER_SESSION_TITLES, is_placeholder_title
+from core.session_titling import PLACEHOLDER_SESSION_TITLES, is_placeholder_title, title_from_question
 from core.sidecar_prompts import normalize_title_user_prompt
 from core.sidecar_telemetry import get_sidecar_telemetry
 from core.inference_transparency import log_inference_transparency, snapshot_from_loaded_llama
@@ -396,6 +396,8 @@ class SidecarLlmWorker(QThread):
                 ok, msg = self._try_load_cognition_model_if_needed()
                 if not ok:
                     self._fail_command(cmd, msg or "model_unavailable")
+                    if op == "title":
+                        self._title_without_model(cmd)
                     continue
             try:
                 if op == "title":
@@ -591,6 +593,15 @@ class SidecarLlmWorker(QThread):
         ev = cmd.get("done_event")
         if ev is not None:
             ev.set()
+
+    def _title_without_model(self, cmd: dict) -> None:
+        """No model can be loaded: the question makes the title (CV81)."""
+        session_id = str(cmd.get("session_id") or "")
+        title = title_from_question(cmd.get("user_prompt") or "")
+        if title and self.db and session_id and self.db.rename_session_if_title_in(
+            session_id, title, PLACEHOLDER_SESSION_TITLES
+        ):
+            self.title_generated.emit(session_id, title)
 
     def _do_title(self, cmd: dict) -> None:
         session_id = str(cmd.get("session_id") or "")

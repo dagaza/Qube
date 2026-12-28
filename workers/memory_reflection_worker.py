@@ -158,7 +158,9 @@ class MemoryReflectionWorker(QThread):
             if not self._running:
                 return REFLECT_INTERVAL_SEC
             try:
-                self._reflect_one(cand)
+                if not self._reflect_one(cand):
+                    logger.info("[MemoryReflection] the helper model can't answer; memories left as they are")
+                    return REFLECT_INTERVAL_SEC
             except Exception as e:
                 logger.debug(
                     "[MemoryReflection] _reflect_one(%s) failed: %s",
@@ -229,11 +231,12 @@ class MemoryReflectionWorker(QThread):
 
     # ------------------------- per-row reflection -------------------------
 
-    def _reflect_one(self, cand: dict) -> None:
+    def _reflect_one(self, cand: dict) -> bool:
+        """Review one memory. False: there is no helper model to ask, and nothing was changed (CV96)."""
         payload = cand.get("payload") or {}
         content = (payload.get("content") or "").strip()
         if not content:
-            return
+            return True
 
         # T3.4: structural labels trump the LLM judge. If the stored
         # ``source`` tier disagrees with what ``derive_memory_tier``
@@ -248,6 +251,8 @@ class MemoryReflectionWorker(QThread):
         else:
             prompt = self._build_prompt(payload)
             raw = self._call_llm(prompt)
+            if not raw and not getattr(self.llm, "available", True):
+                return False  # no answer isn't "unclear"
             label = self._parse_label(raw)
         flagged = label != "durable_user_fact"
 
@@ -264,6 +269,7 @@ class MemoryReflectionWorker(QThread):
                 label,
                 flagged,
             )
+        return True
 
     def _structural_label_for(self, cand: dict, payload: dict) -> Optional[str]:
         """Cheap deterministic tier / orphan check (T3.4).

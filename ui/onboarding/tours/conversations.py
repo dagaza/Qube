@@ -173,7 +173,8 @@ def build_conversations_tour(host) -> OnboardingTour:
             body=(
                 "The model reasons before it answers, which takes longer. Its reasoning "
                 "appears in a folded Thinking block above the reply; click the block to "
-                "read it. Only for local models that can reason, on the Internal Engine."
+                "read it. The button appears for models that can reason; on an External "
+                "Server, once a reply has shown that the model does."
             ),
             target_getter=lambda h: _cv(h).think_btn,
             on_enter=_open,

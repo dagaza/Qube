@@ -17,7 +17,7 @@ _REPO = Path(__file__).resolve().parent.parent
 def test_checks_pass_in_dev_environment() -> None:
     result = bsc.run_bundle_self_check()
     assert result["ok"] is True, result
-    assert set(result["checks"]) == {"reranker_module", "spelling_en", "page_extraction", "justext_stoplists"}
+    assert set(result["checks"]) == {"reranker_module", "spelling_en", "page_extraction", "justext_stoplists", "system_certificates"}
     assert result["checks"]["spelling_en"]["corrected"] == "Intelligence"
     assert result["checks"]["page_extraction"]["ok"] is True
     assert result["checks"]["justext_stoplists"]["languages"] > 50

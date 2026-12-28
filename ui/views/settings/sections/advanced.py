@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
-from PyQt6.QtWidgets import QPushButton, QVBoxLayout, QWidget, QSizePolicy
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
+from core import system_certificates
+from core.app_settings import get_use_system_certificates
 from core.settings_store import default_user_settings_path
 from ui.components.brand_buttons import apply_brand_primary
+from ui.components.toggle import PrestigeToggle
 from ui.views.settings.settings_card_style import begin_settings_section_card
 from ui.views.settings.widgets import (
     add_settings_card_form,
@@ -15,6 +19,24 @@ from ui.views.settings.widgets import (
     make_settings_action_status_label,
     make_settings_hint,
 )
+
+
+def system_certificates_text(wanted: bool) -> str:
+    """What the switch covers, and whether it counts already."""
+    what = "Downloads, knowledge sources and web search" if system_certificates.COVERS_WEB_SEARCH else "Downloads and knowledge sources"
+    text = (f"{what} then trust the certificates that your company installed on this computer. Turn it on if they fail in your company's "
+            "network with a certificate error. Connections to AI servers use these certificates in any case.")
+    if not system_certificates.COVERS_WEB_SEARCH:
+        text += " On macOS, web search isn't covered."
+    return text if wanted == system_certificates.active else f"{text}\n\nRestart Qube to {'turn this on' if wanted else 'turn this off'}."
+
+
+def sync_system_certificates(host) -> None:
+    wanted = get_use_system_certificates()
+    host.system_certificates_toggle.blockSignals(True)
+    host.system_certificates_toggle.setChecked(wanted)
+    host.system_certificates_toggle.blockSignals(False)
+    host.system_certificates_hint.setText(system_certificates_text(wanted))
 
 
 def build_section(host, *, is_dark: bool) -> QWidget:
@@ -65,5 +87,30 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     json_action_col_layout.addWidget(host.settings_file_status_lbl)
     add_settings_full_width_row(json_form, json_action_col)
     layout.addWidget(json_card)
+
+    network_card, network_card_layout = begin_settings_section_card(host, is_dark=is_dark)
+    network_form = add_settings_card_form(network_card_layout)
+    add_subsection_to_form(network_form, "Network", anchor="network")
+    host.system_certificates_toggle = PrestigeToggle()
+    system_certificates_label = QLabel("Use your system’s certificates everywhere")
+    system_certificates_label.setWordWrap(True)
+    tip = (
+        "For company networks that check encrypted traffic: Qube then also trusts the certificates that are installed on this computer. "
+        "Off by default."
+    )
+    for widget_with_tip in (host.system_certificates_toggle, system_certificates_label):
+        widget_with_tip.setToolTip(tip)
+    host.system_certificates_toggle.setAccessibleName(system_certificates_label.text())
+    row = QWidget()
+    row_layout = QHBoxLayout(row)
+    row_layout.setContentsMargins(0, 0, 0, 0)
+    row_layout.addWidget(host.system_certificates_toggle, alignment=Qt.AlignmentFlag.AlignLeft)
+    row_layout.addWidget(system_certificates_label, stretch=1)
+    add_settings_full_width_row(network_form, row)
+    host.system_certificates_hint = make_settings_hint("")
+    add_settings_full_width_row(network_form, host.system_certificates_hint)
+    sync_system_certificates(host)
+    host.system_certificates_toggle.toggled.connect(host._on_system_certificates_toggled)
+    layout.addWidget(network_card)
 
     return widget

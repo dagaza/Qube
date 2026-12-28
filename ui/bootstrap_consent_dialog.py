@@ -18,6 +18,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from core.app_settings import set_engine_mode
 from core.bootstrap_feasibility import (
     BootstrapBlockReason,
     BootstrapModelFeasibility,
@@ -60,6 +61,7 @@ from core.bootstrap_selection import (
     total_selected_bytes,
     save_bootstrap_selection,
 )
+from core.inference.connections import ConnectionStore
 from workers.bootstrap_metadata_worker import BootstrapMetadataWorker
 from workers.model_download_worker import SAFETY_BUFFER_BYTES
 from ui.app_icon import apply_window_branding, finalize_window_branding
@@ -353,6 +355,21 @@ class BootstrapConsentPanel(QWidget):
         self._intro.setObjectName("BootstrapIntro")
         root.addWidget(self._intro)
 
+        own_server_bar = QFrame()
+        own_server_bar.setObjectName("BootstrapBulkBar")
+        own_server_layout = QHBoxLayout(own_server_bar)
+        own_server_layout.setContentsMargins(10, 7, 10, 7)
+        own_server_caption = QLabel("Do your models run on LM Studio, Ollama or a company server?")
+        own_server_caption.setObjectName("BootstrapBulkCaption")
+        own_server_caption.setWordWrap(True)
+        self._own_server_btn = QPushButton("I use my own server")
+        self._own_server_btn.setObjectName("BootstrapBulkPill")
+        self._own_server_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._own_server_btn.clicked.connect(self._use_own_server)
+        own_server_layout.addWidget(own_server_caption, 1)
+        own_server_layout.addWidget(self._own_server_btn)
+        root.addWidget(own_server_bar)
+
         self._main_llm_hint = QLabel(MAIN_LLM_CONSENT_HINT)
         self._main_llm_hint.setWordWrap(True)
         self._main_llm_hint.setObjectName("BootstrapMainLlmHint")
@@ -620,7 +637,7 @@ class BootstrapConsentPanel(QWidget):
 
     def _size_tag_for(self, model_id: BootstrapModelId) -> tuple[str, str]:
         entry = self._assessment.resolved_sizes.get(model_id)
-        if entry and entry.source is BootstrapSizeSource.HUGGINGFACE:
+        if entry and entry.source is not BootstrapSizeSource.ESTIMATE:
             return "Verified", "BootstrapSizeTagVerified"
         return "Estimated", "BootstrapSizeTagEstimate"
 
@@ -1191,6 +1208,10 @@ class BootstrapConsentPanel(QWidget):
 
     def _refresh_totals(self) -> None:
         sizes = self._resolved_sizes()
+        search = format_byte_size(sizes[BootstrapModelId.SEARCH_PRESET_BALANCED])
+        self._own_server_btn.setToolTip(
+            f"Downloads only the search models ({search}), then opens the connection settings."
+        )
         selected = self._effective_selection()
         download_bytes = total_selected_bytes(selected, sizes=sizes)
         headroom = budget_headroom_bytes(selected, sizes=sizes)
@@ -1312,8 +1333,20 @@ class BootstrapConsentPanel(QWidget):
         )
         return bool(dlg.exec())
 
+    def _use_own_server(self) -> None:
+        """A server does the chatting (CD69): only the search models are needed here."""
+        if not self._confirm_selection({BootstrapModelId.SEARCH_PRESET_BALANCED}):
+            return
+        set_engine_mode("external")
+        ConnectionStore().choose_if_none()
+        self.selection_confirmed.emit(set(self._selected))
+
     def _accept_selection(self) -> None:
-        selected = self._current_selection()
+        if self._confirm_selection(self._current_selection()):
+            self.selection_confirmed.emit(set(self._selected))
+
+    def _confirm_selection(self, selected: set[BootstrapModelId]) -> bool:
+        """Whether these models can be downloaded. If not, a message has said why."""
         allow_empty = self._advanced and not selected
         can_proceed, message = can_proceed_with_selection(
             selected,
@@ -1326,15 +1359,15 @@ class BootstrapConsentPanel(QWidget):
                 QMessageBox.warning(self, "Insufficient disk space", message)
             else:
                 QMessageBox.warning(self, "Models may not run on this system", message)
-            return
+            return False
         if allow_empty and not self._confirm_shell_install():
-            return
+            return False
         ok, message = preflight_download(selected, sizes=self._resolved_sizes())
         if not ok:
             QMessageBox.warning(self, "Insufficient disk space", message)
-            return
-        self._selected = selected
-        self.selection_confirmed.emit(set(selected))
+            return False
+        self._selected = set(selected)
+        return True
 
     def selected_models(self) -> set[BootstrapModelId] | None:
         return set(self._selected) if self._selected is not None else None

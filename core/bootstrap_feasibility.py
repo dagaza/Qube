@@ -60,6 +60,9 @@ class BootstrapSessionAssessment:
         )
 
     def size_source_summary(self) -> str:
+        copied = sum(entry.source is BootstrapSizeSource.FOLDER for entry in self.resolved_sizes.values())
+        if copied:
+            return f"{copied} of {len(self.resolved_sizes)} models are in your folder with models and are copied from there."
         if self.estimate_count == 0:
             return "Download sizes verified with Hugging Face."
         if self.hf_verified_count == 0:
@@ -374,19 +377,14 @@ def can_proceed_with_selection(
 
 
 def format_shell_install_warning_message() -> str:
-    """Body text for the barebones (no models) bootstrap confirmation dialog."""
-    from core.bootstrap_manifest import BOOTSTRAP_MODELS, BootstrapModelId
-
-    sidecar_label = BOOTSTRAP_MODELS[BootstrapModelId.SIDECAR_QWEN17].label
+    """Body text of the question when no model at all was chosen."""
     return (
-        "You chose not to download any models during setup. Qube can start in a "
-        "minimal shell mode, but many features stay unavailable until you download "
-        "models later from Settings.\n\n"
-        f"Without at least {sidecar_label} (auxiliary cognition), you may see "
-        "degraded behavior — titles, memory enrichment, and routing assistance may "
-        "not work. In rare cases, missing core models can contribute to instability "
-        "or crashes when enabling those features.\n\n"
-        "Continue with a barebones install?"
+        "You chose no models. If you use a server, such as LM Studio, Ollama or one at your "
+        "company, choose it in Settings → AI & Models after the start.\n\n"
+        "Without the search models, the Library and memories don't work. Without the helper "
+        "model, there are no written chat titles, chat summaries, document descriptions, "
+        "memory reviews or companion lines.\n\n"
+        "You can download each of them later in Settings."
     )
 
 

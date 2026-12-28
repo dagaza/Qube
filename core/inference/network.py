@@ -1,4 +1,4 @@
-"""Which proxy leads to a server, if any, as this computer has it set up (external inference plan, C15a, CV77).
+"""Which proxy leads to a server, if any: as this computer has it set up, or as the user chose (external inference plan, C15a, C15g, CV77).
 
 ``httpx`` could choose one itself, but it misses the exceptions that Windows and macOS keep, and ranges of addresses.
 """
@@ -18,12 +18,47 @@ class ProxyUnusable(Exception):
         self.socks_at = socks_at  # where the SOCKS proxy is; empty: the proxy's address isn't valid
 
 
-def proxy_for(url: str) -> str | None:
+NO_PROXY = "none"
+_HOST = re.compile(r"[\w.-]+|[0-9a-f:.]+(%\w+)?")
+
+
+def checked_choice(value: str) -> str:
+    """A connection's proxy as it is saved: "" for the system's, ``NO_PROXY``, or an address. Raises like ``checked_address``."""
+    mode = value.strip().lower()
+    return mode if mode in ("", NO_PROXY) else checked_address(value)
+
+
+def checked_address(value: str) -> str:
+    """A proxy's address. The text of the ``ValueError`` is for the user.
+
+    One that holds a password is refused: it would end up in the settings file and in backups.
+    """
+    value = value.strip()
+    if "@" in value:
+        raise ValueError("Leave the name and the password out of the proxy's address. A proxy that wants a sign-in works only as your system's proxy.")
+    try:
+        parts = urlsplit(_checked(value))
+    except ProxyUnusable as e:
+        if e.socks_at:
+            raise ValueError("Qube can't use a SOCKS proxy. Ask whoever runs your network for an HTTP proxy.") from None
+        raise ValueError(_NOT_A_PROXY) from None
+    if parts.path not in ("", "/") or parts.query or parts.fragment or not _HOST.fullmatch(parts.hostname or ""):
+        raise ValueError(_NOT_A_PROXY)
+    return f"{parts.scheme}://{parts.netloc}"
+
+
+_NOT_A_PROXY = "This isn't a proxy's address. It looks like http://proxy.example.com:3128."
+
+
+def proxy_for(url: str, chosen: str = "") -> str | None:
     """The proxy's address, None when the server is asked directly. Raises ``ProxyUnusable``.
 
     The address can hold a password: only ``place_of`` may be shown or logged. Ask before each request, for the answer
-    changes with the network. Never for a server on this computer.
+    changes with the network. Never for a server on this computer. ``chosen`` is the connection's own choice, which comes
+    before the system's proxy and its exceptions.
     """
+    if chosen:
+        return None if chosen == NO_PROXY else chosen
     try:
         parts = urlsplit(url)
         host, port = (parts.hostname or "").removesuffix("."), parts.port or (443 if parts.scheme == "https" else 80)

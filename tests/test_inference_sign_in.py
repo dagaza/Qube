@@ -265,7 +265,7 @@ def test_a_sign_in_that_can_not_be_used(bench, auth) -> None:
 
 
 def test_a_newer_versions_sign_in_stays_in_the_settings(bench) -> None:
-    entry = {"base_url": "https://models.example.com/v1", "auth": {"type": "token_command", "command": ["az"]}}
+    entry = {"base_url": "https://models.example.com/v1", "auth": {"type": "company_account", "issuer": "x"}}
     app_settings.set_inference_connections({"mine": entry})
     assert ConnectionStore().find("mine").auth == AuthSpec()
     ConnectionStore().update("mine", label="Mine")

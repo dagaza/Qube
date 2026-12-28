@@ -74,11 +74,19 @@ def _check_justext_stoplists() -> dict[str, Any]:
     return {"ok": "English" in languages, "languages": len(languages)}
 
 
+def _check_system_certificates() -> dict[str, Any]:
+    # Its part for Windows and for macOS is another module each. Without it no https:// server can be asked.
+    from core.inference import certificates
+
+    return {"ok": type(certificates.context()).__module__.startswith("truststore")}
+
+
 CHECKS: tuple[tuple[str, CheckFn], ...] = (
     ("reranker_module", _check_reranker_module),
     ("spelling_en", _check_spelling),
     ("page_extraction", _check_page_extraction),
     ("justext_stoplists", _check_justext_stoplists),
+    ("system_certificates", _check_system_certificates),
 )
 
 
