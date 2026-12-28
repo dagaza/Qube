@@ -58,6 +58,7 @@ class TurnResult:
     first_answer_at: float | None = None  # later than ``first_text_at`` when the first text was reasoning
     answered_by: str = ""  # the model's name, as the server gives it
     retries: list[str] = field(default_factory=list)  # why each earlier try failed, as a failure's kind
+    answer_as_reasoning: bool = False  # the answer came in the field for reasoning, and is in ``text`` all the same
 
 
 class TurnStreamConsumer:
@@ -74,16 +75,20 @@ class TurnStreamConsumer:
         self._reasoning_ended = False
         self._replace_shown = False
         self._answer_limit: int | None = None
-        self._unmarked = self._without_thinking = False
+        self._unmarked = self._without_thinking = self._is_off = False
+        self._thoughts = ""  # what came in the field for reasoning
         self._answer_pieces = 0
 
     def run(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection, *, bound: str = "setting",
-            answer_limit: int | None = None, unmarked: bool = False, instead_of: TurnResult | None = None) -> TurnResult:
+            answer_limit: int | None = None, unmarked: bool = False, instead_of: TurnResult | None = None, off: str = "") -> TurnResult:
         """``bound`` is what limits the reply's length: see ``errors.from_end``. ``answer_limit``: the most tokens for the
         answer alone, where the request had room for thinking too. ``unmarked``: this model's thinking looks like the
         answer until its closing tag, so nothing is counted before that. ``instead_of``: an earlier reply that was
-        nothing but thinking. This one was asked for without: if the model thinks all the same, leave and show nothing."""
-        self._answer_limit, self._unmarked, self._without_thinking = answer_limit, unmarked, instead_of is not None
+        nothing but thinking. This one was asked for without: if the model thinks all the same, leave and show nothing.
+        ``off``: the user wants no thinking, and the request holds a switch. "trial": leave as well if it doesn't work.
+        "known": it has worked before, so a whole reply that arrives as reasoning is the answer (CD60)."""
+        self._answer_limit, self._unmarked, self._without_thinking = answer_limit, unmarked, instead_of is not None or off == "trial"
+        self._is_off = off == "known"
         self._replace_shown = instead_of is not None and instead_of.first_text_at is not None  # its thinking looked like an answer
         result = self.result
         try:
@@ -92,6 +97,9 @@ class TurnStreamConsumer:
             result.failure = e.failure
         finally:
             self._end_reasoning()
+        if not result.text.strip() and result.finish == "stop" and self._thoughts.strip():
+            result.answer_as_reasoning, result.reasoned, result.first_reasoning_at = True, False, None
+            self._text(self._thoughts.strip())
         result.raw_text = result.text
         if result.text:
             result.text = strip_output_artifacts(result.text, harmony_active=False)
@@ -108,7 +116,7 @@ class TurnStreamConsumer:
             if any(isinstance(e, WasReasoning) and e.text.strip() for e in separate(events)):
                 result.reasoned = True
                 return
-        for event in separate(events):
+        for event in separate(self._noted(events) if self._is_off else events):
             if isinstance(event, Opened):
                 since = time.time()
                 if waited:
@@ -140,6 +148,8 @@ class TurnStreamConsumer:
                     result.reasoned = True
                     return
             elif isinstance(event, Reasoning):
+                if self._is_off and self._reasoning_since is None and not event.text.strip():
+                    continue  # likewise
                 self._reasoning(event.text, time.time())
             elif isinstance(event, WasReasoning):
                 self._start_afresh(event.text)
@@ -150,6 +160,12 @@ class TurnStreamConsumer:
                 self._text(event.text)
                 if self._is_degenerate(event.text):
                     return
+
+    def _noted(self, events: Iterable[Opened | Retrying | StreamEvent]) -> Iterable[Opened | Retrying | StreamEvent]:
+        for event in events:
+            if isinstance(event, Reasoning):
+                self._thoughts += event.text
+            yield event
 
     def _text(self, piece: str) -> None:
         result = self.result

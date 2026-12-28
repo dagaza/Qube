@@ -1,0 +1,319 @@
+"""The user's wish for a turn, to think first or not, on an external server (external inference plan, C17a; CD60)."""
+from __future__ import annotations
+
+import pytest
+
+from core import app_settings
+from core.inference.connections import LMSTUDIO_ID, ConnectionStore
+from core.llm_execution_contract import PrimaryEngineTask
+from core.settings_store import get_settings_store
+from tests.external_engine_bench import ExternalBench
+from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, completion, error, finish, reasoning, stream, text, usage
+
+EFFORT, TEMPLATE = {"reasoning_effort": "none"}, {"chat_template_kwargs": {"enable_thinking": False}}
+FINE = stream(text("Fine."), finish())
+THINKS = stream(reasoning("Hm. "), reasoning("Well."), text("Thought through."), finish())
+ALL_THOUGHT = stream(reasoning("Hm."), finish("length"))
+REFUSED = error(400, "Unknown parameter")
+
+
+@pytest.fixture(scope="module")
+def _bench(_qube_app, tmp_path_factory):
+    with FakeInferenceServer() as server:
+        yield ExternalBench(server, tmp_path_factory.mktemp("wish"))
+
+
+@pytest.fixture
+def bench(_bench, monkeypatch):
+    _bench.reset()
+    worker = _bench.worker
+    monkeypatch.setattr(worker, "context_window", 32_000)
+    worker._always_thinks.clear()
+    own = ConnectionStore().add(_bench.server.base_url, label="My server", server_type="openai", model="m")
+    worker.set_active_connection(own.id)
+    yield _bench
+    worker._always_thinks.clear()
+    for name in (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID):
+        get_settings_store().remove(name)
+    _bench.connect("lmstudio", "", LMSTUDIO_ID)
+
+
+def learn(bench, **facts) -> None:
+    ConnectionStore().learn(bench.worker.connection, "m", **facts)
+
+
+def fact(bench, name: str = "thinking_off"):
+    return ConnectionStore().capabilities(bench.worker.connection, "m").get(name)
+
+
+def thinker(*honours: str, fine=FINE, otherwise=THINKS):
+    """Thinks, unless it gets a switch that it honours. ``otherwise``: its reply to the other one."""
+
+    def reply(handler, body) -> None:
+        sent = {name for name in (*EFFORT, *TEMPLATE) if name in body}
+        (fine if sent & set(honours) else otherwise if sent else THINKS)(handler, body)
+
+    return reply
+
+
+def switches(bench, before: int = 0) -> list[dict]:
+    return [{k: r.body[k] for k in (*EFFORT, *TEMPLATE) if k in r.body} for r in bench.server.requests[before:]]
+
+
+def record(bench) -> dict:
+    return bench.worker.routing_debug_buffer.latest().trace["inference"]
+
+
+# ---------------------------------------------------------------- when nothing changes
+
+
+@pytest.mark.parametrize("wish", [None, True])
+def test_without_the_wish_for_none_nothing_is_sent(bench, wish) -> None:
+    """A model that thinks by itself needs no switch for "on"; some servers refuse one (CV82)."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = thinker("reasoning_effort")
+    turn = bench.ask(think=wish)
+    assert switches(bench) == [{}] and bench.server.requests[0].body["max_tokens"] == 8192
+    assert turn.reasoning == "Hm. Well." and turn.saved_reply == "Thought through."
+
+
+def test_a_model_that_was_never_seen_to_think_gets_no_switch(bench) -> None:
+    bench.server.reply = FINE
+    bench.ask(think=False)
+    assert switches(bench) == [{}]
+
+
+def test_the_first_reply_shows_that_a_model_thinks(bench) -> None:
+    bench.server.reply = thinker("reasoning_effort")
+    assert bench.ask(think=False).reasoning == "Hm. Well."
+    turn = bench.ask(think=False)
+    assert switches(bench) == [{}, EFFORT] and (turn.reasoning, turn.saved_reply) == ("", "Fine.")
+
+
+def test_the_wish_is_the_turn_s_own(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = thinker("reasoning_effort")
+    bench.ask(think=False)
+    bench.ask()
+    assert switches(bench) == [EFFORT, {}]
+
+
+def test_the_record_tells_of_the_wish_only_when_there_was_one(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="template")
+    bench.server.reply = thinker("chat_template_kwargs")
+    bench.ask()
+    assert not {"think", "thinking_off"} & record(bench).keys()
+    bench.ask(think=True)
+    assert (record(bench)["think"], record(bench)["thinking_off"], record(bench)["reasoned"]) == (True, None, True)
+    bench.ask(think=False)
+    assert (record(bench)["think"], record(bench)["thinking_off"], record(bench)["reasoned"]) == (False, "template", False)
+
+
+# ---------------------------------------------------------------- finding the switch
+
+
+def test_the_first_switch_works(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = thinker("reasoning_effort")
+    turn = bench.ask(think=False)
+    assert switches(bench) == [EFFORT] and fact(bench) == "effort"
+    assert turn.saved_reply == turn.shown == "Fine." and turn.spoken == ["Fine."] and turn.reasoning == "" and not turn.notices
+    assert bench.server.requests[0].body["max_tokens"] == 4096, "no room for thinking is needed"
+    assert "think" not in bench.server.requests[0].body
+
+
+@pytest.mark.parametrize("otherwise, why", [(THINKS, "StillThinks"), (ALL_THOUGHT, "StillThinks"), (REFUSED, "Refused"), (error(500, "Unsupported"), "ServerError"),
+                                            (stream(text("<think>Hm.</think>Thought through."), finish()), "StillThinks")])
+def test_the_second_switch(bench, otherwise, why) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = thinker("chat_template_kwargs", otherwise=otherwise)
+    turn = bench.ask(think=False)
+    assert switches(bench) == [EFFORT, TEMPLATE] and fact(bench) == "template"
+    assert (turn.shown, turn.reasoning, turn.spoken) == ("Fine.", "", ["Fine."]), "nothing of the first try"
+    assert record(bench)["retries"] == [why] and record(bench)["outcome"] == "ok"
+    bench.ask(think=False)
+    assert switches(bench, 2) == [TEMPLATE], "the one that works goes first"
+
+
+@pytest.mark.parametrize("otherwise", [THINKS, REFUSED])
+def test_a_model_that_always_thinks(bench, otherwise) -> None:
+    """It answers as if there had been no wish, with room for its thinking, and isn't asked with switches again."""
+    learn(bench, thinks="marked")
+    bench.server.reply = thinker("nothing", otherwise=otherwise)
+    turn = bench.ask(think=False)
+    assert switches(bench) == [EFFORT, TEMPLATE, {}] and bench.server.requests[-1].body["max_tokens"] == 8192
+    assert turn.shown == "Thought through." and turn.reasoning == "Hm. Well." and not turn.explained
+    bench.ask(think=False)
+    assert switches(bench, 3) == [{}] and fact(bench) is None
+
+
+def test_trouble_on_the_server_teaches_nothing(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = error(500, "model requires more system memory")
+    turn = bench.ask(think=False)
+    assert "more system memory" in turn.explained and not bench.worker._always_thinks and fact(bench) is None
+    bench.server.reply = thinker("reasoning_effort")
+    assert bench.ask(think=False).saved_reply == "Fine."
+
+
+def test_a_failure_that_no_switch_explains_is_not_tried_again(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = error(404, "model 'm' not found")
+    assert bench.ask(think=False).explained and switches(bench) == [EFFORT]
+
+
+def test_what_a_helper_job_found_out_is_used(bench) -> None:
+    """A switch that a background job has learned, or that none works, holds for chats as well."""
+    learn(bench, thinks="marked")
+    bench.server.reply = completion(None, reasoning="Hm.", finish_reason="length")
+    bench.worker.generate(task=PrimaryEngineTask.deep_research_decompose, system="s", user="u", max_tokens=180)
+    before = len(bench.server.requests)
+    bench.server.reply = THINKS
+    bench.ask(think=False)
+    assert switches(bench, before) == [{}]
+
+
+# ---------------------------------------------------------------- thinking that looks like the answer
+
+
+def test_unmarked_thinking_is_not_shown_while_a_switch_is_tried(bench) -> None:
+    learn(bench, thinks="unmarked")
+    lone_tag = stream(text("The user wants plants.\n"), text("</think>\n\n"), text("Thought through."), finish())
+    bench.server.reply = thinker("chat_template_kwargs", otherwise=lone_tag)
+    turn = bench.ask(think=False)
+    assert switches(bench) == [EFFORT, TEMPLATE] and turn.shown == "Fine." and turn.spoken == ["Fine."]
+
+
+def test_a_known_switch_streams_as_usual(bench) -> None:
+    """Only the first try has to wait for its end."""
+    learn(bench, thinks="unmarked", thinking_off="effort")
+    seen = []
+    bench.server.reply = stream(text("One."), Pause(0.5), text(" Two."), finish())
+    bench.worker.token_streamed.connect(lambda _s, piece: seen.append((piece, bench.server.reply is not None)))
+    turn = bench.ask(think=False)
+    assert turn.shown == "One. Two." and record(bench)["ttft_ms"] < 450
+
+
+# ---------------------------------------------------------------- a switch that worked before
+
+
+@pytest.mark.parametrize("empty", ["<think>\n\n</think>\n\nFine.", "<think></think>Fine."])
+@pytest.mark.parametrize("known", [None, "effort"])
+def test_an_empty_block_is_no_thinking(bench, known, empty) -> None:
+    learn(bench, thinks="marked", thinking_off=known)
+    bench.server.reply = thinker("reasoning_effort", fine=stream(text(empty), finish()))
+    turn = bench.ask(think=False)
+    assert turn.shown.strip() == "Fine." and fact(bench) == "effort" and not turn.reasoning.strip() and not bench.worker._always_thinks
+
+
+def test_a_blank_field_is_no_thinking(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = stream(reasoning("\n"), text("Fine."), finish())
+    turn = bench.ask(think=False)
+    assert turn.shown == "Fine." and turn.reasoning == "" and not record(bench)["reasoned"] and not bench.worker._always_thinks
+
+
+def test_an_answer_in_the_field_for_reasoning(bench) -> None:
+    """Some servers put it there when the model didn't think (CV53): nobody asked for thinking, so it is the answer."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = stream(reasoning("Tomatoes "), reasoning("like sun."), finish())
+    turn = bench.ask(think=False)
+    assert turn.saved_reply == turn.shown == "Tomatoes like sun." and turn.spoken == ["Tomatoes like sun."] and not turn.explained
+    assert switches(bench) == [EFFORT] and fact(bench) == "effort" and not bench.worker._always_thinks
+    assert bench.worker._turn_reasoning_payload() is None and not record(bench)["reasoned"] and not record(bench)["empty_answer"]
+
+
+@pytest.mark.parametrize("wish", [None, True])
+def test_with_thinking_on_that_field_is_not_the_answer(bench, wish) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = lambda h, body: (FINE if "reasoning_effort" in body else stream(reasoning("Tomatoes like sun."), finish()))(h, body)
+    assert bench.ask(think=wish).shown == "Fine.", "asked for once more (CD57)"
+
+
+@pytest.mark.parametrize("otherwise", [ALL_THOUGHT, stream(text("<think>Hm.</think>"), finish())])
+def test_thinking_alone_is_not_the_answer(bench, otherwise) -> None:
+    """Cut short, or between tags."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = thinker("chat_template_kwargs", otherwise=otherwise)
+    turn = bench.ask(think=False)
+    assert switches(bench) == [EFFORT, TEMPLATE], "each switch alone"
+    assert turn.saved_reply == "Fine." and fact(bench) == "template" and not turn.notices, "the user wanted no thinking"
+    assert bench.worker._turn_reasoning_payload() is None
+
+
+def test_an_answer_comes_even_when_the_known_switch_leaves_no_room(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = thinker("nothing", otherwise=ALL_THOUGHT)
+    turn = bench.ask(think=False)
+    assert switches(bench) == [EFFORT, TEMPLATE, {}] and turn.saved_reply == "Thought through." and not turn.explained
+    assert bench.worker._turn_reasoning_payload()["text"] == "Hm. Well.", "not that of the first try"
+
+
+def test_a_known_switch_that_stopped_working(bench) -> None:
+    """The reply is shown as it comes. From the next one on, the model has room for its thinking."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = THINKS
+    turn = bench.ask(think=False)
+    assert (turn.reasoning, turn.shown) == ("Hm. Well.", "Thought through.") and switches(bench) == [EFFORT]
+    bench.ask(think=False)
+    assert switches(bench, 1) == [{}] and bench.server.requests[-1].body["max_tokens"] == 8192
+
+
+def test_a_known_switch_that_is_refused(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = thinker("chat_template_kwargs", otherwise=REFUSED)
+    assert bench.ask(think=False).shown == "Fine." and switches(bench) == [EFFORT, TEMPLATE] and fact(bench) == "template"
+
+
+def test_thinking_that_the_server_only_counts(bench) -> None:
+    """The user sees the answer. The switch isn't taken for one that works."""
+    learn(bench, thinks="marked")
+    counts = usage(12, 300)
+    counts["usage"]["completion_tokens_details"] = {"reasoning_tokens": 290}
+    bench.server.reply = stream(text("Fine."), finish(), counts)
+    assert bench.ask(think=False).shown == "Fine." and fact(bench) is None and bench.worker._always_thinks
+
+
+# ---------------------------------------------------------------- with everything else
+
+
+def test_a_chat_that_is_too_long(bench) -> None:
+    """The oldest messages leave (CD49), and the switch stays."""
+    session = bench.new_session()
+    for n in range(4):
+        bench.db.add_message(session, "user", f"Question {n}")
+        bench.db.add_message(session, "assistant", f"Answer {n}")
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.replies.append(error(400, "This model's maximum context length is 600 tokens. However, you requested 700 tokens (650 in the messages, "
+                                           "50 in the completion).", code="context_length_exceeded"))
+    bench.server.reply = thinker("reasoning_effort")
+    turn = bench.ask(session=session, think=False)
+    assert turn.shown == "Fine." and switches(bench) == [EFFORT, EFFORT]
+
+
+def test_stop_while_a_switch_is_tried(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = stream(Pause(5), text("never"))
+    turn = bench.ask(think=False, stop_after=0.2)
+    assert turn.seconds < 2 and switches(bench) == [EFFORT] and fact(bench) is None and not bench.worker._always_thinks
+
+
+def test_stop_while_the_known_switch_fails(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = stream(reasoning("Hm."), Pause(5), text("never"))
+    assert bench.ask(think=False, stop_after=0.3).seconds < 2
+    assert switches(bench) == [EFFORT], "nothing is asked after Stop"
+
+
+def test_the_time_counts_from_the_first_try(bench) -> None:
+    learn(bench, thinks="marked")
+    bench.server.reply = thinker("chat_template_kwargs", otherwise=stream(Pause(0.4), reasoning("Hm."), finish()))
+    bench.ask(think=False)
+    assert record(bench)["ttft_ms"] >= 400
+
+
+def test_a_long_answer_ends_at_the_user_s_limit(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort")
+    bench.server.reply = stream(text("Half. A"), finish("length"))
+    turn = bench.ask(think=False)
+    assert [n["kind"] for n in turn.notices] == ["max_tokens"] and turn.saved_reply == "Half. A"

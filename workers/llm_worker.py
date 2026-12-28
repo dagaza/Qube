@@ -70,7 +70,7 @@ from core.inference.request_builder import chat_request, normalize_roles, prompt
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
-from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, not_known_to
+from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, JobReply, ask, not_known_to, switches_for
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
@@ -773,6 +773,7 @@ class LLMWorker(QThread):
         self.context_window = get_llm_context_limit()
         self._server_window: tuple[InferenceConnection, int] | None = None  # the last one an external server reported
         self._always_thinks: set[tuple[str, str, str]] = set()  # models that no switch keeps from thinking, until Qube closes
+        self._turn_think: bool | None = None  # what the user wants for this turn; see ``generate_response``
         self._other_models: set[tuple[str, str, str]] = set()  # told once, until Qube closes
         self._cut_windows: dict[tuple[str, str, str], int] = {}  # where prompts seem to be cut without a word, until Qube closes
         self._server_model: tuple[InferenceConnection, str] | None = None  # likewise, its loaded model
@@ -1555,6 +1556,16 @@ class LLMWorker(QThread):
                 return first
         self._always_thinks.add(key)
         return first
+
+    def _learn_about_the_switch(self, connection: InferenceConnection, switch: str, reply: TurnResult) -> None:
+        """What a reply teaches that the user wanted without thinking. ``switch``: the one it was asked for with; empty when
+        none of them worked."""
+        model = self._external_model_name()
+        counted = reply.usage.reasoning_tokens if reply.usage and not reply.answer_as_reasoning else None
+        if reply.reasoned or counted:
+            self._always_thinks.add((connection.id, connection.base_url, model))
+        elif switch and reply.text.strip() and ConnectionStore().capabilities(connection, model).get("thinking_off") != switch:
+            ConnectionStore().learn(connection, model, thinking_off=switch)
 
     def _learn_that_it_thinks(self, connection: InferenceConnection, known: str, reply: TurnResult) -> None:
         """The model's next replies get room for it (CD18). A server may only count the thinking, and not show it."""
@@ -2853,8 +2864,10 @@ class LLMWorker(QThread):
         enforced_skills: tuple[str, ...] | list[str] | None = None,
         persist_content: str | None = None,
         input_source: str = "text",
+        think: bool | None = None,
     ):
-        """Sets the parameters and starts the thread work."""
+        """Sets the parameters and starts the thread work. ``think``: whether a model on an external server should think
+        first, if it does so at all; None leaves that to the server (C17a). The built-in engine has a setting of its own."""
         from core.input_source import INPUT_SOURCE_TEXT
 
         source = (input_source or INPUT_SOURCE_TEXT).strip().lower() or INPUT_SOURCE_TEXT
@@ -2889,6 +2902,7 @@ class LLMWorker(QThread):
             db=self.db,
         )
         self._turn_enforced_skills = tuple(enforced_skills or ())
+        self._turn_think = think
         self.session_id = session_id
         self._debug_exchange_id = next_exchange_id()
         self._safe_truth_diff_l1_raw_request()
@@ -6322,17 +6336,34 @@ class LLMWorker(QThread):
         wished = answer_limit + (CHAT_ALLOWANCE_TOKENS if thinks else 0)
         wanted = max(answer_limit, min(wished, self._most_the_context_limit_allows()))
         complete, count, cut = messages, _token_estimate(self), False
+        switch, asked_without = "", False  # C17a: the switch of the last request, and whether there was one at all
+
+        def _afresh(why: str) -> tuple[TurnStreamConsumer, TurnResult]:
+            """For the same question, asked again."""
+            self._close_active_stream()
+            consumer = _new_consumer()
+            consumer.result.started_at, consumer.result.retries = reply.started_at, [*reply.retries, why]
+            return consumer, consumer.result
+
         self._reset_tts_dedupe_state()
         try:
             if self._cancel_requested:
                 return ""  # Stop, before anything was sent
             connection = self._connection_for_request()
+            facts = ConnectionStore().capabilities(connection, self._external_model_name())
+            always = (connection.id, connection.base_url, self._external_model_name()) in self._always_thinks
+            ways = [] if always else switches_for(facts, self._turn_think)
+            known_way = facts.get("thinking_off")
+            asked_without = bool(ways)
             while True:
+                switch = ways[0] if ways else ""
+                room = answer_limit if switch else wanted
                 payload = chat_request(
-                    connection, messages, max_tokens=wanted,
+                    connection, messages, max_tokens=room,
                     sampling={"temperature": gen_params["temperature"], **gen_params["sampling_overrides"]},
                     window=_window_of(_server_of(self)), stream=True, count=count,
                 )
+                payload.update(SWITCHES.get(switch, {}))
                 max_tokens = payload["max_tokens"]
                 self._safe_truth_diff_l1_engine_request(payload)
                 reader = self._active_stream = inference_client.stream_chat(
@@ -6341,23 +6372,31 @@ class LLMWorker(QThread):
                 consumer.run(
                     reader.events(lambda: self._cancel_requested), connection,
                     bound=self._reply_bound(answer_limit, max_tokens, wished=wished),
-                    answer_limit=answer_limit if thinks else None, unmarked=thinks == "unmarked",
+                    answer_limit=answer_limit if thinks and not switch else None, unmarked=thinks == "unmarked",
+                    off=("known" if switch == known_way else "trial") if switch else "",
                 )
+                refused = reply.failure is not None and not_known_to(reply.failure)
+                if switch and reply.first_text_at is None and not self._cancel_requested and (refused or reply.reasoned):
+                    ways.pop(0)
+                    self._turn_reasoning_text = ""  # of a switch that has worked until now
+                    consumer, reply = _afresh(reply.failure.kind if refused else "StillThinks")
+                    continue
                 overflow = reply.failure is not None and reply.failure.kind == "ContextOverflow"
                 if not overflow or reply.text or reply.reasoned or self._cancel_requested:
                     break
-                again = self._after_overflow(connection, messages, answer_limit, max_tokens, reply.failure, wanted=wanted) if "ContextOverflow" not in reply.retries else None
+                again = self._after_overflow(connection, messages, answer_limit, max_tokens, reply.failure, wanted=room) if "ContextOverflow" not in reply.retries else None
                 if again is None:
                     if sum(m["role"] != "system" for m in messages) == 1:
                         reply.failure = dataclasses.replace(reply.failure, message=too_long_alone(connection))
                     break
                 messages, count = again
-                self._close_active_stream()
-                earlier, consumer = reply, _new_consumer()
-                reply = consumer.result
-                reply.started_at, reply.retries = earlier.started_at, [*earlier.retries, "ContextOverflow"]
+                consumer, reply = _afresh("ContextOverflow")
             cut = self._learn_from_count(connection, messages, reply)
             self._learn_that_it_thinks(connection, thinks, reply)
+            if asked_without:
+                self._learn_about_the_switch(connection, switch, reply)
+            if reply.answer_as_reasoning:
+                self._turn_reasoning_text, self._turn_reasoning_info = "", {}  # not saved a second time, as thinking
             if reply.reasoned and not reply.text.strip() and reply.finish in ("stop", "length") and not self._cancel_requested:
                 self._close_active_stream()
                 reply = self._answer_without_thinking(connection, payload, reply, answer_limit, _new_consumer)
@@ -6369,7 +6408,8 @@ class LLMWorker(QThread):
         finally:
             self._close_active_stream()
             self._emit_output_tps(reply.tokens, reply.first_text_at)
-            self._record_inference(connection, reply, messages, count=count, dropped=len(complete) - len(messages), cut=cut)
+            self._record_inference(connection, reply, messages, count=count, dropped=len(complete) - len(messages), cut=cut,
+                                   think=self._turn_think, thinking_off=switch)
 
         final_text = reply.text
         failure = None if self._cancel_requested else reply.failure  # the user ended it

@@ -1,4 +1,4 @@
-"""Helper jobs on models that think before they answer (external inference plan, §5.10, C11a; CD18, CD48).
+"""Models that think before they answer: helper jobs, and the switches (external inference plan, §5.10, C11a, C17a; CD18, CD48, CD60).
 
 A helper job has a small limit, and such a model can use all of it for thinking (CV19). No server says beforehand whether
 its model thinks, so nothing is sent to find out: only after a reply that was all thinking is the job sent again, with the
@@ -6,7 +6,7 @@ switches that servers know for turning it off (CV60).
 """
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -35,6 +35,14 @@ class JobReply:
 def not_known_to(failure: Failure) -> bool:
     """Whether the server refused a switch. LiteLLM does so with a 500 (CV60)."""
     return failure.kind in ("Refused", "ServerError")
+
+
+def switches_for(facts: Mapping[str, Any], wanted: bool | None) -> list[str]:
+    """The switches to try for a chat reply, the one that is known to work first. ``wanted``: whether the user wants the model
+    to think, None when nobody asked them. Only "no" needs a switch, and only for a model that was seen to think."""
+    if wanted is not False or not facts.get("thinks"):
+        return []
+    return sorted(SWITCHES, key=lambda name: name != facts.get("thinking_off"))
 
 
 def ask(send: Callable[[dict[str, Any], int], JobReply], known: str, learn: Callable[[str], None], *,
