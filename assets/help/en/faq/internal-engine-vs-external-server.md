@@ -9,6 +9,7 @@
 - Do **GPU offload layers** apply on External Server?
 - Which model answers when I use LM Studio or Ollama?
 - Can Qube use a server on another computer?
+- Can I use Qube without downloading models?
 - Where does an External Server model’s thinking appear, and can I turn it off?
 
 ## What it is
@@ -38,6 +39,22 @@ The line under **Model** says whether the server is connected, where it is, and 
 | **Chat history** window | Qube trims messages before the request | Qube trims messages before the request |
 | **Think** button | Shown for models that can reason | Shown once the model was seen to think, unless it always does (see below) |
 | VRAM while chatting | Qube holds the loaded `.gguf` | Qube **unloads** native model when you switch to External |
+
+## External Server: without local models
+
+With a server you don't need a chat model on this computer. You can also leave out the small helper model (**Qwen 1.7B Sidecar**, called **Auxiliary cognition** in Settings), which does small jobs in the background.
+
+**At the first start,** open **Advanced Configuration** and clear the models you don't want. Keep **Balanced search**: the Library and memories need it. Then choose **External Server** in **Settings → AI & Models**.
+
+**Without the helper model,** chats, the Library, web search and memories work. This is missing:
+
+- **Chat titles** written by a model. A chat is named after the start of your question instead.
+- **Summaries of whole chats** in your memories. Single facts are still saved.
+- **The short description** under a new document in the Library.
+- **Memory reviews,** which flag doubtful memories in **Memory Manager**.
+- **The desktop companion's own lines.**
+
+To get these back, download the helper model in **Settings → AI & Models → Auxiliary cognition**.
 
 ## External Server: context limit quirks
 
@@ -130,7 +147,7 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 
 ## Also called
 
-local vs external LLM, native engine vs Ollama, on-device vs server inference, GGUF vs API server, LM Studio localhost, remote server, OpenAI-compatible server
+local vs external LLM, native engine vs Ollama, on-device vs server inference, GGUF vs API server, LM Studio localhost, remote server, thin client, no local models, without sidecar, OpenAI-compatible server
 
 ## How to…
 

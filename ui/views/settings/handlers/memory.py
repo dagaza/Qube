@@ -415,7 +415,8 @@ class MemoryHandlersMixin:
                 ensure_search_models_for_feature,
             )
 
-            if not ensure_bootstrap_model_downloaded(
+            # The chat model finds the facts. With a server, the helper model isn't asked for (CV96).
+            if get_engine_mode() == "internal" and not ensure_bootstrap_model_downloaded(
                 win,
                 BootstrapModelId.SIDECAR_QWEN17,
                 feature_label="Memory enrichment",
