@@ -313,6 +313,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV91 | **An `https://` proxy was checked against `certifi`'s list**, whatever Qube gave the client: `httpx` makes a context of its own for it | httpx 0.28.1; test | It gets the same certificates as the server | C15b |
 | CV92 | **`truststore` lets one handshake at a time through for each connection.** While one server connection hung in its handshake, a second one waited 1.87 s of the 2 s limit; with Python's own context, 0.04 s. In Qube the limit is 20 s. A new connection costs 57 ms instead of 44 ms on Linux, where the list is read again each time; making a client 0.2 ms instead of 11 ms | measured on Linux, 2026-12-28 | Accepted: it takes a server that answers one connection and not another | C15b |
 | CV93 | **nginx lets a client without a certificate in, and answers with a page:** 400 with "No required SSL certificate was sent" or "The SSL certificate error". Apache, HAProxy and Go servers break off the handshake instead | nginx's source, 2026-12-28; the others from memory | Qube recognises both ways. The page alone would have looked like a refused question | C15c |
+| CV94 | **The switch for system certificates can't be reached before the first start's downloads.** Settings opens only after them | Read in the code; the first start offers **Continue without models** | In a network that opens encrypted connections the first downloads fail. The user can skip them, turn the switch on and download later; a company needs the policy key | C15d, C21 |
 
 ---
 
@@ -2382,6 +2383,16 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 - **Risks:** plain `requests` for web search would meet far more bot checks. If neither way works, the setting's text says that web search isn't covered, and names `SSL_CERT_FILE`.
 - **Tests:** the review's three libraries against a server with a test CA, on and off; nothing is changed in `ssl` while it's off.
 - **Acceptance:** with a private CA in the system's list, a download, a knowledge source and web search work, or the setting says which doesn't.
+- **As built (2026-12-28, `ad7acc4`):** the setting `qube.network.use_system_certificates`, off by default, as **Use your system’s certificates everywhere** under Settings → Advanced → Network. The page says what it covers and when a restart is due.
+  - `core/system_certificates.py`: `apply()` runs in `qube_entry.py` before anything that opens a connection is imported, and calls `truststore.inject_into_ssl()`. Off, it changes nothing. If it fails, Qube starts without it.
+  - **Web search is covered on Linux and Windows (CV79, CD64).** `curl_cffi` takes a file and nothing else: libcurl's switch for the system's list has no effect on Linux, and it refuses a list in memory. Qube writes the file before the first search of a run, to `~/.qube/tmp`, which no backup takes. The hello that web search sends is the same with it, so its browser disguise stays.
+  - On Windows the file has the system's roots for servers, `certifi`'s, because Windows fetches public roots only when it needs them, and nothing that Windows distrusts. What `SSL_CERT_FILE`, `CURL_CA_BUNDLE` and the like name is in it on both.
+  - **On macOS web search isn't covered**, and the setting says so. A keychain holds certificates that aren't trusted, too, and there was no Mac to check a way to tell them apart.
+  - The settings schema now names C16b's token command, too.
+- **CV94:** somebody whose network opens encrypted connections can't reach this setting before the downloads at the first start. They can skip those and turn it on; a company needs the policy key (C21).
+- **Checked:** 19 new tests, one of them for Windows only; 39 breakages, all caught, one only after a test was added. `requests`, `httpx` and web search against a server with a private CA, on and off. The 346 tests of certificates, proxies, Azure and the dialog also pass with the switch on. Suite: 26,917 JUnit tests, 2 known failures. 0 of 128 prompt goldens changed; the five help checks pass.
+- **Not checked:** a certificate that is really installed in Windows or macOS; `hf-xet`, which brings its own encryption for some downloads from Hugging Face. It names the system's certificates in its program file, but no download was tried.
+- **Open:** on screen at the end of Phase 2.
 
 **Brief (2026-12-28): C15e — first-run models from a folder.** Size S.
 - **Change and why:** CV28, CV80, CD29. With `QUBE_MODEL_SOURCE_DIR` set (CD63), each first-run file is copied from there; a file that isn't there is downloaded as today.
@@ -3148,7 +3159,7 @@ Stop, report, and wait for the owner when any of these happens:
 - CD59 is settled (2026-12-28): on external servers too, thinking stays off until the user switches it on.
 - C17b is built (`80dcade`): the Think button for external servers.
 - C17c is built (`9472bfb`): models that think only when asked.
-- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a and C16b.
+- **Open on screen:** the owner checks all of Phase 2 at its end (decided 2026-12-28). So far C17b, C17c, C15b, C15c, C15g, C16a, C16b and C15d.
 - PR #154 (C15a) is merged (`6c7cfb6`, 2026-12-28).
 - `main` is merged into the branch (`fcd2d74`).
 - C15b is built (`727a2d9`): the system's certificates, and a file beside them.
@@ -3157,12 +3168,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C15g is built (`efafa86`): the proxy for each connection.
 - C16a is built (`1f7cb2b`): Azure's addresses, against a made-up server.
 - C16b is built (`c440b54`): a token from a command, CD68.
-- **Next:** C15d.
+- C15d is built (`ad7acc4`): the system's certificates for all of Qube, CV94.
+- **Next:** C15e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV94, CD69, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV95, CD69, Q17. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3244,6 +3256,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C15g | Built; the check on screen is open | `efafa86` | The system's proxy, none, or another one, for each connection |
 | 2026-12-28 | C16a | Built; a check with a real resource and on screen is open | `1f7cb2b` | Azure OpenAI: the address, the header, the deployment's name |
 | 2026-12-28 | C16b | Built; a check with `gcloud` or `az`, on Windows and on screen is open | `c440b54` | A token from a command, CD68 |
+| 2026-12-28 | C15d | Built; a certificate that is installed in Windows or macOS, and the screen are open | `ad7acc4` | System certificates for all of Qube, CV94 |
 
 ---
 
