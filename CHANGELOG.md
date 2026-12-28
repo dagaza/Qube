@@ -26,6 +26,7 @@
 - **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
 
 ### Fixed
+- **First start:** Qube no longer closes at the end of the first start in a network that leaves its questions about download sizes unanswered, such as behind some company firewalls.
 - **External Server:** Ollama now works. Qube didn't name a model, so Ollama refused every message.
 - **External Server:** Your choice of **External Provider** is now used and remembered. Messages always went to LM Studio after a restart. If you use Ollama, please choose it once more.
 - **External Server:** **Stop** now ends a reply at once and keeps the text so far. It could show an error and lose the text, or go on for up to three minutes.
