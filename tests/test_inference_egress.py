@@ -179,7 +179,7 @@ def test_nobody_answers(record: Any) -> None:
         taken.bind(("127.0.0.1", 0))
         gone = InferenceConnection("gone", "Gone", "auto", f"http://127.0.0.1:{taken.getsockname()[1]}/v1")
         with pytest.raises(RequestFailed):
-            InferenceClient().get_json(gone, gone.base_url + "/models", timeouts=TIMEOUTS)
+            InferenceClient().get_json(gone, gone.base_url + "/models", timeouts=(20.0, 2.0))  # Windows takes 2 s to say so
     (line,) = record(1)
     assert (line["error_kind"], line["status"], line["response_bytes"], line["first_byte_ms"]) == ("Unreachable", None, 0, None)
 

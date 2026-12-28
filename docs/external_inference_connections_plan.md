@@ -3040,7 +3040,7 @@ Read from telemetry (§5.15), per connection, with targets:
   - **Result (2026-12-28):**
     1. Passed: 0 of 128 prompts changed; 61 connections to a stand-in for LM Studio and Ollama are byte for byte those of `main`.
     2. Passed: the whole program, offscreen, twice, with the policy in `/etc/qube` (put there by the owner) and llama-server b13368 on the test machine. The first start copied only the search models. Chats with Think off and on, memories, a research plan and report and **Test connection** worked, the user's own server and LM Studio got nothing, and the record had one line for each request that arrived, with the same sizes. The licence was signed with a key made for the test.
-    3. Open: CI reads the registry only in a PR.
+    3. Passed in CI of PR #159: on Windows, `test_a_real_registry` wrote a policy into the registry and Qube read it. Not `HKEY_LOCAL_MACHINE`, which needs an administrator.
     4. Passed: 108 forbidden requests of 14 kinds, in 8 ways of forbidding. None arrived; each kind arrives when it is allowed.
     5. The record and the report are clean, also with a token from a command and a server that repeats it in its errors. `qube.log` holds no key or token of a model server and nothing new from chats, but older lines did (CV107). Fixed in `main` since, and merged into this branch.
     6. Open, as above.
@@ -3492,10 +3492,10 @@ Stop, report, and wait for the owner when any of these happens:
 - C22c is built (`3ce30857`): the policy decides which addresses may be used.
 - C23a is built (`9d87f51f`): with a policy that asks for it, each request to a server has a line in a file.
 - C23b is built (`ed113b38`): the guide for administrators and the help page for users.
-- The Phase 3 gate (§7.8) is passed but for the registry, which needs a PR. What waits for other people's computers stays open.
+- The Phase 3 gate (§7.8) is passed, the registry in CI of PR #159. What waits for other people's computers stays open.
 - C21e is built (`4901d9cf`): a policy can say that the model thinks.
 - Found on the way and fixed in `main`, which is merged in: text from chats in the logs (CV107, PRs #156 and #158), and a crash at the end of a first start on a silent network (CV109, PR #157).
-- **Next:** the PR for Phase 3, when the owner asks for it; then the owner's checks on screen.
+- **Next:** the owner merges PR #159 (Phase 3), then checks the screens of Phases 1 to 3.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3605,6 +3605,7 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Gate | Phase 3's closing check | — | Passed but for the registry (needs a PR) and the log's older lines (CV107) |
 | 2026-12-28 | C21e | Built | `4901d9cf` | The policy says that the model thinks (CV108, CD81) |
 | 2026-12-28 | Fixes in `main` | Merged by the owner, then merged into Phase 3 | #156, #157, #158 | Logs without text from chats (CV107); the crash at a first start (CV109) |
+| 2026-12-28 | PR | Phase 3's PR opened | #159 | CI: the real registry passed; `test_nobody_answers` gave Windows too little time to refuse a connection (2 s), and now waits as the others do |
 
 ---
 
