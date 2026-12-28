@@ -4,6 +4,7 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt
 
 from core import policy
+from core.policy import restrictions
 from core.policy.sources import NOT_ADMINS, VARIABLE
 from ui.components.instructions_editor import NoticeLabel
 from ui.views.settings.settings_theme import resolve_settings_theme, style_bootstrap_warning_label
@@ -27,11 +28,11 @@ def policy_text(state: policy.State) -> str:
     text = f"{who} has set up parts of Qube on this computer. You can use them, but not change them."
     if not state.policy.trusted:
         text += f" They come from the file that {VARIABLE} names, for trying them out."
-    return text
+    return "\n".join([text, *(f"•  {line}" for line in restrictions.described())])
 
 
 def policy_notice(host, *, is_dark: bool) -> NoticeLabel | None:
-    """The policy is read once, when Qube starts, so its text never changes."""
+    """The policy is read once, when Qube starts. Only a licence can change what counts of it: ``sync_policy_notice``."""
     state = policy.state()
     text = policy_text(state)
     if not text:
@@ -48,3 +49,9 @@ def policy_notice(host, *, is_dark: bool) -> NoticeLabel | None:
     else:
         label.setProperty("class", "SettingsHint")
     return label
+
+
+def sync_policy_notice(host) -> None:
+    label = getattr(host, "policy_notice_label", None)
+    if label is not None:
+        label.setText(policy_text(policy.state()))

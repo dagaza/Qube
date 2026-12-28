@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+from collections.abc import Iterable
 
 from PyQt6.QtCore import Qt, QTimer, QSize, pyqtSignal
 from PyQt6.QtGui import QMouseEvent, QPixmap, QShowEvent
@@ -65,6 +66,7 @@ from core.bootstrap_selection import (
     save_bootstrap_selection,
 )
 from core.inference.connections import ConnectionStore
+from core.policy import restrictions
 from workers.bootstrap_metadata_worker import BootstrapMetadataWorker
 from workers.model_download_worker import SAFETY_BUFFER_BYTES
 from ui.app_icon import apply_window_branding, finalize_window_branding
@@ -80,6 +82,15 @@ from ui.splash_widget import resolve_splash_logo_path
 _SHOW_BOOTSTRAP_SIZE_CHIPS = False
 _MEMORY_BLOCK_CHIP_LABEL = "Not enough RAM"
 _LONGEST_LABEL = 36  # of a server, on a button
+
+
+def _useful(models: Iterable[BootstrapModelId]) -> list[BootstrapModelId]:
+    """Without the chat models, where the organisation allows only servers (C22b)."""
+    return [mid for mid in models if mid not in MAIN_LLM_GROUP or restrictions.engine() != "external"]
+
+
+def _defaults(*, advanced: bool) -> set[BootstrapModelId]:
+    return set(_useful(default_selection(advanced=advanced)))
 
 
 def _use_text(label: str) -> str:
@@ -367,7 +378,8 @@ class BootstrapConsentPanel(QWidget):
         own_server_bar.setObjectName("BootstrapBulkBar")
         own_server_layout = QHBoxLayout(own_server_bar)
         own_server_layout.setContentsMargins(10, 7, 10, 7)
-        self._given = policy.default()  # the organisation's server is the suggested choice then (CD73)
+        self._only = restrictions.engine()  # what the organisation allows
+        self._given = policy.default() if self._only != "internal" else None  # the organisation's server is the suggested choice then (CD73)
         own_server_caption = QLabel(f"{policy.organisation(first=True)} has set up a server for your chats." if self._given
                                     else "Do your models run on LM Studio, Ollama or a company server?")
         own_server_caption.setTextFormat(Qt.TextFormat.PlainText)
@@ -380,11 +392,15 @@ class BootstrapConsentPanel(QWidget):
         own_server_layout.addWidget(own_server_caption, 1)
         own_server_layout.addWidget(self._own_server_btn)
         root.addWidget(own_server_bar)
+        if self._only == "internal":
+            own_server_bar.hide()
 
         self._main_llm_hint = QLabel(MAIN_LLM_CONSENT_HINT)
         self._main_llm_hint.setWordWrap(True)
         self._main_llm_hint.setObjectName("BootstrapMainLlmHint")
         root.addWidget(self._main_llm_hint)
+        if self._only == "external":
+            self._main_llm_hint.hide()
 
         self._legend = QLabel()
         self._legend.setWordWrap(True)
@@ -589,10 +605,10 @@ class BootstrapConsentPanel(QWidget):
         return format_bootstrap_size_tag_tooltip(entry)
 
     def _feasible_recommended_set(self) -> set[BootstrapModelId]:
-        return feasible_recommended_selection(
+        return set(_useful(feasible_recommended_selection(
             self._assessment,
             locked_ids=locked_recommended_ids(),
-        )
+        )))
 
     def _feasible_recommended_state(self) -> dict[BootstrapModelId, bool]:
         feasible = self._feasible_recommended_set()
@@ -602,7 +618,7 @@ class BootstrapConsentPanel(QWidget):
         """Apply the feasible recommended preset (recommended view only)."""
         feasible = self._feasible_recommended_set()
         self._selection_state = {mid: mid in feasible for mid in BootstrapModelId}
-        skipped = default_selection(advanced=False) - feasible
+        skipped = _defaults(advanced=False) - feasible
         self._rebuild_model_list(persist_first=False)
         self._scroll_to_model_list_top()
         if expand_details_if_skipped and skipped:
@@ -610,7 +626,7 @@ class BootstrapConsentPanel(QWidget):
         self._refresh_list_section_layout()
 
     def _advanced_preset_set(self) -> set[BootstrapModelId]:
-        return normalize_selection(default_selection(advanced=True))
+        return normalize_selection(_defaults(advanced=True))
 
     def _apply_advanced_preset(self) -> None:
         """Reset advanced view to spec defaults (core on, optionals off)."""
@@ -795,7 +811,7 @@ class BootstrapConsentPanel(QWidget):
 
     @staticmethod
     def _default_state(*, advanced: bool) -> dict[BootstrapModelId, bool]:
-        selected = default_selection(advanced=advanced)
+        selected = _defaults(advanced=advanced)
         return {mid: mid in selected for mid in BootstrapModelId}
 
     def _apply_styles(self) -> None:
@@ -856,7 +872,7 @@ class BootstrapConsentPanel(QWidget):
         return "Highlighted rows show trade-offs when changing core models."
 
     def _visible_model_ids(self) -> tuple[BootstrapModelId, ...]:
-        return consent_model_order(advanced=self._advanced)
+        return tuple(_useful(consent_model_order(advanced=self._advanced)))
 
     def _is_locked_in_view(self, model_id: BootstrapModelId) -> bool:
         spec = BOOTSTRAP_MODELS[model_id]
@@ -921,7 +937,7 @@ class BootstrapConsentPanel(QWidget):
             if widget is not None:
                 widget.deleteLater()
 
-        order = consent_model_order(advanced=self._advanced)
+        order = self._visible_model_ids()
         for model_id in order:
             spec = BOOTSTRAP_MODELS[model_id]
             locked = spec.locked_in_recommended and not self._advanced
@@ -1034,7 +1050,7 @@ class BootstrapConsentPanel(QWidget):
         self._rebuild_model_list()
         self._scroll_to_model_list_top()
         if not self._advanced:
-            skipped = default_selection(advanced=False) - self._feasible_recommended_set()
+            skipped = _defaults(advanced=False) - self._feasible_recommended_set()
             if skipped:
                 self._details_panel.set_collapsed(False)
         self._refresh_list_section_layout()
@@ -1325,7 +1341,7 @@ class BootstrapConsentPanel(QWidget):
         self._advanced = False
         feasible = self._feasible_recommended_set()
         self._selection_state = {mid: mid in feasible for mid in BootstrapModelId}
-        skipped = default_selection(advanced=False) - feasible
+        skipped = _defaults(advanced=False) - feasible
         self._sync_mode_ui()
         if skipped:
             self._details_panel.set_collapsed(False)

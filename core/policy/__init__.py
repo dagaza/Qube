@@ -89,6 +89,10 @@ def log_state() -> None:
         logger.warning("[Policy] the one from the %s isn't used: %s", sources.CHANNELS.get(now.channel, now.channel), "; ".join(now.problems))
     else:
         logger.info("[Policy] from the %s, with %d connections", sources.CHANNELS[now.channel], len(now.policy.connections))
+    from core.policy import restrictions  # it needs the licence, and so more of Qube than ``state``
+
+    if restrictions.lacks_license():
+        logger.warning("[Policy] its restrictions need a Team license, so they aren't enforced")
     if now.ignored:
         logger.warning("[Policy] keys that this version doesn't know: %s", ", ".join(now.ignored))
 
@@ -125,4 +129,20 @@ def _verdict(path: str) -> tuple[list[str], bool]:
     if checked.problems:
         return [f"Qube can't use this policy. Problems: {len(checked.problems)}", *(f"- {p}" for p in checked.problems), *lines], False
     names = [managed.connection.id.partition(":")[2] for managed in checked.policy.connections]
-    return ["Qube can use this policy.", f"Connections: {', '.join(names) or 'none'}", *lines], True
+    return ["Qube can use this policy.", f"Connections: {', '.join(names) or 'none'}", *_about_its_license(checked.policy), *lines], True
+
+
+def _about_its_license(found: Policy) -> list[str]:
+    """Whether the licence counts, and whether the restrictions do: an error there shows only after the roll-out."""
+    from core.licensing.store import check_serial
+    from core.policy.restrictions import covered
+
+    document, problem = check_serial(found.license) if found.license else (None, "")
+    lines = []
+    if document:
+        lines.append(f"License: {document.tier.value.title()}, {f'valid until {document.expires.date().isoformat()}' if document.expires else 'without an end'}")
+    elif problem:
+        lines.append(f"License: it doesn't count. {problem}")
+    if not covered(found, document):
+        lines.append("Restrictions: they need a Qube Team license, which this policy doesn't bring. They count only for users who have one.")
+    return lines

@@ -122,15 +122,20 @@ def _validate_active_document(raw_document: dict[str, Any]) -> LicenseDocument:
 def _organisations_license() -> tuple[LicenseDocument | None, str]:
     """The license that an organisation's policy brings, or why the one it brings doesn't count (external inference plan, C22a;
     CD77). It is checked as an imported one is, and never written to this device."""
-    from core.licensing.serial_key import decode_license_serial
-
     now = policy.current()
     if not now.license:
         return None, ""
     if not now.trusted:
         return None, "Only a policy that an administrator has set up can bring one"
+    return check_serial(now.license)
+
+
+def check_serial(serial: str) -> tuple[LicenseDocument | None, str]:
+    """The license in a serial key, or why it doesn't count. Nothing is saved."""
+    from core.licensing.serial_key import decode_license_serial
+
     try:
-        return _validate_active_document(decode_license_serial(now.license)), ""
+        return _validate_active_document(decode_license_serial(serial)), ""
     except (LicenseError, PackSignatureError, ValueError, TypeError) as exc:
         return None, str(exc)
 

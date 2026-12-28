@@ -47,6 +47,7 @@ from core.inference.connections import (
 from core.inference.locality import check_url, host_of
 from core.inference.network import NO_PROXY, checked_address
 from core.inference.report import connection_report
+from core.policy import restrictions
 from core.platform.frameless_window import apply_frameless_dialog_chrome, configure_frameless_dialog_host
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
@@ -70,6 +71,7 @@ from ui.views.settings.widgets import SETTINGS_SELECTOR_LABELS_PROP, fit_setting
 logger = logging.getLogger("Qube.UI.Connections")
 
 INTRO_TEXT = "Connect Qube to a server that runs models: on this computer, on your network or on the internet."
+NO_OWN_TEXT = "{who} has switched off connections of your own. Those that you had stay saved, and can be used again when that ends."
 BUILTIN_TEXT = "{label} comes with Qube, so only its model can be changed, in Settings. You can test the connection here."
 MANAGED_TEXT = "{who} set up this connection. {rest}"
 MANAGED_REST = {  # by whether the key and the model are the user's to choose
@@ -201,7 +203,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         root.setSpacing(12)
         outer.addWidget(self._container)
         self._title = QLabel("CONNECTIONS")
-        self._intro = QLabel(INTRO_TEXT)
+        self._own_allowed = restrictions.own_connections()
+        self._intro = QLabel(INTRO_TEXT if self._own_allowed else NO_OWN_TEXT.format(who=policy.organisation(first=True)))
+        self._intro.setTextFormat(Qt.TextFormat.PlainText)
         self._intro.setWordWrap(True)
         root.addWidget(self._title)
         root.addWidget(self._intro)
@@ -557,7 +561,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
-        self.new_btn.setEnabled(not self._busy)
+        self.new_btn.setEnabled(not self._busy and self._own_allowed)
         self.delete_btn.setEnabled(not self._busy and not builtin and not managed and self._shown_id is not None)
         self.save_btn.setEnabled(changed and not self._busy)
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))

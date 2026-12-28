@@ -74,6 +74,7 @@ from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, WHEN
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
+from core.policy import restrictions
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
 from core.skills import activate_skills, build_skill_context, left_out_notice
@@ -7222,7 +7223,7 @@ class LLMWorker(QThread):
         logger.info("[LLM] External requests go to %s (%s)", self.connection.label, self.connection.server_type)  # no address in a log
         chosen = get_inference_active_connection_id()
         if chosen and chosen != self.connection.id:
-            logger.warning("[LLM] The chosen connection can't be used: it was deleted, or its address isn't valid")
+            logger.warning("[LLM] The chosen connection can't be used: it was deleted, its address isn't valid, or the organisation doesn't allow it")
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))
@@ -7491,6 +7492,7 @@ class LLMWorker(QThread):
         """Switch between external OpenAI-compatible server and in-process llama.cpp."""
         m = "internal" if str(mode).lower().strip() == "internal" else "external"
         persist_engine_mode(m)
+        m = restrictions.engine_for(m)  # an organisation can allow only one
         if m == "external" and self.engine_mode != "external":
             ConnectionStore().choose_if_none()
             self.reload_connection()

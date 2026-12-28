@@ -24,7 +24,7 @@ from core.inference.locality import Locality, host_of, known
 from core.inference.network import NO_PROXY
 from core.inference.refusals import FIELDS
 from core.inference.thinking import STAYS, SWITCHES, thinks_by_itself
-from core.policy import sources
+from core.policy import restrictions, sources
 
 _ERRORS = 10
 _LONGEST_NAME = 120
@@ -60,6 +60,8 @@ def _policy() -> Iterator[str]:
     if now.channel:
         said = "; ".join(now.problems[:_ERRORS])
         yield f"Policy: from the {sources.CHANNELS.get(now.channel, 'computer')}, {f'not used. {said}' if said else 'used'}"
+    if restrictions.wanted():
+        yield f"Restrictions of the policy: {'not enforced without a Team license' if restrictions.lacks_license() else 'enforced'}"
     if now.ignored:
         yield f"Keys of the policy that this version doesn't know: {', '.join(now.ignored[:_ERRORS])}"
 

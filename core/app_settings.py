@@ -1177,13 +1177,20 @@ def set_profile_verbosity(verbosity: str | None) -> None:
 
 
 def get_engine_mode() -> str:
-    """external = OpenAI-compatible localhost server; internal = llama-cpp-python in-process."""
+    """external = OpenAI-compatible server; internal = llama-cpp-python in-process. An organisation can allow only one of them."""
+    from core.policy import restrictions
+
     v = _store().get(KEY_ENGINE_MODE, DEFAULT_ENGINE_MODE)
     s = str(v).lower().strip()
-    return s if s in ("external", "internal") else DEFAULT_ENGINE_MODE
+    return restrictions.engine_for(s if s in ("external", "internal") else DEFAULT_ENGINE_MODE)
 
 
 def set_engine_mode(mode: str) -> None:
+    """Keep the user's choice. While the organisation allows only one engine there is none, and an earlier one stays."""
+    from core.policy import restrictions
+
+    if restrictions.engine():
+        return
     m = str(mode).lower().strip()
     if m not in ("external", "internal"):
         m = DEFAULT_ENGINE_MODE
@@ -1225,13 +1232,14 @@ def ensure_engine_mode_initialized() -> str:
     policy names one. The mode is also missing after "Reset this page": that isn't a new installation (CD73)."""
     from core import policy
     from core.bootstrap_selection import is_bootstrap_completed
+    from core.policy import restrictions
 
     store = _store()
     if store.contains(KEY_ENGINE_MODE):
         return get_engine_mode()
     mode = "external" if policy.default() and not is_bootstrap_completed() else DEFAULT_ENGINE_MODE
     store.set(KEY_ENGINE_MODE, mode, force=True)
-    return mode
+    return restrictions.engine_for(mode)
 
 
 def get_internal_model_path() -> str:

@@ -70,6 +70,8 @@ class LicenseHandlersMixin:
                 widget.setEnabled(not given)  # another one wouldn't count beside the organisation's
 
     def _sync_pro_features_after_license_change(self) -> None:
+        if hasattr(self, "_sync_policy_restrictions"):
+            self._sync_policy_restrictions()
         if hasattr(self, "_sync_library_pro_features"):
             self._sync_library_pro_features()
         if hasattr(self, "_sync_share_themes_pro_features"):

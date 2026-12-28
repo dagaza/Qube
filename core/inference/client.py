@@ -26,6 +26,7 @@ from core.inference.refusals import adapt, lesson
 from core.inference.sse import Usage, usage_of
 from core.inference.stream_reader import Pause, StreamReader
 from core.inference.transport import Transport, keeps_open
+from core.policy import restrictions
 
 logger = logging.getLogger("Qube.LLM")
 
@@ -211,6 +212,9 @@ class InferenceClient:
 
 
 def _refuse(connection: InferenceConnection, url: str) -> None:
+    not_allowed = restrictions.why_not(own=connection.own)
+    if not_allowed:
+        raise RequestFailed(Failure("NotAllowed", f"Nothing was sent to {connection.label}. {not_allowed}"))
     problem = check_url(url)
     if problem and problem.refused:
         raise RequestFailed(from_problem(problem, connection), again=problem.kind == "not_found")

@@ -24,6 +24,7 @@ from core.inference import secrets
 from core.inference.locality import NOT_AN_ADDRESS, host_of, says_this_computer
 from core.inference.network import checked_choice
 from core.network import is_port_open
+from core.policy import restrictions
 
 LMSTUDIO_ID = "builtin:lmstudio"
 OLLAMA_ID = "builtin:ollama"
@@ -86,6 +87,11 @@ class InferenceConnection:
     def managed(self) -> bool:
         """An organisation has set it up: the user can't change it."""
         return self.id.startswith(policy.MANAGED)
+
+    @property
+    def own(self) -> bool:
+        """The user has added it. Neither LM Studio nor Ollama, which come with Qube, nor an organisation's."""
+        return _is_own(self.id)
 
     @property
     def model_given(self) -> bool:
@@ -240,6 +246,10 @@ def checked_field(name: str, value: Any) -> Any:
     return value or FIELD_DEFAULTS[name]
 
 
+def _is_own(connection_id: str) -> bool:
+    return not connection_id.startswith((_BUILTIN, policy.MANAGED))
+
+
 def _read(connection_id: str, saved: Any) -> InferenceConnection | None:
     """The user's own connection, or None when it can't be used. A field that can't be read counts as not there."""
     if connection_id.startswith((_BUILTIN, policy.MANAGED)) or not isinstance(saved, dict):
@@ -263,15 +273,16 @@ class ConnectionStore:
     """The connections in the settings. It keeps no copy, so an edit of the settings file is seen at the next call."""
 
     def all(self) -> list[InferenceConnection]:
-        """The organisation's, the built-in ones, then the user's own by their labels."""
-        own = [c for i, saved in app_settings.get_inference_connections().items() if (c := _read(i, saved))]
+        """The organisation's, the built-in ones, then the user's own by their labels, if they may be used."""
+        own = [c for i in app_settings.get_inference_connections() if _is_own(i) and (c := self.find(i))]
         return [self.get(i) for i in (*(m.connection.id for m in policy.current().connections), *BUILTINS)] + sorted(own, key=lambda c: (c.label.lower(), c.id))
 
     def find(self, connection_id: str) -> InferenceConnection | None:
+        """None as well for one of the user's own that the organisation doesn't allow. It stays in the settings (C22b)."""
         given = policy.managed(connection_id)
         fixed = given.connection if given else BUILTINS.get(connection_id)
         if fixed is None:
-            return _read(connection_id, app_settings.get_inference_connections().get(connection_id))
+            return _read(connection_id, app_settings.get_inference_connections().get(connection_id)) if restrictions.own_connections() else None
         model = _entry(connection_id).get("model")
         return replace(fixed, model=model.strip()) if isinstance(model, str) and not fixed.model else fixed
 
@@ -280,9 +291,11 @@ class ConnectionStore:
         return self.find(connection_id) or self.find(LMSTUDIO_ID)
 
     def active(self) -> InferenceConnection:
-        """The one in use. Without a saved choice it is ``fallback``; the same when the organisation took back the chosen one."""
+        """The one in use. Without a saved choice it is ``fallback``; the same when the organisation took back the chosen one, or
+        doesn't allow it."""
         chosen = app_settings.get_inference_active_connection_id()
-        return self.find(chosen) or (self.get(chosen) if chosen and not chosen.startswith(policy.MANAGED) else self.fallback())
+        lost = chosen and not chosen.startswith(policy.MANAGED) and restrictions.own_connections()  # its address isn't valid, for example
+        return self.find(chosen) or (self.get(chosen) if lost else self.fallback())
 
     def fallback(self) -> InferenceConnection:
         """For whoever chose no server: the organisation's (CD73), else LM Studio's, where requests always went (CD36). It isn't
@@ -307,9 +320,11 @@ class ConnectionStore:
     def add(self, base_url: str, **values: Any) -> InferenceConnection:
         """Save a connection of the user's own. ``values`` are fields of ``InferenceConnection``.
 
-        Raises ``AddressRefused``. Whether an ``http://`` address may be used (``locality.check_url``) is not asked here,
-        as that can take seconds: the client asks before it sends anything.
+        Raises ``AddressRefused``, also when the organisation allows none. Whether an ``http://`` address may be used
+        (``locality.check_url``) is not asked here, as that can take seconds: the client asks before it sends anything.
         """
+        if not restrictions.own_connections():
+            raise AddressRefused(f"{policy.organisation(first=True)} has switched off connections of your own.")
         return self._save(str(uuid.uuid4()), {}, {"base_url": base_url or "", **values})
 
     def update(self, connection_id: str, **values: Any) -> InferenceConnection:

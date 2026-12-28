@@ -1,6 +1,7 @@
 """The license that an organisation's policy brings (external inference plan, C22a; CD77). A key made for these tests."""
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from typing import Any
@@ -10,7 +11,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QWidget
 
-from core import capabilities
+from core import capabilities, policy
 from core.capabilities import EditionTier, has_feature, invalidate_capabilities_cache
 from core.licensing import store
 from core.licensing.license_schema import LICENSE_SCHEMA_VERSION, license_signing_payload
@@ -140,3 +141,37 @@ def test_the_page(_qube_app: Any, issue: Any, monkeypatch: pytest.MonkeyPatch, d
     finally:
         page.deleteLater()
         host.deleteLater()
+
+
+# ---------------------------------------------------------------- before the roll-out: Qube --check-policy
+
+
+NEEDS_ONE = "Restrictions: they need a Qube Team license, which this policy doesn't bring. They count only for users who have one."
+END = NOW + timedelta(days=400)
+
+
+@pytest.mark.parametrize(("values", "restricts", "lines"), [
+    (None, False, []),
+    (None, True, [NEEDS_ONE]),
+    ({"expires": END.isoformat()}, True, [f"License: Team, valid until {END.date().isoformat()}"]),
+    ({}, True, ["License: Team, without an end"]),
+    ({"tier": "pro"}, True, ["License: Pro, without an end", NEEDS_ONE]),
+    ({"tier": "pro"}, False, ["License: Pro, without an end"]),
+    ({"tier": "pro", "entitlements": ["team.policy"]}, True, None),
+    ({"expires": (NOW - timedelta(days=1)).isoformat()}, True, ["License: it doesn't count. ", NEEDS_ONE]),
+])
+def test_the_check_of_a_file_says_whether_its_license_counts(
+    issue: Any, monkeypatch: pytest.MonkeyPatch, tmp_path: Any, values: Any, restricts: bool, lines: Any,
+) -> None:
+    content: dict[str, Any] = {"schema": "qube.policy/1", "inference": {"engine": "internal"} if restricts else {}}
+    if values is not None:
+        content["license"] = encode_license_serial(issue(**values))
+    (tmp_path / "policy.json").write_text(json.dumps(content), encoding="utf-8")
+    assert policy.check_file(["Qube", policy.CHECK_FLAG, str(tmp_path / "policy.json"), str(tmp_path / "result.txt")]) == 0
+    said = (tmp_path / "result.txt").read_text(encoding="utf-8").splitlines()
+    assert said[:2] == ["Qube can use this policy.", "Connections: none"]
+    if lines is None:  # a capability that the license adds is enough as well
+        assert NEEDS_ONE not in said
+        return
+    assert len(said[2:]) == len(lines) and all(got.startswith(line) for got, line in zip(said[2:], lines, strict=True))
+    assert content.get("license", "QUBE1") not in "\n".join(said) and not store.license_cache_path().exists()

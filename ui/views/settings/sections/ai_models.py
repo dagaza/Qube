@@ -90,7 +90,7 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     section_layout.setContentsMargins(15, 0, 15, 10)
     section_layout.setSpacing(15)
 
-    notice = policy_notice(host, is_dark=is_dark)
+    notice = host.policy_notice_label = policy_notice(host, is_dark=is_dark)
     if notice:
         section_layout.addWidget(notice)
 
@@ -105,10 +105,6 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     for btn in (host.engine_selector, host.provider_selector):
         btn.setMenu(QMenu(btn))
 
-    host.engine_selector.setToolTip(
-        "Internal runs downloaded .gguf models on this device. "
-        "External sends your messages to a server that runs models, such as LM Studio or Ollama."
-    )
     host.provider_selector.setToolTip(
         "The server that answers. Choose “Manage connections…” to add your own."
     )
