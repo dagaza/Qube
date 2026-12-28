@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from core import app_settings
+from core.inference.connection_check import run_connection_test
 from core.inference.connections import LMSTUDIO_ID, ConnectionStore
 from core.settings_store import get_settings_store
 from tests.external_engine_bench import ExternalBench
@@ -146,6 +147,102 @@ def test_the_internal_engine_asks_its_own_model(bench, monkeypatch) -> None:
     app_settings.set_engine_mode("external")
     bench.view.refresh_think_toggle()
     assert shown(bench)
+
+
+# ---------------------------------------------------------------- without a chosen model (C17d, CV98)
+
+
+def loads(bench, *models: str) -> None:
+    """What LM Studio says that it has loaded."""
+    bench.server.pages["/api/v0/models"] = {"data": [{"id": m, "type": "llm", "state": "loaded", "loaded_context_length": 8192} for m in models]}
+
+
+@pytest.fixture
+def unchosen(bench):
+    """A connection that leaves the model to its server, which has "m" loaded."""
+    loads(bench, "m")
+    bench.worker.set_active_connection(ConnectionStore().add(bench.server.base_url, label="Its own", server_type="lmstudio").id)
+    bench.view.refresh_think_toggle()
+    return bench
+
+
+def restart(bench) -> None:
+    """As much of a new start as the button knows of."""
+    bench.worker._server_model = bench.worker._server_window = None
+    bench.worker.reload_connection()
+    bench.view.refresh_think_toggle()
+
+
+def test_the_button_is_there_after_a_restart(unchosen) -> None:
+    learn(unchosen, thinks="marked")
+    assert not shown(unchosen), "nobody has asked yet what is loaded"
+    unchosen.ask()
+    restart(unchosen)
+    before = len(unchosen.server.requests) + len(unchosen.server.page_requests)
+    unchosen.view.refresh_think_toggle()
+    assert shown(unchosen) and len(unchosen.server.requests) + len(unchosen.server.page_requests) == before
+    assert unchosen.worker._external_model_name() == "", "for anything but the button it isn't known"
+
+
+def test_the_button_is_there_after_a_test(unchosen) -> None:
+    unchosen.server.reply = stream(reasoning("Hm."), text("Fine."), finish())
+    run_connection_test(unchosen.worker.connection).keep(ConnectionStore())
+    unchosen.view.refresh_think_toggle()
+    assert shown(unchosen) and unchosen.worker.connection.model == "" and "model" not in app_settings.get_inference_connections()[unchosen.worker.connection.id]
+
+
+def test_the_next_reply_corrects_it(unchosen) -> None:
+    learn(unchosen, thinks="marked")
+    unchosen.ask()
+    restart(unchosen)
+    loads(unchosen, "other")
+    unchosen.ask()
+    unchosen.view.refresh_think_toggle()
+    assert not shown(unchosen)
+    restart(unchosen)
+    assert not shown(unchosen)
+    loads(unchosen)  # it says nothing: the last name stays
+    unchosen.ask()
+    assert ConnectionStore().loaded_model(unchosen.worker.connection) == "other"
+
+
+def test_a_model_chosen_since_goes_first(unchosen, main_window) -> None:
+    learn(unchosen, thinks="marked")
+    unchosen.ask()
+    ConnectionStore().set_model(unchosen.worker.connection.id, "chosen")
+    main_window.on_external_model_changed()
+    assert not shown(unchosen), "nothing is known about this one"
+
+
+def test_only_for_a_connection_without_a_chosen_model(bench) -> None:
+    store, own = ConnectionStore(), bench.worker.connection
+    store.learn_loaded(own, "other")
+    assert store.loaded_model(own) == "", "the user chose one"
+    store.set_model(own.id, "")
+    store.learn(own, "m", thinks="marked")
+    store.learn_loaded(own, "")
+    assert store.loaded_model(own) == ""
+    store.learn_loaded(own, "m")
+    assert store.loaded_model(own) == "m" and store.capabilities(own, "m") == {"thinks": "marked"}, "beside what is known"
+    store.update(own.id, base_url="http://127.0.0.1:9/v1")
+    store.learn_loaded(own, "m")
+    assert store.loaded_model(own) == "", "another server"
+
+
+@pytest.mark.parametrize("saved", [None, "m", {"loaded_model": 7}, {"loaded_model": None}])
+def test_a_settings_file_that_was_edited_by_hand(bench, saved) -> None:
+    own = bench.worker.connection
+    app_settings.set_inference_connections({own.id: {"base_url": own.base_url, "learned": saved}})
+    assert ConnectionStore().loaded_model(own) == ""
+    ConnectionStore().learn_loaded(own, "m")
+    assert ConnectionStore().loaded_model(own) == "m"
+
+
+def test_a_name_that_is_a_file_s_path(bench) -> None:
+    bench.server.pages["/v1/models"] = {"data": [{"id": "/srv/someone/m.gguf", "owned_by": "llamacpp", "meta": {"n_ctx": 8192}}]}
+    bench.worker.set_active_connection(ConnectionStore().add(bench.server.base_url, server_type="llamacpp").id)
+    bench.ask()
+    assert ConnectionStore().loaded_model(bench.worker.connection) == "m.gguf", "without what could name a user (CV66)"
 
 
 def test_drawing_the_button_asks_no_server(bench) -> None:

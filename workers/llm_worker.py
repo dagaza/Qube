@@ -907,7 +907,8 @@ class LLMWorker(QThread):
         asked, and Qube doesn't know that it always does. Asks no server (C17b, C17c)."""
         if not self._uses_external_http():
             return False
-        connection, model = self.connection, self._external_model_name()
+        connection = self.connection
+        model = self._external_model_name() or ConnectionStore().loaded_model(connection)  # before the first turn since the start
         facts = ConnectionStore().capabilities(connection, model)
         if facts.get("thinks_when_asked"):
             return True
@@ -1484,6 +1485,7 @@ class LLMWorker(QThread):
                 self.connection = now
             server.connection = connection = now
         server.model = (connection, loaded.model)
+        ConnectionStore().learn_loaded(connection, model_name(loaded.model))
         server.window = (connection, window) if window else None
         if self.connection == connection:  # for the Settings page, which shows the server chosen now
             self._server_model, self._server_window = server.model, server.window

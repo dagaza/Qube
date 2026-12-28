@@ -355,6 +355,24 @@ class ConnectionStore:
                 models = {**_models(entry), model: after}
                 self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "models": models})
 
+    def loaded_model(self, connection: InferenceConnection) -> str:
+        """The model that the server had loaded when a turn or a test last asked, or nothing. It can have another one now,
+        so this is only for what may be wrong until the next reply (C17d)."""
+        entry = app_settings.get_inference_connections().get(connection.id)
+        learned = entry.get("learned") if isinstance(entry, dict) else None
+        found = learned.get("loaded_model") if isinstance(learned, dict) else None
+        return found if isinstance(found, str) else ""
+
+    def learn_loaded(self, connection: InferenceConnection, model: str) -> None:
+        """Keep the loaded model's name for a connection that chooses none."""
+        with _writing:
+            now = self.find(connection.id)
+            if not model or now is None or now.model or now.base_url != connection.base_url or self.loaded_model(now) == model:
+                return
+            entry = app_settings.get_inference_connections().get(connection.id)
+            learned = entry.get("learned") if isinstance(entry, dict) else None
+            self._change(connection.id, "learned", {**(learned if isinstance(learned, dict) else {}), "loaded_model": model})
+
     # ------------------------------------------------
 
     def typed(self, connection: InferenceConnection) -> InferenceConnection:

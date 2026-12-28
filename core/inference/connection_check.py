@@ -78,6 +78,8 @@ class ConnectionCheck:
             store.learn_type(now, self.connection.server_type)
         if self.connection.model and not now.model:
             store.set_model(now.id, self.connection.model)
+        elif not self.connection.model:
+            store.learn_loaded(now, self.model)
         if "reply" in self.steps and self.steps["reply"].state in ("ok", "note"):
             store.learn(now, self.model, **{"refused": None, "no_system": None, "thinks_when_asked": None, **self.facts})
 
