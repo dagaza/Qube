@@ -69,14 +69,15 @@ DIAGNOSTIC_LOGS: tuple[DiagnosticLogSpec, ...] = (
         id="llm_debug",
         title="LLM debug log",
         description=(
-            "Native LLM introspection: reconstructed prompts, completion output traces, "
-            "discourse events, and optional token/causality JSON."
+            "For finding out why a reply went wrong. It holds your questions and the replies in full, "
+            "and with the Internal Engine whole prompts, with your instructions, memories and passages "
+            "from your documents."
         ),
         path_fn=default_llm_debug_log_path,
         category="audit",
         note=(
-            "This toggle controls file recording only. Heavy native introspection may "
-            "still run when QUBE_LLM_DEBUG is enabled at launch."
+            "Off until you switch file recording on. Clear the log when you are done, and "
+            "read it before you share it."
         ),
         supports_recording_toggle=True,
         recording_toggle_label="Record LLM debug output to this log",

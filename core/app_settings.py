@@ -371,8 +371,8 @@ def set_app_log_file_enabled(enabled: bool) -> None:
 
 
 def get_llm_debug_log_file_enabled() -> bool:
-    """When True, LLM introspection is written to ~/.qube/logs/llm_debug.log."""
-    return bool(_store().get(KEY_LLM_DEBUG_LOG_FILE_ENABLED, True))
+    """When True, LLM introspection is written to ~/.qube/logs/llm_debug.log: whole prompts and replies, so only if the user wants it."""
+    return bool(_store().get(KEY_LLM_DEBUG_LOG_FILE_ENABLED, False))
 
 
 def set_llm_debug_log_file_enabled(enabled: bool) -> None:

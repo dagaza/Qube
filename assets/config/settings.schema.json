@@ -287,8 +287,8 @@
   },
   "qube.diagnostics.llm_debug_log_file_enabled": {
     "type": "boolean",
-    "default": true,
-    "description": "When true, write LLM introspection output to ~/.qube/logs/llm_debug.log."
+    "default": false,
+    "description": "When true, write whole prompts and replies, and events around them, to ~/.qube/logs/llm_debug.log."
   },
   "qube.diagnostics.web_search_audit_log_enabled": {
     "type": "boolean",

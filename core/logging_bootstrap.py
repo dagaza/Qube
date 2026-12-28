@@ -47,7 +47,7 @@ _APP_LOG_INIT = False
 
 def init_llm_debug_logging() -> None:
     """
-    Route Qube.NativeLLM.Debug to ~/.qube/logs/llm_debug.log (rotating) and keep the terminal clean.
+    Route Qube.NativeLLM.Debug to ~/.qube/logs/llm_debug.log (rotating), if the user wants that file, and keep the terminal clean.
 
     Safe to call multiple times (no duplicate file handlers). Call after logging.basicConfig
     if the root logger is already configured.
@@ -56,7 +56,8 @@ def init_llm_debug_logging() -> None:
     if _LLM_DEBUG_INIT:
         return
 
-    attach_llm_debug_file_sink()
+    if effective_llm_debug_file_enabled():
+        attach_llm_debug_file_sink()
     quiet_llm_debug_logger_for_terminal()
     _LLM_DEBUG_INIT = True
 

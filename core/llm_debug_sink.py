@@ -106,3 +106,5 @@ def quiet_llm_debug_logger_for_terminal() -> None:
     lg = logging.getLogger(LLM_DEBUG_LOGGER_NAME)
     lg.setLevel(logging.INFO)
     lg.propagate = False
+    if not any(isinstance(h, logging.NullHandler) for h in lg.handlers):
+        lg.addHandler(logging.NullHandler())  # without the file, Python would print this logger's warnings
