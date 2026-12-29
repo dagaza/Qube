@@ -12,6 +12,8 @@
 
 **Voice & Audio** settings control how Qube listens, speaks, and reacts to wake phrases. Pick **Audio Input** and **Audio Output**, turn **Enable Voice Input** and **Enable TTS Voice** on or off, choose **TTS Voice**, tune speech detection, optionally enable wakeword models, and pin controls to the Conversations toolbar.
 
+**Voice is off until you switch it on.** After a first start, **Enable Voice Input** and **Enable TTS Voice** are both off, and Qube doesn't open the microphone. Qube remembers your choice for the next start.
+
 Push-to-talk in **Conversations** is separate from always-on **Enable Voice Input** (available here and in the tools panel).
 
 ## Where to find it
@@ -29,7 +31,7 @@ audio settings, microphone settings, TTS voice, wakeword, speech input, AUDIO & 
 3. **Check the level meter** — Speak while watching the small colored bar beside the microphone icon in the top bar. Use the **lightbulb hint** next to **Audio Input** to highlight it. See [Microphone level meter](#microphone-level-meter-top-bar) if one mic looks much quieter than another.
 4. **Enable spoken replies** — Turn on **Enable TTS Voice**, then pick **TTS Voice** (`Select Voice…`). Download **Download base TTS model** if Kokoro is missing.
 5. **Prepare speech recognition** — Download **Download base STT model** if Whisper Small is missing before using voice input.
-6. **Select a wakeword** — Under **Wakeword**, choose **Active Wakeword** (`Select Wakeword…`). Download **Download OpenWakeWord models** or **Download Community models** as needed; test with **Open Wakeword Test Lab**.
+6. **Select a wakeword** — Under **Wakeword**, choose **Active Wakeword** (`Select Wakeword…`). Download **Download OpenWakeWord models** or **Download Community models** as needed; test with **Open Wakeword Test Lab**, which listens while a test runs, even with **Enable Voice Input** off.
 7. **Tune capture** — Adjust **Silence Cutoff** and **VAD Threshold** under **Speech Detection**.
 8. **Pin toolbar controls** — Use **Pin Audio Controls to Toolbar** and **Pin TTS Voice selector to Toolbar** to expose devices/voice beside chat.
 

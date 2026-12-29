@@ -108,9 +108,9 @@ BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
         label="Whisper Small",
         size_bytes=500 * _MB,
         description_recommended=(
-            "Enables voice control for a hands-free experience (Highly recommended)"
+            "For dictation and hands-free voice control, which you can switch on later (Recommended)"
         ),
-        description_advanced="Enables voice control for hands-free operation.",
+        description_advanced="For dictation and hands-free voice control, which you can switch on later.",
         locked_in_recommended=False,
         default_recommended=True,
         default_advanced=False,
@@ -120,8 +120,8 @@ BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
         model_id=BootstrapModelId.KOKORO_TTS,
         label="Kokoro TTS",
         size_bytes=400 * _MB,
-        description_recommended="Enables voice output and audio accessibility (Recommended)",
-        description_advanced="Enables voice output for audio accessibility.",
+        description_recommended="For spoken replies, which you can switch on later (Recommended)",
+        description_advanced="For spoken replies, which you can switch on later.",
         locked_in_recommended=False,
         default_recommended=True,
         default_advanced=False,

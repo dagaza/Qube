@@ -17,6 +17,9 @@
 - **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default.
 
 ### Changed
+- **Voice:** Voice input and spoken replies are off after a first start, and Qube doesn't open the microphone until you use it. Switch them on in the tools panel or in **Settings → Voice & Audio**. Nothing changes for existing installations.
+- **Voice:** Qube remembers whether voice input and spoken replies are on. Before, each start switched them on again.
+- **Settings:** **Voice & Audio** is now the last page in the list, and Settings opens with **AI & Models**.
 - **External Server:** Addresses with `.` or `..` in their path are refused, because they lead elsewhere than they say.
 - **External Server:** The tools panel now shows the server's name and which of its models answers, and you can pick another one there. **Load model on startup** is only there with the Internal Engine, which it is for. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
 - **External Server:** **Think** is off until you switch it on, as with the Internal Engine. Models that used to think before every reply now answer at once. Switch **Think** on for hard questions. Your choice counts for both engines, and for Deep Research's reports.
@@ -29,6 +32,7 @@
 - **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
 
 ### Fixed
+- **Voice:** The Wakeword Test Lab works with **Enable Voice Input** off, too. It used to hear nothing.
 - **Privacy:** The application log no longer holds text from your chats, memories, voice input or searches, only how long it was. It used to contain the start of each message and whole questions, and after a failed web request the address with the question and sometimes a source's API key. Logs written before this update still contain them: use **Clear log** under **Settings → Diagnostics**. Questions you ask with **@help** are still logged.
 - **Privacy:** The **LLM debug log** is off until you switch it on under **Settings → Privacy & data**. It was on for everybody and recorded whole questions, prompts and replies on your computer. If you had never changed the switch, recording stops now. The old file stays until you choose **Clear log**.
 - **Privacy:** The **Routing debug log** is off by default, too, as the help already said. It recorded each question. If you had never changed the switch, recording stops now.

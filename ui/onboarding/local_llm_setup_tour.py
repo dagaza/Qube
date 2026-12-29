@@ -113,8 +113,8 @@ def build_local_llm_setup_tour(host) -> OnboardingTour:
             body=(
                 "Voice wake needs detection models on disk. In Settings → Voice & Audio, "
                 "use this button to download the core OpenWakeWord set (for example "
-                "alexa, hey jarvis, and hey mycroft). Run it once before relying on "
-                "hands-free wake."
+                "alexa, hey jarvis, and hey mycroft). Voice is off at first: to use a wake "
+                "word, also turn on Enable Voice Input at the top of this page."
             ),
             target_getter=lambda h: h.settings_view.wakeword_download_open_btn,
             on_enter=_open_settings_voice_wakeword,

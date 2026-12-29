@@ -35,6 +35,8 @@ from core.bootstrap_selection import (
     get_selected_model_ids,
     get_voice_input_default,
     get_voice_output_default,
+    set_voice_input_default,
+    set_voice_output_default,
     is_bootstrap_completed,
     maybe_seed_bootstrap_selection_for_existing_install,
     save_bootstrap_selection,
@@ -255,7 +257,7 @@ def test_nemotron_nano_uses_public_unsloth_gguf_repo():
     assert "BF16-GGUF" not in spec.hf_repo
 
 
-def test_save_bootstrap_selection_persists_voice_defaults(monkeypatch):
+def test_voice_is_off_after_a_first_start_and_then_as_the_user_left_it(monkeypatch):
     import tempfile
 
     from core.settings_store import SettingsStore
@@ -269,16 +271,34 @@ def test_save_bootstrap_selection_persists_voice_defaults(monkeypatch):
         )
         monkeypatch.setattr("core.bootstrap_selection.apply_bootstrap_selection", lambda _s: None)
 
-        voice_only = {BootstrapModelId.SIDECAR_QWEN17}
-        save_bootstrap_selection(voice_only)
+        def voice() -> tuple[bool, bool]:
+            return get_voice_input_default(), get_voice_output_default()
 
-        assert store.get(KEY_COMPLETED) is True
-        assert get_selected_model_ids() == voice_only
-        assert get_voice_input_default() is False
-        assert get_voice_output_default() is False
-
+        assert voice() == (False, False), "before anything was chosen"
         with_voice = default_selection(advanced=False)
+        assert {BootstrapModelId.WHISPER_SMALL, BootstrapModelId.KOKORO_TTS} <= with_voice
         save_bootstrap_selection(with_voice)
-        assert get_voice_input_default() is True
-        assert get_voice_output_default() is True
-        assert store.get(KEY_SELECTED) == _serialize_selected(with_voice)
+        assert store.get(KEY_COMPLETED) is True and store.get(KEY_SELECTED) == _serialize_selected(with_voice)
+        assert voice() == (False, False), "the models are there, but the user switches voice on"
+
+        set_voice_input_default(True)
+        assert voice() == (True, False)
+        set_voice_output_default(True)
+        set_voice_input_default(False)
+        assert voice() == (False, True)
+        set_voice_input_default(True)
+        save_bootstrap_selection({BootstrapModelId.SIDECAR_QWEN17})
+        assert voice() == (True, True), "a later choice of models changes nothing"
+
+
+def test_an_update_leaves_voice_as_it_was(monkeypatch, tmp_path):
+    """Qube stored nothing for voice that was on, and False where the voice models weren't chosen."""
+    from core.settings_store import SettingsStore
+
+    schema_path = Path(__file__).resolve().parent.parent / "assets" / "config" / "settings.schema.json"
+    for stored, on in (({}, True), ({KEY_VOICE_IN: False, KEY_VOICE_OUT: False}, False)):
+        path = tmp_path / f"{on}.json"
+        path.write_text(json.dumps({KEY_COMPLETED: True} | stored), encoding="utf-8")
+        store = SettingsStore(user_path=path, schema_path=schema_path)
+        monkeypatch.setattr("core.bootstrap_selection.get_settings_store", lambda store=store: store)
+        assert (get_voice_input_default(), get_voice_output_default()) == (on, on)

@@ -15,17 +15,16 @@ The sidebar organizes pages into five groups. Expand a group label to see its se
 
 | Group | Sections |
 |-------|----------|
-| **Voice & Input** | Voice & Audio |
 | **Intelligence** | AI & Models, Memory, Knowledge, Integrations |
 | **Interface** | General, Themes, Desktop Companion, Notifications |
 | **Support** | About, License, Contact & Feedback, Help |
 | **System** | Backup & restore, Privacy & data, Diagnostics, Advanced |
+| **Voice & Input** | Voice & Audio |
 
 ## Section index
 
 | Section | Settings id | Sidebar group |
 |---------|-------------|---------------|
-| Voice & Audio | `voice.audio` | Voice & Input |
 | AI & Models | `ai.models` | Intelligence |
 | Memory | `memory` | Intelligence |
 | Knowledge | `knowledge` | Intelligence |
@@ -42,15 +41,7 @@ The sidebar organizes pages into five groups. Expand a group label to see its se
 | Privacy & data | `privacy.data` | System |
 | Diagnostics | `diagnostics` | System |
 | Advanced | `advanced` | System |
-
-
-## Voice & Input
-
-### Voice & Audio (`voice.audio`)
-
-Open **Settings → Voice & Audio**.
-
-Also called: AUDIO & HARDWARE
+| Voice & Audio | `voice.audio` | Voice & Input |
 
 
 ## Intelligence
@@ -155,6 +146,15 @@ Also called: DIAGNOSTIC LOGS
 Open **Settings → Advanced**.
 
 Also called: JSON SETTINGS
+
+
+## Voice & Input
+
+### Voice & Audio (`voice.audio`)
+
+Open **Settings → Voice & Audio**.
+
+Also called: AUDIO & HARDWARE
 
 ## Also called
 

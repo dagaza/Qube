@@ -551,8 +551,10 @@ class SettingsView(
                 last_group = sec_def.group
             self._register_settings_section(sec_def)
 
-        self._ensure_section_built("voice.audio", is_dark=is_dark)
+        self._ensure_section_built("voice.audio", is_dark=is_dark)  # the tools panel shares its switches and fields
         self._ensure_section_data_loaded("voice.audio")
+        self._ensure_section_built(self._settings_active_section_id, is_dark=is_dark)  # the first page: the one on screen
+        self._ensure_section_data_loaded(self._settings_active_section_id)
         is_dark = coalesce_settings_is_dark(self)
         collect_theme_buttons(self)
         self._finalize_settings_layout(is_dark)
