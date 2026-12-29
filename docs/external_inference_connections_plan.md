@@ -427,6 +427,7 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD79 | *(agreed 2026-12-28)* **The egress record has one line for each try,** repeats, tests and lists of models included, and the time to the first piece instead of the first token. *Why:* CV105; it is about what left the computer |
 | CD80 | *(agreed 2026-12-28)* **The guide is public, `docs/managed-configuration.md`.** Address rules are exact: scheme, host (with `*.` in front for subdomains only), port, and the beginning of a path by whole parts. Dots in a path are refused for everybody. *Why:* provisioning is free (CD3); CV104 |
 | CD81 | *(agreed 2026-12-28)* **A policy can say that a connection's model thinks:** `"thinks": true`. Optional and free. What Qube learns itself counts more. *Why:* CV108; the administrator knows the model, and nothing is asked of the server to find out (CD60) |
+| CD82 | *(agreed 2026-12-29)* **The work stops once Phases 0 to 3 are released.** Phase 4 (C24, C25) and the experiments (C19, C20) wait. *Why:* each depends on real companies using what is there. Single sign-on is worth building only where the token command (C16) isn't enough, and a policy server needs a decision on hosting and signing first; without a customer, both would be guesses. C19 and C20 have nothing to be measured with yet (CD66). **Come back when** a company needs a sign-in that no command can do, wants to hand out policies without its own tools (Intune, Group Policy, a Mac profile), or uses a large model with a large window or long waits. A trial with one company is the best next step: it would also cover Intune, Group Policy, a managed Mac and Azure, which nobody has tried |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -2937,6 +2938,8 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 
 ### Phase 4 — Enterprise (C24–C25)
 
+**Not started, on purpose (CD82, 2026-12-29).** The reasons, and when to come back, are in §4.
+
 - **C24 — OIDC SSO** (§5.18). Build it only if the token command (C16) falls short for a customer, and only after a decision on supported identity providers and flows.
 - **C25 — Policy server** (§5.18). Needs a decision on hosting and signing first.
 
@@ -3497,13 +3500,13 @@ Stop, report, and wait for the owner when any of these happens:
 - C21e is built (`4901d9cf`): a policy can say that the model thinks.
 - Found on the way and fixed in `main`, which is merged in: text from chats in the logs (CV107, PRs #156 and #158), and a crash at the end of a first start on a silent network (CV109, PR #157).
 - Phase 3's PR #159 is merged (`29dd0023`, 2026-12-29, CI green). It isn't released yet.
-- **Next:** the owner checks the screens of Phases 1 to 3 (`../qube-scratch/inference/gate3/ONSCREEN.md`). What they find is fixed on branches of their own.
+- **Next:** the owner checks the screens of Phases 1 to 3 (`../qube-scratch/inference/gate3/ONSCREEN.md`). What they find is fixed on branches of their own. Then a release with Phases 0 to 3. After it the work stops (CD82).
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV111, CD82, Q18. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV111, CD83, Q18. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3609,7 +3612,8 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Fixes in `main` | Merged by the owner, then merged into Phase 3 | #156, #157, #158 | Logs without text from chats (CV107); the crash at a first start (CV109) |
 | 2026-12-28 | PR | Phase 3's PR opened | #159 | CI: the real registry passed; `test_nobody_answers` gave Windows too little time to refuse a connection (2 s), and now waits as the others do |
 | 2026-12-29 | Phase 3 | Merged | #159, `29dd0023` | By the owner; CI green, the real Windows registry included. The checks on screen are open |
-| 2026-12-29 | CV110 | Fixed | — | No advice to use an engine that is switched off |
+| 2026-12-29 | CV110 | Fixed, merged | #160, `82dea2b8` | No advice to use an engine that is switched off |
+| 2026-12-29 | Phase 4 | Not started | — | The owner's decision: stop after the release of Phases 0 to 3 (CD82) |
 
 ---
 
