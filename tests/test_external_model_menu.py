@@ -135,6 +135,16 @@ def test_the_heading_follows_the_server(window, asked) -> None:
         assert title.sizeHint().width() <= panel.width() and panel.minimumSizeHint().width() <= panel.width()
 
 
+@pytest.mark.parametrize("loading", [False, True])
+def test_the_heading_is_close_to_its_field(window, asked, loading) -> None:
+    """The bar that shows a model loading takes no room of its own."""
+    window._set_native_model_progress_loading(loading)
+    window.tools_content.layout().activate()
+    title, bar, button = (w.geometry() for w in (window._tools_llm_title, window.toolbar_native_model_progress, window.toolbar_native_model_selector))
+    window._set_native_model_progress_loading(False)
+    assert button.top() - title.bottom() - 1 == 8 and title.bottom() < bar.top() and bar.bottom() < button.top()
+
+
 def test_picking_a_model(window, asked) -> None:
     button = _external(window)
     _open(window, button)
