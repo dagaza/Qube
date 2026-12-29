@@ -1,11 +1,21 @@
-# What's new in Qube 1.5.0 and its help (v1.0.47)
+# What's new in Qube 1.6.0 and its help (v1.0.79)
 
 ## Common questions
 
-- What's new in Qube 1.5.0?
+- What's new in Qube 1.6.0?
 - What changed in the help documentation?
 - How do I search built-in help from chat?
 - Where is the full documentation index?
+
+## New in Qube 1.6.0
+
+1. **[Models on other servers](../faq/internal-engine-vs-external-server.md)** — Ollama and LM Studio now work properly, and you can add vLLM, llama.cpp, LiteLLM, Azure OpenAI and others with the cogwheel next to **Connection** in **Settings → AI & Models**. See [Connect to a company or cloud model](../faq/connect-to-a-company-or-cloud-model.md). If you use Ollama, choose it once more after the update.
+2. **Think** — works with external servers, too, and is off until you switch it on. A model's thinking appears in a folded block above the reply.
+3. **Organisations** — an administrator can set up Qube for many computers with one file. See [Managed by your organisation](../faq/managed-by-your-organisation.md).
+4. **[Voice](../features/settings/voice-audio.md)** — off after a first start, until you switch it on. Qube remembers your choice, and existing installations keep voice as it was.
+5. **[Privacy](../features/settings/privacy-data.md)** — the application log no longer holds text from your chats, and the debug logs that record questions and replies are off until you switch them on. Older logs still hold that text, so clear them once.
+6. **[Knowledge](../features/settings/knowledge.md)** — API keys for live sources are now kept. If you entered one before, enter it again.
+7. **[Backup & restore](../features/settings/backup-restore.md)** — on Windows, backups now hold your settings, too. Make a new one after the update.
 
 ## New in Qube 1.5.0
 

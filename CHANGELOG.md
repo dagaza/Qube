@@ -1,75 +1,60 @@
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+**In short:** use Qube with models that run on **other servers**: Ollama and LM Studio now work properly, and vLLM, llama.cpp, LiteLLM, Azure OpenAI and others are new, on your network or on the internet. Companies can set up Qube for many computers with one file. The log no longer holds text from your chats, and voice is off until you switch it on.
+
+**After updating:**
+- If you use Ollama, choose it once more under **Connection** in **Settings → AI & Models**. Qube didn't use your earlier choice after a restart.
+- If you typed an API key in **Settings → Knowledge**, enter it again. It wasn't kept.
+- On Windows, make a new backup. Older ones lack your settings and some other files.
+- Logs from before the update still hold text from your chats. Use **Clear log** under **Settings → Diagnostics** and, for the **LLM debug log** and the **Routing debug log**, under **Settings → Privacy & data**.
+
 ### Added
-- **External Server:** Connect Qube to other servers that run models, on your network or on the internet: vLLM, llama.cpp, SGLang, LiteLLM and others that speak the OpenAI API. Click the cogwheel next to **Connection** in **Settings → AI & Models**. An address and, if the server wants one, a key are often enough. **Test connection** shows step by step what works, and what to do if something doesn't. Keys are kept in your system's keychain, and Qube asks you before the first message goes to a server outside this computer.
-- **External Server:** Choose which model answers with **Model** in **Settings → AI & Models**. The list comes from LM Studio or Ollama, and Qube remembers your choice for each. With **Loaded model**, LM Studio answers with the model it has loaded, as before.
-- **External Server:** When a model thinks before it answers, its thinking now appears in a folded block above the reply, as with the Internal Engine.
-- **External Server:** **Copy report** copies what somebody who helps you needs to know about a connection: the server, the model, the last test and recent errors. It holds no key and nothing from your chats.
-- **External Server:** The **Think** button now works with external servers, too. It appears once Qube has seen that the model can think, from **Test connection** or from a reply, and it also switches on models that think only when asked.
-- **External Server:** Qube now works with servers inside company networks. It trusts the certificates that your system trusts, and under **More options** in **Manage connections** you can add a certificate file, a client certificate or a proxy for one connection.
-- **External Server:** Azure OpenAI: enter your resource's address, its key and the name of your deployment. Qube adds the rest of the address. This hasn't been tried with a real Azure resource yet.
-- **External Server:** A connection can sign in with a token from a command, such as `gcloud auth print-access-token`. Qube runs the command again when it needs a new token.
-- **External Server:** **Model for background jobs** under **More options** lets a smaller model find what Qube remembers from your chats and plan the searches of Deep Research. Your chats and the reports stay with the connection's model.
+- **External Server:** Connect Qube to other servers that run models: vLLM, llama.cpp, SGLang, LiteLLM and others that speak the OpenAI API. Click the cogwheel next to **Connection** in **Settings → AI & Models**. An address and, if the server wants one, a key are often enough. **Test connection** shows step by step what works, and what to do if something doesn't. Keys are kept in your system's keychain, and Qube asks you before the first message goes to a server outside this computer.
+- **External Server:** Choose which model answers with **Model** in **Settings → AI & Models** or in the tools panel. Qube remembers your choice for each server. With **Loaded model**, LM Studio answers with the model it has loaded, as before.
+- **External Server:** The **Think** button now works here, too, and a model's thinking appears in a folded block above the reply. The button appears once Qube has seen that the model can think, from **Test connection** or from a reply.
+- **External Server:** Qube works with servers inside company networks. It trusts the certificates that your system trusts, and a connection can have its own certificate file, client certificate or proxy. It can also sign in with a token from a command, such as `gcloud auth print-access-token`.
+- **External Server:** Azure OpenAI: enter your resource's address, its key and the name of your deployment. This hasn't been tried with a real Azure resource yet.
+- **External Server:** **Model for background jobs** lets a smaller model find what Qube remembers from your chats and plan the searches of Deep Research. Your chats and the reports stay with the connection's model.
+- **External Server:** **Copy report** copies what somebody who helps you needs to know about a connection. It holds no key and nothing from your chats.
 - **First start:** If you have a server that runs models, choose **I use my own server**. Qube then downloads only the search models and opens the connection settings.
-- **First start:** The first models can come from a folder instead of the internet, for computers without internet or for many computers at once. Set `QUBE_MODEL_SOURCE_DIR` to a copy of another computer's **models** folder.
-- **Organisations:** Administrators can set up Qube for many computers with one file: the model servers with their sign-in, certificates, and the folder with the first models. New users then need one click to begin. The guide is `docs/managed-configuration.md`.
-- **Organisations:** With a **Team** license, an administrator can also restrict which servers and engines may be used, and have Qube keep a record of the requests to model servers. The record holds no messages, replies or keys. **Settings → AI & Models** always says what your organisation has set up. The help has a new page, **Managed by your organisation**.
-- **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default. Qube offers to restart when you switch it, because it counts only after that.
+- **First start:** The first models can come from a folder instead of the internet. Set `QUBE_MODEL_SOURCE_DIR` to a copy of another computer's **models** folder.
+- **Organisations:** Administrators can set up Qube for many computers with one file: the model servers with their sign-in, certificates, and the folder with the first models. New users then need one click to begin. With a **Team** license, they can also restrict which servers and engines may be used, and have Qube keep a record of the requests to model servers, without messages, replies or keys. Qube always tells users what their organisation has set up. The guide is `docs/managed-configuration.md`.
+- **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default.
 
 ### Changed
-- **Conversations:** Pasted text stays text. Words such as `@[tool:help]` in it no longer turn into chips above the message field.
+- **External Server:** **Think** is off until you switch it on, as with the Internal Engine. Models that used to think before every reply now answer at once. Your choice counts for both engines, and for Deep Research's reports.
+- **External Server:** Qube fits what it sends to the server's context window. Ollama used to cut long prompts without saying so, and Qube's instructions or the start of a document could be lost. If a server still finds a chat too long, Qube leaves out the oldest messages and asks again.
+- **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept. Another line says when a server answers with a different model than the one you chose.
+- **External Server:** **External Provider** is now called **Connection**. The tools panel shows the server's name and which of its models answers. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
+- **Voice:** Voice input and spoken replies are off after a first start, and Qube doesn't open the microphone until you use it. Switch them on in the tools panel or in **Settings → Voice & Audio**, which is now the last page. The two voice models, about 900 MB, aren't ticked at the first start any more; Qube offers each one when you first use voice. Existing installations keep voice as it was, and Qube now remembers what you choose instead of switching it on at each start.
+- **Privacy:** **What leaves your device** in **Settings → Privacy & data** now also says where the AI model runs, or which server gets your chats.
+- **Conversations:** Pasted text stays text. Words such as `@[tool:help]` in it no longer turn into chips. When a message is too long to be used in full, a line under it says how much of it was used.
 - **Settings:** Buttons that can't be used at the moment are grey now. They used to look like paler buttons.
-- **Voice:** Voice input and spoken replies are off after a first start, and Qube doesn't open the microphone until you use it. Switch them on in the tools panel or in **Settings → Voice & Audio**. Nothing changes for existing installations.
-- **First start:** The two voice models, about 900 MB, aren't ticked any more. Qube offers each one when you first use voice.
-- **Voice:** Qube remembers whether voice input and spoken replies are on. Before, each start switched them on again.
-- **Settings:** **Voice & Audio** is now the last page in the list, and Settings opens with **AI & Models**.
-- **External Server:** Addresses with `.` or `..` in their path are refused, because they lead elsewhere than they say.
-- **External Server:** The tools panel now shows the server's name and which of its models answers, and you can pick another one there. **Load model on startup** is only there with the Internal Engine, which it is for. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
-- **External Server:** **Think** is off until you switch it on, as with the Internal Engine. Models that used to think before every reply now answer at once. Switch **Think** on for hard questions. Your choice counts for both engines, and for Deep Research's reports.
-- **Privacy:** **What leaves your device** in **Settings → Privacy & data** now also says where the AI model runs, or which server gets your chats. The help has a new page, **Connect to a company or cloud model**.
-- **External Server:** **External Provider** is now called **Connection**, because it also lists the servers you add.
-- **External Server:** If LM Studio or llama.cpp answers with another model than the one you chose, a line in the chat says so.
-- **Conversations:** When a message is too long to be used in full, a line under it says how much of it was used.
-- **External Server:** Qube now fits what it sends to the context window LM Studio or Ollama reports, when that is smaller than your **Context limit**. Ollama used to cut long prompts without saying so, and Qube's instructions or the start of a document could be lost.
-- **External Server:** Long chats with tables, figures, code or languages other than English now fit the server's context window. If the server still finds a chat too long, Qube leaves out the oldest messages and asks again, instead of showing an error. A note tells you when a server seems to have cut a prompt without saying so.
-- **External Server:** When a reply fails, a line in the chat says what happened and what to do, instead of "Sorry, my brain encountered an error." Text that had already arrived is kept.
 
 ### Fixed
-- **Conversations:** A question that got no answer, for example because the server was away, is no longer answered together with your next one. It still goes along when your next message refers to it, such as "Try again" or "And in winter?".
-- **Deep Research:** A chat that begins with a Deep Research now gets its title, like any other. It used to stay "New Conversation".
-- **External Server:** If the server that Qube used isn't available any more, a line in the chat says so, and nothing is sent until you choose another one. Your messages used to go to LM Studio then.
-- **Voice:** When you switched voice on and its model was missing, Qube froze during the download and then said that it had failed. Now you see the progress, and voice comes on when the download is done. You can also hide the window and go on working; Qube then tells you when you can switch voice on. The same goes for the helper and search models that **Memory enrichment** needs.
-- **Voice:** The Wakeword Test Lab works with **Enable Voice Input** off, too. It used to hear nothing.
-- **Privacy:** The application log no longer holds text from your chats, memories, voice input or searches, only how long it was. It used to contain the start of each message and whole questions, and after a failed web request the address with the question and sometimes a source's API key. Logs written before this update still contain them: use **Clear log** under **Settings → Diagnostics**. Questions you ask with **@help** are still logged.
-- **Privacy:** The **LLM debug log** is off until you switch it on under **Settings → Privacy & data**. It was on for everybody and recorded whole questions, prompts and replies on your computer. If you had never changed the switch, recording stops now. The old file stays until you choose **Clear log**.
-- **Privacy:** The **Routing debug log** is off by default, too, as the help already said. It recorded each question. If you had never changed the switch, recording stops now.
-- **Privacy:** Qube no longer keeps the first question and reply of each new chat in `title_experiment.jsonl`, a file for developing the chat titles. The old file is deleted at the next start.
-- **First start:** Qube no longer closes at the end of the first start in a network that leaves its questions about download sizes unanswered, such as behind some company firewalls.
-- **External Server:** Ollama now works. Qube didn't name a model, so Ollama refused every message.
-- **External Server:** Your choice of **External Provider** is now used and remembered. Messages always went to LM Studio after a restart. If you use Ollama, please choose it once more.
-- **External Server:** **Stop** now ends a reply at once and keeps the text so far. It could show an error and lose the text, or go on for up to three minutes.
-- **External Server:** After a failed reply, the next question in the same chat works again. Some models, such as Mistral, refused every later message.
-- **External Server:** Requests to a server on this computer no longer go through a proxy that is set for your system.
-- **External Server:** Qube no longer shows its first-start screen at every start when you use a server and chose no models. Switching on memories no longer asks for the helper model.
-- **Conversations:** Without the helper model, a chat now takes its title from its first question instead of staying **New Conversation**.
-- **Memories:** Without the helper model, Qube no longer marks every memory it reviews as doubtful.
-- **External Server:** A model's thinking no longer ends up in the reply, in what is read aloud or in memories. If a model only shows at the end that it was thinking, the first sentences may still be read aloud.
-- **Backup & restore:** On Windows, backups now also hold your settings, user profile, notification history, per-model settings, deleted memories and the companion's data. They were left out without a word, and restoring a backup from another computer didn't bring them back. Please make a new backup after updating.
-- **Backup & restore:** Qube now refuses a manipulated backup that would write files outside its own folders on Windows.
-- **External Server:** The model you last picked for the Internal Engine no longer changes how messages to LM Studio or Ollama are laid out, and gpt-oss there follows your custom instructions more closely.
-- **Memories:** Qube no longer drops a fact because the model filed it under a category Qube doesn't know, such as "pet" or "health". It is saved under **Context**.
-- **External Server:** Memories and deep research now also work with models that accept no system message, such as Mistral 7B in LM Studio. The server refused these requests, so nothing was remembered and reports had no findings.
-- **External Server:** Memories and deep research now also work with models that think before they answer, such as Qwen3. They could spend a job's whole limit on thinking, so nothing was remembered, and research went ahead without a plan. Qube now asks such a model again without thinking, and remembers what works.
-- **External Server:** Models that think before they answer now get more room for it in a chat. Their thinking used to count towards **Max reply tokens**, so long thoughts could leave no answer. Your limit now applies to the answer itself. Qube notices that a model thinks from its first reply. If a model's thinking still leads to no answer, Qube asks again without it, and a line in the chat tells you to check that reply.
-- **External Server:** Opening another chat no longer freezes the window while the server is busy.
-- **External Server:** A Deep Research run that began on the Internal Engine no longer sends its sources to an external server when you switch engines while it runs. The report then lists the sources and says why it has no findings.
-- **External Server:** A server that refuses one of Qube's sampling settings, or a model that accepts no system message, no longer fails every message. Qube sends the message again without what was refused, and remembers it for that model.
-- **Deep research:** With an External Server, accents, dashes and non-Latin text in the findings are no longer garbled.
-- **Memories:** The examples Qube shows a model for saving facts had doubled curly braces. Very small models could copy them, and the fact was then lost.
-- **Knowledge:** API keys for live sources are now kept. A key typed in **Settings → Knowledge** was lost at once, so sources that need one never worked and the others stayed on their lower anonymous limits. If you entered a key before, please enter it again. Keys set as environment variables always worked.
-- **Knowledge:** custom sources that need a key no longer fail while looking it up.
-- **Quitting:** Qube no longer crashes now and then while it closes. It happened after everything was saved, so nothing was lost, but the system could report a crash.
+- **Privacy:** The application log no longer holds text from your chats, memories, voice input or searches, only how long it was. It used to contain the start of each message, whole questions and, after a failed web request, sometimes a source's API key. Questions you ask with **@help** are still logged.
+- **Privacy:** The **LLM debug log** and the **Routing debug log** are off until you switch them on. They were on for everybody and recorded questions, prompts and replies on your computer. If you had never changed the switches, recording stops now. Qube also deletes `title_experiment.jsonl`, in which it kept the first question and reply of each chat.
+- **External Server:** Ollama works. Qube didn't name a model, so Ollama refused every message, and after a restart messages went to LM Studio whatever you had chosen. If a server isn't available any more, Qube now says so and sends nothing until you choose another one.
+- **External Server:** **Stop** ends a reply at once and keeps the text so far. It could show an error and lose the text, or go on for up to three minutes.
+- **External Server:** After a failed reply, the next question in the same chat works again. A server that refuses one of Qube's settings, or a model that accepts no system message, such as Mistral 7B, no longer fails every message, memory and research.
+- **External Server:** Models that think before they answer get more room for it, so long thoughts no longer leave a chat, a memory or a research plan without a result. Their thinking no longer ends up in the reply, in what is read aloud or in memories. If a model only shows at the end that it was thinking, the first sentences may still be read aloud.
+- **External Server:** Opening another chat no longer freezes the window while the server is busy. Requests to a server on this computer no longer go through your system's proxy, and the model last picked for the Internal Engine no longer changes how messages to a server are laid out.
+- **Conversations:** A question that got no answer, for example because the server was away, is no longer answered together with your next one. It still goes along when your next message refers to it, such as "Try again".
 - **Conversations:** Qube no longer freezes after a reply that starts with a very long sentence, or with a long stretch of text without a full stop or a line break.
+- **Conversations:** A chat that begins with a Deep Research now gets its title. Without the helper model, a chat takes its title from its first question. Both used to stay "New Conversation".
+- **Deep research:** A run that began on the Internal Engine no longer sends its sources to an external server when you switch engines while it runs. With an External Server, accents, dashes and non-Latin text in the findings are no longer garbled.
+- **Memories:** Qube no longer drops a fact because the model filed it under a category Qube doesn't know, such as "pet" or "health", or because a very small model copied the odd brackets of Qube's own examples. Without the helper model, it no longer marks every memory it reviews as doubtful.
+- **Knowledge:** API keys for live sources are now kept. A key typed in **Settings → Knowledge** was lost at once, so sources that need one never worked and the others stayed on their lower anonymous limits. Custom sources that need a key no longer fail while looking it up.
+- **Backup & restore:** On Windows, backups now also hold your settings, user profile, notification history, per-model settings, deleted memories and the companion's data. They were left out without a word, and restoring a backup from another computer didn't bring them back.
+- **Voice:** When you switch voice on and its model is missing, you see the download's progress, and voice comes on when it is done. Qube used to freeze and then say that the download had failed. The same goes for the models that **Memory enrichment** needs. The Wakeword Test Lab works with voice input off, too.
+- **First start:** Qube no longer closes at the end of the first start in a network that leaves its questions about download sizes unanswered, such as behind some company firewalls. The first-start screen no longer comes back at every start when you use a server and chose no models.
+- **Quitting:** Qube no longer crashes now and then while it closes. Everything was already saved by then, but the system could report a crash.
+
+### Security
+- **Backup & restore:** On Windows, Qube now refuses a manipulated backup that would write files outside its own folders.
+- **External Server:** Addresses with `.` or `..` in their path are refused, because they lead elsewhere than they say.
 
 ## [1.5.0] - 2026-12-24
 

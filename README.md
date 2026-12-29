@@ -247,7 +247,7 @@ Qube uses a native **PyQt6** desktop shell — not Electron and not a browser ta
 
 The pre–launch rewrite README (453 lines of technical detail) is preserved at [docs/archive/readme-pre-launch-rewrite.md](docs/archive/readme-pre-launch-rewrite.md).
 
-**What's new:** [v1.5.0](CHANGELOG.md#150---2026-12-24) — custom instructions, your own skills, answers from the whole of an attached document, and "Remember that …" that always saves.
+**What's new:** [v1.6.0](CHANGELOG.md#160---2026-12-29) — models on other servers (Ollama, LM Studio, vLLM, llama.cpp, LiteLLM, Azure OpenAI), one setup file for organisations, logs without text from your chats, and voice off until you switch it on.
 
 ---
 
