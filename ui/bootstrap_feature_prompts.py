@@ -10,16 +10,20 @@ from PyQt6.QtWidgets import QWidget
 from core.bootstrap_download import model_is_present
 from core.bootstrap_manifest import BOOTSTRAP_MODELS, BootstrapModelId, format_byte_size
 from core.bootstrap_selection import apply_downloaded_bootstrap_model
+from core.policy import restrictions
 from ui.components.prestige_dialog import PrestigeDialog
 from workers.bootstrap_model_download_worker import BootstrapModelDownloadWorker
 
 logger = logging.getLogger("Qube.UI.BootstrapFeaturePrompts")
 
 MAIN_LLM_REQUIRED_TITLE = "Model required"
-MAIN_LLM_REQUIRED_BODY = (
+_MAIN_LLM_ON_THIS_COMPUTER = (
     "Chat needs a model.\n\n"
     "Open Model Manager to download one that fits your hardware, "
-    "then select it from the toolbar. If your models run on a server, such as LM Studio "
+    "then select it from the toolbar."
+)
+MAIN_LLM_REQUIRED_BODY = (
+    f"{_MAIN_LLM_ON_THIS_COMPUTER} If your models run on a server, such as LM Studio "
     "or Ollama, choose External Server in Settings → AI & Models."
 )
 
@@ -312,7 +316,7 @@ def ensure_main_llm_for_chat(parent: QWidget, *, is_dark: bool | None = None) ->
     confirm = PrestigeDialog(
         parent,
         MAIN_LLM_REQUIRED_TITLE,
-        MAIN_LLM_REQUIRED_BODY,
+        _MAIN_LLM_ON_THIS_COMPUTER if restrictions.engine() == "internal" else MAIN_LLM_REQUIRED_BODY,
         is_dark=is_dark,
         tone="danger",
         dialog_width=460,
