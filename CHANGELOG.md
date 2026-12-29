@@ -18,7 +18,7 @@
 
 ### Changed
 - **External Server:** Addresses with `.` or `..` in their path are refused, because they lead elsewhere than they say.
-- **External Server:** The tools panel now shows which of the server's models answers, and you can pick another one there. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
+- **External Server:** The tools panel now shows the server's name and which of its models answers, and you can pick another one there. **Load model on startup** is only there with the Internal Engine, which it is for. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
 - **External Server:** **Think** is off until you switch it on, as with the Internal Engine. Models that used to think before every reply now answer at once. Switch **Think** on for hard questions. Your choice counts for both engines, and for Deep Research's reports.
 - **Privacy:** **What leaves your device** in **Settings → Privacy & data** now also says where the AI model runs, or which server gets your chats. The help has a new page, **Connect to a company or cloud model**.
 - **External Server:** **External Provider** is now called **Connection**, because it also lists the servers you add.

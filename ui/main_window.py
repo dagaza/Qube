@@ -2193,6 +2193,7 @@ class MainWindow(QMainWindow):
         """Global right sidebar: fixed handle lane + show/hide tools content (no layout-width animation)."""
         _TOOLS_MAIN_V_SPACING = 23
         _TOOLS_INNER_V_SPACING = 8
+        _TOOLS_LOAD_BAR_HEIGHT = 4
 
         # 1. THE MAIN BAR (The container with the background/border)
         self.tools_frame = QFrame()
@@ -2238,13 +2239,15 @@ class MainWindow(QMainWindow):
         main_layout.setContentsMargins(10, 18, 20, 18)
         main_layout.setSpacing(_TOOLS_MAIN_V_SPACING)
 
-        # --- 0. LOCAL LLM (internal engine model picker) ---
+        # --- 0. LOCAL LLM, or the external server's name (model picker) ---
         native_llm_layout = QVBoxLayout()
         native_llm_layout.setSpacing(_TOOLS_INNER_V_SPACING)
         llm_title = self._tools_llm_title = QLabel("LOCAL LLM")
         self._external_model_menu = None  # made for the first external server
         llm_title.setProperty("class", "ToolsPaneHeader")
-        native_llm_layout.addWidget(llm_title)
+        picker_layout = QVBoxLayout()  # the load bar fits into the usual gap between a heading and its field
+        picker_layout.setSpacing((_TOOLS_INNER_V_SPACING - _TOOLS_LOAD_BAR_HEIGHT) // 2)
+        picker_layout.addWidget(llm_title)
 
         self.toolbar_native_model_selector = QPushButton()
         self.toolbar_native_model_selector.setObjectName("SettingsMenuButton")
@@ -2270,9 +2273,9 @@ class MainWindow(QMainWindow):
         self.toolbar_native_model_progress.setRange(0, 100)
         self.toolbar_native_model_progress.setValue(0)
         self.toolbar_native_model_progress.setTextVisible(False)
-        self.toolbar_native_model_progress.setFixedHeight(4)
+        self.toolbar_native_model_progress.setFixedHeight(_TOOLS_LOAD_BAR_HEIGHT)
         self._set_native_model_progress_loading(False)
-        native_llm_layout.addWidget(self.toolbar_native_model_progress)
+        picker_layout.addWidget(self.toolbar_native_model_progress)
         native_model_row = QHBoxLayout()
         native_model_row.setSpacing(6)
         native_model_row.addWidget(self.toolbar_native_model_selector, 1)
@@ -2284,7 +2287,8 @@ class MainWindow(QMainWindow):
         self._apply_native_model_eject_button_style()
         self.toolbar_native_model_eject_btn.clicked.connect(self._on_native_model_eject_clicked)
         native_model_row.addWidget(self.toolbar_native_model_eject_btn)
-        native_llm_layout.addLayout(native_model_row)
+        picker_layout.addLayout(native_model_row)
+        native_llm_layout.addLayout(picker_layout)
 
         _auto_load_model_tip = (
             "Automatically loads the last used model at startup. This may significantly increase "
@@ -2295,7 +2299,9 @@ class MainWindow(QMainWindow):
             "speaking. Lower values make the app respond faster, but it might interrupt you if "
             "you pause to think."
         )
-        auto_load_row = QHBoxLayout()
+        self._tools_auto_load_row = QWidget()  # only for the built-in engine
+        auto_load_row = QHBoxLayout(self._tools_auto_load_row)
+        auto_load_row.setContentsMargins(0, 0, 0, 0)
         self.toolbar_auto_load_model_toggle = PrestigeToggle()
         self.toolbar_auto_load_model_toggle.setChecked(
             get_auto_load_last_model_on_startup()
@@ -2316,7 +2322,7 @@ class MainWindow(QMainWindow):
         auto_load_row.addWidget(auto_load_lbl)
         auto_load_row.addWidget(auto_load_info)
         auto_load_row.addStretch()
-        native_llm_layout.addLayout(auto_load_row)
+        native_llm_layout.addWidget(self._tools_auto_load_row)
         main_layout.addLayout(native_llm_layout)
 
         # --- 1. AUDIO & TTS VOICE ---
@@ -3142,7 +3148,7 @@ class MainWindow(QMainWindow):
             else:
                 m = get_engine_mode()
 
-            self._tools_llm_title.setText("EXTERNAL LLM" if m == "external" else "LOCAL LLM")
+            self._tools_auto_load_row.setVisible(m == "internal")
             if m == "external":
                 self._pending_native_model_path = None
                 self._native_model_loading = False
@@ -3153,12 +3159,14 @@ class MainWindow(QMainWindow):
                     from ui.external_model_menu import ExternalModelMenu
 
                     self._external_model_menu = ExternalModelMenu(self, btn)
-                self._external_model_menu.show()
+                self._external_model_menu.show()  # with the server's name as the heading
                 cv = getattr(self, "conversations_view", None)
                 if cv is not None and hasattr(cv, "refresh_think_toggle"):
                     cv.refresh_think_toggle()  # another server or model
                 return
 
+            self._tools_llm_title.setText("LOCAL LLM")
+            self._tools_llm_title.setToolTip("")
             btn.setEnabled(True)
             models_dir = Path(get_llm_models_dir())
             try:

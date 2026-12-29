@@ -117,9 +117,32 @@ def _pick(button, label: str) -> None:
 ])
 def test_the_button_names_the_server_s_model(window, asked, server, model, text, tip) -> None:
     button = _external(window, server, model)
-    assert (button.text(), button.toolTip(), button.isEnabled()) == (text, tip, True) and window._tools_llm_title.text() == "EXTERNAL LLM"
+    assert (button.text(), button.toolTip(), button.isEnabled()) == (text, tip, True)
+    name = ConnectionStore().active().label
+    assert (window._tools_llm_title.text(), window._tools_llm_title.toolTip()) == (name.upper(), f"{name} answers your chats, instead of Qube's own engine.")
+    assert window._tools_auto_load_row.isHidden(), "a server loads its models itself"
     assert not window.toolbar_native_model_eject_btn.isEnabled()
     assert asked.servers == [], "nobody is asked before the menu is opened"
+
+
+def test_the_heading_follows_the_server(window, asked) -> None:
+    """The user's own name for it, also one that is too long for the panel, and one that looks like HTML."""
+    title, panel = window._tools_llm_title, window.tools_content
+    for name, shown in (("Workshop", "WORKSHOP"), ("<b>GPU</b>", "<B>GPU</B>"), ("The very long name of a server in the cellar", None)):
+        _external(window, ConnectionStore().add("http://192.168.1.20:8000/v1", label=name).id)
+        assert title.text() == shown or shown is None and title.text().startswith("THE VERY LONG") and title.text().endswith("…")
+        assert title.toolTip().startswith(name) and title.textFormat() is Qt.TextFormat.PlainText
+        assert title.sizeHint().width() <= panel.width() and panel.minimumSizeHint().width() <= panel.width()
+
+
+@pytest.mark.parametrize("loading", [False, True])
+def test_the_heading_is_close_to_its_field(window, asked, loading) -> None:
+    """The bar that shows a model loading takes no room of its own."""
+    window._set_native_model_progress_loading(loading)
+    window.tools_content.layout().activate()
+    title, bar, button = (w.geometry() for w in (window._tools_llm_title, window.toolbar_native_model_progress, window.toolbar_native_model_selector))
+    window._set_native_model_progress_loading(False)
+    assert button.top() - title.bottom() - 1 == 8 and title.bottom() < bar.top() and bar.bottom() < button.top()
 
 
 def test_picking_a_model(window, asked) -> None:
@@ -234,7 +257,8 @@ def test_back_to_the_built_in_engine(window, asked, tmp_path) -> None:
     window.refresh_toolbar_native_model_dropdown()
     assert (button.text(), button.toolTip(), button.menu(), button.styleSheet(), button.isEnabled()) == before
     assert before[:3] == ("Select AI Model", "No local .gguf models found. Click to open Model Manager and download one.", None)
-    assert window._tools_llm_title.text() == "LOCAL LLM"
+    assert (window._tools_llm_title.text(), window._tools_llm_title.toolTip()) == ("LOCAL LLM", "")
+    assert not window._tools_auto_load_row.isHidden()
     (tmp_path / "small.gguf").write_bytes(b"GGUF")
     window.refresh_toolbar_native_model_dropdown()
     assert len(_entries(button)) == 1 and asked.servers == []

@@ -24,7 +24,7 @@ Choose **Internal** for privacy without further thought, and for tuning in one p
 
 Switch engines in **Settings → AI & Models → Engine & routing** with **AI Engine**. With External Server, pick the server under **Connection** and its model under **Model**. **Manage connections…** adds other servers: see [Connect to a company or cloud model](connect-to-a-company-or-cloud-model.md). Internal model files live under **Local models** / **Model Manager**; hardware tuning is under **Show advanced hardware settings**.
 
-The line under **Model** says whether the server is connected, where it is, and how large its context window is. If Qube can't reach it, the line says why. In **Conversations**, the tools panel shows the model under **EXTERNAL LLM**, and you can pick another one there.
+The line under **Model** says whether the server is connected, where it is, and how large its context window is. If Qube can't reach it, the line says why. In **Conversations**, the tools panel shows the model under the server's name, such as **OLLAMA**, and you can pick another one there.
 
 ## What Qube controls on each engine
 
