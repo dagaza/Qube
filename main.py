@@ -353,7 +353,11 @@ class Qube:
         if get_notifications_show_preview() and final_text:
             preview = final_text.strip()[:120]
         if failure:
-            event = turn_failed_event(session_id=session_id, reason=failure if get_notifications_show_preview() else "")
+            in_front = self.window.isActiveWindow()
+            chat = self.window.conversations_view
+            if in_front and chat.isVisible() and str(chat.active_session_id or "") == session_id:
+                return  # the line in the chat says it, and what to do
+            event = turn_failed_event(session_id=session_id, reason=failure if get_notifications_show_preview() else "", in_front=in_front)
         else:
             event = turn_complete_event(session_id=session_id, preview=preview)
         tts_enabled = bool(

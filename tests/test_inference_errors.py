@@ -270,12 +270,31 @@ def test_the_line_follows_the_theme(view) -> None:
     assert view._theme(True).warning in label.styleSheet() or view._theme(False).warning in label.styleSheet()
 
 
+@pytest.mark.parametrize(("in_front", "on_screen", "chat", "told", "button"), [
+    (True, True, "one", False, None),  # the line in the chat is enough
+    (True, True, "two", True, None), (True, False, "one", True, None),  # another chat, or Settings
+    (False, True, "one", True, "Open Qube"),
+])
+def test_a_failed_reply_is_not_told_twice(monkeypatch, in_front, on_screen, chat, told, button) -> None:
+    import main
+
+    events = []
+    window = types.SimpleNamespace(isActiveWindow=lambda: in_front, notification_service=types.SimpleNamespace(emit=events.append),
+                                   conversations_view=types.SimpleNamespace(isVisible=lambda: on_screen, active_session_id=chat))
+    app = types.SimpleNamespace(window=window, tts_worker=types.SimpleNamespace(is_muted=True))
+    main.Qube._notify_turn_complete_if_hidden(app, "one", "", "Busy.")
+    assert [(e.title, e.action_label) for e in events] == ([("The reply failed", button)] if told else [])
+    main.Qube._notify_turn_complete_if_hidden(app, "one", "Fine.")
+    assert events[-1].title == "Reply ready"
+
+
 def test_a_hidden_window_is_not_told_that_the_reply_is_ready(monkeypatch) -> None:
     """The line is in the chat whether or not notifications are on; this one replaces "Reply ready"."""
     import main
 
     shown, events = [], []
     window = types.SimpleNamespace(
+        isActiveWindow=lambda: False,
         conversations_view=types.SimpleNamespace(show_turn_error=lambda *a: shown.append(a), on_llm_response_finished=lambda *a: None),
         notification_service=types.SimpleNamespace(emit=events.append), update_status=lambda *a, **k: None)
     app = types.SimpleNamespace(window=window, tts_worker=types.SimpleNamespace(is_muted=True, enqueue_turn_complete=lambda _s: None))
