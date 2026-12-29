@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtGui import QResizeEvent
-from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel
+from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
 
 from core import policy
 from core.licensing.display import organisations_license_problem
@@ -65,7 +65,10 @@ class PolicyNotice(QFrame):
         row.setContentsMargins(14, 12, 14, 12)
         row.setSpacing(12)
         row.addWidget(self._icon, alignment=Qt.AlignmentFlag.AlignTop)
-        row.addWidget(self._label, stretch=1)
+        self._column = QVBoxLayout()
+        self._column.setSpacing(10)
+        self._column.addWidget(self._label)
+        row.addLayout(self._column, stretch=1)
         self.apply_theme(self._theme)
 
     def sizeHint(self) -> QSize:  # noqa: N802 (Qt)
@@ -79,6 +82,10 @@ class PolicyNotice(QFrame):
         super().resizeEvent(event)
         if event.oldSize().width() != event.size().width():
             self.updateGeometry()
+
+    def add_button(self, button: QPushButton) -> None:
+        """Below the text, so that a narrow window leaves the text its room."""
+        self._column.addWidget(button, alignment=Qt.AlignmentFlag.AlignLeft)
 
     @property
     def warns(self) -> bool:
@@ -108,7 +115,8 @@ class PolicyNotice(QFrame):
         self._icon.setPixmap(themed_fa_icon(icon, color, _ICON).pixmap(QSize(_ICON, _ICON)))
 
 
-def _add(host, notice: PolicyNotice) -> PolicyNotice:
+def add_notice(host, notice: PolicyNotice) -> PolicyNotice:
+    """For a page of Settings, which keeps the box in the colours of the theme."""
     host._policy_notices = [*(getattr(host, "_policy_notices", None) or ()), notice]  # the page styles them anew with the theme
     return notice
 
@@ -117,7 +125,7 @@ def policy_notice(host, *, is_dark: bool) -> PolicyNotice | None:
     """The policy is read once, when Qube starts. Only a licence can change what counts of it: ``sync_policy_notice``."""
     state = policy.state()
     text = policy_text(state)
-    return _add(host, PolicyNotice(text, warns=_is_problem(state), is_dark=is_dark)) if text else None
+    return add_notice(host, PolicyNotice(text, warns=_is_problem(state), is_dark=is_dark)) if text else None
 
 
 def policy_license_notice(host, *, is_dark: bool) -> PolicyNotice | None:
@@ -125,7 +133,7 @@ def policy_license_notice(host, *, is_dark: bool) -> PolicyNotice | None:
     nothing is wrong. One box for both, since the first is the reason for the second."""
     if not restrictions.wanted() and not policy.current().license:
         return None
-    notice = _add(host, PolicyNotice("", warns=True, is_dark=is_dark))
+    notice = add_notice(host, PolicyNotice("", warns=True, is_dark=is_dark))
     notice.setVisible(False)
     host.policy_license_notice_box = notice
     sync_license_notice(host)

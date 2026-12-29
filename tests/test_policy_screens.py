@@ -280,7 +280,7 @@ def test_the_users_own_key_can_be_deleted(open_dialog: Any, monkeypatch: pytest.
 def test_the_certificates_switch(store: ConnectionStore, monkeypatch: pytest.MonkeyPatch, wanted: bool) -> None:
     from ui.views.settings.sections import advanced
 
-    host = SimpleNamespace(_on_open_settings_json_clicked=lambda: None, _on_system_certificates_toggled=lambda _on: None)
+    host = SimpleNamespace(_on_open_settings_json_clicked=lambda: None, _on_system_certificates_toggled=lambda _on: None, _on_restart_clicked=lambda: None)
     page = advanced.build_section(host, is_dark=True)
     assert host.system_certificates_toggle.isEnabled() and "Example Ltd" not in host.system_certificates_hint.text()
     app_settings.set_use_system_certificates(not wanted)

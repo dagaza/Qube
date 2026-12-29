@@ -22,7 +22,7 @@ Open **Settings → Advanced** in the **System** sidebar group (settings section
 
 Some company networks check encrypted traffic: a proxy opens it and signs it again with a **certificate of the company's own**. Programs that don't know this certificate then fail with a certificate error.
 
-If downloads, knowledge sources or web search fail that way, turn on **Use your system’s certificates everywhere** under **Network** and restart Qube. Qube then also trusts the certificates that are installed on this computer. It is off by default.
+If downloads, knowledge sources or web search fail that way, turn on **Use your system’s certificates everywhere** under **Network**. Qube asks whether it should restart, because the setting counts only after that. Qube then also trusts the certificates that are installed on this computer. It is off by default.
 
 - Your company's certificate has to be installed on this computer. Your IT department usually does that.
 - **Connections to AI servers** use the system's certificates in any case, so they don't need this setting.

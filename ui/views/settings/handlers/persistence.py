@@ -273,10 +273,19 @@ class PersistenceHandlersMixin:
 
     def _on_system_certificates_toggled(self, checked: bool) -> None:
         from core.app_settings import set_use_system_certificates
-        from ui.views.settings.sections.advanced import sync_system_certificates
+        from ui.views.settings.sections.advanced import needs_restart, sync_system_certificates
 
         set_use_system_certificates(checked)
         sync_system_certificates(self)
+        if not needs_restart():
+            return
+        message = f"Your system's certificates are used everywhere {'after' if checked else 'until'} a restart. Do you want to restart Qube now?"
+        if PrestigeDialog(self.window(), "Restart Qube?", message, getattr(self.window(), "_is_dark_theme", True),
+                          confirm_text="RESTART NOW", cancel_text="LATER").exec():
+            self._on_restart_clicked()
+
+    def _on_restart_clicked(self) -> None:
+        self.window().request_application_restart()
 
     def _on_open_settings_json_clicked(self) -> None:
         is_dark = getattr(self.window(), "_is_dark_theme", True)

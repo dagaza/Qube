@@ -14,7 +14,7 @@
 - **First start:** The first models can come from a folder instead of the internet, for computers without internet or for many computers at once. Set `QUBE_MODEL_SOURCE_DIR` to a copy of another computer's **models** folder.
 - **Organisations:** Administrators can set up Qube for many computers with one file: the model servers with their sign-in, certificates, and the folder with the first models. New users then need one click to begin. The guide is `docs/managed-configuration.md`.
 - **Organisations:** With a **Team** license, an administrator can also restrict which servers and engines may be used, and have Qube keep a record of the requests to model servers. The record holds no messages, replies or keys. **Settings → AI & Models** always says what your organisation has set up. The help has a new page, **Managed by your organisation**.
-- **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default.
+- **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default. Qube offers to restart when you switch it, because it counts only after that.
 
 ### Changed
 - **Conversations:** Pasted text stays text. Words such as `@[tool:help]` in it no longer turn into chips above the message field.

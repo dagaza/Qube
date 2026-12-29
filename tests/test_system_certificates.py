@@ -238,23 +238,42 @@ def test_the_switch_and_its_text(_qube_app, clean, monkeypatch) -> None:
     from ui.views.settings.sections import advanced
 
     monkeypatch.setattr(system_certificates, "COVERS_WEB_SEARCH", True)
-    host = SimpleNamespace(_on_open_settings_json_clicked=lambda: None)
+    asked, answers, restarts = [], [False, True], []
+
+    def ask(_window, _title, message, *_a, **texts):
+        asked.append(message)
+        assert (texts["confirm_text"], texts["cancel_text"]) == ("RESTART NOW", "LATER")
+        return SimpleNamespace(exec=lambda: answers.pop(0))
+
+    monkeypatch.setattr("ui.views.settings.handlers.persistence.PrestigeDialog", ask)
+    window = SimpleNamespace(request_application_restart=lambda: restarts.append(1))
+    host = SimpleNamespace(_on_open_settings_json_clicked=lambda: None, window=lambda: window)
+    host._on_restart_clicked = lambda: PersistenceHandlersMixin._on_restart_clicked(host)
     host._on_system_certificates_toggled = lambda on: PersistenceHandlersMixin._on_system_certificates_toggled(host, on)
     try:
         page = advanced.build_section(host, is_dark=True)
         assert isinstance(page, QWidget) and not host.system_certificates_toggle.isChecked()
-        assert "web search then trust" in host.system_certificates_hint.text() and "Restart" not in host.system_certificates_hint.text()
+        assert "web search then trust" in host.system_certificates_hint.text() and host.system_certificates_restart.isHidden()
         host.system_certificates_toggle.setChecked(True)
-        assert app_settings.get_use_system_certificates() and host.system_certificates_hint.text().endswith("Restart Qube to turn this on.")
+        card = host.system_certificates_restart
+        assert app_settings.get_use_system_certificates() and not card.isHidden() and card.text() == "This is still off. Restart Qube to turn it on."
+        assert len(asked) == 1 and "after a restart" in asked[0] and restarts == [], "later"
+        host.system_certificates_restart_btn.click()
+        assert restarts == [1]
+        host.system_certificates_toggle.setChecked(False)
+        assert card.isHidden() and len(asked) == 1, "as it was: nothing to restart for"
+        host.system_certificates_toggle.setChecked(True)
+        assert len(asked) == 2 and restarts == [1, 1]
+        answers.append(False)
         monkeypatch.setattr(system_certificates, "active", True)
         advanced.sync_system_certificates(host)
-        assert "Restart" not in host.system_certificates_hint.text()
+        assert card.isHidden()
         host.system_certificates_toggle.setChecked(False)
-        assert host.system_certificates_hint.text().endswith("Restart Qube to turn this off.")
+        assert card.text() == "This is still on. Restart Qube to turn it off." and not card.isHidden() and "until a restart" in asked[2]
         app_settings.set_use_system_certificates(True)  # in the settings file, for example
         advanced.sync_system_certificates(host)
-        assert host.system_certificates_toggle.isChecked()
+        assert host.system_certificates_toggle.isChecked() and card.isHidden() and len(asked) == 3
         monkeypatch.setattr(system_certificates, "COVERS_WEB_SEARCH", False)
-        assert "On macOS, web search isn't covered." in advanced.system_certificates_text(True)
+        assert "On macOS, web search isn't covered." in advanced.system_certificates_text()
     finally:
         get_settings_store().remove(app_settings.KEY_USE_SYSTEM_CERTIFICATES)
