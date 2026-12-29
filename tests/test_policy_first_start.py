@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from PyQt6.QtWidgets import QApplication
 
 from core import app_settings, bootstrap_model_folder, bootstrap_selection
 from core.bootstrap_manifest import BootstrapModelId
@@ -17,6 +18,7 @@ from core.settings_store import get_settings_store
 from tests.external_engine_bench import ExternalBench
 from tests.fixtures.fake_inference_server import FakeInferenceServer, finish, stream, text
 from tests.fixtures.made_up_policy import use_policy
+from ui.splash_overlay import StartupSplashController
 from ui.bootstrap_consent_dialog import BootstrapConsentPanel, _use_text
 from ui.bootstrap_feature_prompts import organisations_server_is_ready, show_connections_after_first_start
 from ui.views.settings.connection_dialog import delete_message
@@ -159,6 +161,32 @@ def test_the_models_are_on_a_second_page(open_panel: Any, monkeypatch: pytest.Mo
     assert panel._title.text() == "Recommended configuration"
     panel._back_btn.click()
     assert "has set up a server" in panel._title.text() and panel._own_server_btn.isDefault() and panel._download_btn.isHidden()
+
+
+def test_both_pages_fit_into_the_window(new: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The real window, with the logo on the left. Its height is fixed once it is on screen."""
+    monkeypatch.setattr("workers.bootstrap_metadata_worker.BootstrapMetadataWorker.start", lambda *_a: None)  # it asks the internet for sizes
+    heights = []
+    for default in ({}, {"default_connection": "gpu"}):
+        use_policy(monkeypatch, GPU, **default)
+        splash = StartupSplashController(needs_consent=True)
+        panel, shell = splash._consent_panel, splash._shell
+        shell.show()
+        QApplication.processEvents()
+        splash._stabilize_splash_after_show()
+        QApplication.processEvents()
+        heights.append(shell.height())
+        if default:
+            text = panel._title.geometry().united(panel._intro.geometry())
+            assert abs(text.center().y() - panel._models_btn.y() / 2) < 40, "in the middle, not at the top"
+            panel._models_btn.click()
+            QApplication.processEvents()
+        assert panel._scroll.height() >= 300
+        for button in (panel._back_btn, panel._advanced_btn, panel._recommended_btn, panel._download_btn):
+            assert button.isHidden() or button.width() >= button.sizeHint().width(), button.text()
+        shell.hide()
+        shell.deleteLater()
+    assert abs(heights[0] - heights[1]) < 60
 
 
 def test_the_window_without_a_default_is_as_before(open_panel: Any, monkeypatch: pytest.MonkeyPatch) -> None:
