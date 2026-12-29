@@ -12,7 +12,7 @@
 
 **Voice & Audio** settings control how Qube listens, speaks, and reacts to wake phrases. Pick **Audio Input** and **Audio Output**, turn **Enable Voice Input** and **Enable TTS Voice** on or off, choose **TTS Voice**, tune speech detection, optionally enable wakeword models, and pin controls to the Conversations toolbar.
 
-**Voice is off until you switch it on.** After a first start, **Enable Voice Input** and **Enable TTS Voice** are both off, and Qube doesn't open the microphone. Qube remembers your choice for the next start.
+**Voice is off until you switch it on.** After a first start, **Enable Voice Input** and **Enable TTS Voice** are both off, and Qube doesn't open the microphone. Qube remembers your choice for the next start. If the model for it is missing, Qube offers to download it: Whisper Small (about 500 MB) for voice input, Kokoro TTS (about 400 MB) for spoken replies. You can hide the download's window. Qube then tells you when it's done, and you turn the switch on again.
 
 Push-to-talk in **Conversations** is separate from always-on **Enable Voice Input** (available here and in the tools panel).
 

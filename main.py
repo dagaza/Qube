@@ -326,8 +326,9 @@ class Qube:
 
         tick("Starting audio and voice…")
         self.audio_worker.start()
-        if not is_winget_validation_mode():
-            self.tts_worker.load_voice(resolve_boot_tts_path())
+        # Without the model, which is usual while voice is off, there is nothing to load and nothing wrong.
+        if not is_winget_validation_mode() and os.path.isfile(voice := resolve_boot_tts_path()):
+            self.tts_worker.load_voice(voice)
         tick("Ready")
         self._pending_enrichment_context = {}
         self._pending_turn_session_id: str | None = None

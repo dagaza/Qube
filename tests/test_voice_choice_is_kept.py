@@ -77,3 +77,18 @@ def test_nobody_opens_the_microphone_before_voice_is_switched_on() -> None:
 
     source = (Path(__file__).resolve().parent.parent / "main.py").read_text(encoding="utf-8")
     assert source.index("audio_worker.set_paused(not get_voice_input_default())") < source.index("self.audio_worker.start()")
+
+
+@pytest.mark.parametrize("there", [True, False])
+def test_a_start_loads_the_voice_model_only_when_it_is_there(monkeypatch, tmp_path, there) -> None:
+    """Without it, a start with voice off would report an error each time."""
+    import main
+
+    model, loaded = tmp_path / "kokoro-v1.0.onnx", []
+    if there:
+        model.touch()
+    monkeypatch.setattr(main, "resolve_boot_tts_path", lambda: str(model))
+    monkeypatch.setattr("core.winget_validation.is_winget_validation_mode", lambda: False)
+    app = SimpleNamespace(audio_worker=SimpleNamespace(start=lambda: None), tts_worker=SimpleNamespace(load_voice=loaded.append))
+    main.Qube._boot_runtime(app, lambda _text: None)
+    assert loaded == ([str(model)] if there else [])

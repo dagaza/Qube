@@ -47,8 +47,7 @@ from core.bootstrap_selection import (
 def test_recommended_defaults_include_locked_core():
     selected = default_selection(advanced=False)
     assert BootstrapModelId.SIDECAR_QWEN17 in selected
-    assert BootstrapModelId.WHISPER_SMALL in selected
-    assert BootstrapModelId.KOKORO_TTS in selected
+    assert not {BootstrapModelId.WHISPER_SMALL, BootstrapModelId.KOKORO_TTS} & selected, "voice is off after a first start"
     assert BootstrapModelId.SEARCH_PRESET_BALANCED in selected
     assert BootstrapModelId.LLM_QWEN35_9B in selected
     assert BootstrapModelId.LLM_GEMMA4_E4B not in selected
@@ -57,7 +56,7 @@ def test_recommended_defaults_include_locked_core():
 def test_bootstrap_model_tiers():
     assert bootstrap_model_tier(BootstrapModelId.SIDECAR_QWEN17) is BootstrapModelTier.REQUIRED
     assert bootstrap_model_tier(BootstrapModelId.SEARCH_PRESET_BALANCED) is BootstrapModelTier.REQUIRED
-    assert bootstrap_model_tier(BootstrapModelId.WHISPER_SMALL) is BootstrapModelTier.RECOMMENDED
+    assert bootstrap_model_tier(BootstrapModelId.WHISPER_SMALL) is BootstrapModelTier.OPTIONAL
     assert bootstrap_model_tier(BootstrapModelId.LLM_QWEN35_9B) is BootstrapModelTier.RECOMMENDED
     assert bootstrap_model_tier(BootstrapModelId.SIDECAR_QWEN05) is BootstrapModelTier.OPTIONAL
     assert bootstrap_model_tier(BootstrapModelId.LLM_GEMMA4_E4B) is BootstrapModelTier.OPTIONAL
@@ -69,6 +68,10 @@ def test_bootstrap_tier_tag_labels():
         "BootstrapTierTagRequired",
     )
     assert bootstrap_tier_tag(BootstrapModelId.KOKORO_TTS) == (
+        "Optional",
+        "BootstrapTierTagOptional",
+    )
+    assert bootstrap_tier_tag(BootstrapModelId.LLM_QWEN35_9B) == (
         "Recommended",
         "BootstrapTierTagRecommended",
     )
@@ -90,8 +93,8 @@ def test_bootstrap_tier_tag_tooltips():
     required = format_bootstrap_tier_tag_tooltip(BootstrapModelId.SIDECAR_QWEN17)
     assert "Required" in required
     assert "Technical:" in required
-    recommended = format_bootstrap_tier_tag_tooltip(BootstrapModelId.WHISPER_SMALL)
-    assert "Recommended" in recommended
+    voice = format_bootstrap_tier_tag_tooltip(BootstrapModelId.WHISPER_SMALL)
+    assert "Optional" in voice and "Voice is off until you switch it on" in voice
     optional = format_bootstrap_tier_tag_tooltip(BootstrapModelId.SIDECAR_QWEN05)
     assert "Optional" in optional
     assert "alternative" in optional.lower()
@@ -195,11 +198,7 @@ def test_selection_serialization_roundtrip():
 
 
 def test_optional_recommended_ids():
-    assert OPTIONAL_RECOMMENDED_IDS == {
-        BootstrapModelId.WHISPER_SMALL,
-        BootstrapModelId.KOKORO_TTS,
-        BootstrapModelId.LLM_QWEN35_9B,
-    }
+    assert OPTIONAL_RECOMMENDED_IDS == {BootstrapModelId.LLM_QWEN35_9B}
 
 
 def test_selection_within_budget_accounts_for_safety_buffer():
@@ -275,8 +274,7 @@ def test_voice_is_off_after_a_first_start_and_then_as_the_user_left_it(monkeypat
             return get_voice_input_default(), get_voice_output_default()
 
         assert voice() == (False, False), "before anything was chosen"
-        with_voice = default_selection(advanced=False)
-        assert {BootstrapModelId.WHISPER_SMALL, BootstrapModelId.KOKORO_TTS} <= with_voice
+        with_voice = default_selection(advanced=False) | {BootstrapModelId.WHISPER_SMALL, BootstrapModelId.KOKORO_TTS}
         save_bootstrap_selection(with_voice)
         assert store.get(KEY_COMPLETED) is True and store.get(KEY_SELECTED) == _serialize_selected(with_voice)
         assert voice() == (False, False), "the models are there, but the user switches voice on"

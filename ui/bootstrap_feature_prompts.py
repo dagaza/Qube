@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from typing import Any
 
+from PyQt6.QtCore import QObject, QThread, pyqtSignal
 from PyQt6.QtWidgets import QWidget
 
 from core.bootstrap_download import model_is_present
 from core.bootstrap_manifest import BOOTSTRAP_MODELS, BootstrapModelId, format_byte_size
 from core.bootstrap_selection import apply_downloaded_bootstrap_model
+from core.notification_types import NotificationEvent, NotificationSeverity
 from core.policy import restrictions
 from ui.components.prestige_dialog import PrestigeDialog
 from workers.bootstrap_model_download_worker import BootstrapModelDownloadWorker
@@ -51,6 +54,73 @@ def format_bootstrap_model_confirm_body(
     )
 
 
+_going: dict[str, "_Work"] = {}  # what is being prepared, by what it is
+
+
+class _Work(QObject):
+    """A download with its own thread. It goes on when the user hides its window."""
+
+    progressed = pyqtSignal(str)
+    ended = pyqtSignal()
+
+    def __init__(self, key: str, label: str, window: Any, worker: QThread, finish: Callable[..., str]) -> None:
+        super().__init__()
+        self.error = ""
+        self.hidden = False
+        self._key, self._label, self._window, self._worker, self._finish = key, label, window, worker, finish
+        # Slots of an object that lives on the UI thread, so that they run there, and all of them before ``ended``.
+        worker.finished_ok.connect(self._on_ok)
+        worker.failed.connect(self._on_failed)
+        if hasattr(worker, "progress"):
+            worker.progress.connect(self._on_progress)
+        worker.finished.connect(self._on_finished)
+        _going[key] = self
+        worker.start()
+
+    @property
+    def running(self) -> bool:
+        return _going.get(self._key) is self
+
+    def _on_ok(self, *args: Any) -> None:
+        try:
+            self.error = self._finish(*args)
+        except Exception as e:
+            logger.exception("%s was downloaded but can't be used", self._label)
+            self.error = str(e) or type(e).__name__
+
+    def _on_failed(self, message: str) -> None:
+        self.error = message or "The download failed."
+
+    def _on_progress(self, _step: str, filename: str, percent: int, _source: str) -> None:
+        self.progressed.emit(f"{filename}: {max(0, min(100, percent))} %")
+
+    def _on_finished(self) -> None:
+        _going.pop(self._key, None)
+        self.ended.emit()
+        if self.hidden and hasattr(self._window, "emit_notification"):
+            self._window.emit_notification(NotificationEvent(
+                title="Download failed" if self.error else "Download complete",
+                body=f"{self._label}: {self.error}" if self.error else f"{self._label} is ready. You can switch on what needs it now.",
+                severity=NotificationSeverity.WARNING if self.error else NotificationSeverity.SUCCESS,
+            ))
+
+
+def _wait_for(work: _Work, parent: QWidget, title: str, text: str, *, failed_title: str, is_dark: bool) -> bool:
+    """Show the download's window until it ends. True when all went well; False also when the user hides the window."""
+    work.hidden = False
+    window = PrestigeDialog(parent, title, text, is_dark=is_dark, show_cancel=False, confirm_text="HIDE", dialog_width=460)
+    work.progressed.connect(lambda now: window.message_label.setText(f"{text}\n\n{now}"))
+    work.ended.connect(window.accept)
+    window.exec()
+    if work.running:
+        work.hidden = True
+        return False
+    if work.error:
+        PrestigeDialog(parent, failed_title, work.error, is_dark=is_dark, tone="danger").exec()
+        return False
+    return True
+
+
 def ensure_bootstrap_model_downloaded(
     parent: QWidget,
     model_id: BootstrapModelId,
@@ -65,64 +135,39 @@ def ensure_bootstrap_model_downloaded(
     if is_dark is None:
         is_dark = getattr(parent.window(), "_is_dark_theme", True)
 
-    confirm = PrestigeDialog(
-        parent,
-        f"Download {BOOTSTRAP_MODELS[model_id].label}?",
-        format_bootstrap_model_confirm_body(model_id, feature_label=feature_label),
-        is_dark=is_dark,
-        tone="danger",
-        dialog_width=460,
-    )
-    if not confirm.exec():
-        return False
-
-    worker = BootstrapModelDownloadWorker(model_id)
-    progress_dlg = PrestigeDialog(
-        parent,
-        f"Downloading {BOOTSTRAP_MODELS[model_id].label}",
-        "Working… this may take a while on first download.",
-        is_dark=is_dark,
-        show_cancel=False,
-    )
-    progress_dlg.show()
-
-    result: dict[str, Any] = {"ok": False, "err": None}
-
-    def _on_ok(used_mock: bool) -> None:
-        if used_mock:
-            result["err"] = (
-                "Mock download finished but no files were written. "
-                "Unset QUBE_BOOTSTRAP_MOCK_DOWNLOAD or use QUBE_BOOTSTRAP_REAL_DOWNLOAD=1."
-            )
-        else:
-            result["ok"] = True
-
-    def _on_failed(err: str) -> None:
-        result["err"] = err or "Download failed."
-
-    worker.finished_ok.connect(_on_ok)
-    worker.failed.connect(_on_failed)
-    worker.start()
-    worker.wait()
-
-    try:
-        progress_dlg.accept()
-    except Exception:
-        pass
-
-    if not result["ok"]:
-        PrestigeDialog(
+    label = BOOTSTRAP_MODELS[model_id].label
+    work = _going.get(model_id.value)
+    if work is None:
+        confirm = PrestigeDialog(
             parent,
-            "Download failed",
-            str(result["err"] or "Model download failed."),
+            f"Download {label}?",
+            format_bootstrap_model_confirm_body(model_id, feature_label=feature_label),
             is_dark=is_dark,
             tone="danger",
-        ).exec()
-        return False
+            dialog_width=460,
+        )
+        if not confirm.exec():
+            return False
 
-    apply_downloaded_bootstrap_model(model_id)
-    _reload_runtime_for_model(parent, model_id)
-    return model_is_present(model_id)
+        def _use(used_mock: bool) -> str:
+            if used_mock:
+                return (
+                    "Mock download finished but no files were written. "
+                    "Unset QUBE_BOOTSTRAP_MOCK_DOWNLOAD or use QUBE_BOOTSTRAP_REAL_DOWNLOAD=1."
+                )
+            apply_downloaded_bootstrap_model(model_id)
+            _reload_runtime_for_model(parent, model_id)
+            return "" if model_is_present(model_id) else "The files aren't complete. Please try again."
+
+        work = _Work(model_id.value, label, parent.window(), BootstrapModelDownloadWorker(model_id), _use)
+    return _wait_for(
+        work,
+        parent,
+        f"Downloading {label}",
+        "This can take a while. You can hide this window: Qube goes on and tells you when it's done.",
+        failed_title="Download failed",
+        is_dark=is_dark,
+    )
 
 
 def _reload_runtime_for_model(parent: QWidget, model_id: BootstrapModelId) -> None:
@@ -194,81 +239,56 @@ def ensure_search_models_for_feature(
     if is_dark is None:
         is_dark = getattr(parent.window(), "_is_dark_theme", True)
 
-    confirm = PrestigeDialog(
-        parent,
-        "Prepare search models?",
-        (
-            f"{feature_label} needs the active Fast/Balanced/Power search preset.\n\n"
-            "Download and load it now? (Requires internet on first use.)"
-        ),
-        is_dark=is_dark,
-        tone="danger",
-        dialog_width=420,
-    )
-    if not confirm.exec():
-        return False
-
-    from ui.views.settings.handlers.bootstrap_downloads import EmbeddingWarmupWorker
-
-    worker = EmbeddingWarmupWorker()
-    progress_dlg = PrestigeDialog(
-        parent,
-        "Preparing search models",
-        "Downloading and loading the active search preset…",
-        is_dark=is_dark,
-        show_cancel=False,
-    )
-    progress_dlg.show()
-
-    result: dict[str, Any] = {"ok": False, "err": None}
-
-    def _on_ok() -> None:
-        result["ok"] = True
-
-    def _on_failed(message: str) -> None:
-        result["err"] = message
-
-    worker.finished_ok.connect(_on_ok)
-    worker.failed.connect(_on_failed)
-    worker.start()
-    worker.wait()
-
-    try:
-        progress_dlg.accept()
-    except Exception:
-        pass
-
-    if not result["ok"]:
-        PrestigeDialog(
+    work = _going.get("search")
+    if work is None:
+        confirm = PrestigeDialog(
             parent,
-            "Search models not ready",
-            str(result["err"] or "Could not prepare search models."),
+            "Prepare search models?",
+            (
+                f"{feature_label} needs the active Fast/Balanced/Power search preset.\n\n"
+                "Download and load it now? (Requires internet on first use.)"
+            ),
             is_dark=is_dark,
             tone="danger",
-        ).exec()
-        return False
+            dialog_width=420,
+        )
+        if not confirm.exec():
+            return False
 
-    window = parent.window()
-    workers = getattr(window, "workers", None) or {}
-    settings_view = getattr(window, "_settings_view", None)
-    if settings_view is not None and hasattr(settings_view, "_reload_embedder_from_settings"):
-        settings_view._reload_embedder_from_settings()
-        if hasattr(settings_view, "embedding_model_changed"):
-            settings_view.embedding_model_changed.emit()
-    llm = workers.get("llm")
-    if llm is not None:
-        try:
-            from rag.embedder import EmbeddingModel
+        from ui.views.settings.handlers.bootstrap_downloads import EmbeddingWarmupWorker
 
-            embedder = EmbeddingModel()
-            llm.embedder = embedder
-            workers["embedder"] = embedder
-            from workers.intent_router import EmbeddingCache
+        def _use() -> str:
+            window = parent.window()
+            workers = getattr(window, "workers", None) or {}
+            settings_view = getattr(window, "_settings_view", None)
+            if settings_view is not None and hasattr(settings_view, "_reload_embedder_from_settings"):
+                settings_view._reload_embedder_from_settings()
+                if hasattr(settings_view, "embedding_model_changed"):
+                    settings_view.embedding_model_changed.emit()
+            llm = workers.get("llm")
+            if llm is not None:
+                try:
+                    from rag.embedder import EmbeddingModel
 
-            llm.embedding_cache = EmbeddingCache(embedder)
-        except Exception:
-            logger.debug("Embedder reload after search warmup failed", exc_info=True)
-    return probe_embedding_preset_available()
+                    embedder = EmbeddingModel()
+                    llm.embedder = embedder
+                    workers["embedder"] = embedder
+                    from workers.intent_router import EmbeddingCache
+
+                    llm.embedding_cache = EmbeddingCache(embedder)
+                except Exception:
+                    logger.debug("Embedder reload after search warmup failed", exc_info=True)
+            return "" if probe_embedding_preset_available() else "Could not prepare search models."
+
+        work = _Work("search", "The search models", parent.window(), EmbeddingWarmupWorker(), _use)
+    return _wait_for(
+        work,
+        parent,
+        "Preparing search models",
+        "Downloading and loading the active search preset. You can hide this window: Qube goes on and tells you when it's done.",
+        failed_title="Search models not ready",
+        is_dark=is_dark,
+    )
 
 
 def show_connections_after_first_start(window, first_start: bool) -> None:

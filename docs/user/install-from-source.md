@@ -55,9 +55,7 @@ pip install -r requirements-dev.txt
 python main.py
 ```
 
-On the **first run**, Qube downloads Kokoro TTS weights (roughly **400 MB**) into your models directory. **Chat `.gguf` weights are not pulled automatically** — use **Model Manager** when you are ready.
-
-Packaged Windows builds use a first-run bootstrap consent dialog and phased downloads; source runs follow the same model layout under `~/.qube/` (see `core/paths.py`).
+On the **first run**, Qube asks which models to download: the search models, a small helper model and a chat model are ticked. The two voice models are optional, and Qube offers them when you switch voice on. More chat models are in **Model Manager**. Everything goes to `~/.qube/models` (see `core/paths.py`).
 
 ---
 
