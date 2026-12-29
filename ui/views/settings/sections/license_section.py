@@ -8,6 +8,7 @@ from core.licensing.license_schema import LICENSE_FILE_EXTENSION
 from core.licensing.store import default_license_cache_path
 from ui.components.brand_buttons import apply_brand_danger, apply_brand_primary
 from ui.views.settings.license_status_ui import build_license_status_banner
+from ui.views.settings.policy_notice import policy_license_notice
 from ui.views.settings.settings_card_style import begin_settings_section_card
 from ui.views.settings.widgets import (
     add_settings_card_form,
@@ -42,6 +43,10 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     add_settings_full_width_row(
         license_form, build_license_status_banner(host, is_dark=is_dark)
     )
+
+    notice = policy_license_notice(host, is_dark=is_dark)
+    if notice:
+        add_settings_full_width_row(license_form, notice)
 
     host.license_status_lbl = QLabel("")
     host.license_status_lbl.setWordWrap(True)

@@ -35,7 +35,7 @@ def bench(_bench: Any, monkeypatch: pytest.MonkeyPatch) -> Any:
     _bench.worker._always_thinks.clear()
     yield _bench
     _bench.worker._always_thinks.clear()
-    for name in (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID):
+    for name in (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_USED_WITHOUT_CHOICE, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID):
         get_settings_store().remove(name)
 
 
@@ -68,11 +68,11 @@ def test_the_first_reply_comes_without_thinking(bench: Any, monkeypatch: pytest.
     assert _facts() == {"thinks": "marked", "thinking_off": "effort"}
 
 
-def test_without_the_key_the_first_reply_finds_it_out(bench: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_without_the_key_the_first_thought_finds_it_out(bench: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     _use(bench, monkeypatch)
     bench.server.reply = _by_wish
     assert _facts() == {} and not bench.worker.may_choose_to_think()
-    assert bench.ask(think=False).saved_reply == "Thought through." and _asked(bench) == [None]
+    assert bench.ask(think=False).saved_reply == "Fine." and _asked(bench) == [None, "none"]
 
 
 def test_with_think_on_the_first_reply_has_room_for_it(bench: Any, monkeypatch: pytest.MonkeyPatch) -> None:

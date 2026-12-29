@@ -20,6 +20,7 @@ from core.app_settings import (
     DEFAULT_ENGINE_MODE,
     get_engine_mode,
     get_inference_active_connection_id,
+    set_inference_used_without_choice,
     get_internal_model_path,
     get_internal_n_gpu_layers,
     get_internal_n_threads,
@@ -67,6 +68,7 @@ from core.inference.connections import ConnectionStore, InferenceConnection, mod
 from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
 from core.inference.errors import Failure, RequestFailed, from_stream, may_be_cut, other_model, too_long_alone
 from core.inference.reasoning import WasReasoning, separate
+from core.unanswered import without_unanswered
 from core.inference.request_builder import chat_request, normalize_roles, prompt_tokens as request_tokens, without_oldest
 from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
@@ -726,7 +728,10 @@ class LLMWorker(QThread):
 
     # Per-message cap before sending to the API (single huge assistant/user blobs).
     CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS = 14000
-    _WITHOUT_THINKING = "The model's thinking led to no answer, so Qube asked again without it. Check this reply carefully."
+    _WITHOUT_THINKING = {  # by how the thinking ended
+        "ended": "The model thought, but gave no answer, so Qube asked again without thinking. Check this reply carefully.",
+        "tokens": "The model thought for too long without reaching an answer, so Qube asked again without thinking. Check this reply carefully.",
+    }
     _SHORTENED = "\n\n[…message truncated for context window]"
 
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
@@ -844,6 +849,8 @@ class LLMWorker(QThread):
         if self.connection is server.connection:  # the user may have picked another meanwhile
             self.connection = ready
         server.connection = ready
+        if ready.managed and not get_inference_active_connection_id():
+            set_inference_used_without_choice(ready.id)  # if the organisation takes it back, no other server gets the chats unasked
         return ready
 
     def _with_helper_model(self, connection: InferenceConnection) -> InferenceConnection:
@@ -1576,10 +1583,11 @@ class LLMWorker(QThread):
                 if name and name != known:
                     ConnectionStore().learn(connection, model, thinking_off=name)
                 reply.reasoned, reply.first_reasoning_at = True, first.first_reasoning_at
-                self._turn_reasoning_info = {**(self._turn_reasoning_info or {}), "cut_short": "ended" if first.finish == "stop" else "tokens"}
+                ended = "ended" if first.finish == "stop" else "tokens"
+                self._turn_reasoning_info = {**(self._turn_reasoning_info or {}), "cut_short": ended}
                 self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
                 self.turn_notice.emit(self.session_id or "", {
-                    "kind": "answered_without_thinking", "message_id": str(self._turn_last_user_msg_id or ""), "message": self._WITHOUT_THINKING,
+                    "kind": "answered_without_thinking", "message_id": str(self._turn_last_user_msg_id or ""), "message": self._WITHOUT_THINKING[ended],
                 })
                 return reply
             if self._cancel_requested or not (reply.reasoned or (reply.failure is not None and not_known_to(reply.failure))):
@@ -3491,6 +3499,7 @@ class LLMWorker(QThread):
         # U26c: read before the history is shortened, so a long chat never counts as a new one.
         first_message = len(history) == 1 and not getattr(self, "_turn_attachments", None)
         self._tell_if_shortened(history)
+        history = without_unanswered(history)
         history = self._bound_session_history(history)
         clean_prompt = self.prompt.lower().strip()
 
@@ -6428,6 +6437,7 @@ class LLMWorker(QThread):
             ways = [] if always else switches_for(facts, self._turn_think)
             known_way = facts.get("thinking_off")
             asked_without = bool(ways)
+            finding_out = self._turn_think is False and not always and not facts.get("thinks") and not facts.get("thinks_when_asked")
             while True:
                 switch = ways[0] if ways else ""
                 room = answer_limit if switch else wanted
@@ -6446,8 +6456,18 @@ class LLMWorker(QThread):
                     reader.events(lambda: self._cancel_requested), connection,
                     bound=self._reply_bound(answer_limit, max_tokens, wished=wished),
                     answer_limit=answer_limit if thinks and not switch else None, unmarked=thinks == "unmarked",
-                    off=("known" if switch == known_way else "trial") if switch else "",
+                    off=("known" if switch == known_way else "trial") if switch else "unknown" if finding_out else "",
                 )
+                if finding_out and reply.stopped_thinking and not self._cancel_requested:
+                    # Think is off, and nobody knew that this model thinks: a new server, or no test yet. Its first words tell.
+                    finding_out, asked_without, thinks = False, True, "marked"
+                    ConnectionStore().learn(connection, self._external_model_name(), thinks=thinks)
+                    facts = {**facts, "thinks": thinks}
+                    ways = switches_for(facts, False)
+                    wished = answer_limit + CHAT_ALLOWANCE_TOKENS  # for a model that no switch stops
+                    wanted = max(answer_limit, min(wished, self._most_the_context_limit_allows()))
+                    consumer, reply = _afresh("Thinks")
+                    continue
                 refused = reply.failure is not None and not_known_to(reply.failure)
                 if on and refused and not self._cancel_requested:
                     on = {}
@@ -7223,7 +7243,7 @@ class LLMWorker(QThread):
         self.connection = ConnectionStore().typed(ConnectionStore().active())
         logger.info("[LLM] External requests go to %s (%s)", self.connection.label, self.connection.server_type)  # no address in a log
         chosen = get_inference_active_connection_id()
-        if chosen and chosen != self.connection.id:
+        if self.connection.is_none or chosen and chosen != self.connection.id:
             logger.warning("[LLM] The chosen connection can't be used: it was deleted, its address isn't valid, or the organisation doesn't allow it")
 
     def set_temperature(self, val: float):

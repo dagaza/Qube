@@ -97,7 +97,9 @@ def test_the_button_goes_when_the_model_always_thinks(bench) -> None:
 
 def test_the_first_reply_that_thinks_brings_the_button(bench) -> None:
     assert not shown(bench)
-    bench.server.reply = stream(reasoning("Hm."), text("Fine."), finish())
+    fine, thinks = stream(text("Fine."), finish()), stream(reasoning("Hm."), text("Fine."), finish())
+    bench.server.reply = lambda handler, body: (fine if "reasoning_effort" in body else thinks)(handler, body)
+    assert not app_settings.is_think_on()
     turn = bench.ask(think=app_settings.is_think_on())
     bench.view.on_llm_response_finished(turn.session, turn.final)
     assert shown(bench)

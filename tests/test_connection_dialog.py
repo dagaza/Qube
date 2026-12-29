@@ -1,4 +1,4 @@
-"""Settings → Manage connections… (external inference plan, §5.14, C12b). Made-up servers and keys."""
+"""Settings → Manage connections (external inference plan, §5.14, C12b). Made-up servers and keys."""
 from __future__ import annotations
 
 import shutil
@@ -22,7 +22,7 @@ from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import FakeInferenceServer, error, finish, model_list, stream, text
 from tests.fixtures.made_up_ca import MadeUpCa
 from ui.views.settings.connection_dialog import ConnectionDialog
-from ui.views.settings.handlers.ai_models import MANAGE_CONNECTIONS, AiModelsHandlersMixin, provider_choices
+from ui.views.settings.handlers.ai_models import AiModelsHandlersMixin, provider_choices
 
 pytestmark = pytest.mark.ui
 
@@ -503,7 +503,7 @@ def test_the_built_in_ones_can_only_be_tested(open_dialog, label) -> None:
     _choose(dialog, label)
     assert dialog._builtin_note.text().startswith(f"{label} comes with Qube") and dialog._builtin_note.isVisible()
     assert all(edit.isReadOnly() for edit in dialog._edits.values()) and not any(c.isEnabled() for c in dialog._choices.values())
-    assert not any(b.isEnabled() for b in (dialog.save_btn, dialog.delete_btn)) and dialog.test_btn.isEnabled()
+    assert not any(b.isVisible() for b in (dialog.save_btn, dialog.delete_btn, dialog.delete_key_btn)) and dialog.test_btn.isEnabled()
     assert dialog.use_btn.isEnabled() == (label == "Ollama")
 
 
@@ -677,16 +677,34 @@ def test_names_for_screen_readers(open_dialog) -> None:
     assert all(f.accessibleName() for f in fields) and len({f.accessibleName() for f in fields}) == len(fields)
 
 
+def test_it_opens_with_the_connection_in_use(open_dialog, store) -> None:
+    own = store.add("https://models.example.test", label="Mine")
+    store.set_active(own.id)
+    dialog = open_dialog()
+    assert dialog.name_edit.text() == "Mine" and dialog.connection_list.currentItem().text().startswith("Mine")
+    assert dialog.save_btn.isVisible() and dialog.delete_btn.isVisible() and not dialog.delete_key_btn.isVisible()
+    dialog.new_btn.click()
+    assert dialog.save_btn.isVisible() and not dialog.delete_btn.isVisible()
+
+
+def test_it_opens_with_the_first_one_when_the_one_in_use_is_gone(open_dialog, store) -> None:
+    app_settings.set_inference_active_connection_id("gone")
+    dialog = open_dialog()
+    assert dialog._shown_id == LMSTUDIO_ID and dialog.use_btn.isEnabled()
+    dialog.use_btn.click()
+    assert store.active().id == LMSTUDIO_ID
+
+
 def test_the_menu_lists_every_connection_once(store) -> None:
     for _ in range(3):
         store.add("https://models.example.test", label="Gateway")
     entries = provider_choices()
     assert [label for label, _id in entries] == ["LM Studio (Port 1234)", "Ollama (Port 11434)", "Gateway (models.example.test)",
-                                                 "Gateway (models.example.test) 2", "Gateway (models.example.test) 3", "Manage connections…"]
-    assert len({i for _label, i in entries}) == 6 and entries[-1][1] == MANAGE_CONNECTIONS
+                                                 "Gateway (models.example.test) 2", "Gateway (models.example.test) 3"]
+    assert len({i for _label, i in entries}) == 5
 
 
-def test_the_menu_opens_it_and_the_worker_follows(store, monkeypatch) -> None:
+def test_the_cogwheel_opens_it_and_the_worker_follows(store, monkeypatch) -> None:
     opened, happened = [], []
 
     class _Host(QWidget, AiModelsHandlersMixin):
@@ -698,9 +716,7 @@ def test_the_menu_opens_it_and_the_worker_follows(store, monkeypatch) -> None:
 
     host = _Host()
     monkeypatch.setattr(mod, "show_connections", lambda parent, is_dark: opened.append((parent, is_dark)))
-    host._on_provider_selected(MANAGE_CONNECTIONS)
-    assert opened == [], "once the menu is closed"
-    _wait(lambda: opened)
+    host._manage_connections()
     assert opened == [(host, False)] and happened == ["reload", "label"] and set(BUILTINS) == {LMSTUDIO_ID, OLLAMA_ID}
 
 
@@ -874,3 +890,18 @@ def test_a_test_finds_out_that_the_server_may_unload(open_dialog, server) -> Non
     assert not dialog.unloads_label.isVisible()
     _test(dialog)
     assert dialog.unloads_label.isVisible() and dialog.unloads_label.text().startswith("LM Studio may unload")
+
+
+def test_the_menus_show_their_entries(store, asked) -> None:
+    """In a window over Qube's, as in the app. While it is built it is 30 pixels high, and the menus must not keep that."""
+    host = QWidget()
+    host.resize(1200, 800)
+    dialog = ConnectionDialog(host, is_dark=True)
+    dialog.show()
+    QApplication.processEvents()
+    for name, choice in dialog._choices.items():
+        choice.menu().aboutToShow.emit()
+        entries = choice.menu().actions()[0].defaultWidget()
+        assert entries.count() >= 3 and entries.height() >= entries.sizeHintForRow(0) * entries.count(), name
+    dialog.close()
+    host.deleteLater()

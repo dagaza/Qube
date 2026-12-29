@@ -39,7 +39,7 @@ These settings apply to **main chat completions** in Conversations (not sidecar/
 | Control | What it does |
 |---------|----------------|
 | **Connection** | The server that answers: **LM Studio**, **Ollama**, or one you added |
-| **Manage connections…** | The last entry under **Connection**. Add, change, test and delete servers. Qube keeps the API key of a server in your system's keychain. See [Connect to a company or cloud model](../../faq/connect-to-a-company-or-cloud-model.md) |
+| **Manage connections** | The cogwheel next to **Connection**. Add, change, test and delete servers. Qube keeps the API key of a server in your system's keychain. See [Connect to a company or cloud model](../../faq/connect-to-a-company-or-cloud-model.md) |
 | **Model** | One of the server's models. **Loaded model** leaves it to the server; **Type a name…** takes one it doesn't list |
 | **Refresh** | Asks the server for its models again |
 | Status line | Whether the server is connected, where it is, how large its context window is, and whether the model thinks before it answers. If Qube can't reach it, why |
@@ -69,7 +69,7 @@ AI models settings, native engine, local LLM, external server, connection, API k
 
 ## How to…
 
-1. **Select an engine** — Use **AI Engine** to switch between **Internal Engine (native)** and **External Server**. With an External Server, pick **Connection** and **Model**. **Manage connections…** adds a server.
+1. **Select an engine** — Use **AI Engine** to switch between **Internal Engine (native)** and **External Server**. With an External Server, pick **Connection** and **Model**. The cogwheel next to **Connection** adds a server.
 2. **Manage local model files** — Under **Local models**, review **Model storage**, files **On this device**, and the **Active model** label. Use **Use selected**, **Refresh**, or **Delete** as needed.
 3. **Load on startup** — Toggle **Load last used model on startup** if you want Qube to reopen your last Internal Engine model automatically.
 4. **Tune generation** — Adjust **Temperature**, **Context limit**, **Limit maximum reply length**, and **Chat history**. Read [Generation parameters FAQ](../../faq/generation-parameters.md) for how these share the context window. Unlock **Show advanced generation settings** for sampling penalties.

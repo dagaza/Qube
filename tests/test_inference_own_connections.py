@@ -287,7 +287,7 @@ def test_an_address_never_gets_into_the_log(bench, store, caplog) -> None:
         _write({own.id: {"base_url": "https://name:made-up@models.example.com"}})
         app_settings.set_inference_active_connection_id(own.id)
         bench.worker.reload_connection()
-    assert bench.worker.connection == LMSTUDIO and any("can't be used" in m for m in log) and any("go to Mine" in m for m in log)
+    assert bench.worker.connection.is_none and any("can't be used" in m for m in log) and any("go to Mine" in m for m in log)
     assert not any("example.com" in m or "made-up" in m for m in log)
 
 

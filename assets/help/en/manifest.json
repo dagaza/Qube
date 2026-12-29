@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.73",
+  "corpus_version": "1.0.74",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -2320,7 +2320,7 @@
       ],
       "doc_id": "faq.connect_other_server",
       "heading": "How to add a connection",
-      "answer": "Open **Settings \u2192 AI & Models**, set **AI Engine** to **External Server** and choose **Manage connections\u2026** under **Connection**. Click **New**, enter the **Address** and, if the server wants one, a key, then click **Test connection**. **Save** and **Use this connection** finish it. Qube asks you before the first message goes to a server that isn't on this computer.",
+      "answer": "Open **Settings \u2192 AI & Models**, set **AI Engine** to **External Server** and click the cogwheel next to **Connection**. Click **New**, enter the **Address** and, if the server wants one, a key, then click **Test connection**. **Save** and **Use this connection** finish it. Qube asks you before the first message goes to a server that isn't on this computer.",
       "action_id": "open_settings_ai_models"
     },
     {
@@ -2750,7 +2750,7 @@
       ],
       "doc_id": "features.settings.ai_models",
       "heading": "AI Engine & model path",
-      "answer": "Open **Settings \u2192 AI & Models**. Set **AI Engine** to **Internal Engine (native)** and pick a `.gguf` under **Local models**, or to **External Server** and pick its **Connection** and **Model**. **Manage connections\u2026** adds a server.",
+      "answer": "Open **Settings \u2192 AI & Models**. Set **AI Engine** to **Internal Engine (native)** and pick a `.gguf` under **Local models**, or to **External Server** and pick its **Connection** and **Model**. The cogwheel next to **Connection** adds a server.",
       "action_id": "open_settings_ai_models"
     },
     {

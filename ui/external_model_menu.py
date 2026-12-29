@@ -49,19 +49,19 @@ class ExternalModelMenu(QObject):
         metrics = self._button.fontMetrics()
         width = max(100, min(self._button.width(), self._window.tools_content.width()) - 56)  # the button's is too large until it is shown
         self._button.setText(metrics.elidedText(model_text(connection), Qt.TextElideMode.ElideMiddle, width))
-        self._button.setToolTip(f"{connection.label}: {model_tooltip(connection)}")
+        self._button.setToolTip(f"{connection.label}: {model_tooltip(connection)}" if not connection.is_none else ConnectionStore().why_none())
         self._button.setEnabled(True)
-        self._name_the_server(connection.label)
+        self._name_the_server(connection)
 
-    def _name_the_server(self, name: str) -> None:
+    def _name_the_server(self, connection: InferenceConnection) -> None:
         """The heading above the button. "External" would sound like the internet, also for Ollama on this computer."""
-        title = self._window._tools_llm_title
+        name, title = connection.label, self._window._tools_llm_title
         margins = self._window.tools_content.layout().contentsMargins()
         width = self._window.tools_content.width() - margins.left() - margins.right()
         title.ensurePolished()  # its font comes from the theme
         title.setTextFormat(Qt.TextFormat.PlainText)  # the user can have typed the name
         title.setText(title.fontMetrics().elidedText(name.upper(), Qt.TextElideMode.ElideRight, width))
-        title.setToolTip(f"{name} answers your chats, instead of Qube's own engine.")
+        title.setToolTip(ConnectionStore().why_none() if connection.is_none else f"{name} answers your chats, instead of Qube's own engine.")
 
     def _build(self) -> None:
         if self._menu is not None:
@@ -81,19 +81,23 @@ class ExternalModelMenu(QObject):
             item.setData(Qt.ItemDataRole.UserRole, model)
             self._list.addItem(item)
         given = self._connection.model_given
-        note = given_model_text() if given else self._note
+        note = given_model_text() if given else "Choose a connection in Settings → AI & Models" if self._connection.is_none and self._any() else self._note
         if note:
             item = QListWidgetItem(note)
             item.setFlags(Qt.ItemFlag.NoItemFlags)  # only to be read
-            self._list.insertItem(self._list.count() - (0 if given else 1), item)
+            self._list.insertItem(self._list.count() - (0 if given or self._connection.is_none else 1), item)
         self._list.ensurePolished()
         height = max(_ROW_HEIGHT, self._list.sizeHintForRow(0))
         self._list.setFixedHeight(min(self._list.count() * height + 10, int(self._window.height() * 0.5)))
         self._fills += 1
         self._menu.actions()[0].setData(self._fills)  # a changed entry makes Qt measure the menu again, also one that was open before
 
+    @staticmethod
+    def _any() -> bool:
+        return bool(ConnectionStore().all())
+
     def _on_open(self) -> None:
-        if self._connection.model_given:
+        if self._connection.model_given or self._connection.is_none:
             return  # there is nothing to choose
         self._question += 1
         if self._models is None:

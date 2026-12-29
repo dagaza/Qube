@@ -13,7 +13,12 @@
   "qube.inference.activeConnectionId": {
     "type": "string",
     "default": "",
-    "description": "The inference connection used by the external engine: builtin:lmstudio, builtin:ollama, or the id of one in qube.inference.connections. Empty means LM Studio."
+    "description": "The inference connection used by the external engine: builtin:lmstudio, builtin:ollama, or the id of one in qube.inference.connections. Empty means your organisation's server, or LM Studio."
+  },
+  "qube.inference.usedWithoutChoice": {
+    "type": "string",
+    "default": "",
+    "description": "Your organisation's server that your chats went to without a choice of yours. Qube writes it, to tell you when that server is gone."
   },
   "qube.inference.consents": {
     "type": "object",

@@ -121,6 +121,7 @@ from core.composer_discoverability import (
 )
 from core.composer_attachments import (
     ComposerAttachment,
+    pasted_as_text,
     resolve_attachment_routing,
     validate_file_token,
 )
@@ -1489,6 +1490,26 @@ class ChatComposerEdit(QPlainTextEdit):
         self._mention_arm_count = 0
         self._mention_arm_modifiers = Qt.KeyboardModifier.NoModifier
         self._mention_arm_trigger_key = Qt.Key.Key_unknown
+
+    _OWN_TEXT = "application/x-qube-message"
+
+    def createMimeDataFromSelection(self):  # noqa: N802 (Qt)
+        data = super().createMimeDataFromSelection()
+        data.setData(self._OWN_TEXT, b"1")
+        return data
+
+    def insertFromMimeData(self, source) -> None:  # noqa: N802 (Qt)
+        """Paste and drop. Only what was copied in this box keeps its tokens."""
+        if source is None or not source.hasText() or source.hasFormat(self._OWN_TEXT):
+            super().insertFromMimeData(source)
+            return
+        text = source.text()
+        plain = pasted_as_text(text)
+        if plain == text:
+            super().insertFromMimeData(source)
+            return
+        self.textCursor().insertText(plain)
+        self.ensureCursorVisible()
 
     def bind_mention_host(self, host) -> None:
         """Attach ConversationsView (or compatible) for db/session/store context."""

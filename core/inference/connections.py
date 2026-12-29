@@ -30,6 +30,7 @@ from core.policy.addresses import has_dots
 LMSTUDIO_ID = "builtin:lmstudio"
 OLLAMA_ID = "builtin:ollama"
 _BUILTIN = "builtin:"
+NO_CONNECTION_ID = "none:"
 TRIAL = "test:"  # begins the id that a test has when its key isn't saved yet
 SAMPLING_MODES = ("auto", "model_defaults", "qube_settings")  # CD20
 
@@ -91,6 +92,11 @@ class InferenceConnection:
         return self.id.startswith(policy.MANAGED)
 
     @property
+    def is_none(self) -> bool:
+        """There is no server to ask: see ``NO_CONNECTION``."""
+        return self.id == NO_CONNECTION_ID
+
+    @property
     def own(self) -> bool:
         """The user has added it. Neither LM Studio nor Ollama, which come with Qube, nor an organisation's."""
         return _is_own(self.id)
@@ -117,6 +123,10 @@ class InferenceConnection:
         """By the address alone, so the UI thread may ask. A name that leads here isn't looked up."""
         return says_this_computer(host_of(self.base_url))
 
+
+# In use when the server that was used is gone, or none is allowed. Nothing is sent then: another server that the user didn't
+# choose, such as LM Studio, would get their messages.
+NO_CONNECTION = InferenceConnection(NO_CONNECTION_ID, "No connection", "openai", "")
 
 # 127.0.0.1, because "localhost" can mean ::1, where these servers don't listen.
 BUILTINS = {
@@ -253,7 +263,7 @@ def checked_field(name: str, value: Any) -> Any:
 
 
 def _is_own(connection_id: str) -> bool:
-    return not connection_id.startswith((_BUILTIN, policy.MANAGED, TRIAL))
+    return not connection_id.startswith((_BUILTIN, policy.MANAGED, TRIAL, NO_CONNECTION_ID))
 
 
 def _read(connection_id: str, saved: Any) -> InferenceConnection | None:
@@ -298,15 +308,25 @@ class ConnectionStore:
         return replace(fixed, model=model.strip()) if isinstance(model, str) and not fixed.model else fixed
 
     def get(self, connection_id: str) -> InferenceConnection:
-        """The connection, or LM Studio's when there is no such one. When that isn't allowed either, the client says so."""
-        return self.find(connection_id) or self._saved(LMSTUDIO_ID)
+        """The connection, or ``NO_CONNECTION``."""
+        return self.find(connection_id) or NO_CONNECTION
 
     def active(self) -> InferenceConnection:
-        """The one in use. Without a saved choice it is ``fallback``; the same when the organisation took back the chosen one, or
-        doesn't allow it."""
+        """The one in use. Without a saved choice it is ``fallback``. When the chosen one can't be used any more, it is the
+        organisation's, or none: ``why_none`` says so then."""
         chosen = app_settings.get_inference_active_connection_id()
+        if found := self.find(chosen):
+            return found
         lost = chosen and not chosen.startswith(policy.MANAGED) and restrictions.own_connections()  # its address isn't valid, for example
-        return self.find(chosen) or (self.get(chosen) if lost else self.fallback())
+        if policy.default() and not lost:
+            return self.fallback()
+        return NO_CONNECTION if chosen or app_settings.get_inference_used_without_choice() else self.fallback()
+
+    def why_none(self) -> str:
+        """For the user, while ``active`` is ``NO_CONNECTION``."""
+        if not self.all():
+            return f"{policy.organisation(first=True)} doesn't allow any of the connections here. Ask whoever looks after your computer."
+        return "The connection that Qube used isn't available any more. Choose another one under Connection in Settings → AI & Models."
 
     def fallback(self) -> InferenceConnection:
         """For whoever chose no server: the organisation's (CD73), else LM Studio's, where requests always went (CD36). It isn't
@@ -318,12 +338,13 @@ class ConnectionStore:
         if self.find(connection_id) is None:
             raise KeyError(connection_id)
         app_settings.set_inference_active_connection_id(connection_id)
+        app_settings.set_inference_used_without_choice("")
         return self.active()
 
     def choose_if_none(self) -> InferenceConnection:
         """For a user's first switch to the external engine: the server that answers, LM Studio before Ollama (CD36).
         Nothing to choose with an organisation's server: ``fallback`` has it."""
-        if not policy.default() and not app_settings.get_inference_active_connection_id():
+        if not policy.default() and not app_settings.get_inference_active_connection_id() and not app_settings.get_inference_used_without_choice():
             allowed = [c for c in BUILTINS.values() if self.find(c.id)]
             answering = (c.id for c in allowed if c.port and is_port_open(c.port))
             if chosen := next(answering, allowed[0].id if allowed else ""):

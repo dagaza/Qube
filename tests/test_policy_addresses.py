@@ -25,7 +25,8 @@ from tests.fixtures.made_up_policy import use_policy
 from tests.test_inference_provider_choice import _bench, _start, app, bench, open_ports  # noqa: F401 - fixtures
 from tests.test_policy_restrictions import GPU, ID, NOT_ENFORCED, open_panel, saved, team  # noqa: F401 - fixtures
 from ui.views.settings.connection_dialog import ConnectionDialog
-from ui.views.settings.handlers.ai_models import NO_CONNECTION, provider_choices
+from ui.views.settings.external_model_row import NO_SERVER
+from ui.views.settings.handlers.ai_models import NONE_ALLOWED, provider_choices
 from ui.views.settings.policy_notice import policy_text
 
 TIMEOUTS = (5.0, 5.0)
@@ -131,8 +132,8 @@ def test_only_what_fits_can_be_chosen(saved: Any, team: Any, monkeypatch: pytest
     store.set_active(bad.id)
     kept = app_settings.get_inference_connections()
     use_policy(monkeypatch, GPU, allowed_base_urls=["https://gpu.example.com", "https://a.example.net", "http://127.0.0.1:11434"])
-    assert _ids() == [ID, OLLAMA_ID, good.id] and [i for _label, i in provider_choices()][:-1] == _ids()
-    assert store.active().id == LMSTUDIO_ID, "where it always went; the client refuses that one here"
+    assert _ids() == [ID, OLLAMA_ID, good.id] and [i for _label, i in provider_choices()] == _ids()
+    assert store.active().is_none, "no other one gets the chats unasked"
     with pytest.raises(KeyError):
         store.set_active(bad.id)
     for change in (lambda: store.add("https://c.example.net"), lambda: store.update(good.id, base_url="https://c.example.net")):
@@ -145,7 +146,7 @@ def test_only_what_fits_can_be_chosen(saved: Any, team: Any, monkeypatch: pytest
 
 def test_the_default_has_to_fit_too(saved: Any, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
     use_policy(monkeypatch, GPU, default_connection="gpu", allowed_base_urls=[RULE])
-    assert ConnectionStore().active().id == LMSTUDIO_ID and _ids() == []
+    assert ConnectionStore().active().is_none and _ids() == []
     assert restrictions.why_not(own=False, url=GPU["base_url"]) == f"Example Ltd doesn't allow this server's address. {NONE}"
 
 
@@ -261,18 +262,22 @@ def test_the_notice(saved: Any, team: Any, monkeypatch: pytest.MonkeyPatch, infe
     assert policy_text(policy.state()).split("\n")[1:] == [f"•  {NOT_ENFORCED}"]
 
 
+NOT_ONE = "Example Ltd doesn't allow any of the connections here. Ask whoever looks after your computer."
+
+
 def test_settings_when_none_is_allowed(app: Any, team: Any, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
     use_policy(monkeypatch, engine="external", allowed_base_urls=[])
     app.settings._sync_pro_features_after_license_change()
-    assert app.settings.provider_selector.text() == NO_CONNECTION and app.llm_worker.engine_mode == "external"
-    app.settings.external_model_row._save("typed")  # by hand, in Settings
+    assert app.settings.provider_selector.text() == NONE_ALLOWED and app.llm_worker.engine_mode == "external"
+    row = app.settings.external_model_row
+    assert not row.selector.isEnabled() and row.selector.text() == NO_SERVER and row.notice.text() == NOT_ONE and app.settings.connections_btn.isEnabled()
     with pytest.raises(RequestFailed) as failed:
         app.llm_worker._connection_for_request()
-    assert failed.value.failure.message == f"Nothing was sent to LM Studio. Example Ltd doesn't allow this server's address. {NONE}"
+    assert failed.value.failure.message == f"Nothing was sent. {NOT_ONE}"
     assert connection_report(app.llm_worker.connection)
     team(False)
     app.settings._sync_pro_features_after_license_change()
-    assert app.settings.provider_selector.text() != NO_CONNECTION
+    assert app.settings.provider_selector.text() != NONE_ALLOWED
 
 
 @pytest.fixture
@@ -307,7 +312,7 @@ def test_the_window_when_none_is_allowed_or_can_be_added(open_dialog: Any, monke
     dialog = open_dialog()
     dialog.address_edit.setText("https://far.example.com/v1")
     dialog._sync()
-    assert dialog.address_edit.isReadOnly() and not any(b.isEnabled() for b in (dialog.new_btn, dialog.save_btn, dialog.test_btn, dialog.use_btn, dialog.delete_btn))
+    assert dialog.address_edit.isReadOnly() and not any(b.isEnabled() for b in (dialog.new_btn, dialog.save_btn, dialog.test_btn, dialog.use_btn)) and dialog.delete_btn.isHidden()
 
 
 def test_a_typed_key_can_be_tested_where_own_servers_are_switched_off(open_dialog: Any, qtbot: Any, monkeypatch: pytest.MonkeyPatch) -> None:

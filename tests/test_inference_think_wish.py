@@ -85,11 +85,33 @@ def test_a_model_that_was_never_seen_to_think_gets_no_switch(bench) -> None:
     assert switches(bench) == [{}]
 
 
-def test_the_first_reply_shows_that_a_model_thinks(bench) -> None:
-    bench.server.reply = thinker("reasoning_effort")
-    assert bench.ask(think=False).reasoning == "Hm. Well."
+@pytest.mark.parametrize(("honours", "asked"), [("reasoning_effort", [EFFORT]), ("chat_template_kwargs", [EFFORT, TEMPLATE])])
+def test_the_first_thought_shows_that_a_model_thinks(bench, honours, asked) -> None:
+    """Think is off, and Qube doesn't know the model: it stops at the first thought and asks again without."""
+    bench.server.reply = thinker(honours)
     turn = bench.ask(think=False)
-    assert switches(bench) == [{}, EFFORT] and (turn.reasoning, turn.saved_reply) == ("", "Fine.")
+    assert (turn.reasoning, turn.saved_reply) == ("", "Fine.") and switches(bench) == [{}, *asked]
+    assert fact(bench, "thinks") == "marked" and fact(bench) == next(iter({"reasoning_effort": "effort", "chat_template_kwargs": "template"}[k] for k in [honours]))
+    before = len(bench.server.requests)
+    assert bench.ask(think=False).saved_reply == "Fine." and switches(bench, before) == asked[-1:], "it is known from now on"
+
+
+def test_a_model_that_nothing_stops_thinks_with_room_for_it(bench) -> None:
+    bench.server.reply = THINKS
+    turn = bench.ask(think=False)
+    assert (turn.reasoning, turn.saved_reply) == ("Hm. Well.", "Thought through.") and switches(bench) == [{}, EFFORT, TEMPLATE, {}]
+    assert [r.body["max_tokens"] for r in bench.server.requests][-1] == 8192
+    before = len(bench.server.requests)
+    bench.ask(think=False)
+    assert switches(bench, before) == [{}]
+
+
+def test_an_empty_thought_or_one_after_the_answer_began_stops_nothing(bench) -> None:
+    for pieces, reply in (((reasoning("\n"), text("Fine.")), "Fine."), ((text("Half. "), reasoning("Hm."), text("Whole.")), "Half. Whole.")):
+        ConnectionStore().learn(bench.worker.connection, "m", thinks="")
+        before = len(bench.server.requests)
+        bench.server.reply = stream(*pieces, finish())
+        assert bench.ask(think=False).saved_reply == reply and switches(bench, before) == [{}]
 
 
 def test_the_wish_is_the_turn_s_own(bench) -> None:

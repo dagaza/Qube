@@ -125,6 +125,7 @@ from ui.views.settings.settings_theme import (
     settings_info_icon_color,
     settings_nav_icon_color,
     settings_preview_icon_color,
+    style_connections_button,
     style_bootstrap_warning_label,
 )
 from core.theme.svg_icons import tinted_svg_pixmap, themed_fa_pixmap
@@ -961,6 +962,13 @@ class SettingsView(
         for label in getattr(self, "_bootstrap_warning_labels", ()) or ():
             if label is not None:
                 style_bootstrap_warning_label(label, theme)
+
+        for notice in getattr(self, "_policy_notices", ()) or ():
+            notice.apply_theme(theme)
+        if hasattr(self, "external_model_row"):
+            self.external_model_row.apply_theme(theme)
+        if hasattr(self, "connections_btn"):
+            style_connections_button(self.connections_btn, theme)
 
         from ui.views.settings.widgets import SettingsSectionDivider
 

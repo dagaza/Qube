@@ -50,7 +50,7 @@ Users find what a policy means for them in Qube's help: **Managed by your organi
 3. Try it on one computer. The variable `QUBE_POLICY_FILE` can name the file for that; [some keys](#trying-a-policy-out) don't count then.
 4. Roll it out to the place for your system, and restart Qube on the computers where it is running.
 
-Here each user enters a key of their own once, in **Settings → AI & Models → Manage connections…**. [Sign-in](#sign-in) has the ways without that.
+Here each user enters a key of their own once, in **Settings → AI & Models**, with the cogwheel next to **Connection**. [Sign-in](#sign-in) has the ways without that.
 
 ## Where Qube looks for the policy
 
@@ -227,11 +227,11 @@ Any server with an OpenAI-compatible API works, such as vLLM, SGLang, llama.cpp,
 | Key | What it does |
 |---|---|
 | `id` | Needed. Up to 64 letters, digits, dots, hyphens and underscores. Keep it: users' keys and choices hang on it |
-| `label` | Needed. What users see |
+| `label` | Needed. The server's name for your users. Any text |
 | `base_url` | Needed. The address, up to `/v1`. Never put a key into it |
-| `model` | The model's name on the server. Without it, users choose |
+| `model` | The model's name on the server, exactly as the server lists it. Without it, users choose. Users see this name, too, and it comes from the server: `--alias` for llama.cpp's server, `--served-model-name` for vLLM, or the name set up in a gateway |
 | `helper_model` | A smaller model on the same server for background jobs: finding what Qube remembers, and planning Deep Research |
-| `thinks` | `true` if `model` thinks before it answers, as many newer models do. Without it, Qube finds out from each user's first reply, which can take half a minute or more |
+| `thinks` | `true` if `model` thinks before it answers, as many newer models do. Without it, Qube finds out from each user's first message, whose reply takes a little longer then |
 | `server_type` | `auto` (Qube finds out), `vllm` (also for SGLang), `llamacpp`, `lmstudio`, `ollama` or `openai` (everything else) |
 | `context_tokens` | The model's context window, if the server doesn't tell |
 | `sampling_mode` | Whose settings count for temperature and the like: `auto`, `model_defaults` or `qube_settings` |

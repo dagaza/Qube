@@ -170,6 +170,8 @@ def ai_model_line() -> str:
     if get_engine_mode() != "external":
         return "AI model: it runs in Qube, on this computer. Your chats aren't sent to a server for it."
     server = ConnectionStore().active()
+    if server.is_none:
+        return "AI model: no server is in use, so your messages aren't sent to one."
     host = host_of(server.base_url)
     place = known(host)
     if place is Locality.THIS_COMPUTER:

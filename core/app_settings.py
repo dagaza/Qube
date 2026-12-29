@@ -116,6 +116,7 @@ KEY_ENGINE_MODE = "qube.engine.mode"
 DEFAULT_ENGINE_MODE = "internal"
 KEY_INFERENCE_CONNECTIONS = "qube.inference.connections"
 KEY_INFERENCE_ACTIVE_CONNECTION_ID = "qube.inference.activeConnectionId"
+KEY_INFERENCE_USED_WITHOUT_CHOICE = "qube.inference.usedWithoutChoice"
 KEY_INFERENCE_CONSENTS = "qube.inference.consents"
 KEY_NATIVE_MODEL_PATH = "qube.native.modelPath"
 KEY_NATIVE_GPU_LAYERS = "qube.native.gpuLayers"
@@ -1225,6 +1226,16 @@ def set_inference_consents(consents: dict[str, Any]) -> None:
 
 def set_inference_active_connection_id(connection_id: str) -> None:
     _store().set(KEY_INFERENCE_ACTIVE_CONNECTION_ID, str(connection_id))
+
+
+def get_inference_used_without_choice() -> str:
+    """The organisation's connection that chats went to although the user had chosen none; empty when there was none."""
+    return str(_store().get(KEY_INFERENCE_USED_WITHOUT_CHOICE, "") or "")
+
+
+def set_inference_used_without_choice(connection_id: str) -> None:
+    if connection_id != get_inference_used_without_choice():
+        _store().set(KEY_INFERENCE_USED_WITHOUT_CHOICE, str(connection_id))
 
 
 def ensure_engine_mode_initialized() -> str:

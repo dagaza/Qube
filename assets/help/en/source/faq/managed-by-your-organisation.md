@@ -18,12 +18,12 @@ A company, school or other organisation can set up Qube on its computers with a 
 
 | Set up by your organisation | What you can do |
 |---|---|
-| **A connection** to its model server | Use it, and test it. You can enter your own **Key** if Qube asks for one, and choose the **Model** if your organisation left that open |
+| **A connection** to its model server | Use it, and test it. You can enter your own **Key** if Qube asks for one, delete it again with **Delete your key**, and choose the **Model** if your organisation left that open |
 | **Use your system's certificates everywhere** | Nothing: the switch is fixed |
 | **Its license** | Nothing: it counts in place of your own, which stays saved |
 | **Where the first models come from** | Nothing to do: Qube copies them from there |
 
-At the first start, Qube suggests your organisation's server. If you already used the built-in engine, you stay there unless your organisation has switched it off.
+At the first start, Qube suggests your organisation's server. **Choose models for this computer** shows the models that Qube can run itself. If you already used the built-in engine, you stay there unless your organisation has switched it off.
 
 ## Restrictions
 
@@ -55,6 +55,7 @@ The file is `inference_egress.jsonl`. To see it, choose **Open logs folder** in 
 |---|---|
 | **Your organisation's settings for Qube can't be used** | They have a mistake, so none of them counts. Send the message to whoever looks after your computer |
 | **Somebody who isn't an administrator could have written them** | Qube ignores the settings to protect you. An administrator has to correct the file's rights |
+| **The connection that Qube used isn't available any more** | Your organisation has taken back the server that answered your chats, or doesn't allow it any more. Nothing is sent until you choose another one under **Connection** |
 | **They are not enforced on this device** | The restrictions need a Qube Team license that is missing or has expired. You can go on working |
 
 **Copy report** on the same page copies the details for whoever helps you, without keys and without your chats. Changes by your organisation count after you quit and restart Qube.

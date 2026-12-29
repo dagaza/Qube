@@ -1,4 +1,4 @@
-"""Settings → AI & Models → Connection → Manage connections… (external inference plan, §5.14, C12b).
+"""Settings → AI & Models → the cogwheel next to Connection (external inference plan, §5.14, C12b).
 
 The user adds, changes, tests and deletes connections here, after the pattern of "Your skills". The settings are the only
 state. Whatever may wait for a server, a name or the system's keychain has a thread of its own.
@@ -182,7 +182,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._check: ConnectionCheck | None = None  # the last test of the fields as they are now
         self._result: tuple[InferenceConnection, ConnectionCheck] | None = None  # likewise, while they aren't saved
 
-        self.setWindowTitle("Connections")
+        self.setWindowTitle("Manage connections")
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
         configure_frameless_dialog_host(self)
         self._build()
@@ -191,7 +191,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._tested.connect(self._on_tested)
         self._done_waiting.connect(self._on_done_waiting)
         self._reload()
-        self._show(self._store.find(self._store.active().id))  # None when the organisation allows none of them
+        self._show(self._store.find(self._store.active().id) or next(iter(self._connections), None))  # None when the organisation allows none of them
 
     # -- set-up -------------------------------------------------------------
 
@@ -204,7 +204,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         root.setContentsMargins(24, 22, 24, 20)
         root.setSpacing(12)
         outer.addWidget(self._container)
-        self._title = QLabel("CONNECTIONS")
+        self._title = QLabel("MANAGE CONNECTIONS")
         self._own_allowed = restrictions.own_connections()
         self._intro = QLabel(INTRO_TEXT if self._own_allowed else NO_OWN_TEXT.format(who=policy.organisation(first=True)))
         self._intro.setTextFormat(Qt.TextFormat.PlainText)
@@ -271,7 +271,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         for button in (self.use_btn, self.save_btn, self.close_btn):
             buttons.addWidget(button)
         root.addLayout(buttons)
-        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn):
+        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.delete_key_btn):
             button.setAutoDefault(False)
         self.save_btn.setDefault(True)  # Enter in a field saves
 
@@ -293,6 +293,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.header_edit = self._line(form, "header", "Name of the header", "X-API-Key")
         self.key_edit = self._line(form, "key", "Key", "")
         self.key_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.delete_key_btn = QPushButton("Delete your key")
+        self.delete_key_btn.clicked.connect(self._on_delete_key)
+        form.addWidget(self.delete_key_btn, alignment=Qt.AlignmentFlag.AlignLeft)
         self.command_edit = self._line(form, "command", "Command that prints the token", "gcloud auth print-access-token")
         self.command_edit.setToolTip("Qube runs it, without a shell, whenever it needs a new token. Don't write a key into it: Qube saves the command as it is.")
 
@@ -449,6 +452,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             edit.setStyleSheet(theme.style(SETTINGS_LINE_EDIT))
         apply_brand_primary(self.save_btn, theme=theme)
         apply_brand_danger(self.delete_btn, theme=theme)
+        apply_brand_danger(self.delete_key_btn, theme=theme)
         for button in (self.new_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, *self._file_btns):
             apply_brand_style(button, BRAND_SECONDARY, theme=theme)
 
@@ -564,8 +568,12 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
         self.new_btn.setEnabled(not self._busy and self._own_allowed)
-        self.delete_btn.setEnabled(not self._busy and not builtin and not managed and self._shown_id is not None)
+        self.delete_btn.setVisible(not builtin and not managed and self._shown_id is not None)
+        self.delete_btn.setEnabled(not self._busy)
+        self.delete_key_btn.setVisible(managed and "key" in fields and bool(secrets.where(self._shown_id or "")))  # for one of the user's own: another sign-in, or Delete
+        self.delete_key_btn.setEnabled(not self._busy)
         nothing = self._shown_id is None and not self._own_allowed  # none is allowed, and none can be added
+        self.save_btn.setVisible(bool(fields))
         self.save_btn.setEnabled(changed and not self._busy and not nothing)
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))
         self.test_btn.setEnabled(not self._busy and not nothing)
@@ -879,6 +887,17 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         for model in self._store.learned_windows(saved) if saved else ():
             self._store.learn(saved, model, context_tokens=None)
         self._sync()
+
+    def _on_delete_key(self) -> None:
+        """The user's own key for an organisation's connection, which itself they can't delete."""
+        connection = self._store.find(self._shown_id or "")
+        if connection is None or self._busy:
+            return
+        message = f'Delete your key for "{connection.label}"? To use this connection again, you have to enter a key.'
+        if not PrestigeDialog(self, "Delete your key", message, is_dark=self._is_dark_theme, tone="danger", confirm_text="DELETE").exec():
+            return
+        self._in_background("Deleting the key…", lambda: ("Your key is deleted.", False) if secrets.forget(connection.id)
+                            else ("Your key may still be in your system's keychain.", True))
 
     def _on_delete(self) -> None:
         connection = next((c for c in self._connections if c.id == self._shown_id), None)

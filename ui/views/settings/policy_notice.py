@@ -1,14 +1,20 @@
 """What an organisation's policy does here, on top of AI & Models (external inference plan, §5.16, C21c; CD71)."""
 from __future__ import annotations
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QSize, Qt
+from PyQt6.QtGui import QResizeEvent
+from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel
 
 from core import policy
 from core.policy import restrictions
 from core.policy.sources import NOT_ADMINS, VARIABLE
+from core.theme.color_utils import with_alpha
+from core.theme.svg_icons import themed_fa_icon
+from core.theme.widget_styles import SETTINGS_NOTICE
 from ui.components.instructions_editor import NoticeLabel
-from ui.views.settings.settings_theme import resolve_settings_theme, style_bootstrap_warning_label
+from ui.views.settings.settings_theme import resolve_settings_theme
 
+_ICON = 18
 _MOST = 3  # problems; the connection report has the others
 
 
@@ -31,27 +37,101 @@ def policy_text(state: policy.State) -> str:
     return "\n".join([text, *(f"•  {line}" for line in restrictions.described())])
 
 
-def policy_notice(host, *, is_dark: bool) -> NoticeLabel | None:
+def _is_problem(state: policy.State) -> bool:
+    """Whether somebody has to do something about it."""
+    if not state.channel:
+        return False
+    return bool(state.problems) or restrictions.lacks_license() or restrictions.engine() != "internal" and restrictions.none_allowed()
+
+
+class PolicyNotice(QFrame):
+    """A box with an icon: a note, or a warning when something has to be done."""
+
+    def __init__(self, text: str, *, warns: bool, is_dark: bool) -> None:
+        super().__init__()
+        self.setObjectName("SettingsPolicyNotice")
+        self._warns, self._theme = warns, resolve_settings_theme(is_dark=is_dark)
+        self._icon = QLabel()
+        self._icon.setFixedSize(_ICON, _ICON)
+        self._label = NoticeLabel()
+        self._label.setWordWrap(True)
+        self._label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        self._label.setTextFormat(Qt.TextFormat.PlainText)
+        self._label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)  # to send it to whoever can help
+        self._label.setText(text)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(14, 12, 14, 12)
+        row.setSpacing(12)
+        row.addWidget(self._icon, alignment=Qt.AlignmentFlag.AlignTop)
+        row.addWidget(self._label, stretch=1)
+        self.apply_theme(self._theme)
+
+    def sizeHint(self) -> QSize:  # noqa: N802 (Qt)
+        """As ``NoticeLabel``'s: the form asks for a height without saying how wide the box is."""
+        hint = super().sizeHint()
+        if self.width() > 0:
+            hint.setHeight(self.heightForWidth(self.width()))
+        return hint
+
+    def resizeEvent(self, event: QResizeEvent) -> None:  # noqa: N802 (Qt)
+        super().resizeEvent(event)
+        if event.oldSize().width() != event.size().width():
+            self.updateGeometry()
+
+    @property
+    def warns(self) -> bool:
+        return self._warns
+
+    def text(self) -> str:
+        return self._label.text()
+
+    def show_text(self, text: str, *, warns: bool) -> None:
+        self._label.setText(text)
+        self._warns = warns
+        self.apply_theme(self._theme)
+
+    def apply_theme(self, theme) -> None:
+        self._theme = theme
+        color = theme.warning if self._warns else theme.accent
+        self.setStyleSheet(
+            f"QFrame#SettingsPolicyNotice {{ background-color: {with_alpha(color, 0.12)}; border: 1px solid {with_alpha(color, 0.35)};"
+            f" border-left: 4px solid {color}; border-radius: 6px; }}"
+        )
+        self._label.setStyleSheet(theme.style(SETTINGS_NOTICE))
+        self._icon.setPixmap(themed_fa_icon("fa5s.exclamation-triangle" if self._warns else "fa5s.info-circle", color, _ICON).pixmap(QSize(_ICON, _ICON)))
+
+
+def _add(host, notice: PolicyNotice) -> PolicyNotice:
+    host._policy_notices = [*(getattr(host, "_policy_notices", None) or ()), notice]  # the page styles them anew with the theme
+    return notice
+
+
+def policy_notice(host, *, is_dark: bool) -> PolicyNotice | None:
     """The policy is read once, when Qube starts. Only a licence can change what counts of it: ``sync_policy_notice``."""
     state = policy.state()
     text = policy_text(state)
-    if not text:
+    return _add(host, PolicyNotice(text, warns=_is_problem(state), is_dark=is_dark)) if text else None
+
+
+def policy_license_notice(host, *, is_dark: bool) -> PolicyNotice | None:
+    """For Settings → License: the organisation's restrictions need a licence that isn't here. Hidden while there is one."""
+    if not restrictions.wanted():
         return None
-    label = NoticeLabel()
-    label.setObjectName("SettingsPolicyNotice")
-    label.setWordWrap(True)
-    label.setTextFormat(Qt.TextFormat.PlainText)
-    label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)  # to send it to whoever can help
-    label.setText(text)
-    if state.problems:
-        style_bootstrap_warning_label(label, resolve_settings_theme(is_dark=is_dark))
-        host._bootstrap_warning_labels = [*(getattr(host, "_bootstrap_warning_labels", None) or ()), label]  # the page styles them anew with the theme
-    else:
-        label.setProperty("class", "SettingsHint")
-    return label
+    notice = _add(host, PolicyNotice(restrictions.NOT_ENFORCED, warns=True, is_dark=is_dark))
+    notice.setVisible(False)
+    host.policy_license_notice_box = notice
+    _sync_license_notice(host)
+    return notice
+
+
+def _sync_license_notice(host) -> None:
+    notice = getattr(host, "policy_license_notice_box", None)
+    if notice is not None:
+        notice.setHidden(not restrictions.lacks_license())
 
 
 def sync_policy_notice(host) -> None:
-    label = getattr(host, "policy_notice_label", None)
-    if label is not None:
-        label.setText(policy_text(policy.state()))
+    notice, state = getattr(host, "policy_notice_label", None), policy.state()
+    if notice is not None:
+        notice.show_text(policy_text(state), warns=_is_problem(state))
+    _sync_license_notice(host)
