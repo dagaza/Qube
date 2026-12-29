@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any, Literal, Mapping
 
 from core.capabilities import CAPABILITY_SPECS_BY_ID, EditionTier
+from core.licensing.license_schema import EXPIRED
 
 LicensePresentationState = Literal["home", "active", "expired", "invalid"]
 
@@ -98,16 +99,17 @@ def license_edition_chip_text(summary: Mapping[str, Any]) -> str | None:
     return tier
 
 
+def organisations_license_problem(summary: Mapping[str, Any]) -> str:
+    """Why the license that an organisation's policy brings doesn't count, in a card of its own on the page. Empty: nothing is wrong."""
+    problem = summary.get("given_problem")
+    if not problem:
+        return ""
+    what = "Your organisation's license has expired" if problem == EXPIRED else f"Your organisation's license can't be used: {problem}"
+    return f"{what}. Tell whoever looks after your computer."
+
+
 def format_license_details_text(summary: Mapping[str, Any]) -> str:
     """Secondary license metadata beneath the status banner."""
-    problem = summary.get("given_problem")
-    if problem:
-        own = _own_details_text(summary)
-        return f"Your organisation's license doesn't count: {problem}. Tell whoever looks after your computer.\n\n{own}"
-    return _own_details_text(summary)
-
-
-def _own_details_text(summary: Mapping[str, Any]) -> str:
     state = license_presentation_state(summary)
     if state == "home":
         return (
@@ -186,7 +188,7 @@ def format_license_status_text(summary: Mapping[str, Any]) -> str:
     """Combined status block (banner + details) for legacy callers."""
     title = license_banner_title(summary)
     body = license_banner_body(summary)
-    details = format_license_details_text(summary)
+    details = "\n\n".join(filter(None, (organisations_license_problem(summary), format_license_details_text(summary))))
     if license_presentation_state(summary) == "home":
         return f"{title}\n{body}\n\n{details}"
     return f"{title}\n{body}\n\n{details}"

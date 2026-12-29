@@ -6,6 +6,8 @@ from PyQt6.QtGui import QResizeEvent
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel
 
 from core import policy
+from core.licensing.display import organisations_license_problem
+from core.licensing.store import license_summary
 from core.policy import restrictions
 from core.policy.sources import NOT_ADMINS, VARIABLE
 from core.theme.color_utils import with_alpha
@@ -45,12 +47,12 @@ def _is_problem(state: policy.State) -> bool:
 
 
 class PolicyNotice(QFrame):
-    """A box with an icon: a note, or a warning when something has to be done."""
+    """A box with an icon: a note, a warning when something has to be done, or an error when something has stopped working."""
 
-    def __init__(self, text: str, *, warns: bool, is_dark: bool) -> None:
+    def __init__(self, text: str, *, warns: bool, is_dark: bool, fails: bool = False) -> None:
         super().__init__()
         self.setObjectName("SettingsPolicyNotice")
-        self._warns, self._theme = warns, resolve_settings_theme(is_dark=is_dark)
+        self._warns, self._fails, self._theme = warns, fails, resolve_settings_theme(is_dark=is_dark)
         self._icon = QLabel()
         self._icon.setFixedSize(_ICON, _ICON)
         self._label = NoticeLabel()
@@ -82,23 +84,28 @@ class PolicyNotice(QFrame):
     def warns(self) -> bool:
         return self._warns
 
+    @property
+    def fails(self) -> bool:
+        return self._fails
+
     def text(self) -> str:
         return self._label.text()
 
-    def show_text(self, text: str, *, warns: bool) -> None:
+    def show_text(self, text: str, *, warns: bool, fails: bool = False) -> None:
         self._label.setText(text)
-        self._warns = warns
+        self._warns, self._fails = warns, fails
         self.apply_theme(self._theme)
 
     def apply_theme(self, theme) -> None:
         self._theme = theme
-        color = theme.warning if self._warns else theme.accent
+        color, icon = (theme.error, "fa5s.exclamation-circle") if self._fails else (
+            (theme.warning, "fa5s.exclamation-triangle") if self._warns else (theme.accent, "fa5s.info-circle"))
         self.setStyleSheet(
             f"QFrame#SettingsPolicyNotice {{ background-color: {with_alpha(color, 0.12)}; border: 1px solid {with_alpha(color, 0.35)};"
             f" border-left: 4px solid {color}; border-radius: 6px; }}"
         )
         self._label.setStyleSheet(theme.style(SETTINGS_NOTICE))
-        self._icon.setPixmap(themed_fa_icon("fa5s.exclamation-triangle" if self._warns else "fa5s.info-circle", color, _ICON).pixmap(QSize(_ICON, _ICON)))
+        self._icon.setPixmap(themed_fa_icon(icon, color, _ICON).pixmap(QSize(_ICON, _ICON)))
 
 
 def _add(host, notice: PolicyNotice) -> PolicyNotice:
@@ -114,24 +121,28 @@ def policy_notice(host, *, is_dark: bool) -> PolicyNotice | None:
 
 
 def policy_license_notice(host, *, is_dark: bool) -> PolicyNotice | None:
-    """For Settings → License: the organisation's restrictions need a licence that isn't here. Hidden while there is one."""
-    if not restrictions.wanted():
+    """For Settings → License: why the organisation's licence doesn't count, and that its restrictions need one. Hidden while
+    nothing is wrong. One box for both, since the first is the reason for the second."""
+    if not restrictions.wanted() and not policy.current().license:
         return None
-    notice = _add(host, PolicyNotice(restrictions.NOT_ENFORCED, warns=True, is_dark=is_dark))
+    notice = _add(host, PolicyNotice("", warns=True, is_dark=is_dark))
     notice.setVisible(False)
     host.policy_license_notice_box = notice
-    _sync_license_notice(host)
+    sync_license_notice(host)
     return notice
 
 
-def _sync_license_notice(host) -> None:
+def sync_license_notice(host) -> None:
     notice = getattr(host, "policy_license_notice_box", None)
     if notice is not None:
-        notice.setHidden(not restrictions.lacks_license())
+        problem = organisations_license_problem(license_summary())
+        text = "\n".join(filter(None, (problem, restrictions.NOT_ENFORCED if restrictions.lacks_license() else "")))
+        notice.show_text(text, warns=True, fails=bool(problem))
+        notice.setHidden(not text)
 
 
 def sync_policy_notice(host) -> None:
     notice, state = getattr(host, "policy_notice_label", None), policy.state()
     if notice is not None:
         notice.show_text(policy_text(state), warns=_is_problem(state))
-    _sync_license_notice(host)
+    sync_license_notice(host)

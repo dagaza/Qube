@@ -56,6 +56,7 @@ The file is `inference_egress.jsonl`. To see it, choose **Open logs folder** in 
 | **Your organisation's settings for Qube can't be used** | They have a mistake, so none of them counts. Send the message to whoever looks after your computer |
 | **Somebody who isn't an administrator could have written them** | Qube ignores the settings to protect you. An administrator has to correct the file's rights |
 | **The connection that Qube used isn't available any more** | Your organisation has taken back the server that answered your chats, or doesn't allow it any more. Nothing is sent until you choose another one under **Connection** |
+| **Your organisation's license has expired** | It is in **Settings → License**. Tell whoever looks after your computer. You can go on working, but what the license unlocks is off |
 | **They are not enforced on this device** | The restrictions need a Qube Team license that is missing or has expired. You can go on working |
 
 **Copy report** on the same page copies the details for whoever helps you, without keys and without your chats. Changes by your organisation count after you quit and restart Qube.

@@ -15,6 +15,7 @@ from core.licensing.store import (
     remove_license,
 )
 from ui.views.settings.license_status_ui import sync_license_status_presentation
+from ui.views.settings.policy_notice import sync_license_notice
 from ui.components.prestige_dialog import PrestigeDialog
 
 logger = logging.getLogger("Qube.UI.SettingsLicense")
@@ -59,6 +60,7 @@ class LicenseHandlersMixin:
         summary = license_summary()
         is_dark = getattr(self.window(), "_is_dark_theme", True)
         sync_license_status_presentation(self, summary, is_dark=is_dark)
+        sync_license_notice(self)
         cached = bool(summary.get("cached"))
         remove_btn = getattr(self, "remove_license_btn", None)
         given = bool(summary.get("given_by"))

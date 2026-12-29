@@ -419,6 +419,7 @@ Qube copies what it needs and downloads only what is missing. The variable `QUBE
 | Nothing about a policy | Wrong place, or Qube wasn't restarted |
 | "Your organisation's settings for Qube can't be used" | The policy has an error, and none of it counts. The message names the key. Run the [check](#check-a-policy) |
 | "somebody who isn't an administrator could have written them" | Correct the owner and the rights of the file and of all folders above it |
+| "Your organisation's license has expired" | In **Settings → License**. The restrictions are off until the policy has a new license and Qube is restarted |
 | "They are not enforced on this device" | The restrictions need a Team license: missing, expired or not readable |
 | "None of the connections here is allowed" | `allowed_base_urls` or `require_tls` shuts all of them out |
 

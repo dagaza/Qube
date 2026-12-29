@@ -15,6 +15,7 @@ from core.inference import connections, egress
 from core.inference.connections import BUILTINS, FIELD_DEFAULTS, LMSTUDIO_ID, SAMPLING_MODES
 from core.inference.capabilities import SERVER_TYPES
 from core.llm_execution_contract import PrimaryEngineTask
+from core.licensing import display
 from core.policy import restrictions, sources
 from core.policy.addresses import fits
 from core.policy.document import ENGINES, check
@@ -152,7 +153,7 @@ def test_the_record_s_fields(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.parametrize("page", [GUIDE, HELP], ids=["guide", "help"])
 def test_what_qube_says_is_quoted_as_it_is(page: str) -> None:
-    said = " ".join(re.sub(r'"\s*\n\s*"', "", Path(file).read_text(encoding="utf-8")) for file in (policy_notice.__file__, restrictions.__file__, connections.__file__)).lower()
+    said = " ".join(re.sub(r'"\s*\n\s*"', "", Path(file).read_text(encoding="utf-8")) for file in (policy_notice.__file__, display.__file__, restrictions.__file__, connections.__file__)).lower()
     quoted = [row.strip('"*') for row in re.findall(r'(?m)^\| (?:"|\*\*)([^|]+?)(?:"|\*\*) \|', page.split("# When something")[1])]
     assert len(quoted) >= 3
     for text in quoted:
