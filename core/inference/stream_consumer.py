@@ -58,6 +58,7 @@ class TurnResult:
     first_answer_at: float | None = None  # later than ``first_text_at`` when the first text was reasoning
     answered_by: str = ""  # the model's name, as the server gives it
     retries: list[str] = field(default_factory=list)  # why each earlier try failed, as a failure's kind
+    stopped_thinking: bool = False  # left at the first thought, which nobody wanted ("unknown" in ``run``)
     answer_as_reasoning: bool = False  # the answer came in the field for reasoning, and is in ``text`` all the same
 
 
@@ -75,7 +76,7 @@ class TurnStreamConsumer:
         self._reasoning_ended = False
         self._replace_shown = False
         self._answer_limit: int | None = None
-        self._unmarked = self._without_thinking = self._is_off = False
+        self._unmarked = self._without_thinking = self._is_off = self._finding_out = False
         self._thoughts = ""  # what came in the field for reasoning
         self._answer_pieces = 0
 
@@ -86,9 +87,10 @@ class TurnStreamConsumer:
         answer until its closing tag, so nothing is counted before that. ``instead_of``: an earlier reply that was
         nothing but thinking. This one was asked for without: if the model thinks all the same, leave and show nothing.
         ``off``: the user wants no thinking, and the request holds a switch. "trial": leave as well if it doesn't work.
-        "known": it has worked before, so a whole reply that arrives as reasoning is the answer (CD60)."""
+        "known": it has worked before, so a whole reply that arrives as reasoning is the answer (CD60). "unknown": the request
+        holds no switch, as nobody knows yet whether the model thinks; if the reply begins with a thought, leave."""
         self._answer_limit, self._unmarked, self._without_thinking = answer_limit, unmarked, instead_of is not None or off == "trial"
-        self._is_off = off == "known"
+        self._is_off, self._finding_out = off == "known", off == "unknown"
         self._replace_shown = instead_of is not None and instead_of.first_text_at is not None  # its thinking looked like an answer
         result = self.result
         try:
@@ -147,8 +149,11 @@ class TurnStreamConsumer:
                 if event.text.strip():  # an empty block is what some templates put there instead
                     result.reasoned = True
                     return
+            elif isinstance(event, Reasoning) and self._finding_out and not result.text.strip() and event.text.strip():
+                result.reasoned = result.stopped_thinking = True
+                return
             elif isinstance(event, Reasoning):
-                if self._is_off and self._reasoning_since is None and not event.text.strip():
+                if (self._is_off or self._finding_out) and self._reasoning_since is None and not event.text.strip():
                     continue  # likewise
                 self._reasoning(event.text, time.time())
             elif isinstance(event, WasReasoning):

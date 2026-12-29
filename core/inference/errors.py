@@ -187,7 +187,7 @@ def from_problem(problem: Problem, connection: InferenceConnection) -> Failure:
     return Failure(kind, f"{connection.label}: {problem.message}", detail=problem.kind)
 
 
-WHERE_KEYS_GO = " Enter it in Settings → AI & Models, under Manage connections."
+WHERE_KEYS_GO = " Enter it in Settings → AI & Models: click the cogwheel next to Connection."
 
 
 def no_key(connection: InferenceConnection, problem: str = "") -> Failure:

@@ -105,12 +105,13 @@ class _Cancelled(Exception):
 
 
 def run_connection_test(connection: InferenceConnection, on_step: Callable[[Step], None] = lambda _step: None,
-                        cancelled: Callable[[], bool] = lambda: False) -> ConnectionCheck:
-    """Test the connection. ``on_step`` hears of each step when it begins and when it ends, on this thread."""
+                        cancelled: Callable[[], bool] = lambda: False, *, only_models: bool = False) -> ConnectionCheck:
+    """Test the connection. ``on_step`` hears of each step when it begins and when it ends, on this thread.
+    ``only_models``: just what the server lists, which costs no model any work."""
     check = ConnectionCheck(connection)
     run = _Run(check, on_step, cancelled)
     try:
-        for step in (run.address, run.pages, run.which_model, run.reply, run.window, run.thinking):
+        for step in (run.address, run.pages, *(() if only_models else (run.which_model, run.reply, run.window, run.thinking))):
             step()
     except _Failed:
         for name in STEPS:

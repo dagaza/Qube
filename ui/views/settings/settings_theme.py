@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from PyQt6.QtCore import Qt
+
 from core.theme.accessors import theme_for
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
@@ -50,6 +52,16 @@ def settings_divider_color(theme) -> str:
 
 def settings_placeholder_color(theme) -> str:
     return theme.color(PLACEHOLDER_MUTED)
+
+
+def style_connections_button(button, theme) -> None:
+    """The cogwheel beside Connection."""
+    from core.theme.svg_icons import themed_fa_icon
+    from ui.components.ghost_icon_button import apply_ghost_icon_button_style
+
+    apply_ghost_icon_button_style(button, theme, fixed_size=32)
+    button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)  # it is the only way to the connections, also with the keyboard
+    button.setIcon(themed_fa_icon("fa5s.cog", theme.text_primary, 16, disabled_color=theme.text_muted))
 
 
 def style_bootstrap_warning_label(label, theme) -> None:

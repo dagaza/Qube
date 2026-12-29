@@ -19,12 +19,15 @@ from core.inference.locality import Locality, classify, host_of
 from core.inference.report import connection_report
 from ui.components.instructions_editor import NoticeLabel
 from ui.components.prestige_dialog import PrestigeDialog
+from core.theme.widget_styles import SETTINGS_NOTICE
+from ui.views.settings.settings_theme import resolve_settings_theme
 from ui.components.selector_button import SelectorButton
 from ui.views.settings.widgets import SETTINGS_SELECTOR_MAX_WIDTH_PROP, fit_settings_selector_width
 
 logger = logging.getLogger("Qube.UI.Settings")
 
 LOADED_MODEL = "Loaded model"
+NO_SERVER = "No server"
 CHOOSE_MODEL = "Choose a model…"
 TYPE_A_NAME = "Type a name…"
 TYPE_A_NAME_ID = "__type_a_name__"
@@ -48,10 +51,14 @@ def _labels(models: list[str]) -> dict[str, str]:
 
 def model_text(connection: InferenceConnection) -> str:
     """The chosen model, or what happens without one."""
+    if connection.is_none:
+        return NO_SERVER
     return model_name(connection.model) or (CHOOSE_MODEL if defaults_for(connection.server_type).model_required else LOADED_MODEL)
 
 
 def model_tooltip(connection: InferenceConnection) -> str:
+    if connection.is_none:
+        return ""
     if connection.model_given:
         return f"{connection.model}. {given_model_text()}"
     return connection.model or ("The model that answers." if defaults_for(connection.server_type).model_required
@@ -64,6 +71,8 @@ def given_model_text() -> str:
 
 def model_entries(connection: InferenceConnection, models: list[ListedModel] | None) -> list[tuple[str, str]]:
     """The entries of a menu: a label, and the model's name."""
+    if connection.is_none:
+        return []
     if connection.model_given:
         return [(model_name(connection.model), connection.model)]
     names = [m.id for m in models or [] if m.is_chat]
@@ -147,13 +156,11 @@ class ExternalModelRow(QWidget):
         self.notice = NoticeLabel()
         self.notice.setWordWrap(True)
         self.notice.setMinimumWidth(1)  # a long name in it doesn't widen the page
-        self.notice.setProperty("class", "SettingsHint")
         self.notice.setTextFormat(Qt.TextFormat.PlainText)  # it can hold a name the server sent
 
         self.status = NoticeLabel()
         self.status.setWordWrap(True)
         self.status.setMinimumWidth(1)
-        self.status.setProperty("class", "SettingsHint")
         self.status.setTextFormat(Qt.TextFormat.PlainText)
 
         controls = QHBoxLayout()
@@ -171,7 +178,12 @@ class ExternalModelRow(QWidget):
         layout.addWidget(self.report_btn, alignment=Qt.AlignmentFlag.AlignLeft)
         self._answered.connect(self._on_answered)
         self._told.connect(self._on_told)
+        self.apply_theme(resolve_settings_theme(is_dark=is_dark))
         self._update()
+
+    def apply_theme(self, theme) -> None:
+        self.notice.setStyleSheet(f"color: {theme.warning}; font-size: 13px; font-weight: normal; background: transparent; border: none;")
+        self.status.setStyleSheet(theme.style(SETTINGS_NOTICE))
 
     def build_menu(self) -> None:
         self._host._build_prestige_menu(self.selector, self._entries, self._on_picked)
@@ -191,7 +203,7 @@ class ExternalModelRow(QWidget):
         self.sync()
 
     def refresh(self) -> None:
-        if get_engine_mode() != "external":
+        if get_engine_mode() != "external" or self._connection.is_none:
             return
         self._question += 1
         self.refresh_btn.setEnabled(False)
@@ -272,9 +284,9 @@ class ExternalModelRow(QWidget):
         self.selector.setText(text)
         fit_settings_selector_width(self.selector, text)
         self.selector.setToolTip(model_tooltip(self._connection))
-        self.selector.setEnabled(external and not self._connection.model_given)
+        self.selector.setEnabled(external and not self._connection.model_given and not self._connection.is_none)
         self.refresh_btn.setEnabled(external)
-        self.refresh_btn.setVisible(external)
+        self.refresh_btn.setVisible(external and not self._connection.is_none)
         self.report_btn.setVisible(external)
         self.selector.apply_theme(getattr(self.window(), "_is_dark_theme", self.selector._is_dark))
         notice = self._notice(required) if external else ""
@@ -286,6 +298,8 @@ class ExternalModelRow(QWidget):
 
     def _notice(self, required: bool) -> str:
         server, saved = self._connection.label, self._connection.model
+        if self._connection.is_none:
+            return ConnectionStore().why_none()
         if self._failed and self._failed.status in NO_LIST:
             return "" if saved else f"{server} has no list of its models. Choose “{TYPE_A_NAME}” in the menu."
         if self._failed and self._failed.kind in ("Unreachable", "Timeout"):

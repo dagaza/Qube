@@ -23,6 +23,8 @@ from core.inference.sse import StreamError
 from core.knowledge.discovery.privacy_policy import ai_model_line
 from core.policy.sources import NOT_ADMINS
 from core.settings_store import get_settings_store
+from ui.components.instructions_editor import NoticeLabel
+from ui.views.settings.settings_theme import resolve_settings_theme
 from tests.external_engine_bench import ExternalBench
 from tests.fixtures.fake_inference_server import FakeInferenceServer, finish, model_list, stream, text
 from tests.fixtures.made_up_policy import use_policy
@@ -37,7 +39,7 @@ ID, KEY = "managed:gpu", "a-made-up-key-1234"
 GPU: dict[str, Any] = {"id": "gpu", "label": "Example GPU", "base_url": "https://gpu.example.com/v1"}
 WITH_KEY = {"auth": {"type": "bearer"}}
 COMMAND = {"auth": {"type": "token_command", "command": [sys.executable, "-c", "print('made-up-token')"]}}
-KEYS = (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID, app_settings.KEY_INFERENCE_CONSENTS, app_settings.KEY_ENGINE_MODE)
+KEYS = (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_USED_WITHOUT_CHOICE, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID, app_settings.KEY_INFERENCE_CONSENTS, app_settings.KEY_ENGINE_MODE)
 
 
 @pytest.fixture
@@ -104,7 +106,8 @@ def test_only_the_key_and_the_model_can_be_the_users(open_dialog: Any, monkeypat
     assert not any(choice.isEnabled() for choice in dialog._choices.values()) and not any(b.isEnabled() for b in dialog._file_btns)
     assert dialog._builtin_note.isVisible() and dialog._builtin_note.text().startswith("Example Ltd set up this connection. ") and said in dialog._builtin_note.text()
     assert dialog._rows["key"].isVisible() == ("key" in may_change)
-    assert not dialog.delete_btn.isEnabled() and dialog.new_btn.isEnabled() and dialog.test_btn.isEnabled() and dialog.use_btn.isEnabled()
+    assert dialog.save_btn.isVisible() is bool(may_change) and dialog.delete_btn.isHidden() and dialog.delete_key_btn.isHidden()
+    assert dialog.new_btn.isEnabled() and dialog.test_btn.isEnabled() and dialog.use_btn.isEnabled()
     dialog._models = ["m", "n"]
     dialog.more_btn.setChecked(True)
     dialog._sync()
@@ -247,19 +250,37 @@ def test_the_notice_on_the_page(store: ConnectionStore, monkeypatch: pytest.Monk
     host = SimpleNamespace()
     assert policy_notice(host, is_dark=True) is None and vars(host) == {}
     use_policy(monkeypatch, GPU, parts={"organisation": "<b>Example</b>"})
-    label = policy_notice(host, is_dark=True)
-    assert label.textFormat() == Qt.TextFormat.PlainText and label.text().startswith("<b>Example</b> has") and label.property("class") == "SettingsHint"
-    host._bootstrap_warning_labels = ["another"]
+    note = policy_notice(host, is_dark=True)
+    assert note.findChild(NoticeLabel).textFormat() == Qt.TextFormat.PlainText and note.text().startswith("<b>Example</b> has") and not note.warns
     monkeypatch.setattr(policy, "_kept", _state("a"))
-    label = policy_notice(host, is_dark=False)
-    assert label.styleSheet() and host._bootstrap_warning_labels == ["another", label]
+    warning = policy_notice(host, is_dark=True)
+    assert warning.warns and warning.styleSheet() != note.styleSheet() and host._policy_notices == [note, warning]
+    label = note.findChild(NoticeLabel)
+    before = label.styleSheet()
+    note.apply_theme(resolve_settings_theme(is_dark=False))
+    assert label.styleSheet() != before
+
+
+def test_the_users_own_key_can_be_deleted(open_dialog: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    use_policy(monkeypatch, GPU | WITH_KEY | {"model": "m"})
+    secrets.store(ID, KEY)
+    dialog, answers = open_dialog(), [False, True]
+    asked: list[str] = []
+    monkeypatch.setattr(dialog_module, "PrestigeDialog", lambda _parent, _title, message, **_k: asked.append(message) or SimpleNamespace(exec=lambda: answers.pop(0)))
+    assert dialog.delete_key_btn.isVisible() and dialog.key_edit.placeholderText()
+    dialog.delete_key_btn.click()
+    assert secrets.where(ID), "the user said no"
+    dialog.delete_key_btn.click()
+    _wait(lambda: not dialog._busy)
+    assert not secrets.where(ID) and dialog.delete_key_btn.isHidden() and dialog.key_edit.placeholderText() == "" and dialog.status.text() == "Your key is deleted."
+    assert "Example GPU" in asked[0] and dialog.address_edit.text()
 
 
 @pytest.mark.parametrize("wanted", [True, False])
 def test_the_certificates_switch(store: ConnectionStore, monkeypatch: pytest.MonkeyPatch, wanted: bool) -> None:
     from ui.views.settings.sections import advanced
 
-    host = SimpleNamespace(_on_open_settings_json_clicked=lambda: None, _on_system_certificates_toggled=lambda _on: None)
+    host = SimpleNamespace(_on_open_settings_json_clicked=lambda: None, _on_system_certificates_toggled=lambda _on: None, _on_restart_clicked=lambda: None)
     page = advanced.build_section(host, is_dark=True)
     assert host.system_certificates_toggle.isEnabled() and "Example Ltd" not in host.system_certificates_hint.text()
     app_settings.set_use_system_certificates(not wanted)

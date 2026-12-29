@@ -18,15 +18,15 @@ A **connection** tells Qube which server answers your chats. LM Studio and Ollam
 
 ## Where to find it
 
-**Settings → AI & Models → Engine & routing**. Set **AI Engine** to **External Server**, then choose **Manage connections…** under **Connection**.
+**Settings → AI & Models → Engine & routing**. Set **AI Engine** to **External Server**, then click the cogwheel next to **Connection**. The window **Manage connections** opens.
 
 ## How to add a connection
 
-1. In **Manage connections…**, click **New**.
+1. In **Manage connections**, click **New**.
 2. Enter the **Address**, such as `https://models.example.com/v1`. Without a path, Qube adds `/v1`.
 3. If the server wants a key, set **Sign-in** to **API key** and enter it under **Key**. Some servers take the key in a header of their own: choose **API key in a custom header** and give the header's name.
 4. Click **Test connection**. Qube finds out what kind of server it is and which models it has.
-5. If the server has several models, pick one with **Choose…**, or type its name under **Model**.
+5. If the server has several models, pick one with **Choose…** beside **Model**, which asks the server for their names, or type the name. This also works without a test.
 6. Click **Save**, then **Use this connection**.
 
 **Name** is what Qube calls the connection. Leave **Context window, in tokens** empty unless the test says that the server doesn't tell. Under **More options** you can read the key from an environment variable, choose whose sampling settings apply, and change how long Qube waits.
@@ -52,7 +52,7 @@ The longer addresses with `/deployments/` or `?api-version=` don't work in Qube.
 Some services take a **token** that lasts an hour or so instead of a key, for example with a company account at Microsoft Entra ID or Google Cloud. If a program on this computer can print such a token, Qube can use it:
 
 1. Sign in with that program in a terminal once, for example with `gcloud auth login` or `az login`.
-2. In **Manage connections…**, set **Sign-in** to **Token from a command**.
+2. In **Manage connections**, set **Sign-in** to **Token from a command**.
 3. Enter the command under **Command that prints the token**, for example `gcloud auth print-access-token`. The service's documentation says which command it needs.
 
 - Qube runs the command when it needs a token, for up to 30 seconds. It keeps the token in memory only, and gets a new one after 50 minutes or when the server refuses the old one.
@@ -101,7 +101,7 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 **Addresses with http://** aren't encrypted. On your own network Qube warns you, because others there could read your chats and your key. For a server on the internet Qube refuses them: use `https://`.
 
-**Certificates:** for `https://` servers Qube trusts the certificates that your system trusts, with those that your company's IT has installed. If your company's own authority isn't installed on this computer, ask for its root certificate as a PEM file and choose it in **Manage connections…** → **More options** → **Certificate file of the server's issuer**. It counts for that connection only, beside the system's certificates. There is no way to switch the check off. For downloads and web search there is a [setting of its own](../features/settings/advanced.md).
+**Certificates:** for `https://` servers Qube trusts the certificates that your system trusts, with those that your company's IT has installed. If your company's own authority isn't installed on this computer, ask for its root certificate as a PEM file and choose it in **Manage connections** → **More options** → **Certificate file of the server's issuer**. It counts for that connection only, beside the system's certificates. There is no way to switch the check off. For downloads and web search there is a [setting of its own](../features/settings/advanced.md).
 
 **A client certificate** is for servers that let only known computers in. Choose its PEM file under **More options** → **Client certificate file**. If the key is in a file of its own, choose that under **Key file of the client certificate**. The key can't have a password, so make sure that only your account can read the file. Qube keeps the paths, not the files.
 
@@ -109,7 +109,7 @@ What the server keeps is up to whoever runs it. **What leaves your device** in *
 
 Qube reaches servers through the **proxy** that your system is set to, as other programs do. A server on this computer is always asked directly.
 
-- **The server is on your network:** open the connection in **Manage connections…** and choose **More options** → **Proxy** → **No proxy**. Or add the server to the proxy exceptions in your system's settings, on Linux to `NO_PROXY`: that counts for other programs, too. A name, an address and a range such as `10.0.0.0/8` all work there. On Windows and macOS a change counts from the next message on; on Linux, restart Qube.
+- **The server is on your network:** open the connection in **Manage connections** and choose **More options** → **Proxy** → **No proxy**. Or add the server to the proxy exceptions in your system's settings, on Linux to `NO_PROXY`: that counts for other programs, too. A name, an address and a range such as `10.0.0.0/8` all work there. On Windows and macOS a change counts from the next message on; on Linux, restart Qube.
 - **The message names the proxy:** the proxy is off, refuses the way, or wants a sign-in. Ask whoever runs your network.
 - **Another proxy:** choose **Another proxy** in the same place and enter its address. It counts for that connection only, and the system's exceptions don't apply. A proxy that wants a name and a password works only as your system's proxy, because Qube doesn't save its password.
 - **SOCKS proxies** don't work with connections. An automatic setup script (**PAC**) is ignored: Qube then asks the server directly, unless you choose **Another proxy**.

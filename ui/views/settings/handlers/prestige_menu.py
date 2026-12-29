@@ -171,23 +171,20 @@ class PrestigeMenuMixin:
 
         rows = []
 
-        def fill():
+        def fill(opening=False):
             rows[:] = items() if callable(items) else items
             list_widget.clear()
             for label, _data in rows:
                 list_widget.addItem(label)
             row_height = 32
-            if callable(items):
+            if callable(items) or opening:
                 list_widget.ensurePolished()  # the theme's padding counts
                 row_height = max(row_height, list_widget.sizeHintForRow(0))
             required_height = len(rows) * row_height + 10
-            main_win = self.window()
-            max_height = int(main_win.height() * 0.5) if main_win else 400
-            list_widget.setFixedHeight(min(required_height, max_height))
+            list_widget.setFixedHeight(min(required_height, max(row_height + 10, int(self.window().height() * 0.5))))
 
         fill()
-        if callable(items):
-            menu.aboutToShow.connect(fill)
+        menu.aboutToShow.connect(lambda: fill(opening=True))  # by then the window has its size: a dialog that is being built is 30 pixels high
 
         def sync_dropdown_width():
             content_w = list_widget.sizeHintForColumn(0) + 40

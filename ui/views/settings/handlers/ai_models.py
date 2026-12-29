@@ -157,8 +157,8 @@ _SECTION_BUILDERS = {
 ENGINE_TIP = ("Internal runs downloaded .gguf models on this device. "
               "External sends your messages to a server that runs models, such as LM Studio or Ollama.")
 ENGINE_MODES = [("Internal Engine (native)", "internal"), ("External Server", "external")]  # the menu's entries
-MANAGE_CONNECTIONS = "__manage_connections__"
-NO_CONNECTION = "None is allowed"  # by the organisation
+NONE_ALLOWED = "None is allowed"  # by the organisation
+NONE_CHOSEN = "Choose a connection…"  # the one in use is gone
 _MAX_PROVIDER_WIDTH = 420  # as the Model row's
 
 
@@ -167,13 +167,13 @@ def provider_label(connection: InferenceConnection) -> str:
 
 
 def provider_choices() -> list[tuple[str, str]]:
-    """The menu's entries: every connection by its label, which has to be its own, and the way to change them."""
+    """The menu's entries: every connection by its label, which has to be its own."""
     entries: list[tuple[str, str]] = []
     for connection in ConnectionStore().all():
         label, taken = provider_label(connection), [text for text, _id in entries]
         number = next(n for n in itertools.count(1) if (f"{label} {n}" if n > 1 else label) not in taken)
         entries.append((f"{label} {number}" if number > 1 else label, connection.id))
-    return [*entries, ("Manage connections…", MANAGE_CONNECTIONS)]
+    return entries
 
 
 class AiModelsHandlersMixin:
@@ -183,16 +183,13 @@ class AiModelsHandlersMixin:
         """Show the server that requests go to, and its model: the saved ones, whichever servers answer."""
         if hasattr(self, "provider_selector"):
             active = ConnectionStore().active().id
-            labels = {connection_id: text for text, connection_id in provider_choices() if connection_id != MANAGE_CONNECTIONS}
-            self.provider_selector.setText(labels.get(active, NO_CONNECTION))
+            labels = {connection_id: text for text, connection_id in provider_choices()}
+            self.provider_selector.setText(labels.get(active, NONE_CHOSEN if labels else NONE_ALLOWED))
             self.provider_selector.setProperty(SETTINGS_SELECTOR_MAX_WIDTH_PROP, _MAX_PROVIDER_WIDTH)
             register_settings_selector_width(self.provider_selector, *labels.values())
             self.external_model_row.sync()
 
     def _on_provider_selected(self, connection_id: str) -> None:
-        if connection_id == MANAGE_CONNECTIONS:
-            QTimer.singleShot(0, self._manage_connections)  # once the menu is closed
-            return
         if self.llm_worker:
             self.llm_worker.set_active_connection(connection_id)
         self._sync_provider_label()
@@ -200,7 +197,7 @@ class AiModelsHandlersMixin:
     def _manage_connections(self) -> None:
         from ui.views.settings.connection_dialog import show_connections
 
-        show_connections(self.window(), is_dark=getattr(self.window(), "_is_dark_theme", True))
+        show_connections(self.window(), is_dark=getattr(self.window(), "_is_dark_theme", True))  # with the one in use in its fields
         if self.llm_worker:
             self.llm_worker.reload_connection()  # the one in use may have changed
         self._sync_provider_label()
@@ -243,7 +240,8 @@ class AiModelsHandlersMixin:
         if not hasattr(self, "provider_selector"):
             return
         m = str(mode).lower().strip()
-        self.provider_selector.setEnabled(m == "external")
+        self.provider_selector.setEnabled(m == "external" and bool(provider_choices()))
+        self.connections_btn.setEnabled(m == "external")
         self._apply_settings_menu_button_chevron_state(self.provider_selector)
         self._sync_active_native_model_label()
         self._sync_internal_engine_subsections(m)

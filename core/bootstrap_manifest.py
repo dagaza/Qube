@@ -406,7 +406,7 @@ def format_consent_tier_tag_tooltip(model_id: BootstrapModelId, *, advanced: boo
     if advanced and spec.locked_in_recommended:
         return (
             "Strongly Recommended — core capability\n"
-            f"{label} powers essential Qube features. Advanced Configuration lets you "
+            f"{label} powers essential Qube features. Advanced lets you "
             "opt out, but the app works best with it installed.\n\n"
             "Technical: locked_in_recommended catalogue entry; optional in Advanced view."
         )

@@ -22,7 +22,7 @@ Choose **Internal** for privacy without further thought, and for tuning in one p
 
 ## Where to find it
 
-Switch engines in **Settings → AI & Models → Engine & routing** with **AI Engine**. With External Server, pick the server under **Connection** and its model under **Model**. **Manage connections…** adds other servers: see [Connect to a company or cloud model](connect-to-a-company-or-cloud-model.md). Internal model files live under **Local models** / **Model Manager**; hardware tuning is under **Show advanced hardware settings**.
+Switch engines in **Settings → AI & Models → Engine & routing** with **AI Engine**. With External Server, pick the server under **Connection** and its model under **Model**. The cogwheel next to **Connection** opens **Manage connections**, where you add other servers: see [Connect to a company or cloud model](connect-to-a-company-or-cloud-model.md). Internal model files live under **Local models** / **Model Manager**; hardware tuning is under **Show advanced hardware settings**.
 
 The line under **Model** says whether the server is connected, where it is, and how large its context window is. If Qube can't reach it, the line says why. In **Conversations**, the tools panel shows the model under the server's name, such as **OLLAMA**, and you can pick another one there.
 
@@ -46,7 +46,7 @@ With a server you don't need a chat model on this computer. You can also leave o
 
 **At the first start,** click **I use my own server**. Qube then downloads only the search models, which the Library and memories need, and opens the connection settings. If LM Studio or Ollama is running on this computer, it's already chosen there. You can add voice models later in **Settings → Voice & Audio**.
 
-For another choice of models, open **Advanced Configuration** and clear those you don't want.
+For another choice of models, open **Advanced** and clear those you don't want.
 
 **Without the helper model,** chats, the Library, web search and memories work. This is missing:
 
@@ -66,7 +66,7 @@ This is a common source of confusion:
 
 2. **The server’s real context window** is whatever was set in **LM Studio**, **Ollama** or on another server (often 4k–128k, depending on the model and the server's settings). Qube cannot raise it from Settings.
 
-3. **Qube fits your prompt to the smaller of two sizes:** your **Context limit** setting, and the window the server reports. LM Studio, Ollama, vLLM, SGLang and llama.cpp's server report it; for others you can enter it in **Manage connections…**. Earlier messages and documents that don't fit are left out, and a large attached document goes in as its best passages, with a notice.
+3. **Qube fits your prompt to the smaller of two sizes:** your **Context limit** setting, and the window the server reports. LM Studio, Ollama, vLLM, SGLang and llama.cpp's server report it; for others you can enter it in **Manage connections**. Earlier messages and documents that don't fit are left out, and a large attached document goes in as its best passages, with a notice.
 
    **LM Studio and Ollama can only tell while the model is loaded.** Qube asks Ollama to load the model first, so this works from the first message. If LM Studio hasn't loaded a model yet, Qube goes by your **Context limit** alone for that message; if its window is small, set **Context limit** to the same number.
 
@@ -96,7 +96,7 @@ See [Generation parameters FAQ](generation-parameters.md) for how prompt pieces 
 
 - **On this computer,** the server gets your **Temperature** and the advanced sampling settings, as far as it knows them.
 - **On your network or the internet,** the model's own settings apply, because whoever runs the server usually chose them. A note under **Temperature** in Settings says so. Qube's background jobs still ask for a low temperature.
-- **To change that,** choose **Temperature and other sampling** under **More options** in **Manage connections…**.
+- **To change that,** choose **Temperature and other sampling** under **More options** in **Manage connections**.
 - If a server refuses one of these settings, Qube sends the request again without it and remembers that.
 
 ## External Server: when a model thinks first
@@ -119,11 +119,11 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 
 | What the line says | What to do |
 |---|---|
-| **Can't reach** the server | Start the server, then ask again. For one elsewhere, check the address in **Manage connections…** |
-| **Needs a key**, or **rejected the credentials** | Enter the key again in **Manage connections…** |
-| **Doesn't trust the certificate** | Follow the reason in the line. For your company's own authority, choose its certificate file under **More options** in **Manage connections…** |
-| Wants, or doesn't accept, a **client certificate** | Ask whoever runs the server for one, and choose its file under **More options** in **Manage connections…** |
-| Can't use a **certificate file** or **key file** | Choose the file again under **More options** in **Manage connections…** |
+| **Can't reach** the server | Start the server, then ask again. For one elsewhere, check the address in **Manage connections** |
+| **Needs a key**, or **rejected the credentials** | Enter the key again in **Manage connections** |
+| **Doesn't trust the certificate** | Follow the reason in the line. For your company's own authority, choose its certificate file under **More options** in **Manage connections** |
+| Wants, or doesn't accept, a **client certificate** | Ask whoever runs the server for one, and choose its file under **More options** in **Manage connections** |
+| Can't use a **certificate file** or **key file** | Choose the file again under **More options** in **Manage connections** |
 | **Is busy** | Qube has already tried again. Wait a moment |
 | **No model loaded**, or no model with that name | Load it on the server, or pick one under **Model** in **Settings → AI & Models** |
 | **Longer than the model's context window** | Give the model a longer context on the server, lower **Context limit**, or start a new chat |
@@ -155,7 +155,7 @@ local vs external LLM, native engine vs Ollama, on-device vs server inference, G
 
 1. Open **Settings → AI & Models**.
 2. Select **Internal Engine (native)** to run local `.gguf` models. Download or load files in **Model Manager**; tune **GPU offload layers** under **Show advanced hardware settings**.
-3. Select **External Server** and pick a server under **Connection**, then its **Model**. **Manage connections…** adds a server.
+3. Select **External Server** and pick a server under **Connection**, then its **Model**. The cogwheel next to **Connection** adds a server.
 4. Look at the line under **Model**: it says whether the server is connected and how large its context window is. For long chats and documents, it should have room for your prompts.
 5. Switch back to Internal if latency, privacy, or integrated tuning requirements change.
 

@@ -96,14 +96,16 @@ def turn_complete_event(*, session_id: str, preview: str = "") -> NotificationEv
     )
 
 
-def turn_failed_event(*, session_id: str, reason: str = "") -> NotificationEvent:
-    """In place of "Reply ready" when the reply failed; the chat itself says why."""
-    return replace(
+def turn_failed_event(*, session_id: str, reason: str = "", in_front: bool = False) -> NotificationEvent:
+    """In place of "Reply ready" when the reply failed; the chat itself says why. ``in_front``: the user is in Qube, but not in
+    that chat, so there is no "Open Qube"."""
+    failed = replace(
         turn_complete_event(session_id=session_id, preview=reason or "Open the chat to see what happened."),
         title="The reply failed",
         severity=NotificationSeverity.WARNING,
         auto_dismiss_ms=10_000,
     )
+    return replace(failed, action_label=None, action_id=None) if in_front else failed
 
 
 def stt_failed_event(*, reason: str = "") -> NotificationEvent:

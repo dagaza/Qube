@@ -97,6 +97,9 @@ def _use_text(label: str) -> str:
     return f"Use {label if len(label) <= _LONGEST_LABEL else label[:_LONGEST_LABEL - 1].rstrip() + '…'}".replace("&", "&&")
 
 
+NO_BREAK_SPACE = "\u00a0"
+
+
 class _BootstrapModelScrollArea(QScrollArea):
     """Model list scroll area — do not inherit full content height as minimum."""
 
@@ -107,6 +110,20 @@ class _BootstrapModelScrollArea(QScrollArea):
     def sizeHint(self) -> QSize:
         width = super().sizeHint().width()
         return QSize(width, 420)
+
+
+class _RoomFor(QWidget):
+    """As high as other widgets while they are hidden. The first-start window gets a fixed height when it appears, and the second
+    page has to fit into it as well."""
+
+    def __init__(self, hidden: tuple[QWidget, ...], spacing: int) -> None:
+        super().__init__()
+        self._hidden, self._spacing = hidden, spacing
+
+    def sizeHint(self) -> QSize:
+        width = self.width()
+        heights = [w.heightForWidth(width) if w.hasHeightForWidth() else w.sizeHint().height() for w in self._hidden]
+        return QSize(0, sum(heights) + self._spacing * (len(heights) - 1))
 
 
 class _BootstrapModelRow(QFrame):
@@ -367,11 +384,14 @@ class BootstrapConsentPanel(QWidget):
 
         self._title = QLabel()
         self._title.setObjectName("BootstrapTitle")
+        self._title.setTextFormat(Qt.TextFormat.PlainText)  # it can hold an organisation's name
+        self._title.setWordWrap(True)
         root.addWidget(self._title)
 
         self._intro = QLabel()
         self._intro.setWordWrap(True)
         self._intro.setObjectName("BootstrapIntro")
+        self._intro.setTextFormat(Qt.TextFormat.PlainText)
         root.addWidget(self._intro)
 
         own_server_bar = QFrame()
@@ -382,8 +402,7 @@ class BootstrapConsentPanel(QWidget):
         given = policy.default()
         allowed = given and self._only != "internal" and ConnectionStore().find(given.connection.id)
         self._given = given if allowed else None  # the organisation's server is the suggested choice then (CD73)
-        own_server_caption = QLabel(f"{policy.organisation(first=True)} has set up a server for your chats." if self._given
-                                    else "Do your models run on LM Studio, Ollama or a company server?")
+        own_server_caption = QLabel("Do your models run on LM Studio, Ollama or a company server?")
         own_server_caption.setTextFormat(Qt.TextFormat.PlainText)
         own_server_caption.setObjectName("BootstrapBulkCaption")
         own_server_caption.setWordWrap(True)
@@ -392,9 +411,11 @@ class BootstrapConsentPanel(QWidget):
         self._own_server_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._own_server_btn.clicked.connect(self._use_own_server)
         own_server_layout.addWidget(own_server_caption, 1)
-        own_server_layout.addWidget(self._own_server_btn)
+        if not self._given:
+            own_server_layout.addWidget(self._own_server_btn)
         root.addWidget(own_server_bar)
-        if self._only == "internal":
+        self._server_page = bool(self._given)  # the first of two pages then; the models are on the second
+        if self._only == "internal" or self._given:
             own_server_bar.hide()
 
         self._main_llm_hint = QLabel(MAIN_LLM_CONSENT_HINT)
@@ -495,20 +516,30 @@ class BootstrapConsentPanel(QWidget):
         btn_row = QHBoxLayout()
         btn_row.setSpacing(12)
         self._back_btn = QPushButton("← Back")
-        self._back_btn.clicked.connect(self._back_to_recommended)
-        self._advanced_btn = QPushButton("Advanced Configuration")
+        self._back_btn.clicked.connect(self._go_back)
+        self._models_btn = QPushButton("Choose models for this computer")
+        self._models_btn.clicked.connect(lambda: self._show_server_page(False))
+        self._advanced_btn = QPushButton("Advanced")  # short names: some systems have wide fonts
         self._advanced_btn.clicked.connect(self._open_advanced)
-        self._recommended_btn = QPushButton("Use Recommended Settings")
+        self._recommended_btn = QPushButton("Recommended")
         self._recommended_btn.clicked.connect(self._use_recommended)
         self._download_btn = QPushButton("Download && Continue")
-        (self._own_server_btn if self._given else self._download_btn).setDefault(True)
+        self._download_btn.setDefault(not self._given)
         self._download_btn.clicked.connect(self._accept_selection)
         btn_row.addWidget(self._back_btn)
+        btn_row.addWidget(self._models_btn)
         btn_row.addWidget(self._advanced_btn)
         btn_row.addWidget(self._recommended_btn)
         btn_row.addStretch()
         btn_row.addWidget(self._download_btn)
+        if self._given:
+            btn_row.addWidget(self._own_server_btn)
         root.addLayout(btn_row)
+        self._models_only = (self._main_llm_hint, self._details_panel, bulk_bar, self._list_section)
+        self._empty = _RoomFor(self._models_only, root.spacing())  # keeps the buttons at the bottom of the first page
+        root.insertWidget(root.count() - 1, self._empty, 1)
+        self._above = QWidget()  # with as much space as below, the text is in the middle
+        root.insertWidget(root.indexOf(self._title), self._above, 1)
 
         self._apply_styles()
         self._apply_scrollbar_style()
@@ -827,10 +858,9 @@ class BootstrapConsentPanel(QWidget):
             )
         )
         self._download_btn.setObjectName("BootstrapPrimaryBtn")
-        for btn in (self._back_btn, self._advanced_btn, self._recommended_btn):
+        for btn in (self._back_btn, self._advanced_btn, self._recommended_btn, self._models_btn):
             btn.setObjectName("BootstrapSecondaryBtn")
         if self._given:
-            self._download_btn.setObjectName("BootstrapSecondaryBtn")
             self._own_server_btn.setObjectName("BootstrapPrimaryBtn")
 
     def _apply_scrollbar_style(self) -> None:
@@ -1043,7 +1073,7 @@ class BootstrapConsentPanel(QWidget):
         else:
             self._sync_recommended_title()
             self._intro.setText(
-                "Pick optional models below or open Advanced Configuration. "
+                "Pick optional models below or open Advanced. "
                 "Required models stay selected and respect your disk and memory limits."
             )
             self._legend.hide()
@@ -1057,6 +1087,46 @@ class BootstrapConsentPanel(QWidget):
             if skipped:
                 self._details_panel.set_collapsed(False)
         self._refresh_list_section_layout()
+        self._sync_server_page()
+
+    def _show_server_page(self, shown: bool) -> None:
+        self._server_page = shown
+        self._sync_mode_ui()
+
+    def _sync_server_page(self) -> None:
+        """The organisation's server alone, on the first page. On the second one, everything is as without it."""
+        first = self._server_page
+        for widget in self._models_only:
+            widget.setHidden(first)
+        if self._only == "external":
+            self._main_llm_hint.hide()
+        for space in (self._empty, self._above):
+            space.setVisible(first)
+        for label in (self._title, self._intro):
+            label.setAlignment(Qt.AlignmentFlag.AlignCenter if first else Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        self._title.setStyleSheet("font-size: 20px;" if first else "")
+        self._models_btn.setVisible(first)
+        self._download_btn.setHidden(first)
+        if self._given:
+            self._own_server_btn.setVisible(first)
+            self._back_btn.show()
+        if not first:
+            self._intro.setStyleSheet("")
+            self._download_btn.setDefault(True)
+            return
+        for widget in (self._legend, self._back_btn, self._recommended_btn, self._advanced_btn):
+            widget.hide()
+        self._own_server_btn.setDefault(True)
+        self._intro.setStyleSheet(f"color: {branded_theme(is_dark=True).text_primary}; font-size: 14px;")
+        self._title.setText(f"{policy.organisation(first=True)} has set up a server for your chats")
+        self._sync_server_intro()
+
+    def _sync_server_intro(self) -> None:
+        size = format_byte_size(self._resolved_sizes()[BootstrapModelId.SEARCH_PRESET_BALANCED])
+        self._intro.setText(
+            f"Your chats are answered by {self._given.connection.label}, so this computer needs no chat model of its own. "
+            f"Qube downloads only what it needs to search your documents ({size.replace(' ', NO_BREAK_SPACE)}). You can change this later in Settings."
+        )
 
     def _enforce_locked_recommended(self, selected: set[BootstrapModelId]) -> set[BootstrapModelId]:
         if self._advanced:
@@ -1073,7 +1143,7 @@ class BootstrapConsentPanel(QWidget):
         return selected == self._feasible_recommended_set()
 
     def _sync_recommended_title(self) -> None:
-        if self._advanced:
+        if self._advanced or self._server_page:
             return
         if self._is_on_recommended_preset():
             self._title.setText("Recommended configuration")
@@ -1246,6 +1316,8 @@ class BootstrapConsentPanel(QWidget):
             f"Your chats go to {html.escape(self._given.connection.label)}. Downloads only the search models ({search})." if self._given
             else f"Downloads only the search models ({search}), then opens the connection settings."
         )
+        if self._server_page:
+            self._sync_server_intro()
         selected = self._effective_selection()
         download_bytes = total_selected_bytes(selected, sizes=sizes)
         headroom = budget_headroom_bytes(selected, sizes=sizes)
@@ -1338,6 +1410,12 @@ class BootstrapConsentPanel(QWidget):
     def _open_advanced(self) -> None:
         self._user_touched_selection = False
         self._apply_advanced_defaults()
+
+    def _go_back(self) -> None:
+        if self._advanced:
+            self._back_to_recommended()
+        else:
+            self._show_server_page(True)
 
     def _back_to_recommended(self) -> None:
         self._user_touched_selection = False

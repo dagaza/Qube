@@ -64,7 +64,7 @@ On the **first run**, Qube asks which models to download: the search models, a s
 1. Open **Settings → AI & Models**.
 2. Choose **Internal Engine (native)** or **External Server**.
 3. **Internal:** download/load a `.gguf` in **Model Manager**.
-4. **External:** start LM Studio or Ollama and choose it under **Connection**, or add another server with **Manage connections…**.
+4. **External:** start LM Studio or Ollama and choose it under **Connection**, or add another server with the cogwheel next to it.
 
 Full walkthrough: in-app **Set up local models** workflow (`Library → Qube → workflows/set-up-local-models.md`).
 

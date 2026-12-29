@@ -18,6 +18,7 @@ from core.licensing.license_schema import LICENSE_SCHEMA_VERSION, license_signin
 from core.licensing.schema import PackSignatureError
 from core.licensing.serial_key import encode_license_serial
 from core.licensing.sign import attach_signing_block
+from core.policy.restrictions import NOT_ENFORCED
 from tests.fixtures.made_up_policy import use_policy
 from ui.views.settings.handlers.licensing import LicenseHandlersMixin
 from ui.views.settings.sections import license_section
@@ -51,9 +52,9 @@ def issue(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> Any:
     store.set_license_cache_path(None)
 
 
-def _bring(monkeypatch: pytest.MonkeyPatch, license_: Any, *, trusted: bool = True, **parts: Any) -> None:
+def _bring(monkeypatch: pytest.MonkeyPatch, license_: Any, *, trusted: bool = True, engine: str = "any", **parts: Any) -> None:
     serial = license_ if isinstance(license_, str) else encode_license_serial(license_)
-    use_policy(monkeypatch, trusted=trusted, parts={"license": serial, **parts})
+    use_policy(monkeypatch, trusted=trusted, parts={"license": serial, **parts}, engine=engine)
     invalidate_capabilities_cache()
 
 
@@ -80,7 +81,7 @@ def test_a_wrong_or_expired_one_counts_as_none(issue: Any, monkeypatch: pytest.M
     assert store.get_active_license() is None and not any(map(has_feature, ENFORCES))
     summary = store.license_summary()
     assert not summary["active"] and "given_by" not in summary and summary["given_problem"] and why in summary["given_problem"]
-    assert store.format_license_status_text(summary).count("Your organisation's license doesn't count: ") == 1
+    assert store.format_license_status_text(summary).count("Your organisation's license " + ("has expired. Tell" if why == "expired" else "can't be used: ")) == 1
 
 
 def test_one_for_trying_out_counts_for_nothing(issue: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -100,7 +101,7 @@ def test_the_users_own_stays_and_counts_without_it(issue: Any, monkeypatch: pyte
         summary = store.license_summary()
         assert summary["active"] and summary["tier"] == "pro" and ("given_problem" in summary) is bool(gone)
     text = store.format_license_status_text({**summary, "given_problem": "License has expired"})
-    assert "Qube Pro active" in text and "Your organisation's license doesn't count: License has expired." in text and "Edition tier: Pro" in text
+    assert "Qube Pro active" in text and "Your organisation's license has expired. Tell whoever" in text and "Edition tier: Pro" in text
 
 
 def test_the_users_own_cannot_end_it(issue: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -138,6 +139,34 @@ def test_the_page(_qube_app: Any, issue: Any, monkeypatch: pytest.MonkeyPatch, d
         use_policy(monkeypatch)
         host._refresh_license_status_ui()
         assert all(w.isEnabled() for w in (*changes, host.remove_license_btn))
+    finally:
+        page.deleteLater()
+        host.deleteLater()
+
+
+def test_one_red_card_says_that_the_organisations_has_expired(_qube_app: Any, issue: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The reason and what follows from it are in the same card, and nowhere else on the page."""
+    late = issue(expires=(NOW - timedelta(days=1)).isoformat())
+    expired = "Your organisation's license has expired. Tell whoever looks after your computer."
+    _bring(monkeypatch, late, engine="external")
+    host = _Page()
+    page = license_section.build_section(host, is_dark=True)
+    try:
+        card = host.policy_license_notice_box
+        assert card.fails and not card.isHidden() and card.text() == f"{expired}\n{NOT_ENFORCED}"
+        assert "organisation" not in host.license_status_lbl.text()
+        red = card.styleSheet()
+        store.import_license_document(issue(seats=1))  # the user's own Team licence: the restrictions count again
+        host._refresh_license_status_ui()
+        assert card.fails and card.text() == expired
+        store.remove_license()
+        use_policy(monkeypatch, engine="external")
+        invalidate_capabilities_cache()  # none at all is a warning
+        host._refresh_license_status_ui()
+        assert card.text() == NOT_ENFORCED and card.warns and not card.fails and card.styleSheet() != red
+        _bring(monkeypatch, issue(), engine="external")
+        host._refresh_license_status_ui()
+        assert card.isHidden()
     finally:
         page.deleteLater()
         host.deleteLater()

@@ -220,6 +220,8 @@ class InferenceClient:
 
 
 def _refuse(connection: InferenceConnection, url: str) -> None:
+    if connection.is_none:
+        raise RequestFailed(Failure("NotAllowed", f"Nothing was sent. {ConnectionStore().why_none()}"))
     not_allowed = restrictions.why_not(own=connection.own, url=connection.base_url)
     if not_allowed:
         raise RequestFailed(Failure("NotAllowed", f"Nothing was sent to {connection.label}. {not_allowed}"))

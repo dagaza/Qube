@@ -73,36 +73,17 @@ def _brand_disabled_colors(
     theme: ResolvedTheme, variant: str
 ) -> tuple[str, str, str]:
     """Return ``(background, foreground, border)`` for a disabled brand button."""
-    if variant == BRAND_PRIMARY:
-        bg = with_alpha(theme.accent, 0.38)
-        fg = with_alpha(theme.brand_fg, 0.65)
-        border = with_alpha(theme.accent, 0.45)
-    elif variant == BRAND_SUCCESS:
-        bg = with_alpha(theme.success, 0.38)
-        fg = with_alpha(theme.brand_fg, 0.65)
-        border = with_alpha(theme.success, 0.45)
-    elif variant == BRAND_DANGER:
-        bg = with_alpha(theme.error, 0.38)
-        fg = with_alpha(theme.brand_fg, 0.65)
-        border = with_alpha(theme.error, 0.45)
-    elif variant == BRAND_CAUTION:
-        bg = with_alpha(theme.warning, 0.38)
-        fg = with_alpha(theme.brand_fg, 0.65)
-        border = with_alpha(theme.warning, 0.45)
-    elif variant == BRAND_SECONDARY:
-        border = theme.border_subtle if theme.is_dark else theme.border
+    if variant == BRAND_SECONDARY:
         bg = with_alpha("#000000", 0.12) if theme.is_dark else with_alpha(theme.surface_elevated, 0.85)
-        fg = with_alpha(theme.text_primary, 0.55)
-        border = with_alpha(border, 0.55)
+        fg = theme.brand_disabled_fg
     else:
         bg = theme.brand_disabled_bg
         fg = theme.brand_disabled_fg
-        border = with_alpha(theme.border, 0.35)
-    return bg, fg, border
+    return bg, fg, theme.brand_disabled_bg
 
 
 def _brand_disabled_qss(theme: ResolvedTheme, variant: str) -> str:
-    """Muted variant tint when disabled — keeps semantic color visible (not flat gray)."""
+    """Grey, whatever the variant: a paler accent still looks as if it could be pressed."""
     bg, fg, border = _brand_disabled_colors(theme, variant)
     return (
         f"background-color: {bg} !important;"

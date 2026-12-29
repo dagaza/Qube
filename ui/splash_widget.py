@@ -568,7 +568,7 @@ class QubeFirstRunSplitSplash(QWidget):
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._left_layout.addWidget(self.title)
 
-        self.hint = QLabel("Choose models on the right to begin.")
+        self.hint = QLabel("Make your choice on the right to begin.")
         self.hint.setObjectName("QubeFirstRunSplashHint")
         self.hint.setWordWrap(True)
         self.hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -642,7 +642,7 @@ class QubeFirstRunSplitSplash(QWidget):
         self.logo.show()
         self.logo.set_rotating(False)
         self._load_section.hide()
-        self.hint.setText("Choose models on the right to begin.")
+        self.hint.setText("Make your choice on the right to begin.")
         last_index = self._left_layout.count() - 1
         self._left_layout.setStretch(0, 1)
         self._left_layout.setStretch(last_index, 1)

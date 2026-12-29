@@ -10,7 +10,7 @@ import pytest
 
 from core import app_settings
 from core.inference.capabilities import defaults_for, request_fields, uses_prompt_cache
-from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, ConnectionStore, InferenceConnection
+from core.inference.connections import BUILTINS, LMSTUDIO_ID, NO_CONNECTION, OLLAMA_ID, ConnectionStore, InferenceConnection
 from core.settings_section_reset import reset_settings_section
 from core.settings_store import get_settings_store
 
@@ -61,7 +61,8 @@ def test_a_spoiled_settings_file_gives_the_built_in(store, entry) -> None:
 
 def test_an_unknown_connection(store) -> None:
     app_settings.set_inference_active_connection_id("my-server")
-    assert store.active() == LMSTUDIO
+    assert store.active() == NO_CONNECTION and "isn't available any more" in store.why_none(), "no other server gets the chats unasked"
+    assert not NO_CONNECTION.own and not NO_CONNECTION.managed and store.find(NO_CONNECTION.id) is None
     for change in (lambda: store.set_active("my-server"), lambda: store.set_model("my-server", "x")):
         with pytest.raises(KeyError):
             change()

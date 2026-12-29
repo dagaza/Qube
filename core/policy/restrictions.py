@@ -12,6 +12,7 @@ from core import policy
 from core.policy.addresses import fits, plain_host
 
 NONE_ALLOWED = "None of the connections here is allowed. Ask whoever looks after your computer."
+NOT_ENFORCED = "Your organisation's restrictions need a Qube Team license. They are not enforced on this device."
 _PROFILE, _ADDRESSES = "policy.org_profile_enforce", "policy.external_server_allowlist"
 
 
@@ -100,6 +101,10 @@ def why_not(*, own: bool, url: str) -> str:
     return f"{reason} {'Choose another one in Settings → AI & Models.' if _any_connection() else NONE_ALLOWED}"
 
 
+def none_allowed() -> bool:
+    return not _any_connection()
+
+
 def _any_connection() -> bool:
     from core.inference.connections import ConnectionStore
 
@@ -135,5 +140,5 @@ def described() -> list[str]:
             texts.append("Qube keeps a record of its requests to servers: when, to which server, what for, and how much was sent. Your messages "
                          "aren't in it. It is in the file logs/inference_egress.jsonl in Qube's folder, and Qube doesn't send it anywhere.")
     if lacks_license():
-        texts.append("Your organisation's restrictions need a Qube Team license. They are not enforced on this device.")
+        texts.append(NOT_ENFORCED)
     return texts

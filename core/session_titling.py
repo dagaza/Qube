@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Iterable
 
+from core.knowledge.deep_research_export import DEEP_RESEARCH_REPORT_HEADING
 from core.output_degeneration import HISTORY_SUPPRESSION_PLACEHOLDER
 
 # Titles a chat is created with (conversations_view: "New Conversation" and
@@ -44,7 +45,7 @@ _NATIVE_MODEL_NOT_LOADED = "native model not loaded"
 
 @dataclass(frozen=True)
 class TitleRequest:
-    """The exchange the sidecar should title."""
+    """The exchange the sidecar should title. Without the reply, the question alone makes the title."""
 
     user_prompt: str
     assistant_reply: str
@@ -108,6 +109,8 @@ def title_request_for_session(
     )
     if not prompt.strip():
         return None
+    if reply.lstrip().startswith(DEEP_RESEARCH_REPORT_HEADING):
+        reply = ""  # it begins with headings that every report has; the question says what it is about
     return TitleRequest(user_prompt=prompt, assistant_reply=reply)
 
 

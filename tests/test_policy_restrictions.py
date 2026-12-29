@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -11,7 +12,7 @@ from core import app_settings, bootstrap_selection, capabilities, policy
 from core.bootstrap_manifest import MAIN_LLM_GROUP, BootstrapModelId
 from core.inference import locality
 from core.inference.client import InferenceClient
-from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, AddressRefused, ConnectionStore
+from core.inference.connections import LMSTUDIO_ID, NO_CONNECTION, OLLAMA_ID, AddressRefused, ConnectionStore
 from core.inference.errors import RequestFailed
 from core.inference.report import connection_report
 from core.policy import restrictions
@@ -24,12 +25,12 @@ from ui.bootstrap_consent_dialog import BootstrapConsentDialog, BootstrapConsent
 from ui.onboarding import local_llm_setup_tour
 from ui.views.settings.connection_dialog import INTRO_TEXT, ConnectionDialog
 from ui.views.settings.handlers.ai_models import ENGINE_TIP, provider_choices
-from ui.views.settings.policy_notice import policy_text
+from ui.views.settings.policy_notice import PolicyNotice, policy_license_notice, policy_text, sync_policy_notice
 from ui.views.settings.sections import help as help_section
 
 GPU: dict[str, Any] = {"id": "gpu", "label": "Example GPU", "base_url": "https://gpu.example.com/v1", "model": "m"}
 ID = "managed:gpu"
-KEYS = (app_settings.KEY_ENGINE_MODE, app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID,
+KEYS = (app_settings.KEY_ENGINE_MODE, app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_USED_WITHOUT_CHOICE, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID,
         app_settings.KEY_INFERENCE_CONSENTS, bootstrap_selection.KEY_COMPLETED, bootstrap_selection.KEY_SELECTED)
 NOT_ENFORCED = "Your organisation's restrictions need a Qube Team license. They are not enforced on this device."
 TIMEOUTS = (5.0, 5.0)
@@ -140,7 +141,7 @@ def _own(url: str = "https://own.example.net/v1") -> str:
     return own.id
 
 
-@pytest.mark.parametrize(("default", "then"), [({}, LMSTUDIO_ID), ({"default_connection": "gpu"}, ID)])
+@pytest.mark.parametrize(("default", "then"), [({}, NO_CONNECTION.id), ({"default_connection": "gpu"}, ID)])
 def test_own_servers_are_put_aside_and_come_back(saved: Any, team: Any, monkeypatch: pytest.MonkeyPatch, default: dict, then: str) -> None:
     own, store = _own(), ConnectionStore()
     kept = app_settings.get_inference_connections()
@@ -212,17 +213,17 @@ def test_the_engine_can_not_be_chosen(app: Any, team: Any, monkeypatch: pytest.M
     app.settings._ensure_section_built("help")
     team(False)
     use_policy(monkeypatch, engine=only)
-    notice = QLabel()
+    notice = PolicyNotice("", warns=False, is_dark=True)
     monkeypatch.setattr(app.settings, "policy_notice_label", notice)
     _policy_starts(app)
     button, tour = app.settings.engine_selector, app.settings.replay_local_llm_tour_btn
-    assert notice.text().endswith(NOT_ENFORCED) and tour.isEnabled()
+    assert notice.text().endswith(NOT_ENFORCED) and notice.warns and tour.isEnabled()
     assert button.isEnabled() and app.llm_worker.engine_mode == other and button.toolTip() == ENGINE_TIP
     team(True)  # the user has entered a Team licence
     _policy_starts(app)
     assert not button.isEnabled() and button.text() == label and app.llm_worker.engine_mode == only
     assert button.toolTip() == f"Example Ltd allows only this: {label}."
-    assert "switched off" in notice.text() and NOT_ENFORCED not in notice.text() and tour.isEnabled() is (only == "internal")
+    assert "switched off" in notice.text() and NOT_ENFORCED not in notice.text() and not notice.warns and tour.isEnabled() is (only == "internal")
     assert app.settings.provider_selector.isEnabled() is (only == "external")
     # the settings file, while Qube runs
     get_settings_store().set(app_settings.KEY_ENGINE_MODE, other, force=True)
@@ -233,6 +234,19 @@ def test_the_engine_can_not_be_chosen(app: Any, team: Any, monkeypatch: pytest.M
     team(False)  # and removed it again
     _policy_starts(app)
     assert button.isEnabled() and app.llm_worker.engine_mode == other and button.toolTip() == ENGINE_TIP
+
+
+def test_the_license_page_says_what_is_missing(saved: Any, team: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    host = SimpleNamespace()
+    assert policy_license_notice(host, is_dark=True) is None and vars(host) == {}
+    use_policy(monkeypatch, engine="external")
+    team(False)
+    notice = policy_license_notice(host, is_dark=True)
+    assert notice.warns and notice.text() == NOT_ENFORCED and not notice.isHidden()
+    for has in (True, False):
+        team(has)
+        sync_policy_notice(host)
+        assert notice.isHidden() is has
 
 
 def test_the_page_when_qube_starts_with_the_policy(app: Any, team: Any, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
@@ -384,7 +398,7 @@ def test_the_suggested_button_still_looks_like_one(saved: Any, monkeypatch: pyte
         dialog = BootstrapConsentDialog()
         dialog.show()
         QApplication.processEvents()
-        button = dialog.findChild(QPushButton, "BootstrapPrimaryBtn")
+        [button] = [b for b in dialog.findChildren(QPushButton, "BootstrapPrimaryBtn") if b.isVisible()]
         assert button.text() == label
         looks.append(button.grab().toImage().pixelColor(button.width() // 2, 4).name())
         dialog.close()

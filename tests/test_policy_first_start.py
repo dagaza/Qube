@@ -7,16 +7,18 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from PyQt6.QtWidgets import QApplication
 
 from core import app_settings, bootstrap_model_folder, bootstrap_selection
 from core.bootstrap_manifest import BootstrapModelId
 from core.inference import connections, locality, secrets
-from core.inference.connections import LMSTUDIO_ID, OLLAMA_ID, ConnectionStore
+from core.inference.connections import LMSTUDIO_ID, NO_CONNECTION, OLLAMA_ID, ConnectionStore
 from core.settings_section_reset import reset_settings_section
 from core.settings_store import get_settings_store
 from tests.external_engine_bench import ExternalBench
 from tests.fixtures.fake_inference_server import FakeInferenceServer, finish, stream, text
 from tests.fixtures.made_up_policy import use_policy
+from ui.splash_overlay import StartupSplashController
 from ui.bootstrap_consent_dialog import BootstrapConsentPanel, _use_text
 from ui.bootstrap_feature_prompts import organisations_server_is_ready, show_connections_after_first_start
 from ui.views.settings.connection_dialog import delete_message
@@ -24,7 +26,7 @@ from ui.views.settings.connection_dialog import delete_message
 ID, OTHER = "managed:gpu", "managed:other"
 GPU: dict[str, Any] = {"id": "gpu", "label": "Example GPU", "base_url": "https://gpu.example.com/v1", "model": "m"}
 SEARCH = {BootstrapModelId.SEARCH_PRESET_BALANCED}
-KEYS = (app_settings.KEY_ENGINE_MODE, app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID,
+KEYS = (app_settings.KEY_ENGINE_MODE, app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_USED_WITHOUT_CHOICE, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID,
         app_settings.KEY_INFERENCE_CONSENTS, bootstrap_selection.KEY_COMPLETED, bootstrap_selection.KEY_SELECTED)
 
 
@@ -72,7 +74,7 @@ def test_who_uses_the_built_in_engine_stays_there(new: Any, monkeypatch: pytest.
     assert not new.contains(app_settings.KEY_ENGINE_MODE) and app_settings.ensure_engine_mode_initialized() == "internal"
 
 
-@pytest.mark.parametrize(("chosen", "then"), [("", ID), (LMSTUDIO_ID, LMSTUDIO_ID), (OLLAMA_ID, OLLAMA_ID), (OTHER, OTHER), ("managed:gone", ID), ("a-lost-one", LMSTUDIO_ID)])
+@pytest.mark.parametrize(("chosen", "then"), [("", ID), (LMSTUDIO_ID, LMSTUDIO_ID), (OLLAMA_ID, OLLAMA_ID), (OTHER, OTHER), ("managed:gone", ID), ("a-lost-one", NO_CONNECTION.id)])
 def test_who_uses_a_server_keeps_the_chosen_one(new: Any, monkeypatch: pytest.MonkeyPatch, chosen: str, then: str) -> None:
     app_settings.set_engine_mode("external")
     if chosen:
@@ -80,7 +82,21 @@ def test_who_uses_a_server_keeps_the_chosen_one(new: Any, monkeypatch: pytest.Mo
     _with_default(monkeypatch)
     assert app_settings.ensure_engine_mode_initialized() == "external" and ConnectionStore().active().id == then
     use_policy(monkeypatch)  # the organisation takes it all back
-    assert ConnectionStore().active().id == (then if then in connections.BUILTINS else LMSTUDIO_ID)
+    assert ConnectionStore().active().id == (LMSTUDIO_ID if not chosen else then if then in connections.BUILTINS else NO_CONNECTION.id)
+
+
+def test_a_server_that_was_used_without_a_choice_is_missed_too(new: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Chats went to the organisation's default. It takes that back: LM Studio, which nobody chose, doesn't get them."""
+    app_settings.set_engine_mode("external")
+    _with_default(monkeypatch)
+    app_settings.set_inference_used_without_choice(ID)
+    assert ConnectionStore().active().id == ID
+    use_policy(monkeypatch)
+    store = ConnectionStore()
+    assert store.active().is_none and store.choose_if_none().is_none and "Choose another one" in store.why_none()
+    store.set_active(OLLAMA_ID)
+    app_settings.set_inference_active_connection_id("")
+    assert store.active().id == LMSTUDIO_ID, "it isn't missed any more"
 
 
 def test_the_first_switch_to_a_server_chooses_nothing_for_good(new: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -123,10 +139,61 @@ def test_the_organisations_server_is_the_suggested_choice(open_panel: Any, monke
     opened = open_panel()
     button = opened.panel._own_server_btn
     assert button.text() == "Use Example GPU" and button.isDefault() and not opened.panel._download_btn.isDefault()
-    assert (button.objectName(), opened.panel._download_btn.objectName()) == ("BootstrapPrimaryBtn", "BootstrapSecondaryBtn")
+    assert (button.objectName(), opened.panel._download_btn.objectName()) == ("BootstrapPrimaryBtn", "BootstrapPrimaryBtn")
     assert button.toolTip().startswith("Your chats go to Example GPU. Downloads only the search models (")
     button.click()
     assert opened.confirmed == [SEARCH] and app_settings.get_engine_mode() == "external" and ConnectionStore().active().id == ID
+
+
+def test_the_models_are_on_a_second_page(open_panel: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    _with_default(monkeypatch)
+    panel = open_panel().panel
+    models = (panel._download_btn, panel._advanced_btn, panel._recommended_btn, panel._list_section, panel._details_panel)
+    assert "has set up a server for your chats" in panel._title.text() and "Example GPU" in panel._intro.text()
+    assert all(w.isHidden() for w in (*models, panel._back_btn)) and not panel._own_server_btn.isHidden() and not panel._models_btn.isHidden()
+    panel._refresh_totals()  # the sizes have come
+    assert "has set up a server" in panel._title.text() and "Example GPU" in panel._intro.text()
+    panel._models_btn.click()
+    assert not any(w.isHidden() for w in (*models, panel._back_btn)) and panel._own_server_btn.isHidden() and panel._download_btn.isDefault()
+    assert panel._title.text() == "Recommended configuration" and "Example GPU" not in panel._intro.text()
+    panel._advanced_btn.click()
+    panel._back_btn.click()
+    assert panel._title.text() == "Recommended configuration"
+    panel._back_btn.click()
+    assert "has set up a server" in panel._title.text() and panel._own_server_btn.isDefault() and panel._download_btn.isHidden()
+
+
+@pytest.mark.parametrize("wider", [100, 110])
+def test_both_pages_fit_into_the_window(new: Any, monkeypatch: pytest.MonkeyPatch, wider: int) -> None:
+    """The real window, with the logo on the left. Its height is fixed once it is on screen. ``wider``: other systems have wider
+    fonts, in percent."""
+    monkeypatch.setattr("workers.bootstrap_metadata_worker.BootstrapMetadataWorker.start", lambda *_a: None)  # it asks the internet for sizes
+    heights = []
+    for default in ({}, {"default_connection": "gpu"}):
+        use_policy(monkeypatch, GPU, **default)
+        splash = StartupSplashController(needs_consent=True)
+        panel, shell = splash._consent_panel, splash._shell
+        shell.show()
+        QApplication.processEvents()
+        buttons = (panel._back_btn, panel._advanced_btn, panel._recommended_btn, panel._download_btn)
+        for button in buttons:
+            font = button.font()
+            font.setStretch(wider)
+            button.setFont(font)
+        splash._stabilize_splash_after_show()
+        QApplication.processEvents()
+        heights.append(shell.height())
+        if default:
+            text = panel._title.geometry().united(panel._intro.geometry())
+            assert abs(text.center().y() - panel._models_btn.y() / 2) < 40, "in the middle, not at the top"
+            panel._models_btn.click()
+            QApplication.processEvents()
+        assert panel._scroll.height() >= 300
+        for button in buttons:
+            assert button.isHidden() or button.width() >= button.sizeHint().width(), button.text()
+        shell.hide()
+        shell.deleteLater()
+    assert abs(heights[0] - heights[1]) < 60
 
 
 def test_the_window_without_a_default_is_as_before(open_panel: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -210,6 +277,11 @@ def test_the_first_message_goes_to_the_organisations_server(new: Any, monkeypatc
         assert app_settings.ensure_engine_mode_initialized() == "external"
         bench = ExternalBench(server, tmp_path)
         assert bench.worker.connection.id == ID and bench.ask().saved_reply == "Fine." and len(server.requests) == 1
+        assert app_settings.get_inference_used_without_choice() == ID and app_settings.get_inference_active_connection_id() == ""
+        use_policy(monkeypatch)  # the organisation takes it back
+        bench.worker.reload_connection()
+        turn = bench.ask()
+        assert turn.saved_reply is None and "isn't available any more" in turn.explained and len(server.requests) == 1
 
 
 # ---------------------------------------------------------------- the folder with models

@@ -36,7 +36,7 @@ There is also a legacy **`raw_prompt`** execution path (not a `SidecarTask` enum
 
 **What it does:** After the first user+assistant exchange in a new conversation, generates a 2–5 word sidebar label (topic name, not a sentence).
 
-**Caller:** `MainWindow._check_for_titling()` in `ui/main_window.py`.
+**Caller:** `MainWindow._check_for_titling()` in `ui/main_window.py`. After a Deep Research report, `main.py` calls it, and the question alone makes the title.
 
 **Trigger:** `LLMWorker.response_finished` when session history length is exactly 2 (one user message + one assistant reply).
 

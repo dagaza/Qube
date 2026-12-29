@@ -69,9 +69,8 @@ def test_themes_action_buttons_stay_branded(main_window):
     assert label_color == expected
     assert not revert.icon().isNull()
     assert _icon_has_light_pixels(revert.icon())
-    assert _icon_has_light_pixels(
-        revert.icon(), mode=QIcon.Mode.Disabled
-    ), "disabled revert icon should match muted label color"
+    assert not revert.icon().pixmap(24, 24, QIcon.Mode.Disabled, QIcon.State.Off).isNull()
+    assert brand_label_color(BRAND_CAUTION, theme, disabled=True) == theme.brand_disabled_fg == brand_label_color(BRAND_DANGER, theme, disabled=True)
 
     settings.refresh_menu_themes(is_dark=True)
     for name in (

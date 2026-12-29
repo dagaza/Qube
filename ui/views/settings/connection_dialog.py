@@ -1,4 +1,4 @@
-"""Settings → AI & Models → Connection → Manage connections… (external inference plan, §5.14, C12b).
+"""Settings → AI & Models → the cogwheel next to Connection (external inference plan, §5.14, C12b).
 
 The user adds, changes, tests and deletes connections here, after the pattern of "Your skills". The settings are the only
 state. Whatever may wait for a server, a name or the system's keychain has a thread of its own.
@@ -177,12 +177,14 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._azure = False  # whether the address is one of Azure's
         self._loading = self._busy = False
         self._models: list[str] = []
+        self._model_menus: dict[SelectorButton, QMenu] = {}
+        self._asks_for: SelectorButton | None = None  # whose menu opens when the server has named its models
         self._test = 0
         self._stop: threading.Event | None = None  # ends the test that runs
         self._check: ConnectionCheck | None = None  # the last test of the fields as they are now
         self._result: tuple[InferenceConnection, ConnectionCheck] | None = None  # likewise, while they aren't saved
 
-        self.setWindowTitle("Connections")
+        self.setWindowTitle("Manage connections")
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
         configure_frameless_dialog_host(self)
         self._build()
@@ -191,7 +193,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._tested.connect(self._on_tested)
         self._done_waiting.connect(self._on_done_waiting)
         self._reload()
-        self._show(self._store.find(self._store.active().id))  # None when the organisation allows none of them
+        self._show(self._store.find(self._store.active().id) or next(iter(self._connections), None))  # None when the organisation allows none of them
 
     # -- set-up -------------------------------------------------------------
 
@@ -204,7 +206,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         root.setContentsMargins(24, 22, 24, 20)
         root.setSpacing(12)
         outer.addWidget(self._container)
-        self._title = QLabel("CONNECTIONS")
+        self._title = QLabel("MANAGE CONNECTIONS")
         self._own_allowed = restrictions.own_connections()
         self._intro = QLabel(INTRO_TEXT if self._own_allowed else NO_OWN_TEXT.format(who=policy.organisation(first=True)))
         self._intro.setTextFormat(Qt.TextFormat.PlainText)
@@ -271,7 +273,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         for button in (self.use_btn, self.save_btn, self.close_btn):
             buttons.addWidget(button)
         root.addLayout(buttons)
-        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn):
+        for button in (self.new_btn, self.delete_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, self.delete_key_btn):
             button.setAutoDefault(False)
         self.save_btn.setDefault(True)  # Enter in a field saves
 
@@ -293,6 +295,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.header_edit = self._line(form, "header", "Name of the header", "X-API-Key")
         self.key_edit = self._line(form, "key", "Key", "")
         self.key_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.delete_key_btn = QPushButton("Delete your key")
+        self.delete_key_btn.clicked.connect(self._on_delete_key)
+        form.addWidget(self.delete_key_btn, alignment=Qt.AlignmentFlag.AlignLeft)
         self.command_edit = self._line(form, "command", "Command that prints the token", "gcloud auth print-access-token")
         self.command_edit.setToolTip("Qube runs it, without a shell, whenever it needs a new token. Don't write a key into it: Qube saves the command as it is.")
 
@@ -396,12 +401,14 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         return self._field(form, name, text, edit)
 
     def _model(self, form: QVBoxLayout, name: str, text: str, choose: str) -> tuple[QLineEdit, SelectorButton]:
-        """A field for a model's name, with a button for those that a test has found."""
+        """A field for a model's name, with a button for those that the server lists. It asks the server when Qube doesn't know them."""
         edit, button, both = QLineEdit(), SelectorButton("Choose…", is_dark=self._is_dark_theme), QWidget()
         button.setMenu(QMenu(button))
         button.setAccessibleName(choose)
         button.setAutoDefault(False)
         self._build_prestige_menu(button, lambda: [(m, m) for m in self._models], edit.setText)
+        self._model_menus[button] = button.menu()
+        button.clicked.connect(lambda: self._on_ask_for_models(button))  # it has its menu once there are models
         button.setProperty(SETTINGS_SELECTOR_LABELS_PROP, ["Choose…"])  # it keeps its own text
         fit_settings_selector_width(button, "Choose…")
         row = QHBoxLayout(both)
@@ -449,6 +456,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             edit.setStyleSheet(theme.style(SETTINGS_LINE_EDIT))
         apply_brand_primary(self.save_btn, theme=theme)
         apply_brand_danger(self.delete_btn, theme=theme)
+        apply_brand_danger(self.delete_key_btn, theme=theme)
         for button in (self.new_btn, self.use_btn, self.close_btn, self.test_btn, self.report_btn, self.more_btn, self.forget_btn, *self._file_btns):
             apply_brand_style(button, BRAND_SECONDARY, theme=theme)
 
@@ -553,24 +561,29 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.more_btn.setVisible(not builtin)
         self._more.setVisible(self.more_btn.isChecked() and not builtin)
         for name, button in (("model", self.model_btn), ("helper", self.helper_btn)):
-            button.setVisible(bool(self._models) and name in fields)
+            button.setVisible(name in fields and (bool(self._models) or not self._azure))  # Azure's list isn't about what is deployed
+            button.setMenu(self._model_menus[button] if self._models else None)
             button.ensurePolished()
             fit_settings_selector_width(button, "Choose…")  # its font was another one before it was in the window
-            button.setEnabled(not self._busy)
+            button.setEnabled(not self._busy and self._stop is None)
         kind = self._server_type()
         self.unloads_label.setText(UNLOADS_TEXT.format(server=self.type_btn._labels.get(kind, "")))
         self.unloads_label.setVisible(kind in ("ollama", "lmstudio"))
-        self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
+        self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
         self.new_btn.setEnabled(not self._busy and self._own_allowed)
-        self.delete_btn.setEnabled(not self._busy and not builtin and not managed and self._shown_id is not None)
+        self.delete_btn.setVisible(not builtin and not managed and self._shown_id is not None)
+        self.delete_btn.setEnabled(not self._busy)
+        self.delete_key_btn.setVisible(managed and "key" in fields and bool(secrets.where(self._shown_id or "")))  # for one of the user's own: another sign-in, or Delete
+        self.delete_key_btn.setEnabled(not self._busy)
         nothing = self._shown_id is None and not self._own_allowed  # none is allowed, and none can be added
+        self.save_btn.setVisible(bool(fields))
         self.save_btn.setEnabled(changed and not self._busy and not nothing)
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))
         self.test_btn.setEnabled(not self._busy and not nothing)
         self.report_btn.setEnabled(not self._busy and self._stop is None)
-        self.test_btn.setText("Cancel the test" if self._stop else "Test connection")
+        self.test_btn.setText("Test connection" if self._stop is None else "Cancel" if self._asks_for else "Cancel the test")
         saved = self._store.find(self._shown_id) if self._shown_id else None
         known = self._store.learned_windows(saved) if saved else {}
         self.learned_label.setText("Qube fits chats to what the server said when one got too long: "
@@ -599,6 +612,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             return
         if name == "address":
             self._suggest_for_azure()
+        if name in ("address", "type", "auth", "key", "header", "command", "env"):  # another server, or another account there
+            self._models = []
         if name != "name":  # what a test found is about another connection now
             self._end_test()
         self._clear_errors()
@@ -695,12 +710,21 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     # -- testing ----------------------------------------------------------------
 
+    def _on_ask_for_models(self, button: SelectorButton) -> None:
+        if not self._models and self._stop is None:  # else its menu has opened
+            self._start_test(asks_for=button)
+
     def _on_test(self) -> None:
         if self._stop:
+            text = "Cancelled." if self._asks_for else "The test was cancelled."
             self._end_test()
-            self._set_status("The test was cancelled.")
+            self._set_status(text)
             self._sync()
             return
+        self._start_test()
+
+    def _start_test(self, *, asks_for: SelectorButton | None = None) -> None:
+        """``asks_for``: only fetch the names of the models, and open this button's menu with them."""
         typed = self._typed()
         if typed is None or not (self._typed_command(typed[0]) or may_run_command(self, typed[0])):
             return
@@ -709,15 +733,15 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         if key or not connection.id:  # an id of its own, so that a typed key reaches this test and nothing else
             connection = replace(connection, id=f"{TRIAL}{uuid.uuid4()}")
         number, stop = self._test, threading.Event()
-        self._stop = stop
-        self._set_status("")
+        self._stop, self._asks_for = stop, asks_for
+        self._set_status("Asking the server for its models…" if asks_for else "")
         self._sync()
 
         def work() -> None:
             check = None
             try:
                 with secrets.lent(connection.id, key) if key else nullcontext(), token_command.allowed(connection):
-                    check = run_connection_test(connection, lambda step: self._tell(self._stepped, number, step), stop.is_set)
+                    check = run_connection_test(connection, lambda step: self._tell(self._stepped, number, step), stop.is_set, only_models=asks_for is not None)
             except Exception:
                 logger.exception("[Connections] the test broke down")
             self._tell(self._tested, number, check)
@@ -736,6 +760,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         if self._stop:
             self._stop.set()
             self._stop = None
+        self._asks_for = None
         self._test += 1  # nobody listens to the old one
         self._check = self._result = None
         for label in self.step_labels.values():
@@ -743,7 +768,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     def _on_stepped(self, number: int, step: Step) -> None:
         label = self.step_labels[step.name]
-        if number != self._test or step.state == "skipped":
+        if number != self._test or step.state == "skipped" or (self._asks_for and step.state != "failed"):
             return
         text = f"{STEP_NAMES[step.name]}{f': {step.text}' if step.text else '…'}"
         label.setText(f"{MARKS[step.state]}  {text}")
@@ -755,7 +780,11 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
     def _on_tested(self, number: int, check: ConnectionCheck | None) -> None:
         if number != self._test:
             return
-        self._stop = None
+        self._stop, asks_for = None, self._asks_for
+        self._asks_for = None
+        if asks_for:
+            self._show_models(asks_for, check)
+            return
         if check is None:
             self._set_status("The test couldn't be finished.", warns=True)
             self._sync()
@@ -780,6 +809,20 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         else:
             self._set_status("The connection doesn't work yet." + (" You can save it all the same." if unsaved else ""), warns=True)
         self._sync()
+
+    def _show_models(self, button: SelectorButton, check: ConnectionCheck | None) -> None:
+        """It was no test of the connection, so nothing about that is kept."""
+        self._models = [m.id for m in (check.models if check else None) or () if m.is_chat]
+        if self._models:
+            self._set_status("")
+        elif check is None or any(step.state == "failed" for step in check.steps.values()):
+            self._set_status("Qube couldn't get the list of models. You can type the model's name.", warns=True)
+        else:
+            self._set_status("The server lists no chat model. Type the model's name.", warns=True)
+        self._sync()
+        if self._models and button.isVisible():
+            button.setFocus()  # it was switched off meanwhile
+            self._model_menus[button].popup(button.mapToGlobal(button.rect().bottomLeft()))
 
     def _on_report(self) -> None:
         """About the fields as they are, saved or not."""
@@ -879,6 +922,17 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         for model in self._store.learned_windows(saved) if saved else ():
             self._store.learn(saved, model, context_tokens=None)
         self._sync()
+
+    def _on_delete_key(self) -> None:
+        """The user's own key for an organisation's connection, which itself they can't delete."""
+        connection = self._store.find(self._shown_id or "")
+        if connection is None or self._busy:
+            return
+        message = f'Delete your key for "{connection.label}"? To use this connection again, you have to enter a key.'
+        if not PrestigeDialog(self, "Delete your key", message, is_dark=self._is_dark_theme, tone="danger", confirm_text="DELETE").exec():
+            return
+        self._in_background("Deleting the key…", lambda: ("Your key is deleted.", False) if secrets.forget(connection.id)
+                            else ("Your key may still be in your system's keychain.", True))
 
     def _on_delete(self) -> None:
         connection = next((c for c in self._connections if c.id == self._shown_id), None)

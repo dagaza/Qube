@@ -20,6 +20,17 @@ _TOKEN_RE = re.compile(
 
 CONVERSATION_REF_BUDGET = 7000
 
+_ANY_TOKEN_RE = re.compile(r"@\[(?=(?:file|chat|tool|cap|skill):[^\]]+\])", re.IGNORECASE)
+_WORD_JOINER = "\u2060"  # shows nothing, and keeps the text from being read as a token
+
+
+def pasted_as_text(text: str) -> str:
+    """Pasted text, whose tokens don't become chips: a page about Qube names them as examples."""
+    text = _ANY_TOKEN_RE.sub(f"@{_WORD_JOINER}[", text)
+    if lift_bare_tool_mentions(text)[1]:
+        text = text.replace("@", f"@{_WORD_JOINER}", 1)
+    return text
+
 # Single-token shorthands for tools whose palette label contains spaces.
 # Old names, still read in typed tokens such as ``@[tool:underhood]`` so that text already written keeps working, but
 # no longer offered in the @ list, its tooltip or the help: ``@diagnostics`` is the name (UD80).

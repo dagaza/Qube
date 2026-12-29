@@ -353,7 +353,11 @@ class Qube:
         if get_notifications_show_preview() and final_text:
             preview = final_text.strip()[:120]
         if failure:
-            event = turn_failed_event(session_id=session_id, reason=failure if get_notifications_show_preview() else "")
+            in_front = self.window.isActiveWindow()
+            chat = self.window.conversations_view
+            if in_front and chat.isVisible() and str(chat.active_session_id or "") == session_id:
+                return  # the line in the chat says it, and what to do
+            event = turn_failed_event(session_id=session_id, reason=failure if get_notifications_show_preview() else "", in_front=in_front)
         else:
             event = turn_complete_event(session_id=session_id, preview=preview)
         tts_enabled = bool(
@@ -835,6 +839,8 @@ class Qube:
 
         status = str(payload.get("status") or "")
         session_id = str(payload.get("session_id") or "")
+        if status != "error" and hasattr(getattr(self, "window", None), "_check_for_titling"):
+            self.window._check_for_titling(session_id, "")  # the report is saved by now
         active = str(getattr(conv, "active_session_id", "") or "") if conv else ""
         if status == "ok" and session_id and session_id != active:
             if hasattr(self, "window") and hasattr(self.window, "emit_notification"):

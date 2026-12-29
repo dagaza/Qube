@@ -25,7 +25,7 @@ from tests.fixtures.made_up_policy import use_policy
 
 ID = "managed:gpu"
 GPU: dict[str, Any] = {"id": "gpu", "label": "Example GPU", "base_url": "https://gpu.example.com/v1"}
-KEYS = (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID, app_settings.KEY_INFERENCE_CONSENTS)
+KEYS = (app_settings.KEY_INFERENCE_CONNECTIONS, app_settings.KEY_INFERENCE_USED_WITHOUT_CHOICE, app_settings.KEY_INFERENCE_ACTIVE_CONNECTION_ID, app_settings.KEY_INFERENCE_CONSENTS)
 
 
 @pytest.fixture
@@ -118,12 +118,12 @@ def test_reset_this_page_forgets_the_model_and_what_was_learned(store: Connectio
     assert _saved().keys() == {own.id} and store.active().id == LMSTUDIO_ID and store.find(ID).model == ""
 
 
-def test_without_its_policy_qube_goes_back_to_lm_studio(store: ConnectionStore, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_without_its_policy_no_other_server_gets_the_chats(store: ConnectionStore, monkeypatch: pytest.MonkeyPatch) -> None:
     use_policy(monkeypatch, GPU)
     store.learn(store.get(ID), "m", thinks="marked")
     store.set_active(ID)
     use_policy(monkeypatch)
-    assert store.active().id == LMSTUDIO_ID and store.find(ID) is None and [c.id for c in store.all()] == list(BUILTINS)
+    assert store.active().is_none and store.find(ID) is None and [c.id for c in store.all()] == list(BUILTINS)
     use_policy(monkeypatch, GPU)
     assert store.active().id == ID and store.capabilities(store.active(), "m") == {"thinks": "marked"}
 

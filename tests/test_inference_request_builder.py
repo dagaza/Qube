@@ -104,7 +104,7 @@ def bench(_bench):
 @pytest.mark.parametrize("failures", [1, 2, 3])
 def test_the_chat_goes_on_after_failures(bench, failures) -> None:
     first = bench.ask("One?")
-    questions = [f"Failed {i}?" for i in range(failures)]
+    questions = [f"And what about {i}?" for i in range(failures)]
     for question in questions:
         bench.server.replies.append(error(500))
         assert bench.ask(question, first.session).saved_reply is None
@@ -114,6 +114,15 @@ def test_the_chat_goes_on_after_failures(bench, failures) -> None:
     assert bench.ask("And then?", first.session).explained == "", "the failed ones are still in the chat"
     saved = [t for role, t in bench.ask("Last?", first.session).saved if role == "user"]
     assert saved == ["One?", *questions, "Now?", "And then?", "Last?"], "the saved chat is as it was"
+
+
+@pytest.mark.parametrize(("then", "both"), [("What is a rocket booster?", False), ("And in winter?", True), ("Please answer it in German.", True)])
+def test_a_question_without_an_answer_goes_along_only_when_it_is_needed(bench, then, both) -> None:
+    bench.server.replies.append(error(500))
+    first = bench.ask("What is Qube?")
+    assert bench.ask(then, first.session).explained == ""
+    sent = str(bench.server.requests[-1].body["messages"][-1])
+    assert ("What is Qube?" in sent) is both and then in sent
 
 
 def test_the_first_question_failed_and_is_sent_again(bench) -> None:

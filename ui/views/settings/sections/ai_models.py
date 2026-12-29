@@ -59,6 +59,7 @@ from ui.views.settings.knowledge_list_table import (
     configure_borderless_list_table,
 )
 from ui.views.settings.policy_notice import policy_notice
+from ui.views.settings.settings_theme import resolve_settings_theme, style_connections_button
 from ui.views.settings.settings_card_style import begin_settings_section_card
 from ui.views.settings.widgets import (
     add_subsection_to_form,
@@ -106,11 +107,23 @@ def build_section(host, *, is_dark: bool) -> QWidget:
         btn.setMenu(QMenu(btn))
 
     host.provider_selector.setToolTip(
-        "The server that answers. Choose “Manage connections…” to add your own."
+        "The server that answers. The cogwheel beside it is for adding your own."
     )
+    host.connections_btn = QPushButton()
+    host.connections_btn.setToolTip("Manage connections: add, change, test or delete a server.")
+    host.connections_btn.setAccessibleName("Manage connections")
+    host.connections_btn.clicked.connect(host._manage_connections)
+    style_connections_button(host.connections_btn, resolve_settings_theme(is_dark=is_dark))
+    connection_row = QWidget()
+    connection_layout = QHBoxLayout(connection_row)
+    connection_layout.setContentsMargins(0, 0, 0, 0)
+    connection_layout.setSpacing(8)
+    connection_layout.addWidget(host.provider_selector, 1)  # up to its own largest width
+    connection_layout.addWidget(host.connections_btn)
+    connection_layout.addStretch(0)
 
     add_settings_field_row(engine_form, "AI Engine", host.engine_selector)
-    add_settings_field_row(engine_form, "Connection", host.provider_selector)
+    add_settings_field_row(engine_form, "Connection", connection_row)
     host.external_model_row = ExternalModelRow(host, is_dark=is_dark)
     host.external_model_row.updated.connect(host._on_external_model_row_updated)
     add_settings_field_row(engine_form, "Model", host.external_model_row)

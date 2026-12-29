@@ -10,6 +10,7 @@ from typing import Any, Mapping
 from core.capabilities import ALL_CAPABILITY_IDS, EditionTier
 from core.licensing.schema import SIGNING_FIELD, PackSigning, extract_signing_block
 
+EXPIRED = "License has expired"  # why a license doesn't count
 LICENSE_SCHEMA_VERSION = 1
 LICENSE_FILE_EXTENSION = ".qube-license"
 

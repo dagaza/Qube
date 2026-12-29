@@ -11,6 +11,7 @@ from typing import Any, Mapping
 from core import policy
 from core.capabilities import invalidate_capabilities_cache
 from core.licensing.license_schema import (
+    EXPIRED,
     LICENSE_SCHEMA_VERSION,
     LicenseDocument,
     LicenseError,
@@ -115,7 +116,7 @@ def _validate_active_document(raw_document: dict[str, Any]) -> LicenseDocument:
     document = parse_license_document(raw_document)
     verify_license_document(raw_document)
     if document.is_expired:
-        raise LicenseError("License has expired")
+        raise LicenseError(EXPIRED)
     return document
 
 

@@ -86,6 +86,7 @@ SETTINGS_DANGER_GHOST_BUTTON = "settings_danger_ghost_button"
 SETTINGS_PRESTIGE_MENU = "settings_prestige_menu"
 SETTINGS_WARNING_LABEL = "settings_warning_label"
 SETTINGS_HINT = "settings_hint"
+SETTINGS_NOTICE = "settings_notice"
 SETTINGS_GHOST_TOOL_BUTTON = "settings_ghost_tool_button"
 SETTINGS_BORDERLESS_TABLE = "settings_borderless_table"
 SETTINGS_BORDERED_TABLE = "settings_bordered_table"
@@ -1182,6 +1183,11 @@ def theme_style(resolved: ResolvedTheme, role: str, **kwargs) -> str:
             f"color: {resolved.warning}; font-size: 12px; "
             f"background: transparent; border: none;"
         )
+    if role == SETTINGS_NOTICE:
+        return (
+            f"color: {resolved.text_primary}; font-size: 13px; "
+            f"font-weight: normal; background: transparent; border: none;"
+        )
     if role == SETTINGS_HINT:
         return (
             f"color: {resolved.text_muted}; font-size: 12px; "
@@ -1324,8 +1330,8 @@ def theme_style(resolved: ResolvedTheme, role: str, **kwargs) -> str:
     if role == LICENSE_STATUS_BANNER_BODY:
         return f"""
             QLabel#LicenseStatusBannerBody {{
-                color: {resolved.text_secondary};
-                font-size: 12px;
+                color: {resolved.text_primary};
+                font-size: 13px;
                 font-weight: 400;
                 background: transparent;
                 border: none;
