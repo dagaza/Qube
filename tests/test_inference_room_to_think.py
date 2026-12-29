@@ -134,7 +134,7 @@ def test_no_message_leaves_to_make_room_for_thinking(bench) -> None:
 def test_the_answer_ends_at_the_users_limit(bench) -> None:
     connect(bench, thinks="marked")
     bench.worker.output_token_limit = 300
-    bench.server.reply = stream(*[reasoning("Hm. ")] * 500, *words(400), finish())
+    bench.server.reply = stream(*(reasoning(f"Thought {i}. ") for i in range(500)), *words(400), finish())
     turn = bench.ask()
     assert limit(bench) == 300 + 4096
     assert turn.saved_reply.split() == [f"word{i}" for i in range(300)] and "max_tokens" in notices(turn)

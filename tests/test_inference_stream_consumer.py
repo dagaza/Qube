@@ -144,6 +144,29 @@ def test_a_closing_tag_before_any_text_replaces_nothing() -> None:
     assert run.names == ["speech_dropped", "first_text", "text", "sentence"] and not run.result.reasoned
 
 
+def circles(times: int = 60) -> list[Reasoning]:
+    """A model that can't decide, piece by piece."""
+    return [Reasoning(p) for _ in range(times) for p in ("Wait, I'll go with ", "the fact about the ", "Fresnel lens.\n")]
+
+
+@pytest.mark.parametrize("marked", [False, True], ids=["in a field of its own", "between tags"])
+def test_thinking_in_circles_is_left(marked) -> None:
+    """As a recorded reply of Qwen3.5 4B did for two and a half minutes (CV123)."""
+    thought = circles()
+    left = iter([Content("<think>"), *(Content(e.text) for e in thought)] if marked else thought)
+    run = _Run(left)
+    result = run.result
+    assert result.in_circles and result.reasoned and not result.text and not result.guard and next(left, None) is not None
+    assert run.names[-1] == "reasoning_ended" and run.said("reasoning_ended")[0]["cut_short"] == "loop"
+    assert result.failure.kind == "EmptyAnswer" and "thinking in circles" in result.failure.message
+
+
+def test_a_thought_that_comes_back_now_and_then_is_no_circle() -> None:
+    thought = [e for n in range(60) for e in (*circles(2), Reasoning(f"But line {n} of the table says something else.\n"))]
+    run = _Run([*thought, Content(ANSWER), Finish("stop")])
+    assert not run.result.in_circles and run.result.text == ANSWER and run.said("reasoning_ended")[0]["cut_short"] == ""
+
+
 # ---------------------------------------------------------------- how a reply ends
 
 

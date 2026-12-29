@@ -224,13 +224,17 @@ def from_stream(error: StreamError, connection: InferenceConnection) -> Failure:
     return _known(error, None, connection) or Failure("StreamError", f"{connection.label} stopped the reply: {detail}", detail=detail)
 
 
-def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, finish: str | None, bound: str = "setting") -> Failure | None:
+def from_end(connection: InferenceConnection, *, text: str, reasoned: bool, finish: str | None, bound: str = "setting",
+             in_circles: bool = False) -> Failure | None:
     """What is wrong with a reply that ended by itself, if anything. ``finish``: the server's reason, None without an end.
-    ``bound``: what limited the reply's length, one of ``_ALL_THOUGHT``."""
+    ``bound``: what limited the reply's length, one of ``_ALL_THOUGHT``. ``in_circles``: Qube left it, because the
+    thinking only repeated itself."""
     if finish == "content_filter":
         return Failure("ContentFiltered", f"{connection.label}'s content filter stopped this reply.")
     if not text.strip():
         model = model_name(connection.model) or "The model"
+        if in_circles:
+            return Failure("EmptyAnswer", f"{model} was thinking in circles, so Qube stopped it. Ask in other words, or choose another model.")
         if reasoned and finish == "length":
             advice = _ALL_THOUGHT[bound].format(label=connection.label)
             return Failure("EmptyAnswer", f"{model} spent the whole reply on thinking and gave no answer. {advice}")

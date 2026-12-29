@@ -10,6 +10,7 @@ from tests.external_engine_bench import ExternalBench
 from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, error, finish, reasoning, stream, text
 
 EFFORT, TEMPLATE = {"reasoning_effort": "none"}, {"chat_template_kwargs": {"enable_thinking": False}}
+IN_CIRCLES = stream(*[reasoning("Wait, I'll go with the fact about the Fresnel lens.\n")] * 60, finish("length"))
 FINE = stream(text("Fine."), finish())
 ALL_THOUGHT = stream(reasoning("Hm."), finish("length"))
 
@@ -91,6 +92,25 @@ def test_thinking_that_ended_by_itself(bench) -> None:
     bench.server.reply = thinker("reasoning_effort", first=stream(reasoning("Hm."), finish()))
     turn = bench.ask()
     assert turn.saved_reply == "Fine." and turn.reasoning_ends[-1]["cut_short"] == "ended"
+
+
+@pytest.mark.parametrize("think", [True, None])
+def test_thinking_in_circles(bench, think) -> None:
+    bench.server.reply = thinker("reasoning_effort", first=IN_CIRCLES)
+    turn = bench.ask(think=think)
+    assert switches(bench) == [{}, EFFORT] and turn.saved_reply == turn.shown == "Fine." and not turn.explained
+    assert [end["cut_short"] for end in turn.reasoning_ends] == ["loop", "loop"]
+    assert turn.reasoning.count("Fresnel") < 40, "not all 60"
+    (note,) = told(turn)
+    assert "in circles" in note and "Check this reply carefully" in note
+    assert ("Think is best left off" in note) == (think is True), "only who switched it on can switch it off"
+
+
+def test_thinking_in_circles_that_no_switch_stops(bench) -> None:
+    bench.server.reply = IN_CIRCLES
+    turn = bench.ask()
+    assert len(switches(bench)) == 3 and not turn.saved_reply and not told(turn)
+    assert "in circles" in turn.explained and [end["cut_short"] for end in turn.reasoning_ends] == ["loop"]
 
 
 def test_the_record_shows_the_first_try(bench) -> None:

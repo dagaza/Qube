@@ -105,13 +105,13 @@ Reasoning models such as Qwen3 or gpt-oss think before they answer.
 
 - **On screen:** the thinking goes in a folded block above the reply. It says **Thinking…** with the seconds, then **Thought for** and the time. Click it to read the thinking.
 - **Apart from the answer:** the thinking isn't copied with the reply, sent back to the model with your next message, or used for memories. It isn't read aloud either. Some models only show at the end that a text was thinking; Qube then moves it to the block, but may already have read a few sentences aloud.
-- **Turning it on or off:** use the **Think** button under the message field. It's off until you switch it on, and it's the same setting as on the Internal Engine. With **Think** off, Qube asks the server for a reply without thinking, which starts much sooner. With **Think** on, the model thinks first, which can help with hard questions. A click during a reply counts from your next message.
+- **Turning it on or off:** use the **Think** button under the message field. It's off until you switch it on, and it's the same setting as on the Internal Engine. With **Think** off, Qube asks the server for a reply without thinking, which starts much sooner. With **Think** on, the model thinks first, which can help with hard questions, such as sums, logic, planning and comparisons. For greetings, quick facts, rhymes and short rewrites, leave it off: the thinking mostly costs time there. A click during a reply counts from your next message.
 - **When the button appears:** Qube can't know beforehand whether a model thinks. The first reply of a new model may therefore come with thinking, and the button appears after it. **Test connection** finds out earlier.
 - **Models that think only when asked:** some models, such as Gemma 4 on vLLM, never think until a request asks them to. Only **Test connection** finds that out, so run it once for such a model to get the button.
 - **Models that always think:** some models, or their servers, don't let Qube switch the thinking off. The button then goes away, and Qube tries again after a restart. Look for a setting on the server, or choose another model.
 - **Background jobs:** for jobs such as picking out memories, Qube switches the thinking off by itself where the server allows it. The button doesn't change that. Deep research's report follows the button.
 - **Its length:** Qube gives such a model extra room for thinking, so that **Max reply tokens** counts for the answer.
-- **No answer after the thinking:** Qube asks once more without the thinking, where the server allows it. Otherwise see **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
+- **No answer after the thinking:** Qube asks once more without the thinking, where the server allows it. It also does so as soon as it notices that a model only repeats itself while it thinks. A line in the chat says so. Otherwise see **Thinking in circles**, **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
 
 ## External Server: when a reply fails
 
@@ -128,6 +128,7 @@ A line in the chat says what happened, under the reply or in its place. Text tha
 | **No model loaded**, or no model with that name | Load it on the server, or pick one under **Model** in **Settings → AI & Models** |
 | **Longer than the model's context window** | Give the model a longer context on the server, lower **Context limit**, or start a new chat |
 | **Didn't answer in time**, or **stopped sending** | The server may be busy or still loading the model; try again |
+| Was **thinking in circles** | Ask in other words, or choose another model |
 | **Spent the whole reply on thinking** | Try again, or raise **Max reply tokens** |
 | **Stopped after thinking** | Click the folded thinking above the line: some models put their answer there. If it isn't there, try again |
 | **Content filter** | The server's own rules stopped the reply. Ask in other words |

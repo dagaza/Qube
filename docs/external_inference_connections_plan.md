@@ -347,7 +347,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV120 | **Model** in the connection window looked like free text only; the list appeared after **Test connection** | Gate 2's list, A1 | Users type names by hand | #164, `beb7a38b`: **Choose…** is always there and asks the server for its models |
 | CV121 | **A chat that begins with a Deep Research never got a title.** Older than this plan, both engines | Gate 2's list, A3 to A6 | **New Conversation** stays | #164, `beb7a38b` |
 | CV122 | **Use your system's certificates everywhere** hid in its hint that it needs a restart | Gate 2's list, C18 | The switch seems to do nothing | #164, `beb7a38b`: Qube asks whether to restart, and a red card stays until then |
-| CV123 | **A small model can think in circles** until its allowance is used up, before Qube asks again without thinking | "My bicycle is green…", Qwen3.5 4B, **Think** on: about 40 s. C11b: 8 of 100 questions ended in thinking alone | A long wait for an answer that needed no thinking | Open, for after the release. Notice the repetition early, measured on C11b's 100 questions first. No smaller allowance (C11b) |
+| CV123 | **A small model can think in circles** until its allowance is used up, before Qube asks again without thinking | "My bicycle is green…", Qwen3.5 4B, **Think** on: about 40 s. C11b: 8 of 100 questions ended in thinking alone | A long wait for an answer that needed no thinking | Built 2026-12-29, after the release: `stream_consumer.py` and the report's reader in `llm_worker.py` watch the thinking with the built-in engine's own check (`stream_repetition_guard.py`), and CD57's second request follows at once. **Measured first** on recordings: it stops 5 of C11b's 6 loops, after 1,157 to 7,332 tokens, and none of 369 good replies of several models. At C11b's speed these six wait 66 s on average instead of 105. A stricter limit or a rule for repeated phrases gains a few seconds and comes closer to good replies. The first part, before a model repeats itself, stays as long as it is |
 
 ---
 
@@ -3515,7 +3515,9 @@ Stop, report, and wait for the owner when any of these happens:
 - Phase 3's PR #159 is merged (`29dd0023`, 2026-12-29, CI green).
 - **The owner's checks on screen of Phases 1 to 3 are complete** (2026-12-29), mostly against llama-server on another computer. The findings CV111 to CV122 are fixed (PR #164, `beb7a38b`). Not done: part B of gate 2's list (HTTPS through a reverse proxy, by hand; checked from the terminal in C15b and C15c), and the Wakeword Test Lab with a real microphone.
 - Beside the plan: the tools panel names the server (PR #162), and voice is off after a first start (PR #163).
-- **Next:** release 1.6.0 with Phases 0 to 3: its PR, then the tag on the owner's word (`docs/releasing.md`). After it the work stops (CD82), and CV123 is the one finding left open.
+- **Release 1.6.0 with Phases 0 to 3 is published** (2026-12-29, PR #165, `e403a218`). The work on this plan stops here (CD82).
+- CV123 is built on `fix/thinking-in-circles`.
+- **Next:** nothing in this plan, until CD82's reasons to come back apply.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
@@ -3630,7 +3632,8 @@ Update this paragraph at the end of every session.
 | 2026-12-29 | CV110 | Fixed, merged | #160, `82dea2b8` | No advice to use an engine that is switched off |
 | 2026-12-29 | Phase 4 | Not started | — | The owner's decision: stop after the release of Phases 0 to 3 (CD82) |
 | 2026-12-29 | Phases 1 to 3 on screen | Passed | #164, `beb7a38b` | The owner's checks, gate 3's list and gate 2's without its part B. CV111 to CV122 found and fixed; CV123 is open |
-| 2026-12-29 | Release 1.6.0 | Prepared | — | Version, changelog, help, README |
+| 2026-12-29 | Release 1.6.0 | Published | #165, `e403a218` | With Phases 0 to 3 |
+| 2026-12-29 | CV123 | Built | — | Thinking in circles is noticed on servers, too |
 
 ---
 

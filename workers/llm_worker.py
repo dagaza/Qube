@@ -90,7 +90,7 @@ from core.preference_formatters import format_web_snippets
 from core.preference_policy import apply_tool_policy, resolve_preference_policy
 from core.prompt_renderers import render_messages
 from core.prompt_layout import PromptLayoutResolution, resolve_prompt_layout
-from core.reasoning_channel import CUT_SHORT_ENDED, CUT_SHORT_TOKENS, REASONING_STREAM_EXTRA_S, strip_saved_reasoning
+from core.reasoning_channel import CUT_SHORT_ENDED, CUT_SHORT_LOOP, CUT_SHORT_TOKENS, REASONING_STREAM_EXTRA_S, strip_saved_reasoning
 from core.redacted_thinking_filter import RedactedThinkingStreamFilter
 from core.native_meta_leading_strip import LeadingMetaInstructionStripper
 from core.output_degeneration import OutputDegenerationStreamObserver
@@ -730,8 +730,10 @@ class LLMWorker(QThread):
     CHAT_HISTORY_SINGLE_MESSAGE_MAX_CHARS = 14000
     _WITHOUT_THINKING = {  # by how the thinking ended
         "ended": "The model thought, but gave no answer, so Qube asked again without thinking. Check this reply carefully.",
+        "loop": "The model was thinking in circles, so Qube asked again without thinking. Check this reply carefully.",
         "tokens": "The model thought for too long without reaching an answer, so Qube asked again without thinking. Check this reply carefully.",
     }
+    _THINK_IS_ON = " For simple questions, Think is best left off."  # after a thought in circles
     _SHORTENED = "\n\n[…message truncated for context window]"
 
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
@@ -1583,11 +1585,12 @@ class LLMWorker(QThread):
                 if name and name != known:
                     ConnectionStore().learn(connection, model, thinking_off=name)
                 reply.reasoned, reply.first_reasoning_at = True, first.first_reasoning_at
-                ended = "ended" if first.finish == "stop" else "tokens"
+                ended = "loop" if first.in_circles else "ended" if first.finish == "stop" else "tokens"
                 self._turn_reasoning_info = {**(self._turn_reasoning_info or {}), "cut_short": ended}
                 self.reasoning_finished.emit(self.session_id or "", dict(self._turn_reasoning_info))
                 self.turn_notice.emit(self.session_id or "", {
-                    "kind": "answered_without_thinking", "message_id": str(self._turn_last_user_msg_id or ""), "message": self._WITHOUT_THINKING[ended],
+                    "kind": "answered_without_thinking", "message_id": str(self._turn_last_user_msg_id or ""),
+                    "message": self._WITHOUT_THINKING[ended] + (self._THINK_IS_ON if ended == "loop" and self._turn_think else ""),
                 })
                 return reply
             if self._cancel_requested or not (reply.reasoned or (reply.failure is not None and not_known_to(reply.failure))):
@@ -3259,6 +3262,7 @@ class LLMWorker(QThread):
             thoughts: list[str] = []
             shown: list[str] = []  # the thinking wherever it came, for the block above the report
             began = ended = 0.0
+            guard, in_circles = create_stream_repetition_guard(), False
 
             def noted() -> Iterator[Any]:
                 for event in events:
@@ -3303,9 +3307,13 @@ class LLMWorker(QThread):
                 if isinstance(event, Content) and event.text:
                     text += event.text
                     progress["text"] = text
+                if isinstance(event, Reasoning) and guard.observe(event.text):  # it only repeats itself (CV123)
+                    logger.warning("[LLM] %s: the model thinks in circles (%s); leaving the reply.", task, guard.trip_reason)
+                    in_circles, end = True, "length"
+                    break
             reply = JobReply(text, end, reasoned, "".join(thoughts))
             if keep and (thinking := "".join(shown).strip()):
-                cut = "" if not reply.only_thinking else CUT_SHORT_ENDED if end == "stop" else CUT_SHORT_TOKENS
+                cut = "" if not reply.only_thinking else CUT_SHORT_LOOP if in_circles else CUT_SHORT_ENDED if end == "stop" else CUT_SHORT_TOKENS
                 progress["reasoning"] = {"text": thinking, "seconds": ended - began, "tokens": len(shown), "cut_short": cut}
             return reply
 
@@ -6496,7 +6504,7 @@ class LLMWorker(QThread):
                 self._learn_about_the_switch(connection, switch, reply)
             if reply.answer_as_reasoning:
                 self._turn_reasoning_text, self._turn_reasoning_info = "", {}  # not saved a second time, as thinking
-            if reply.reasoned and not reply.text.strip() and reply.finish in ("stop", "length") and not self._cancel_requested:
+            if reply.reasoned and not reply.text.strip() and (reply.in_circles or reply.finish in ("stop", "length")) and not self._cancel_requested:
                 self._close_active_stream()
                 reply = self._answer_without_thinking(connection, payload, reply, answer_limit, _new_consumer)
             if reply.guard:
