@@ -78,6 +78,7 @@ from core.app_settings import get_citation_integrity_ui_linkify
 from core.richtext_styles import markdown_document_stylesheet as _markdown_ui_stylesheet
 from core.theme.svg_icons import tinted_svg_icon, themed_fa_icon, themed_fa_pixmap
 from core.theme.view_theme import view_resolved_theme
+from ui.components.fitting_button_row import FittingButtonRow
 from ui.components.ghost_icon_button import apply_ghost_icon_button_style
 from ui.shell_theme import accent_icon_color
 from core.surface_fill.constants import SURFACE_CHAT_TRANSCRIPT
@@ -3525,11 +3526,6 @@ class ConversationsView(QWidget):
         bottom_stack_layout.setSpacing(layout.spacing())
 
         # 2. Per-message action bar
-        action_layout = QHBoxLayout()
-        action_layout.setContentsMargins(0, 0, 0, 0)
-        action_layout.setSpacing(8)
-        action_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
-
         self._knowledge_toggle_buttons: dict[str, QPushButton] = {}
         self._sticky_deep_research = False
 
@@ -3596,15 +3592,12 @@ class ConversationsView(QWidget):
         )
         self.think_btn.toggled.connect(self._on_think_toggled)
 
-        for btn in (
-            self.web_btn,
-            self.evidence_btn,
-            self.trusted_btn,
-            self.research_btn,
-            self.think_btn,
-        ):
-            action_layout.addWidget(btn)
-        bottom_stack_layout.addLayout(action_layout)
+        bottom_stack_layout.addWidget(
+            FittingButtonRow(
+                [self.web_btn, self.evidence_btn, self.trusted_btn, self.research_btn, self.think_btn],
+                {self.research_btn: "Research"},
+            )
+        )
 
         self.composer_chip_strip = ComposerContextChipStrip()
         self.composer_chip_strip.routing_removed.connect(self._on_composer_routing_removed)
