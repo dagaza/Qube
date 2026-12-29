@@ -19,7 +19,9 @@ from core.settings_store import get_settings_store
 from tests.fixtures.fake_inference_server import FakeInferenceServer
 from tests.fixtures.made_up_policy import use_policy
 from tests.test_inference_provider_choice import _bench, _start, app, bench, open_ports  # noqa: F401 - fixtures
+from ui import bootstrap_feature_prompts as prompts
 from ui.bootstrap_consent_dialog import BootstrapConsentDialog, BootstrapConsentPanel, _defaults
+from ui.onboarding import local_llm_setup_tour
 from ui.views.settings.connection_dialog import INTRO_TEXT, ConnectionDialog
 from ui.views.settings.handlers.ai_models import ENGINE_TIP, provider_choices
 from ui.views.settings.policy_notice import policy_text
@@ -303,6 +305,48 @@ def test_the_tour_of_the_built_in_engine(saved: Any, team: Any, qtbot: Any, monk
         help_section.sync_local_llm_tour(host)
         assert host.replay_local_llm_tour_btn.isEnabled() is enabled
         assert ("switched off the built-in engine" in host.replay_local_llm_tour_btn.toolTip()) is not enabled
+
+
+def test_no_advice_to_use_the_engine_that_is_switched_off(app: Any, team: Any, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
+    """The line under the engine tells how to get at the built-in engine's settings."""
+    hint = app.settings._ai_external_engine_hint
+    app.settings.engine_mode_changed.emit("external")
+    team(False)
+    use_policy(monkeypatch, engine="external")
+    _policy_starts(app)
+    assert not hint.isHidden() and "Switch AI Engine to Internal" in hint.text()
+    team(True)
+    _policy_starts(app)
+    assert hint.isHidden()
+    app.settings.engine_mode_changed.emit("external")
+    assert hint.isHidden(), "also after the engine is set again"
+    team(False)
+    _policy_starts(app)
+    assert not hint.isHidden()
+
+
+@pytest.mark.parametrize("only", ["any", "internal"])
+def test_no_server_is_offered_where_none_may_be_used(saved: Any, team: Any, qtbot: Any, monkeypatch: pytest.MonkeyPatch, only: str) -> None:
+    asked: list[str] = []
+
+    class Dialog:
+        def __init__(self, _parent: Any, _title: str, body: str, **_options: Any) -> None:
+            asked.append(body)
+
+        def exec(self) -> bool:
+            return False
+
+    use_policy(monkeypatch, engine=only)
+    monkeypatch.setattr(prompts, "main_llm_model_available", lambda: False)
+    monkeypatch.setattr(prompts, "PrestigeDialog", Dialog)
+    parent = QWidget()
+    qtbot.addWidget(parent)
+    assert not prompts.ensure_main_llm_for_chat(parent)
+    monkeypatch.setattr(local_llm_setup_tour, "OnboardingTour", lambda *args, **options: (args, options))
+    built = repr(local_llm_setup_tour.build_local_llm_setup_tour(QWidget()))
+    offered = only == "any"
+    assert "Open Model Manager" in asked[0] and ("server" in asked[0]) is offered
+    assert ("external server" in built.lower()) is offered and ("Example Ltd chose the Internal Engine." in built) is not offered
 
 
 # ---------------------------------------------------------------- the first start

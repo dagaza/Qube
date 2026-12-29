@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from core import policy
 from core.app_settings import get_engine_mode, set_onboarding_local_llm_tour_completed
 from core.catalog_hardware_recommendation import build_tour_model_download_body
+from core.policy import restrictions
 from ui.components.onboarding_tour import OnboardingStep, OnboardingTour
 
 
@@ -49,19 +51,22 @@ def _model_manager_step_body(_host) -> str:
 
 
 def build_local_llm_setup_tour(host) -> OnboardingTour:
+    given = restrictions.engine() == "internal"  # an organisation chose the built-in engine: no server to offer
     steps = [
         OnboardingStep(
             step_id="welcome",
             title="Welcome to local AI in Qube",
             body=(
                 "Qube runs models on your machine using the Internal Engine. "
-                "This short tour shows where to choose your AI engine and load a model."
+                f"This short tour shows where to {'find' if given else 'choose'} your AI engine and load a model."
             ),
         ),
         OnboardingStep(
             step_id="settings_nav",
             title="Open Settings",
             body=(
+                "Start in Settings (gear icon). This is where you set up the built-in engine and its models."
+                if given else
                 "Start in Settings (gear icon). This is where you choose whether Qube "
                 "uses the built-in engine or an external server, such as LM Studio or Ollama."
             ),
@@ -70,8 +75,10 @@ def build_local_llm_setup_tour(host) -> OnboardingTour:
         ),
         OnboardingStep(
             step_id="engine_mode",
-            title="Select Internal Engine",
+            title="Internal Engine" if given else "Select Internal Engine",
             body=(
+                f"{policy.organisation(first=True)} chose the Internal Engine. It runs .gguf models on this computer."
+                if given else
                 "Under AI Engine, choose \"Internal Engine (native)\" to run .gguf models "
                 "locally. External Server is for a server that runs models, such as LM Studio or Ollama."
             ),

@@ -334,6 +334,7 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV107 | **The application log holds text from chats.** `qube.log`, on by default, gets the first 80 characters of each message, whole questions in searches of memories and the Library, the start of spoken replies, what was dictated, new titles and facts to remember. An error of a web request brings its whole address, with the question and, for some sources, an API key | Phase 3's gate, point 5; then every log call read through the syntax tree. In `main` too, and older than this plan | People attach this log to feedback, and an administrator may collect it | Fixed in `main`: the log's lines give only lengths (PR #156, `8b321e35`). `llm_debug.log`, `routing_debug.log` and `title_experiment.jsonl` held whole questions or replies and were on for everybody; now they are off by default (PR #158, `1111dc74`). Questions with **@help** are still logged, as the owner decided |
 | CV108 | **Where the organisation's model thinks, each user's first message takes half a minute or more.** Qube learns that a model thinks from its first reply or from **Test connection**, which nobody has to run there | llama-server with Qwen3.5 4B, whole program from a policy: 28 to 37 s for the first message, about 0.5 s for the next | The first impression of every new user | C21e (CD81) |
 | CV109 | **Qube crashes at the end of a first start where the network leaves connections unanswered.** The first-start screen asked Hugging Face for sizes in a `QThread` that belonged to it. When the screen was deleted before the last answer, Qt ended the program. The same worker, left over from other tests, made `test_a_whole_first_start_without_internet` fail on CI now and then | CI of PR #156; then a real first start with "I use my own server", mock downloads and connections that hang for 10 s: exit 134. Since 1.0.1 | "I use my own server", models from a folder (CD63) and a policy (C21d) make it likelier, and they are for just such networks | Fixed in `main` (PR #157, `612cb0d2`) |
+| CV110 | **Some texts recommend an engine that the organisation has switched off.** Settings says "Switch AI Engine to Internal" where only servers may be used; "Model required" and the first tour offer a server where only the built-in engine may be | Seen in pictures of the ten cases for the owner's checks, then every text in the code that names an engine | Advice that nobody can follow | Fixed: the line is hidden, the other two don't mention servers. Only with a policy that counts |
 
 ---
 
@@ -3495,13 +3496,14 @@ Stop, report, and wait for the owner when any of these happens:
 - The Phase 3 gate (§7.8) is passed, the registry in CI of PR #159. What waits for other people's computers stays open.
 - C21e is built (`4901d9cf`): a policy can say that the model thinks.
 - Found on the way and fixed in `main`, which is merged in: text from chats in the logs (CV107, PRs #156 and #158), and a crash at the end of a first start on a silent network (CV109, PR #157).
-- **Next:** the owner merges PR #159 (Phase 3), then checks the screens of Phases 1 to 3.
+- Phase 3's PR #159 is merged (`29dd0023`, 2026-12-29, CI green). It isn't released yet.
+- **Next:** the owner checks the screens of Phases 1 to 3 (`../qube-scratch/inference/gate3/ONSCREEN.md`). What they find is fixed on branches of their own.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV110, CD82, Q18. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV111, CD82, Q18. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3606,6 +3608,8 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | C21e | Built | `4901d9cf` | The policy says that the model thinks (CV108, CD81) |
 | 2026-12-28 | Fixes in `main` | Merged by the owner, then merged into Phase 3 | #156, #157, #158 | Logs without text from chats (CV107); the crash at a first start (CV109) |
 | 2026-12-28 | PR | Phase 3's PR opened | #159 | CI: the real registry passed; `test_nobody_answers` gave Windows too little time to refuse a connection (2 s), and now waits as the others do |
+| 2026-12-29 | Phase 3 | Merged | #159, `29dd0023` | By the owner; CI green, the real Windows registry included. The checks on screen are open |
+| 2026-12-29 | CV110 | Fixed | — | No advice to use an engine that is switched off |
 
 ---
 

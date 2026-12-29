@@ -18,6 +18,7 @@ from core.paths import resource_path
 from core.audio_utils import get_input_devices, get_output_devices
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
 from core.network import is_port_open
+from core.policy import restrictions
 from core.settings_store import (
     default_user_settings_path,
     get_settings_store,
@@ -804,7 +805,7 @@ class SettingsView(
             internal_tuning_card.setVisible(internal)
         hint = getattr(self, "_ai_external_engine_hint", None)
         if hint is not None:
-            hint.setVisible(not internal)
+            hint.setVisible(not internal and restrictions.engine() != "external")  # an organisation may have switched it off
         if hasattr(self, "_sync_hardware_chat_template_panels"):
             self._sync_hardware_chat_template_panels()
         from ui.views.settings.knowledge_access_badge import coalesce_settings_is_dark

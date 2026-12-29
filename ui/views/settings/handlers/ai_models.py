@@ -222,6 +222,7 @@ class AiModelsHandlersMixin:
         allowed = next((label for label, mode in ENGINE_MODES if mode == only), "")
         self.engine_selector.setToolTip(f"{policy.organisation(first=True)} allows only this: {allowed}." if only else ENGINE_TIP)
         self._apply_settings_menu_button_chevron_state(self.engine_selector)
+        self._sync_internal_engine_subsections(get_engine_mode())
 
     def _sync_policy_restrictions(self) -> None:
         """After another licence: the policy's restrictions may count now, or no longer."""
