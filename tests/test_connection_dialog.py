@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import QApplication, QLineEdit, QWidget
 import ui.views.settings.connection_dialog as mod
 from core import app_settings
 from core.inference import locality, secrets
+from core.inference.connection_check import last_check
 from core.inference.connections import BUILTINS, LMSTUDIO_ID, OLLAMA_ID, AuthSpec, ConnectionStore
 from core.paths import user_data_root
 from core.settings_store import get_settings_store
@@ -140,6 +141,15 @@ def _pick(button, label: str) -> None:
     button.menu().aboutToShow.emit()
     entries = button.menu().actions()[0].defaultWidget()
     entries.itemClicked.emit(next(entries.item(i) for i in range(entries.count()) if entries.item(i).text() == label))
+
+
+def _menu_closes(button) -> list[str]:
+    """The entries of a menu that is open. It is closed again."""
+    menu = button.menu()
+    assert menu.isVisible()
+    entries = menu.actions()[0].defaultWidget()
+    menu.hide()
+    return [entries.item(i).text() for i in range(entries.count())]
 
 
 def _save(dialog) -> None:
@@ -395,7 +405,6 @@ def test_several_models_to_choose_from(open_dialog, store, server) -> None:
     dialog = open_dialog()
     dialog.new_btn.click()
     dialog.address_edit.setText(server.base_url)
-    assert not dialog.model_btn.isVisible()
     _test(dialog)
     assert _steps(dialog)["model"] == "✗  Model: The server has 2 chat models. Choose one." and dialog.model_btn.isVisible()
     assert dialog._models == ["a", "b"], "one that only embeds can't chat"
@@ -403,6 +412,53 @@ def test_several_models_to_choose_from(open_dialog, store, server) -> None:
     assert dialog.model_edit.text() == "b" and dialog.model_btn.text() == "Choose…" and _steps(dialog) == {}, "that was about no model"
     _test(dialog)
     assert "works" in dialog.status.text()
+
+
+def test_the_models_without_a_test(open_dialog, store, server) -> None:
+    """The button asks the server for them when Qube doesn't know them yet, and no model has to work for that."""
+    server.pages["/v1/models"] = model_list("a", "b", "bge-m3", owned_by="vllm")
+    own = store.add(server.base_url, label="Mine", model="a")
+    dialog = open_dialog()
+    _choose(dialog, "Mine")
+    assert dialog.model_btn.isVisible() and dialog.model_btn.menu() is None
+    dialog.model_btn.click()
+    assert dialog.status.text() == "Asking the server for its models…" and dialog.test_btn.text() == "Cancel" and not dialog.model_btn.isEnabled()
+    _wait(lambda: dialog._stop is None)
+    assert _menu_closes(dialog.model_btn) == ["a", "b"] and dialog.status.text() == "" and _steps(dialog) == {} and dialog.model_btn.isEnabled()
+    assert server.requests == [] and dialog._check is None and last_check(store.find(own.id)) is None, "that was no test"
+    _pick(dialog.model_btn, "b")
+    assert dialog.model_edit.text() == "b" and dialog.model_btn.menu() is not None, "they are known now"
+    dialog.address_edit.setText("http://127.0.0.1:9")
+    assert dialog.model_btn.menu() is None, "another server has others"
+
+
+@pytest.mark.parametrize(("page", "says", "steps"), [
+    (error(500, "Out of memory"), "Qube couldn't get the list of models. You can type the model's name.", ["server"]),
+    (error(404, "Not here"), "The server lists no chat model. Type the model's name.", []),
+    (model_list("bge-m3", owned_by="vllm"), "The server lists no chat model. Type the model's name.", []),
+])
+def test_no_models_to_choose_from(open_dialog, server, page, says, steps) -> None:
+    server.pages["/v1/models"] = page
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.model_btn.click()
+    assert _error(dialog)[0] == "address" and dialog._stop is None, "there is nobody to ask yet"
+    dialog.address_edit.setText(server.base_url)
+    dialog.model_btn.click()
+    _wait(lambda: dialog._stop is None)
+    assert dialog.status.text() == says and list(_steps(dialog)) == steps and dialog.model_btn.menu() is None and dialog.model_btn.isEnabled()
+
+
+def test_asking_for_the_models_can_be_cancelled(open_dialog, server) -> None:
+    held = threading.Event()
+    server.pages["/v1/models"] = lambda *_a: held.wait(10)
+    dialog = open_dialog()
+    dialog.new_btn.click()
+    dialog.address_edit.setText(server.base_url)
+    dialog.model_btn.click()
+    dialog.test_btn.click()
+    held.set()
+    assert dialog._stop is None and dialog.status.text() == "Cancelled." and dialog.test_btn.text() == "Test connection"
 
 
 def test_an_edit_ends_the_test_and_its_results(open_dialog, server) -> None:
@@ -473,7 +529,7 @@ def test_testing_a_saved_connection_keeps_what_it_found(open_dialog, store, serv
 
 
 def test_a_test_that_breaks_down(open_dialog, monkeypatch, store) -> None:
-    monkeypatch.setattr(mod, "run_connection_test", lambda *_a: 1 / 0)
+    monkeypatch.setattr(mod, "run_connection_test", lambda *_a, **_k: 1 / 0)
     dialog = open_dialog()
     _test(dialog)
     assert dialog.status.text() == "The test couldn't be finished." and dialog.test_btn.text() == "Test connection"
@@ -847,8 +903,10 @@ def test_choosing_the_model_for_background_jobs(open_dialog, store, server) -> N
     _choose(dialog, "Mine")
     assert not dialog.helper_edit.isVisible() and not dialog.helper_btn.isVisible()
     dialog.more_btn.click()
-    assert dialog.helper_edit.placeholderText() == "The same as for chats" and not dialog.helper_btn.isVisible(), "the names come with a test"
-    _test(dialog)
+    assert dialog.helper_edit.placeholderText() == "The same as for chats"
+    dialog.helper_btn.click()
+    _wait(lambda: dialog._stop is None)
+    assert _menu_closes(dialog.helper_btn) == ["big", "small"]
     _pick(dialog.helper_btn, "small")
     assert (dialog.model_edit.text(), dialog.helper_edit.text()) == ("big", "small")
     _save(dialog)

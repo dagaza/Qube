@@ -177,6 +177,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._azure = False  # whether the address is one of Azure's
         self._loading = self._busy = False
         self._models: list[str] = []
+        self._model_menus: dict[SelectorButton, QMenu] = {}
+        self._asks_for: SelectorButton | None = None  # whose menu opens when the server has named its models
         self._test = 0
         self._stop: threading.Event | None = None  # ends the test that runs
         self._check: ConnectionCheck | None = None  # the last test of the fields as they are now
@@ -399,12 +401,14 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         return self._field(form, name, text, edit)
 
     def _model(self, form: QVBoxLayout, name: str, text: str, choose: str) -> tuple[QLineEdit, SelectorButton]:
-        """A field for a model's name, with a button for those that a test has found."""
+        """A field for a model's name, with a button for those that the server lists. It asks the server when Qube doesn't know them."""
         edit, button, both = QLineEdit(), SelectorButton("Choose…", is_dark=self._is_dark_theme), QWidget()
         button.setMenu(QMenu(button))
         button.setAccessibleName(choose)
         button.setAutoDefault(False)
         self._build_prestige_menu(button, lambda: [(m, m) for m in self._models], edit.setText)
+        self._model_menus[button] = button.menu()
+        button.clicked.connect(lambda: self._on_ask_for_models(button))  # it has its menu once there are models
         button.setProperty(SETTINGS_SELECTOR_LABELS_PROP, ["Choose…"])  # it keeps its own text
         fit_settings_selector_width(button, "Choose…")
         row = QHBoxLayout(both)
@@ -557,14 +561,15 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.more_btn.setVisible(not builtin)
         self._more.setVisible(self.more_btn.isChecked() and not builtin)
         for name, button in (("model", self.model_btn), ("helper", self.helper_btn)):
-            button.setVisible(bool(self._models) and name in fields)
+            button.setVisible(name in fields and (bool(self._models) or not self._azure))  # Azure's list isn't about what is deployed
+            button.setMenu(self._model_menus[button] if self._models else None)
             button.ensurePolished()
             fit_settings_selector_width(button, "Choose…")  # its font was another one before it was in the window
-            button.setEnabled(not self._busy)
+            button.setEnabled(not self._busy and self._stop is None)
         kind = self._server_type()
         self.unloads_label.setText(UNLOADS_TEXT.format(server=self.type_btn._labels.get(kind, "")))
         self.unloads_label.setVisible(kind in ("ollama", "lmstudio"))
-        self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
+        self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
         self.new_btn.setEnabled(not self._busy and self._own_allowed)
@@ -578,7 +583,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))
         self.test_btn.setEnabled(not self._busy and not nothing)
         self.report_btn.setEnabled(not self._busy and self._stop is None)
-        self.test_btn.setText("Cancel the test" if self._stop else "Test connection")
+        self.test_btn.setText("Test connection" if self._stop is None else "Cancel" if self._asks_for else "Cancel the test")
         saved = self._store.find(self._shown_id) if self._shown_id else None
         known = self._store.learned_windows(saved) if saved else {}
         self.learned_label.setText("Qube fits chats to what the server said when one got too long: "
@@ -607,6 +612,8 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             return
         if name == "address":
             self._suggest_for_azure()
+        if name in ("address", "type", "auth", "key", "header", "command", "env"):  # another server, or another account there
+            self._models = []
         if name != "name":  # what a test found is about another connection now
             self._end_test()
         self._clear_errors()
@@ -703,12 +710,21 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     # -- testing ----------------------------------------------------------------
 
+    def _on_ask_for_models(self, button: SelectorButton) -> None:
+        if not self._models and self._stop is None:  # else its menu has opened
+            self._start_test(asks_for=button)
+
     def _on_test(self) -> None:
         if self._stop:
+            text = "Cancelled." if self._asks_for else "The test was cancelled."
             self._end_test()
-            self._set_status("The test was cancelled.")
+            self._set_status(text)
             self._sync()
             return
+        self._start_test()
+
+    def _start_test(self, *, asks_for: SelectorButton | None = None) -> None:
+        """``asks_for``: only fetch the names of the models, and open this button's menu with them."""
         typed = self._typed()
         if typed is None or not (self._typed_command(typed[0]) or may_run_command(self, typed[0])):
             return
@@ -717,15 +733,15 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         if key or not connection.id:  # an id of its own, so that a typed key reaches this test and nothing else
             connection = replace(connection, id=f"{TRIAL}{uuid.uuid4()}")
         number, stop = self._test, threading.Event()
-        self._stop = stop
-        self._set_status("")
+        self._stop, self._asks_for = stop, asks_for
+        self._set_status("Asking the server for its models…" if asks_for else "")
         self._sync()
 
         def work() -> None:
             check = None
             try:
                 with secrets.lent(connection.id, key) if key else nullcontext(), token_command.allowed(connection):
-                    check = run_connection_test(connection, lambda step: self._tell(self._stepped, number, step), stop.is_set)
+                    check = run_connection_test(connection, lambda step: self._tell(self._stepped, number, step), stop.is_set, only_models=asks_for is not None)
             except Exception:
                 logger.exception("[Connections] the test broke down")
             self._tell(self._tested, number, check)
@@ -744,6 +760,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         if self._stop:
             self._stop.set()
             self._stop = None
+        self._asks_for = None
         self._test += 1  # nobody listens to the old one
         self._check = self._result = None
         for label in self.step_labels.values():
@@ -751,7 +768,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     def _on_stepped(self, number: int, step: Step) -> None:
         label = self.step_labels[step.name]
-        if number != self._test or step.state == "skipped":
+        if number != self._test or step.state == "skipped" or (self._asks_for and step.state != "failed"):
             return
         text = f"{STEP_NAMES[step.name]}{f': {step.text}' if step.text else '…'}"
         label.setText(f"{MARKS[step.state]}  {text}")
@@ -763,7 +780,11 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
     def _on_tested(self, number: int, check: ConnectionCheck | None) -> None:
         if number != self._test:
             return
-        self._stop = None
+        self._stop, asks_for = None, self._asks_for
+        self._asks_for = None
+        if asks_for:
+            self._show_models(asks_for, check)
+            return
         if check is None:
             self._set_status("The test couldn't be finished.", warns=True)
             self._sync()
@@ -788,6 +809,20 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         else:
             self._set_status("The connection doesn't work yet." + (" You can save it all the same." if unsaved else ""), warns=True)
         self._sync()
+
+    def _show_models(self, button: SelectorButton, check: ConnectionCheck | None) -> None:
+        """It was no test of the connection, so nothing about that is kept."""
+        self._models = [m.id for m in (check.models if check else None) or () if m.is_chat]
+        if self._models:
+            self._set_status("")
+        elif check is None or any(step.state == "failed" for step in check.steps.values()):
+            self._set_status("Qube couldn't get the list of models. You can type the model's name.", warns=True)
+        else:
+            self._set_status("The server lists no chat model. Type the model's name.", warns=True)
+        self._sync()
+        if self._models and button.isVisible():
+            button.setFocus()  # it was switched off meanwhile
+            self._model_menus[button].popup(button.mapToGlobal(button.rect().bottomLeft()))
 
     def _on_report(self) -> None:
         """About the fields as they are, saved or not."""

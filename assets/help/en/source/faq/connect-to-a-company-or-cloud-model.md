@@ -26,7 +26,7 @@ A **connection** tells Qube which server answers your chats. LM Studio and Ollam
 2. Enter the **Address**, such as `https://models.example.com/v1`. Without a path, Qube adds `/v1`.
 3. If the server wants a key, set **Sign-in** to **API key** and enter it under **Key**. Some servers take the key in a header of their own: choose **API key in a custom header** and give the header's name.
 4. Click **Test connection**. Qube finds out what kind of server it is and which models it has.
-5. If the server has several models, pick one with **Choose…**, or type its name under **Model**.
+5. If the server has several models, pick one with **Choose…** beside **Model**, which asks the server for their names, or type the name. This also works without a test.
 6. Click **Save**, then **Use this connection**.
 
 **Name** is what Qube calls the connection. Leave **Context window, in tokens** empty unless the test says that the server doesn't tell. Under **More options** you can read the key from an environment variable, choose whose sampling settings apply, and change how long Qube waits.

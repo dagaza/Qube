@@ -294,7 +294,7 @@ def open_dialog(saved: Any, places: dict, qtbot: Any) -> Any:  # noqa: F811
 
 def test_the_window_refuses_an_address_before_anything_is_sent(open_dialog: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     use_policy(monkeypatch, allowed_base_urls=["https://far.example.com"])
-    monkeypatch.setattr(dialog_module, "run_connection_test", lambda *_a: pytest.fail("tested"))
+    monkeypatch.setattr(dialog_module, "run_connection_test", lambda *_a, **_k: pytest.fail("tested"))
     dialog = open_dialog()
     assert dialog._shown_id is None and dialog.connection_list.count() == 0 and dialog.new_btn.isEnabled()
     dialog.address_edit.setText("https://near.example.com/v1")
@@ -321,7 +321,7 @@ def test_a_typed_key_can_be_tested_where_own_servers_are_switched_off(open_dialo
     tested: list[InferenceConnection] = []
     done = threading.Event()
 
-    def run(connection: InferenceConnection, *_a: Any) -> None:
+    def run(connection: InferenceConnection, *_a: Any, **_more: Any) -> None:
         tested.append(connection)
         done.set()
 
