@@ -9,6 +9,7 @@ from unittest.mock import MagicMock, patch
 
 from core.database import DatabaseManager
 from core.output_degeneration import HISTORY_SUPPRESSION_PLACEHOLDER
+from core.knowledge.deep_research_export import DEEP_RESEARCH_REPORT_HEADING
 from core.session_titling import (
     MAX_TITLING_USER_TURNS,
     PLACEHOLDER_SESSION_TITLES,
@@ -151,6 +152,38 @@ class TestCheckForTitling(_Base):
         self._check(sid).enqueue_title.assert_called_once_with(
             "Who won the game last night?", sid, assistant_reply="The home team."
         )
+
+
+class TestDeepResearchTitling(_Base):
+    """Its report doesn't come from the chat's worker, so nothing asked for a title."""
+
+    def _finish(self, sid: str, saved: str, **payload) -> MagicMock:
+        import main
+        from ui.main_window import MainWindow
+
+        client = MagicMock()
+
+        def save(_payload: dict) -> None:
+            if saved:
+                self.db.add_message(sid, "assistant", saved, timestamp="2026-01-01 00:01:00")
+
+        window = SimpleNamespace(db=self.db, _sidecar_client=client, conversations_view=SimpleNamespace(on_deep_research_finished=save, active_session_id=sid))
+        window._check_for_titling = lambda *a: MainWindow._check_for_titling(window, *a)
+        app = SimpleNamespace(window=window, _set_deep_research_presence=lambda **_k: None)
+        main.Qube._on_deep_research_finished(app, {"session_id": sid, "status": "ok", **payload})
+        return client
+
+    def test_the_question_makes_the_title(self) -> None:
+        sid = self._session("New Conversation", _u("How do heat pumps work?"))
+        self._finish(sid, f"{DEEP_RESEARCH_REPORT_HEADING}\n\n**Query:** Heat pumps").enqueue_title.assert_called_once_with(
+            "How do heat pumps work?", sid, assistant_reply=""
+        )
+
+    def test_no_title(self) -> None:
+        report = f"{DEEP_RESEARCH_REPORT_HEADING}\n\nText"
+        for title, saved, status in (("My heating", report, "ok"), ("New Conversation", "", "cancelled"), ("New Conversation", "**Deep research failed:** Busy", "error")):
+            sid = self._session(title, _u("How do heat pumps work?"))
+            self._finish(sid, saved, status=status).enqueue_title.assert_not_called()
 
 
 class TestSidecarTitleApply(_Base):

@@ -36,6 +36,7 @@
 
 ### Fixed
 - **Conversations:** A question that got no answer, for example because the server was away, is no longer answered together with your next one. It still goes along when your next message refers to it, such as "Try again" or "And in winter?".
+- **Deep Research:** A chat that begins with a Deep Research now gets its title, like any other. It used to stay "New Conversation".
 - **External Server:** If the server that Qube used isn't available any more, a line in the chat says so, and nothing is sent until you choose another one. Your messages used to go to LM Studio then.
 - **Voice:** When you switched voice on and its model was missing, Qube froze during the download and then said that it had failed. Now you see the progress, and voice comes on when the download is done. You can also hide the window and go on working; Qube then tells you when you can switch voice on. The same goes for the helper and search models that **Memory enrichment** needs.
 - **Voice:** The Wakeword Test Lab works with **Enable Voice Input** off, too. It used to hear nothing.

@@ -839,6 +839,8 @@ class Qube:
 
         status = str(payload.get("status") or "")
         session_id = str(payload.get("session_id") or "")
+        if status != "error" and hasattr(getattr(self, "window", None), "_check_for_titling"):
+            self.window._check_for_titling(session_id, "")  # the report is saved by now
         active = str(getattr(conv, "active_session_id", "") or "") if conv else ""
         if status == "ok" and session_id and session_id != active:
             if hasattr(self, "window") and hasattr(self.window, "emit_notification"):
