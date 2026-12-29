@@ -19,6 +19,7 @@ Welcome to the Qube in-app help corpus. Browse these documents in **Library → 
 | Upload or search documents | [Library](features/library.md) |
 | Review saved memories | [Memory Manager](features/memory-manager.md) |
 | Download a local model | [Model Manager](features/model-manager.md) |
+| Understand what your organisation set up in Qube | [Managed by your organisation](faq/managed-by-your-organisation.md) |
 | Tell Qube how to answer every time (language, length, format) | [Custom instructions](features/custom-instructions.md) |
 | Monitor performance | [Advanced Telemetry](features/telemetry.md) · [Interpreting telemetry](faq/advanced-telemetry-interpreting.md) |
 | Inspect one reply's retrieval | [INSPECT RETRIEVAL](faq/inspect-retrieval.md) |

@@ -1,7 +1,8 @@
 """A token that a program of the user's prints, for services whose tokens last an hour (external inference plan, §5.12, C16b; CD24).
 
 The command is a list of words, run without a shell. It comes from the settings, so it runs only after the user agreed to it on
-this computer: what they type counts as that, a command from a restored backup doesn't (CD68). The token stays in memory.
+this computer: what they type counts as that, a command from a restored backup doesn't (CD68). An organisation's needs no question
+(CD74). The token stays in memory.
 
 ``token`` can take ``_LONGEST_S``: never call it on the UI thread.
 """
@@ -28,6 +29,7 @@ from urllib.parse import urlsplit
 
 import psutil
 
+from core import policy
 from core.inference import secrets
 from core.inference.connections import InferenceConnection
 
@@ -82,9 +84,17 @@ def _fingerprint(connection: InferenceConnection) -> str:
     return hashlib.sha256(json.dumps(what).encode()).hexdigest()
 
 
+def given_by_administrator(connection: InferenceConnection) -> bool:
+    """Whether the connection's command is in a policy that only an administrator can have written (CD74)."""
+    given = policy.managed(connection.id)
+    return bool(connection.auth.type == "token_command" and given and policy.current().trusted and _fingerprint(given.connection) == _fingerprint(connection))
+
+
 def must_ask(connection: InferenceConnection) -> bool:
     """Whether the user has to agree to the connection's command first. The UI thread may ask."""
     if connection.auth.type != "token_command":
+        return False
+    if given_by_administrator(connection):
         return False
     mark = _fingerprint(connection)
     return (connection.id, mark) not in _for_now and secrets.agreed_command(connection.id) != mark

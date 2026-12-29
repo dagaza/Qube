@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from core import policy
 from core.inference.certificates import FileUnusable, wants_client, why_refused
 from core.inference.connections import InferenceConnection, model_name
 from core.inference.locality import Problem
@@ -22,6 +23,7 @@ from core.inference.sse import StreamError, error_of
 
 _LONGEST_DETAIL = 300
 _PICK = "Settings → AI & Models"
+_ITS_MODEL = "{who} chose this model, so only they can change it."
 _TOO_LONG = re.compile(r"context.{0,20}(length|window|size)|n_ctx|max_model_len|prompt is too long|too many tokens", re.IGNORECASE)
 # The two numbers in it: vLLM and OpenAI, llama-server, LM Studio, vLLM for ``max_tokens``, Anthropic's models behind a gateway.
 _WINDOW = re.compile(r"maximum context length is (\d+)|context size \((\d+) tokens|n_ctx: ?(\d+)|max_model_len=(\d+)|tokens > (\d+) maximum",
@@ -209,7 +211,7 @@ def may_be_cut(connection: InferenceConnection, tokens: int) -> str:
 
 def other_model(connection: InferenceConnection, answered: str) -> str:
     return (f"{connection.label} answered with {model_name(answered)}, not with {model_name(connection.model)}, which it doesn't seem to have. "
-            f"You can choose another model in {_PICK}.")
+            + (_ITS_MODEL.format(who=policy.organisation(first=True)) if connection.model_given else f"You can choose another model in {_PICK}."))
 
 
 def unreadable(connection: InferenceConnection) -> Failure:
@@ -299,6 +301,9 @@ def _known(error: StreamError, status: int | None, connection: InferenceConnecti
     if _NO_MODEL.search(said) and connection.on_azure and connection.model:
         return Failure("ModelMissing", f"{label} has no deployment named “{connection.model}”. Enter the deployment's name, not the model's, in Manage "
                                        "connections. A new one can take a few minutes.", status, detail)
+    if _NO_MODEL.search(said) and connection.model_given:
+        return Failure("ModelMissing", f"{label} has no model named “{model_name(connection.model)}”. {_ITS_MODEL.format(who=policy.organisation(first=True))}",
+                       status, detail)
     if _NO_MODEL.search(said):
         what = f"no model named “{model_name(connection.model)}”. Pick another" if connection.model else "no model loaded. Load one there, or pick one"
         return Failure("ModelMissing", f"{label} has {what} in {_PICK}.", status, detail)

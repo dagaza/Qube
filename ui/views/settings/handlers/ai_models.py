@@ -19,6 +19,8 @@ from PyQt6.QtCore import Qt, QSize, pyqtSignal, QTimer, QFileSystemWatcher, QPro
 from PyQt6.QtGui import QFontMetrics, QResizeEvent, QShowEvent
 from core.audio_utils import get_input_devices, get_output_devices
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
+from core import policy
+from core.policy import restrictions
 from core.inference.connections import ConnectionStore, InferenceConnection
 from core.knowledge.discovery.privacy_policy import what_leaves_device_lines
 from core.settings_store import (
@@ -26,6 +28,7 @@ from core.settings_store import (
     get_settings_store,
 )
 from core.app_settings import (
+    KEY_INFERENCE_CONNECTIONS,
     get_enable_memory_enrichment,
     set_enable_memory_enrichment,
     get_enable_memory_promotion,
@@ -116,6 +119,7 @@ from ui.views.settings.controls import (
     NoScrollSpinBox,
 )
 from ui.views.settings.registry import SETTINGS_SECTIONS, resolve_section_id
+from ui.views.settings.policy_notice import sync_policy_notice
 from ui.views.settings.sections import (
     advanced,
     ai_models,
@@ -150,8 +154,11 @@ _SECTION_BUILDERS = {
 }
 
 
+ENGINE_TIP = ("Internal runs downloaded .gguf models on this device. "
+              "External sends your messages to a server that runs models, such as LM Studio or Ollama.")
 ENGINE_MODES = [("Internal Engine (native)", "internal"), ("External Server", "external")]  # the menu's entries
 MANAGE_CONNECTIONS = "__manage_connections__"
+NO_CONNECTION = "None is allowed"  # by the organisation
 _MAX_PROVIDER_WIDTH = 420  # as the Model row's
 
 
@@ -177,7 +184,7 @@ class AiModelsHandlersMixin:
         if hasattr(self, "provider_selector"):
             active = ConnectionStore().active().id
             labels = {connection_id: text for text, connection_id in provider_choices() if connection_id != MANAGE_CONNECTIONS}
-            self.provider_selector.setText(labels[active])
+            self.provider_selector.setText(labels.get(active, NO_CONNECTION))
             self.provider_selector.setProperty(SETTINGS_SELECTOR_MAX_WIDTH_PROP, _MAX_PROVIDER_WIDTH)
             register_settings_selector_width(self.provider_selector, *labels.values())
             self.external_model_row.sync()
@@ -206,6 +213,29 @@ class AiModelsHandlersMixin:
         window = self.window()
         if get_engine_mode() == "external" and hasattr(window, "refresh_toolbar_native_model_dropdown"):
             window.refresh_toolbar_native_model_dropdown()
+
+    def _sync_allowed_engine(self) -> None:
+        """With only one engine allowed there is nothing to choose (CD76)."""
+        only = restrictions.engine()
+        self.engine_selector.setEnabled(not only)
+        self.engine_selector.setText(next(label for label, mode in ENGINE_MODES if mode == get_engine_mode()))
+        allowed = next((label for label, mode in ENGINE_MODES if mode == only), "")
+        self.engine_selector.setToolTip(f"{policy.organisation(first=True)} allows only this: {allowed}." if only else ENGINE_TIP)
+        self._apply_settings_menu_button_chevron_state(self.engine_selector)
+
+    def _sync_policy_restrictions(self) -> None:
+        """After another licence: the policy's restrictions may count now, or no longer."""
+        if not restrictions.wanted():
+            return
+        sync_policy_notice(self)
+        if hasattr(self, "engine_selector"):  # the page is built when it is first needed
+            self._sync_allowed_engine()
+        help.sync_local_llm_tour(self)
+        self.external_settings_reloaded.emit({KEY_INFERENCE_CONNECTIONS})  # the server in use may be another one now
+        worker = getattr(self, "llm_worker", None)
+        if worker is not None and worker.engine_mode != get_engine_mode():
+            self.engine_mode_changed.emit(get_engine_mode())
+        self._sync_provider_label()
 
     def _sync_ai_provider_enabled_for_inference(self, mode: str) -> None:
         """A connection only applies while the External Server is the engine."""

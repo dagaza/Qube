@@ -30,12 +30,14 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from core import policy
 from core.inference import certificates, secrets, token_command
 from core.inference.capabilities import defaults_for
 from core.inference.connection_check import ConnectionCheck, Step, last_check, run_connection_test
 from core.inference.connections import (
     BUILTINS,
-    LMSTUDIO_ID,
+    ADDRESS_NOT_ALLOWED,
+    TRIAL,
     AddressRefused,
     AuthSpec,
     ConnectionStore,
@@ -47,6 +49,7 @@ from core.inference.connections import (
 from core.inference.locality import check_url, host_of
 from core.inference.network import NO_PROXY, checked_address
 from core.inference.report import connection_report
+from core.policy import restrictions
 from core.platform.frameless_window import apply_frameless_dialog_chrome, configure_frameless_dialog_host
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
@@ -70,7 +73,14 @@ from ui.views.settings.widgets import SETTINGS_SELECTOR_LABELS_PROP, fit_setting
 logger = logging.getLogger("Qube.UI.Connections")
 
 INTRO_TEXT = "Connect Qube to a server that runs models: on this computer, on your network or on the internet."
+NO_OWN_TEXT = "{who} has switched off connections of your own. Those that you had stay saved, and can be used again when that ends."
 BUILTIN_TEXT = "{label} comes with Qube, so only its model can be changed, in Settings. You can test the connection here."
+MANAGED_TEXT = "{who} set up this connection. {rest}"
+MANAGED_REST = {  # by whether the key and the model are the user's to choose
+    (True, True): "You can enter your key and choose the model.", (True, False): "You can only enter your key.",
+    (False, True): "You can only choose the model.", (False, False): "You can use and test it, but not change it.",
+}
+KEY_FROM_VARIABLE = " The key comes from the environment variable {name} of this computer."
 TYPES = [
     ("Auto-detect", "auto"), ("LM Studio", "lmstudio"), ("Ollama", "ollama"), ("llama.cpp server", "llamacpp"),
     ("vLLM or SGLang", "vllm"), ("OpenAI-compatible", "openai"),
@@ -104,7 +114,7 @@ def in_use_label(connection: InferenceConnection, active_id: str) -> str:
 
 def delete_message(connection: InferenceConnection, *, in_use: bool) -> str:
     key = " Its key is deleted, too." if secrets.where(connection.id) else ""
-    return f'Delete "{connection.label}"?{key}' + (f" It's in use: Qube goes back to {BUILTINS[LMSTUDIO_ID].label}." if in_use else "")
+    return f'Delete "{connection.label}"?{key}' + (f" It's in use: Qube goes back to {ConnectionStore().fallback().label}." if in_use else "")
 
 
 class _NotUsable(ValueError):
@@ -181,7 +191,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._tested.connect(self._on_tested)
         self._done_waiting.connect(self._on_done_waiting)
         self._reload()
-        self._show(self._store.active())
+        self._show(self._store.find(self._store.active().id))  # None when the organisation allows none of them
 
     # -- set-up -------------------------------------------------------------
 
@@ -195,7 +205,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         root.setSpacing(12)
         outer.addWidget(self._container)
         self._title = QLabel("CONNECTIONS")
-        self._intro = QLabel(INTRO_TEXT)
+        self._own_allowed = restrictions.own_connections()
+        self._intro = QLabel(INTRO_TEXT if self._own_allowed else NO_OWN_TEXT.format(who=policy.organisation(first=True)))
+        self._intro.setTextFormat(Qt.TextFormat.PlainText)
         self._intro.setWordWrap(True)
         root.addWidget(self._title)
         root.addWidget(self._intro)
@@ -270,6 +282,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._errors: dict[str, QLabel] = {}
         self._builtin_note = QLabel()
         self._builtin_note.setWordWrap(True)
+        self._builtin_note.setTextFormat(Qt.TextFormat.PlainText)  # it can hold an organisation's words
         form.addWidget(self._builtin_note)
 
         self.name_edit = self._line(form, "name", "Name", "Optional")
@@ -489,9 +502,9 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             self._loading = False
         self._azure = is_azure(c.base_url)
         self._baseline = self._fields()
-        self.more_btn.setChecked(any(texts[n] for n in _MORE) or c.sampling_mode != "auto" or bool(c.proxy))
-        self._builtin_note.setText(BUILTIN_TEXT.format(label=c.label))
-        self._builtin_note.setVisible(self._is_builtin())
+        self.more_btn.setChecked(not c.managed and (any(texts[n] for n in _MORE) or c.sampling_mode != "auto" or bool(c.proxy)))
+        self._builtin_note.setText(self._managed_text(c) if c.managed else BUILTIN_TEXT.format(label=c.label))
+        self._builtin_note.setVisible(self._is_builtin() or c.managed)
         self.key_edit.setPlaceholderText(STORED.get(secrets.where(c.id), "") if connection else "")
         self._clear_errors()
         self._set_status("")
@@ -501,27 +514,46 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
     def _is_builtin(self) -> bool:
         return self._shown_id in BUILTINS
 
+    def _is_managed(self) -> bool:
+        return policy.managed(self._shown_id or "") is not None
+
+    def _open_fields(self) -> set[str]:
+        """The fields that the user may change. On an organisation's connection their own key, where the policy says nothing about
+        where it comes from, and the model, where the policy names none (CD72)."""
+        if self._is_builtin() or (self._shown_id is None and not self._own_allowed):
+            return set()
+        given = policy.managed(self._shown_id or "")
+        if given is None:
+            return {*self._edits, *self._choices}
+        auth, chosen = given.connection.auth, bool(given.connection.model)
+        return {name for name, is_open in (("key", auth.type in ("bearer", "header") and not auth.env_var), ("model", not chosen)) if is_open}
+
+    def _managed_text(self, connection: InferenceConnection) -> str:
+        fields, auth = self._open_fields(), connection.auth
+        text = MANAGED_TEXT.format(who=policy.organisation(first=True), rest=MANAGED_REST["key" in fields, "model" in fields])
+        return text + (KEY_FROM_VARIABLE.format(name=auth.env_var) if auth.env_var else "")
+
     def _show_more(self, shown: bool) -> None:
         self._more.setVisible(shown)
         self.more_btn.setText("Fewer options" if shown else "More options")
 
     def _sync(self) -> None:
         """What can be used now, and which rows are there."""
-        builtin, changed = self._is_builtin(), self.has_unsaved_changes()
+        builtin, managed, changed, fields = self._is_builtin(), self._is_managed(), self.has_unsaved_changes(), self._open_fields()
         signs_in = self.auth_btn.value in ("bearer", "header")
-        for name, shown in (("header", self.auth_btn.value == "header"), ("key", signs_in), ("env", signs_in), ("command", self.auth_btn.value == "token_command"),
+        for name, shown in (("header", self.auth_btn.value == "header"), ("key", signs_in and (not managed or "key" in fields)), ("env", signs_in), ("command", self.auth_btn.value == "token_command"),
                             ("proxy_address", self.proxy_btn.value == "own")):
             self._rows[name].setVisible(shown)
-        for edit in self._edits.values():
-            edit.setReadOnly(builtin or self._busy)
-        for choice in self._choices.values():
-            choice.setEnabled(not builtin and not self._busy)
+        for name, edit in self._edits.items():
+            edit.setReadOnly(name not in fields or self._busy)
+        for name, choice in self._choices.items():
+            choice.setEnabled(name in fields and not self._busy)
         for button in self._file_btns:
-            button.setEnabled(not builtin and not self._busy)
+            button.setEnabled(not builtin and not managed and not self._busy)
         self.more_btn.setVisible(not builtin)
         self._more.setVisible(self.more_btn.isChecked() and not builtin)
-        for button in (self.model_btn, self.helper_btn):
-            button.setVisible(bool(self._models) and not builtin)
+        for name, button in (("model", self.model_btn), ("helper", self.helper_btn)):
+            button.setVisible(bool(self._models) and name in fields)
             button.ensurePolished()
             fit_settings_selector_width(button, "Choose…")  # its font was another one before it was in the window
             button.setEnabled(not self._busy)
@@ -531,11 +563,12 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self.model_edit.setPlaceholderText("The name of your deployment" if self._azure else "Choose it after a test, or type its name" if defaults_for(self.type_btn.value).model_required
                                            else "The model the server has loaded, or its only one")
         self.connection_list.setEnabled(not self._busy)
-        self.new_btn.setEnabled(not self._busy)
-        self.delete_btn.setEnabled(not self._busy and not builtin and self._shown_id is not None)
-        self.save_btn.setEnabled(changed and not self._busy)
+        self.new_btn.setEnabled(not self._busy and self._own_allowed)
+        self.delete_btn.setEnabled(not self._busy and not builtin and not managed and self._shown_id is not None)
+        nothing = self._shown_id is None and not self._own_allowed  # none is allowed, and none can be added
+        self.save_btn.setEnabled(changed and not self._busy and not nothing)
         self.use_btn.setEnabled(not self._busy and not changed and self._shown_id not in (None, self._store.active().id))
-        self.test_btn.setEnabled(not self._busy)
+        self.test_btn.setEnabled(not self._busy and not nothing)
         self.report_btn.setEnabled(not self._busy and self._stop is None)
         self.test_btn.setText("Cancel the test" if self._stop else "Test connection")
         saved = self._store.find(self._shown_id) if self._shown_id else None
@@ -600,12 +633,21 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         A report is wanted all the more when the certificate file has gone."""
         text = {name: edit.text().strip() for name, edit in self._edits.items()}
         kind, key = self.auth_btn.value, ""
+        given = self._store.find(self._shown_id) if self._is_managed() else None
         self._clear_errors()
         try:
+            if given:
+                try:
+                    key = secrets.checked(text["key"]) if "key" in self._open_fields() else ""
+                except secrets.KeyProblem as e:
+                    raise _NotUsable("key", str(e)) from None
+                return replace(given, model=text["model"]), key
             try:
                 address = clean_address(text["address"])
             except AddressRefused as e:
                 raise _NotUsable("address", str(e)) from None
+            if not for_a_report and not restrictions.allows_address(address):
+                raise _NotUsable("address", ADDRESS_NOT_ALLOWED.format(who=policy.organisation(first=True)))
             by_command = kind == "token_command"
             try:
                 auth = checked_auth(AuthSpec(kind, text["header"], command=token_command.split(text["command"]) if by_command else ()))
@@ -665,7 +707,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         self._end_test()
         connection, key = typed
         if key or not connection.id:  # an id of its own, so that a typed key reaches this test and nothing else
-            connection = replace(connection, id=f"test:{uuid.uuid4()}")
+            connection = replace(connection, id=f"{TRIAL}{uuid.uuid4()}")
         number, stop = self._test, threading.Event()
         self._stop = stop
         self._set_status("")
@@ -792,7 +834,10 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             "server_type", "base_url", "model", "sampling_mode", "context_tokens", "connect_timeout_s", "stall_timeout_s", "wall_timeout_s", "auth", "ca_file",
             "client_cert_file", "client_key_file", "proxy", "helper_model")}
         values["label"] = self.name_edit.text()
-        saved = self._store.update(connection.id, **values) if self._store.find(connection.id) else self._store.add(values.pop("base_url"), **values)
+        if connection.managed:
+            saved = self._store.set_model(connection.id, connection.model)
+        else:
+            saved = self._store.update(connection.id, **values) if self._store.find(connection.id) else self._store.add(values.pop("base_url"), **values)
         failed = False
         if self._result:
             tested, check = self._result
@@ -811,7 +856,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             try:
                 if key:
                     text += SAVED_KEY[secrets.store(saved.id, key)]
-                elif saved.auth.type in ("none", "token_command"):
+                elif saved.auth.type in ("none", "token_command") and not saved.managed:
                     if not secrets.forget(saved.id):
                         text, warns = f"{text} The old key may still be in your system's keychain.", True
                     if typed_command:
@@ -837,7 +882,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     def _on_delete(self) -> None:
         connection = next((c for c in self._connections if c.id == self._shown_id), None)
-        if connection is None or connection.id in BUILTINS or self._busy:
+        if connection is None or connection.id in BUILTINS or connection.managed or self._busy:
             return
         in_use, has_key = connection.id == self._store.active().id, bool(secrets.where(connection.id))
         dialog = PrestigeDialog(self, "Delete connection", delete_message(connection, in_use=in_use), is_dark=self._is_dark_theme, tone="danger",

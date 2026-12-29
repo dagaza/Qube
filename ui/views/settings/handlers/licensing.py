@@ -61,10 +61,17 @@ class LicenseHandlersMixin:
         sync_license_status_presentation(self, summary, is_dark=is_dark)
         cached = bool(summary.get("cached"))
         remove_btn = getattr(self, "remove_license_btn", None)
+        given = bool(summary.get("given_by"))
         if remove_btn is not None:
-            remove_btn.setEnabled(cached)
+            remove_btn.setEnabled(cached and not given)
+        for name in ("license_key_input", "activate_license_key_btn", "import_license_btn"):
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setEnabled(not given)  # another one wouldn't count beside the organisation's
 
     def _sync_pro_features_after_license_change(self) -> None:
+        if hasattr(self, "_sync_policy_restrictions"):
+            self._sync_policy_restrictions()
         if hasattr(self, "_sync_library_pro_features"):
             self._sync_library_pro_features()
         if hasattr(self, "_sync_share_themes_pro_features"):
@@ -149,7 +156,7 @@ class LicenseHandlersMixin:
 
     def _on_remove_license_clicked(self) -> None:
         summary = license_summary()
-        if not summary.get("cached"):
+        if not summary.get("cached") or summary.get("given_by"):
             self._refresh_license_status_ui()
             self._sync_pro_features_after_license_change()
             return

@@ -590,6 +590,7 @@ class VoiceHandlersMixin:
         em = get_engine_mode()
         engine_label = next((lbl for lbl, m in ENGINE_MODES if m == em), ENGINE_MODES[0][0])
         self.engine_selector.setText(engine_label)
+        self._sync_allowed_engine()
 
         if hasattr(self, "provider_selector"):
             self._build_prestige_menu(

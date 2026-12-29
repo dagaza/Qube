@@ -789,7 +789,7 @@ def download_bootstrap_models(
                 error=str(exc),
             )
             lacking = bootstrap_model_folder.missed()
-            note = f" (not in the folder that {bootstrap_model_folder.VARIABLE} names, or not readable there: {', '.join(lacking)})" if lacking else ""
+            note = f" (not in {bootstrap_model_folder.described()}, or not readable there: {', '.join(lacking)})" if lacking else ""
             errors.append(f"{spec.label}: {exc}{note}")
         finally:
             _byte_meter.reset(meter_token)

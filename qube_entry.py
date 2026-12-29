@@ -17,6 +17,12 @@ def run() -> int:
 
         return bundle_self_check_main(sys.argv)
 
+    from core import policy
+
+    if policy.check_requested(sys.argv):
+        return policy.check_file(sys.argv)
+    policy.state()  # what an organisation has set up: the next lines may depend on it
+
     from core import system_certificates
 
     system_certificates.apply()  # before anything opens a connection

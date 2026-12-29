@@ -8,6 +8,7 @@ from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QShowEvent
 from PyQt6.QtWidgets import QApplication, QHBoxLayout, QMenu, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
+from core import policy
 from core.app_settings import get_engine_mode
 from core.inference.capabilities import defaults_for, follows_model_defaults
 from core.inference.connection_check import last_check
@@ -51,12 +52,20 @@ def model_text(connection: InferenceConnection) -> str:
 
 
 def model_tooltip(connection: InferenceConnection) -> str:
+    if connection.model_given:
+        return f"{connection.model}. {given_model_text()}"
     return connection.model or ("The model that answers." if defaults_for(connection.server_type).model_required
                                 else "The server answers with the model it has loaded.")
 
 
+def given_model_text() -> str:
+    return f"{policy.organisation(first=True)} chose this model."
+
+
 def model_entries(connection: InferenceConnection, models: list[ListedModel] | None) -> list[tuple[str, str]]:
     """The entries of a menu: a label, and the model's name."""
+    if connection.model_given:
+        return [(model_name(connection.model), connection.model)]
     names = [m.id for m in models or [] if m.is_chat]
     if connection.model and connection.model not in names:
         names.insert(0, connection.model)
@@ -79,7 +88,7 @@ def describe(connection: InferenceConnection, loaded: Loaded | None = None) -> s
     model = model_name(connection.model or loaded.model)
     facts = ConnectionStore().capabilities(connection, model)
     window = min((w for w in (loaded.window or facts.get("context_tokens"), connection.context_tokens) if w), default=None)
-    place = _PLACES.get(classify(host_of(connection.base_url)))
+    place = connection.place_given or _PLACES.get(classify(host_of(connection.base_url)))
     parts = ["Connected", place, f"answers with {model}" if model and not connection.model else "",
              f"context window: {window:,} tokens" if window else "", "can think before it answers" if facts.get("thinks_when_asked") else "thinks before it answers" if facts.get("thinks") else ""]
     return " · ".join(part for part in parts if part)
@@ -263,7 +272,7 @@ class ExternalModelRow(QWidget):
         self.selector.setText(text)
         fit_settings_selector_width(self.selector, text)
         self.selector.setToolTip(model_tooltip(self._connection))
-        self.selector.setEnabled(external)
+        self.selector.setEnabled(external and not self._connection.model_given)
         self.refresh_btn.setEnabled(external)
         self.refresh_btn.setVisible(external)
         self.report_btn.setVisible(external)

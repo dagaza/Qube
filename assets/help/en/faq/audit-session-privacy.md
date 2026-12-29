@@ -19,6 +19,7 @@ Qube does **not** yet ship a full **exportable session egress report** for every
 | Which **MCP / integration capabilities** ran this chat session? | **Settings → Privacy & data → Open Telemetry → Session integrations** · **Telemetry → Session integrations** (open the conversation first) |
 | What did **one reply** retrieve? | **Sources → INSPECT RETRIEVAL** on that assistant message |
 | Session-wide **route mix**? | **Telemetry → Router Intelligence** |
+| Which requests went to a **model server**? | `inference_egress.jsonl` in the logs folder, if [your organisation](managed-by-your-organisation.md) wants this record (Team) |
 | Detailed **JSONL** for a turn? | Enable **Routing debug log** or **Web search log** under **Settings → Privacy & data** (see [Log redaction](log-redaction-sharing-logs.md) before sharing) |
 
 All of the above are **local** — Qube does not upload a privacy dashboard to Qube servers.

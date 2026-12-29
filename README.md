@@ -234,6 +234,7 @@ Qube uses a native **PyQt6** desktop shell — not Electron and not a browser ta
 
 | Audience | Start here |
 |----------|------------|
+| **Administrators** | [Managed configuration](docs/managed-configuration.md) — set up Qube for an organisation: model servers, sign-in, first models, restrictions |
 | **Users** | [docs/user/](docs/user/README.md) — install (Windows WinGet & Chocolatey GPU packages, Linux `.rpm`, Homebrew tap), requirements, workflows |
 | **In-app** | **Library → Qube** or **`@[tool:help]`** (see [Built-in help](#built-in-help)) |
 | **Contributors** | [docs/architecture/](docs/architecture/README.md) — memory, pipeline, stack |

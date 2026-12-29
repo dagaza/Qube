@@ -59,8 +59,9 @@ from core.app_settings import (
     set_mcp_rag_strict_enabled,
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
-from core.inference import telemetry
+from core.inference import consent, telemetry
 from core.inference.capabilities import answers_for_another, request_fields, uses_prompt_cache
+from core.inference import egress
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
 from core.inference.discovery import NOT_LOADED, load_model, what_is_loaded, with_model, with_type
@@ -74,6 +75,7 @@ from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, WHEN
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
+from core.policy import restrictions
 from core.prompt_history import strip_composer_tokens_from_history
 from core.knowledge.ui_adapter import fit_source_blocks_to_budget
 from core.skills import activate_skills, build_skill_context, left_out_notice
@@ -965,7 +967,7 @@ class LLMWorker(QThread):
         def _send() -> None:
             logger.debug("[LLM] Cross-session server KV / prompt-cache hint (max_tokens=1)")
             try:
-                inference_client.complete(connection, body, timeouts=(5, 25), retry=False)
+                inference_client.complete(connection, body, timeouts=(5, 25), retry=False, task=egress.HINT)
             except RequestFailed as e:
                 logger.debug("[LLM] KV hint failed (safe to ignore): %s", e.failure.for_log(connection))
 
@@ -1566,7 +1568,7 @@ class LLMWorker(QThread):
             reply.started_at, reply.retries = first.started_at, [*first.retries, "EmptyAnswer"]
             again = {**payload, "max_tokens": min(payload["max_tokens"], answer_limit), **SWITCHES.get(name, {})}
             reader = self._active_stream = inference_client.stream_chat(
-                connection, again, timeouts=self._turn_timeouts(connection), model=model
+                connection, again, timeouts=self._turn_timeouts(connection), model=model, task=egress.CHAT
             )
             consumer.run(reader.events(lambda: self._cancel_requested), connection, unmarked=first.unmarked_reasoning, instead_of=first)
             self._close_active_stream()
@@ -2993,7 +2995,7 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times, sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=False, job=True, count=_token_estimate(self),
             )
-            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120), model=self._external_model_name())
+            whole = inference_client.complete(connection, payload | fields, timeouts=(120, 120), model=self._external_model_name(), task=task)
             how["usage"] = whole.usage
             parts = list(separate([Content(whole.text), Finish(whole.finish)]))
             text = "".join(e.text for e in parts if isinstance(e, Content))
@@ -3230,7 +3232,7 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times + (0 if fields else room), sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
-            reader = inference_client.stream_chat(connection, payload | (fields or on), timeouts=(30, read_timeout_s), model=self._external_model_name())
+            reader = inference_client.stream_chat(connection, payload | (fields or on), timeouts=(30, read_timeout_s), model=self._external_model_name(), task=task)
             try:
                 return read(reader.events(job_cancel.is_set), keep=think and not fields)
             except RequestFailed as e:
@@ -6420,6 +6422,7 @@ class LLMWorker(QThread):
             if self._cancel_requested:
                 return ""  # Stop, before anything was sent
             connection = self._connection_for_request()
+            self._tell_what_was_not_asked(connection)
             facts = ConnectionStore().capabilities(connection, self._external_model_name())
             always = (connection.id, connection.base_url, self._external_model_name()) in self._always_thinks
             ways = [] if always else switches_for(facts, self._turn_think)
@@ -6437,7 +6440,7 @@ class LLMWorker(QThread):
                 max_tokens = payload["max_tokens"]
                 self._safe_truth_diff_l1_engine_request(payload)
                 reader = self._active_stream = inference_client.stream_chat(
-                    connection, payload, timeouts=self._turn_timeouts(connection), model=self._external_model_name()
+                    connection, payload, timeouts=self._turn_timeouts(connection), model=self._external_model_name(), task=egress.CHAT
                 )
                 consumer.run(
                     reader.events(lambda: self._cancel_requested), connection,
@@ -6538,6 +6541,12 @@ class LLMWorker(QThread):
 
         self._persist_latest_routing_debug_record()
         return final_text
+
+    def _tell_what_was_not_asked(self, connection: InferenceConnection) -> None:
+        """Before the first message to a server that an organisation approved for the user (CD74). Once for each address."""
+        message = consent.what_was_not_asked(connection)
+        if message and ConnectionStore().first_message(connection):
+            self.turn_notice.emit(self.session_id or "", {"kind": "managed_server", "message_id": str(self._turn_last_user_msg_id or ""), "message": message})
 
     def _tell_other_model(self, connection: InferenceConnection, reply: TurnResult) -> None:
         """The server answered with another model than the chosen one (CV41). The user is told, once for each pair."""
@@ -7215,7 +7224,7 @@ class LLMWorker(QThread):
         logger.info("[LLM] External requests go to %s (%s)", self.connection.label, self.connection.server_type)  # no address in a log
         chosen = get_inference_active_connection_id()
         if chosen and chosen != self.connection.id:
-            logger.warning("[LLM] The chosen connection can't be used: it was deleted, or its address isn't valid")
+            logger.warning("[LLM] The chosen connection can't be used: it was deleted, its address isn't valid, or the organisation doesn't allow it")
 
     def set_temperature(self, val: float):
         self.temperature = max(0.0, min(2.0, float(val)))
@@ -7484,6 +7493,7 @@ class LLMWorker(QThread):
         """Switch between external OpenAI-compatible server and in-process llama.cpp."""
         m = "internal" if str(mode).lower().strip() == "internal" else "external"
         persist_engine_mode(m)
+        m = restrictions.engine_for(m)  # an organisation can allow only one
         if m == "external" and self.engine_mode != "external":
             ConnectionStore().choose_if_none()
             self.reload_connection()

@@ -353,7 +353,13 @@ def set_router_integration_suggestions_enabled(enabled: bool) -> None:
 
 
 def get_use_system_certificates() -> bool:
-    """When True, all of Qube trusts the certificates that the system trusts, from the next start on. See core.system_certificates."""
+    """When True, all of Qube trusts the certificates that the system trusts, from the next start on. See core.system_certificates.
+    An organisation's policy comes before the user's choice."""
+    from core import policy  # it is read before the settings are
+
+    given = policy.current().use_system_certificates
+    if given is not None:
+        return given
     return _store().get(KEY_USE_SYSTEM_CERTIFICATES, False) is True
 
 
@@ -1171,13 +1177,20 @@ def set_profile_verbosity(verbosity: str | None) -> None:
 
 
 def get_engine_mode() -> str:
-    """external = OpenAI-compatible localhost server; internal = llama-cpp-python in-process."""
+    """external = OpenAI-compatible server; internal = llama-cpp-python in-process. An organisation can allow only one of them."""
+    from core.policy import restrictions
+
     v = _store().get(KEY_ENGINE_MODE, DEFAULT_ENGINE_MODE)
     s = str(v).lower().strip()
-    return s if s in ("external", "internal") else DEFAULT_ENGINE_MODE
+    return restrictions.engine_for(s if s in ("external", "internal") else DEFAULT_ENGINE_MODE)
 
 
 def set_engine_mode(mode: str) -> None:
+    """Keep the user's choice. While the organisation allows only one engine there is none, and an earlier one stays."""
+    from core.policy import restrictions
+
+    if restrictions.engine():
+        return
     m = str(mode).lower().strip()
     if m not in ("external", "internal"):
         m = DEFAULT_ENGINE_MODE
@@ -1215,12 +1228,18 @@ def set_inference_active_connection_id(connection_id: str) -> None:
 
 
 def ensure_engine_mode_initialized() -> str:
-    """Persist default engine mode on first launch (native / internal)."""
+    """Persist default engine mode on first launch (native / internal). A new installation starts with the organisation's server, if its
+    policy names one. The mode is also missing after "Reset this page": that isn't a new installation (CD73)."""
+    from core import policy
+    from core.bootstrap_selection import is_bootstrap_completed
+    from core.policy import restrictions
+
     store = _store()
     if store.contains(KEY_ENGINE_MODE):
         return get_engine_mode()
-    store.set(KEY_ENGINE_MODE, DEFAULT_ENGINE_MODE, force=True)
-    return DEFAULT_ENGINE_MODE
+    mode = "external" if policy.default() and not is_bootstrap_completed() else DEFAULT_ENGINE_MODE
+    store.set(KEY_ENGINE_MODE, mode, force=True)
+    return restrictions.engine_for(mode)
 
 
 def get_internal_model_path() -> str:

@@ -12,9 +12,12 @@
 - **External Server:** **Model for background jobs** under **More options** lets a smaller model find what Qube remembers from your chats and plan the searches of Deep Research. Your chats and the reports stay with the connection's model.
 - **First start:** If you have a server that runs models, choose **I use my own server**. Qube then downloads only the search models and opens the connection settings.
 - **First start:** The first models can come from a folder instead of the internet, for computers without internet or for many computers at once. Set `QUBE_MODEL_SOURCE_DIR` to a copy of another computer's **models** folder.
+- **Organisations:** Administrators can set up Qube for many computers with one file: the model servers with their sign-in, certificates, and the folder with the first models. New users then need one click to begin. The guide is `docs/managed-configuration.md`.
+- **Organisations:** With a **Team** license, an administrator can also restrict which servers and engines may be used, and have Qube keep a record of the requests to model servers. The record holds no messages, replies or keys. **Settings → AI & Models** always says what your organisation has set up. The help has a new page, **Managed by your organisation**.
 - **Settings:** **Use your system's certificates everywhere** under **Advanced → Network** is for company networks that check encrypted traffic. It covers downloads and web search, too, and is off by default.
 
 ### Changed
+- **External Server:** Addresses with `.` or `..` in their path are refused, because they lead elsewhere than they say.
 - **External Server:** The tools panel now shows which of the server's models answers, and you can pick another one there. **Settings → AI & Models** says whether the server is connected, how large its context window is and, if it can't be reached, why.
 - **External Server:** **Think** is off until you switch it on, as with the Internal Engine. Models that used to think before every reply now answer at once. Switch **Think** on for hard questions. Your choice counts for both engines, and for Deep Research's reports.
 - **Privacy:** **What leaves your device** in **Settings → Privacy & data** now also says where the AI model runs, or which server gets your chats. The help has a new page, **Connect to a company or cloud model**.

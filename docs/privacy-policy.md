@@ -1,6 +1,6 @@
 # Qube desktop application — privacy policy
 
-**Last updated:** 2026-11-07  
+**Last updated:** 2026-12-28  
 **Applies to:** Qube desktop application (Windows, Linux, and macOS builds), including CPU, Vulkan, and CUDA variants distributed via GitHub Releases, WinGet, Chocolatey, and similar channels.
 
 This policy describes how the **Qube application** handles information. It does not govern use of the [Qube website](https://www.qubeapp.eu) alone; the website has its own privacy notice for site visits.
@@ -39,6 +39,10 @@ Qube may connect to the internet only in situations such as the following (not a
 | **Third-party inference endpoints** | Only if **you** choose an external server for the AI model: LM Studio, Ollama or another one, on your computer, your network or the internet. Traffic goes to **your** endpoints, not our servers. The server gets your messages and what a reply needs, such as the chat so far, attached text, passages from your Library, memories, custom instructions and web results; it also gets background work such as picking out memories. For a server that isn't on your computer, Qube **asks you before the first message**, and says whether it is on your private network or on the internet. What the server keeps is up to whoever runs it. |
 
 Outbound behavior for web discovery is summarized in-app under **What leaves your device** for your chosen privacy tier. The same place names the server that gets your chats, if you use one. Keys for such servers are kept in your system's keychain or, without one, in a file that only you can read.
+
+## If your organisation manages Qube
+
+An organisation can set up Qube on its computers. Qube shows this in **Settings → AI & Models**. The organisation can then choose the server that answers your chats, and answer the question before the first message for you; a line in the chat tells you so. With a Team license it can restrict which servers and engines may be used, and have Qube keep a **record of requests to model servers** on your computer: when, to which server and model, what for, how much was sent and received, and whether it worked. The record holds no messages, replies or keys, and Qube does not send it to anyone. Your organisation is responsible for its server and for what it does with files on its computers. dagaza receives nothing of this.
 
 ## What we do not do
 

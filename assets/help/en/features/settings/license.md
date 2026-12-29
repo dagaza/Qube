@@ -20,6 +20,8 @@ Open **Settings → License** in the **Support** sidebar group (settings section
 
 Legacy deep links to **Settings → Advanced → License** redirect here.
 
+Your organisation can also bring a license with its settings for Qube. It then counts in place of your own, and you can't remove it. See [Managed by your organisation](../../faq/managed-by-your-organisation.md).
+
 ## Also called
 
 Pro license, qube-license, license key, license import, QUBE1 key

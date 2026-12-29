@@ -18,6 +18,7 @@ from core.bootstrap_search_download import RERANKER_DOWNLOAD_SPEC, resolve_prese
 from core.settings_store import get_settings_store
 from core.stt_models import BUNDLED_STT_MODEL_ID, BUNDLED_WHISPER_WEIGHT_FILES
 from core.tts_models import KOKORO_BUNDLED_ASSETS
+from tests.fixtures.made_up_policy import use_policy
 
 SIDECAR, LLM, VOICE, WHISPER = (BootstrapModelId.SIDECAR_QWEN17, BootstrapModelId.LLM_QWEN35_9B, BootstrapModelId.KOKORO_TTS, BootstrapModelId.WHISPER_SMALL)
 SEARCH = BootstrapModelId.SEARCH_PRESET_BALANCED
@@ -98,6 +99,16 @@ def test_without_the_variable_nothing_changes(home, share, monkeypatch) -> None:
     errors, _said, _overall = _load({LLM})
     assert len(home.asked) == 1 and errors == [f"{BOOTSTRAP_MODELS[LLM].label}: no internet"]
     assert sizes.resolve_bootstrap_size(LLM).source == "estimate" and len(home.asked) == 3
+
+
+def test_a_first_start_with_an_organisations_folder(home, share, monkeypatch) -> None:
+    """Its server does the chatting, so only the search models are needed (C21d)."""
+    monkeypatch.delenv(bootstrap_model_folder.VARIABLE)
+    use_policy(monkeypatch, parts={"bootstrap": {"model_source_dir": str(share)}})
+    errors, _said, _overall = _load({SEARCH})
+    assert errors == [] == home.asked and set(_files(home.models)) == {name for name in FILES if name.startswith("search/")}
+    (share / FILES[1]).unlink()
+    assert _load({LLM})[0][0].endswith(f"(not in your organisation's folder with models, or not readable there: {FILES[1]})")
 
 
 def test_what_is_missing_is_downloaded_and_named(home, share) -> None:

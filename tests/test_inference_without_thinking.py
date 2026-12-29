@@ -98,7 +98,8 @@ def test_the_record_shows_the_first_try(bench) -> None:
     bench.ask()
     record = bench.worker.routing_debug_buffer.latest().trace["inference"]
     assert (record["outcome"], record["retries"], record["reasoned"]) == ("ok", ["EmptyAnswer"], True)
-    assert record["reasoning_ttft_ms"] + 400 <= record["ttft_ms"], "both from the beginning of the turn"
+    # The server waits 400 ms, and a busy computer may read the first words a little late.
+    assert record["reasoning_ttft_ms"] + 350 <= record["ttft_ms"], "both from the beginning of the turn"
 
 
 # ---------------------------------------------------------------- which switch

@@ -23,6 +23,7 @@ from core.prior_turn_reliability import (
     history_contains_suppressed_assistant,
 )
 from core.golden_trace_capture import build_golden_trace
+from core.inference import egress
 from core.inference.client import inference_client
 from core.inference.connections import InferenceConnection
 from core.inference.errors import RequestFailed
@@ -443,7 +444,7 @@ class ConversationReplayEngine:
         error: str | None = None
         try:
             server = InferenceConnection("replay", "The external server", "openai", url.removesuffix("/chat/completions"))
-            output = inference_client.complete(server, payload, timeouts=(self._timeout_seconds, self._timeout_seconds)).text
+            output = inference_client.complete(server, payload, timeouts=(self._timeout_seconds, self._timeout_seconds), task=egress.REPLAY).text
         except RequestFailed as exc:
             error = str(exc)
             logger.warning(

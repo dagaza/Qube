@@ -12,6 +12,7 @@ from core.gpu_driver_preload import preload_system_gpu_driver_libs
 
 preload_system_gpu_driver_libs()
 
+from core import policy
 from core.__version__ import __version__
 
 from PyQt6 import QtCore
@@ -124,6 +125,7 @@ init_skills_debug_logging()
 init_web_search_audit_logging()
 # General Qube.* lifecycle logs -> ~/.qube/logs/qube.log (terminal unchanged)
 init_app_logging()
+policy.log_state()
 sync_diagnostic_file_sinks_from_settings()
 
 if os.environ.get("QUBE_UI_PERF", "").strip().lower() in ("1", "true", "yes", "on"):
@@ -869,7 +871,7 @@ class Qube:
             message = str((payload or {}).get("message") or "")
             self._failed_turn = (sid, message)
             self.window.conversations_view.show_turn_error(sid, message)
-        elif kind in ("message_shortened", "prompt_cut", "answered_without_thinking", "other_model"):
+        elif kind in ("message_shortened", "prompt_cut", "answered_without_thinking", "other_model", "managed_server"):
             self.window.conversations_view.show_message_note(
                 sid, str(payload.get("message_id") or ""), str(payload.get("message") or "")
             )

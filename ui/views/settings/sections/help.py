@@ -6,6 +6,8 @@ import sys
 
 from PyQt6.QtWidgets import QFormLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
+from core import policy
+from core.policy import restrictions
 from core.uninstall_help_text import uninstall_help_paragraphs
 from ui.components.brand_buttons import apply_brand_danger, apply_brand_primary
 from ui.views.settings.handlers.uninstall import is_uninstall_available
@@ -17,6 +19,17 @@ from ui.views.settings.widgets import (
     make_settings_hint,
     add_settings_full_width_row,
 )
+
+
+def sync_local_llm_tour(host) -> None:
+    """The tour leads to the built-in engine and waits until that is chosen, so it needs that one to be allowed."""
+    button = getattr(host, "replay_local_llm_tour_btn", None)
+    if button is None:
+        return
+    allowed = restrictions.engine() != "external"
+    button.setEnabled(allowed)
+    button.setToolTip("Walk through Settings, AI Engine, Select AI Model, and Model Manager with spotlight hints." if allowed
+                      else f"{policy.organisation(first=True)} has switched off the built-in engine.")
 
 
 def _add_help_info_to_form(form: QFormLayout, *paragraphs: str) -> None:
@@ -119,10 +132,7 @@ def build_section(host, *, is_dark: bool) -> QWidget:
 
     host.replay_local_llm_tour_btn = QPushButton("Replay Local LLM Setup Tour")
     apply_brand_primary(host.replay_local_llm_tour_btn, icon_name="fa5s.play-circle")
-    host.replay_local_llm_tour_btn.setToolTip(
-        "Walk through Settings, AI Engine, Select AI Model, and Model Manager with "
-        "spotlight hints."
-    )
+    sync_local_llm_tour(host)
     host.replay_local_llm_tour_btn.clicked.connect(host._on_replay_local_llm_tour_clicked)
 
     _add_help_action_to_form(

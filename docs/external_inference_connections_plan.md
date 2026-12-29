@@ -1,7 +1,7 @@
 # Qube External Inference Connections — Design and Implementation Plan
 
-**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. **Phase 0 is built and merged** (PR #147, `aa91c63`, 2026-12-26), and not released yet. Phase 1's kick-off review was written on 2026-12-26 (§6, "Phase 1 kick-off review"); the owner agreed to CD43–CD51 the same day. **Phase 1 is built, its gate passed, and it is merged** (PR #150, `09fa874`, 2026-12-27), not released yet. Phase 2's kick-off review was written on 2026-12-28 (§6, "Phase 2 kick-off review"); the owner agreed to CD58–CD67 the same day.
-**Code reference:** Phase 0's review and briefs (§6) use `main` at `74a980c` (Release 1.5.0). Phase 1's review and briefs use `main` at `aa91c63`, Phase 2's `846db24`. Line numbers in every other section are still from `389c026` (Release 1.4.9); Phase 0's review has a table of the ones that moved. Re-check them before editing.
+**Status:** Agreed — revision 2. Revision 1 (2026-12-14, `0cebd6b`) was reviewed independently the same day. The owner accepted the review's findings and changes, and confirmed the plan's decisions (§4). Phase 0's kick-off review was written on 2026-12-25 (§6, "Phase 0 kick-off review"); the owner agreed to it, and to CD33–CD38, the same day. **Phase 0 is built and merged** (PR #147, `aa91c63`, 2026-12-26), and not released yet. Phase 1's kick-off review was written on 2026-12-26 (§6, "Phase 1 kick-off review"); the owner agreed to CD43–CD51 the same day. **Phase 1 is built, its gate passed, and it is merged** (PR #150, `09fa874`, 2026-12-27), not released yet. Phase 2's kick-off review was written on 2026-12-28 (§6, "Phase 2 kick-off review"); the owner agreed to CD58–CD67 the same day. **Phase 2 is built, its gate passed, and it is merged** (PR #155, `100ee07`, 2026-12-28), not released yet; the owner's checks on screen are open. Phase 3's kick-off review was written on 2026-12-28 (§6, "Phase 3 kick-off review"); the owner agreed to CD70–CD80 the same day.
+**Code reference:** Phase 0's review and briefs (§6) use `main` at `74a980c` (Release 1.5.0). Phase 1's review and briefs use `main` at `aa91c63`, Phase 2's `846db24`, Phase 3's `100ee07`. Line numbers in every other section are still from `389c026` (Release 1.4.9); Phase 0's review has a table of the ones that moved. Re-check them before editing.
 **Audience:** Engineering, and any new session that picks up this work. Start with §12 "Working on this plan", which holds the owner's standing instructions and the working rules.
 **Numbering (local to this document):**
 
@@ -12,7 +12,7 @@
 | CV1+ | Verified findings |
 | Q1+ | Questions to verify during the build |
 
-**Last reviewed:** 2026-12-28 (Phase 2's kick-off review: CV77–CV86, CD58–CD67). Before that: 2026-12-26 (Phase 1's kick-off review: CV54–CV64, CD43–CD51), 2026-12-25 (Phase 0's kick-off review) and 2026-12-14 (revision 2).
+**Last reviewed:** 2026-12-28 (Phase 3's kick-off review: CV99–CV106, CD70–CD80). Before that: 2026-12-28 (Phase 2's kick-off review: CV77–CV86, CD58–CD67), 2026-12-26 (Phase 1's kick-off review: CV54–CV64, CD43–CD51), 2026-12-25 (Phase 0's kick-off review) and 2026-12-14 (revision 2).
 
 This repository is public. This document holds no customer names, no real conversation text, no keys and no commercial terms. Examples use `example.com`.
 
@@ -319,6 +319,22 @@ On Linux, with `HTTP_PROXY` set and no `NO_PROXY`, requests to this computer go 
 | CV97 | **The first start warns of "app instability" without the sidecar. None was seen** | Four questions each in three new homes, without a crash. With the default settings, retrieval uses nothing from the sidecar: the rewrite and the digest are off, and the slots and the answer type are only logged. Its verdict on contradictions is unusable as shipped, so the simple rule decides with it too (S19, V45) | The warning scares off lean installs. Lost: titles, chat summaries for the memory, the one-line description of a document, the companion's own lines, memory reviews | C15f |
 | CV98 | **Without a chosen model, the Think button is missing until the first reply, after every start** | llama-server b13368 with Qwen3.5 4B, 2026-12-28: Test connection learned that the model thinks, and the button stayed away. What was learned is kept under the model's name, and Qube asks for the loaded model's name only in a turn. The first question follows the saved Think setting all the same | Users of llama-server and LM Studio who leave **Model** empty can't change Think before their first question. With a chosen model, and on vLLM, where Qube chooses the only one, the button is there at once | C17d |
 
+### 3.6 Findings added by Phase 3's kick-off review (2026-12-28, code reference `100ee07`)
+
+| ID | Finding | Evidence | Consequence | Stage |
+|---|---|---|---|---|
+| CV99 | **On Windows, any user can put a file into `%ProgramData%`.** §5.16 reads a policy there, and a policy can name a command that Qube runs without a question | Published descriptions of the folder's default rights (CERT/CC, Microsoft's Old New Thing); not tried on Windows here | One user of a shared computer could run programs as another, or send the other's chats elsewhere. "The current user can't write it" (§5.16) doesn't catch that, on no system: the file may be a third person's | C21a |
+| CV100 | **`QUBE_POLICY_FILE` comes first (CD14), and every user can set it** | By the design | One line in the user's environment replaces the organisation's policy, and a file with an error in it is enough to have none | C21a |
+| CV101 | **Qube can't tell whether the user chose the built-in engine.** The first start always saves it | `ensure_engine_mode_initialized`, measured | "Whenever the user hasn't made a choice of their own" (§5.16) can only be known for a new installation | C21d |
+| CV102 | **A Team licence can't be rolled out, and the user can remove it.** It lies in the user's own folder and comes there by hand | `core/licensing/store.py`; Settings → License → **Remove cached license** | Each user would have to import the licence that restricts them, and one button ends all restrictions | C22a |
+| CV103 | **`allow_http_hosts` is listed as enforcement, but it permits something** | §5.16; CD2 and CD8 | Without Team, a company that uses public addresses inside its network couldn't connect to its own server over `http://`. CD2 says that connecting is never a matter of the edition | C22c |
+| CV104 | **An address with dots gets past a rule for its path.** `…/team-a/../team-b/v1` is saved as typed, and `httpx` sends it to `/team-b/v1`. `%2e%2e` is sent as it is, and the server may resolve it | httpx 0.28.1, measured | `allowed_base_urls` with a path wouldn't hold | C22c |
+| CV105 | **The client doesn't know what §5.17's record needs:** not what a request is for, nor, for a streamed reply, its token counts, which are read later. "Time to the first token" is known only to the reader as well | `client.py`, `stream_reader.py` | Callers have to name the task; the record takes the time to the first piece of the reply | C23a |
+| CV106 | **OpenAI has replaced the field `user`,** which §5.12 wants for attribution, by `safety_identifier` and `prompt_cache_key`; `user` still works | OpenAI's API reference and help pages, 2026-12-28 | The field is on its way out before Qube has used it | CD78 |
+| CV107 | **The application log holds text from chats.** `qube.log`, on by default, gets the first 80 characters of each message, whole questions in searches of memories and the Library, the start of spoken replies, what was dictated, new titles and facts to remember. An error of a web request brings its whole address, with the question and, for some sources, an API key | Phase 3's gate, point 5; then every log call read through the syntax tree. In `main` too, and older than this plan | People attach this log to feedback, and an administrator may collect it | Fixed in `main`: the log's lines give only lengths (PR #156, `8b321e35`). `llm_debug.log`, `routing_debug.log` and `title_experiment.jsonl` held whole questions or replies and were on for everybody; now they are off by default (PR #158, `1111dc74`). Questions with **@help** are still logged, as the owner decided |
+| CV108 | **Where the organisation's model thinks, each user's first message takes half a minute or more.** Qube learns that a model thinks from its first reply or from **Test connection**, which nobody has to run there | llama-server with Qwen3.5 4B, whole program from a policy: 28 to 37 s for the first message, about 0.5 s for the next | The first impression of every new user | C21e (CD81) |
+| CV109 | **Qube crashes at the end of a first start where the network leaves connections unanswered.** The first-start screen asked Hugging Face for sizes in a `QThread` that belonged to it. When the screen was deleted before the last answer, Qt ended the program. The same worker, left over from other tests, made `test_a_whole_first_start_without_internet` fail on CI now and then | CI of PR #156; then a real first start with "I use my own server", mock downloads and connections that hang for 10 s: exit 134. Since 1.0.1 | "I use my own server", models from a folder (CD63) and a policy (C21d) make it likelier, and they are for just such networks | Fixed in `main` (PR #157, `612cb0d2`) |
+
 ---
 
 ## 4. Decisions
@@ -398,6 +414,18 @@ CD1–CD5 were agreed before revision 1. CD6–CD17 are revision 1's proposals P
 | CD67 | *(agreed 2026-12-28)* **C18 stays, as the last stage.** *Why:* Small, useful for gateways, and nothing depends on it |
 | CD68 | **A token command runs only after the user's yes on this computer** (C16b; agreed 2026-12-28). A setting that starts a program can come from someone else's backup. Qube shows the command and asks when the connection is first used, not during the restore. What the user types is a yes. |
 | CD69 | **Lean installs keep working without a request or a download the user didn't ask for** (C15f; agreed 2026-12-28). With a server in use, "no models" at the first start is a lasting answer, and the memory switch asks for the search models only. Without the sidecar, on either engine, the start of the question makes a chat's title, and memory reviews change nothing. |
+| CD70 | *(agreed 2026-12-28)* **Only what an administrator wrote is an organisation's policy** (changes CD14). Windows: the registry only, one value `Policy` with the whole document; no file in `%ProgramData%`, no other values. macOS: the configuration profile, then the file. Linux: the file. A file counts only if it and its folders belong to the system's administrator and nobody else can write them. `QUBE_POLICY_FILE` comes last, for trying a policy out: it is read only when there is no other, and Qube then asks as usual before it sends chats or runs a command. *Why:* CV99, CV100 |
+| CD71 | *(agreed 2026-12-28)* **A policy is read once, at the start.** One with an error isn't used at all, and Settings, the log and the connection report say so (as §5.16). A key this version doesn't know is ignored and named, so that one policy serves old and new versions. `Qube --check-policy` checks a file before the roll-out. *Why:* an error lifts the restrictions too, so it has to be found before |
+| CD72 | *(agreed 2026-12-28)* **What stays the user's on a managed connection:** their own key, where the policy names no variable or command, and the model, where the policy names none. *Why:* "Read-only" would leave no place for a personal key |
+| CD73 | *(agreed 2026-12-28)* **`default_connection` never moves somebody who already uses the built-in engine.** It decides on a new installation, and for users of External Server who never chose a server. Moving everybody is what `engine` is for (Team). *Why:* CV101; else the chats of a user who has everything on their computer would go to a server after an update of the policy |
+| CD74 | *(agreed 2026-12-28)* **An organisation's consent and token command need no question, but the user is told:** one line in the chat before the first message (CD13's banner). *Why:* completes CD13 and CD68 |
+| CD75 | *(agreed 2026-12-28)* **`allow_http_hosts` is free.** *Why:* CV103 |
+| CD76 | *(agreed 2026-12-28)* **One key, `engine`: `any`, `external` or `internal`,** instead of `lock_engine` and `allow_internal_engine` (Team). *Why:* the two could contradict each other, and none said "only the built-in engine", which is what an organisation needs that allows no server |
+| CD77 | *(agreed 2026-12-28)* **The policy can bring the organisation's licence.** It counts before the user's own and can't be removed in Settings. *Why:* CV102 |
+| CD78 | *(agreed 2026-12-28)* **Attribution waits until an organisation asks** (changes CD65). *Why:* CV106; a key or token for each user tells a gateway more than a random number, and this number would only be one more mark on people |
+| CD79 | *(agreed 2026-12-28)* **The egress record has one line for each try,** repeats, tests and lists of models included, and the time to the first piece instead of the first token. *Why:* CV105; it is about what left the computer |
+| CD80 | *(agreed 2026-12-28)* **The guide is public, `docs/managed-configuration.md`.** Address rules are exact: scheme, host (with `*.` in front for subdomains only), port, and the beginning of a path by whole parts. Dots in a path are refused for everybody. *Why:* provisioning is free (CD3); CV104 |
+| CD81 | *(agreed 2026-12-28)* **A policy can say that a connection's model thinks:** `"thinks": true`. Optional and free. What Qube learns itself counts more. *Why:* CV108; the administrator knows the model, and nothing is asked of the server to find out (CD60) |
 
 ### 4.2 Proposed, to confirm in review
 
@@ -441,7 +469,7 @@ New package `core/inference/`. It doesn't import Qt, so it can be tested without
 | `locality.py` | Host classification (CD12) and the rule for plain HTTP (CD44) | C13a |
 | `secrets.py` | Environment variable, keychain, fallback file, token command | C9, C16 |
 | `telemetry.py` | Per-turn inference record (§5.15) | C14 |
-| `policy.py` | Loads managed config from every channel, validates, merges and enforces (enforcement gated by licence) | C21, C22 |
+| `core/policy/` (a package of its own: certificates and first-run models need it too) | Reads and checks managed config; restrictions, gated by licence | C21, C22 |
 | `egress.py` | Egress record (Team) | C23 |
 
 ### 5.2 Connection profile
@@ -466,8 +494,7 @@ class InferenceConnection:
     wall_timeout_s: float = 900
     context_tokens: int | None = None        # declared by the user or the policy
     # learned: only in the settings, not in here (C8a): {models: {model_id: ModelCapabilities}}
-    managed: bool = False                    # from managed config: read-only in the UI
-    locality_label: str = ""                 # policy override for the §5.13 label
+    # managed: a property, from the id "managed:…"; the §5.13 label of its place is in the policy (C21b)
 ```
 
 - **Storage (CD7):**
@@ -561,7 +588,7 @@ class InferenceClient:
   - `LLMWorker._close_active_stream` (`:6278`) closes the client's active response.
 - **Retries and fallbacks.** Retries before the first token (CD10), the one overflow retry (CD21, CD49) and fallback self-heal (CD11, CD47) live here, so every caller gets them. A server on this computer that refuses the connection isn't tried again (CD43).
 - **One server for a whole turn (CV54).** A turn or helper job takes its connection when it starts, and keeps it.
-- **Policy guard (Phase 3).** Before any request, `policy.check_url(conn.base_url)` runs. A blocked URL raises `PolicyBlocked` without touching the network.
+- **Policy guard (Phase 3).** Before any request, `policy.restrictions().problem_with(connection)` runs. A blocked URL raises `PolicyBlocked` without touching the network.
 - **Egress hook (Phase 3).** After each request, one metadata record is written (§5.17).
 - **Logging.**
   - Headers are never logged, and query values in logged URLs are masked.
@@ -799,7 +826,7 @@ Servers apply their own chat templates, so the default `system_ok` holds unless 
   - The command comes from managed config or is typed by the user, and Settings shows it.
 
   Examples: `["az", "account", "get-access-token", "--resource", "https://cognitiveservices.azure.com", "--query", "accessToken", "-o", "tsv"]`; `["gcloud", "auth", "print-access-token"]`.
-- **Gateway attribution (CD24; built in C21, CD65).** A policy key, `inference.attribution`, off by default. When on, requests carry the OpenAI `user` field with an opaque per-install id (a random UUID stored in settings, never the OS user name), so a gateway can rate-limit and attribute per seat.
+- **Gateway attribution (CD24; waits, CD78).** A policy key, `inference.attribution`, off by default. When on, requests carry the OpenAI `user` field with an opaque per-install id (a random UUID stored in settings, never the OS user name), so a gateway can rate-limit and attribute per seat.
 - **What Qube sends.** Only what §2.3 lists. Test connection sends fixed test prompts, never user data. Qube sends no telemetry to the endpoint beyond the requests themselves.
 
 ### 5.13 Locality, consent and transparency
@@ -902,22 +929,22 @@ No content is recorded. These are the measurements §7.7 and C19–C20 depend on
 
 ### 5.16 Managed configuration (Phase 3)
 
-**Where Qube looks (CD14).** The first source found wins; Qube never merges across sources:
+**Rewritten on 2026-12-28 by Phase 3's kick-off review, with CD70–CD80.**
 
-1. `QUBE_POLICY_FILE`;
-2. Windows: `HKLM\SOFTWARE\Policies\dagaza\Qube`. The value `Policy` (REG_SZ) holds the JSON document; individual values may override top-level keys;
-3. macOS: `/Library/Managed Preferences/com.dagaza.Qube.plist` (configuration profile), with the same keys as the JSON;
-4. a JSON file:
-   - Windows `%ProgramData%\Qube\policy.json`;
-   - macOS `/Library/Application Support/Qube/policy.json`;
-   - Linux `/etc/qube/policy.json` (Flatpak: Q10).
+**Where Qube looks (CD14, CD70).** The first source found is the policy, even when it has an error. Nothing is merged:
 
-On Linux and macOS, a file the current non-root user can write is treated as unmanaged, and Settings says so.
+1. Windows: `HKLM\SOFTWARE\Policies\dagaza\Qube`, the value `Policy` (REG_SZ) with the whole JSON document. Only administrators can write there;
+2. macOS: `/Library/Managed Preferences/com.dagaza.Qube.plist` (configuration profile for the computer), with the same keys as the JSON; then the file `/Library/Application Support/Qube/policy.json`;
+3. Linux: the file `/etc/qube/policy.json`;
+4. `QUBE_POLICY_FILE`, only when none of these exists.
+
+A file (2 and 3) counts only if it and its folders belong to the system's administrator and nobody else can write them. Else it isn't used, and Settings says so. A policy from `QUBE_POLICY_FILE` works, but isn't trusted: consent given in advance, token commands, a licence and `allow_http_hosts` in it don't count.
 
 ```json
 {
   "schema": "qube.policy/1",
   "organisation": "Example Ltd",
+  "license": "QUBE1-…",
   "inference": {
     "connections": [
       {
@@ -926,21 +953,20 @@ On Linux and macOS, a file the current non-root user can write is treated as unm
         "server_type": "vllm",
         "base_url": "https://llm.example.com/v1",
         "model": "llama-3.3-70b-instruct",
+        "thinks": false,
         "helper_model": "llama-3.1-8b-instruct",
         "auth": {"type": "bearer", "env_var": "EXAMPLE_LLM_KEY"},
-        "tls": {"ca": "system"},
+        "ca_file": "/etc/ssl/example-ca.pem",
         "locality_label": "Example Ltd network",
         "consent": "preacknowledged"
       }
     ],
     "default_connection": "example-gpu",
-    "attribution": false,
-
-    "lock_engine": true,
-    "allow_internal_engine": false,
-    "allow_user_connections": false,
-    "allowed_base_urls": ["https://llm.example.com/*", "http://127.0.0.1:*"],
     "allow_http_hosts": [],
+
+    "engine": "external",
+    "allow_user_connections": false,
+    "allowed_base_urls": ["https://llm.example.com/v1", "http://127.0.0.1:*"],
     "require_tls": true,
     "egress_record": true
   },
@@ -953,37 +979,43 @@ On Linux and macOS, a file the current non-root user can write is treated as unm
 }
 ```
 
-A token-command connection uses `"auth": {"type": "token_command", "command": ["az", "account", "get-access-token", "..."]}`.
+A connection takes every field of `InferenceConnection` (§5.2), by the same names. A token-command connection uses `"auth": {"type": "token_command", "command": ["az", "account", "get-access-token", "..."]}`.
 
 **Which keys need which edition:**
 
 - **Free (CD3):**
   - `connections`, including token commands;
-  - `locality_label` and `consent: "preacknowledged"` (CD13);
-  - `default_connection`, applied at first start and whenever the user hasn't made a choice of their own;
-  - `attribution`;
+  - `locality_label` and `consent: "preacknowledged"` (CD13, CD74);
+  - `default_connection` (CD73);
+  - `allow_http_hosts` (CD75);
   - `network.use_system_certificates`;
   - `bootstrap.model_source_dir`.
-- **Team, through `has_feature("policy.org_profile_enforce")`:** `lock_engine`, `allow_internal_engine`, `allow_user_connections`, `allow_http_hosts`, `require_tls`, `egress_record`.
+- **Team, through `has_feature("policy.org_profile_enforce")`:** `engine`, `allow_user_connections`, `require_tls`, `egress_record`.
 - **Team, through `has_feature("policy.external_server_allowlist")`:** `allowed_base_urls`.
-  - Patterns cover the scheme, the host (leading `*.` only), the port (`*` allowed) and a path prefix.
-  - They are enforced in the client on every request (§5.4) as well as in the UI, so editing `settings.json` doesn't get around them. This guards against mistakes, not against a user with admin rights; network egress rules are the real control.
+  - A rule names the scheme, the host (`*.` in front only, for subdomains), the port (`*` allowed; without one, the scheme's own) and the beginning of a path, by whole parts (CD80). It is compared with the connection's address.
+  - The rules hold in the client for every request (§5.4) as well as in the UI, so editing `settings.json` doesn't get around them. This guards against mistakes, not against a user with admin rights; network egress rules are the real control.
+- **The licence itself** can come with the policy, as `license` (CD77).
+
+**Managed connections (CD72)** have the id `managed:<id>`, so they can't collide with the user's own. The settings hold only what Qube learned about them, and the user's model where the policy names none.
 
 **Edge cases:**
 
 - **Without the licence (CD15):** enforcement keys are ignored and a warning is logged. Settings shows "Your organisation's restrictions need a Qube Team licence; they are not enforced on this device."
-- **An invalid policy** is ignored as a whole. The validation error appears in Settings, in the log and in the connection report.
+- **An invalid policy** is ignored as a whole (CD71). The validation error appears in Settings, in the log and in the connection report. It names the key, never its value.
+- **An unknown key** is ignored and named. An unknown `schema` makes the policy invalid.
 
 ### 5.17 Egress record (Phase 3, Team)
 
-`~/.qube/logs/inference_egress.jsonl`, rotated like the other logs. One line per request, with no content:
+`~/.qube/logs/inference_egress.jsonl`, rotated like the other logs. One line for each try of a request (CD79), with no content:
 
 ```
-ts, connection_id, host, locality, model,
-task (chat | memory_extraction | deep_research_decompose | deep_research_synthesis | kv_hint | test),
+ts, try, connection_id, host, locality, model,
+task (chat | memory_extraction | deep_research_decompose | deep_research_synthesis | kv_hint | test | server_info | replay),
 request_bytes, response_bytes, prompt_tokens, completion_tokens, cached_tokens (when reported),
-status, error_kind, duration_ms, ttft_ms
+status, error_kind, duration_ms, first_byte_ms
 ```
+
+`task` can also be `other`: a request that didn't say. No caller leaves it out, and a test checks that.
 
 - **When it is written:** when the policy sets `egress_record` and a Team licence is present.
 - **What it is:** the inference half of the planned session egress export (`audit.session_egress_export`, capability `team.audit_export`).
@@ -2648,37 +2680,259 @@ C15a, C15b, C15c, C15g and C16b all change `transport.py`, `client.py` or the co
 
 ### Phase 3 — Managed configuration and governance (C21–C23)
 
+#### Phase 3 kick-off review (2026-12-28, code reference `100ee07`)
+
+**Result.** Phase 3 is still right, in nine small stages. Nothing of it exists yet: no code reads a policy, and the Team features are declared but unused (CV16 holds). Eight findings are new (CV99–CV106). Three of them would have made the design unsafe or without effect: on Windows any user could have planted a policy (CV99), and every user could have switched one off (CV100, CV102). Eleven decisions came out of it (CD70–CD80, §4.1; agreed the same day). **Not checked:** a real Windows or macOS computer, and a real device-management tool.
+
+**Questions:**
+
+| Q | State |
+|---|---|
+| Q10 | **Closed:** Qube ships no Flatpak. AppImage and the packages read `/etc` directly |
+| Q17 | **New:** whether macOS puts a profile for one user (not for the computer) in another folder. Not confirmed from a source. The guide asks for a profile for the computer; somebody with a managed Mac has to try it |
+
+**Measured or read for this review** (no network, no model; `../qube-scratch/inference/phase3_review/probe.py`):
+
+| What | Result |
+|---|---|
+| The engine setting after the first start | Always saved as `internal`, whether the user chose it or not (CV101) |
+| The address `https://gw.example.com/team-a/../team-b/v1` | Saved as typed, sent to `/team-b/v1` (CV104) |
+| A connection id that only a policy knows | Without the policy Qube falls back to LM Studio, and the entry isn't listed. "Reset this page" keeps what was learned and chosen for it |
+| Loading the settings, licence and connection code before Qt | 8 to 24 ms for each module, no Qt: a policy can be read before anything else |
+| Where a Team licence is | Only in `~/.qube/license.json`; Settings has a button that removes it (CV102) |
+
+**Order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, then the gate. C22a needs only C21a. C23a can run beside C22b. The others share the connection store, the client or Settings: one after the other.
+
+**Interfaces fixed by this review:**
+
+| Interface | Made in | Used by |
+|---|---|---|
+| Package `core/policy/`, without Qt and without `core.app_settings`, which reads it. Not in `core/inference/`: certificates and first-run models need it too | C21a | All |
+| `policy.current() -> Policy`, read once and kept; `policy.state()`: where it came from, its error, the keys that were ignored | C21a | All |
+| `Policy.trusted`: only an administrator can have written it (CD70) | C21a | C21b, C22c |
+| `policy.managed(id) -> ManagedConnection or None`, with `.connection`, `.locality_label`, `.consent_given`; `InferenceConnection.managed` (from the id); ids `managed:<id>` | C21b | C21c, C22b, C22c |
+| `policy.restrictions() -> Restrictions`: empty without the licence | C22b | C22c, C23a |
+| Error kind `PolicyBlocked`; `restrictions().problem_with(connection) -> Problem or None` | C22c | The report, Test connection |
+| `client.stream_chat(…, task=)`, `.complete(…, task=)`, `.get_json(…, task=)` | C23a | — |
+
+**Common to every brief below:** as in Phase 2's review. In addition: **without a policy nothing changes**, on either engine, and requests stay byte-identical. The tests never read the computer's own policy (a fixture in `tests/conftest.py`). Qube never writes a policy. Unless a brief says otherwise, **rollback** is to revert the commit, later stages first; settings written meanwhile are ignored by older builds (measured above).
+
 **C21 — Managed configuration and provisioning (free)** (was C17, plus CD14).
 
-- `policy.py`: loading from every channel in §5.16, validation and merging.
-- Managed connections are read-only.
-- Also covers:
-  - `default_connection`, `locality_label` and pre-acknowledged consent;
-  - token commands;
-  - `attribution`;
-  - `network.use_system_certificates`;
-  - `bootstrap.model_source_dir`.
-- Invalid policies are handled as in §5.16, and a policy file the user can write is treated as unmanaged.
+- Loading from every channel in §5.16, and validation.
+- Managed connections are read-only, but for the user's own key and a model that the policy leaves open (CD72).
+- Also covers `default_connection`, `locality_label`, consent given in advance, token commands, `network.use_system_certificates` and `bootstrap.model_source_dir`. `attribution` waits (CD78).
 - **Acceptance:**
   - Fixture policies cover every key and every channel: registry through a `winreg` fake, managed prefs through a plist fixture.
   - Qube never writes any policy source.
 
+**Brief (2026-12-28): C21a — read and check a policy.** Size M.
+- **Change and why:** Qube finds the policy, checks it and keeps it. Nothing uses it yet but one line in the log. CD70, CD71; CV99, CV100.
+- **Touches:** new `core/policy/sources.py` (the channels), `core/policy/document.py` (`Policy`, validation), `core/policy/__init__.py` (`current`, `state`); `qube_entry.py:22` (reads it before `system_certificates.apply()`; new `--check-policy`); `core/logging_bootstrap.py` (the line, once the log is open); `qube.spec` (hidden imports); `tests/conftest.py`.
+- **Rules:**
+  - Addresses, sign-in, proxy and files are checked by the functions that check the user's own (`clean_address`, `checked_auth`, `checked_choice`), so both follow the same rules.
+  - An error names the key and what is wrong. It never repeats a value: a command can name an account.
+  - A file is opened once; owner and rights are read from the open file and its real folders, so a link can't deceive.
+  - A file on a share that doesn't answer must not hold up the start: 5 s at most.
+  - `Qube --check-policy <file> <result.txt>` checks a file and writes the result. A Windows program without a console can't print.
+- **Leaves alone:** settings, connections, requests.
+- **Depends on / unblocks:** — / all others.
+- **Assumptions to check first:** `winreg` reads `HKLM\SOFTWARE\Policies` for an ordinary user (CI on Windows, with a key of the test's own); a plist from a profile keeps lists and yes/no values (fixture made with `plistlib`; a real Mac stays open).
+- **Risks:** a broken policy must never stop the start (any exception = no policy, with a message). A tester's own `/etc/qube/policy.json` must not reach the tests.
+- **Tests:** `tests/test_policy_sources.py`: each channel, their order, owner and rights (faked `stat`), a share that hangs, a broken file. `tests/test_policy_document.py`: every key, right and wrong; unknown keys; an unknown schema version.
+- **Acceptance:** every key and channel covered; each wrong value makes the policy invalid with a message that names its key; the start without a policy isn't measurably slower.
+- **As built (2026-12-28, `a3c5d049`):** the package `core/policy/`: `sources.py` finds the policy, `document.py` checks it, `policy.state()` and `policy.current()` give it. Nothing but the log uses it yet.
+  - `connections.checked_field` and `FIELD_DEFAULTS` are the store's own checks, now with public names. A new field of a connection is a key of the policy at once, and a test asks for its place in §5.16.
+  - Stricter than for the user's own connections: a value of the wrong kind, an unknown server type, `null`, a path that isn't whole, a key that is there twice, and an invisible character in a name each make the policy invalid.
+  - What a sign-in doesn't use, such as a key written into the policy, is named and not used.
+  - JSON may be UTF-8 or UTF-16, with or without a mark at the beginning, as Windows' tools write it. A file is read up to 1 MB.
+  - On macOS the groups `wheel` and `admin` may write a folder, because the system sets some up like that.
+  - **Different from the brief:** the line in the log is written from `main.py`, where the log is opened. `qube.spec` needs nothing, since every module is imported by name. `allowed_base_urls` is only checked for being a list of texts: C22c reads the rules. `ManagedConnection` holds the place's name and the consent beside the connection.
+  - **Checked:** 133 new tests; 49 of 49 deliberate breakages noticed; `Qube --check-policy` run for real; the start takes 16 to 22 ms longer without a policy, 46 ms with one; 0 of 128 prompts changed; the CI imitation passes. Full suite: 27,152 tests, only the 2 known failures.
+  - **Not checked:** a real registry (a test for it runs in CI on Windows), a real Mac, a packaged build.
+
+**Brief (2026-12-28): C21b — managed connections.** Size M.
+- **Change and why:** the policy's connections are there, can be used, and can't be changed. CD3, CD72, CD74.
+- **Touches:** `core/inference/connections.py:45` (two fields), `:243–330` (`all`, `find`, `active`, `update`, `remove`, `set_model`, `reset`); `consent.py:36–62`; `token_command.py:85`; `core/settings_section_reset.py`.
+- **Rules:**
+  - The policy wins over an entry with the same id in the settings. The settings hold only what Qube learned, and the user's model where the policy names none.
+  - "Reset this page" forgets both, as for the built-in ones (CD50).
+  - `update` and `remove` refuse a managed connection. The user's key stays possible: `secrets` doesn't change.
+  - Consent given in advance and a command without a question need `Policy.trusted`. They are never written into the settings, so they end with the policy.
+- **Leaves alone:** the user's own and the built-in connections; the windows.
+- **Depends on / unblocks:** C21a / C21c, C21d, C22.
+- **Assumptions to check first:** nothing else saves whole connections (checked: only the store calls `set_inference_connections`).
+- **Risks:** the user's key goes to another server when the policy changes the address. That is meant (a server moves), and only an administrator can do it. With a policy from the variable it is the user's own doing.
+- **Tests:** `tests/test_policy_connections.py`; the existing store tests unchanged.
+- **Acceptance:** a turn, a helper job and Test connection work on a managed connection against the fake server; an edited settings file can't change its address; a backup holds nothing of it but what was learned.
+- **As built (2026-12-28, `e638d184`):** the store lists the policy's connections first, then the built-in ones, then the user's own.
+  - `policy.managed(id)` gives the policy's part. `InferenceConnection.managed` is read from the id, and the settings can't make up such an id. The place's name stays in `ManagedConnection`, so neither is a new field.
+  - **Not in the brief:** when the policy gives a connection another address, what was learned and the user's model belong to another server, and are forgotten. The settings keep a mark of the address for that, not the address.
+  - A model that the policy names stays, whatever is chosen. The user's earlier choice is kept, and counts again when the policy leaves the model open.
+  - Consent and command count for exactly the policy's address and command, and are written nowhere. Without a trusted policy Qube asks, as for the user's own.
+  - When the policy is gone, Qube uses LM Studio. When it comes back, so does the choice.
+  - **Until C21c** the connection dialog shows managed connections as if they could be changed, and saving one fails.
+  - **Checked:** 17 new tests, three of them with a chat, a helper job and Test connection each (key from a variable, the user's own key, a command); 22 of 22 deliberate breakages noticed; the CI imitation passes with all 1,737 connection and policy tests; 0 of 128 prompts changed. Full suite: 27,169 tests, only the 2 known failures.
+
+**Brief (2026-12-28): C21c — what the user sees.** Size M.
+- **Change and why:** the user can tell what their organisation set up, and why something can't be changed. CD13, CD71, CD74.
+- **Touches:** `ui/views/settings/connection_dialog.py:470–545` (`_show`, `_sync`, as for built-in ones, with key and open model editable); `external_model_row.py`, `ui/external_model_menu.py` (no other model when the policy names one); `handlers/ai_models.py:162` (provider menu); `sections/advanced.py:34` (certificates switch); `privacy_policy.py:162`; `report.py`; a notice at the top of **AI & Models**; a new turn-notice kind for the first message.
+- **Rules:**
+  - Three texts for the notice: set up by {organisation}; the policy has an error and isn't used; a policy was found that anybody could have written, and isn't used.
+  - Before the first message to a server with consent given in advance: one line in the chat, once for each server and address (CD13's banner).
+  - The report says that there is a policy, its channel and its error. Not the organisation's name.
+- **Depends on / unblocks:** C21b / C22b.
+- **Risks:** the organisation's name and labels are shown as plain text, on one line, cut at 80 characters.
+- **Tests:** window tests in light and dark, in CI's order; `tests/test_inference_report.py`; pictures for the owner.
+- **Acceptance:** no field of a managed connection can be edited but the two; each state of the policy shows its text; without a policy the pages look as before.
+- **As built (2026-12-28, `a3cd89a7`):** the connection window, the Model row, the toolbar's menu, the certificates switch, a notice on top of AI & Models (`ui/views/settings/policy_notice.py`), the report, and a line in the chat.
+  - **The window** says who set the connection up and what the user may still do. Saving writes only the model, and the key where keys go. The key's field is there only when the policy says nothing about where the key comes from.
+  - **A model that the policy names** is the only entry in the toolbar's menu, and the button in Settings is off. Messages that say "choose another model" say who chose it instead.
+  - **The line in the chat** comes once for each server and address, also over restarts: the settings keep `told` beside the mark of the address. It names the token command, too, when Qube runs one without asking.
+  - **`locality_label`** stands in place of "on the internet", but only from a trusted policy.
+  - **Moved here from C21d:** `get_use_system_certificates` asks the policy first. Else the switch would have shown what didn't count yet.
+  - **The notice** names up to three problems; the report has up to ten.
+  - **Checked:** 32 new tests, in light and dark; 49 deliberate breakages, all noticed after one test was made stricter; the CI imitation passes; 0 of 128 prompts changed; pictures looked at. Full suite: 27,201 tests, only the 2 known failures.
+  - **Not checked:** the screens by hand; the owner's list for the end of the phase.
+
+**Brief (2026-12-28): C21d — before the first start.** Size S.
+- **Change and why:** a new computer is ready for the company's server without a question that only IT can answer. CD73; CV94, CV101; the key that CD63 promised.
+- **Touches:** `core/app_settings.py:1173–1223` (engine at the first start); `core/bootstrap_model_folder.py:27`; `connections.py` (`active`, `choose_if_none`); `ui/bootstrap_consent_dialog.py:1336` (**I use my own server** as the suggested choice, named after the organisation's server).
+- **Rules:**
+  - A new installation with `default_connection` starts on the external engine with that server.
+  - An installation that has been started before keeps its engine. If it uses External and no server was ever chosen, it gets the default.
+  - `QUBE_MODEL_SOURCE_DIR` comes before the policy's folder, for tests by hand.
+- **Depends on / unblocks:** C21b / the gate.
+- **Tests:** `tests/test_policy_first_start.py`: new, used before with either engine, default gone from the policy.
+- **Acceptance:** a first start with a policy downloads only the search models, from the policy's folder, and the first message goes to the default server. Somebody on the built-in engine stays there.
+- **As built (2026-12-28, `5f15a671`):** `policy.default()` is the connection for whoever has not chosen one; `ConnectionStore.fallback()` gives it, else LM Studio.
+  - **The default isn't saved as a choice**, so it follows the policy. A chosen server stays, and so does LM Studio. When the organisation takes back a managed one that was chosen, the default takes its place.
+  - **A new installation** is one without a saved engine whose first start was never finished. So "Reset this page" doesn't move anybody: it goes back to the built-in engine, as for all users.
+  - **The first window** names the organisation and suggests its server (**Use {label}**, the main button). Whoever downloads a chat model there instead uses the built-in engine.
+  - **Afterwards** Settings opens only when the server needs a key or a model from the user.
+  - **The folder with models** can come from the policy; the variable comes first. Errors say which of the two it was.
+  - **Checked:** 31 new tests, one of them a copy of the search models from the policy's folder without internet; 30 of 30 deliberate breakages noticed; 0 of 128 prompts changed; pictures looked at. The CI imitation passes but for `test_the_record_shows_the_first_try` (C17a), which compares two times without any slack and missed by 2 ms on the busy computer; 7 of 7 alone. Full suite: 27,232 tests, only the 2 known failures.
+  - **Not checked:** a first start by hand, a real share, a packaged build.
+
 **C22 — Enforcement (Team)** (was C18).
 
-- `lock_engine`, `allow_internal_engine`, `allow_user_connections`, `allow_http_hosts`, `require_tls` and `allowed_base_urls`, enforced in the client and in the UI, gated by `has_feature` (CD15).
+- `engine`, `allow_user_connections`, `require_tls` and `allowed_base_urls`, enforced in the client and in the UI, gated by `has_feature` (CD15, CD76). `allow_http_hosts` permits and is free (CD75).
 - **Acceptance:**
   - With a Team licence fixture, a URL that isn't allowed is refused in the UI and in the client, even when injected into `settings.json`.
   - Without the licence, the warning appears and nothing is enforced.
 
+**Brief (2026-12-28): C22a — the organisation's licence in the policy.** Size S.
+- **Change and why:** without it, enforcement can't be rolled out, and the user can end it with a button. CD77, CV102.
+- **Touches:** `core/licensing/store.py:121` (`get_active_license`: the policy's first), `:215` (`license_summary`); `ui/views/settings/handlers/licensing.py` (shown as the organisation's; can't be removed).
+- **Rules:** the policy has the licence as its serial (`QUBE1…`), checked as an imported one is. Only from a trusted policy. An expired or wrong one counts as none, and Settings says so. The user's own licence stays saved, and counts where the policy brings none.
+- **Leaves alone:** the licence's format, its signature, all other Pro and Team features.
+- **Depends on / unblocks:** C21a / C22b.
+- **Risks:** everybody on that computer can read the serial. It is a signed statement and gives access to nothing; the guide says so.
+- **Tests:** `tests/test_license_store.py`, with a key made for the tests.
+- **Acceptance:** the Team features are on with only a policy present, and off when its licence has expired.
+- **As built (2026-12-28, `8da4eeb9`):** `get_active_license` and `license_summary` ask the policy first (`_organisations_license`). Nothing of it is written to the device.
+  - **Settings → License** says who set the licence up. The key's field, importing and removing are off while it counts: another licence wouldn't count beside it.
+  - **One that doesn't count** (expired, changed, not readable, or from a policy for trying out) is named with the reason, above what the user's own licence says. That one counts then.
+  - **Tests** are in a file of their own, `tests/test_policy_license.py`.
+  - **Checked:** 12 new tests, with a key made for them; 15 of 15 deliberate breakages noticed; the CI imitation passes; 0 of 128 prompts changed. Full suite: 27,244 tests, only the 2 known failures.
+  - **Not checked:** a real licence; the page by hand.
+  - **As before:** Qube looks at the date when it starts, so a licence that expires while Qube runs counts until the next start.
+
+**Brief (2026-12-28): C22b — the engine and the user's own servers.** Size M.
+- **Change and why:** `engine` and `allow_user_connections`. CD76.
+- **Touches:** `core/app_settings.py:1173, 1180`: one place decides, and 40 readers follow; `workers/llm_worker.py:7483`; `connections.py` (`add`, `active`); engine selector (`handlers/voice.py:574`), connection dialog, first start.
+- **Rules:**
+  - What isn't allowed is hidden or disabled, with the reason. The user's own servers stay in the settings, unused, and come back with the policy's end.
+  - With `engine: external` and nothing allowed to use, a message says so. Qube never falls back to an engine or server that isn't allowed.
+  - Without the licence: §5.16's sentence in Settings, a line in the log.
+- **Leaves alone:** helper model, search, voice: they stay on this computer in both modes (CD5).
+- **Depends on / unblocks:** C21c, C22a / C22c.
+- **Assumptions to check first:** nobody reads the engine past `get_engine_mode()` (checked: only `app_settings` reads the key; the worker keeps a copy of its own).
+- **Tests:** `tests/test_policy_restrictions.py`; both engines, with and without licence, changed settings file while Qube runs.
+- **Acceptance:** neither the UI, nor the settings file, nor a restored backup gets another engine or an own server into use.
+- **As built (2026-12-28, `c66971f7`):** `core/policy/restrictions.py` decides, and everything asks it when it matters.
+  - **The engine:** `get_engine_mode` returns the policy's. While there is one, `set_engine_mode` saves nothing, so the user's choice comes back with the policy's end.
+  - **The user's own servers:** the connection store doesn't find them, and refuses new ones. When one was in use, the policy's default is used, else LM Studio's.
+  - **LM Studio and Ollama on this computer** don't count as the user's own: they come with Qube. `allowed_base_urls` (C22c) can shut them out.
+  - **The client refuses before each request** (`_refuse`), Test connection's and the list of models included, whatever its caller believes. The failure is `NotAllowed` and says who decided.
+  - **Settings:** the engine's menu is off, with the reason. The notice on top of AI & Models lists what counts, or that a Team licence is missing. **New** in the connections' window is off, and so is the replay of the built-in engine's tour. A licence that is entered or removed takes effect at once.
+  - **The first start:** with only servers, no chat model is offered. With only the built-in engine, the button for a server is gone.
+  - **`Qube --check-policy`** names the licence's tier and its end, or why it doesn't count, and says when the restrictions lack one. The exit code still only says whether Qube can use the file.
+  - **Moved to C22c:** the message when `engine` is `external` and nothing may be used. Until there are address rules, LM Studio and Ollama always may.
+  - **Checked:** 51 new tests; 48 of 48 deliberate breakages noticed, after tests were added for five that weren't at first; the CI imitation passes; 0 of 128 prompts changed; pictures looked at (one showed a button that had lost its look, fixed). Full suite: 27,295 tests, only the 2 known failures.
+  - **Not checked:** the screens by hand; a restored backup as such (it is a settings file, and that is tested); a real licence.
+
+**Brief (2026-12-28): C22c — which addresses may be used.** Size M.
+- **Change and why:** `allowed_base_urls`, `require_tls`, `allow_http_hosts`. CD75, CD80; CV103, CV104.
+- **Touches:** new `core/policy/addresses.py`; `client.py:59, 213` (`may_ask`, `_refuse`: for every request, Test connection's too); `locality.py:76` (`check_url`); `errors.py:182`; `connection_check.py:149` (step "address"); the dialog on saving; `connections.py:clean_address` (dots in the path, for everybody).
+- **Rules:** CD80's. What is matched is the connection's address, not each page's, because servers have pages beside `/v1` (`/props`). A managed connection has to match, too. `[]` allows none.
+- **Depends on / unblocks:** C22b / C23a.
+- **Risks:** a pattern that looks right and allows too much. So anything that can't be read exactly makes the policy invalid (`*` inside a host, a user name, a query).
+- **Tests:** `tests/test_policy_addresses.py`: a table of patterns and addresses, among them other ports, capital letters, IPv6, a dot at the end, `..` and `%2e`, `example.com.evil.example`, `notexample.com`.
+- **Acceptance:** C22's, and no request reaches a fake server that isn't on the list, for every kind of request.
+- **As built (2026-12-28, `3ce30857`):** `core/policy/addresses.py` reads a rule and compares it with a connection's address.
+  - **A rule that can't be read exactly** makes the policy unusable, as any wrong value does (CD71). `*` stands only for the port, or in front of the host as `*.`. Hosts are compared as they are asked for: small letters, no dot at the end, short IPv6 addresses, other scripts as `xn--…`. A test compares this with what `httpx` makes of the same address.
+  - **Exact also means:** `http://localhost:*` doesn't cover LM Studio and Ollama, whose connections use `127.0.0.1`. The guide (C23b) has to say so.
+  - **Connections that don't fit** aren't offered. They stay saved, as with C22b's. When the chosen one doesn't fit, `fallback` is used, and the client refuses that too if it doesn't fit.
+  - **When none is allowed,** the chat, Settings and the notice say so and send the user to whoever looks after the computer (moved here from C22b).
+  - **`require_tls`** is in `check_url`, so it holds wherever an address is judged. It doesn't concern servers on this computer, and it goes before `allow_http_hosts`.
+  - **`allow_http_hosts`** turns the refusal of a public `http://` address into a warning. The user is still asked for consent. It counts only from a trusted policy, like consent and token commands: otherwise anybody could switch that protection off with an environment variable.
+  - **Dots in a path** are refused for everybody, also as `%2e`, `%252e`, `..;x` or behind `%2f`.
+  - **Test connection** fails at its first step, before anything is sent.
+  - **For the administrator:** `Qube --check-policy` and the log name a mistake that is easy to make: a connection of the policy that its own rules shut out.
+  - **Found on the way (C22b):** with own servers switched off, a test of the organisation's connection with a key just typed was refused, because such a test has an id of its own. Fixed here.
+  - **Checked:** 166 new tests; 61 of 61 deliberate breakages noticed, one of them after a check was added; the CI imitation passes; 0 of 128 prompts changed; pictures looked at. Full suite: 27,461 tests, only the 2 known failures.
+  - **Not checked:** a real network with public addresses inside; the screens by hand.
+
 **C23 — Egress record (Team) and the deployment guide** (was C19, reduced per CD25).
 
 - As designed in §5.17.
-- A deployment guide for device-management tools:
-  - policy examples for the JSON file, the registry and configuration profiles;
-  - how to inject keys through environment variables or a token command;
-  - the CD29 network levers;
-  - the egress record's scope.
 - **Acceptance:** one line per request for each task kind, and the file contains no content and no secrets.
+
+**Brief (2026-12-28): C23a — the egress record.** Size M.
+- **Change and why:** §5.17, with CD79's changes. CV105.
+- **Touches:** new `core/inference/egress.py`; `client.py:110–210` (`_reply`, `_one_try`: one line for each try, bytes counted on the way); `stream_reader.py`, `_read` (hands the token counts back); all callers name their `task` (`llm_worker.py:967, 1567, 2996, 3233, 6439`; `connection_check.py:271`; `discovery.py:241`; `scenario_workflow.py:49`; `conversation_replay.py:446`).
+- **Rules:** a file that can't be written never stops a chat; one line in the log says so. The model's name without its path (CV66). No wording of the server's.
+- **Leaves alone:** `telemetry.py`; web search and knowledge sources, which the record doesn't cover (the guide says so).
+- **Depends on / unblocks:** C22b's `restrictions()` / C23b.
+- **Tests:** `tests/test_inference_egress.py`: each task, a retry, Stop, a refusal, a server that breaks off; the file searched for the chat, the key and the token.
+- **Acceptance:** C23's; no measurable difference in the time to the first word.
+- **As built (2026-12-28, `9d87f51f`):** `core/inference/egress.py` writes `logs/inference_egress.jsonl`: at most 10 MB, and five older files.
+  - **One line for each try,** written when the try ends, however it ends: also when a field, the token counts or a token was refused and Qube asks again. A try that is still running when Qube closes gets its line then (`QubeClosed`).
+  - **What never left has no line:** no consent, no key, an address that isn't allowed, a certificate file that can't be read. A try that reaches nobody has one, without a status.
+  - **`request_bytes`** is the body without headers; `response_bytes` is what came over the network, so it is less than the text when the server compresses.
+  - **`error_kind`** is one of the client's kinds, or `Stopped` (nobody wanted the rest), `Incomplete` (the reply ended without its end), `QubeClosed`, `Internal`. Never words of the server's.
+  - **Stop while a server says nothing:** the line is written when the server speaks again or the wait runs out, with what happened then.
+  - **The user is told:** the notice about the policy says that Qube keeps this record, what is in it, where it is, and that Qube doesn't send it anywhere. Backups leave it out, like all logs. It isn't in Settings → Diagnostics with the other logs, since it can't be switched off there.
+  - **A file that can't be written** stops nothing; the log says so once. When Windows won't rename the full file because somebody has it open, Qube goes on in it.
+  - **Without the policy** nothing is counted or written.
+  - **Checked:** 32 new tests; 46 of 46 deliberate breakages noticed, three of them after tests were added; the CI imitation passes; 0 of 128 prompts changed. Time to the first word over 300 replies each from a fake server on this computer, in turns: median 1.63 ms without and 1.57 ms with the record; whole reply 8.56 and 8.40 ms. Full suite: 27,494 tests, only the 2 known failures.
+  - **Not checked:** a real Windows with the file open in another program; the notice by hand.
+
+**Brief (2026-12-28): C23b — the guide, the help and the CHANGELOG.** Size S.
+- **Change and why:** an administrator can roll Qube out from it, without asking us. CD29, CD80.
+- **Touches:** new `docs/managed-configuration.md`; new help page `faq/managed-by-your-organisation.md`, for users; `docs/privacy-policy.md`; `README.md`; CHANGELOG.
+- **Content:** every channel with an example that a test reads and checks; what is free and what needs Team; keys through variables or a token command; CD29's variables, with their gaps (CV80); lean installs (CD28); checking a policy before the roll-out (`--check-policy`); what restrictions and the record don't do: they guard against mistakes, not against an administrator, and cover only the chat model's server.
+- **Tests:** the guide's examples are run through C21a's validation; the five help checks.
+- **Acceptance:** each example passes as printed.
+- **As built (2026-12-28, `ed113b38`):** `docs/managed-configuration.md` for administrators, the help page `faq/managed-by-your-organisation.md` for users (help 1.0.68), a part of its own in the privacy policy, a line in the README, three entries in the CHANGELOG.
+  - **The guide is tested against the code** (`tests/test_managed_configuration_guide.py`): its five policies and the macOS profile are run through the check, the rules' table through `fits`, and the lists of keys, editions, places, sign-ins, record fields and quoted messages are compared with the code. A new key without a place in the guide fails a test.
+  - **Measured for the guide (CD29),** with a made-up authority on this computer: `SSL_CERT_FILE` counts for model servers, web search and the check for updates, but not for downloads; `REQUESTS_CA_BUNDLE` for downloads and web search, but not for the other two. So the guide recommends `use_system_certificates`. `HF_ENDPOINT` reaches downloads and the Model Manager's search; `HF_HUB_OFFLINE=1` stops that search. CV80's gaps are named.
+  - **Not in the brief:** the guide says that a record of requests may need a works council's consent or a notice, depending on the country.
+  - **Known limit of the help's search:** a question with the word "Settings" lifts all settings pages, so "Why does Settings say that my organisation …" finds the new page third. Its ready-made answer is found. As before for all pages; not changed.
+  - **Checked:** 19 new tests and 3 new questions for the help's search; 24 deliberate breakages in guide, help, README and code: all noticed but one, which left the text true; the five help checks pass; the CI imitation passes; 0 of 128 prompts changed. Full suite: 27,513 tests, the 2 known failures and `test_stale_socket_without_ack_allows_listen`, whose socket was taken while the eight parts ran side by side; it passes alone (8 of 8), and so does its whole part.
+  - **Not checked:** the commands for Windows and macOS on such computers; the profile on a Mac; `--check-policy` in a packaged build.
+
+**Brief (2026-12-28): C21e — the policy says that the model thinks.** Size S. Found by the gate.
+- **Change and why:** the first message of a new user is as fast as the next. CV108, CD81.
+- **Touches:** `core/policy/document.py`; `ConnectionStore.capabilities()`; the guide.
+- **Leaves alone:** users' own connections, where **Test connection** finds it out; background jobs, whose first try still leaves thinking on (CD18).
+- **Tests:** the first reply with Think off and on, with and without the key; what was learned counts more; another model, address or connection; no model.
+- **As built (2026-12-28, `4901d9cf`):** `capabilities()` begins with `thinks` where the policy says so, for this model at this address, and what was learned goes on top. It isn't saved, so it ends with the policy. All else follows from C17a: the switch goes with the first request, the button shows from the start, and with Think on the first reply has room for thinking.
+  - Without `model` the key is named as unused: Qube couldn't tell which model is meant.
+  - If the model doesn't think, or the server refuses the switch, the reply comes all the same.
+  - **Measured** as in CV108: the first message took 0.4 s.
+  - **Checked:** 9 new tests; 13 deliberate breakages, all noticed, one after a test was made stricter; 0 of 128 prompts changed. Full suite: 27,523 tests, the 2 known failures, and `test_it_comes_before_certificates_and_without_qt`, which finds the gate's own policy while it is in `/etc/qube`.
 
 ### Phase 4 — Enterprise (C24–C25)
 
@@ -2776,6 +3030,20 @@ Read from telemetry (§5.15), per connection, with targets:
   - the TLS, proxy and auth fixtures pass;
   - Think on and off work on two servers (C17);
   - the decision to postpone C19 and C20 is recorded (CD66, done).
+- **Phase 3 gate:**
+  - with no policy, 0 of 128 prompts change, and requests to LM Studio and Ollama stay byte-identical;
+  - one policy, used from start to end against a real server, on Linux from `/etc/qube` (the owner puts it there): first start, chat, helper jobs, restrictions with a test licence, the record;
+  - the registry is read for real on Windows, in CI, from a key of the test's own;
+  - nothing reaches a server that isn't allowed, for every kind of request (fake servers);
+  - the record, the log and the report are searched for keys, tokens and chat text;
+  - **open until somebody with such computers tries it:** a policy from Intune or Group Policy, and a configuration profile on a Mac.
+  - **Result (2026-12-28):**
+    1. Passed: 0 of 128 prompts changed; 61 connections to a stand-in for LM Studio and Ollama are byte for byte those of `main`.
+    2. Passed: the whole program, offscreen, twice, with the policy in `/etc/qube` (put there by the owner) and llama-server b13368 on the test machine. The first start copied only the search models. Chats with Think off and on, memories, a research plan and report and **Test connection** worked, the user's own server and LM Studio got nothing, and the record had one line for each request that arrived, with the same sizes. The licence was signed with a key made for the test.
+    3. Passed in CI of PR #159: on Windows, `test_a_real_registry` wrote a policy into the registry and Qube read it. Not `HKEY_LOCAL_MACHINE`, which needs an administrator.
+    4. Passed: 108 forbidden requests of 14 kinds, in 8 ways of forbidding. None arrived; each kind arrives when it is allowed.
+    5. The record and the report are clean, also with a token from a command and a server that repeats it in its errors. `qube.log` holds no key or token of a model server and nothing new from chats, but older lines did (CV107). Fixed in `main` since, and merged into this branch.
+    6. Open, as above.
 
 ---
 
@@ -2806,7 +3074,7 @@ Read from telemetry (§5.15), per connection, with targets:
   - Add `faq/connect-to-a-company-or-cloud-model.md` (Phase 1), and `faq/managed-configuration.md` (Phase 3).
 - **The deployment guide** (C23): every §5.16 channel, keys through environment variables or a token command, the CD29 network levers, lean installs (CD28), and the egress record's scope (CD25).
 - **`README.md`**, lines 52, 169 and 255 (at `aa91c63`): "LM Studio or Ollama" becomes "any OpenAI-compatible server".
-- **`docs/privacy-policy.md`:** "Third-party inference endpoints" already covers remote endpoints; add the locality labels, consent and attribution.
+- **`docs/privacy-policy.md`:** "Third-party inference endpoints" already covers remote endpoints; add the locality labels, consent and what an organisation can set.
 - **`docs/architecture/stack.md`:** an "External connections" line pointing to this document.
 - **CHANGELOG**, every release.
 
@@ -2829,7 +3097,7 @@ Read from telemetry (§5.15), per connection, with targets:
 | A second HTTP library (`httpx` beside `requests`) | Limited to `core/inference/`; already a dependency |
 | No keychain on some Linux setups | The fallback file, with a visible note |
 | Larger contexts or a new layout hurt answers | Only through C19 and C20, with decision rules; nothing ships on assumption |
-| Someone tampers with the policy | Admin-only locations, the user-writable check, enforcement inside the client; network egress rules remain the real control |
+| Someone tampers with the policy | Admin-only locations, checked for owner and rights (CD70); enforcement inside the client; network egress rules remain the real control |
 
 ---
 
@@ -2848,13 +3116,14 @@ Each answer becomes a CV row once verified.
 | Q7 | *Withdrawn in revision 2:* `/tokenize` is not planned (CD21) | — |
 | Q8 | Whether loopback requests go through `HTTP_PROXY` on each OS today, and that `trust_env=False` prevents it **2026-12-26:** yes and yes on Linux, reproduced. **2026-12-28, answered from source for all systems:** with `trust_env=False`, `httpx` never asks for a proxy | C7a |
 | Q9 | The reasoning switch on Ollama's OpenAI endpoint (`think` or `reasoning_effort`) **2026-12-25:** `reasoning_effort: "none"` (CV40), from the source, and live in C1b. | C11 |
-| Q10 | Flatpak access to `/etc/qube/policy.json` (through `/run/host/etc`?) and to the Secret Service **2026-12-26:** Qube ships no Flatpak, so C9 doesn't need it | C21 |
+| Q10 | Flatpak access to `/etc/qube/policy.json` (through `/run/host/etc`?) and to the Secret Service **2026-12-26:** Qube ships no Flatpak, so C9 doesn't need it. **2026-12-28: closed** for the same reason | C21 |
 | Q11 | What `/v1/models` returns on each server type (fields, `owned_by`, `meta`, `max_model_len`), to confirm §5.3 detection **2026-12-25:** answered for Ollama and llama-server (CV39). answered for LM Studio too, live (CV39). vLLM, SGLang and llama-server from source on 2026-12-26 (CV58, CV59); llama-server and vLLM confirmed live on the LAN machine the same day | C10a |
 | Q12 | Which reasoning switch each server honours, per model family, and what each server does with an unknown switch field **2026-12-25:** answered from source for Ollama and llama-server (CV40). **Answered** for LM Studio 0.4.9 and Ollama 0.20.2, both live (CV40). **2026-12-26:** vLLM, SGLang and llama-server from source (CV60); vLLM live before C11a | C11a |
 | Q13 | Whether Ollama reports `usage.prompt_tokens` after it truncates, so CD21's detection works. **Answered for Ollama 0.20.2 (2026-12-25): yes.** For a prompt of 11,819 tokens and a window of 4,096 it reports 4,096 | C10 |
 | Q14 | How often the system message changes between consecutive turns of a session (offline, from routing-debug records) **2026-12-28:** the records can't tell (CV85). On 300 turns of made-up chats: 77 % (CV84) | C20 |
 | Q15 | What Stop does to today's external stream: is the partial text kept, or replaced by the error text? **2026-12-25:** **settled: neither.** The text is replaced by an error, and in a silence Stop does nothing until the read times out (CV31). | C5 |
 | Q16 | Whether common gateways (LiteLLM, Azure API Management) pass `chat_template_kwargs`, `reasoning_effort` and `stream_options` through **2026-12-26:** LiteLLM in part, from source (CV60). **Live: LiteLLM passes all three on (CV75).** Azure API Management stays open | C10c, C11a |
+| Q17 | Whether macOS puts a configuration profile for one user in another place than one for the computer. Needs a managed Mac; until then the guide asks for a profile for the computer | C21a |
 
 ---
 
@@ -3052,9 +3321,9 @@ Stop, report, and wait for the owner when any of these happens:
 | C18 | C8, C11, C17b | — | Last (CD67) |
 | C19 | C10, C14 | — | Needs the §7.6 question set, which doesn't exist (CV86), and a remote model of 30B+. Postponed (CD66) |
 | C20 | C14 | — | Postponed (CD66) |
-| C21 | C8, C15, C16 | Q10 | |
-| C22 | C21 | — | |
-| C23 | C14, C22 | — | |
+| C21 | C8, C15, C16 | Q10 (closed), Q17 (stays open) | Split into C21a–C21d (§6); C21a before all others |
+| C22 | C21; C22a only C21a | — | Split into C22a–C22c |
+| C23 | C14, C22b | — | Split into C23a and C23b |
 | C24 | C16 | — | Only after its decision (§5.18) |
 | C25 | C21 | — | Only after its decision (§5.18) |
 
@@ -3212,12 +3481,27 @@ Stop, report, and wait for the owner when any of these happens:
 - C18 is built (`06fdad0`): a model of its own for memory extraction and decomposition.
 - **The Phase 2 gate passed** (2026-12-28) on vLLM and on llama-server. The scripts are in `../qube-scratch/inference/gate2/`: `gate2.py think|network|jobs <port>`, and `long.py` for the long chat.
 - C17d is built (`f037e67`): the Think button is there from the start, also without a chosen model.
-- **Next:** the owner's checks on screen: `../qube-scratch/inference/gate2/ONSCREEN.md`.
+- Phase 2's PR #155 is merged (`100ee07`, 2026-12-28, CI green). It isn't released yet. The owner's checks on screen are open (`../qube-scratch/inference/gate2/ONSCREEN.md`); what they find is fixed on a branch of its own.
+- Phase 3's kick-off review is written (§6), on `feat/inference-connections-phase3`. No product code. The owner agreed to CD70–CD80 on 2026-12-28.
+- C21a is built (`a3c5d049`): a policy is found and checked. Nothing uses it yet.
+- C21b is built (`e638d184`): the policy's connections can be used.
+- C21c is built (`a3cd89a7`): the user sees what their organisation set up.
+- C21d is built (`5f15a671`): a new installation starts with the organisation's server.
+- C22a is built (`8da4eeb9`): the policy can bring the organisation's licence.
+- C22b is built (`c66971f7`): the policy decides about the engine and the user's own servers.
+- C22c is built (`3ce30857`): the policy decides which addresses may be used.
+- C23a is built (`9d87f51f`): with a policy that asks for it, each request to a server has a line in a file.
+- C23b is built (`ed113b38`): the guide for administrators and the help page for users.
+- The Phase 3 gate (§7.8) is passed, the registry in CI of PR #159. What waits for other people's computers stays open.
+- C21e is built (`4901d9cf`): a policy can say that the model thinks.
+- Found on the way and fixed in `main`, which is merged in: text from chats in the logs (CV107, PRs #156 and #158), and a crash at the end of a first start on a silent network (CV109, PR #157).
+- **Next:** the owner merges PR #159 (Phase 3), then checks the screens of Phases 1 to 3.
+- **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
 - Beside the plan: the API keys of knowledge sources are kept (PR #149, merged as `cfbd64e`). `_RECORD_SETTINGS` in `core/settings_store.py` lists the settings that hold a record for each id, `qube.inference.connections` among them.
 - **Phase 1's order:** C7a, C7b, C7c, C7d, C7e, C13a, C8a, C9, C8b, C14, C10a, C10b, C10c, C10d, C10e, C11a, C11b, C13b, C12a, C12b, C12c, C12d, C13c.
 - The Phase 0 gate's script is `../qube-scratch/inference/gate/run.sh`.
-- **Next free IDs:** CV99, CD70, Q17. New stages are letter splits of existing ones (§12.3).
+- **Next free IDs:** CV110, CD82, Q18. New stages are letter splits of existing ones (§12.3).
 
 Update this paragraph at the end of every session.
 
@@ -3307,6 +3591,21 @@ Update this paragraph at the end of every session.
 | 2026-12-28 | Phase 2 gate, step 1 | Passed | — | vLLM 0.36.0 with Gemma 4 E2B: Think off (7 turns) and on (4 turns) in one chat, Deep Research's report with both; HTTPS with a private authority and a client certificate, a proxy, a token command, each also with its error; 8 memory jobs and 2 decompositions, half of them on a helper model; the 537 tests for certificates, proxy, sign-in and Think. Open: a second server |
 | 2026-12-28 | Phase 2 gate, step 2 | Passed | — | llama-server on the test machine with Qwen3.5 4B, which thinks by itself: the same Think turns and reports as in step 1, 8 memory jobs and 2 decompositions; then one chat of 52 messages with Think on for every fourth, and five faults. All 47 plain messages answered as Think said, one after thinking had used up the whole reply; each fault with its own notice; no tags, no key in the log. Found: CV98 |
 | 2026-12-28 | C17d | Built; the screen is open | `f037e67` | CV98: the loaded model's name is kept for the Think button |
+| 2026-12-28 | Phase 2 | Merged | #155, `100ee07` | By the owner; CI green. Not released yet; the checks on screen are open |
+| 2026-12-28 | Phase 3 kick-off review | Approved by the owner; CD70–CD80 agreed | `5e33692` | Code reference `100ee07`. CV99–CV106 and Q17 added, Q10 closed; §5.16 rewritten; briefs for nine stages; no code |
+| 2026-12-28 | C21a | Built; a Mac and a packaged build are open | `a3c5d049` | A policy is found and checked (CD70, CD71) |
+| 2026-12-28 | C21b | Built | `e638d184` | The policy's connections, read-only (CD72, CD74) |
+| 2026-12-28 | C21c | Built | `a3cd89a7` | What the user sees of a policy: read-only fields, a notice, a line in the chat, the report (CD13, CD71, CD74) |
+| 2026-12-28 | C21d | Built | `5f15a671` | The first start with an organisation's server and folder with models (CD63, CD73) |
+| 2026-12-28 | C22a | Built | `8da4eeb9` | The organisation's licence in the policy (CD77) |
+| 2026-12-28 | C22b | Built | `c66971f7` | The engine and the user's own servers; the licence in `--check-policy` (CD76) |
+| 2026-12-28 | C22c | Built | `3ce30857` | Which addresses may be used (CD75, CD80) |
+| 2026-12-28 | C23a | Built | `9d87f51f` | The egress record (CD25, CD79) |
+| 2026-12-28 | C23b | Built | `ed113b38` | The guide, the help page, the privacy policy (CD29, CD80) |
+| 2026-12-28 | Gate | Phase 3's closing check | — | Passed but for the registry (needs a PR) and the log's older lines (CV107) |
+| 2026-12-28 | C21e | Built | `4901d9cf` | The policy says that the model thinks (CV108, CD81) |
+| 2026-12-28 | Fixes in `main` | Merged by the owner, then merged into Phase 3 | #156, #157, #158 | Logs without text from chats (CV107); the crash at a first start (CV109) |
+| 2026-12-28 | PR | Phase 3's PR opened | #159 | CI: the real registry passed; `test_nobody_answers` gave Windows too little time to refuse a connection (2 s), and now waits as the others do |
 
 ---
 
