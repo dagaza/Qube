@@ -106,7 +106,7 @@ Collapse with the chevron (**Hide tools panel** / **Show tools panel**). These c
 | Eject button | **Eject loaded model (free VRAM)** |
 | **Load model on startup** | Auto-load the last used local model |
 
-With an **External Server** this part is called **EXTERNAL LLM**. The selector shows the server's model; open it to see the server's list and pick another one, or type a name.
+With an **External Server** this part has the server's name instead, such as **OLLAMA**, and there is no **Load model on startup**, because the server loads the model. The selector shows the server's model; open it to see the server's list and pick another one, or type a name.
 
 **Audio & TTS Voice**
 

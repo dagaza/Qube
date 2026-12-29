@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from core.app_settings import get_engine_mode
 from ui.components.onboarding_tour import OnboardingStep, OnboardingTour
 from ui.onboarding.tour_helpers import (
     conversations_view,
@@ -474,4 +475,6 @@ def build_conversations_tour(host) -> OnboardingTour:
             on_enter=_open,
         ),
     ]
+    if get_engine_mode() == "external":  # a server loads its models itself: the switch isn't there
+        steps = [step for step in steps if step.step_id != "tools_auto_load"]
     return OnboardingTour(host, steps, on_finished=_on_finished)

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from ui.onboarding.tour_registry import build_tour
 
@@ -85,6 +85,15 @@ class TestConversationsTour(unittest.TestCase):
         assert tour is not None
         # welcome + 3 sidebar + 9 main + 6 composer + 19 tools + 5 top bar + 1 ddg + 1 finish = 45
         self.assertEqual(len(tour._steps), 45)
+
+    def test_no_step_for_a_switch_that_a_server_hides(self) -> None:
+        def steps(engine: str) -> list[str]:
+            with patch("ui.onboarding.tours.conversations.get_engine_mode", return_value=engine):
+                return [step.step_id for step in build_tour("conversations", self._make_host())._steps]
+
+        internal = steps("internal")
+        self.assertIn("tools_auto_load", internal)
+        self.assertEqual(steps("external"), [step for step in internal if step != "tools_auto_load"])
 
     def test_step_order_section_anchors(self) -> None:
         tour = build_tour("conversations", self._make_host())

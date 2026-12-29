@@ -51,6 +51,17 @@ class ExternalModelMenu(QObject):
         self._button.setText(metrics.elidedText(model_text(connection), Qt.TextElideMode.ElideMiddle, width))
         self._button.setToolTip(f"{connection.label}: {model_tooltip(connection)}")
         self._button.setEnabled(True)
+        self._name_the_server(connection.label)
+
+    def _name_the_server(self, name: str) -> None:
+        """The heading above the button. "External" would sound like the internet, also for Ollama on this computer."""
+        title = self._window._tools_llm_title
+        margins = self._window.tools_content.layout().contentsMargins()
+        width = self._window.tools_content.width() - margins.left() - margins.right()
+        title.ensurePolished()  # its font comes from the theme
+        title.setTextFormat(Qt.TextFormat.PlainText)  # the user can have typed the name
+        title.setText(title.fontMetrics().elidedText(name.upper(), Qt.TextElideMode.ElideRight, width))
+        title.setToolTip(f"{name} answers your chats, instead of Qube's own engine.")
 
     def _build(self) -> None:
         if self._menu is not None:
