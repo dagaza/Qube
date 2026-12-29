@@ -74,6 +74,7 @@ from core.notification_types import NotificationEvent
 from ui.os_notification_adapter import OsNotificationAdapter
 from ui.tray_controller import TrayController
 from ui.companion.companion_controller import CompanionController
+from core.bootstrap_selection import set_voice_input_default, set_voice_output_default
 from core.app_settings import (
     get_auto_load_last_model_on_startup,
     get_audio_input_device_index,
@@ -4568,6 +4569,7 @@ class MainWindow(QMainWindow):
         if hasattr(self, "vu_meter") and not enabled:
             self.vu_meter.set_level(0.0)
         self._sync_settings_voice_input_enabled_toggle(enabled)
+        set_voice_input_default(enabled)
         self._sync_tray_presence()
         self._sync_tray_voice_toggles()
 
@@ -4580,6 +4582,7 @@ class MainWindow(QMainWindow):
             self._tts_worker.set_mute(not enabled)
         self._presence_service.set_voice_output_muted(not enabled)
         self._sync_settings_tts_voice_enabled_toggle(enabled)
+        set_voice_output_default(enabled)
         self._sync_tray_voice_toggles()
 
     def _sync_tray_voice_toggles(self, *_args) -> None:
@@ -4870,6 +4873,7 @@ class MainWindow(QMainWindow):
                 self.voice_input_toggle.blockSignals(False)
                 self._sync_settings_voice_input_enabled_toggle(False)
                 return
+        set_voice_input_default(checked)
         if self._audio_worker:
             self._audio_worker.set_paused(not checked)
         if hasattr(self, "vu_meter") and not checked:
@@ -4896,6 +4900,7 @@ class MainWindow(QMainWindow):
                 self.voice_bypass_toggle.setChecked(False)
                 self.voice_bypass_toggle.blockSignals(False)
                 return
+        set_voice_output_default(checked)
         if self._tts_worker:
             self._tts_worker.set_mute(not checked)
         self._sync_settings_tts_voice_enabled_toggle(

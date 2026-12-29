@@ -55,7 +55,6 @@ The sidebar groups related pages. Expand a group label to see its sections.
 
 | Group | Section | Document |
 |-------|---------|----------|
-| Voice & Input | Voice & Audio | [Voice & Audio settings](features/settings/voice-audio.md) |
 | Intelligence | AI & Models | [AI & Models settings](features/settings/ai-models.md) |
 | Intelligence | Memory | [Memory settings](features/settings/memory.md) |
 | Intelligence | Knowledge | [Knowledge settings](features/settings/knowledge.md) |
@@ -72,6 +71,7 @@ The sidebar groups related pages. Expand a group label to see its sections.
 | System | Privacy & data | [Privacy & data settings](features/settings/privacy-data.md) |
 | System | Diagnostics | [Diagnostics settings](features/settings/diagnostics.md) |
 | System | Advanced | [Advanced settings](features/settings/advanced.md) |
+| Voice & Input | Voice & Audio | [Voice & Audio settings](features/settings/voice-audio.md) |
 
 ## Workflows
 

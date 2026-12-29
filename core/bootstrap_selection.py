@@ -75,11 +75,24 @@ def get_selected_model_ids() -> set[BootstrapModelId]:
 
 
 def get_voice_input_default() -> bool:
-    return bool(get_settings_store().get(KEY_VOICE_IN, True))
+    """Whether Qube starts listening for the wakeword: the user's last choice, and off after a first start.
+
+    Nothing stored means on. That is how every start was before the choice was kept, so nobody loses their voice input
+    with an update."""
+    return is_bootstrap_completed() and bool(get_settings_store().get(KEY_VOICE_IN, True))
 
 
 def get_voice_output_default() -> bool:
-    return bool(get_settings_store().get(KEY_VOICE_OUT, True))
+    """Whether Qube starts with spoken replies. See ``get_voice_input_default``."""
+    return is_bootstrap_completed() and bool(get_settings_store().get(KEY_VOICE_OUT, True))
+
+
+def set_voice_input_default(enabled: bool) -> None:
+    get_settings_store().set(KEY_VOICE_IN, bool(enabled))
+
+
+def set_voice_output_default(enabled: bool) -> None:
+    get_settings_store().set(KEY_VOICE_OUT, bool(enabled))
 
 
 def maybe_seed_bootstrap_selection_for_existing_install() -> None:
@@ -99,8 +112,6 @@ def maybe_seed_bootstrap_selection_for_existing_install() -> None:
         return
     store = get_settings_store()
     store.set(KEY_SELECTED, _serialize_selected(inferred))
-    store.set(KEY_VOICE_IN, BootstrapModelId.WHISPER_SMALL in inferred)
-    store.set(KEY_VOICE_OUT, BootstrapModelId.KOKORO_TTS in inferred)
     logger.info(
         "Seeded bootstrap selection from installed models (consent still required): %s",
         _serialize_selected(inferred),
@@ -110,8 +121,9 @@ def maybe_seed_bootstrap_selection_for_existing_install() -> None:
 def save_bootstrap_selection(selected: set[BootstrapModelId]) -> None:
     store = get_settings_store()
     store.set(KEY_SELECTED, _serialize_selected(selected))
-    store.set(KEY_VOICE_IN, BootstrapModelId.WHISPER_SMALL in selected)
-    store.set(KEY_VOICE_OUT, BootstrapModelId.KOKORO_TTS in selected)
+    if not is_bootstrap_completed():  # a first start: with or without the voice models, the user switches voice on
+        set_voice_input_default(False)
+        set_voice_output_default(False)
     store.set(KEY_COMPLETED, True)
     apply_bootstrap_selection(selected)
     logger.info("Bootstrap selection saved: %s", _serialize_selected(selected))

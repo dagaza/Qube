@@ -9,7 +9,7 @@
 
 ## What it is
 
-Voice issues usually trace to wrong **Audio Input** or **Audio Output** devices, OS permission blocks, another app holding the microphone, **input volume set too low in the OS**, or wakeword sensitivity set too low/high. TTS problems often mean the wrong output device or muted system volume.
+Voice is off until you switch it on. Other voice issues usually trace to wrong **Audio Input** or **Audio Output** devices, OS permission blocks, another app holding the microphone, **input volume set too low in the OS**, or wakeword sensitivity set too low/high. TTS problems often mean the wrong output device or muted system volume.
 
 The top-bar **microphone level meter** shows how loud the selected mic is **to the computer**—not how loud you sound in the room. Webcam and headset mics often fill the bar; studio or interface mics may sit lower until you raise OS input volume or device gain. See [Microphone level meter](../features/settings/voice-audio.md#microphone-level-meter-top-bar) in Voice & Audio settings.
 
@@ -23,7 +23,7 @@ mic not working, speech input failed, cannot hear Qube, TTS silent, wakeword not
 
 ## How to…
 
-1. Open **Settings → Voice & Audio** and select the correct **Audio Input** and **Audio Output** devices.
+1. Open **Settings → Voice & Audio** and check that **Enable Voice Input** is on for the wakeword, and **Enable TTS Voice** for spoken replies. Both are off after a first start. Then select the correct **Audio Input** and **Audio Output** devices.
 2. Confirm the OS grants microphone permission to Qube (system privacy settings).
 3. Close other apps that may exclusive-lock the microphone (voice chat, DAWs, browsers).
 4. **If the level meter barely moves:** open your **computer’s sound settings**, select the same microphone, and **raise input volume** (and any **gain knob** on the mic or interface). Use the **lightbulb hint** beside **Audio Input** in Qube while you test. See [Microphone level meter](../features/settings/voice-audio.md#microphone-level-meter-top-bar).

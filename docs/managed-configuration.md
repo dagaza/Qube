@@ -398,7 +398,7 @@ Except for model servers, the first two **replace** the usual list of authoritie
 
 At its first start Qube downloads models. For many computers, or computers without internet, let it copy them:
 
-1. On a computer with internet, install Qube, let the first start finish, and close Qube.
+1. On a computer with internet, install Qube, let the first start finish, and close Qube. If your people will use voice, tick **Whisper Small** and **Kokoro TTS** there; they aren't ticked by themselves.
 2. Copy its `models` folder to a share: `%LOCALAPPDATA%\Qube\models` on Windows, `~/.qube/models` on macOS and Linux. Keep the folders in it as they are.
 3. Name the copy in `bootstrap.model_source_dir`. Give your people read access only.
 

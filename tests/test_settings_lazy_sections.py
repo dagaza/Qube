@@ -8,15 +8,16 @@ from core.theme.widget_styles import SETTINGS_CHECKBOX
 from ui.views.settings.registry import SETTINGS_SECTIONS
 
 
-def test_settings_lazy_sections_voice_audio_is_active_on_open(main_window, qtbot):
+def test_settings_open_with_ai_models_and_voice_is_last(main_window, qtbot):
     qtbot.mouseClick(main_window.nav_settings, Qt.MouseButton.LeftButton)
     settings = main_window.peek_settings_view()
     assert settings is not None
 
-    assert "voice.audio" in settings._sections_built
-    assert settings._settings_active_section_id == "voice.audio"
+    assert SETTINGS_SECTIONS[-1].id == "voice.audio"
+    assert {"ai.models", "voice.audio"} <= settings._sections_built, "the tools panel needs the voice page's controls"
+    assert settings._settings_active_section_id == "ai.models"
     assert settings.settings_section_stack.currentIndex() == settings._section_stack_index_by_id[
-        "voice.audio"
+        "ai.models"
     ]
 
     settings.select_settings_section("memory")

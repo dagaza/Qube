@@ -193,11 +193,12 @@ class Qube:
     def _boot_core_workers(self, tick: Callable[[str], None]) -> None:
         from core.bootstrap_manifest import BootstrapModelId
         from core.bootstrap_missing_models import stt_model_available
-        from core.bootstrap_selection import get_selected_model_ids
+        from core.bootstrap_selection import get_selected_model_ids, get_voice_input_default
         from core.winget_validation import is_winget_validation_mode
 
         tick("Starting core services…")
         self.audio_worker = AudioListenerWorker()
+        self.audio_worker.set_paused(not get_voice_input_default())  # before it starts, so that it doesn't open the microphone
         stt_selected = BootstrapModelId.WHISPER_SMALL in get_selected_model_ids()
         self.stt_worker = STTWorker(eager_load=stt_selected or stt_model_available())
         self.native_llama_engine = NativeLlamaEngine()
@@ -325,8 +326,9 @@ class Qube:
 
         tick("Starting audio and voice…")
         self.audio_worker.start()
-        if not is_winget_validation_mode():
-            self.tts_worker.load_voice(resolve_boot_tts_path())
+        # Without the model, which is usual while voice is off, there is nothing to load and nothing wrong.
+        if not is_winget_validation_mode() and os.path.isfile(voice := resolve_boot_tts_path()):
+            self.tts_worker.load_voice(voice)
         tick("Ready")
         self._pending_enrichment_context = {}
         self._pending_turn_session_id: str | None = None
@@ -1920,7 +1922,6 @@ def run_application(
         effective_bootstrap_selection,
         get_voice_input_default,
         get_voice_output_default,
-        is_bootstrap_completed,
         should_show_bootstrap_consent,
     )
 
@@ -1959,11 +1960,8 @@ def run_application(
         activation_target["qube"] = qube
         qube.window._qube = qube
         install_macos_dock_reopen_handler(qube.window._restore_workspace_from_tray)
-        if is_bootstrap_completed():
-            if hasattr(qube.window, "voice_input_toggle"):
-                qube.window.voice_input_toggle.setChecked(get_voice_input_default())
-            if hasattr(qube.window, "voice_bypass_toggle"):
-                qube.window.voice_bypass_toggle.setChecked(get_voice_output_default())
+        qube.window.voice_input_toggle.setChecked(get_voice_input_default())
+        qube.window.voice_bypass_toggle.setChecked(get_voice_output_default())
         qube_tooltip_set_theme(getattr(qube.window, "_is_dark_theme", True))
         app.aboutToQuit.connect(qube._graceful_shutdown)
         if args.run_scenario:

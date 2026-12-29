@@ -402,7 +402,8 @@ class AudioListenerWorker(QThread):
                 # --- 0. Thread-Safe Teardown (For Pauses & Device Swaps) ---
                 needs_reboot = False
                 monitoring = self._level_monitor_active()
-                if self._was_level_monitoring and not monitoring and self.is_paused:
+                paused = self.is_paused and not self._test_mode_active  # the Wakeword Test Lab listens all the same
+                if self._was_level_monitoring and not monitoring and paused:
                     self.volume_update.emit(0.0)
                 self._was_level_monitoring = monitoring
             
@@ -412,8 +413,9 @@ class AudioListenerWorker(QThread):
                     needs_reboot = True
                     logger.info(f"Target input device updated to {self.input_device_index}")
                 
-                if getattr(self, 'is_paused', False) and not monitoring and self.stream is not None:
+                if paused and not monitoring and self.stream is not None:
                     needs_reboot = True
+                    self.volume_update.emit(0.0)  # the last level would stay in the top bar
 
                 if needs_reboot and self.stream:
                     try:
@@ -437,7 +439,7 @@ class AudioListenerWorker(QThread):
                     continue
 
             # --- 1. Check for Pause State ---
-                if getattr(self, 'is_paused', False) and not monitoring:
+                if paused and not monitoring:
                     time.sleep(0.5)
                     continue
 
@@ -522,7 +524,7 @@ class AudioListenerWorker(QThread):
                     self.current_volume = 0
                     self.volume_update.emit(0.0)
 
-                if self.is_paused and monitoring:
+                if paused and monitoring:
                     continue
             
             # --- 5. Hardened Inference Engine ---

@@ -112,11 +112,11 @@ With an **External Server** this part has the server's name instead, such as **O
 
 | Control | What it does |
 |---------|----------------|
-| **Enable Voice Input** | Master switch for microphone / wakeword pipeline |
+| **Enable Voice Input** | Master switch for microphone / wakeword pipeline. Off until you switch it on; Qube remembers your choice |
 | **Silence Cutoff** | Pause after speech ends before capture closes |
 | **Noise Suppression** | Background noise gate |
 | **Trigger Threshold** | Wakeword sensitivity |
-| **Enable TTS Voice** | Speak assistant replies aloud |
+| **Enable TTS Voice** | Speak assistant replies aloud. Off until you switch it on; Qube remembers your choice |
 | Voice selector | **Choose text-to-speech voice** |
 
 **GENERATION PARAMETERS**

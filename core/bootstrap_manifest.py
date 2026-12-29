@@ -108,11 +108,11 @@ BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
         label="Whisper Small",
         size_bytes=500 * _MB,
         description_recommended=(
-            "Enables voice control for a hands-free experience (Highly recommended)"
+            "For dictation and hands-free voice control. Qube also offers it when you first use them."
         ),
-        description_advanced="Enables voice control for hands-free operation.",
+        description_advanced="For dictation and hands-free voice control. Qube also offers it when you first use them.",
         locked_in_recommended=False,
-        default_recommended=True,
+        default_recommended=False,
         default_advanced=False,
         source_display="huggingface.co/Systran/faster-whisper-small",
     ),
@@ -120,10 +120,10 @@ BOOTSTRAP_MODELS: dict[BootstrapModelId, BootstrapModelSpec] = {
         model_id=BootstrapModelId.KOKORO_TTS,
         label="Kokoro TTS",
         size_bytes=400 * _MB,
-        description_recommended="Enables voice output and audio accessibility (Recommended)",
-        description_advanced="Enables voice output for audio accessibility.",
+        description_recommended="For spoken replies. Qube also offers it when you switch them on.",
+        description_advanced="For spoken replies. Qube also offers it when you switch them on.",
         locked_in_recommended=False,
-        default_recommended=True,
+        default_recommended=False,
         default_advanced=False,
         source_display="github.com/thewh1teagle/kokoro-onnx",
     ),
@@ -384,6 +384,12 @@ def format_bootstrap_tier_tag_tooltip(model_id: BootstrapModelId) -> str:
             "memory is tight. Only one main chat model is downloaded during setup — "
             "select this instead of Qwen, not in addition to it.\n\n"
             "Add other chat models later from Model Manager."
+        )
+    if model_id in (BootstrapModelId.WHISPER_SMALL, BootstrapModelId.KOKORO_TTS):
+        return (
+            "Optional — for voice\n"
+            f"Voice is off until you switch it on, and Qube offers {label} then. "
+            "Choose it now if you already know that you want it."
         )
     return (
         "Optional — add if you want it\n"

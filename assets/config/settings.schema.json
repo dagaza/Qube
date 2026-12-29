@@ -917,11 +917,11 @@
   "qube.bootstrap.voiceInputDefault": {
     "type": "boolean",
     "default": true,
-    "description": "Default Voice Input toggle after bootstrap (false when Whisper was skipped)."
+    "description": "Whether voice input is on when Qube starts: the last choice of the user. A first start sets it to false."
   },
   "qube.bootstrap.voiceOutputDefault": {
     "type": "boolean",
     "default": true,
-    "description": "Default TTS Voice toggle after bootstrap (false when Kokoro was skipped)."
+    "description": "Whether spoken replies are on when Qube starts: the last choice of the user. A first start sets it to false."
   }
 }

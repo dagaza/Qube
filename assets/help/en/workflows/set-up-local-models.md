@@ -29,9 +29,9 @@ install local LLM, load GGUF, offline model setup, native engine setup, local in
 
 ## Install the first models without internet
 
-At its first start Qube downloads the models that it needs for search, titles and voice, and a chat model if you want one. For computers without internet, or for many computers at once, it can copy them from a folder:
+At its first start Qube downloads the models that it needs for search and titles, and a chat model if you want one. The two voice models, **Whisper Small** and **Kokoro TTS**, are optional: Qube offers each one when you first use voice. For computers without internet, or for many computers at once, it can copy them from a folder:
 
-1. On a computer with internet, install Qube, let the first start finish, and close Qube.
+1. On a computer with internet, install Qube, let the first start finish, and close Qube. If people will use voice, tick the two voice models there, too.
 2. Copy its **models** folder to a drive or a network share. It is `~/.qube/models` on Linux and macOS, and `%LOCALAPPDATA%\Qube\models` on Windows. Keep the folders in it as they are.
 3. On the other computer, set the environment variable `QUBE_MODEL_SOURCE_DIR` to the full path of that copy, before Qube starts for the first time.
 4. Start Qube and choose the same models. Under the progress bar it says **Source: your folder with models**.

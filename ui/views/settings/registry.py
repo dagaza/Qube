@@ -17,13 +17,6 @@ class SettingsSectionDef:
 
 SETTINGS_SECTIONS: tuple[SettingsSectionDef, ...] = (
     SettingsSectionDef(
-        id="voice.audio",
-        title="Voice & Audio",
-        icon="fa5s.microphone",
-        legacy_titles=("AUDIO & HARDWARE",),
-        group="Voice & Input",
-    ),
-    SettingsSectionDef(
         id="ai.models",
         title="AI & Models",
         icon="fa5s.brain",
@@ -138,6 +131,13 @@ SETTINGS_SECTIONS: tuple[SettingsSectionDef, ...] = (
         icon="fa5s.code",
         legacy_titles=("JSON SETTINGS",),
         group="System",
+    ),
+    SettingsSectionDef(
+        id="voice.audio",
+        title="Voice & Audio",
+        icon="fa5s.microphone",
+        legacy_titles=("AUDIO & HARDWARE",),
+        group="Voice & Input",
     ),
 )
 

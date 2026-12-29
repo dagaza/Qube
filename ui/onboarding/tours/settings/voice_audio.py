@@ -72,7 +72,8 @@ def build_settings_voice_audio_tour(host) -> OnboardingTour:
             step_id="voice_input_enable",
             title="Enable voice input",
             body=(
-                "Turn always-on listening and wakeword detection on or off globally. "
+                "Turn always-on listening and wakeword detection on or off globally. It is off "
+                "until you turn it on, and Qube remembers your choice. "
                 "When off, the microphone stays closed until you use push-to-talk or "
                 "turn it back on from here or the tools panel."
             ),
@@ -93,7 +94,8 @@ def build_settings_voice_audio_tour(host) -> OnboardingTour:
             step_id="tts_voice_enable",
             title="Enable spoken replies",
             body=(
-                "Turn text-to-speech on or off globally. When off, assistant replies stay "
+                "Turn text-to-speech on or off globally. It is off until you turn it on, and "
+                "Qube remembers your choice. When off, assistant replies stay "
                 "text-only even if a voice model is loaded."
             ),
             target_getter=lambda h: _sv(h).tts_voice_enabled_toggle,

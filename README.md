@@ -74,7 +74,7 @@ Optional **voice input**, text-to-speech, and a **Desktop Companion** orb are av
 
 **Built-in help** — Full guides in **Library → Qube**, searchable with **`@[tool:help]`** from chat (same retrieval pipeline as your docs, separate scope). **`?` guided tours** on every major screen.
 
-**Voice & Desktop Companion (optional)** — Speech-to-text and TTS when voice models are installed; interrupt mid-sentence with **barge-in**. Optional floating orb for quick voice turns and glanceable status. Uncheck voice downloads at bootstrap if RAM is tight — chat and routing work fully without them.
+**Voice & Desktop Companion (optional)** — Speech-to-text and TTS when voice models are installed; interrupt mid-sentence with **barge-in**. Optional floating orb for quick voice turns and glanceable status. Voice is off until you switch it on, and Qube offers the voice models then — chat and routing work fully without them.
 
 | **Library** | **Model Manager** | **Telemetry** |
 | :---: | :---: | :---: |
@@ -165,7 +165,7 @@ Maintainers: [`winget/README.md`](winget/README.md) · [`chocolatey/README.md`](
 
 ### First launch
 
-1. **Complete setup** — On first run, Qube shows a **Recommended** preset: required sidecar + **search embeddings**, optional **Whisper** / **Kokoro TTS**, and (by default) a **main chat model** sized for ~16 GB RAM — with disk/memory feasibility checks. Uncheck voice models if RAM is tight; uncheck the main LLM if you will use **LM Studio**, **Ollama** or another server instead.
+1. **Complete setup** — On first run, Qube shows a **Recommended** preset: required sidecar + **search embeddings**, optional **Whisper** / **Kokoro TTS**, and (by default) a **main chat model** sized for ~16 GB RAM — with disk/memory feasibility checks. Uncheck the main LLM if you will use **LM Studio**, **Ollama** or another server instead.
 2. **Or use an external backend** — Point Qube at **LM Studio**, **Ollama** or any other **OpenAI-compatible server** under **Settings → AI & Models**; add more weights anytime in **Model Manager**.
 3. **Start in Conversations** — Type a question, attach **`@library`** or **`@evidence`** when you want grounding, or press **?** for a guided tour. Enable voice under **Settings → Voice & Audio** when you want hands-free input.
 
