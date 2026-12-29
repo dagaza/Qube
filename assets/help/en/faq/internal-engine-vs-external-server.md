@@ -46,7 +46,7 @@ With a server you don't need a chat model on this computer. You can also leave o
 
 **At the first start,** click **I use my own server**. Qube then downloads only the search models, which the Library and memories need, and opens the connection settings. If LM Studio or Ollama is running on this computer, it's already chosen there. You can add voice models later in **Settings → Voice & Audio**.
 
-For another choice of models, open **Advanced Configuration** and clear those you don't want.
+For another choice of models, open **Advanced** and clear those you don't want.
 
 **Without the helper model,** chats, the Library, web search and memories work. This is missing:
 

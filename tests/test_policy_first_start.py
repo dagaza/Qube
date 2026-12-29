@@ -163,8 +163,10 @@ def test_the_models_are_on_a_second_page(open_panel: Any, monkeypatch: pytest.Mo
     assert "has set up a server" in panel._title.text() and panel._own_server_btn.isDefault() and panel._download_btn.isHidden()
 
 
-def test_both_pages_fit_into_the_window(new: Any, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The real window, with the logo on the left. Its height is fixed once it is on screen."""
+@pytest.mark.parametrize("wider", [100, 110])
+def test_both_pages_fit_into_the_window(new: Any, monkeypatch: pytest.MonkeyPatch, wider: int) -> None:
+    """The real window, with the logo on the left. Its height is fixed once it is on screen. ``wider``: other systems have wider
+    fonts, in percent."""
     monkeypatch.setattr("workers.bootstrap_metadata_worker.BootstrapMetadataWorker.start", lambda *_a: None)  # it asks the internet for sizes
     heights = []
     for default in ({}, {"default_connection": "gpu"}):
@@ -173,6 +175,11 @@ def test_both_pages_fit_into_the_window(new: Any, monkeypatch: pytest.MonkeyPatc
         panel, shell = splash._consent_panel, splash._shell
         shell.show()
         QApplication.processEvents()
+        buttons = (panel._back_btn, panel._advanced_btn, panel._recommended_btn, panel._download_btn)
+        for button in buttons:
+            font = button.font()
+            font.setStretch(wider)
+            button.setFont(font)
         splash._stabilize_splash_after_show()
         QApplication.processEvents()
         heights.append(shell.height())
@@ -182,7 +189,7 @@ def test_both_pages_fit_into_the_window(new: Any, monkeypatch: pytest.MonkeyPatc
             panel._models_btn.click()
             QApplication.processEvents()
         assert panel._scroll.height() >= 300
-        for button in (panel._back_btn, panel._advanced_btn, panel._recommended_btn, panel._download_btn):
+        for button in buttons:
             assert button.isHidden() or button.width() >= button.sizeHint().width(), button.text()
         shell.hide()
         shell.deleteLater()

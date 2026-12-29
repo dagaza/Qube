@@ -519,9 +519,9 @@ class BootstrapConsentPanel(QWidget):
         self._back_btn.clicked.connect(self._go_back)
         self._models_btn = QPushButton("Choose models for this computer")
         self._models_btn.clicked.connect(lambda: self._show_server_page(False))
-        self._advanced_btn = QPushButton("Advanced" if self._given else "Advanced Configuration")  # beside Back, there is less room
+        self._advanced_btn = QPushButton("Advanced")  # short names: some systems have wide fonts
         self._advanced_btn.clicked.connect(self._open_advanced)
-        self._recommended_btn = QPushButton("Recommended" if self._given else "Use Recommended Settings")
+        self._recommended_btn = QPushButton("Recommended")
         self._recommended_btn.clicked.connect(self._use_recommended)
         self._download_btn = QPushButton("Download && Continue")
         self._download_btn.setDefault(not self._given)
@@ -1073,7 +1073,7 @@ class BootstrapConsentPanel(QWidget):
         else:
             self._sync_recommended_title()
             self._intro.setText(
-                "Pick optional models below or open Advanced Configuration. "
+                "Pick optional models below or open Advanced. "
                 "Required models stay selected and respect your disk and memory limits."
             )
             self._legend.hide()
