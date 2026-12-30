@@ -299,11 +299,15 @@ def _leave_theme_switches(win) -> None:
     It still exists, so each switch restyled it with every page it has built: with many such windows, one switch took
     minutes on CI. It isn't deleted, because a timer of its own can still be running.
     """
+    from PyQt6 import sip
     from PyQt6.QtWidgets import QWidget
 
     def of_window(callback) -> bool:
         owner = getattr(callback, "__self__", None)
-        return owner is win or (isinstance(owner, QWidget) and win.isAncestorOf(owner))
+        if not isinstance(owner, QWidget):
+            return False
+        # A deleted widget can't be asked; the manager itself drops it at the next switch.
+        return owner is win or sip.isdeleted(owner) or win.isAncestorOf(owner)
 
     manager = win.theme_manager
     for callbacks in (manager._subscribers, manager._before_apply, manager._surface_refresh_callbacks):
