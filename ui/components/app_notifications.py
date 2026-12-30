@@ -5,6 +5,7 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QEvent
 from PyQt6.QtGui import QKeyEvent
 from PyQt6.QtWidgets import (
+    QAbstractSlider,
     QAbstractSpinBox,
     QApplication,
     QComboBox,
@@ -83,7 +84,10 @@ def notification_toast_stylesheet(
             """
 
 
-def _is_typed_into(widget: QWidget | None) -> bool:
+def _keeps_the_keyboard(widget: QWidget | None) -> bool:
+    """Whether someone may be typing into it, or moving it with the arrow keys."""
+    if isinstance(widget, QAbstractSlider):
+        return True
     if isinstance(widget, QComboBox):
         return widget.isEditable()
     return isinstance(widget, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)) and not widget.isReadOnly()
@@ -188,6 +192,7 @@ class AppNotificationToast(QFrame):
         self._request = request
         self._title.setText(request.title)
         self._body.setText(request.body)
+        self._auto_timer.stop()  # this text may be there to stay
         if request.auto_dismiss_ms > 0:
             self._auto_timer.start(request.auto_dismiss_ms)
             if self._countdown_bar is not None and request.show_countdown:
@@ -311,7 +316,7 @@ class AppNotificationCenter(QWidget):
 
     def focus_top_toast(self) -> None:
         """Let Enter press the newest toast's button, but never take the keyboard from someone who is typing."""
-        if not self._toasts or _is_typed_into(QApplication.focusWidget()):
+        if not self._toasts or self._toasts[-1]._action_btn is None or _keeps_the_keyboard(QApplication.focusWidget()):
             return
         self._toasts[-1].focus_primary_action()
 
@@ -392,10 +397,19 @@ class AppNotificationCenter(QWidget):
         self.raise_()
         self._sync_app_event_filter()
         host_window = self._host.window()
-        if host_window is not None:
+        if host_window is not None and request.action_label:  # one without a button only tells something
             host_window.activateWindow()
         # Modal dialogs (e.g. PrestigeDialog) restore focus after exec(); defer focus.
         QTimer.singleShot(50, self.focus_top_toast)
+
+    def shows(self, event_id: str) -> bool:
+        """Whether this notification is still there: not closed, and not replaced by one with the same dedupe key."""
+        return bool(event_id) and any(toast._request.event_id == event_id for toast in self._toasts)
+
+    def dismiss(self, event_id: str) -> None:
+        for toast in list(self._toasts):
+            if event_id and toast._request.event_id == event_id:
+                self._remove_toast(toast)
 
     def _forward_action(self, action_id: str, _toast: AppNotificationToast) -> None:
         self.action_triggered.emit(action_id)

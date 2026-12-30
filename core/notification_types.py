@@ -223,6 +223,49 @@ def native_gpu_offload_inactive_event(
     )
 
 
+NATIVE_RELOAD_DEDUPE_KEY = "native_hardware_reload"  # one notification: waiting, reloading, reloaded
+
+
+def _changed_load_settings(before: tuple[str, int, int, int] | None, after: tuple[str, int, int, int] | None) -> str:
+    """For a sentence: "a context limit of 16,384 and 20 GPU layers". Both are path, GPU layers, context, threads."""
+    if before is None or after is None:
+        return "your new settings"
+    changes = []
+    if after[2] != before[2]:
+        changes.append(f"a context limit of {after[2]:,}")
+    if after[1] != before[1]:
+        changes.append(f"{after[1]} GPU layer{'' if after[1] == 1 else 's'}")
+    if after[3] != before[3]:
+        changes.append(f"{after[3]} CPU thread{'' if after[3] == 1 else 's'}")
+    return " and ".join(changes) or "your new settings"
+
+
+def native_model_reload_waits_event() -> NotificationEvent:
+    """A changed setting reloads the model, but a reply is being written."""
+    return NotificationEvent(
+        title="The model reloads after this reply",
+        body="Your new setting needs a reload of the model. Qube finishes this reply first.",
+        dedupe_key=NATIVE_RELOAD_DEDUPE_KEY,
+        icon_name="fa5s.cube",
+    )
+
+
+def native_model_reloading_event(
+    before: tuple[str, int, int, int] | None, after: tuple[str, int, int, int] | None
+) -> NotificationEvent:
+    """While the model loads again for a changed setting. ``before`` and ``after``: path, GPU layers, context, threads."""
+    name = Path(after[0]).name if after else ""
+    return NotificationEvent(
+        title="Reloading the model",
+        body=(
+            f"{name or 'The model'} loads again with {_changed_load_settings(before, after)}. A large model can take a "
+            "while. You can go on writing: Qube answers when the model is ready."
+        ),
+        dedupe_key=NATIVE_RELOAD_DEDUPE_KEY,
+        icon_name="fa5s.cube",
+    )
+
+
 def native_model_reloaded_from_settings_event(
     *,
     model_name: str,
@@ -246,7 +289,7 @@ def native_model_reloaded_from_settings_event(
         severity=NotificationSeverity.SUCCESS,
         category="system",
         auto_dismiss_ms=6000,
-        dedupe_key=f"native_hardware_reload:{name}",
+        dedupe_key=NATIVE_RELOAD_DEDUPE_KEY,
         rate_limit_key="native_hardware_reload",
         rate_limit_sec=3.0,
         icon_name="fa5s.cube",
