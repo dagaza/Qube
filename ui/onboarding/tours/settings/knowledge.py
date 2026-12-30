@@ -44,6 +44,11 @@ def _open_search_bootstrap(host) -> None:
     _refresh_tour_layout(host)
 
 
+def _open_relevance_reranker(host) -> None:
+    _sv(host).end_knowledge_bootstrap_tutorial_preview()
+    _open_anchor(host, "embedding_mode")
+
+
 def _open_retrieval_profile(host) -> None:
     _sv(host).end_knowledge_bootstrap_tutorial_preview()
     _open_anchor(host, "retrieval_profile")
@@ -104,10 +109,10 @@ def _open_embedding_panel(host) -> None:
 
 def expected_knowledge_settings_tour_steps() -> int:
     """Step count for smoke tests — keep in sync with build_settings_knowledge_tour."""
-    # welcome + triggers(5) + search(3) + library pro(3) + retrieval(1) + web discovery(14)
+    # welcome + triggers(5) + search(4) + library pro(3) + retrieval(1) + deep research(1) + web discovery(14)
     # + live sources(1) + provider status(1) + custom(10) + presets(11)
     # + diagnostics(4) + advanced embedding(8) + finish
-    return 1 + 5 + 3 + 3 + 1 + 14 + 1 + 1 + 10 + 11 + 4 + 8 + 1  # 63
+    return 1 + 5 + 4 + 3 + 1 + 1 + 14 + 1 + 1 + 10 + 11 + 4 + 8 + 1  # 65
 
 
 def _enter_provider_status(host) -> None:
@@ -125,7 +130,7 @@ def build_settings_knowledge_tour(host) -> OnboardingTour:
             title="Knowledge settings",
             body=(
                 "This page walks top to bottom: library search, embeddings, Library Pro "
-                "depth, retrieval, web discovery, live sources, custom tools, diagnostics, "
+                "depth, retrieval, deep research, web discovery, live sources, custom tools, diagnostics, "
                 "and advanced embedding overrides."
             ),
             on_enter=_open,
@@ -213,6 +218,17 @@ def build_settings_knowledge_tour(host) -> OnboardingTour:
             target_getter=lambda h: _sv(h).download_all_search_presets_btn,
             on_enter=_open_search_bootstrap,
         ),
+        OnboardingStep(
+            step_id="relevance_reranker",
+            title="Relevance reranker",
+            body=(
+                "A small model on your computer checks how well each source, library passage and "
+                "saved memory fits your question, so that Qube can drop what is off-topic. Without "
+                "it, Qube uses the search ranking only."
+            ),
+            target_getter=lambda h: _sv(h).knowledge_reranker_toggle,
+            on_enter=_open_relevance_reranker,
+        ),
         # --- Library Pro depth ---
         OnboardingStep(
             step_id="library_pro_depth",
@@ -260,6 +276,16 @@ def build_settings_knowledge_tour(host) -> OnboardingTour:
             ),
             target_getter=lambda h: _sv(h).retrieval_profile_selector,
             on_enter=_open_retrieval_profile,
+        ),
+        OnboardingStep(
+            step_id="deep_research_depth",
+            title="Deep research depth",
+            body=(
+                "How far @research goes: how many searches it makes, and how long the report gets. "
+                "Thorough needs a Qube Pro license."
+            ),
+            target_getter=lambda h: _sv(h).deep_research_profile_selector,
+            on_enter=lambda h: _open_anchor(h, "deep_research_profile"),
         ),
         # --- Web search discovery (page order) ---
         OnboardingStep(

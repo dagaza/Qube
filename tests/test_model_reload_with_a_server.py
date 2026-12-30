@@ -17,6 +17,7 @@ import workers.llm_worker as llm_worker
 import workers.native_llama_engine as engine_mod
 from tests.external_engine_bench import QUESTION, ExternalBench, Turn
 from tests.fixtures.fake_inference_server import FakeInferenceServer, Pause, finish, stream, text
+from tests.fixtures.timers import wait_for_timer
 
 
 @pytest.fixture
@@ -94,7 +95,7 @@ def test_a_reload_that_waited_is_forgotten_with_the_switch_to_a_server(bench, mo
     monkeypatch.setattr(worker, "isRunning", lambda: True)
     monkeypatch.setattr(worker, "cancel_generation", MagicMock())
     worker.set_context_window(worker.context_window - 1024)
-    QTest.qWait(60)
+    wait_for_timer(worker._native_reload_timer)
     assert bench.waiting == [True]
     worker.set_engine_mode("external")
     assert bench.waiting == [True, False]
@@ -115,7 +116,7 @@ def test_the_window_says_nothing_about_a_local_load_once_a_server_answers(main_w
         if when.startswith("after"):
             main_window._on_native_engine_status_update("Loading native model…")
             if when == "after it was announced":
-                QTest.qWait(80)
+                wait_for_timer(main_window._native_load_notice_timer)
                 assert not main_window.conversations_view.composer_model_status.isHidden()
                 assert len(main_window.notification_center._toasts) == 1
             worker.engine_mode = "external"
@@ -124,7 +125,7 @@ def test_the_window_says_nothing_about_a_local_load_once_a_server_answers(main_w
         else:
             worker.engine_mode = "external"
             main_window._on_native_engine_status_update("Loading native model…")
-        QTest.qWait(80)
+        wait_for_timer(main_window._native_load_notice_timer)
         assert main_window.conversations_view.composer_model_status.isHidden()
         assert main_window.notification_center._toasts == []
     finally:
