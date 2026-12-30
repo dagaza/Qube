@@ -1,11 +1,20 @@
-# What's new in Qube 1.6.0 and its help (v1.0.79)
+# What's new in Qube 1.6.1 and its help (v1.0.84)
 
 ## Common questions
 
+- What's new in Qube 1.6.1?
 - What's new in Qube 1.6.0?
 - What changed in the help documentation?
 - How do I search built-in help from chat?
 - Where is the full documentation index?
+
+## New in Qube 1.6.1
+
+1. **[Themes](../features/settings/themes.md)** — switching between the dark and the light theme no longer takes seconds.
+2. **[Local models](../faq/hardware-tuning-internal-engine.md)** — typing a new **Context limit** no longer reloads the model at each digit: press Enter or leave the field to apply it. A notification says when a changed setting reloads the model, and the reload waits for the running reply.
+3. **[External servers](../faq/internal-engine-vs-external-server.md)** — when a model goes round in circles while it thinks, Qube stops it, asks again without thinking, and tells you so.
+4. **Notifications** — they no longer react to Enter while you type.
+5. **Settings** — the guided tours are up to date, and links to a card open that card.
 
 ## New in Qube 1.6.0
 
