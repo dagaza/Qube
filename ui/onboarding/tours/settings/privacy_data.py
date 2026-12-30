@@ -78,11 +78,21 @@ def build_settings_privacy_data_tour(host) -> OnboardingTour:
             on_enter=_open_web,
         ),
         OnboardingStep(
+            step_id="diagnostics_detail",
+            title="Technical detail in @diagnostics",
+            body=(
+                "Lets the diagnostics tool in chat include excerpts of the technical log. The text "
+                "of your prompts stays out."
+            ),
+            target_getter=lambda h: _sv(h).privacy_data_diagnostics_technical_toggle,
+            on_enter=_open_web,
+        ),
+        OnboardingStep(
             step_id="what_leaves_device",
             title="What leaves your device",
             body=(
-                "Plain-language summary of outbound web discovery traffic for the "
-                "current privacy tier — updates when you change tier."
+                "Plain-language summary of what goes out: to the AI model, when a server answers, "
+                "and to web search on the current privacy tier. It follows your settings."
             ),
             target_getter=lambda h: _sv(h).privacy_data_what_leaves_card,
             on_enter=_open_web,

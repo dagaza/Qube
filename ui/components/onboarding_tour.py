@@ -39,6 +39,7 @@ class OnboardingStep:
     predicate: StepPredicate = None
     predicate_hint: str = ""
     body_getter: BodyGetter = None
+    applies: StepPredicate = None  # asked each time, as the answer can change during the tour; None: always
 
 
 def _pad_rect(rect: QRect, margin: int) -> QRect:
@@ -76,6 +77,18 @@ def _scroll_target_into_view(
         return
     for scroll in _scroll_areas_for_widget(target):
         scroll.ensureWidgetVisible(target, x_margin, y_margin)
+        if scroll.horizontalScrollBarPolicy() == Qt.ScrollBarPolicy.ScrollBarAlwaysOff:
+            scroll.horizontalScrollBar().setValue(0)  # the user couldn't move it back
+
+
+def _open_card_of(target: QWidget | None) -> None:
+    """Open the settings card that a step's control is in, when it is collapsed."""
+    node = target
+    while node is not None:
+        handle = getattr(node.layout(), "_settings_collapsible_handle", None)
+        if handle is not None and not handle.expanded:
+            handle.set_expanded(True)
+        node = node.parentWidget()
 
 
 def _target_menu_global_rect(target: QWidget | None) -> QRect:
@@ -587,13 +600,20 @@ class OnboardingTour:
         if self._on_finished:
             self._on_finished()
 
+    def _shown(self) -> list[int]:
+        """The steps that apply now."""
+        return [i for i, step in enumerate(self._steps) if step.applies is None or step.applies(self._host)]
+
     def back(self) -> None:
-        if not self._active or self._index <= 0:
+        if not self._active:
+            return
+        earlier = [i for i in self._shown() if i < self._index]
+        if not earlier:
             return
         step = self._steps[self._index]
         target = step.target_getter(self._host) if step.target_getter else None
         _close_active_dropdowns(target)
-        self._index -= 1
+        self._index = earlier[-1]
         self._enter_step(self._index)
 
     def next(self) -> None:
@@ -604,10 +624,11 @@ class OnboardingTour:
             return
         target = step.target_getter(self._host) if step.target_getter else None
         _close_active_dropdowns(target)
-        if self._index >= len(self._steps) - 1:
+        later = [i for i in self._shown() if i > self._index]
+        if not later:
             self.finish()
             return
-        self._index += 1
+        self._index = later[0]
         self._enter_step(self._index)
 
     def refresh_layout(self) -> None:
@@ -623,6 +644,7 @@ class OnboardingTour:
         step = self._steps[index]
         if step.on_enter:
             step.on_enter(self._host)
+        _open_card_of(step.target_getter(self._host) if step.target_getter else None)
         QTimer.singleShot(0, self._refresh_step_ui)
 
     def _refresh_step_ui(self) -> None:
@@ -637,8 +659,9 @@ class OnboardingTour:
         else:
             self._overlay.set_spotlight_global_rect(QRect())
 
-        total = len(self._steps)
-        self._panel.step_lbl.setText(f"Step {self._index + 1} of {total}")
+        shown = self._shown()
+        number = max(1, sum(i <= self._index for i in shown))
+        self._panel.step_lbl.setText(f"Step {number} of {len(shown)}")
         self._panel.title_lbl.setText(step.title)
         body_text = step.body_getter(self._host) if step.body_getter else step.body
         self._panel.body_lbl.setText(body_text)
@@ -650,10 +673,10 @@ class OnboardingTour:
         else:
             self._panel.hint_lbl.hide()
 
-        self._panel.back_btn.setEnabled(self._index > 0)
+        self._panel.back_btn.setEnabled(any(i < self._index for i in shown))
         self._panel.next_btn.setEnabled(predicate_ok)
         self._panel.next_btn.setText(
-            "Finish" if self._index >= total - 1 else "Next"
+            "Next" if any(i > self._index for i in shown) else "Finish"
         )
         content_key = (
             self._panel.step_lbl.text(),

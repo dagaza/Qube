@@ -286,6 +286,7 @@ def build_section(host, *, is_dark: bool) -> QWidget:
         "Reset to default to return to Kokoro.",
     )
     layout.addWidget(tts_card)
+    host.help_tts_models_card = tts_card  # the Help tour points at it, and at the next one
 
     # --- Wakeword models card ---
     wakeword_card, wakeword_card_layout = begin_settings_section_card(host, is_dark=is_dark)
@@ -304,6 +305,7 @@ def build_section(host, *, is_dark: bool) -> QWidget:
         "will fail.",
     )
     layout.addWidget(wakeword_card)
+    host.help_wakeword_models_card = wakeword_card
 
     uninstall_card, uninstall_card_layout = begin_settings_section_card(host, is_dark=is_dark)
     uninstall_form = add_settings_card_form(uninstall_card_layout)

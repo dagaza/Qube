@@ -217,9 +217,10 @@ def _resolve_collapsible_handle_near(widget: QWidget):
     for _ in range(12):
         if node is None:
             break
-        handle = getattr(node, "_settings_collapsible_handle", None)
-        if isinstance(handle, SettingsCollapsibleCardHandle):
-            return handle
+        for owner in (node, node.layout()):  # the card's layout holds it
+            handle = getattr(owner, "_settings_collapsible_handle", None)
+            if isinstance(handle, SettingsCollapsibleCardHandle):
+                return handle
         title_lbl = getattr(node, "title_lbl", None)
         if title_lbl is not None:
             handle = getattr(title_lbl, "_settings_collapsible_handle", None)
@@ -243,7 +244,7 @@ def _find_settings_anchor_target(page: QWidget, anchor: str):
         handle = getattr(lbl, "_settings_collapsible_handle", None)
         if isinstance(handle, SettingsCollapsibleCardHandle):
             return handle.wrapper, handle
-        return lbl, None
+        return lbl, _resolve_collapsible_handle_near(lbl)  # a heading inside a card, which can be closed
 
     for wrapper in page.findChildren(QWidget):
         if wrapper.property("settings_anchor") != want:
@@ -273,6 +274,7 @@ def _scroll_settings_target_into_view(
         y = max(bar.minimum(), min(bar.maximum(), pos.y() - top_margin))
         bar.setValue(y)
     scroll.ensureWidgetVisible(target, 0, top_margin)
+    scroll.horizontalScrollBar().setValue(0)  # it is hidden: the user couldn't move the page back
 
 
 class SettingsView(
@@ -440,8 +442,9 @@ class SettingsView(
             QTimer.singleShot(120, lambda: self._apply_settings_anchor_scroll(anchor))
 
     def _apply_settings_anchor_scroll(self, anchor: str) -> bool:
-        scroll = self.settings_section_stack.currentWidget()
-        if scroll is None or not isinstance(scroll, QScrollArea):
+        pane = self.settings_section_stack.currentWidget()
+        scroll = next((s for s in self._section_scroll_by_id.values() if s.parentWidget() is pane), None)
+        if scroll is None:
             return False
         page = scroll.widget()
         if page is None:
