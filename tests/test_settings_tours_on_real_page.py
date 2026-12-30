@@ -130,3 +130,25 @@ def test_a_link_to_a_card_opens_it_and_scrolls_to_it(fresh_main_window, qtbot, e
     bar.setValue(0)
     settings.select_settings_section(section_id, anchor=anchor)
     qtbot.waitUntil(lambda: bar.value() > 0, timeout=1000)
+
+
+@pytest.mark.ui
+@pytest.mark.parametrize(
+    ("section_id", "headings"),
+    [
+        ("ai.models", ["Local models", "Startup", "Chat style", "Reasoning skills"]),
+        ("voice.audio", ["Wakeword", "Speech Detection", "Advanced Voice & Audio Options", "Speech-to-text (STT)", "Text-to-speech (TTS)"]),
+    ],
+)
+def test_every_heading_of_a_card_is_on_the_page(fresh_main_window, qtbot, engine, section_id, headings):
+    from PyQt6.QtWidgets import QLabel
+
+    engine("internal")
+    settings = _settings_page(fresh_main_window, qtbot, section_id, "internal")
+    if section_id == "ai.models":  # and after a while with a server, which hides some
+        for mode in ("external", "internal"):
+            engine(mode)
+            settings._sync_ai_provider_enabled_for_inference(mode)
+    page = settings._section_scroll_by_id[section_id].widget()
+    shown = [label.text() for label in page.findChildren(QLabel) if label.isVisible()]
+    assert [h for h in headings if shown.count(h) != 1] == []

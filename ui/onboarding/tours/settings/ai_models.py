@@ -181,7 +181,7 @@ def build_settings_ai_models_tour(host) -> OnboardingTour:
                 "or a story. It doesn't apply to answers from your library or the web."
             ),
             target_getter=lambda h: _sv(h).chat_personality_toggle,
-            on_enter=lambda h: _open_anchor(h, "skills"),
+            on_enter=lambda h: _open_anchor(h, "chat_style"),
         ),
         OnboardingStep(
             step_id="reasoning_skills",

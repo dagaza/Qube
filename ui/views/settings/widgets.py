@@ -482,7 +482,7 @@ def add_subsection_to_form(
     )
 
     handle = resolve_collapsible_handle_for_form(form)
-    if handle is not None:
+    if handle is not None and not handle.title_lbl.text():  # a later heading stands inside the card
         return apply_collapsible_card_title(handle, text, anchor=anchor)
     lbl = make_subsection_label(text, anchor=anchor)
     form.addRow(lbl)
@@ -498,7 +498,7 @@ def add_subsection_to_layout(
     )
 
     handle = resolve_collapsible_handle_for_layout(layout)
-    if handle is not None:
+    if handle is not None and not handle.title_lbl.text():  # a later heading stands inside the card
         return apply_collapsible_card_title(handle, text, anchor=anchor)
     lbl = make_subsection_label(text, anchor=anchor)
     layout.addWidget(lbl)
