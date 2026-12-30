@@ -95,7 +95,7 @@ See [Generation parameters FAQ](generation-parameters.md) for how prompt pieces 
 ## External Server: temperature and sampling
 
 - **On this computer,** the server gets your **Temperature** and the advanced sampling settings, as far as it knows them.
-- **On your network or the internet,** the model's own settings apply, because whoever runs the server usually chose them. A note under **Temperature** in Settings says so. Qube's background jobs still ask for a low temperature.
+- **On your network or the internet,** the model's own settings apply, because whoever runs the server usually chose them. A note under **Temperature** in Settings says so. There is one exception: a model that was seen to think in circles, see [below](#external-server-when-a-model-thinks-first). Qube's background jobs still ask for a low temperature.
 - **To change that,** choose **Temperature and other sampling** under **More options** in **Manage connections**.
 - If a server refuses one of these settings, Qube sends the request again without it and remembers that.
 
@@ -111,7 +111,7 @@ Reasoning models such as Qwen3 or gpt-oss think before they answer.
 - **Models that always think:** some models, or their servers, don't let Qube switch the thinking off. The button then goes away, and Qube tries again after a restart. Look for a setting on the server, or choose another model.
 - **Background jobs:** for jobs such as picking out memories, Qube switches the thinking off by itself where the server allows it. The button doesn't change that. Deep research's report follows the button.
 - **Its length:** Qube gives such a model extra room for thinking, so that **Max reply tokens** counts for the answer.
-- **No answer after the thinking:** Qube asks once more without the thinking, where the server allows it. It also does so as soon as it notices that a model only repeats itself while it thinks. A line in the chat says so. Otherwise see **Thinking in circles**, **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
+- **No answer after the thinking:** Qube asks once more without the thinking, where the server allows it. It also does so as soon as it notices that a model only repeats itself while it thinks. A line in the chat says so. From your next question on, Qube also asks llama.cpp's server, LM Studio, Ollama or vLLM to let this model repeat itself less while it thinks (a presence penalty of 1.5). Where Qube's sampling settings apply, a value of your own stays. **Test connection** makes Qube forget this. Otherwise see **Thinking in circles**, **Spent the whole reply on thinking** and **Stopped after thinking** in the next section.
 
 ## External Server: when a reply fails
 

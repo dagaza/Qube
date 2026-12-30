@@ -74,6 +74,12 @@ def test_a_model_that_thinks_only_when_asked(bench) -> None:
     assert "Thinks before it answers: only when asked" in model and sum("Thinks" in line for line in model) == 1
 
 
+def test_a_model_that_was_seen_to_think_in_circles(bench) -> None:
+    at = bench.add(server_type="vllm")
+    ConnectionStore().learn(at, "m", circles=True)
+    assert "Was seen to think in circles: yes" in lines_of(connection_report(at), "Model")
+
+
 def test_everything_there_is_to_say(bench) -> None:
     server = bench.server
     server.pages |= {"/v1/models": {"data": [{"id": "m", "owned_by": "vllm", "max_model_len": 8192}, {"id": "bge-m3"}]}, "/version": {"version": "0.36.0"}}

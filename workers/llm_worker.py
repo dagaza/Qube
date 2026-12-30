@@ -61,7 +61,7 @@ from core.app_settings import (
 )
 from core.prompt_blocks import build_prompt_blocks, resolve_retrieval_wrapper_mode
 from core.inference import consent, telemetry
-from core.inference.capabilities import answers_for_another, request_fields, uses_prompt_cache
+from core.inference.capabilities import against_circles, answers_for_another, request_fields, uses_prompt_cache
 from core.inference import egress
 from core.inference.client import inference_client
 from core.inference.connections import ConnectionStore, InferenceConnection, model_name
@@ -3244,6 +3244,8 @@ class LLMWorker(QThread):
                 connection, asked, max_tokens=max_tokens * times + (0 if fields else room), sampling={"temperature": temperature},
                 window=_window_of(_server_of(self)), stream=True, job=True, count=_token_estimate(self),
             )
+            if room and not fields:  # it may think
+                payload |= against_circles(connection, facts, payload)
             reader = inference_client.stream_chat(connection, payload | (fields or on), timeouts=(30, read_timeout_s), model=self._external_model_name(), task=task)
             try:
                 return read(reader.events(job_cancel.is_set), keep=think and not fields)
@@ -3311,6 +3313,7 @@ class LLMWorker(QThread):
                 if isinstance(event, Reasoning) and guard.observe(event.text):  # it only repeats itself (CV123)
                     logger.warning("[LLM] %s: the model thinks in circles (%s); leaving the reply.", task, guard.trip_reason)
                     in_circles, end = True, "length"
+                    ConnectionStore().learn(connection, self._external_model_name(), circles=True)
                     break
             reply = JobReply(text, end, reasoned, "".join(thoughts))
             if keep and (thinking := "".join(shown).strip()):
@@ -6456,6 +6459,8 @@ class LLMWorker(QThread):
                     window=_window_of(_server_of(self)), stream=True, count=count,
                 )
                 payload.update(on or SWITCHES.get(switch, {}))
+                calmer = against_circles(connection, facts, payload) if thinks and not switch else {}
+                payload.update(calmer)
                 max_tokens = payload["max_tokens"]
                 self._safe_truth_diff_l1_engine_request(payload)
                 reader = self._active_stream = inference_client.stream_chat(
@@ -6503,10 +6508,13 @@ class LLMWorker(QThread):
                 self._learn_whether_it_waits_to_be_asked(connection, reply)
             if asked_without:
                 self._learn_about_the_switch(connection, switch, reply)
+            if reply.in_circles:
+                ConnectionStore().learn(connection, self._external_model_name(), circles=True)
             if reply.answer_as_reasoning:
                 self._turn_reasoning_text, self._turn_reasoning_info = "", {}  # not saved a second time, as thinking
             if reply.reasoned and not reply.text.strip() and (reply.in_circles or reply.finish in ("stop", "length")) and not self._cancel_requested:
                 self._close_active_stream()
+                payload = {field: value for field, value in payload.items() if field not in calmer}
                 reply = self._answer_without_thinking(connection, payload, reply, answer_limit, _new_consumer)
             if reply.guard:
                 self._mark_stream_degeneration_cancelled()
