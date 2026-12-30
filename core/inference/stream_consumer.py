@@ -16,9 +16,9 @@ from core.inference.errors import Failure, RequestFailed, from_end, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, StreamEvent, Usage
 from core.inference.stream_reader import Opened, Retrying
+from core.inference.thought_guard import ThoughtGuard
 from core.output_artifact_strip import strip_output_artifacts
 from core.reasoning_channel import CUT_SHORT_LOOP, REASONING_STREAM_EXTRA_S
-from core.stream_repetition_guard import create_stream_repetition_guard
 
 logger = logging.getLogger("Qube.LLM")
 
@@ -79,7 +79,7 @@ class TurnStreamConsumer:
         self._replace_shown = False
         self._answer_limit: int | None = None
         self._unmarked = self._without_thinking = self._is_off = self._finding_out = False
-        self._thought_guard: Guard = create_stream_repetition_guard()
+        self._thought_guard: Guard = ThoughtGuard()
         self._thoughts = ""  # what came in the field for reasoning
         self._answer_pieces = 0
 

@@ -74,6 +74,7 @@ from core.inference.sse import Content, Finish, Reasoning, StreamError, Usage
 from core.inference.stream_consumer import StreamCallbacks, TurnResult, TurnStreamConsumer
 from core.inference.stream_reader import Retrying
 from core.inference.thinking import CHAT_ALLOWANCE_TOKENS, STAYS, SWITCHES, WHEN_ASKED, JobReply, ask, ask_without, asks_for, not_known_to, switches_for, thinks_by_itself
+from core.inference.thought_guard import ThoughtGuard
 from core.inference.token_count import TokenEstimate, next_ratio, valid_ratio
 from core.inference.waiting import unless as _unless
 from core.message_lines import message_lines, one_line, restore_lines
@@ -3262,7 +3263,7 @@ class LLMWorker(QThread):
             thoughts: list[str] = []
             shown: list[str] = []  # the thinking wherever it came, for the block above the report
             began = ended = 0.0
-            guard, in_circles = create_stream_repetition_guard(), False
+            guard, in_circles = ThoughtGuard(), False
 
             def noted() -> Iterator[Any]:
                 for event in events:
