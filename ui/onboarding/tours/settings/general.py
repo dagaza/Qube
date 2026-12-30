@@ -57,6 +57,26 @@ def build_settings_general_tour(host) -> OnboardingTour:
             on_enter=lambda h: open_settings_section(h, "general", anchor="composer"),
         ),
         OnboardingStep(
+            step_id="keep_document",
+            title="Keep a document attached",
+            body=(
+                "A library document you attach stays on the chat for the messages that follow, "
+                "until you remove it."
+            ),
+            target_getter=lambda h: _sv(h).composer_keep_document_attached_cb,
+            on_enter=lambda h: open_settings_section(h, "general", anchor="composer"),
+        ),
+        OnboardingStep(
+            step_id="document_scope_hint",
+            title="Document hint",
+            body=(
+                "Shows a short label above the composer while a document is attached to the chat, "
+                "so you can see that answers are scoped to it."
+            ),
+            target_getter=lambda h: _sv(h).composer_show_sticky_document_scope_hint_cb,
+            on_enter=lambda h: open_settings_section(h, "general", anchor="composer"),
+        ),
+        OnboardingStep(
             step_id="hardware_hints",
             title="Hardware-aware Model Manager",
             body=(

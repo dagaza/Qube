@@ -21,11 +21,11 @@ def _expected_diagnostic_log_steps(category: str) -> int:
 
 
 def _expected_advanced_tour_steps() -> int:
-    return 1 + 1 + 1  # welcome + json + finish
+    return 1 + 1 + 1 + 1  # welcome + json + network + finish
 
 
 def _expected_privacy_data_tour_steps() -> int:
-    return 6 + _expected_diagnostic_log_steps("audit") + 1
+    return 7 + _expected_diagnostic_log_steps("audit") + 1
 
 
 def _expected_diagnostics_tour_steps() -> int:
@@ -44,15 +44,15 @@ def _expected_knowledge_tour_steps() -> int:
 
 SETTINGS_SECTION_TOURS: tuple[tuple[str, str, int], ...] = (
     ("settings.voice_audio", "voice.audio", 29),
-    ("settings.ai_models", "ai.models", 15),
+    ("settings.ai_models", "ai.models", 21),
     ("settings.memory", "memory", 7),
     ("settings.knowledge", "knowledge", _expected_knowledge_tour_steps()),
     ("settings.integrations", "integrations", 5),
-    ("settings.general", "general", 6),
+    ("settings.general", "general", 8),
     ("settings.appearance_themes", "appearance.themes", 16),
     ("settings.companion_desktop", "companion.desktop", 28),
     ("settings.notifications", "notifications", 10),
-    ("settings.help", "help", 4),
+    ("settings.help", "help", 11),
     ("settings.about", "about", 3),
     ("settings.contact_feedback", "contact.feedback", 4),
     ("settings.privacy_data", "privacy.data", _expected_privacy_data_tour_steps()),
@@ -97,10 +97,16 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
     "settings.ai_models": (
         "engine_selector",
         "provider_selector",
+        "connections_btn",
+        "external_model_row",
         "local_gguf_list",
         "auto_load_last_model_cb",
         "llm_temp_spin",
         "instructions_card",
+        "chat_personality_toggle",
+        "skills_enabled_toggle",
+        "your_skills_btn",
+        "advanced_engine_toggle",
         "advanced_hardware_toggle",
         "gpu_layers_slider",
         "cpu_threads_slider",
@@ -128,6 +134,8 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
         "embedding_mode_selector",
         "download_base_embedding_btn",
         "download_all_search_presets_btn",
+        "knowledge_reranker_toggle",
+        "deep_research_profile_selector",
         "library_pro_card",
         "library_precision_ingest_toggle",
         "library_precision_rerank_toggle",
@@ -195,6 +203,8 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
         "general_language_card",
         "profile_units_selector",
         "composer_bare_mention_routing_cb",
+        "composer_keep_document_attached_cb",
+        "composer_show_sticky_document_scope_hint_cb",
         "model_manager_hardware_suggestions_cb",
     ),
     "settings.appearance_themes": (
@@ -248,6 +258,13 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
     "settings.help": (
         "replay_local_llm_tour_btn",
         "open_composer_mention_guide_btn",
+        "open_qube_documentation_btn",
+        "open_backup_restore_guide_btn",
+        "open_custom_sources_settings_btn",
+        "open_my_knowledge_settings_btn",
+        "help_tts_models_card",
+        "help_wakeword_models_card",
+        "uninstall_open_backup_settings_btn",
     ),
     "settings.about": ("check_for_updates_btn", "open_qube_website_btn"),
     "settings.contact_feedback": ("report_bug_btn", "request_feature_btn"),
@@ -257,6 +274,7 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
         "privacy_data_session_audit_hint",
         "privacy_data_privacy_tier_selector",
         "privacy_data_internet_hybrid_toggle",
+        "privacy_data_diagnostics_technical_toggle",
         "privacy_data_what_leaves_card",
     ),
     "settings.diagnostics": ("open_logs_folder_btn",),
@@ -265,7 +283,7 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
         "import_license_btn",
         "remove_license_btn",
     ),
-    "settings.advanced": ("open_settings_json_btn",),
+    "settings.advanced": ("open_settings_json_btn", "system_certificates_toggle"),
     "settings.system_backup": (
         "state_backup_overview_hint",
         "state_backup_auto_enabled_toggle",

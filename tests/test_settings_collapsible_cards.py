@@ -82,6 +82,26 @@ class TestSettingsCollapsibleCards(unittest.TestCase):
         handle = host._settings_collapsible_cards_by_section["voice.audio"][0]
         self.assertEqual(handle.title_lbl.text(), "Devices")
 
+    def test_a_second_heading_stands_inside_the_card(self) -> None:
+        """It replaced the card's title, so the first heading was missing on screen."""
+        host = QWidget()
+        host._current_settings_section_id = "voice.audio"
+        host._settings_section_cards = []
+        host._settings_collapsible_cards_by_section = {}
+
+        _wrapper, card_layout = begin_settings_section_card(host, is_dark=True)
+        form_host, form = prepare_settings_card_form(card_layout)
+        first = add_subsection_to_form(form, "Wakeword", anchor="wakeword")
+        second = add_subsection_to_form(form, "Speech Detection")
+        card_layout.addWidget(form_host)
+
+        handle = host._settings_collapsible_cards_by_section["voice.audio"][0]
+        self.assertIs(first, handle.title_lbl)
+        self.assertEqual(first.text(), "Wakeword")
+        self.assertEqual(first.property("settings_anchor"), "wakeword")
+        self.assertEqual(second.text(), "Speech Detection")
+        self.assertTrue(handle.card.isAncestorOf(second))
+
     def test_header_hidden_until_title_applied(self) -> None:
         host = QWidget()
         host._current_settings_section_id = "voice.audio"

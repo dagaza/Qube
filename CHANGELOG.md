@@ -7,6 +7,9 @@
 - **Local models:** A reload for a changed setting waits until Qube has finished its reply. Before, it stopped the reply.
 
 ### Fixed
+- **Guided tours:** The tour of **Settings → AI & Models** is up to date: it now shows **Manage connections**, **Model**, chat style, skills and the auxiliary model, and only what applies to the engine you use. With an external server, most of its steps pointed at nothing. The tours of **Knowledge**, **General**, **Help**, **Privacy & data** and **Advanced** show what they left out, too.
+- **Settings:** Links to one card of a settings page, such as **Open My knowledge**, go to that card again and open it when it is collapsed. The guided tours do so, too.
+- **Settings:** Headings that were missing are back: **Local models** and **Chat style** in **AI & Models**, and **Wakeword**, **Advanced Voice & Audio Options** and **Speech-to-text (STT)** in **Voice & Audio**.
 - **Themes:** Switching between the dark and the light theme is much faster. After a first start, and once you had opened **Settings**, it could take several seconds. The window now also fades softly from one to the other.
 - **Settings:** Changing between British and American English no longer breaks **Settings** until a restart. Before, a click on a section caused an error, most cards kept the colours of the old theme, and the tools panel and **Settings** no longer followed each other.
 - **Conversations:** The **Deep Research** button above the message field is no longer cut off in a narrow window. Where there is little room, it says **Research**.
