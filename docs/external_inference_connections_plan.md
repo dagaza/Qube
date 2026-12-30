@@ -3517,7 +3517,7 @@ Stop, report, and wait for the owner when any of these happens:
 - **The owner's checks on screen of Phases 1 to 3 are complete** (2026-12-29), mostly against llama-server on another computer. The findings CV111 to CV122 are fixed (PR #164, `beb7a38b`). Not done: part B of gate 2's list (HTTPS through a reverse proxy, by hand; checked from the terminal in C15b and C15c), and the Wakeword Test Lab with a real microphone.
 - Beside the plan: the tools panel names the server (PR #162), and voice is off after a first start (PR #163).
 - **Release 1.6.0 with Phases 0 to 3 is published** (2026-12-29, PR #165, `e403a218`). The work on this plan stops here (CD82).
-- CV123 is built on `fix/thinking-in-circles` (PR #166), and CD83 on `feat/penalty-after-circles`.
+- CV123 (PR #166, `6a7903a0`) and CD83 (PR #167, `2d64c852`) are merged and part of release 1.6.1.
 - **Next:** nothing in this plan, until CD82's reasons to come back apply.
 - **Phase 3's order:** C21a, C21b, C21c, C21d, C22a, C22b, C22c, C23a, C23b, C21e.
 - **Phase 2's order:** C15a, C17a, C17b, C17c, C15b, C15c, C15g, C16a, C16b, C15d, C15e, C15f, C18.
@@ -3634,8 +3634,8 @@ Update this paragraph at the end of every session.
 | 2026-12-29 | Phase 4 | Not started | — | The owner's decision: stop after the release of Phases 0 to 3 (CD82) |
 | 2026-12-29 | Phases 1 to 3 on screen | Passed | #164, `beb7a38b` | The owner's checks, gate 3's list and gate 2's without its part B. CV111 to CV122 found and fixed; CV123 is open |
 | 2026-12-29 | Release 1.6.0 | Published | #165, `e403a218` | With Phases 0 to 3 |
-| 2026-12-29 | CV123 | Built | — | Thinking in circles is noticed on servers, too |
-| 2026-12-30 | CD83 | Built | — | A model that thinks in circles is asked to repeat itself less |
+| 2026-12-29 | CV123 | Merged | #166, `6a7903a0` | Thinking in circles is noticed on servers, too |
+| 2026-12-30 | CD83 | Merged | #167, `2d64c852` | A model that thinks in circles is asked to repeat itself less |
 
 ---
 
