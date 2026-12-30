@@ -5,12 +5,18 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QEvent
 from PyQt6.QtGui import QKeyEvent
 from PyQt6.QtWidgets import (
+    QAbstractSlider,
+    QAbstractSpinBox,
     QApplication,
+    QComboBox,
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
+    QPlainTextEdit,
     QProgressBar,
     QPushButton,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -78,6 +84,15 @@ def notification_toast_stylesheet(
             """
 
 
+def _keeps_the_keyboard(widget: QWidget | None) -> bool:
+    """Whether someone may be typing into it, or moving it with the arrow keys."""
+    if isinstance(widget, QAbstractSlider):
+        return True
+    if isinstance(widget, QComboBox):
+        return widget.isEditable()
+    return isinstance(widget, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)) and not widget.isReadOnly()
+
+
 class AppNotificationToast(QFrame):
     """Single dismissible toast card."""
 
@@ -135,7 +150,7 @@ class AppNotificationToast(QFrame):
         if request.action_label and request.action_id:
             action_row = QHBoxLayout()
             action_row.addStretch(1)
-            self._action_btn = QPushButton(request.action_label)
+            self._action_btn = QPushButton(request.action_label.replace("&", "&&"))  # one "&" would mark a shortcut key
             self._action_btn.setObjectName("AppNotificationAction")
             apply_brand_primary(self._action_btn)
             self._action_btn.setAutoDefault(True)
@@ -165,11 +180,19 @@ class AppNotificationToast(QFrame):
 
         self.apply_theme(view_resolved_theme(self).is_dark)
 
+    def height_for(self, width: int) -> int:
+        """The height that shows all of the text; right before the toast was ever on screen, too."""
+        for widget in (self, *self.findChildren(QWidget)):
+            widget.ensurePolished()  # the fonts come from the style sheet
+        self.layout().invalidate()
+        return self.heightForWidth(width)
+
     def restart_auto_dismiss(self, request: AppNotificationRequest) -> None:
         """Reset auto-dismiss and countdown when deduping the same toast."""
         self._request = request
         self._title.setText(request.title)
         self._body.setText(request.body)
+        self._auto_timer.stop()  # this text may be there to stay
         if request.auto_dismiss_ms > 0:
             self._auto_timer.start(request.auto_dismiss_ms)
             if self._countdown_bar is not None and request.show_countdown:
@@ -281,7 +304,6 @@ class AppNotificationCenter(QWidget):
         self._stack = QVBoxLayout(self)
         self._stack.setContentsMargins(0, 0, 0, 0)
         self._stack.setSpacing(self._SPACING)
-        self._stack.addStretch(1)
 
         self._toasts: list[AppNotificationToast] = []
         self._toast_by_dedupe: dict[str, AppNotificationToast] = {}
@@ -293,7 +315,8 @@ class AppNotificationCenter(QWidget):
         return bool(self._toasts) and self.isVisible()
 
     def focus_top_toast(self) -> None:
-        if not self._toasts:
+        """Let Enter press the newest toast's button, but never take the keyboard from someone who is typing."""
+        if not self._toasts or self._toasts[-1]._action_btn is None or _keeps_the_keyboard(QApplication.focusWidget()):
             return
         self._toasts[-1].focus_primary_action()
 
@@ -303,6 +326,9 @@ class AppNotificationCenter(QWidget):
         key = event.key()
         if key not in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Escape):
             return False
+        focused = QApplication.focusWidget()
+        if key != Qt.Key.Key_Escape and focused is not None and not self._toast_contains(focused):
+            return False  # this Enter is for a field, the composer or a button elsewhere
         return self._toasts[-1].handle_key(event)
 
     def _sync_app_event_filter(self) -> None:
@@ -325,6 +351,8 @@ class AppNotificationCenter(QWidget):
         return False
 
     def eventFilter(self, watched, event) -> bool:
+        if watched is self._host and event.type() in (QEvent.Type.Show, QEvent.Type.Resize) and self._toasts:
+            self.relayout()  # another size, or some came while the window was closed
         if event.type() == QEvent.Type.KeyPress and self.has_visible_toasts():
             modal = QApplication.activeModalWidget()
             if modal is not None and not self._toast_contains(modal):
@@ -337,6 +365,8 @@ class AppNotificationCenter(QWidget):
         self._is_dark = is_dark
         for toast in self._toasts:
             toast.apply_theme(is_dark)
+        if self._toasts:
+            self.relayout()
 
     def show_notification(self, request: AppNotificationRequest) -> None:
         if request.dedupe_key:
@@ -367,10 +397,19 @@ class AppNotificationCenter(QWidget):
         self.raise_()
         self._sync_app_event_filter()
         host_window = self._host.window()
-        if host_window is not None:
+        if host_window is not None and request.action_label:  # one without a button only tells something
             host_window.activateWindow()
         # Modal dialogs (e.g. PrestigeDialog) restore focus after exec(); defer focus.
         QTimer.singleShot(50, self.focus_top_toast)
+
+    def shows(self, event_id: str) -> bool:
+        """Whether this notification is still there: not closed, and not replaced by one with the same dedupe key."""
+        return bool(event_id) and any(toast._request.event_id == event_id for toast in self._toasts)
+
+    def dismiss(self, event_id: str) -> None:
+        for toast in list(self._toasts):
+            if event_id and toast._request.event_id == event_id:
+                self._remove_toast(toast)
 
     def _forward_action(self, action_id: str, _toast: AppNotificationToast) -> None:
         self.action_triggered.emit(action_id)
@@ -381,9 +420,12 @@ class AppNotificationCenter(QWidget):
             self._toast_by_dedupe.pop(dedupe_key, None)
 
     def _remove_toast(self, toast: AppNotificationToast) -> None:
+        had_focus = self._toast_contains(QApplication.focusWidget())
         if toast in self._toasts:
             self._toasts.remove(toast)
         self._unregister_dedupe(toast)
+        if had_focus and self._toasts:
+            self._toasts[-1].focus_primary_action()  # before Qt hands the keyboard to any other widget
         toast.setParent(None)
         toast.deleteLater()
         if not self._toasts:
@@ -393,14 +435,24 @@ class AppNotificationCenter(QWidget):
             self.relayout()
 
     def relayout(self) -> None:
+        """Give every toast the height its text needs. Older ones wait, hidden, while the window has no room for all."""
         if not self._host.isVisible():
             return
         host_w = self._host.width()
         host_h = self._host.height()
         width = min(420, max(300, host_w - 2 * self._MARGIN))
+        room = host_h - 2 * self._MARGIN
+        height = 0
+        full = False
+        for toast in reversed(self._toasts):  # the newest is always shown
+            needed = toast.height_for(width)
+            total = needed if not height else height + self._SPACING + needed
+            full = full or (height > 0 and total > room)
+            toast.setFixedHeight(needed)
+            toast.setVisible(not full)
+            if not full:
+                height = total
         self.setFixedWidth(width)
-        self.adjustSize()
-        height = self.sizeHint().height()
         x = host_w - width - self._MARGIN
         y = host_h - height - self._MARGIN
         self.setGeometry(max(0, x), max(0, y), width, height)

@@ -323,8 +323,8 @@ class AiModelsHandlersMixin:
         self.cpu_threads_value_lbl.setText(str(int(v)))
         set_internal_n_threads(int(v))
         llm = self.workers.get("llm")
-        if llm and getattr(llm, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":
-            llm.refresh_native_model_from_settings(notify_hardware_reload=True)
+        if llm:
+            llm.reload_native_model_soon()
 
     def _on_native_chat_format_changed(self, mode: str) -> None:
         if mode is not None:
@@ -427,8 +427,8 @@ class AiModelsHandlersMixin:
         set_internal_n_gpu_layers(int(v))
         self._refresh_inference_transparency_panel()
         llm = self.workers.get("llm")
-        if llm and getattr(llm, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":
-            llm.refresh_native_model_from_settings(notify_hardware_reload=True)
+        if llm:
+            llm.reload_native_model_soon()
 
     def _refresh_local_gguf_list(self) -> None:
         if not hasattr(self, "local_gguf_list"):

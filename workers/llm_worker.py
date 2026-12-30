@@ -1,4 +1,4 @@
-from PyQt6.QtCore import QThread, pyqtSignal
+from PyQt6.QtCore import QThread, QTimer, pyqtSignal
 import dataclasses
 import functools
 import json
@@ -690,6 +690,7 @@ def _helper_messages(connection: InferenceConnection, messages: list[dict[str, s
 
 class LLMWorker(QThread):
     sentence_ready = pyqtSignal(str, str)
+    native_reload_waiting = pyqtSignal(bool)  # a changed setting reloads the model after this reply; False: no more
     tts_turn_superseded = pyqtSignal(str)  # session_id — clear in-flight TTS after native retry
     token_streamed = pyqtSignal(str, str)  # session_id, token
     status_update = pyqtSignal(str)
@@ -736,6 +737,7 @@ class LLMWorker(QThread):
     }
     _THINK_IS_ON = " For simple questions, Think is best left off."  # after a thought in circles
     _SHORTENED = "\n\n[…message truncated for context window]"
+    NATIVE_RELOAD_DELAY_MS = 600  # how long the hardware settings must stay the same before the model reloads
 
     def __init__(self, embedder, store, db_manager, native_engine=None, sidecar_client=None):
         super().__init__()
@@ -750,6 +752,13 @@ class LLMWorker(QThread):
         self.db = db_manager
         self._native_engine = native_engine
         self._notify_native_hardware_reload = False
+        self._native_reload_timer = QTimer(self)
+        self._native_reload_timer.setSingleShot(True)
+        self._native_reload_timer.setInterval(self.NATIVE_RELOAD_DELAY_MS)
+        self._native_reload_timer.timeout.connect(self._reload_native_model_if_changed)
+        self._native_reload_waits = False  # for the end of the running reply
+        self.native_load_before_reload: tuple[str, int, int, int] | None = None  # for the notification about it
+        self.finished.connect(self._reload_after_the_reply)
         self._sidecar_client = sidecar_client
         self._last_native_job_cancelled = False
         self.engine_mode = get_engine_mode()
@@ -2933,6 +2942,9 @@ class LLMWorker(QThread):
             )
             return
 
+        if self._native_reload_timer.isActive() or self._native_reload_waits:  # reload before this turn, not after it
+            self._native_reload_timer.stop()
+            self._reload_native_model_if_changed()
         self._cancel_requested = False  # here, not in run(): Stop can come before the thread gets to run
         self._input_source = source
         prompt = (text or "").strip()
@@ -3506,6 +3518,9 @@ class LLMWorker(QThread):
 
         self._ensure_cross_session_server_flush()
         self.refresh_server_window()
+        if not self._wait_for_native_load():
+            self._mark_skip_enrichment("stopped_while_loading")
+            return ""
 
         history = self.db.get_session_history(self.session_id) if self.session_id else []
         # U26c: read before the history is shortened, so a long chat never counts as a new one.
@@ -7275,8 +7290,7 @@ class LLMWorker(QThread):
         self.context_window = new_val
         set_llm_context_limit(self.context_window)
         logger.debug(f"Context Window updated to {self.context_window}")
-        if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal":
-            self.refresh_native_model_from_settings(notify_hardware_reload=True)
+        self.reload_native_model_soon()
 
     def set_output_token_limit_enabled(self, enabled: bool) -> None:
         self.output_token_limit_enabled = bool(enabled)
@@ -7535,6 +7549,8 @@ class LLMWorker(QThread):
             ConnectionStore().choose_if_none()
             self.reload_connection()
         self.engine_mode = m
+        self._drop_waiting_reload()
+        self._notify_native_hardware_reload = False
         if self.isRunning():
             self.cancel_generation()
         if m == "external":
@@ -7550,6 +7566,8 @@ class LLMWorker(QThread):
         """Unload the in-process GGUF without clearing the saved model path."""
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal" or not self._native_engine:
             return
+        self._drop_waiting_reload()
+        self._notify_native_hardware_reload = False
         self.cancel_generation()
         if self.isRunning():
             for _ in range(40):
@@ -7557,6 +7575,57 @@ class LLMWorker(QThread):
                     break
                 time.sleep(0.05)
         self._native_engine.unload_model()
+
+    def reload_native_model_soon(self) -> None:
+        """Reload for a changed context limit, GPU layers or CPU threads, once the value has stopped changing.
+
+        A held arrow or a dragged slider gives many values, and each reload loads the whole model. A running reply is
+        finished first.
+        """
+        if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) == "internal" and self._native_engine:
+            self._native_reload_timer.start()  # starts over when it is running
+
+    def _native_load_settings(self) -> tuple[str, int, int, int]:
+        """What ``NativeLlamaEngine.load_model`` takes: path, GPU layers, context, threads."""
+        return (
+            resolve_internal_model_path(get_internal_model_path()),
+            get_internal_n_gpu_layers(),
+            int(getattr(self, "context_window", 4096)),
+            get_internal_n_threads(),
+        )
+
+    def _reload_native_model_if_changed(self) -> None:
+        """Not when the settings are back where they were, and not before a running reply has ended."""
+        if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal" or not self._native_engine:
+            return
+        if self._native_engine.has_load_request(*self._native_load_settings()):
+            self._drop_waiting_reload()
+            return
+        if self.isRunning():
+            if not self._native_reload_waits:
+                self._native_reload_waits = True
+                self.native_reload_waiting.emit(True)
+            return
+        self._native_reload_waits = False  # without the signal: the notification goes on to the reload
+        self.native_load_before_reload = self._native_engine.load_request()
+        self.refresh_native_model_from_settings(notify_hardware_reload=True)
+
+    def _reload_after_the_reply(self) -> None:
+        if self._native_reload_waits:
+            self._reload_native_model_if_changed()
+
+    def _drop_waiting_reload(self) -> None:
+        self._native_reload_timer.stop()
+        if self._native_reload_waits:
+            self._native_reload_waits = False
+            self.native_reload_waiting.emit(False)
+
+    def _wait_for_native_load(self) -> bool:
+        """Wait for a model that is loading: the prompt depends on its window, tokenizer and template. False: Stop."""
+        if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal":
+            return True
+        wait = getattr(self._native_engine, "wait_until_loaded", None)
+        return wait(lambda: self._cancel_requested) if callable(wait) else True
 
     def refresh_native_model_from_settings(
         self,
@@ -7573,6 +7642,7 @@ class LLMWorker(QThread):
         noop = NativeModelRefreshOutcome(attempted=False)
         if getattr(self, "engine_mode", DEFAULT_ENGINE_MODE) != "internal" or not self._native_engine:
             return noop
+        self._drop_waiting_reload()  # this load takes the newest settings
         if notify_hardware_reload:
             self._notify_native_hardware_reload = True
         if self.isRunning():
@@ -7582,7 +7652,7 @@ class LLMWorker(QThread):
                 if not self.isRunning():
                     break
                 time.sleep(0.05)
-        path = resolve_internal_model_path(get_internal_model_path())
+        path, n_gpu, n_ctx, n_threads = self._native_load_settings()
         outcome = evaluate_native_model_refresh(path, autoload=autoload)
         if outcome.missing_display_name:
             if self._native_engine:
@@ -7599,9 +7669,6 @@ class LLMWorker(QThread):
                 self._native_engine.unload_model()
             self.status_update.emit("Native engine: select a .gguf in Model Manager")
             return NativeModelRefreshOutcome(attempted=autoload)
-        n_gpu = get_internal_n_gpu_layers()
-        n_threads = get_internal_n_threads()
-        n_ctx = int(getattr(self, "context_window", 4096))
         self._native_engine.load_model(path, n_gpu, n_ctx, n_threads)
         return NativeModelRefreshOutcome(attempted=autoload)
 

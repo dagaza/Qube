@@ -36,7 +36,7 @@ Qube does not reserve a fixed slice per ingredient. The **context limit** is one
 4. **Your current message**.
 5. **The assistant reply** — whatever tokens remain after the prompt is assembled.
 
-On the **Internal Engine**, **Context limit** sets the model’s `n_ctx`. Increasing it uses more RAM/VRAM. Changing it **reloads the loaded `.gguf` model** so the new window takes effect.
+On the **Internal Engine**, **Context limit** sets the model’s `n_ctx`. Increasing it uses more RAM/VRAM. Changing it **reloads the loaded `.gguf` model** so the new window takes effect. When you type a number, press **Enter** or leave the field to apply it. If Qube is writing a reply, it finishes that first. You can go on writing while the model loads: Qube answers when it is ready.
 
 On **External Server**, Qube **does not send context limit to the server**, which has a window of its own. Qube asks how large it is, and fits the prompt to it when it is smaller than your **Context limit**. When the server doesn't tell, Qube goes by your **Context limit**, or by the size you entered for that connection. See [Internal engine vs external server](internal-engine-vs-external-server.md).
 

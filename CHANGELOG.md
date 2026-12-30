@@ -3,10 +3,16 @@
 ### Changed
 - **External Server:** When a model goes round in circles while it thinks, Qube now notices, stops it and asks again without thinking. A line in the chat tells you so. Before, you waited until the model had used up its room for thinking. The same goes for Deep Research's report.
 - **External Server:** Once a model has gone round in circles, Qube asks the server to let it repeat itself less while it thinks. In our tests with Qwen3.5 4B, far fewer questions ended in a loop. This works with llama.cpp's server, LM Studio, Ollama and vLLM.
+- **Local models:** When a changed **Context limit**, **GPU offload layers** or **CPU threads** makes the model reload, a notification says so, names what changed and tells you when the model is ready. While any model loads, a line above the message field says that, too. Loads of less than a second or so aren't announced.
+- **Local models:** A reload for a changed setting waits until Qube has finished its reply. Before, it stopped the reply.
 
 ### Fixed
 - **Themes:** Switching between the dark and the light theme is much faster. After a first start, and once you had opened **Settings**, it could take several seconds. The window now also fades softly from one to the other.
 - **Conversations:** The **Deep Research** button above the message field is no longer cut off in a narrow window. Where there is little room, it says **Research**.
+- **Local models:** Typing a new **Context limit** no longer reloads the model before you have finished the number. Press Enter or leave the field to apply it. Holding one of the field's arrows, or dragging **GPU offload layers** or **CPU threads**, now reloads the model once, when the value stops changing. Before, each step could start a reload.
+- **Notifications:** A notification no longer reacts to Enter while you type in a field or write a message, and no longer takes the keyboard away from you when it appears. Before, Enter could open Settings instead of sending your message or applying a number.
+- **Local models:** A message sent while the model is loading waits for it before Qube prepares the reply. Before, the reply could be prepared with the wrong details of the model.
+- **Notifications:** Two or more notifications at the same time are no longer squeezed into the space of one, with their text cut off. When the window has no room for all of them, the newest are shown first. The button **Open AI & Models** has its "&" back.
 
 ## [1.6.0] - 2026-12-29
 

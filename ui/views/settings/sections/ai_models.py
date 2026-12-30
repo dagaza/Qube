@@ -231,7 +231,8 @@ def build_section(host, *, is_dark: bool) -> QWidget:
         "chat history, your message, and the reply all share this window. "
         "On the local GGUF engine this sets n_ctx and reloads the model when "
         "changed; higher values use more RAM/VRAM. Reply length is capped "
-        "separately below — both settings draw from the same pool."
+        "separately below — both settings draw from the same pool. "
+        "Press Enter to apply a number you typed."
     )
     _gen_output_limit_tip = (
         "When enabled, each reply stops after the max reply tokens you set "
@@ -290,6 +291,7 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     host.llm_ctx_spin = NoScrollSpinBox()
     host.llm_ctx_spin.setRange(1024, 128000)
     host.llm_ctx_spin.setSingleStep(256)
+    host.llm_ctx_spin.setKeyboardTracking(False)  # a half-typed number would reload the model
     host.llm_ctx_spin.setValue(get_llm_context_limit())
     host._add_generation_form_row(generation_form, "Context limit", _gen_ctx_tip, host.llm_ctx_spin)
 
