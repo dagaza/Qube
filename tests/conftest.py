@@ -11,6 +11,7 @@ import os
 import shutil
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -82,7 +83,7 @@ def pytest_sessionfinish(session, exitstatus):
         os._exit(0)
 
 
-_KEPT = []  # the application, until ``pytest_unconfigure``
+_KEPT = []  # the application and closed windows, until ``pytest_unconfigure``
 
 
 def pytest_unconfigure(config):
@@ -292,12 +293,29 @@ def main_window_dark(main_window):
     return main_window
 
 
-@pytest.fixture
-def fresh_main_window(_qube_app, mock_workers, main_window):
+def _leave_theme_switches(win) -> None:
+    """Keep a closed MainWindow out of later theme switches.
+
+    It still exists, so each switch restyled it with every page it has built: with many such windows, one switch took
+    minutes on CI. It isn't deleted, because a timer of its own can still be running.
     """
-    Function-scoped MainWindow for tests that require pristine lazy-load /
-    navigation state.  The session-scoped ``main_window`` accumulates side
-    effects when ~2,700 tests share one instance.
+    from PyQt6.QtWidgets import QWidget
+
+    def of_window(callback) -> bool:
+        owner = getattr(callback, "__self__", None)
+        return owner is win or (isinstance(owner, QWidget) and win.isAncestorOf(owner))
+
+    manager = win.theme_manager
+    for callbacks in (manager._subscribers, manager._before_apply, manager._surface_refresh_callbacks):
+        callbacks[:] = [callback for callback in callbacks if not of_window(callback)]
+    win.styleSheet = lambda: "closed"  # ``apply_window_stylesheet`` leaves a window with a sheet of its own alone
+    _KEPT.append(win)  # without the callbacks, Python could delete it at any moment
+
+
+@contextmanager
+def _another_main_window(app, workers, theme_manager):
+    """
+    A MainWindow besides the session's.
 
     Reuse the session theme manager so each fresh window does not call
     ``ThemeManager.apply()`` again — that full-app stylesheet pass can hang
@@ -305,14 +323,11 @@ def fresh_main_window(_qube_app, mock_workers, main_window):
     """
     from ui.main_window import MainWindow
 
-    gpu_monitor = MagicMock(name="GPUMonitor")
-    native_engine = MagicMock(name="NativeLlamaEngine")
-
     win = MainWindow(
-        workers=mock_workers,
-        gpu_monitor=gpu_monitor,
-        native_engine=native_engine,
-        theme_manager=main_window.theme_manager,
+        workers=workers,
+        gpu_monitor=MagicMock(name="GPUMonitor"),
+        native_engine=MagicMock(name="NativeLlamaEngine"),
+        theme_manager=theme_manager,
     )
     yield win
     timer = getattr(win, "telemetry_timer", None)
@@ -322,4 +337,23 @@ def fresh_main_window(_qube_app, mock_workers, main_window):
     if settings is not None:
         teardown_settings_view_runtime_hooks(settings)
     win.close()
-    _qube_app.processEvents()
+    app.processEvents()
+    _leave_theme_switches(win)
+
+
+@pytest.fixture
+def fresh_main_window(_qube_app, mock_workers, main_window):
+    """
+    Function-scoped MainWindow for tests that require pristine lazy-load /
+    navigation state.  The session-scoped ``main_window`` accumulates side
+    effects when ~2,700 tests share one instance.
+    """
+    with _another_main_window(_qube_app, mock_workers, main_window.theme_manager) as win:
+        yield win
+
+
+@pytest.fixture(scope="module")
+def module_main_window(_qube_app, mock_workers, main_window):
+    """One MainWindow for all tests of a file, for those that would otherwise build many."""
+    with _another_main_window(_qube_app, mock_workers, main_window.theme_manager) as win:
+        yield win

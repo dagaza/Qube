@@ -66,30 +66,30 @@ def _walk(window, qtbot, settings, section_id: str) -> tuple[list[str], list[str
 
 @pytest.mark.ui
 @pytest.mark.parametrize("section_id", [section.id for section in SETTINGS_SECTIONS])
-def test_every_step_shows_its_control(fresh_main_window, qtbot, engine, section_id):
+def test_every_step_shows_its_control(module_main_window, qtbot, engine, section_id):
     engine("internal")
-    settings = _settings_page(fresh_main_window, qtbot, section_id, "internal")
-    _seen, blank = _walk(fresh_main_window, qtbot, settings, section_id)
+    settings = _settings_page(module_main_window, qtbot, section_id, "internal")
+    _seen, blank = _walk(module_main_window, qtbot, settings, section_id)
     assert not blank, ", ".join(blank)
 
 
 @pytest.mark.ui
 @pytest.mark.parametrize(("mode", "left_out"), [("internal", EXTERNAL_ONLY), ("external", INTERNAL_ONLY)])
-def test_ai_models_tour_follows_the_engine(fresh_main_window, qtbot, engine, mode, left_out):
+def test_ai_models_tour_follows_the_engine(module_main_window, qtbot, engine, mode, left_out):
     engine(mode)
-    settings = _settings_page(fresh_main_window, qtbot, "ai.models", mode)
-    seen, blank = _walk(fresh_main_window, qtbot, settings, "ai.models")
-    every = [step.step_id for step in build_tour("settings.ai_models", fresh_main_window)._steps]
+    settings = _settings_page(module_main_window, qtbot, "ai.models", mode)
+    seen, blank = _walk(module_main_window, qtbot, settings, "ai.models")
+    every = [step.step_id for step in build_tour("settings.ai_models", module_main_window)._steps]
     assert not blank, ", ".join(blank)
     assert seen == [step_id for step_id in every if step_id not in left_out]
 
 
 @pytest.mark.ui
-def test_ai_models_tour_follows_an_engine_that_changes_during_it(fresh_main_window, qtbot, engine):
+def test_ai_models_tour_follows_an_engine_that_changes_during_it(module_main_window, qtbot, engine):
     engine("internal")
-    _settings_page(fresh_main_window, qtbot, "ai.models", "internal")
-    tour = build_tour("settings.ai_models", fresh_main_window)
-    fresh_main_window._start_tour(tour)
+    _settings_page(module_main_window, qtbot, "ai.models", "internal")
+    tour = build_tour("settings.ai_models", module_main_window)
+    module_main_window._start_tour(tour)
     try:
         for _ in range(2):
             tour.next()
@@ -105,7 +105,7 @@ def test_ai_models_tour_follows_an_engine_that_changes_during_it(fresh_main_wind
         tour.next()
         assert tour._steps[tour._index].step_id == "local_gguf"
     finally:
-        fresh_main_window.finish_active_tour()
+        module_main_window.finish_active_tour()
 
 
 @pytest.mark.ui
@@ -117,9 +117,9 @@ def test_ai_models_tour_follows_an_engine_that_changes_during_it(fresh_main_wind
         ("ai.models", "chat_template", "advanced_chat_template_toggle"),  # a heading inside a card
     ],
 )
-def test_a_link_to_a_card_opens_it_and_scrolls_to_it(fresh_main_window, qtbot, engine, section_id, anchor, control):
+def test_a_link_to_a_card_opens_it_and_scrolls_to_it(module_main_window, qtbot, engine, section_id, anchor, control):
     engine("internal")
-    settings = _settings_page(fresh_main_window, qtbot, section_id, "internal")
+    settings = _settings_page(module_main_window, qtbot, section_id, "internal")
     set_settings_collapsible_cards_expanded(settings, section_id, expanded=False)
     settings.select_settings_section(section_id, anchor=anchor)
     qtbot.waitUntil(lambda: getattr(settings, control).isVisible(), timeout=1000)
@@ -140,11 +140,11 @@ def test_a_link_to_a_card_opens_it_and_scrolls_to_it(fresh_main_window, qtbot, e
         ("voice.audio", ["Wakeword", "Speech Detection", "Advanced Voice & Audio Options", "Speech-to-text (STT)", "Text-to-speech (TTS)"]),
     ],
 )
-def test_every_heading_of_a_card_is_on_the_page(fresh_main_window, qtbot, engine, section_id, headings):
+def test_every_heading_of_a_card_is_on_the_page(module_main_window, qtbot, engine, section_id, headings):
     from PyQt6.QtWidgets import QLabel
 
     engine("internal")
-    settings = _settings_page(fresh_main_window, qtbot, section_id, "internal")
+    settings = _settings_page(module_main_window, qtbot, section_id, "internal")
     if section_id == "ai.models":  # and after a while with a server, which hides some
         for mode in ("external", "internal"):
             engine(mode)
