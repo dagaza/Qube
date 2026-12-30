@@ -87,6 +87,16 @@ def test_notifications_from_while_the_window_was_closed(host) -> None:
     _assert_readable(host)
 
 
+def test_notifications_stay_inside_a_window_that_changes_its_size(host) -> None:
+    """The system does that, too: Windows makes a window fit the screen after it was shown."""
+    _notify(host, 2)
+    for width, height in ((1028, 600), (700, 500), (1200, 800)):
+        host.resize(width, height)
+        QTest.qWait(20)
+        _assert_readable(host)
+        assert host.center.geometry().right() > host.width() - 30  # the system may allow less than asked
+
+
 def test_a_longer_text_in_a_notification_that_is_shown_already(host) -> None:
     for body in ("Short.", BODY):
         host.center.show_notification(
