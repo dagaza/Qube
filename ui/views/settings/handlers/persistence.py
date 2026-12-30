@@ -352,8 +352,7 @@ class PersistenceHandlersMixin:
 
         if KEY_UI_LANGUAGE not in changed:
             return
-        if hasattr(self, "_rebuild_settings_sections_for_ui_language"):
-            self._rebuild_settings_sections_for_ui_language()
+        self._apply_ui_language_to_settings()
         if hasattr(self, "ui_language_changed"):
             self.ui_language_changed.emit()
         win = self.window()

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPainter
 from PyQt6.QtGui import QPalette, QColor
@@ -647,6 +648,20 @@ def register_theme_button(host, button) -> None:
         host._theme_buttons = []
     if button not in host._theme_buttons:
         host._theme_buttons.append(button)
+
+
+def set_language_text(host, setter: Callable[[str], object], text: str) -> None:
+    """``setter(tr(text))`` now, and again after each change of the UI language.
+
+    For a text whose spelling differs between British and American English.
+    ``SettingsView._apply_ui_language_to_settings`` calls the setters.
+    """
+    from core.ui_language import tr
+
+    setter(tr(text))
+    host._language_texts.append(
+        (getattr(host, "_current_settings_section_id", None), setter, text)
+    )
 
 
 def find_settings_children(host, widget_type):

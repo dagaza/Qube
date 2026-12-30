@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QCheckBox, QPushButton, QWidget
+from PyQt6.QtWidgets import QCheckBox, QPushButton
 
 from core.theme.widget_styles import SETTINGS_CHECKBOX
 from ui.components.selector_button import SelectorButton
@@ -168,14 +168,3 @@ def test_a_menu_button_that_waited_is_as_wide_as_its_labels_need(main_window, qt
                 shown = button.maximumWidth()
                 refit_settings_selector_width(button)
                 assert shown == button.maximumWidth(), (section_id, button.text())
-
-
-def test_a_new_language_replaces_a_section_that_waits(main_window, monkeypatch):
-    settings = main_window.settings_view
-    old, new = QWidget(), QWidget()
-    monkeypatch.setattr(settings, "_sections_waiting", {"license": old})
-    monkeypatch.setattr(settings, "_sections_built", {"license"})
-    monkeypatch.setattr(settings, "_section_builders_for_rebuild", {"license": lambda *_a, **_k: new})
-    settings._rebuild_settings_sections_for_ui_language()
-    assert settings._sections_waiting == {"license": new}
-    assert not settings.isAncestorOf(new)

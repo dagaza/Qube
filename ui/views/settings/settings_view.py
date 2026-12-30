@@ -336,6 +336,7 @@ class SettingsView(
         # Built ahead, but not in the window before the section is first shown:
         # a theme switch restyles every widget in the window, seen or not.
         self._sections_waiting: dict[str, QWidget] = {}
+        self._language_texts: list[tuple] = []  # filled by set_language_text
 
         self._setup_ui()
         self._ensure_rag_toolbar_controls()
@@ -548,8 +549,6 @@ class SettingsView(
 
         self._init_settings_layout()
 
-        self._section_builders_for_rebuild = _SECTION_BUILDERS
-
         last_group: str | None = None
         for sec_def in SETTINGS_SECTIONS:
             if sec_def.group and sec_def.group != last_group:
@@ -712,9 +711,7 @@ class SettingsView(
         if content_host is None:
             return
 
-        waiting = self._sections_waiting.pop(section_id, None)
-        if waiting is not None and waiting is not content_widget:
-            waiting.deleteLater()
+        self._sections_waiting.pop(section_id, None)
         content_widget.setMinimumWidth(0)
         content_widget.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum
