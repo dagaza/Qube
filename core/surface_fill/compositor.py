@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Lock
 
+import numpy as np
 from PyQt6.QtCore import QPointF, QRect, QSize, Qt
 from PyQt6.QtGui import QImage, QImageReader, QLinearGradient, QPainter, QPixmap
 
@@ -27,6 +29,33 @@ from core.theme.tokens import ResolvedTheme
 
 _SATURATION_CACHE: OrderedDict[tuple[int, float], QPixmap] = OrderedDict()
 _SATURATION_CACHE_MAX = 48
+# A gradient is a new pixmap every time it is composed, so its entry never
+# hits. At the size of a window that is 16 MB each: cap the bytes, not only the count.
+_SATURATION_CACHE_MAX_BYTES = 64 * 1024 * 1024
+# Wallpapers are built on worker threads, for several hosts at once.
+_SATURATION_CACHE_LOCK = Lock()
+
+
+def _cached_saturation(key: tuple[int, float]) -> QPixmap | None:
+    with _SATURATION_CACHE_LOCK:
+        cached = _SATURATION_CACHE.get(key)
+        if cached is None or cached.isNull():
+            return None
+        _SATURATION_CACHE.move_to_end(key)
+        return cached
+
+
+def _store_saturation(key: tuple[int, float], pixmap: QPixmap) -> None:
+    with _SATURATION_CACHE_LOCK:
+        _SATURATION_CACHE[key] = pixmap
+        _SATURATION_CACHE.move_to_end(key)
+        total = sum(p.width() * p.height() * 4 for p in _SATURATION_CACHE.values())
+        while len(_SATURATION_CACHE) > 1 and (
+            len(_SATURATION_CACHE) > _SATURATION_CACHE_MAX
+            or total > _SATURATION_CACHE_MAX_BYTES
+        ):
+            _, dropped = _SATURATION_CACHE.popitem(last=False)
+            total -= dropped.width() * dropped.height() * 4
 
 
 def _load_scaled_image_pixmap(path: Path, rect: QRect) -> QPixmap | None:
@@ -178,9 +207,8 @@ class SurfaceFillCompositor:
             return pixmap
 
         cache_key = (int(pixmap.cacheKey()), round(factor, 3))
-        cached = _SATURATION_CACHE.get(cache_key)
-        if cached is not None and not cached.isNull():
-            _SATURATION_CACHE.move_to_end(cache_key)
+        cached = _cached_saturation(cache_key)
+        if cached is not None:
             return cached
 
         image = pixmap.toImage().convertToFormat(QImage.Format.Format_ARGB32)
@@ -192,40 +220,39 @@ class SurfaceFillCompositor:
 
         SurfaceFillCompositor._desaturate_argb32_image(image, factor)
         result = QPixmap.fromImage(image)
-        _SATURATION_CACHE[cache_key] = result
-        _SATURATION_CACHE.move_to_end(cache_key)
-        while len(_SATURATION_CACHE) > _SATURATION_CACHE_MAX:
-            _SATURATION_CACHE.popitem(last=False)
+        _store_saturation(cache_key, result)
         return result
 
     @staticmethod
     def _desaturate_argb32_image(image: QImage, factor: float) -> None:
-        """In-place BGRA saturation scale using raw buffer access (much faster than QColor loops)."""
+        """In-place BGRA saturation scale; fully transparent pixels stay as they are.
+
+        numpy instead of a loop over the pixels: a loop takes seconds for a large
+        window, and holds the GIL meanwhile, so the window stutters although the
+        wallpaper is built on a worker thread.
+        """
         width = image.width()
         height = image.height()
         if width <= 0 or height <= 0:
             return
 
-        bytes_per_line = image.bytesPerLine()
         ptr = image.bits()
         ptr.setsize(image.sizeInBytes())
-        row = memoryview(ptr)
+        rows = np.frombuffer(ptr, dtype=np.uint8).reshape(height, image.bytesPerLine())
 
-        f = float(factor)
-        for y in range(height):
-            base = y * bytes_per_line
-            for x in range(width):
-                off = base + x * 4
-                b = row[off]
-                g = row[off + 1]
-                r = row[off + 2]
-                a = row[off + 3]
-                if a == 0:
-                    continue
-                gray = int(0.299 * r + 0.587 * g + 0.114 * b)
-                row[off] = int(round(gray + (b - gray) * f))
-                row[off + 1] = int(round(gray + (g - gray) * f))
-                row[off + 2] = int(round(gray + (r - gray) * f))
+        levels = np.arange(256, dtype=np.float64)
+        red, green, blue = 0.299 * levels, 0.587 * levels, 0.114 * levels
+        gray_level = levels[:, None]
+        # scaled[gray * 256 + channel]
+        scaled = np.rint(gray_level + (levels[None, :] - gray_level) * float(factor))
+        scaled = scaled.astype(np.uint8).ravel()
+
+        band = 64  # rows at a time, so that the work fits the processor's cache
+        for top in range(0, height, band):
+            pixels = rows[top : top + band, : width * 4].reshape(-1, width, 4)
+            gray = red[pixels[..., 2]] + green[pixels[..., 1]] + blue[pixels[..., 0]]
+            index = gray.astype(np.intp)[..., None] * 256 + pixels[..., :3]
+            pixels[..., :3] = np.where(pixels[..., 3:] == 0, pixels[..., :3], scaled[index])
 
     @staticmethod
     def tint_fill_color(color: str, *, saturation_scale: float) -> str:

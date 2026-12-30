@@ -72,7 +72,7 @@ class ProviderCredentialDialog(QDialog):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(10, 10, 10, 10)
 
-        container = QFrame()
+        container = QFrame(self)  # inside the window from the start: Qt measures the scroll area with the theme
         container.setObjectName("ProviderCredentialDialogContainer")
         container.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         container.setStyleSheet(
@@ -100,7 +100,7 @@ class ProviderCredentialDialog(QDialog):
         )
         inner.addWidget(header)
 
-        scroll = QScrollArea()
+        scroll = QScrollArea(container)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)

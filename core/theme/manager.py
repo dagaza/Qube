@@ -73,6 +73,7 @@ class ThemeManager:
         self._surface_validator = surface_validator or SurfaceFillValidator()
         self._surface_resolver = surface_resolver or SurfaceFillResolver()
         self._subscribers: list[Callable[[ResolvedTheme], None]] = []
+        self._before_apply: list[Callable[[ResolvedTheme], None]] = []
         self._surface_refresh_callbacks: list[Callable[[], None]] = []
 
         mode, scheme_id = self._storage.load()
@@ -143,6 +144,10 @@ class ThemeManager:
             self._subscribers.remove(callback)
         except ValueError:
             pass
+
+    def subscribe_before_apply(self, callback: Callable[[ResolvedTheme], None]) -> None:
+        """Called with the coming theme while ``current`` and the windows still show the old one."""
+        self._before_apply.append(callback)
 
     def register_surface_refresh(self, callback: Callable[[], None]) -> None:
         """Register a host/widget refresh hook (Phase 1+ compositor)."""
@@ -270,6 +275,11 @@ class ThemeManager:
             scheme_id=scheme_id,
             overrides=overrides,
         )
+        for callback in list(self._before_apply):
+            try:
+                callback(resolved)
+            except RuntimeError:  # its window is gone
+                self._before_apply.remove(callback)
         self._current = resolved
         self._applicator.apply(resolved, profiler=profiler)
         if persist:

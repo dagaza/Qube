@@ -106,6 +106,13 @@ def refit_settings_selector_width(selector: SelectorButton) -> None:
         fit_settings_selector_width(selector, selector.text())
 
 
+def refit_settings_selectors_in(content: QWidget) -> None:
+    for selector in content.findChildren(SelectorButton):
+        if selector.property(SETTINGS_SELECTOR_LABELS_PROP):
+            selector.ensurePolished()
+            refit_settings_selector_width(selector)
+
+
 def schedule_settings_selector_refit(selector: SelectorButton) -> None:
     """Refit after the event loop runs so app fonts/layout are applied."""
     from PyQt6.QtCore import QTimer
@@ -642,12 +649,20 @@ def register_theme_button(host, button) -> None:
         host._theme_buttons.append(button)
 
 
+def find_settings_children(host, widget_type):
+    """``host.findChildren()``, with the sections that wait outside the window."""
+    found = list(host.findChildren(widget_type))
+    for content in getattr(host, "_sections_waiting", {}).values():
+        found.extend(content.findChildren(widget_type))
+    return found
+
+
 def collect_theme_buttons(host) -> None:
     """Register all SelectorButton widgets under the settings view."""
     from ui.components.selector_button import SelectorButton
 
     host._theme_buttons = []
-    for btn in host.findChildren(SelectorButton):
+    for btn in find_settings_children(host, SelectorButton):
         host._theme_buttons.append(btn)
 
 

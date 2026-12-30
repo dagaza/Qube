@@ -5,6 +5,7 @@
 - **External Server:** Once a model has gone round in circles, Qube asks the server to let it repeat itself less while it thinks. In our tests with Qwen3.5 4B, far fewer questions ended in a loop. This works with llama.cpp's server, LM Studio, Ollama and vLLM.
 
 ### Fixed
+- **Themes:** Switching between the dark and the light theme is much faster. After a first start, and once you had opened **Settings**, it could take several seconds. The window now also fades softly from one to the other.
 - **Conversations:** The **Deep Research** button above the message field is no longer cut off in a narrow window. Where there is little room, it says **Research**.
 
 ## [1.6.0] - 2026-12-29

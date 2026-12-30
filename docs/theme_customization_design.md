@@ -67,7 +67,7 @@ On toggle, `MainWindow._toggle_theme()` currently:
 4. Calls `apply_app_link_palette(app)`
 5. Runs `_refresh_global_theme_chrome(is_dark)` — menus, notifications, modal backdrop, tray, companion, selector buttons
 6. Runs `_refresh_stage_theme(active_stage)` — Conversations, Library, Model Manager, Telemetry, Memory Manager, Settings
-7. Schedules deferred refresh for hidden built stages (`_schedule_deferred_theme_refreshes`)
+7. Leaves hidden built stages for later: they are refreshed when they are opened (`_leave_theme_for_hidden_stages`)
 
 Existing tests to keep green:
 
@@ -185,7 +185,7 @@ Future modes (High Contrast, AMOLED) compose with the same color schemes by addi
         │
         ▼
  ThemeApplicator
- app.setStyleSheet(qss) + MainWindow.refresh_theme(resolved)
+ apply_window_stylesheet(qss) + MainWindow.refresh_theme(resolved)
 ```
 
 ### 4.2 Component responsibilities
@@ -196,7 +196,7 @@ Future modes (High Contrast, AMOLED) compose with the same color schemes by addi
 |-----------|--------|----------------|
 | **ThemeManager** | `core/theme/manager.py` | Public API; orchestrates resolve → validate → apply → persist; holds `current` |
 | **ThemeResolver** | `core/theme/resolver.py` | Merge inheritance chain; apply overrides; invoke derivation strategy → `ResolvedTheme` |
-| **ThemeApplicator** | `core/theme/applicator.py` | Render QSS, call `app.setStyleSheet`, trigger `MainWindow` refresh cascade |
+| **ThemeApplicator** | `core/theme/applicator.py` | Render QSS, set it on the windows (`core/window_stylesheet.py`; see the [refresh contract](theme_refresh_contract.md#speed)), trigger `MainWindow` refresh cascade |
 | **ThemeStorage** | `core/theme/storage.py` | Read/write settings keys; load/save `~/.qube/themes/*.json` |
 | **ThemeValidator** | `core/theme/validation.py` | WCAG contrast; auto-adjust suggestions; block/warn on save |
 | **Stylesheet renderer** | `core/theme/stylesheet.py` | `render_stylesheet(resolved) -> str` — QSS from tokens |

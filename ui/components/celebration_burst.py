@@ -33,7 +33,7 @@ def _widget_rect_in_parent(widget: QWidget, parent: QWidget) -> QRect:
     return QRect(top_left, widget.size())
 
 
-def _prefers_reduced_motion() -> bool:
+def prefers_reduced_motion() -> bool:
     try:
         from core.app_settings import get_companion_reduced_motion
 
@@ -246,7 +246,7 @@ class _BorderFireworksSequence(QWidget):
 
 def show_celebration_burst(anchor_widget: QWidget, anchor_global: QPoint) -> None:
     """Play a short point burst unless reduced motion is preferred."""
-    if _prefers_reduced_motion():
+    if prefers_reduced_motion():
         return
     show_border_fireworks(
         anchor_widget,
@@ -263,7 +263,7 @@ def show_border_fireworks(
     on_finished: Callable[[], None] | None = None,
 ) -> BorderFireworksHandle | None:
     """Surround ``target`` with fireworks inside ``overlay_parent`` (no new window)."""
-    if _prefers_reduced_motion():
+    if prefers_reduced_motion():
         if on_finished is not None:
             on_finished()
         return None

@@ -158,12 +158,12 @@ class StylingMixin:
 
     def _iter_settings_checkboxes(self):
         """All Settings-page QCheckBox widgets that share the Prestige indicator style."""
+        from ui.views.settings.widgets import find_settings_children
+
         seen: set[int] = set()
-        stack = getattr(self, "settings_section_stack", None)
-        if stack is not None:
-            for cb in stack.findChildren(QCheckBox):
-                seen.add(id(cb))
-                yield cb
+        for cb in find_settings_children(self, QCheckBox):
+            seen.add(id(cb))
+            yield cb
         for name in ("rag_kb_cb", "auto_activator_cb"):
             cb = getattr(self, name, None)
             if cb is not None and id(cb) not in seen:
