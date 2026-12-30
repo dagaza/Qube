@@ -18,7 +18,6 @@ from core.ui_language import (
     UI_LANGUAGE_DESCRIPTIONS,
     UI_LANGUAGE_LABELS,
     UiLanguage,
-    tr,
 )
 from ui.components.selector_button import SelectorButton
 from ui.views.settings.settings_card_style import begin_settings_section_card
@@ -43,12 +42,10 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     language_card, language_card_layout = begin_settings_section_card(host, is_dark=is_dark)
     host.general_language_card = language_card
     language_form = add_settings_card_form(language_card_layout)
-    language_heading = add_subsection_to_form(language_form, tr("Language"), anchor="language")
+    language_heading = add_subsection_to_form(language_form, "Language", anchor="language")
     language_heading.setToolTip(
-        tr(
-            "Choose British or American English spelling for labels, tooltips, "
-            "and other on-screen text."
-        )
+        "Choose British or American English spelling for labels, tooltips, "
+        "and other on-screen text."
     )
 
     language_row = QWidget()
@@ -59,8 +56,8 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     current_language = _general_settings.get_ui_language()
     host.ui_language_cbs: dict[UiLanguage, QCheckBox] = {}
     for language_id in (UiLanguage.BRITISH, UiLanguage.AMERICAN):
-        cb = QCheckBox(tr(UI_LANGUAGE_LABELS[language_id]))
-        cb.setToolTip(tr(UI_LANGUAGE_DESCRIPTIONS[language_id]))
+        cb = QCheckBox(UI_LANGUAGE_LABELS[language_id])
+        cb.setToolTip(UI_LANGUAGE_DESCRIPTIONS[language_id])  # its examples stay as they are
         cb.setProperty("ui_language_id", language_id.value)
         cb.setChecked(language_id == current_language)
         host.ui_language_group.addButton(cb)
