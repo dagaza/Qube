@@ -351,8 +351,8 @@ class AppNotificationCenter(QWidget):
         return False
 
     def eventFilter(self, watched, event) -> bool:
-        if watched is self._host and event.type() == QEvent.Type.Show and self._toasts:
-            self.relayout()  # some may have come while the window was closed
+        if watched is self._host and event.type() in (QEvent.Type.Show, QEvent.Type.Resize) and self._toasts:
+            self.relayout()  # another size, or some came while the window was closed
         if event.type() == QEvent.Type.KeyPress and self.has_visible_toasts():
             modal = QApplication.activeModalWidget()
             if modal is not None and not self._toast_contains(modal):
