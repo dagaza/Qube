@@ -5,12 +5,17 @@ from __future__ import annotations
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QEvent
 from PyQt6.QtGui import QKeyEvent
 from PyQt6.QtWidgets import (
+    QAbstractSpinBox,
     QApplication,
+    QComboBox,
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
+    QPlainTextEdit,
     QProgressBar,
     QPushButton,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -76,6 +81,12 @@ def notification_toast_stylesheet(
             }}
             {countdown_chunk}
             """
+
+
+def _is_typed_into(widget: QWidget | None) -> bool:
+    if isinstance(widget, QComboBox):
+        return widget.isEditable()
+    return isinstance(widget, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)) and not widget.isReadOnly()
 
 
 class AppNotificationToast(QFrame):
@@ -293,7 +304,8 @@ class AppNotificationCenter(QWidget):
         return bool(self._toasts) and self.isVisible()
 
     def focus_top_toast(self) -> None:
-        if not self._toasts:
+        """Let Enter press the newest toast's button, but never take the keyboard from someone who is typing."""
+        if not self._toasts or _is_typed_into(QApplication.focusWidget()):
             return
         self._toasts[-1].focus_primary_action()
 
@@ -303,6 +315,9 @@ class AppNotificationCenter(QWidget):
         key = event.key()
         if key not in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Escape):
             return False
+        focused = QApplication.focusWidget()
+        if key != Qt.Key.Key_Escape and focused is not None and not self._toast_contains(focused):
+            return False  # this Enter is for a field, the composer or a button elsewhere
         return self._toasts[-1].handle_key(event)
 
     def _sync_app_event_filter(self) -> None:
@@ -381,9 +396,12 @@ class AppNotificationCenter(QWidget):
             self._toast_by_dedupe.pop(dedupe_key, None)
 
     def _remove_toast(self, toast: AppNotificationToast) -> None:
+        had_focus = self._toast_contains(QApplication.focusWidget())
         if toast in self._toasts:
             self._toasts.remove(toast)
         self._unregister_dedupe(toast)
+        if had_focus and self._toasts:
+            self._toasts[-1].focus_primary_action()  # before Qt hands the keyboard to any other widget
         toast.setParent(None)
         toast.deleteLater()
         if not self._toasts:
