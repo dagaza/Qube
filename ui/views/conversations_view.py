@@ -3612,6 +3612,13 @@ class ConversationsView(QWidget):
         self.deep_research_progress_row.hide()
         bottom_stack_layout.addWidget(self.deep_research_progress_row)
 
+        self.composer_model_status = QLabel()
+        self.composer_model_status.setObjectName("ComposerModelStatus")
+        self.composer_model_status.setWordWrap(True)
+        self.composer_model_status.hide()
+        self._style_composer_model_status(self._theme().is_dark)
+        bottom_stack_layout.addWidget(self.composer_model_status)
+
         # 3. Input Bar Area
         input_container = QFrame()
         input_container.setObjectName("ChatInputContainer")
@@ -5951,6 +5958,8 @@ class ConversationsView(QWidget):
             self.composer_chip_strip.apply_theme(is_dark)
         if hasattr(self, "deep_research_progress_row"):
             self.deep_research_progress_row.apply_theme(is_dark)
+        if hasattr(self, "composer_model_status"):
+            self._style_composer_model_status(is_dark)
         self._style_composer_side_buttons(is_dark)
         if hasattr(self, "_document_drop_overlay"):
             self._document_drop_overlay.apply_theme(is_dark)
@@ -6462,6 +6471,14 @@ class ConversationsView(QWidget):
     def clear_stale_agent_pointer(self) -> None:
         """Drop the live assistant label handle (e.g. interrupt) without advancing _user_turn_id."""
         self.current_agent_msg = None
+
+    def set_model_loading(self, loading: bool) -> None:
+        """A line above the message field while the built-in engine loads its model."""
+        self.composer_model_status.setText("Loading the model… Qube answers when it's ready." if loading else "")
+        self.composer_model_status.setVisible(loading)
+
+    def _style_composer_model_status(self, is_dark: bool) -> None:
+        self.composer_model_status.setStyleSheet(f"color: {self._theme(is_dark).text_secondary}; font-size: 12px;")
 
     def set_input_enabled(self, enabled: bool):
         """Locks the text input bar and resets its placeholder."""

@@ -235,6 +235,11 @@ class NativeLlamaEngine(QThread):
         # The settings of the newest load asked for: queued, running or done. None after an unload or a failed load.
         # They can differ from those below, which a load lowers to fit the memory.
         self._load_request: Optional[tuple[str, int, int, int]] = None
+        # The newest load on the queue or running, and whether it is over: a reply waits for it (wait_until_loaded).
+        self._newest_load_seq: Optional[int] = None
+        self._loads_over = threading.Event()
+        self._loads_over.set()
+        self._load_order_lock = threading.Lock()
         self._n_gpu_layers: int = 0
         self._n_ctx: int = 4096
         # loaded_n_ctx(), recorded on this thread when a load finishes, for other threads (UD73).
@@ -738,19 +743,22 @@ class NativeLlamaEngine(QThread):
         n_ctx: int,
         n_threads: int,
     ) -> None:
-        # Collapse queued load bursts (A->B->C clicks) so only the latest pending load remains.
-        self._cmd_queue.purge(lambda c: c.get("op") == "load")
-        self._load_request = self._as_load_request(model_path, n_gpu_layers, n_ctx, n_threads)
-        self._stamp_enqueue_meta(
-            {
-                "op": "load",
-                "path": model_path,
-                "n_gpu_layers": int(n_gpu_layers),
-                "n_ctx": int(n_ctx),
-                "n_threads": max(1, int(n_threads)),
-            },
-            priority=EnginePriority.control,
-        )
+        with self._load_order_lock:
+            self._loads_over.clear()
+            # Collapse queued load bursts (A->B->C clicks) so only the latest pending load remains.
+            self._cmd_queue.purge(lambda c: c.get("op") == "load")
+            self._load_request = self._as_load_request(model_path, n_gpu_layers, n_ctx, n_threads)
+            stamped = self._stamp_enqueue_meta(
+                {
+                    "op": "load",
+                    "path": model_path,
+                    "n_gpu_layers": int(n_gpu_layers),
+                    "n_ctx": int(n_ctx),
+                    "n_threads": max(1, int(n_threads)),
+                },
+                priority=EnginePriority.control,
+            )
+            self._newest_load_seq = stamped["seq"]
 
     @staticmethod
     def _as_load_request(model_path: str, n_gpu_layers: int, n_ctx: int, n_threads: int) -> tuple[str, int, int, int]:
@@ -759,6 +767,35 @@ class NativeLlamaEngine(QThread):
     def has_load_request(self, model_path: str, n_gpu_layers: int, n_ctx: int, n_threads: int) -> bool:
         """Whether the model is loaded with these settings, or about to be: loading them again would change nothing."""
         return self._load_request == self._as_load_request(model_path, n_gpu_layers, n_ctx, n_threads)
+
+    def load_request(self) -> Optional[tuple[str, int, int, int]]:
+        """Path, GPU layers, context and threads of the newest load asked for; None without a model."""
+        return self._load_request
+
+    def wait_until_loaded(self, cancelled: Callable[[], bool]) -> bool:
+        """Wait, on the caller's thread, until no load is queued or running. False when ``cancelled`` ended the wait.
+
+        A failed load ends it, too: the request that follows says that there is no model.
+        """
+        while not self._loads_over.wait(0.1):
+            if cancelled():
+                return False
+            if self._stop.is_set():
+                break
+        return True
+
+    def loads_over(self) -> bool:
+        """False while a load is queued or running. When ``load_finished`` comes: whether that was the newest one."""
+        return self._loads_over.is_set()
+
+    def _end_load(self, cmd: dict, ok: bool, message: str) -> None:
+        self._note_load_over(cmd)  # first: who follows the signal asks loads_over()
+        self.load_finished.emit(ok, message)
+
+    def _note_load_over(self, cmd: dict) -> None:
+        with self._load_order_lock:
+            if self._newest_load_seq in (None, cmd.get("seq")):  # else a newer one waits
+                self._loads_over.set()
 
     def _forget_failed_load(self, cmd: dict) -> None:
         """After a load that left no model, the same settings may be tried again. A newer request stays."""
@@ -769,7 +806,10 @@ class NativeLlamaEngine(QThread):
 
     def unload_model(self) -> None:
         """Request immediate unload: cancel in-flight work and jump ahead of queued ops."""
-        self._load_request = None
+        with self._load_order_lock:
+            self._load_request = None
+            self._newest_load_seq = None
+            self._loads_over.set()
         self.request_cancel_generation()
         self._purge_queue_for_unload()
         self._stamp_enqueue_meta({"op": "unload"}, priority=EnginePriority.control)
@@ -988,7 +1028,7 @@ class NativeLlamaEngine(QThread):
             n_threads = max(1, int(os.cpu_count() or 4))
 
         if not path or not os.path.isfile(path):
-            self.load_finished.emit(False, f"Model file not found: {path}")
+            self._end_load(cmd, False, f"Model file not found: {path}")
             self.status_update.emit("Native engine: no model file")
             return
         missing = missing_gguf_shards(path)
@@ -997,7 +1037,7 @@ class NativeLlamaEngine(QThread):
             if len(missing) > 3:
                 shown += f", +{len(missing) - 3} more"
             msg = f"Missing model shards: {shown}"
-            self.load_finished.emit(False, msg)
+            self._end_load(cmd, False, msg)
             self.status_update.emit("Native engine load failed: missing shard files")
             return
 
@@ -1005,7 +1045,7 @@ class NativeLlamaEngine(QThread):
         self._do_unload()
         Llama = get_llama_class()
         if Llama is None:
-            self.load_finished.emit(False, "llama_cpp not available in this build")
+            self._end_load(cmd, False, "llama_cpp not available in this build")
             self.status_update.emit("Native engine: llama_cpp unavailable")
             return
         try:
@@ -1273,7 +1313,7 @@ class NativeLlamaEngine(QThread):
                 )
             memory_pressure = self._memory_fit_after_load(path, n_gpu)
             self._loaded_window = self.loaded_n_ctx()  # before load_finished, which the Settings page follows
-            self.load_finished.emit(True, os.path.basename(path))
+            self._end_load(cmd, True, os.path.basename(path))
             self.status_update.emit(ready_msg)
             if self._gpu_offload_reduction is not None:
                 self.gpu_offload_reduced.emit(self._gpu_offload_reduction)
@@ -1294,7 +1334,7 @@ class NativeLlamaEngine(QThread):
             self._prompt_layout_resolution = None
             self._router_profile_key = None
             self._chat_contract = None
-            self.load_finished.emit(False, str(e))
+            self._end_load(cmd, False, str(e))
             self.status_update.emit("Native engine load failed")
 
     def _take_llama(self) -> Any:

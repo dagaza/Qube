@@ -374,6 +374,12 @@ class MainWindow(QMainWindow):
         self._native_model_loading: bool = False
         self._native_model_unloading: bool = False
         self._native_model_loaded_success: bool = False
+        # A load is announced once it takes a while: a small model is ready before anyone could read it.
+        self._native_load_notice_timer = QTimer(self)
+        self._native_load_notice_timer.setSingleShot(True)
+        self._native_load_notice_timer.setInterval(1000)
+        self._native_load_notice_timer.timeout.connect(self._announce_native_model_load)
+        self._native_reload_event_id = ""  # of the notification about a changed setting
         self._presence_service = AssistantPresenceService(self)
         self._activity_reducer = self._presence_service
         self._notification_service = NotificationService(self)
@@ -2659,6 +2665,7 @@ class MainWindow(QMainWindow):
         if self._llm_worker:
             self.temp_spin.valueChanged.connect(self._llm_worker.set_temperature)
             self.ctx_spin.valueChanged.connect(self._llm_worker.set_context_window)
+            self._llm_worker.native_reload_waiting.connect(self._on_native_reload_waiting)
             self.history_spin.valueChanged.connect(self._llm_worker.set_max_history_messages)
             self.max_reply_spin.valueChanged.connect(self._llm_worker.set_output_token_limit)
 
@@ -3157,6 +3164,8 @@ class MainWindow(QMainWindow):
                 self._native_model_loading = False
                 self._native_model_loaded_success = False
                 self._set_native_model_progress_loading(False)
+                if hasattr(self, "notification_center"):
+                    self.notification_center.dismiss(self._native_reload_event_id)
                 self._apply_native_model_selector_text_state(False)
                 if self._external_model_menu is None:
                     from ui.external_model_menu import ExternalModelMenu
@@ -3391,6 +3400,8 @@ class MainWindow(QMainWindow):
         self._native_model_unloading = False
         self._native_model_loaded_success = False
         self._set_native_model_progress_loading(False)
+        if getattr(self._llm_worker, "_notify_native_hardware_reload", False) is not True:
+            self.notification_center.dismiss(self._native_reload_event_id)  # ejected; else the model comes back
         self.refresh_toolbar_native_model_dropdown()
         cv = getattr(self, "conversations_view", None)
         if cv is not None and hasattr(cv, "refresh_think_toggle"):
@@ -3399,6 +3410,11 @@ class MainWindow(QMainWindow):
     def _set_native_model_progress_loading(self, loading: bool) -> None:
         if not hasattr(self, "toolbar_native_model_progress"):
             return
+        if not loading or self._native_model_unloading:
+            self._native_load_notice_timer.stop()
+            self._show_model_loading_in_composer(False)
+        elif not self._native_load_notice_timer.isActive():
+            self._native_load_notice_timer.start()
         bar = self.toolbar_native_model_progress
         theme = self._theme_manager.current
         if loading:
@@ -3435,6 +3451,41 @@ class MainWindow(QMainWindow):
                 """
             )
 
+    def _show_model_loading_in_composer(self, loading: bool) -> None:
+        cv = getattr(self, "conversations_view", None)
+        if cv is not None and hasattr(cv, "set_model_loading"):
+            cv.set_model_loading(loading)
+
+    def _announce_native_model_load(self) -> None:
+        """The load has taken a second: say so at the message field and, for a changed setting, in a notification."""
+        worker = self._llm_worker
+        if getattr(worker, "engine_mode", "internal") == "external":
+            return  # a load that the switch to a server couldn't interrupt; the server answers without it
+        self._show_model_loading_in_composer(True)
+        if getattr(worker, "_notify_native_hardware_reload", False) is True and self._native_engine is not None:
+            from core.notification_types import native_model_reloading_event
+
+            self._show_native_reload_notification(
+                native_model_reloading_event(worker.native_load_before_reload, self._native_engine.load_request())
+            )
+
+    def _on_native_reload_waiting(self, waiting: bool) -> None:
+        from core.notification_types import native_model_reload_waits_event
+
+        if waiting:
+            self._show_native_reload_notification(native_model_reload_waits_event())
+        else:
+            self.notification_center.dismiss(self._native_reload_event_id)
+
+    def _show_native_reload_notification(self, event: NotificationEvent) -> None:
+        """Straight to the screen: it says what goes on right now, so it isn't kept in the history, isn't sent to the
+        system, and isn't held back while Qube is in front (the default for small news)."""
+        from core.app_settings import get_notifications_dnd, get_notifications_enabled
+
+        if get_notifications_enabled() and not get_notifications_dnd():
+            self._native_reload_event_id = event.event_id
+            self.notification_center.show_notification(event.to_app_request())
+
     def _apply_native_model_selector_text_state(self, success: bool) -> None:
         if not hasattr(self, "toolbar_native_model_selector"):
             return
@@ -3455,14 +3506,15 @@ class MainWindow(QMainWindow):
             # Ignore stale completion from an older rapid selection.
             if ok and str(message or "").strip() and str(message).strip() != pending_name:
                 stale_ignored = True
-        if stale_ignored:
-            return
+        if stale_ignored or (self._native_engine is not None and not self._native_engine.loads_over()):
+            return  # a newer load follows: that one's end counts
         self._native_model_loading = False
         self._native_model_unloading = False
         self._native_model_loaded_success = bool(ok)
         self._pending_native_model_path = None
         self._set_native_model_progress_loading(False)
         if not ok:
+            self.notification_center.dismiss(self._native_reload_event_id)
             if self._llm_worker and getattr(
                 self._llm_worker, "_notify_native_hardware_reload", False
             ):
@@ -3496,12 +3548,14 @@ class MainWindow(QMainWindow):
                 ).startswith("cpu")
             # When the GPU layers were lowered to fit, that toast tells it instead.
             if getattr(self._native_engine, "_gpu_offload_reduction", None) is None:
-                self.emit_notification(
-                    native_model_reloaded_from_settings_event(
-                        model_name=model_name,
-                        cpu_fallback=cpu_fallback,
-                    )
+                reloaded = native_model_reloaded_from_settings_event(
+                    model_name=model_name,
+                    cpu_fallback=cpu_fallback,
                 )
+                self.emit_notification(reloaded)
+                if self.notification_center.shows(self._native_reload_event_id):
+                    # It was held back, but someone who read "Reloading" is waiting for it.
+                    self.notification_center.show_notification(reloaded.to_app_request())
             self.update_status("Model reloaded with updated settings", force=True)
         elif ok and self._native_engine is not None:
             inactive_reason = getattr(
@@ -3519,6 +3573,7 @@ class MainWindow(QMainWindow):
                         reason=str(inactive_reason),
                     )
                 )
+        self.notification_center.dismiss(self._native_reload_event_id)  # unless "Model reloaded" took its place
         self.refresh_toolbar_native_model_dropdown()
         if ok and self._run_scenario_path and not self._scenario_qube_phase_done:
             self.schedule_scenario_replay()
