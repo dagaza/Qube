@@ -7,6 +7,7 @@
 - **Local models:** A reload for a changed setting waits until Qube has finished its reply. Before, it stopped the reply.
 
 ### Fixed
+- **Themes:** Switching between the dark and the light theme is much faster. After a first start, and once you had opened **Settings**, it could take several seconds. The window now also fades softly from one to the other.
 - **Conversations:** The **Deep Research** button above the message field is no longer cut off in a narrow window. Where there is little room, it says **Research**.
 - **Local models:** Typing a new **Context limit** no longer reloads the model before you have finished the number. Press Enter or leave the field to apply it. Holding one of the field's arrows, or dragging **GPU offload layers** or **CPU threads**, now reloads the model once, when the value stops changing. Before, each step could start a reload.
 - **Notifications:** A notification no longer reacts to Enter while you type in a field or write a message, and no longer takes the keyboard away from you when it appears. Before, Enter could open Settings instead of sending your message or applying a number.

@@ -43,6 +43,8 @@ from ui.views.library_view import LibraryView
 from ui.views.memory_manager_view import MemoryManagerView
 from ui.views.telemetry_view import TelemetryView
 from ui.views.model_manager_view import ModelManagerView
+from ui.components.celebration_burst import prefers_reduced_motion
+from ui.components.theme_crossfade import ThemeCrossfade
 from ui.components.toggle import PrestigeToggle
 from ui.components.selector_button import SelectorButton
 from ui.components.prestige_dialog import PrestigeDialog
@@ -405,6 +407,12 @@ class MainWindow(QMainWindow):
                 use_generated_stylesheet=is_generated_theme_enabled(),
             ),
         )
+        self._theme_crossfade = ThemeCrossfade(
+            self,
+            is_ready=self._visible_wallpapers_ready,
+            reduced_motion=prefers_reduced_motion,
+        )
+        self._theme_manager.subscribe_before_apply(self._on_theme_about_to_apply)
         self._theme_manager.subscribe(self._on_theme_applied)
         self._active_theme_profiler = None
         self._pending_hidden_stages: list[int] | None = None
@@ -506,8 +514,8 @@ class MainWindow(QMainWindow):
             self.setUpdatesEnabled(True)
             self.update()
 
-        if self._active_theme_profiler is None:
-            self._schedule_deferred_theme_refreshes(hidden_stages)
+        self._leave_theme_for_hidden_stages(hidden_stages)
+        self._theme_crossfade.start()
 
     def _nav_theme_tooltip(self, is_dark: bool) -> str:
         from core.theme.catalog import ThemeCatalog
@@ -3986,6 +3994,9 @@ class MainWindow(QMainWindow):
         """
         if index in _LAZY_MAIN_STAGE_INDICES:
             self._ensure_main_stage_view(index)
+        if index != MAIN_STAGE_CONVERSATIONS:
+            # Before the page is shown: a hidden page restyles without a layout pass.
+            self._sync_stage_theme_if_dirty(index)
 
         prev_active = getattr(self, "_nav_active_btn", None)
         stage = self.main_stage
@@ -4234,46 +4245,31 @@ class MainWindow(QMainWindow):
             self._refresh_stage_theme(stage_index, self._is_dark_theme)
         dirty.discard(stage_index)
 
-    def _schedule_deferred_theme_refreshes(self, hidden_stage_indices: list[int]) -> None:
-        if not hidden_stage_indices:
-            return
+    def _leave_theme_for_hidden_stages(self, hidden_stage_indices: list[int]) -> None:
+        """Hidden pages take the theme when they are opened, in ``_route_view``.
+
+        Refreshing them right after the switch froze the window a second time,
+        for pages nobody was looking at.
+        """
         self._theme_stage_dirty.update(hidden_stage_indices)
-        QTimer.singleShot(0, self._flush_deferred_theme_refreshes)
 
-    def _flush_deferred_theme_refreshes(self) -> None:
-        dirty = getattr(self, "_theme_stage_dirty", None)
-        if not dirty:
-            return
+    def _visible_wallpapers_ready(self) -> bool:
+        from ui.surface_fill.transcript_host import TranscriptWallpaperHost
 
-        from core.theme_toggle_profile import ThemeToggleProfiler
-
-        profiler = ThemeToggleProfiler.maybe_enabled()
-        profiler.begin()
-        is_dark = self._is_dark_theme
-        active_stage = self._active_main_stage_index()
-        deferred_indices = sorted(dirty)
-        for stage_index in deferred_indices:
-            with profiler.step(f"stage_{stage_index}.refresh_deferred"):
-                if stage_index == MAIN_STAGE_CONVERSATIONS:
-                    include_transcript = stage_index == active_stage
-                    if not include_transcript:
-                        # Hidden Conversations stays dirty until show; skip chrome
-                        # refresh here (saves ~170ms) — full refresh on navigate back.
-                        continue
-                    self._refresh_conversations_theme(
-                        is_dark,
-                        include_transcript=True,
-                    )
-                    dirty.discard(stage_index)
-                else:
-                    self._refresh_stage_theme(stage_index, is_dark)
-                    dirty.discard(stage_index)
-        profiler.finish(
-            context={
-                "deferred_batch": 1,
-                "target_theme": "dark" if is_dark else "light",
-            }
+        return all(
+            host.is_background_ready()
+            for host in self.findChildren(TranscriptWallpaperHost)
+            if host.isVisible()
         )
+
+    def _on_theme_about_to_apply(self, resolved) -> None:
+        """Keep the old picture for the cross-fade when light and dark change places.
+
+        The toggle takes it itself, before it resets the palette. Other changes
+        (another theme of the same kind, colors being edited) show at once.
+        """
+        if self._pending_hidden_stages is None and resolved.is_dark != self._is_dark_theme:
+            self._theme_crossfade.capture()
 
     def _prepare_theme_toggle_apply(self, profiler) -> None:
         from PyQt6.QtWidgets import QApplication
@@ -4281,6 +4277,8 @@ class MainWindow(QMainWindow):
         from core.theme_toggle_profile import is_theme_stylesheet_clear_forced
 
         app = QApplication.instance()
+        with profiler.step("crossfade_capture"):
+            self._theme_crossfade.capture()
         with profiler.step("freeze_updates"):
             self.setUpdatesEnabled(False)
         with profiler.step("palette_reset"):
@@ -4288,7 +4286,9 @@ class MainWindow(QMainWindow):
 
         if is_theme_stylesheet_clear_forced():
             with profiler.step("stylesheet_clear"):
-                app.setStyleSheet("")
+                from core.window_stylesheet import apply_window_stylesheet
+
+                apply_window_stylesheet("")
         else:
             with profiler.step("stylesheet_clear_skipped"):
                 pass
@@ -4350,7 +4350,6 @@ class MainWindow(QMainWindow):
                 "deferred_stage_count": len(hidden_stages),
             }
         )
-        self._schedule_deferred_theme_refreshes(hidden_stages)
 
     def _setup_notification_service(self) -> None:
         self._notification_service.set_window_state_providers(

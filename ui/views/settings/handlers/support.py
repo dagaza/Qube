@@ -62,7 +62,11 @@ class SupportHandlersMixin:
             if scroll is None:
                 continue
             new_content = builder(self, is_dark=is_dark)
-            if hasattr(self, "_mount_settings_section_content"):
+            waiting = getattr(self, "_sections_waiting", {})
+            if sec_def.id in waiting:
+                waiting.pop(sec_def.id).deleteLater()
+                waiting[sec_def.id] = new_content
+            elif hasattr(self, "_mount_settings_section_content"):
                 self._mount_settings_section_content(sec_def.id, new_content)
             else:
                 page_content = scroll.widget()

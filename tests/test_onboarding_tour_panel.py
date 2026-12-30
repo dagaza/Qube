@@ -22,6 +22,23 @@ class TestOnboardingCoachPanel(unittest.TestCase):
 
         cls._app = QApplication.instance() or QApplication([])
 
+    def setUp(self) -> None:
+        self._windows_before = self._app.topLevelWidgets()
+
+    def tearDown(self) -> None:
+        """Delete the test's windows now.
+
+        Left to Python's garbage collector, they can go while Qt delivers an event to one of
+        their menus in a later test, which then fails.
+        """
+        from PyQt6.QtCore import QCoreApplication, QEvent
+
+        for window in self._app.topLevelWidgets():
+            if window not in self._windows_before and window.parent() is None:
+                window.close()
+                window.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+
     def test_long_tour_body_gets_multi_line_height(self) -> None:
         profile = HardwareCapabilityProfile(
             total_ram_gb=16.0,

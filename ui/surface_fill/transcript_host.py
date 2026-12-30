@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import OrderedDict
 from typing import Any
 
 from PyQt6.QtCore import QEvent, Qt, QTimer
@@ -10,13 +11,28 @@ from PyQt6.QtGui import QImage, QPainter, QPixmap
 from PyQt6.QtWidgets import QSizePolicy, QVBoxLayout, QWidget
 
 from core.surface_fill.constants import SURFACE_CHAT_TRANSCRIPT
-from core.surface_fill.models import SurfaceProfile
+from core.surface_fill.image_paths import resolve_wallpaper_image_path
+from core.surface_fill.models import SurfaceProfile, WallpaperImage
 from core.surface_fill.renderer import SurfaceFillRenderer
 from core.surface_fill.serialization import surface_profile_to_dict, wallpaper_to_dict
 from core.theme.tokens import ResolvedTheme
 from core.theme.view_theme import view_resolved_theme
 from core.ui_perf_probe import ui_perf_count, ui_perf_enabled, ui_perf_measure
 from ui.surface_fill.background_build import BackgroundBuildBridge, BackgroundBuildRequest
+
+# The finished backgrounds a host keeps: the light one and the dark one.
+_FINISHED_BACKGROUNDS_MAX = 2
+
+
+def _wallpaper_file_stamp(wallpaper: Any) -> int | None:
+    """When the picture behind *wallpaper* was last changed; None without one."""
+    if not isinstance(wallpaper, WallpaperImage):
+        return None
+    path = resolve_wallpaper_image_path(wallpaper.source)
+    try:
+        return path.stat().st_mtime_ns if path is not None else None
+    except OSError:
+        return None
 
 
 class TranscriptWallpaperHost(QWidget):
@@ -43,6 +59,7 @@ class TranscriptWallpaperHost(QWidget):
         self._surface_refresh_manager = None
         self._background_cache: QPixmap | None = None
         self._background_cache_key: tuple[Any, ...] | None = None
+        self._finished_backgrounds: OrderedDict[tuple[Any, ...], QPixmap] = OrderedDict()
         self._cache_build_pending = False
         self._resize_debounce = QTimer(self)
         self._resize_debounce.setSingleShot(True)
@@ -125,8 +142,34 @@ class TranscriptWallpaperHost(QWidget):
 
     def refresh_surface_fill(self) -> None:
         self._invalidate_background_cache()
+        self._reuse_finished_background()
         self.update()
         self._schedule_background_cache_build()
+
+    def _reuse_finished_background(self) -> None:
+        """Take the background from an earlier build, so that switching back shows no gap."""
+        if not self._finished_backgrounds:
+            return
+        context = self._paint_context()
+        if context is None:
+            return
+        key = self._background_cache_key_for(*context)
+        pixmap = self._finished_backgrounds.get(key)
+        if pixmap is None:
+            return
+        self._finished_backgrounds.move_to_end(key)
+        ui_perf_count("wallpaper.background_cache_reused")
+        self._background_cache = pixmap
+        self._background_cache_key = key
+
+    def _keep_finished_background(self, key: tuple[Any, ...], pixmap: QPixmap) -> None:
+        kept = self._finished_backgrounds
+        for other in [k for k in kept if k[:2] != key[:2]]:  # built for another size
+            del kept[other]
+        kept[key] = pixmap
+        kept.move_to_end(key)
+        while len(kept) > _FINISHED_BACKGROUNDS_MAX:
+            kept.popitem(last=False)
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -232,6 +275,7 @@ class TranscriptWallpaperHost(QWidget):
             return
         self._background_cache = pixmap
         self._background_cache_key = cache_key
+        self._keep_finished_background(cache_key, pixmap)
         self.update()
 
     def resizeEvent(self, event) -> None:
@@ -333,6 +377,10 @@ class TranscriptWallpaperHost(QWidget):
         self._background_cache_key = None
         self._cache_build_pending = False
 
+    def is_background_ready(self) -> bool:
+        """False while the finished background is still being built."""
+        return self.width() <= 0 or self.height() <= 0 or self._background_cache_is_current()
+
     def _background_cache_is_current(self) -> bool:
         pixmap = self._background_cache
         if pixmap is None or pixmap.isNull():
@@ -412,6 +460,7 @@ class TranscriptWallpaperHost(QWidget):
             theme.background,
             json.dumps(surface_profile_to_dict(profile), sort_keys=True),
             json.dumps(wallpaper_to_dict(resolved_wallpaper), sort_keys=True),
+            _wallpaper_file_stamp(resolved_wallpaper),
         )
 
     def _register_theme_refresh(self) -> None:

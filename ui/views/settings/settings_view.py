@@ -113,7 +113,9 @@ from ui.onboarding.settings_tour_header import sync_settings_section_tour_header
 from ui.views.settings.registry import SETTINGS_SECTIONS, resolve_section_id, get_section, resolve_settings_navigation
 from ui.views.settings.widgets import (
     collect_theme_buttons,
+    find_settings_children,
     make_settings_section_header_row,
+    refit_settings_selectors_in,
     SettingsSectionHeaderBar,
     SettingsSectionPane,
 )
@@ -331,6 +333,9 @@ class SettingsView(
         self._sections_built: set[str] = set()
         self._section_content_hosts: dict[str, QWidget] = {}
         self._settings_prefetch_queue: list[str] = []
+        # Built ahead, but not in the window before the section is first shown:
+        # a theme switch restyles every widget in the window, seen or not.
+        self._sections_waiting: dict[str, QWidget] = {}
 
         self._setup_ui()
         self._ensure_rag_toolbar_controls()
@@ -631,8 +636,15 @@ class SettingsView(
             self._settings_active_section_id = sec_def.id
             self._sync_settings_section_tour_header(sec_def.id)
 
-    def _ensure_section_built(self, section_id: str, *, is_dark: bool | None = None) -> bool:
+    def _ensure_section_built(
+        self, section_id: str, *, is_dark: bool | None = None, mount: bool = True
+    ) -> bool:
         if section_id in self._sections_built:
+            if mount and section_id in self._sections_waiting:
+                content_widget = self._sections_waiting[section_id]
+                self._mount_settings_section_content(section_id, content_widget)
+                # Outside the window, they were measured without the theme's font.
+                refit_settings_selectors_in(content_widget)
             return True
 
         if section_id in self._settings_prefetch_queue:
@@ -661,7 +673,10 @@ class SettingsView(
             return False
         finally:
             self._current_settings_section_id = None
-        self._mount_settings_section_content(section_id, content_widget)
+        if mount:
+            self._mount_settings_section_content(section_id, content_widget)
+        else:
+            self._sections_waiting[section_id] = content_widget
         self._sections_built.add(section_id)
         self._index_section_for_search(sec_def, content_widget)
         collect_theme_buttons(self)
@@ -697,6 +712,9 @@ class SettingsView(
         if content_host is None:
             return
 
+        waiting = self._sections_waiting.pop(section_id, None)
+        if waiting is not None and waiting is not content_widget:
+            waiting.deleteLater()
         content_widget.setMinimumWidth(0)
         content_widget.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum
@@ -726,7 +744,7 @@ class SettingsView(
         if not self._settings_prefetch_queue:
             return
         section_id = self._settings_prefetch_queue.pop(0)
-        self._ensure_section_built(section_id)
+        self._ensure_section_built(section_id, mount=False)
         if self._settings_prefetch_queue:
             QTimer.singleShot(0, self._prefetch_next_settings_section)
     def _add_settings_group_header(self, group_text: str) -> None:
@@ -922,7 +940,7 @@ class SettingsView(
         theme = resolve_settings_theme(self, is_dark=is_dark)
         if not getattr(self, "_theme_buttons", None):
             collect_theme_buttons(self)
-        for toggle in self.findChildren(PrestigeToggle):
+        for toggle in find_settings_children(self, PrestigeToggle):
             toggle.apply_theme(is_dark=is_dark)
         for btn in self._theme_buttons:
             if btn is None:
@@ -934,7 +952,7 @@ class SettingsView(
 
         info_btn = getattr(self, "advanced_engine_info_btn", None)
         icon_color = settings_info_icon_color(theme)
-        for btn in self.findChildren(QToolButton):
+        for btn in find_settings_children(self, QToolButton):
             if btn.objectName() == "SettingsInfoButton":
                 btn.setIcon(qta.icon("fa5s.info-circle", color=icon_color))
         if info_btn is not None and info_btn.objectName() != "SettingsInfoButton":
@@ -972,11 +990,11 @@ class SettingsView(
 
         from ui.views.settings.widgets import SettingsSectionDivider
 
-        for divider in self.findChildren(SettingsSectionDivider):
+        for divider in find_settings_children(self, SettingsSectionDivider):
             divider.apply_theme(is_dark)
 
         hint_style = theme.style(SETTINGS_HINT)
-        for lbl in self.findChildren(QLabel):
+        for lbl in find_settings_children(self, QLabel):
             if lbl.objectName() == "SettingsHint" or lbl.property("class") == "SettingsHint":
                 lbl.setStyleSheet(hint_style)
         self._restyle_instructions_card(is_dark)

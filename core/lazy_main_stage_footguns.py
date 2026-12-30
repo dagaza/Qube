@@ -26,7 +26,6 @@ _AUDIT_ALLOWLIST = frozenset(
         "ui/main_window.py",
         "ui/onboarding/local_llm_setup_tour.py",
         "ui/onboarding/tour_registry.py",
-        "ui/onboarding/tour_helpers.py",
         "ui/onboarding/settings_tour_header.py",
         "ui/onboarding/tour_runner.py",
         "ui/onboarding/tours/conversations.py",

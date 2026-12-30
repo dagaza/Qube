@@ -28,9 +28,9 @@ def open_model_manager(host) -> None:
 
 
 def open_settings_section(host, section_id: str, *, anchor: str | None = None) -> None:
-    host.ensure_settings_view()
+    settings = host.ensure_settings_view()
     host._route_view(5, host.nav_settings)
-    host.settings_view.select_settings_section(section_id, anchor=anchor)
+    settings.select_settings_section(section_id, anchor=anchor)
 
 
 def open_qube_help_document(host, relative_path: str) -> bool:
@@ -110,14 +110,7 @@ def dismiss_library_tour_transients(host) -> None:
     if hasattr(host, "end_library_chat_fab_tutorial_preview"):
         host.end_library_chat_fab_tutorial_preview()
 
-    lv = getattr(host, "_library_view", None) or getattr(host, "library_view", None)
-    if lv is None:
-        return
-    if callable(lv):
-        try:
-            lv = lv()
-        except TypeError:
-            lv = None
+    lv = getattr(host, "_library_view", None)
     if lv is None:
         return
     _close_sort_menu(getattr(lv, "sort_btn", None))
@@ -142,7 +135,10 @@ def open_library_sort_submenu(host) -> None:
 
 
 def dismiss_page_tour_transients(host) -> None:
-    """Reset tour-only UI state for any active page tour."""
+    """Reset tour-only UI state for any active page tour.
+
+    The start of every tour runs this, so it must not build a page: a page that isn't built has nothing to reset.
+    """
     dismiss_conversations_tour_transients(host)
     dismiss_library_tour_transients(host)
     dismiss_memory_manager_tour_transients(host)
@@ -177,7 +173,7 @@ def dismiss_telemetry_tour_transients(_host) -> None:
 
 def dismiss_voice_audio_tour_transients(host) -> None:
     """Close tour-only advanced STT/TTS previews on Voice & Audio settings."""
-    sv = getattr(host, "settings_view", None)
+    sv = getattr(host, "_settings_view", None)
     if sv is None:
         return
     if hasattr(sv, "end_voice_audio_stt_tutorial_preview"):
@@ -188,7 +184,7 @@ def dismiss_voice_audio_tour_transients(host) -> None:
 
 def dismiss_ai_models_tour_transients(host) -> None:
     """Close tour-only advanced hardware/chat-template previews on AI & Models."""
-    sv = getattr(host, "settings_view", None)
+    sv = getattr(host, "_settings_view", None)
     if sv is None:
         return
     if hasattr(sv, "end_ai_models_hardware_tutorial_preview"):
@@ -199,7 +195,7 @@ def dismiss_ai_models_tour_transients(host) -> None:
 
 def dismiss_knowledge_tour_transients(host) -> None:
     """Close tour-only conditional previews on Knowledge settings."""
-    sv = getattr(host, "settings_view", None)
+    sv = getattr(host, "_settings_view", None)
     if sv is None:
         return
     if hasattr(sv, "end_knowledge_embedding_tutorial_preview"):
@@ -240,7 +236,7 @@ def dismiss_memory_manager_tour_transients(host) -> None:
 
 def dismiss_memory_settings_tour_transients(host) -> None:
     """Restore Memory settings advanced panel visibility after the guided tour."""
-    sv = getattr(host, "settings_view", None)
+    sv = getattr(host, "_settings_view", None)
     if sv is not None and hasattr(sv, "end_memory_advanced_tutorial_preview"):
         sv.end_memory_advanced_tutorial_preview()
 

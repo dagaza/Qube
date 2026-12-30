@@ -31,7 +31,7 @@ Adopt a **Python-first design system** with these boundaries:
 ThemeManager (coordinator — one instance owned by application bootstrap, NOT a singleton)
     → ThemeResolver (+ pluggable ThemeStrategy per scheme)
     → ThemeValidator
-    → ThemeApplicator (render_stylesheet → app.setStyleSheet, refresh cascade)
+    → ThemeApplicator (render_stylesheet → apply_window_stylesheet, refresh cascade)
     → ThemeStorage (settings + ~/.qube/themes/*.json)
 ```
 

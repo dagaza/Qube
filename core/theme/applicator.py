@@ -18,7 +18,7 @@ logger = logging.getLogger("Qube.ThemeApplicator")
 
 
 class ThemeApplicator:
-    """Apply ``ResolvedTheme`` to ``QApplication`` (rendered or static QSS)."""
+    """Apply ``ResolvedTheme`` to Qube's windows (rendered or static QSS)."""
 
     def __init__(
         self,
@@ -44,7 +44,7 @@ class ThemeApplicator:
         *,
         profiler: ThemeToggleProfiler | None = None,
     ) -> None:
-        """Record and push stylesheet to ``QApplication`` (no caching)."""
+        """Record and push stylesheet to Qube's windows (no caching)."""
         self._last_applied = resolved
         step = profiler.step if profiler is not None else lambda _name: nullcontext()
         if self._use_generated:
@@ -73,8 +73,9 @@ class ThemeApplicator:
     def _set_app_stylesheet(self, qss: str) -> None:
         from PyQt6.QtWidgets import QApplication
 
-        app = QApplication.instance()
-        if app is None:
+        if QApplication.instance() is None:
             logger.debug("ThemeApplicator skipped QSS apply — no QApplication")
             return
-        app.setStyleSheet(qss)
+        from core.window_stylesheet import apply_window_stylesheet
+
+        apply_window_stylesheet(qss)

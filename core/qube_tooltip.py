@@ -19,6 +19,8 @@ from PyQt6.QtWidgets import (
 )
 import weakref
 
+from core.window_stylesheet import style_new_window
+
 # Long tooltips wrap at this cap; shorter strings shrink to content width.
 _TOOLTIP_MAX_WIDTH_PX = 420
 _TOOLTIP_CLIP_MARGIN_PX = 8
@@ -96,6 +98,7 @@ def _tooltip_text_height(text: str, label: QLabel, label_w: int) -> int:
     return max(int(doc.size().height()) + fm.leading() + 2, fm.height())
 
 _ET_TOOLTIP = int(QEvent.Type.ToolTip)
+_ET_POLISH = int(QEvent.Type.Polish)
 _ET_HIDE_IMMEDIATE = frozenset({
     int(QEvent.Type.MouseButtonPress),
     int(QEvent.Type.Wheel),
@@ -123,6 +126,9 @@ class QubeApplication(QApplication):
 
         if QubeToolTipController._initializing:
             return super().notify(receiver, event)
+
+        if et == _ET_POLISH and isinstance(receiver, QWidget):
+            style_new_window(receiver)
 
         ctrl = QubeToolTipController.instance()
         if et == _ET_TOOLTIP:
