@@ -232,6 +232,9 @@ class NativeLlamaEngine(QThread):
         # the model out of _llama to free it: a reader sees the whole model or None, never one being freed (U4f).
         self._llama_lock = threading.Lock()
         self._model_path: Optional[str] = None
+        # The settings of the newest load asked for: queued, running or done. None after an unload or a failed load.
+        # They can differ from those below, which a load lowers to fit the memory.
+        self._load_request: Optional[tuple[str, int, int, int]] = None
         self._n_gpu_layers: int = 0
         self._n_ctx: int = 4096
         # loaded_n_ctx(), recorded on this thread when a load finishes, for other threads (UD73).
@@ -737,6 +740,7 @@ class NativeLlamaEngine(QThread):
     ) -> None:
         # Collapse queued load bursts (A->B->C clicks) so only the latest pending load remains.
         self._cmd_queue.purge(lambda c: c.get("op") == "load")
+        self._load_request = self._as_load_request(model_path, n_gpu_layers, n_ctx, n_threads)
         self._stamp_enqueue_meta(
             {
                 "op": "load",
@@ -748,8 +752,24 @@ class NativeLlamaEngine(QThread):
             priority=EnginePriority.control,
         )
 
+    @staticmethod
+    def _as_load_request(model_path: str, n_gpu_layers: int, n_ctx: int, n_threads: int) -> tuple[str, int, int, int]:
+        return (str(model_path), int(n_gpu_layers), int(n_ctx), max(1, int(n_threads)))
+
+    def has_load_request(self, model_path: str, n_gpu_layers: int, n_ctx: int, n_threads: int) -> bool:
+        """Whether the model is loaded with these settings, or about to be: loading them again would change nothing."""
+        return self._load_request == self._as_load_request(model_path, n_gpu_layers, n_ctx, n_threads)
+
+    def _forget_failed_load(self, cmd: dict) -> None:
+        """After a load that left no model, the same settings may be tried again. A newer request stays."""
+        if self._llama is None and self.has_load_request(
+            cmd["path"], cmd["n_gpu_layers"], cmd["n_ctx"], cmd["n_threads"]
+        ):
+            self._load_request = None
+
     def unload_model(self) -> None:
         """Request immediate unload: cancel in-flight work and jump ahead of queued ops."""
+        self._load_request = None
         self.request_cancel_generation()
         self._purge_queue_for_unload()
         self._stamp_enqueue_meta({"op": "unload"}, priority=EnginePriority.control)
@@ -868,6 +888,7 @@ class NativeLlamaEngine(QThread):
                     break
                 if op == "load":
                     self._do_load(cmd)
+                    self._forget_failed_load(cmd)
                 elif op == "unload":
                     self._do_unload()
                 elif op == "generate":

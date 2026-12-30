@@ -40,7 +40,7 @@ Each transformer block in a `.gguf` can run on the **GPU** (faster) or **CPU** (
 | **Lower (→ 0)** | CPU-only inference; slower but safest when memory is tight |
 | **Too high** | Load failure, freeze, or process crash when VRAM/unified memory is exhausted |
 
-**When you change the slider**, Qube saves the value and **reloads the active `.gguf`** (if Internal Engine is selected and a model path is set) so the new offload count takes effect immediately.
+**When you change the slider**, Qube saves the value and **reloads the active `.gguf`** (if Internal Engine is selected and a model path is set) so the new offload count takes effect. The reload starts a moment after the slider stops, so you can drag it freely.
 
 ### How Qube sets the slider maximum
 

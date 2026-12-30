@@ -2501,7 +2501,8 @@ class MainWindow(QMainWindow):
             "Total token budget per turn: instructions, chat history, your message, "
             "and the reply share one window. On the local engine this sets n_ctx "
             "(reloads the model); higher values use more RAM/VRAM. Max reply tokens "
-            "are in Settings → AI — both draw from the same pool."
+            "are in Settings → AI — both draw from the same pool. "
+            "Press Enter to apply a number you typed."
         )
         desc_history = (
             "How many recent user/assistant messages to include in each prompt. "
@@ -2526,6 +2527,7 @@ class MainWindow(QMainWindow):
         self.ctx_spin = NoScrollSpinBox()
         self.ctx_spin.setRange(1024, 128000)
         self.ctx_spin.setSingleStep(256)
+        self.ctx_spin.setKeyboardTracking(False)  # a half-typed number would reload the model
         self.ctx_spin.setProperty("class", "ToolsPaneInput")
         param_layout.addLayout(create_spinbox_row("Context Limit:", desc_ctx, self.ctx_spin))
 

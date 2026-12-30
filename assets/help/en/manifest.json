@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.81",
+  "corpus_version": "1.0.82",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -2359,7 +2359,7 @@
       ],
       "doc_id": "faq.generation_parameters",
       "heading": "Context limit",
-      "answer": "**Context limit** is the shared token pool for prompt + reply (default 32,000). On the Internal Engine it sets n_ctx and reloads the model when changed. Tune it in **Settings \u2192 AI & Models \u2192 Generation**.",
+      "answer": "**Context limit** is the shared token pool for prompt + reply (default 32,000). On the Internal Engine it sets n_ctx and reloads the model when changed; after typing a number, press **Enter** to apply it. Tune it in **Settings \u2192 AI & Models \u2192 Generation**.",
       "action_id": "open_settings_ai_models"
     },
     {
