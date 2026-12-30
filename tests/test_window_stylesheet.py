@@ -14,10 +14,18 @@ _RED, _BLUE = "QLabel { color: #ff0000; }", "QLabel { color: #0000ff; }"
 
 
 @pytest.fixture
-def sheet(_qube_app):
-    before = window_stylesheet._current
-    yield apply_window_stylesheet
-    apply_window_stylesheet(before)
+def sheet(_qube_app, monkeypatch):
+    """Sets a sheet on the test's own windows only: those that other tests left open take many seconds in CI."""
+    others = QApplication.topLevelWidgets()
+
+    class OwnWindows:
+        @staticmethod
+        def topLevelWidgets() -> list[QWidget]:
+            return [window for window in QApplication.topLevelWidgets() if window not in others]
+
+    monkeypatch.setattr(window_stylesheet, "QApplication", OwnWindows)
+    monkeypatch.setattr(window_stylesheet, "_current", "")
+    return apply_window_stylesheet
 
 
 def _color(label: QLabel) -> str:

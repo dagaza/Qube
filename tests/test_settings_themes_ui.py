@@ -41,9 +41,10 @@ def test_settings_themes_picker_model_includes_all_builtins():
     assert len(model.entries) == len(BUILTIN_SCHEMES)
 
 
-def test_settings_themes_swatch_colors_sync_on_first_enter(main_window, qtbot):
-    settings = main_window.ensure_settings_view()
-    manager = main_window.theme_manager
+def test_settings_themes_swatch_colors_sync_on_first_enter(fresh_main_window, qtbot):
+    # A window of its own: an earlier test may have opened Themes in the shared one.
+    settings = fresh_main_window.ensure_settings_view()
+    manager = fresh_main_window.theme_manager
     expected_accent = (
         manager.preview_resolve(scheme_id=manager.scheme_id)
         .core_tokens()

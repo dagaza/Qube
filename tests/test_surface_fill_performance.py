@@ -312,9 +312,10 @@ def test_a_changed_picture_file_is_read_again(tmp_path, monkeypatch):
     path.write_bytes(b"1")
     monkeypatch.setattr(transcript_host, "resolve_wallpaper_image_path", lambda _source: path)
     wallpaper = WallpaperImage(source="wall.jpg")
-    os.utime(path, ns=(1, 1))
+    second = 1_000_000_000  # Windows keeps file times in steps of 100 ns
+    os.utime(path, ns=(second, second))
     before = transcript_host._wallpaper_file_stamp(wallpaper)
-    os.utime(path, ns=(2, 2))
+    os.utime(path, ns=(2 * second, 2 * second))
     assert transcript_host._wallpaper_file_stamp(wallpaper) != before
     path.unlink()
     assert transcript_host._wallpaper_file_stamp(wallpaper) is None
