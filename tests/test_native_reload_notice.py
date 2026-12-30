@@ -23,6 +23,7 @@ from core.notification_types import (
     native_model_reloaded_from_settings_event,
     native_model_reloading_event,
 )
+from tests.fixtures.timers import wait_for_timer
 from ui.components.app_notifications import AppNotificationCenter
 
 BEFORE = ("/models/gemma.gguf", 10, 32000, 4)
@@ -124,11 +125,11 @@ def worker(_qube_app, monkeypatch, tmp_path):
 
 def test_a_reload_waits_for_the_running_reply(worker) -> None:
     worker.set_context_window(16384)
-    QTest.qWait(50)
+    wait_for_timer(worker._native_reload_timer)
     assert worker.told == [True]
     assert worker.loads == []
     worker.set_context_window(8192)  # changed again: still one notification
-    QTest.qWait(50)
+    wait_for_timer(worker._native_reload_timer)
     assert worker.told == [True]
     worker.replying = False
     worker.finished.emit()
@@ -141,9 +142,9 @@ def test_a_reload_waits_for_the_running_reply(worker) -> None:
 
 def test_nothing_waits_any_more_when_the_value_is_back(worker) -> None:
     worker.set_context_window(16384)
-    QTest.qWait(50)
+    wait_for_timer(worker._native_reload_timer)
     worker.set_context_window(32000)
-    QTest.qWait(50)
+    wait_for_timer(worker._native_reload_timer)
     assert worker.told == [True, False]
     worker.replying = False
     worker.finished.emit()
@@ -153,7 +154,7 @@ def test_nothing_waits_any_more_when_the_value_is_back(worker) -> None:
 @pytest.mark.parametrize("ending", ["another model", "eject", "external"])
 def test_nothing_waits_any_more_when_the_model_changes(worker, ending) -> None:
     worker.set_context_window(16384)
-    QTest.qWait(50)
+    wait_for_timer(worker._native_reload_timer)
     if ending == "another model":
         worker.refresh_native_model_from_settings()
     elif ending == "eject":
@@ -170,7 +171,7 @@ def test_nothing_waits_any_more_when_the_model_changes(worker, ending) -> None:
 def test_the_next_message_comes_after_a_waiting_reload(worker, monkeypatch) -> None:
     monkeypatch.setattr(worker, "start", lambda: None)
     worker.set_context_window(16384)
-    QTest.qWait(50)
+    wait_for_timer(worker._native_reload_timer)
     worker.replying = False
     worker.generate_response("Hello", "s1")  # before the end of the last reply got through
     assert worker.loads == [16384]
@@ -249,7 +250,7 @@ def test_one_notification_from_waiting_to_reloaded(window) -> None:
     for status in ("Unloading native model…", "Native model unloaded", "Loading native model…"):
         window._on_native_engine_status_update(status)
     assert _titles(window) == ["The model reloads after this reply"]
-    QTest.qWait(80)
+    wait_for_timer(window._native_load_notice_timer)
     assert _titles(window) == ["Reloading the model"]
     assert "Loading the model" in _line(window)
     window._on_native_model_load_finished_ui(True, "gemma.gguf")
@@ -260,7 +261,7 @@ def test_one_notification_from_waiting_to_reloaded(window) -> None:
 def test_a_quick_load_is_not_announced(window) -> None:
     window._on_native_engine_status_update("Loading native model…")
     window._on_native_model_load_finished_ui(True, "gemma.gguf")
-    QTest.qWait(80)
+    wait_for_timer(window._native_load_notice_timer)
     assert _titles(window) == []
     assert _line(window) == ""
 
@@ -268,14 +269,14 @@ def test_a_quick_load_is_not_announced(window) -> None:
 def test_another_model_is_told_at_the_message_field_only(window) -> None:
     window._llm_worker._notify_native_hardware_reload = False
     window._on_native_engine_status_update("Loading native model…")
-    QTest.qWait(80)
+    wait_for_timer(window._native_load_notice_timer)
     assert "Loading the model" in _line(window)
     assert _titles(window) == []
 
 
 def test_the_end_of_an_older_load_is_not_the_end(window) -> None:
     window._on_native_engine_status_update("Loading native model…")
-    QTest.qWait(80)
+    wait_for_timer(window._native_load_notice_timer)
     window._native_engine.over = False
     window._on_native_model_load_finished_ui(True, "gemma.gguf")
     assert _titles(window) == ["Reloading the model"]
@@ -287,7 +288,7 @@ def test_the_end_of_an_older_load_is_not_the_end(window) -> None:
 
 def test_a_warning_after_the_load_takes_the_place_of_the_notification(window) -> None:
     window._on_native_engine_status_update("Loading native model…")
-    QTest.qWait(80)
+    wait_for_timer(window._native_load_notice_timer)
     window._native_engine._gpu_offload_reduction = object()  # its own notification says that the model is loaded
     window._on_native_model_load_finished_ui(True, "gemma.gguf")
     assert _titles(window) == []
@@ -295,7 +296,7 @@ def test_a_warning_after_the_load_takes_the_place_of_the_notification(window) ->
 
 def test_a_closed_notification_does_not_come_back(window) -> None:
     window._on_native_engine_status_update("Loading native model…")
-    QTest.qWait(80)
+    wait_for_timer(window._native_load_notice_timer)
     window.notification_center._toasts[0]._close_btn.click()
     window._on_native_model_load_finished_ui(True, "gemma.gguf")
     assert _titles(window) == []

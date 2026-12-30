@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import QApplication
 
 import workers.llm_worker as llm_worker
 import workers.native_llama_engine as engine_mod
+from tests.fixtures.timers import wait_for_timer
 from ui.views.settings.handlers.ai_models import AiModelsHandlersMixin
 
 DELAY_MS = 30
@@ -59,10 +60,6 @@ def worker(_qube_app, hardware, monkeypatch):
     assert _loads(made._native_engine) == [32000]
     yield made
     made._native_reload_timer.stop()
-
-
-def _wait() -> None:
-    QTest.qWait(DELAY_MS * 5)
 
 
 # -- the fields --------------------------------------------------------------------------------------------------------
@@ -109,9 +106,9 @@ def test_many_steps_reload_once_with_the_last_value(worker, hardware) -> None:
         worker.set_context_window(value)
     assert _loads(worker._native_engine) == []
     assert hardware["context"] == 34048  # saved at once, so a restart keeps it
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     assert _loads(worker._native_engine) == [34048]
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     assert _loads(worker._native_engine) == []
 
 
@@ -119,15 +116,15 @@ def test_a_value_back_where_it_was_reloads_nothing(worker) -> None:
     worker.refresh_native_model_from_settings = MagicMock()  # it would also stop a running reply
     worker.set_context_window(40000)
     worker.set_context_window(32000)
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     worker.refresh_native_model_from_settings.assert_not_called()
 
 
 def test_a_value_back_where_it_was_after_a_reload_loads_again(worker) -> None:
     worker.set_context_window(40000)
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     worker.set_context_window(32000)
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     assert _loads(worker._native_engine) == [32000]  # it replaced the queued 40000
 
 
@@ -136,7 +133,7 @@ def test_a_message_sent_before_the_reload_gets_the_new_window(worker, monkeypatc
     worker.set_context_window(16384)
     worker.generate_response("Hello", "s1")
     assert _loads(worker._native_engine) == [16384]
-    _wait()  # no second load, which would stop the reply
+    wait_for_timer(worker._native_reload_timer)  # no second load, which would stop the reply
     assert _loads(worker._native_engine) == []
 
 
@@ -148,7 +145,7 @@ def test_no_reload_after_the_model_was_let_go(worker, ending, monkeypatch) -> No
         worker.eject_loaded_native_model()
     else:
         worker.set_engine_mode("external")
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     assert _loads(worker._native_engine) == []
 
 
@@ -156,7 +153,7 @@ def test_another_load_takes_the_place_of_a_waiting_reload(worker) -> None:
     worker.set_context_window(16384)
     worker.refresh_native_model_from_settings()  # another model was picked, say
     assert _loads(worker._native_engine) == [16384]
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     assert _loads(worker._native_engine) == []
 
 
@@ -179,7 +176,7 @@ def test_a_dragged_slider_reloads_once(worker, hardware, slider, monkeypatch) ->
     for position in (5, 6, 7, 8):
         getattr(AiModelsHandlersMixin, name)(view, position)
     assert _loads(worker._native_engine) == []
-    _wait()
+    wait_for_timer(worker._native_reload_timer)
     assert _loads(worker._native_engine) == [32000]
     assert hardware[slider] == 8
 
