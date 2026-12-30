@@ -144,6 +144,56 @@ def test_a_closing_tag_before_any_text_replaces_nothing() -> None:
     assert run.names == ["speech_dropped", "first_text", "text", "sentence"] and not run.result.reasoned
 
 
+def circles(times: int = 60) -> list[Reasoning]:
+    """A model that can't decide, piece by piece."""
+    return [Reasoning(p) for _ in range(times) for p in ("Wait, I'll go with ", "the fact about the ", "Fresnel lens.\n")]
+
+
+@pytest.mark.parametrize("marked", [False, True], ids=["in a field of its own", "between tags"])
+def test_thinking_in_circles_is_left(marked) -> None:
+    """As a recorded reply of Qwen3.5 4B did for two and a half minutes (CV123)."""
+    thought = circles()
+    left = iter([Content("<think>"), *(Content(e.text) for e in thought)] if marked else thought)
+    run = _Run(left)
+    result = run.result
+    assert result.in_circles and result.reasoned and not result.text and not result.guard and next(left, None) is not None
+    assert run.names[-1] == "reasoning_ended" and run.said("reasoning_ended")[0]["cut_short"] == "loop"
+    assert result.failure.kind == "EmptyAnswer" and "thinking in circles" in result.failure.message
+
+
+@pytest.mark.parametrize("again", ['* "Zort" (no)\n', "check if I should ", "* Okay.\n* Ready.\n", "我应该检查一下吗？"], ids=["short lines", "a line without an end", "two short lines", "without spaces"])
+def test_circles_that_the_built_in_check_passes_over(again) -> None:
+    """As recorded from Qwen3.5 4B on llama-server: it filled the whole reply."""
+    start = [Reasoning(f"Idea {n}: {n * 7919} is a candidate.\n") for n in range(20)]
+    left = iter([*start, *(Reasoning(p) for _ in range(2000) for p in (again[:4], again[4:]))])
+    run = _Run(left)
+    assert run.result.in_circles and run.said("reasoning_ended")[0]["cut_short"] == "loop"
+    assert next(left, None) is not None and not run.result.text
+
+
+def test_a_long_block_that_comes_back() -> None:
+    """The built-in engine's check knows its lines; the last characters alone don't show the loop."""
+    block = [Reasoning(f"Candidate {n * 7919}: a fact about {n * 104729} lamps, {n * 1299709} towers and {n * 15485863} ships.\n") for n in range(1, 41)]
+    left = iter(block * 20)
+    assert _Run(left).result.in_circles and next(left, None) is not None
+
+
+@pytest.mark.parametrize("lines", [
+    [f'* "{a}{b}{c}" (no)\n' for a in "bcdfghlmnprst" for b in "aeiou" for c in ("nd", "ll", "rt", "ck", "sh")],
+    [f"Row {n}: the value is below the limit that the user gave me, so I keep this row and go on with the next one.\n" for n in range(200)],
+    [f"{year} is {'a' if year % 4 == 0 else 'not a'} leap year.\n" for year in range(1801, 2100)],
+], ids=["candidates", "a table row by row", "years"])
+def test_one_step_after_another_is_no_circle(lines) -> None:
+    run = _Run([*map(Reasoning, lines), Content(ANSWER), Finish("stop")])
+    assert not run.result.in_circles and run.result.text == ANSWER
+
+
+def test_a_thought_that_comes_back_now_and_then_is_no_circle() -> None:
+    thought = [e for n in range(60) for e in (*circles(2), Reasoning(f"But line {n} of the table says something else.\n"))]
+    run = _Run([*thought, Content(ANSWER), Finish("stop")])
+    assert not run.result.in_circles and run.result.text == ANSWER and run.said("reasoning_ended")[0]["cut_short"] == ""
+
+
 # ---------------------------------------------------------------- how a reply ends
 
 

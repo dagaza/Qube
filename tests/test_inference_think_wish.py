@@ -425,6 +425,16 @@ def test_only_thinking_then_the_report_without(bench, end, cut) -> None:
     assert (result.reasoning["text"], result.reasoning["cut_short"]) == ("Hm.", cut)
 
 
+def test_a_report_that_is_thought_about_in_circles(bench) -> None:
+    """Qube doesn't wait until the model has used up its room (CV123)."""
+    learn(bench, thinks="marked", thinking_off="effort")
+    circles = [reasoning("Wait, I'll begin with the findings of the first source.\n")] * 60
+    bench.server.reply = lambda h, body: (FINE if "reasoning_effort" in body else stream(*circles, finish("length")))(h, body)
+    result = report(bench, True)
+    assert result.text == "Fine." and switches(bench) == [{}, EFFORT]
+    assert result.reasoning["cut_short"] == "loop" and result.reasoning["text"].count("first source") < 40
+
+
 def test_an_answer_in_the_field_for_reasoning_is_the_report(bench) -> None:
     learn(bench, thinks="marked", thinking_off="effort")
     bench.server.reply = stream(reasoning("Findings [1]."), finish())

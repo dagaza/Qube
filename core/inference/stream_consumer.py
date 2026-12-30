@@ -1,7 +1,7 @@
 """What a turn makes of a streamed reply (external inference plan, §5.7, CD22, C7c). Without Qt: it reports through callbacks.
 
 The answer goes to the chat and, sentence by sentence, to the voice. Reasoning is shown in its own block; it is never
-spoken, checked or part of the answer, as on the built-in engine.
+spoken or part of the answer, and is left when it only repeats itself, as on the built-in engine.
 """
 from __future__ import annotations
 
@@ -16,8 +16,9 @@ from core.inference.errors import Failure, RequestFailed, from_end, from_stream
 from core.inference.reasoning import WasReasoning, separate
 from core.inference.sse import AnsweredBy, Content, Finish, Reasoning, StreamError, StreamEvent, Usage
 from core.inference.stream_reader import Opened, Retrying
+from core.inference.thought_guard import ThoughtGuard
 from core.output_artifact_strip import strip_output_artifacts
-from core.reasoning_channel import REASONING_STREAM_EXTRA_S
+from core.reasoning_channel import CUT_SHORT_LOOP, REASONING_STREAM_EXTRA_S
 
 logger = logging.getLogger("Qube.LLM")
 
@@ -59,6 +60,7 @@ class TurnResult:
     answered_by: str = ""  # the model's name, as the server gives it
     retries: list[str] = field(default_factory=list)  # why each earlier try failed, as a failure's kind
     stopped_thinking: bool = False  # left at the first thought, which nobody wanted ("unknown" in ``run``)
+    in_circles: bool = False  # left because the thinking only repeated itself (CV123)
     answer_as_reasoning: bool = False  # the answer came in the field for reasoning, and is in ``text`` all the same
 
 
@@ -77,6 +79,7 @@ class TurnStreamConsumer:
         self._replace_shown = False
         self._answer_limit: int | None = None
         self._unmarked = self._without_thinking = self._is_off = self._finding_out = False
+        self._thought_guard: Guard = ThoughtGuard()
         self._thoughts = ""  # what came in the field for reasoning
         self._answer_pieces = 0
 
@@ -106,7 +109,8 @@ class TurnStreamConsumer:
         if result.text:
             result.text = strip_output_artifacts(result.text, harmony_active=False)
         if result.failure is None and not result.guard:
-            result.failure = from_end(connection, text=result.text, reasoned=result.reasoned, finish=result.finish, bound=bound)
+            result.failure = from_end(connection, text=result.text, reasoned=result.reasoned, finish=result.finish, bound=bound,
+                                      in_circles=result.in_circles)
         return result
 
     def _read(self, events: Iterable[Opened | Retrying | StreamEvent], connection: InferenceConnection) -> None:
@@ -156,6 +160,10 @@ class TurnStreamConsumer:
                 if (self._is_off or self._finding_out) and self._reasoning_since is None and not event.text.strip():
                     continue  # likewise
                 self._reasoning(event.text, time.time())
+                if self._thought_guard.observe(event.text):
+                    logger.warning("[LLM] The model thinks in circles (%s); leaving the reply.", self._thought_guard.trip_reason)
+                    result.in_circles = True
+                    return
             elif isinstance(event, WasReasoning):
                 self._start_afresh(event.text)
             elif isinstance(event, Content) and event.text:
@@ -236,7 +244,7 @@ class TurnStreamConsumer:
             return
         self._reasoning_ended = True
         seconds = round(max(0.0, time.time() - self._reasoning_since), 1)
-        self._on.reasoning_ended({"seconds": seconds, "tokens": self._reasoning_tokens, "cut_short": ""})
+        self._on.reasoning_ended({"seconds": seconds, "tokens": self._reasoning_tokens, "cut_short": CUT_SHORT_LOOP if self.result.in_circles else ""})
 
 
 def _tokens(text: str) -> int:

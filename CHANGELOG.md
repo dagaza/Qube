@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### Changed
+- **External Server:** When a model goes round in circles while it thinks, Qube now notices, stops it and asks again without thinking. A line in the chat tells you so. Before, you waited until the model had used up its room for thinking. The same goes for Deep Research's report.
+
+### Fixed
+- **Conversations:** The **Deep Research** button above the message field is no longer cut off in a narrow window. Where there is little room, it says **Research**.
+
 ## [1.6.0] - 2026-12-29
 
 **In short:** use Qube with models that run on **other servers**: Ollama and LM Studio now work properly, and vLLM, llama.cpp, LiteLLM, Azure OpenAI and others are new, on your network or on the internet. Companies can set up Qube for many computers with one file. The log no longer holds text from your chats, and voice is off until you switch it on.
