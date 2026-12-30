@@ -30,8 +30,10 @@ DEFAULT_UI_LANGUAGE = UiLanguage.BRITISH
 # Canonical UI copy is British English; apply these pairs when American is selected.
 _BRITISH_AMERICAN_SPELLINGS: tuple[tuple[str, str], ...] = (
     ("behaviour", "behavior"),
+    ("centre", "center"),
     ("coloured", "colored"),
     ("colour", "color"),
+    ("colours", "colors"),
     ("customise", "customize"),
     ("favourite", "favorite"),
     ("grey", "gray"),
@@ -39,6 +41,7 @@ _BRITISH_AMERICAN_SPELLINGS: tuple[tuple[str, str], ...] = (
     ("labelled", "labeled"),
     ("maximise", "maximize"),
     ("minimise", "minimize"),
+    ("minimised", "minimized"),
     ("modelling", "modeling"),
     ("optimised", "optimized"),
     ("organise", "organize"),

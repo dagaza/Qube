@@ -5,7 +5,6 @@ from __future__ import annotations
 from PyQt6.QtWidgets import QFormLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from core.support_feedback import QUBE_WEBSITE_URL
-from core.ui_language import tr
 from ui.components.brand_buttons import apply_brand_primary
 from ui.views.settings.settings_card_style import begin_settings_section_card
 from ui.views.settings.widgets import (
@@ -14,18 +13,20 @@ from ui.views.settings.widgets import (
     make_settings_action_row,
     make_settings_hint,
     add_settings_full_width_row,
+    set_language_text,
 )
 
 
 def _add_feedback_action_to_form(
     form: QFormLayout, description: str, button: QPushButton
-) -> None:
+) -> QLabel:
     desc = QLabel(description)
     desc.setWordWrap(True)
     desc.setObjectName("SettingsLogDescription")
     desc.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
     add_settings_full_width_row(form, desc)
     add_settings_full_width_row(form, make_settings_action_row(button))
+    return desc
 
 
 def build_section(host, *, is_dark: bool) -> QWidget:
@@ -71,13 +72,12 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     host.request_feature_btn.setToolTip(f"Open {QUBE_WEBSITE_URL} in your browser.")
     host.request_feature_btn.clicked.connect(host._on_open_qube_website_clicked)
 
-    _add_feedback_action_to_form(
-        feature_form,
-        tr(
-            "Open the website to share an idea for a new capability or a change "
-            "to existing behaviour."
-        ),
-        host.request_feature_btn,
+    feature_description = _add_feedback_action_to_form(feature_form, "", host.request_feature_btn)
+    set_language_text(
+        host,
+        feature_description.setText,
+        "Open the website to share an idea for a new capability or a change "
+        "to existing behaviour.",
     )
     layout.addWidget(feature_card)
 
