@@ -3,13 +3,44 @@
 from __future__ import annotations
 
 import pytest
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QFrame, QScrollArea, QVBoxLayout
 
 from ui.components.theme_preview_panel import (
     _PREVIEW_LAYOUT_MIN_WIDTH,
+    _SETTINGS_SECTION_CARD,
+    ThemeComponentsPreviewPanel,
+    ThemeLibraryPreviewPanel,
+    ThemePreviewPanel,
     _design_preview_width_at_min_window,
     _preview_card_inner_width,
     _preview_scroll_viewport_width,
 )
+
+
+@pytest.mark.parametrize("panel_type", [ThemePreviewPanel, ThemeComponentsPreviewPanel, ThemeLibraryPreviewPanel])
+def test_the_preview_follows_the_visible_part_of_the_page(main_window, qtbot, panel_type):
+    """A card with a minimum width keeps its size when the page gets narrower, such as when a scroll bar appears."""
+    panel = panel_type()
+    card = QFrame()
+    card.setObjectName(_SETTINGS_SECTION_CARD)
+    card.setMinimumWidth(500)
+    QVBoxLayout(card).addWidget(panel)
+    page = QScrollArea()
+    page.setWidgetResizable(True)
+    page.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    page.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    page.setWidget(card)
+    page.resize(420, 400)
+    page.show()
+    panel.apply_theme(main_window.theme_manager.current)
+    try:
+        for width in (420, 400, 440):
+            page.resize(width, 400)
+            qtbot.waitUntil(lambda: panel.width() == _preview_scroll_viewport_width(panel), timeout=2000)
+    finally:
+        page.close()
+        page.deleteLater()
 
 
 def _wait_for_preview_card_layout(qtbot, panel) -> int:

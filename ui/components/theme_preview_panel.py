@@ -1544,13 +1544,18 @@ def _preview_card_inner_width(panel: QWidget) -> int | None:
     return max(0, card.width() - _preview_card_horizontal_padding())
 
 
-def _preview_scroll_viewport_width(panel: QWidget) -> int | None:
+def _preview_scroll_viewport(panel: QWidget) -> QWidget | None:
     widget = panel.parentWidget()
     while widget is not None:
         if isinstance(widget, QScrollArea):
-            return widget.viewport().width()
+            return widget.viewport()
         widget = widget.parentWidget()
     return None
+
+
+def _preview_scroll_viewport_width(panel: QWidget) -> int | None:
+    viewport = _preview_scroll_viewport(panel)
+    return viewport.width() if viewport is not None else None
 
 
 def _available_preview_width(panel: QWidget) -> int:
@@ -1597,8 +1602,16 @@ class _ThemePreviewPanelBase(QFrame):
 
     _last_preview_width: int
     _width_watch_card: QWidget | None
+    _width_watch_viewport: QWidget | None = None
 
     def _install_preview_card_width_watch(self) -> None:
+        viewport = _preview_scroll_viewport(self)
+        if viewport is not self._width_watch_viewport:
+            if self._width_watch_viewport is not None:
+                self._width_watch_viewport.removeEventFilter(self)
+            self._width_watch_viewport = viewport
+            if viewport is not None:
+                viewport.installEventFilter(self)
         card = _find_settings_section_card(self)
         if card is self._width_watch_card:
             return
@@ -1628,6 +1641,12 @@ class _ThemePreviewPanelBase(QFrame):
             watched is self._width_watch_card
             and event.type() == QEvent.Type.Resize
         ):
+            self._request_preview_layout_refresh()
+        elif (
+            watched is self._width_watch_viewport
+            and event.type() == QEvent.Type.Resize
+            and abs(_available_preview_width(self) - self._last_preview_width) >= 2
+        ):  # a card wider than the page's visible part keeps its size
             self._request_preview_layout_refresh()
         return super().eventFilter(watched, event)
 
