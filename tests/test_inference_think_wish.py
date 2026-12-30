@@ -433,6 +433,18 @@ def test_a_report_that_is_thought_about_in_circles(bench) -> None:
     result = report(bench, True)
     assert result.text == "Fine." and switches(bench) == [{}, EFFORT]
     assert result.reasoning["cut_short"] == "loop" and result.reasoning["text"].count("first source") < 40
+    report(bench, True)
+    assert fact(bench, "circles") is True and "presence_penalty" not in bench.server.requests[-1].body, "a service that may not know it"
+
+
+def test_the_next_report_is_asked_not_to_repeat_itself(bench) -> None:
+    learn(bench, thinks="marked", thinking_off="effort", circles=True)
+    own = ConnectionStore().add(bench.server.base_url, label="V", server_type="vllm", model="m")
+    ConnectionStore().learn(own, "m", thinks="marked", thinking_off="effort", circles=True)
+    bench.worker.set_active_connection(own.id)
+    bench.server.reply = lambda h, body: (FINE if "reasoning_effort" in body else ALL_THOUGHT)(h, body)
+    assert report(bench, True).text == "Fine."
+    assert [r.body.get("presence_penalty") for r in bench.server.requests] == [1.5, None]
 
 
 def test_an_answer_in_the_field_for_reasoning_is_the_report(bench) -> None:

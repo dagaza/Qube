@@ -83,7 +83,7 @@ class ConnectionCheck:
         elif not self.connection.model:
             store.learn_loaded(now, self.model)
         if "reply" in self.steps and self.steps["reply"].state in ("ok", "note"):
-            store.learn(now, self.model, **{"refused": None, "no_system": None, "thinks_when_asked": None, **self.facts})
+            store.learn(now, self.model, **{"refused": None, "no_system": None, "thinks_when_asked": None, "circles": None, **self.facts})
 
 
 _last: dict[str, ConnectionCheck] = {}  # by the connection's id, until Qube closes

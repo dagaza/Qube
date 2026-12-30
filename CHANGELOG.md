@@ -2,6 +2,7 @@
 
 ### Changed
 - **External Server:** When a model goes round in circles while it thinks, Qube now notices, stops it and asks again without thinking. A line in the chat tells you so. Before, you waited until the model had used up its room for thinking. The same goes for Deep Research's report.
+- **External Server:** Once a model has gone round in circles, Qube asks the server to let it repeat itself less while it thinks. In our tests with Qwen3.5 4B, far fewer questions ended in a loop. This works with llama.cpp's server, LM Studio, Ollama and vLLM.
 
 ### Fixed
 - **Conversations:** The **Deep Research** button above the message field is no longer cut off in a narrow window. Where there is little room, it says **Research**.

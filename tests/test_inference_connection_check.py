@@ -318,6 +318,16 @@ def test_a_later_test_forgets_it(server) -> None:
         assert store.capabilities(saved, "m").get("thinks_when_asked") is kept
 
 
+def test_a_test_forgets_the_circles(server) -> None:
+    """The way back for the user, and for a server with a new version or model behind the same name (CD83)."""
+    store = ConnectionStore()
+    saved = store.add(server.base_url, label="Mine", server_type="vllm", model="m")
+    store.learn(saved, "m", circles=True)
+    server.reply = FINE
+    run_connection_test(saved).keep(store)
+    assert "circles" not in store.capabilities(saved, "m")
+
+
 def test_thinking_that_only_shows_in_the_numbers(server) -> None:
     server.reply = switched_off_by("reasoning_effort", stream(finish("length"), {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 64, "completion_tokens_details": {"reasoning_tokens": 64}}}))
     check = run_connection_test(at(server))

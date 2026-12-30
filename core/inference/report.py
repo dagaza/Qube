@@ -120,6 +120,8 @@ def _model(connection: InferenceConnection, model: str, facts: dict[str, Any], w
                + (f"; switched off with {off}" if off in tuple(SWITCHES) else "; can't be switched off" if off == STAYS else ""))
     if facts.get("thinks_when_asked") is True:
         yield "Thinks before it answers: only when asked"
+    if facts.get("circles") is True:
+        yield "Was seen to think in circles: yes"
     refused = facts.get("refused")
     if isinstance(refused, dict) and (fields := [_refused(n, refused[n]) for n in FIELDS if refused.get(n)]):
         yield f"Refuses: {', '.join(fields)}"
