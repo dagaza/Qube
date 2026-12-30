@@ -3164,6 +3164,8 @@ class MainWindow(QMainWindow):
                 self._native_model_loading = False
                 self._native_model_loaded_success = False
                 self._set_native_model_progress_loading(False)
+                if hasattr(self, "notification_center"):
+                    self.notification_center.dismiss(self._native_reload_event_id)
                 self._apply_native_model_selector_text_state(False)
                 if self._external_model_menu is None:
                     from ui.external_model_menu import ExternalModelMenu
@@ -3456,8 +3458,10 @@ class MainWindow(QMainWindow):
 
     def _announce_native_model_load(self) -> None:
         """The load has taken a second: say so at the message field and, for a changed setting, in a notification."""
-        self._show_model_loading_in_composer(True)
         worker = self._llm_worker
+        if getattr(worker, "engine_mode", "internal") == "external":
+            return  # a load that the switch to a server couldn't interrupt; the server answers without it
+        self._show_model_loading_in_composer(True)
         if getattr(worker, "_notify_native_hardware_reload", False) is True and self._native_engine is not None:
             from core.notification_types import native_model_reloading_event
 
