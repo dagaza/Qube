@@ -246,17 +246,26 @@ def test_the_card_moves_nothing(view) -> None:
     assert _geometry(view) == before
 
 
-class _Changes(QObject):
-    """Counts how often the card comes and goes."""
+class _Seen(QObject):
+    """What the user sees: the card's question (None without a card) each time the chat is painted, without repeats.
 
-    def __init__(self, card) -> None:
+    Not the card's show and hide events: while the rows get their places, it can come and go before anything is painted.
+    """
+
+    def __init__(self, view) -> None:
         super().__init__()
-        self.seen: list = []
-        card.installEventFilter(self)
+        self._view = view
+        card = _card(view)
+        self.questions: list = [card and card[0]]
+        for widget in (view.scroll_area.viewport(), view.transcript_container, view._pinned_question):
+            widget.installEventFilter(self)
 
     def eventFilter(self, _watched, event) -> bool:  # noqa: N802
-        if event.type() in (QEvent.Type.Show, QEvent.Type.Hide):
-            self.seen.append(event.type())
+        if event.type() == QEvent.Type.Paint:
+            card = self._view._pinned_question
+            question = None if card.isHidden() else card._index
+            if question != self.questions[-1]:
+                self.questions.append(question)
         return False
 
 
@@ -265,7 +274,7 @@ def test_it_comes_once_while_a_reply_is_written(view, monkeypatch) -> None:
     view.log_user_message("Tell me more")
     _settle()
     _bar(view).setValue(_bar(view).maximum())
-    changes = _Changes(view._pinned_question)
+    seen = _Seen(view)
     for _ in range(60):
         view.log_agent_token("It gets very warm in there, and then warmer. " * 3)
         view._flush_coalesced_agent_markdown()
@@ -274,7 +283,7 @@ def test_it_comes_once_while_a_reply_is_written(view, monkeypatch) -> None:
     view._flush_agent_markdown_coalesce_immediate(finalize=True)
     _settle()
     assert _card(view) == (3, 0) and view._pinned_question._lines == ["Tell me more"]
-    assert changes.seen == [QEvent.Type.Hide, QEvent.Type.Show]  # the question before it goes, this one comes
+    assert seen.questions == [2, None, 3]  # the question before it goes, this one comes
 
 
 # ---------------------------------------------------------------- looks
