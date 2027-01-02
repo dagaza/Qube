@@ -1,6 +1,7 @@
 """Citation rewrites touch the prose of a reply, never its code."""
 from __future__ import annotations
 
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -48,6 +49,30 @@ def test_a_reply_without_citations_stays_as_it_is(text: str, sources: list[dict]
     assert normalize_labeled_citation_tokens(text) == text
     assert repair_orphan_citations(text, sources, mode="strip")[0] == text
     assert not analyze_citations(text, sources).has_violation
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The interval [0, 1] is closed.",
+        "Between [ 0 , 10 ] and [1, 0], or [0,1,2].",
+        "Take items[0], x[0][1] or items[0:5].",
+        "It starts at [0].",
+    ],
+)
+@pytest.mark.parametrize("sources", [[], SOURCES], ids=["no sources", "sources"])
+def test_brackets_with_a_zero_are_not_citations(text: str, sources: list[dict]) -> None:
+    """Source numbers start at 1."""
+    assert renumber_citations_by_appearance(text, sources) == (text, [])
+    assert normalize_labeled_citation_tokens(text) == text
+    assert without_citations([{"role": "assistant", "content": text}])[0]["content"] == text
+
+
+def test_brackets_with_a_zero_next_to_citations() -> None:
+    new_text, new_sources = renumber_citations_by_appearance("In [0, 1] it holds [3, 10]. Also [2][9].", SOURCES)
+    assert new_text == "In [0, 1] it holds [1]. Also [2]."
+    assert _names(new_sources) == ["s3", "s2"]
+    assert renumber_citations_by_appearance("Made up [10]. And [1, 2].", [])[0] == "Made up. And."
 
 
 def test_citations_around_code_are_renumbered_and_the_code_is_not() -> None:
@@ -109,6 +134,12 @@ def test_history_without_citations_keeps_code() -> None:
 @pytest.mark.parametrize("text", ["", "plain", "a ` b", "``` ` ``", f"x\n{CODE}\n> ```\n> a[1]\n> ```\n`` ` ``", "\ufdd07\ufdd1 `x`"])
 def test_the_mask_gives_the_text_back(text: str) -> None:
     assert unmask_code(*mask_code(text)) == text
+
+
+def test_a_runaway_list_takes_no_time() -> None:
+    started = time.perf_counter()
+    mask_code("[" + "0," * 20000 + "x]")
+    assert time.perf_counter() - started < 1  # it took 9 s with one pattern for everything
 
 
 def test_masked_text_is_not_masked_again() -> None:
