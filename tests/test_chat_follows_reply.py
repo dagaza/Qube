@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import QAbstractSlider, QApplication, QScrollBar
 
 from ui.components.end_follower import EndFollower
 
-_ANSWER = "It gets very warm. " * 300
+_ANSWER = "It gets very warm. " * 500  # long enough to scroll with the fonts of any system
 
 
 # ---------------------------------------------------------------- the rule
