@@ -352,8 +352,8 @@ class KnowledgeHandlersMixin:
                 body,
                 is_dark=is_dark,
                 tone=tone,
-                confirm_text="RAISE LIMIT",
-                cancel_text="KEEP DEFAULT",
+                confirm_text="Raise limit",
+                cancel_text="Keep default",
                 dialog_width=460,
             )
             if not dlg.exec():
@@ -437,8 +437,8 @@ class KnowledgeHandlersMixin:
             f"{label} needs an API key",
             f"{label} requires an API key to return results.\n\nConfigure now?",
             is_dark=is_dark,
-            confirm_text="CONFIGURE",
-            cancel_text="NOT NOW",
+            confirm_text="Configure",
+            cancel_text="Not now",
             dialog_width=460,
         )
         if dlg.exec():

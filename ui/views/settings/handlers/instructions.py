@@ -395,7 +395,7 @@ class InstructionsHandlersMixin:
                 title=NEW_TITLE,
                 message=NEW_MESSAGE,
                 default=free_profile_name(p.name for p in store.list_profiles()),
-                confirm="CREATE",
+                confirm="Create",
                 attempt=store.create_profile,
             )
             if profile is None:
@@ -420,7 +420,7 @@ class InstructionsHandlersMixin:
 
         try:
             if self._ask_instructions_name(
-                title=RENAME_TITLE, message=RENAME_MESSAGE, default=current, confirm="RENAME", attempt=rename
+                title=RENAME_TITLE, message=RENAME_MESSAGE, default=current, confirm="Rename", attempt=rename
             ) is None:
                 return
         except (InvalidProfileError, StoreWriteError, KeyError) as exc:
@@ -461,7 +461,7 @@ class InstructionsHandlersMixin:
             delete_message(name),
             is_dark=self._instructions_is_dark,
             tone="danger",
-            confirm_text="DELETE",
+            confirm_text="Delete",
         )
         if not dialog.exec():
             return

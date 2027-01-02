@@ -29,7 +29,7 @@ from core.platform.frameless_window import (
     apply_frameless_dialog_chrome,
     configure_frameless_dialog_host,
 )
-from ui.components.modal_backdrop import resolve_modal_backdrop_host
+from ui.components.dialog_card import DialogCard
 from ui.components.selector_button import SelectorButton
 from ui.components.wakeword_testbed_theme import wakeword_testbed_stylesheet
 from ui.shell_theme import apply_prestige_menu_theme, chevron_colors, resolve_shell_theme
@@ -47,7 +47,6 @@ class WakewordTestbedDialog(QDialog):
     def __init__(self, parent, audio_worker):
         super().__init__(parent)
         self.audio_worker = audio_worker
-        self._backdrop_host = resolve_modal_backdrop_host(parent)
         self._is_dark = getattr(parent, "_is_dark_theme", True)
         self.setWindowTitle("Wakeword Test Lab")
         self.setModal(True)
@@ -75,6 +74,7 @@ class WakewordTestbedDialog(QDialog):
         self._test_attempt_timer.timeout.connect(self._on_attempt_tick)
 
         self._build_ui()
+        self._card = DialogCard(self, self.container, resolve_shell_theme(self, is_dark=self._is_dark))
         self._apply_theme_styles()
         self._bind_signals()
         self._sync_wakeword_catalog()
@@ -83,7 +83,6 @@ class WakewordTestbedDialog(QDialog):
 
     def _build_ui(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
         outer.setSpacing(0)
 
         self.container = QFrame()
@@ -325,6 +324,7 @@ class WakewordTestbedDialog(QDialog):
     def _apply_theme_styles(self) -> None:
         theme = resolve_shell_theme(self, is_dark=self._is_dark)
         self.container.setStyleSheet(wakeword_testbed_stylesheet(theme))
+        self._card.apply_theme(theme)
         self._refresh_widget_style(self.guidance_card)
         self._refresh_widget_style(self.stage_badge_lbl)
 
@@ -1068,12 +1068,8 @@ class WakewordTestbedDialog(QDialog):
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
         apply_frameless_dialog_chrome(self)
-        if self._backdrop_host is not None:
-            self._backdrop_host.acquire_modal_backdrop()
 
     def closeEvent(self, event: QCloseEvent) -> None:
-        if self._backdrop_host is not None:
-            self._backdrop_host.release_modal_backdrop()
         self._test_attempt_open = False
         self._test_attempt_timer.stop()
         self._test_false_positive_timer.stop()

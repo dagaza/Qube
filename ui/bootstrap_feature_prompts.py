@@ -108,7 +108,7 @@ class _Work(QObject):
 def _wait_for(work: _Work, parent: QWidget, title: str, text: str, *, failed_title: str, is_dark: bool) -> bool:
     """Show the download's window until it ends. True when all went well; False also when the user hides the window."""
     work.hidden = False
-    window = PrestigeDialog(parent, title, text, is_dark=is_dark, show_cancel=False, confirm_text="HIDE", dialog_width=460)
+    window = PrestigeDialog(parent, title, text, is_dark=is_dark, show_cancel=False, confirm_text="Hide", dialog_width=460)
     work.progressed.connect(lambda now: window.message_label.setText(f"{text}\n\n{now}"))
     work.ended.connect(window.accept)
     window.exec()

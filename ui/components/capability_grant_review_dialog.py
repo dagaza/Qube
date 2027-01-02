@@ -33,13 +33,14 @@ from core.platform.frameless_window import (
 )
 from core.theme.accessors import theme_for
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_DIALOG_CANCEL,
     PRESTIGE_DIALOG_CONFIRM,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_MUTED_LABEL,
     PRESTIGE_SOURCE_CONTAINER,
     TOGGLE_BUTTON,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import _center_dialog_on_host, _resolve_is_dark_from_parent
 from ui.components.toggle import PrestigeToggle
 
@@ -103,7 +104,6 @@ class CapabilityGrantReviewDialog(QDialog):
         self.setMinimumHeight(_DIALOG_MIN_HEIGHT)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("CapabilityGrantReviewContainer")
@@ -111,7 +111,6 @@ class CapabilityGrantReviewDialog(QDialog):
         container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="CapabilityGrantReviewContainer",
             )
             + f"""
@@ -127,10 +126,8 @@ class CapabilityGrantReviewDialog(QDialog):
         inner.setContentsMargins(_CONTENT_MARGIN, 26, _CONTENT_MARGIN, 22)
         inner.setSpacing(14)
 
-        header = QLabel(title.upper())
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        header = QLabel(title)
+        header.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         inner.addWidget(header)
 
         intro_lines = ["Capabilities discovered from this MCP server."]
@@ -188,7 +185,7 @@ class CapabilityGrantReviewDialog(QDialog):
         if self._presets:
             preset_label = QLabel("Suggested presets — choose one to apply")
             preset_label.setStyleSheet(
-                theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="10px")
+                theme.style(PRESTIGE_MUTED_LABEL, font_size="12px", font_weight="600")
             )
             inner.addWidget(preset_label)
             for preset in self._presets:
@@ -196,26 +193,24 @@ class CapabilityGrantReviewDialog(QDialog):
 
         buttons = QHBoxLayout()
         buttons.setSpacing(12)
-        cancel = QPushButton("LATER")
+        cancel = QPushButton("Later")
         cancel.setCursor(Qt.CursorShape.PointingHandCursor)
         cancel.setStyleSheet(theme.style(PRESTIGE_DIALOG_CANCEL))
         cancel.clicked.connect(self.reject)
+        buttons.addStretch()
         buttons.addWidget(cancel)
 
-        save = QPushButton("SAVE PERMISSIONS")
+        save = QPushButton("Save permissions")
         save.setCursor(Qt.CursorShape.PointingHandCursor)
         save.setStyleSheet(
-            theme.style(
-                PRESTIGE_DIALOG_CONFIRM,
-                accent=theme.link,
-                accent_text=theme.text_on_accent,
-            )
+            theme.style(PRESTIGE_DIALOG_CONFIRM)
         )
         save.clicked.connect(self._on_save)
         buttons.addWidget(save)
         inner.addLayout(buttons)
 
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)

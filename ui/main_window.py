@@ -3121,7 +3121,7 @@ class MainWindow(QMainWindow):
             "Open Model Manager to browse Qube Verified models, download one, "
             "then return here and pick it from Select AI Model.",
             is_dark=is_dark,
-            confirm_text="OPEN MODEL MANAGER",
+            confirm_text="Open Model Manager",
         ).exec():
             self._on_notification_action("open_models")
 

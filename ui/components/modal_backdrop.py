@@ -1,12 +1,12 @@
-"""Shared fullscreen dim layer for modal dialogs over the main window."""
+"""The layer that dims the main window, or a dialog's card, behind a modal dialog."""
 
 from __future__ import annotations
 
-from PyQt6.QtCore import QEasingCurve, QEvent, QPropertyAnimation, Qt
+from PyQt6.QtCore import QEasingCurve, QEvent, QPropertyAnimation, QRectF, Qt
 from PyQt6.QtGui import QPainter
 from PyQt6.QtWidgets import QGraphicsOpacityEffect, QWidget
 
-from core.theme.overlay import overlay_scrim_qcolor
+from core.theme.overlay import dialog_scrim_qcolor
 
 
 def resolve_modal_backdrop_host(widget: QWidget | None) -> QWidget | None:
@@ -22,14 +22,15 @@ def resolve_modal_backdrop_host(widget: QWidget | None) -> QWidget | None:
 
 
 class ModalBackdrop(QWidget):
-    """Theme-aware scrim that dims the main window behind modal dialogs."""
+    """Theme-aware scrim that covers its parent. ``radius`` rounds it, for a parent with rounded corners."""
 
     _FADE_MS = 180
 
-    def __init__(self, parent: QWidget) -> None:
+    def __init__(self, parent: QWidget, *, radius: int = 0) -> None:
         super().__init__(parent)
+        self._radius = radius
         self._is_dark = True
-        self._scrim = overlay_scrim_qcolor(is_dark=True)
+        self._scrim = dialog_scrim_qcolor(is_dark=True)
         self._opacity_effect = QGraphicsOpacityEffect(self)
         self._opacity_effect.setOpacity(0.0)
         self.setGraphicsEffect(self._opacity_effect)
@@ -42,7 +43,7 @@ class ModalBackdrop(QWidget):
 
     def apply_theme(self, is_dark: bool) -> None:
         self._is_dark = bool(is_dark)
-        self._scrim = overlay_scrim_qcolor(is_dark=is_dark)
+        self._scrim = dialog_scrim_qcolor(is_dark=is_dark)
         self.update()
 
     def _dim_color(self):
@@ -108,6 +109,12 @@ class ModalBackdrop(QWidget):
             return
         painter = QPainter(self)
         try:
-            painter.fillRect(self.rect(), self._dim_color())
+            if not self._radius:
+                painter.fillRect(self.rect(), self._dim_color())
+                return
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(self._dim_color())
+            painter.drawRoundedRect(QRectF(self.rect()), self._radius, self._radius)
         finally:
             painter.end()

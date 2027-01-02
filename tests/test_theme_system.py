@@ -926,6 +926,7 @@ def test_resolved_theme_style_helpers():
         SETTINGS_SECTION_CARD,
         SETTINGS_WARNING_LABEL,
         SIDEBAR_ACTION_ICON,
+        dialog_palette,
         settings_prestige_menu_palette,
     )
 
@@ -943,8 +944,9 @@ def test_resolved_theme_style_helpers():
     assert "image: none" in checkbox_style
     assert "indicator:unchecked:disabled" in checkbox_style
     assert theme.surface_elevated in theme.style(SETTINGS_FORM_CONTROLS)
-    assert theme.background in theme.style(PRESTIGE_DIALOG_CONTAINER)
-    assert theme.link in theme.style(PRESTIGE_SOURCE_CONTAINER, object_name="TestShellDialog")
+    card = dialog_palette(theme)["card"]
+    assert card != theme.background and card in theme.style(PRESTIGE_DIALOG_CONTAINER)
+    assert card in theme.style(PRESTIGE_SOURCE_CONTAINER, object_name="TestShellDialog")
     assert theme.success == theme.color(RETRIEVAL_INDICATOR_ACTIVE)
     assert theme.text_muted == theme.color(RETRIEVAL_INDICATOR_OFF)
     assert theme.success in theme.style(KNOWLEDGE_ACCESS_BADGE, access="connected")

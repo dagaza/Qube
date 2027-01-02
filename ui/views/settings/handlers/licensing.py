@@ -172,7 +172,7 @@ class LicenseHandlersMixin:
             is_dark=is_dark,
             tone="danger",
             dialog_width=480,
-            confirm_text="REMOVE",
+            confirm_text="Remove",
         )
         if not dlg.exec():
             return

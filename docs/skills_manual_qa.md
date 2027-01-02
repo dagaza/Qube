@@ -160,10 +160,10 @@ Press Shift+Enter for a new line, or paste.
 
 | ID | Test | Steps | Pass criteria | Fail signals |
 |----|------|-------|---------------|--------------|
-| Q1 | Exit, keep editing | **Your skills…**, type a new skill, don't save. Tray icon, **Exit Qube**, **KEEP EDITING** | The dialog and your text are still there, and so are the tray icon and the companion. After closing the dialog, the window's close button hides Qube to the tray and the icon brings it back | No tray icon; Qube can't be brought back |
+| Q1 | Exit, keep editing | **Your skills…**, type a new skill, don't save. Tray icon, **Exit Qube**, **Keep editing** | The dialog and your text are still there, and so are the tray icon and the companion. After closing the dialog, the window's close button hides Qube to the tray and the icon brings it back | No tray icon; Qube can't be brought back |
 | Q2 | Restart, keep editing | The same with **Restart Qube**; then discard and choose **Exit Qube** | Qube exits and stays closed | Qube starts again |
 | Q3 | In the tray | Open the `settings.json` editor from Settings, change something, close Qube's main window to the tray, then **Exit Qube** and cancel the question | Qube still runs, and the editor has your change | Qube quits |
-| Q4 | Discard | **Exit Qube**, then **DISCARD** | Qube exits | — |
+| Q4 | Discard | **Exit Qube**, then **Discard** | Qube exits | — |
 
 **Quick @ enforcement prompts** (paste after picking skill from palette, or type token manually):
 

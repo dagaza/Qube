@@ -226,7 +226,7 @@ class BackupRestoreHandlersMixin:
             is_dark,
             tone="danger",
             dialog_width=520,
-            confirm_text="RESTORE",
+            confirm_text="Restore",
         )
         if not dlg.exec():
             return
@@ -267,7 +267,7 @@ class BackupRestoreHandlersMixin:
             ),
             is_dark,
             tone="default",
-            confirm_text="QUIT QUBE",
+            confirm_text="Quit Qube",
         )
         if dlg.exec():
             app = QApplication.instance()

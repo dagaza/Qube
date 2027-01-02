@@ -20,3 +20,10 @@ def overlay_scrim_qcolor(
         return QColor(0, 0, 0, 175)
     rgba = parse_color(resolved.text_primary)
     return QColor(rgba.r, rgba.g, rgba.b, 110)
+
+
+def dialog_scrim_qcolor(*, is_dark: bool = True) -> QColor:
+    """The dimming behind a dialog: lighter than a tour's, so the page a question is about stays readable."""
+    color = overlay_scrim_qcolor(is_dark=is_dark)
+    color.setAlpha(115 if is_dark else 82)
+    return color

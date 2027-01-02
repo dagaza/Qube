@@ -88,8 +88,8 @@ class UpdateHandlersMixin:
             "Update available",
             "\n".join(lines),
             is_dark=is_dark,
-            confirm_text="OPEN DOWNLOAD",
-            cancel_text="NOT NOW",
+            confirm_text="Open download",
+            cancel_text="Not now",
             show_cancel=True,
         )
         if dialog.exec() != QDialog.DialogCode.Accepted:

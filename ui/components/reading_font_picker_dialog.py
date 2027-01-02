@@ -29,12 +29,11 @@ from core.theme.widget_styles import (
     PRESTIGE_DIALOG_LIST,
     PRESTIGE_DIALOG_MESSAGE,
     PRESTIGE_DIALOG_TITLE,
-    prestige_accent_colors,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import (
     _center_dialog_on_host,
     _dialog_theme,
-    _PRESTIGE_BTN_BASE,
 )
 
 
@@ -60,22 +59,20 @@ class ReadingFontPickerDialog(QDialog):
         if is_dark is None:
             is_dark = getattr(parent.window() if parent else None, "_is_dark_theme", True)
         theme = _dialog_theme(parent, is_dark)
-        accent, confirm_fg = prestige_accent_colors(theme, tone="default", title="Font")
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("DialogContainer")
         container.setStyleSheet(
-            theme.style(PRESTIGE_DIALOG_CONTAINER, accent=accent, object_name="DialogContainer")
+            theme.style(PRESTIGE_DIALOG_CONTAINER, object_name="DialogContainer")
         )
         layout = QVBoxLayout(container)
         layout.setContentsMargins(24, 24, 24, 20)
         layout.setSpacing(12)
 
-        title = QLabel("CHOOSE A SYSTEM FONT")
-        title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE, accent=accent))
+        title = QLabel("Choose a system font")
+        title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         message = QLabel(
             "Fonts installed on this computer. Qube uses the family name only; "
             "the font is not bundled with the app."
@@ -101,21 +98,13 @@ class ReadingFontPickerDialog(QDialog):
 
         btn_row = QHBoxLayout()
         btn_row.setSpacing(10)
-        cancel_btn = QPushButton("CANCEL")
-        cancel_btn.setStyleSheet(
-            theme.style(PRESTIGE_DIALOG_CANCEL, btn_base=_PRESTIGE_BTN_BASE)
-        )
+        cancel_btn = QPushButton("Cancel")
+        cancel_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CANCEL))
         cancel_btn.clicked.connect(self.reject)
-        select_btn = QPushButton("SELECT")
-        select_btn.setStyleSheet(
-            theme.style(
-                PRESTIGE_DIALOG_CONFIRM,
-                btn_base=_PRESTIGE_BTN_BASE,
-                accent=accent,
-                confirm_fg=confirm_fg,
-            )
-        )
+        select_btn = QPushButton("Select")
+        select_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM))
         select_btn.clicked.connect(self._accept_selection)
+        btn_row.addStretch()
         btn_row.addWidget(cancel_btn)
         btn_row.addWidget(select_btn)
 
@@ -126,6 +115,7 @@ class ReadingFontPickerDialog(QDialog):
         layout.addWidget(self._status)
         layout.addLayout(btn_row)
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
         if initial_family:
             self._select_family(initial_family)

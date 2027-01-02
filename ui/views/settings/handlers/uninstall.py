@@ -30,7 +30,7 @@ class UninstallHandlersMixin:
                     "Your data in ~/.qube — models, library indexes, memory, and "
                     "settings — will be kept."
                 )
-                confirm_text = "REMOVE PACKAGE"
+                confirm_text = "Remove package"
             else:
                 title = "Uninstall Qube?"
                 message = (
@@ -42,7 +42,7 @@ class UninstallHandlersMixin:
                     "package.\n\n"
                     f"{_UNINSTALL_BACKUP_REMINDER}"
                 )
-                confirm_text = "UNINSTALL"
+                confirm_text = "Uninstall"
         elif keep_user_data:
             title = "Remove Qube app only?"
             message = (
@@ -51,7 +51,7 @@ class UninstallHandlersMixin:
                 "Your data in ~/.qube — models, library indexes, memory, and "
                 "settings — will be kept."
             )
-            confirm_text = "REMOVE APP"
+            confirm_text = "Remove app"
         else:
             title = "Uninstall Qube?"
             message = (
@@ -61,7 +61,7 @@ class UninstallHandlersMixin:
                 "• macOS preference and cache files\n\n"
                 f"{_UNINSTALL_BACKUP_REMINDER}"
             )
-            confirm_text = "UNINSTALL"
+            confirm_text = "Uninstall"
 
         dlg = PrestigeDialog(
             self.window(),

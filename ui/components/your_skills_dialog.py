@@ -28,8 +28,8 @@ from core.composer_discoverability import forget_deleted_skills
 from core.platform.frameless_window import apply_frameless_dialog_chrome, configure_frameless_dialog_host
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_DIALOG_LIST,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_SOURCE_CONTAINER,
     SETTINGS_HINT,
     SETTINGS_LABEL,
@@ -52,6 +52,7 @@ from core.user_instructions.types import (
     MAX_SKILLS,
     SavedSkill,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.brand_buttons import BRAND_SECONDARY, apply_brand_danger, apply_brand_primary, apply_brand_style
 from ui.components.instructions_editor import InstructionsEditor, NoticeLabel, instructions_length
 from ui.components.prestige_dialog import PrestigeDialog, _frame_dialog_within_host, _resolve_is_dark_from_parent
@@ -152,7 +153,6 @@ class YourSkillsDialog(QDialog):
 
     def _build(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
         self._container = QFrame()
         self._container.setObjectName("YourSkillsContainer")
         root = QVBoxLayout(self._container)
@@ -160,7 +160,7 @@ class YourSkillsDialog(QDialog):
         root.setSpacing(12)
         outer.addWidget(self._container)
 
-        self._title = QLabel("YOUR SKILLS")
+        self._title = QLabel("Your skills")
         self._intro = QLabel(INTRO_TEXT)
         self._intro.setWordWrap(True)
         self._problem = QLabel()
@@ -287,11 +287,12 @@ class YourSkillsDialog(QDialog):
 
     def _apply_styles(self) -> None:
         theme = view_resolved_theme(self.parentWidget(), is_dark=self._is_dark)
+        self._card = DialogCard(self, self._container, theme)
         self._hint_style, self._warning_style = theme.style(SETTINGS_HINT), theme.style(SETTINGS_WARNING_LABEL)
         self._container.setStyleSheet(
-            theme.style(PRESTIGE_SOURCE_CONTAINER, accent=theme.link, object_name="YourSkillsContainer")
+            theme.style(PRESTIGE_SOURCE_CONTAINER, object_name="YourSkillsContainer")
         )
-        self._title.setStyleSheet(theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px"))
+        self._title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         label_style = theme.style(SETTINGS_LABEL)
         for label in (self._intro, self._empty, *self._form.findChildren(QLabel, "YourSkillsFieldLabel")):
             label.setStyleSheet(label_style)
@@ -489,8 +490,8 @@ class YourSkillsDialog(QDialog):
             discard_message(self._baseline[0]),
             is_dark=self._is_dark,
             tone="danger",
-            confirm_text="DISCARD",
-            cancel_text="KEEP EDITING",
+            confirm_text="Discard",
+            cancel_text="Keep editing",
         )
         return bool(dialog.exec())
 
@@ -517,7 +518,7 @@ class YourSkillsDialog(QDialog):
         if skill is None or self._read_only:
             return
         dialog = PrestigeDialog(
-            self, "Delete skill", delete_message(skill.name), is_dark=self._is_dark, tone="danger", confirm_text="DELETE"
+            self, "Delete skill", delete_message(skill.name), is_dark=self._is_dark, tone="danger", confirm_text="Delete"
         )
         if not dialog.exec():
             return

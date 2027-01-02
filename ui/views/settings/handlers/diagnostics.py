@@ -269,7 +269,7 @@ class DiagnosticsHandlersMixin:
             is_dark=is_dark,
             tone="danger",
             dialog_width=480,
-            confirm_text="CLEAR LOG",
+            confirm_text="Clear log",
         )
         if not dlg.exec():
             return
