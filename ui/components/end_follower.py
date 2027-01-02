@@ -21,6 +21,7 @@ class EndFollower(QObject):
         self._following = True
         self._resume_when_folded = False
         self._cut_short = False
+        self._held = False
         bar.valueChanged.connect(self._on_value_changed)
         bar.rangeChanged.connect(self._on_range_changed)
 
@@ -33,6 +34,12 @@ class EndFollower(QObject):
         self._following = True
         self._resume_when_folded = False
         self._bar.setValue(self._bar.maximum())
+
+    def hold(self, held: bool) -> None:
+        """Stay put during a drag. Afterwards, go on if the user is still at the end."""
+        self._held = held
+        if self._following and not held:
+            self._following = self._bar.maximum() - self._bar.value() <= self._tolerance
 
     def fold_toggled(self, opened: bool) -> None:
         """A block in the content opens: leave it in view. When it closes untouched, go on as before."""
@@ -50,7 +57,7 @@ class EndFollower(QObject):
         self._resume_when_folded = False
 
     def _on_range_changed(self, _minimum: int, maximum: int) -> None:
-        if self._following:
+        if self._following and not self._held:
             self._bar.setValue(maximum)
         else:
             self._cut_short = self._bar.value() > maximum  # Qt moves the value right after this

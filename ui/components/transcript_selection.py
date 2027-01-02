@@ -1,8 +1,8 @@
-"""Select every message of the chat at once, and copy them with "User said:" / "Qube said:".
+"""Select several messages of the chat, or parts of them, and copy them with "User said:" / "Qube said:".
 
 Each message stays its own widget. The selection is painted over them (Qt's extra
 selections), so it changes no message's text, size or scroll position. Selecting
-text inside one message is left to Qt.
+text inside one message is left to Qt. ``TranscriptDrag`` selects with the mouse.
 """
 
 from __future__ import annotations
@@ -59,19 +59,23 @@ def _list_prefix(block: QTextBlock) -> str:
     return "   " * max(0, style.indent() - 1) + mark + " "
 
 
-def document_text(document: QTextDocument) -> str:
+def document_text(document: QTextDocument, start: int = 0, end: int | None = None) -> str:
     """Plain text as it reads on screen: lists keep their markers, a table row is one line with tabs."""
+    end = document.characterCount() if end is None else end
     lines: list[str] = []
     last_cell: tuple[int, int, int] | None = None  # table, row, column
-    block = document.firstBlock()
-    while block.isValid():
-        text = _list_prefix(block) + block.text().replace("\u2028", "\n").replace("\u00a0", " ")
+    block = document.findBlock(start)
+    while block.isValid() and (block.position() < end or not lines):
+        at = block.position()
+        text = block.text()[max(0, start - at) : max(0, end - at)].replace("\u2028", "\n").replace("\u00a0", " ")
+        if start <= at:
+            text = _list_prefix(block) + text
         cursor = QTextCursor(block)
         table = cursor.currentTable()
         cell = None
         if table is not None:
-            at = table.cellAt(cursor)
-            cell = (table.firstPosition(), at.row(), at.column())
+            box = table.cellAt(cursor)
+            cell = (table.firstPosition(), box.row(), box.column())
         if cell is not None and last_cell is not None and cell[:2] == last_cell[:2]:
             lines[-1] += (" " if cell == last_cell else "\t") + text
         else:
@@ -81,18 +85,38 @@ def document_text(document: QTextDocument) -> str:
     return "\n".join(lines).strip()
 
 
-def message_text(body: MessageBody) -> str:
+def message_text(body: MessageBody, start: int = 0, end: int | None = None) -> str:
     """A user's message is plain text, and is copied as it was written."""
     if isinstance(body, QPlainTextEdit):
-        return body.toPlainText().strip()
-    return document_text(body.document())
+        return _cursor(body, start, last_position(body) if end is None else end).selection().toPlainText().strip()
+    return document_text(body.document(), start, end)
 
 
-def _paint_selected(body: MessageBody, colour: QColor) -> None:
-    extra = QTextEdit.ExtraSelection()
+def last_position(body: MessageBody) -> int:
+    """The place after a message's last character."""
+    return body.document().characterCount() - 1
+
+
+def _cursor(body: MessageBody, start: int, end: int) -> QTextCursor:
     cursor = QTextCursor(body.document())
-    cursor.select(QTextCursor.SelectionType.Document)
-    extra.cursor = cursor
+    cursor.setPosition(start)
+    cursor.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+    return cursor
+
+
+def _whole_rows(body: MessageBody, start: int, end: int) -> tuple[int, int]:
+    """A selection that begins or ends in a table takes the whole row, as Qt would draw it."""
+    at_start, at_end = _cursor(body, start, start), _cursor(body, end, end)
+    if (table := at_start.currentTable()) is not None:
+        start = table.cellAt(table.cellAt(at_start).row(), 0).firstCursorPosition().position()
+    if (table := at_end.currentTable()) is not None:
+        end = table.cellAt(table.cellAt(at_end).row(), table.columns() - 1).lastCursorPosition().position()
+    return start, end
+
+
+def _paint_selected(body: MessageBody, colour: QColor, start: int, end: int) -> None:
+    extra = QTextEdit.ExtraSelection()
+    extra.cursor = _cursor(body, start, end)
     look = QTextCharFormat()
     look.setBackground(colour)
     if isinstance(body, QTextEdit):
@@ -129,7 +153,7 @@ class TranscriptSelection(QObject):
         self._messages = messages
         self._is_being_written = is_being_written
         self._highlight = highlight
-        self._selected: list[tuple[bool, weakref.ref]] = []
+        self._selected: list[tuple[bool, weakref.ref, int, int]] = []
 
     # -- state ---------------------------------------------------------- #
 
@@ -147,8 +171,11 @@ class TranscriptSelection(QObject):
         ]
 
     def _bodies(self) -> list[tuple[bool, MessageBody]]:
-        found = ((is_user, ref()) for is_user, ref in self._selected)
-        return [(is_user, body) for is_user, body in found if body is not None and not sip.isdeleted(body)]
+        return [(is_user, body) for is_user, body, _start, _end in self._parts()]
+
+    def _parts(self) -> list[tuple[bool, MessageBody, int, int]]:
+        found = ((is_user, ref(), start, end) for is_user, ref, start, end in self._selected)
+        return [part for part in found if part[1] is not None and not sip.isdeleted(part[1])]
 
     # -- select and clear ------------------------------------------------ #
 
@@ -158,18 +185,52 @@ class TranscriptSelection(QObject):
         chosen = self._selectable()
         if len(chosen) < 2:
             return False
-        for _is_user, body in self._messages():
-            _drop_own_selection(body)
-        for is_user, body in chosen:
-            _paint_selected(body, self._highlight(is_user))
-            # Queued: the message is in the middle of its own change when this arrives.
-            body.document().contentsChanged.connect(self.clear, Qt.ConnectionType.QueuedConnection)
-        self._selected = [(is_user, weakref.ref(body)) for is_user, body in chosen]
-        QApplication.instance().focusChanged.connect(self._on_focus_changed)
-        clipboard = QApplication.clipboard()
-        if clipboard.supportsSelection():  # Linux: paste with the middle button
-            clipboard.setText(self.text(), QClipboard.Mode.Selection)
+        self._select([(is_user, body, 0, last_position(body)) for is_user, body in chosen])
+        self.offer_for_middle_click()
         return True
+
+    def select_parts(
+        self, parts: list[tuple[bool, MessageBody, int, int]], more_than: MessageBody | None = None
+    ) -> bool:
+        """Select a part of each of these messages. False, and no change, without any text in them,
+        or if all of it is in ``more_than``."""
+        chosen = []
+        for is_user, body, start, end in parts:
+            if start < end and not self._is_being_written(body):
+                if not isinstance(body, QPlainTextEdit):
+                    start, end = _whole_rows(body, start, end)
+                chosen.append((is_user, body, start, end))
+        if all(body is more_than for _is_user, body, _start, _end in chosen):
+            return False
+        self._select(chosen)
+        return True
+
+    def _select(self, chosen: list[tuple[bool, MessageBody, int, int]]) -> None:
+        """Paints only what changed: a drag calls this with every move of the mouse."""
+        before = {id(body): (body, start, end) for _is_user, body, start, end in self._parts()}
+        if not self._selected:
+            for _is_user, body in self._messages():
+                _drop_own_selection(body)
+            QApplication.instance().focusChanged.connect(self._on_focus_changed)
+        for is_user, body, start, end in chosen:
+            old = before.pop(id(body), None)
+            if old is None:
+                # Queued: the message is in the middle of its own change when this arrives.
+                body.document().contentsChanged.connect(self.clear, Qt.ConnectionType.QueuedConnection)
+            if old is None or old[1:] != (start, end):
+                _paint_selected(body, self._highlight(is_user), start, end)
+        for body, _start, _end in before.values():
+            self._unpaint(body)
+        self._selected = [(is_user, weakref.ref(body), start, end) for is_user, body, start, end in chosen]
+
+    def _unpaint(self, body: MessageBody) -> None:
+        body.document().contentsChanged.disconnect(self.clear)
+        body.setExtraSelections([])
+
+    def offer_for_middle_click(self) -> None:
+        clipboard = QApplication.clipboard()
+        if clipboard.supportsSelection():  # Linux
+            clipboard.setText(self.text(), QClipboard.Mode.Selection)
 
     @pyqtSlot()
     def clear(self) -> None:
@@ -179,8 +240,7 @@ class TranscriptSelection(QObject):
         self._selected = []
         QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
         for _is_user, body in bodies:
-            body.document().contentsChanged.disconnect(self.clear)
-            body.setExtraSelections([])
+            self._unpaint(body)
 
     def _on_focus_changed(self, _old: QWidget | None, new: QWidget | None) -> None:
         """Ctrl+C now belongs to another part of Qube. None: another window, or a menu."""
@@ -190,8 +250,14 @@ class TranscriptSelection(QObject):
     # -- copy ------------------------------------------------------------ #
 
     def text(self) -> str:
+        """With a tag for each message, unless there is only one."""
+        parts = self._parts()
+        if len(parts) == 1:
+            _is_user, body, start, end = parts[0]
+            return message_text(body, start, end)
         return "\n\n".join(
-            f"{USER_SAID if is_user else QUBE_SAID}\n{message_text(body)}" for is_user, body in self._bodies()
+            f"{USER_SAID if is_user else QUBE_SAID}\n{message_text(body, start, end)}"
+            for is_user, body, start, end in parts
         )
 
     def copy(self) -> None:

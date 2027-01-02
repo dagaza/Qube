@@ -89,6 +89,7 @@ from ui.surface_fill.transcript_host import (
     bind_transcript_wallpaper_readability,
 )
 from core.theme.widget_styles import (
+    _user_bubble_text,
     ACCENT_ICON,
     ACCENT_ICON_ACTIVE,
     AGENT_COPY_BUTTON,
@@ -230,6 +231,7 @@ from ui.components.composer_recent_mentions import ComposerRecentMentionsRow
 from ui.components.ingest_progress_row import IngestProgressRow
 from ui.components.typing_indicator import TypingIndicatorWidget, TypingIndicatorMode
 from ui.components.pinned_question import PinnedQuestionCard
+from ui.components.transcript_drag import TranscriptDrag
 from ui.components.transcript_selection import TranscriptSelection
 from ui.components.transcript_timeline_rail import (
     TRANSCRIPT_TIMELINE_RAIL_WIDTH_PX,
@@ -327,6 +329,47 @@ def _transcript_selection_for(widget: QWidget) -> TranscriptSelection | None:
     """The chat's selection over several messages, for a message bubble."""
     selection = getattr(_parent_conversations_view(widget), "_transcript_selection", None)
     return selection if isinstance(selection, TranscriptSelection) else None
+
+
+def _transcript_drag_for(widget: QWidget) -> TranscriptDrag | None:
+    """The chat's drag over several messages, for a message bubble."""
+    drag = getattr(_parent_conversations_view(widget), "_transcript_drag", None)
+    return drag if isinstance(drag, TranscriptDrag) else None
+
+
+class _DragsAcrossMessages:
+    """Mouse hooks for both message widgets: a drag may go on into other messages."""
+
+    def mousePressEvent(self, event):
+        selection = _transcript_selection_for(self)
+        if selection is not None:
+            selection.handle_press(event.button())
+        super().mousePressEvent(event)
+        drag = _transcript_drag_for(self)
+        if drag is not None:
+            drag.pressed(self, event)
+
+    def mouseDoubleClickEvent(self, event):
+        super().mouseDoubleClickEvent(event)
+        drag = _transcript_drag_for(self)
+        if drag is not None:
+            drag.pressed(self, event, double=True)
+
+    def mouseMoveEvent(self, event):
+        drag = _transcript_drag_for(self)
+        if drag is None or not drag.moved(self, event):
+            super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        drag = _transcript_drag_for(self)
+        if drag is None or not drag.released(self, event):
+            super().mouseReleaseEvent(event)
+
+    def let_qt_move(self, event) -> None:
+        super().mouseMoveEvent(event)
+
+    def let_qt_release(self, event) -> None:
+        super().mouseReleaseEvent(event)
 
 
 def _add_selection_actions(menu: QMenu, bubble: QPlainTextEdit | QTextBrowser) -> None:
@@ -524,7 +567,7 @@ def _maybe_dump_markdown_html_pipeline(raw_md: str, font, is_dark: bool) -> None
     sys.stderr.write(html if len(html) <= cap else html[:cap] + "\n...[truncated]...\n")
 
 
-class ChatUserBubble(QPlainTextEdit):
+class ChatUserBubble(_DragsAcrossMessages, QPlainTextEdit):
     """Read-only user message body: same wrap rules as the composer (long tokens break mid-word)."""
 
     def __init__(self, text="", parent=None):
@@ -662,12 +705,6 @@ class ChatUserBubble(QPlainTextEdit):
         if selection is None or not selection.handle_key(event):
             super().keyPressEvent(event)
 
-    def mousePressEvent(self, event):
-        selection = _transcript_selection_for(self)
-        if selection is not None:
-            selection.handle_press(event.button())
-        super().mousePressEvent(event)
-
     def contextMenuEvent(self, event):
         menu = QMenu(self)
         menu.setObjectName("PrestigeMenu")
@@ -739,7 +776,7 @@ class UserBubbleFrame(QFrame):
             self.updateGeometry()
 
 
-class AgentMessageLabel(QTextBrowser):
+class AgentMessageLabel(_DragsAcrossMessages, QTextBrowser):
     """
     Assistant bubble: read-only QTextBrowser shares QTextDocument with Qt's Markdown importer
     but applies full-document CSS and sets text width on resize ( QLabel + toHtml() could clip
@@ -1110,12 +1147,6 @@ class AgentMessageLabel(QTextBrowser):
         selection = _transcript_selection_for(self)
         if selection is None or not selection.handle_key(event):
             super().keyPressEvent(event)
-
-    def mousePressEvent(self, event):
-        selection = _transcript_selection_for(self)
-        if selection is not None:
-            selection.handle_press(event.button())
-        super().mousePressEvent(event)
 
     def contextMenuEvent(self, event):
         menu = QMenu(self)
@@ -2416,6 +2447,7 @@ class ConversationsView(QWidget):
                 font_pt=pt,
                 font_family=family,
             )
+            + self._selection_css(True, _user_bubble_text(theme, high_contrast=self._high_contrast_enabled))
         )
         bubble.setStyleSheet(
             theme.style(USER_BUBBLE_FRAME, high_contrast=self._high_contrast_enabled)
@@ -2434,6 +2466,7 @@ class ConversationsView(QWidget):
         theme = self._theme(getattr(self.window(), "_is_dark_theme", True))
         agent.setStyleSheet(
             theme.style(AGENT_MESSAGE_SHELL, font_pt=pt, font_family=family)
+            + self._selection_css(False, theme.text_primary)
         )
         fg = theme.qcolor(theme.text_primary)
         palette = agent.palette()
@@ -2972,6 +3005,15 @@ class ConversationsView(QWidget):
             return theme.qcolor(with_alpha(theme.accent, 0.3))
         dark_bubble = relative_luminance(self._user_bubble_frame_bg(theme.is_dark)) < 0.18
         return theme.qcolor(with_alpha("#ffffff" if dark_bubble else "#000000", 0.2))
+
+    def _selection_css(self, is_user: bool, text_colour: str) -> str:
+        """The same look for a selection inside one message, which Qt draws."""
+        return f" selection-background-color: {self._selection_highlight(is_user).name(QColor.NameFormat.HexArgb)}; selection-color: {text_colour};"
+
+    def _on_selection_drag(self, dragging: bool) -> None:
+        """Hold the chat still, and show the text under the pinned question."""
+        self._end_follower.hold(dragging)
+        self._pinned_question.put_away(dragging)
 
     def _is_reply_being_written(self, body: QWidget) -> bool:
         if getattr(body, "_streaming_markdown", False):
@@ -3602,6 +3644,9 @@ class ConversationsView(QWidget):
 
         self._pinned_question = PinnedQuestionCard(self.scroll_area)
         self._pinned_question.clicked.connect(self._on_pinned_question_clicked)
+        self._transcript_drag = TranscriptDrag(
+            self.scroll_area, self._transcript_selection, self._transcript_messages, self._on_selection_drag
+        )
         self._style_pinned_question()
 
         self._transcript_timeline_rail = TranscriptTimelineRail()
@@ -4271,6 +4316,7 @@ class ConversationsView(QWidget):
         Python still holds strong references (signal slots, view pointers, source snapshots).
         We clear those explicitly, then flush DeferredDelete so QObject teardown runs promptly.
         """
+        self._transcript_drag.cancel()
         self._transcript_selection.clear()
         self._reader_hover_wrapper = None
         self._clear_reader_focus_effects()
@@ -6172,6 +6218,19 @@ class ConversationsView(QWidget):
         """Reached by clicks beside the messages, which no other part takes."""
         self._transcript_selection.handle_press(event.button())
         super().mousePressEvent(event)
+        where = event.globalPosition().toPoint()
+        stage, column = self.chat_stage, self._transcript_column_host
+        beside = stage.rect().contains(stage.mapFromGlobal(where))
+        if beside and 0 <= column.mapFromGlobal(where).y() < column.height():
+            event.setAccepted(self._transcript_drag.pressed_beside(event))  # not the window's, too
+
+    def mouseMoveEvent(self, event):
+        super().mouseMoveEvent(event)
+        event.setAccepted(self._transcript_drag.moved_beside(event))
+
+    def mouseReleaseEvent(self, event):
+        super().mouseReleaseEvent(event)
+        event.setAccepted(self._transcript_drag.released_beside(event))
 
     def eventFilter(self, obj, event):
         """Native resize handling without fighting Qt's geometry engine."""

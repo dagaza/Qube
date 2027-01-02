@@ -92,6 +92,7 @@ class PinnedQuestionCard(QWidget):
         self._index: int | None = None
         self._lines: list[str] = []
         self._pressed = False
+        self._put_away = False
         self._background = self._text = self._border = self._hover = QColor()
         self.hide()
         scroll_area.viewport().installEventFilter(self)
@@ -104,13 +105,18 @@ class PinnedQuestionCard(QWidget):
         self._spans, self._texts = list(questions), list(texts)
         self._place()
 
+    def put_away(self, away: bool) -> None:
+        """Out of the way while text is being selected."""
+        self._put_away = away
+        self._place()
+
     def _place(self) -> None:
         scroll_top = self._scroll_area.verticalScrollBar().value()
         index = question_to_pin(scroll_top, self._spans)
         lines = self._lines_for(index)
         height = self._height(lines)
         offset = None
-        if index is not None and lines:
+        if index is not None and lines and not self._put_away:
             next_top = self._spans[index + 1][0] if index + 1 < len(self._spans) else None
             offset = card_offset(scroll_top, next_top, height)
         if offset is None:
