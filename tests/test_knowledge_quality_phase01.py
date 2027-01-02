@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sys
 import unittest
+from datetime import UTC, datetime
 from unittest.mock import patch
 
 _WS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -127,7 +128,7 @@ class TestScoreBugs(unittest.TestCase):
             "snippet": "Semaglutide was effective and safe.",
             "full_text": "Semaglutide was effective and safe in the primary analysis.",
             "_adapter": "pubmed",
-            "publication_date": "2024-01",
+            "publication_date": f"{datetime.now(UTC).year - 1}-01",
             "_scientific_relevance": 0.8,
             "_reliability_score": 0.66,
             "peer_reviewed": True,
