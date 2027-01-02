@@ -306,6 +306,10 @@ ALIGN_JUSTIFY = "align_justify"
 
 # Smart auto-scroll: only follow new tokens if the scrollbar was already at (or near) the bottom.
 _STICKY_SCROLL_TOLERANCE_PX = 24
+# A reply being written is drawn again at most this often. One redraw takes longer the longer the
+# reply is, so the wait grows with it and leaves two thirds of the time to the rest of the window.
+_LIVE_REDRAW_MS = 48
+_LIVE_REDRAW_MAX_MS = 500
 def _parent_conversations_view(widget: QWidget):
     """Find ConversationsView ancestor so context menus can use _apply_menu_theme (Prestige styling)."""
     p = widget.parentWidget()
@@ -2066,6 +2070,7 @@ class ConversationsView(QWidget):
         self._agent_md_coalesce_timer = QTimer(self)
         self._agent_md_coalesce_timer.setSingleShot(True)
         self._agent_md_coalesce_timer.timeout.connect(self._flush_coalesced_agent_markdown)
+        self._live_redraw_took_ms = 0.0
         self._transcript_waypoints: list[_TranscriptWaypointRecord] = []
         self._transcript_timeline_refresh_timer = QTimer(self)
         self._transcript_timeline_refresh_timer.setSingleShot(True)
@@ -3870,7 +3875,10 @@ class ConversationsView(QWidget):
         self._flush_coalesced_agent_markdown(finalize=finalize)
 
     def _schedule_coalesced_agent_markdown(self) -> None:
-        self._agent_md_coalesce_timer.start(48)
+        """Draw the reply soon. A wait that runs goes on: new text must not put it off again and again."""
+        if not self._agent_md_coalesce_timer.isActive():
+            wait = max(_LIVE_REDRAW_MS, min(_LIVE_REDRAW_MAX_MS, int(2 * self._live_redraw_took_ms)))
+            self._agent_md_coalesce_timer.start(wait)
 
     def _prepare_agent_markdown_source(
         self,
@@ -3928,6 +3936,7 @@ class ConversationsView(QWidget):
             valid_ids=valid_ids,
         )
         streaming = bool(getattr(self, "_llm_in_progress", False)) and not finalize
+        started = time.perf_counter()
         try:
             cur.set_agent_markdown(
                 rich_text,
@@ -3939,6 +3948,7 @@ class ConversationsView(QWidget):
             )
         except RuntimeError:
             return
+        self._live_redraw_took_ms = 1000.0 * (time.perf_counter() - started)
         cur.updateGeometry()
         parent = cur.parentWidget()
         if isinstance(parent, AgentMessageContainer):

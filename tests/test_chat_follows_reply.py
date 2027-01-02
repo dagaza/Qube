@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("PyQt6")
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QElapsedTimer, Qt
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QAbstractSlider, QApplication, QScrollBar
 
@@ -192,3 +192,31 @@ def test_opened_reasoning_stays_where_it_was_clicked(view) -> None:
     block._toggle.click()
     QTest.qWait(100)
     assert _short_of_the_end(view) == 0
+
+
+# ---------------------------------------------------------------- text appears while it is written
+
+
+@pytest.mark.parametrize("pace_ms", [0, 5, 20, 60])
+def test_a_reply_appears_while_it_is_written(live, pace_ms) -> None:
+    live.log_agent_token("The first words. ")
+    shown, clock = [], QElapsedTimer()
+    clock.start()
+    while clock.elapsed() < 600:
+        live.log_agent_token("warm and warmer ")
+        QTest.qWait(pace_ms)
+        shown.append(len(live.current_agent_msg.toPlainText()))
+    assert len(set(shown)) >= 5  # about 12 redraws fit
+    live._flush_agent_markdown_coalesce_immediate(finalize=True)
+    assert live.current_agent_msg.toPlainText().count("warmer") == len(shown)
+
+
+def test_a_slow_redraw_leaves_time_for_the_rest(live) -> None:
+    waits = []
+    for took_ms in (0.0, 10.0, 60.0, 5000.0):
+        live._agent_md_coalesce_timer.stop()
+        live._live_redraw_took_ms = took_ms
+        live._schedule_coalesced_agent_markdown()
+        waits.append(live._agent_md_coalesce_timer.interval())
+    live._agent_md_coalesce_timer.stop()
+    assert waits == [48, 48, 120, 500]
