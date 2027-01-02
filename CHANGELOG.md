@@ -1,6 +1,8 @@
 ## [Unreleased]
 
 ### Fixed
+- **Conversations:** The chat follows a reply while it is written, and opens at its last message. Before, it could stop scrolling along, or open further up. Scroll up to read in peace, and back to the end to follow again.
+- **Conversations:** A reply from a fast model appears while it is written. Before, its text could stay hidden until the model paused or had finished.
 - **Conversations:** Tables with numbers, check marks or single letters no longer show extra rows with "```". A table directly below a line of text is shown as a table.
 
 ## [1.6.1] - 2026-12-30
