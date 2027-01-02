@@ -55,11 +55,14 @@ def view(module_main_window, monkeypatch, chats):
         monkeypatch.setattr(view, name, lambda *_a: None)
     before = view.active_session_id
     module_main_window.show()
+    _settle()
+    module_main_window.resize(1400, 900)  # the smallest window has no room for the chat
     view._open_session("one")
     _settle()
     # Only now: offscreen, a window loses the keyboard when a chat's rows are added.
     module_main_window.activateWindow()
     assert QTest.qWaitForWindowActive(module_main_window, 5000)
+    assert view.scroll_area.viewport().width() > 400
     yield view
     view._message_notes.clear()
     view._turn_errors_by_session.clear()
