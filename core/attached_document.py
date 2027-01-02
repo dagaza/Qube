@@ -17,6 +17,7 @@ from typing import Any, Literal, Sequence
 from core.composer_attachments import parse_attachments
 from core.composer_skills import strip_skill_tokens
 from core.discourse_retry import reply_failed
+from core.markdown_code_mask import mask_code, unmask_code
 
 AttachedTextMode = Literal["whole", "spread"]
 
@@ -227,7 +228,6 @@ def skills_not_yet_applied(skills: Sequence[str], history: Sequence[Any]) -> tup
     return tuple(skills)
 
 
-_CODE = re.compile(r"(```.*?(?:```|\Z)|`[^`\n]*`)", re.S)
 _CITATION = re.compile(r"[ \t]*(?<![\w\])])\[(?:\d+|[wW])\](?!\()")
 
 
@@ -238,8 +238,8 @@ def without_citations(history: Sequence[Any]) -> list[Any]:
     """
 
     def clean(text: str) -> str:
-        parts = _CODE.split(text)  # the odd ones are code
-        return "".join(part if i % 2 else _CITATION.sub("", part) for i, part in enumerate(parts))
+        masked, codes = mask_code(text)
+        return unmask_code(_CITATION.sub("", masked), codes)
 
     return [
         {**m, "content": clean(str(m.get("content") or ""))} if isinstance(m, dict) and m.get("role") == "assistant" else m

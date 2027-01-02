@@ -10,18 +10,20 @@ from core.citation_integrity import (
     normalize_citation_id,
     repair_orphan_citations,
     source_citation_match_keys,
+    valid_source_ids,
 )
 from core.citation_normalize import (
     dedupe_bookend_citation_tokens,
     normalize_labeled_citation_tokens,
 )
+from core.markdown_code_mask import mask_code, unmask_code
 
 
 def extract_citation_ids_in_order(text: str) -> list[str]:
-    """Citation ids in order of first appearance (after label/combined normalization)."""
+    """Citation ids in order of first appearance (after label/combined normalization), not those in code."""
     if not text:
         return []
-    normalized = normalize_labeled_citation_tokens(text)
+    normalized = normalize_labeled_citation_tokens(mask_code(text)[0])
     seen: set[str] = set()
     order: list[str] = []
     for match in CITATION_TOKEN_RE.finditer(normalized):
@@ -51,11 +53,12 @@ def _token_literal(token_id: str) -> str:
 
 
 def remap_citation_ids_in_text(text: str, id_map: dict[str, str]) -> str:
-    """Replace bracket citation tokens using ``old_id -> new_id`` (values are numeric strings or W)."""
+    """Replace bracket citation tokens using ``old_id -> new_id`` (values are numeric strings or W), not in code."""
     if not text or not id_map:
         return text or ""
 
-    normalized = normalize_labeled_citation_tokens(text)
+    masked, codes = mask_code(text)
+    normalized = normalize_labeled_citation_tokens(masked)
 
     def _repl(match: re.Match[str]) -> str:
         raw = match.group(1)
@@ -65,7 +68,7 @@ def remap_citation_ids_in_text(text: str, id_map: dict[str, str]) -> str:
             return match.group(0)
         return _token_literal(new_key)
 
-    return CITATION_TOKEN_RE.sub(_repl, normalized)
+    return unmask_code(CITATION_TOKEN_RE.sub(_repl, normalized), codes)
 
 
 def renumber_citations_by_appearance(
@@ -76,12 +79,14 @@ def renumber_citations_by_appearance(
 ) -> tuple[str, list[dict]]:
     """
     Keep only sources cited in ``text``, ordered by first cite in the answer,
-    and renumber bracket tokens contiguously from ``[1]``.
+    and renumber bracket tokens contiguously from ``[1]``. Code is left alone.
     """
     src_list = [s for s in (sources or []) if isinstance(s, dict)]
     if not text:
         return "", []
 
+    # Citations that the model put in backticks lose them here, so that they count below.
+    text = unmask_code(*mask_code(text, citation_ids=valid_source_ids(src_list)))
     appearance = extract_citation_ids_in_order(text)
     if not src_list:
         if appearance:

@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Fixed
+- **Conversations:** Code in a reply stays as the model wrote it. Before, when the reply was finished, Qube could take parts of the code for source numbers: `items[0]` lost its `[0]`, lines were joined and the indentation was lost. Replies saved with this damage can't be repaired; ask again to get the code.
+- **Conversations:** When Qube removes a source number that belongs to no source, it no longer leaves a space before the full stop.
+
 ## [1.6.1] - 2026-12-30
 
 **In short:** a release of fixes. Switching between the dark and the light theme no longer takes seconds, and typing a new **Context limit** no longer reloads the model at each digit. Notifications leave the keyboard alone, and Qube says when it reloads a model. With an external server, Qube notices when a model goes round in circles while it thinks.
