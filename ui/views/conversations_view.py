@@ -228,6 +228,7 @@ from ui.components.composer_recent_mentions import ComposerRecentMentionsRow
 # from ui.components.hidden_feature_discovery import present_composer_at_mention_discovery
 from ui.components.ingest_progress_row import IngestProgressRow
 from ui.components.typing_indicator import TypingIndicatorWidget, TypingIndicatorMode
+from ui.components.pinned_question import PinnedQuestionCard
 from ui.components.transcript_selection import TranscriptSelection
 from ui.components.transcript_timeline_rail import (
     TRANSCRIPT_TIMELINE_RAIL_WIDTH_PX,
@@ -1364,6 +1365,7 @@ class AgentMessageContainer(QFrame):
 class _TranscriptWaypointRecord:
     wrapper: "MessageWrapper"
     label: str
+    text: str = ""  # for the pinned question: the message, or the names of its skills and tools
 
 
 class MessageWrapper(QWidget):
@@ -3040,6 +3042,13 @@ class ConversationsView(QWidget):
         pl = getattr(self, "placeholder_lbl", None)
         if pl is not None:
             self._style_transcript_placeholder_label(pl)
+        self._style_pinned_question()
+
+    def _style_pinned_question(self) -> None:
+        font = self.font()
+        font.setFamily(self._reading_font_family())
+        font.setPointSizeF(self._scaled_chat_font_pt())
+        self._pinned_question.apply_style(self._theme(), font=font, high_contrast=self._high_contrast_enabled)
 
     def _refresh_transcript_theme(self) -> None:
         """Update transcript chrome + markdown colors without re-parsing every bubble."""
@@ -3579,6 +3588,10 @@ class ConversationsView(QWidget):
             "QScrollArea#ChatScrollArea { background: transparent; border: none; }"
         )
 
+        self._pinned_question = PinnedQuestionCard(self.scroll_area)
+        self._pinned_question.clicked.connect(self._on_pinned_question_clicked)
+        self._style_pinned_question()
+
         self._transcript_timeline_rail = TranscriptTimelineRail()
         self._transcript_timeline_rail.waypoint_clicked.connect(
             self._on_transcript_timeline_waypoint_clicked
@@ -3890,6 +3903,7 @@ class ConversationsView(QWidget):
             _TranscriptWaypointRecord(
                 wrapper=wrapper,
                 label=truncate_waypoint_label(display_body or text),
+                text=display_body or ", ".join(chip.label for chip in (*parsed.routing, *parsed.skills)),
             )
         )
         self._schedule_transcript_timeline_refresh()
@@ -4256,6 +4270,7 @@ class ConversationsView(QWidget):
         self._agent_text_buffer = ""
         self._hide_agent_typing_row()
         self._transcript_waypoints.clear()
+        self._pinned_question.follow([], [])
 
         while self.transcript_layout.count():
             item = self.transcript_layout.takeAt(0)
@@ -6240,6 +6255,7 @@ class ConversationsView(QWidget):
             viewport_h,
             waypoint_count=len(entries),
         )
+        self._follow_with_pinned_question(waypoint_ys)
         scroll_top = scroll.verticalScrollBar().value()
         active = compute_active_waypoint_index(scroll_top, waypoint_ys)
 
@@ -6382,11 +6398,23 @@ class ConversationsView(QWidget):
         _entries, waypoint_ys = self._collect_transcript_timeline_entries()
         if not waypoint_ys:
             return
+        self._follow_with_pinned_question(waypoint_ys)
         active = compute_active_waypoint_index(
             scroll.verticalScrollBar().value(),
             waypoint_ys,
         )
         rail.set_active_index(active)
+
+    def _follow_with_pinned_question(self, waypoint_ys: list[int]) -> None:
+        records = self._transcript_waypoints
+        if len(waypoint_ys) != len(records):
+            return  # a row is on its way out; a refresh follows
+        spans = [(y, y + record.wrapper.height()) for y, record in zip(waypoint_ys, records)]
+        self._pinned_question.follow(spans, [record.text for record in records])
+
+    def _on_pinned_question_clicked(self, index: int) -> None:
+        self._transcript_selection.handle_press(Qt.MouseButton.LeftButton)
+        self._scroll_to_transcript_waypoint_index(index, animated=True)
 
     def _on_transcript_timeline_waypoint_clicked(self, index: int) -> None:
         self._scroll_to_transcript_waypoint_index(index, animated=True)

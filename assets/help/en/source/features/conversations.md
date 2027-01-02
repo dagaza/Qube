@@ -180,6 +180,10 @@ All three controls route **live web search** — they are **not** the same as a 
 
 User messages: right-click **Copy**. Routing/skill chips on sent bubbles are read-only.
 
+### The question stays in view
+
+When a question has scrolled out of view, a card at the top of the chat shows its first two lines while you read the answer. This also works while the reply is being written. For a message that holds only skills or tools, the card shows their names. Click the card to go to the full question. The card goes away when the next question reaches the top.
+
 ### Select and copy messages
 
 | Action | What it does |
