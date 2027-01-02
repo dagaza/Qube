@@ -78,6 +78,7 @@ from core.app_settings import get_citation_integrity_ui_linkify
 from core.richtext_styles import markdown_document_stylesheet as _markdown_ui_stylesheet
 from core.theme.svg_icons import tinted_svg_icon, themed_fa_icon, themed_fa_pixmap
 from core.theme.view_theme import view_resolved_theme
+from ui.components.end_follower import EndFollower
 from ui.components.fitting_button_row import FittingButtonRow
 from ui.components.ghost_icon_button import apply_ghost_icon_button_style
 from ui.shell_theme import accent_icon_color
@@ -1218,6 +1219,9 @@ class ReasoningBlock(QFrame):
         )
         if expanded:
             self._body.setText(self._text.strip())
+        view = _parent_conversations_view(self)
+        if view is not None:
+            view.on_fold_toggled(bool(expanded))
         self._body.setVisible(bool(expanded))
 
     def _refresh_title(self) -> None:
@@ -3473,6 +3477,9 @@ class ConversationsView(QWidget):
         self.scroll_area.verticalScrollBar().rangeChanged.connect(
             _on_transcript_scrollbar_geometry_changed
         )
+        self._end_follower = EndFollower(
+            self.scroll_area.verticalScrollBar(), tolerance=_STICKY_SCROLL_TOLERANCE_PX
+        )
 
         # Container widget
         self.transcript_container = QWidget()
@@ -3920,7 +3927,6 @@ class ConversationsView(QWidget):
             finalize=finalize,
             valid_ids=valid_ids,
         )
-        follow_stream_tail = self._is_transcript_scrolled_to_bottom()
         streaming = bool(getattr(self, "_llm_in_progress", False)) and not finalize
         try:
             cur.set_agent_markdown(
@@ -3937,8 +3943,6 @@ class ConversationsView(QWidget):
         parent = cur.parentWidget()
         if isinstance(parent, AgentMessageContainer):
             parent._sync_actions_bar_width()
-        if follow_stream_tail:
-            self._scroll_to_bottom()
         self._schedule_transcript_timeline_refresh()
         if finalize:
             self._sync_agent_export_button(cur)
@@ -6081,29 +6085,17 @@ class ConversationsView(QWidget):
                     self._apply_reader_focus_opacity()
         return super().eventFilter(obj, event)
 
-    def _is_transcript_scrolled_to_bottom(self) -> bool:
-        """True if the chat viewport is at (or within tolerance of) the bottom — user is 'following' new text."""
-        if not hasattr(self, "scroll_area"):
-            return True
-        bar = self.scroll_area.verticalScrollBar()
-        mx = bar.maximum()
-        if mx <= 0:
-            return True
-        return (mx - bar.value()) <= _STICKY_SCROLL_TOLERANCE_PX
-
     def _scroll_to_bottom_after_resize(self, was_at_bottom: bool) -> None:
         if was_at_bottom:
             self._scroll_to_bottom()
 
     def _scroll_to_bottom(self):
-        """Deferred scroll to the absolute bottom (new message, new chat, or sticky stream follow)."""
-        def _execute_scroll():
-            bar = self.scroll_area.verticalScrollBar()
-            bar.setValue(bar.maximum())
-            
-        from PyQt6.QtCore import QTimer
-        # Wait for geometry calculation, THEN wait for layout application
-        QTimer.singleShot(0, lambda: QTimer.singleShot(0, _execute_scroll))
+        """Go to the end and stay there while the chat grows (new message, opened chat, live reply)."""
+        self._end_follower.follow()
+
+    def on_fold_toggled(self, opened: bool) -> None:
+        """A reply's reasoning was opened or closed. Opened, it stays in view."""
+        self._end_follower.fold_toggled(opened)
 
     def _schedule_transcript_timeline_refresh(self) -> None:
         timer = getattr(self, "_transcript_timeline_refresh_timer", None)
