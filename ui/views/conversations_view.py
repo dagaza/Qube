@@ -485,8 +485,30 @@ def _line_looks_like_box_drawing(line: str) -> bool:
     return False
 
 
+_TABLE_RULE_RE = re.compile(r"^[\s>]*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
+_CODE_FENCES = ("```", "~~~")
+
+
+def _table_columns(line: str) -> int:
+    return len(line.replace(r"\|", "").strip(" \t>").strip("|").split("|"))
+
+
+def _starts_table(lines: list[str], i: int) -> bool:
+    """A header row with a matching ``|---|---|`` row below it. In a drawing, the line above is part of it, too."""
+    if i + 1 >= len(lines) or "|" not in lines[i] or "|" not in lines[i + 1]:
+        return False
+    if not _TABLE_RULE_RE.match(lines[i + 1]) or _table_columns(lines[i]) != _table_columns(lines[i + 1]):
+        return False
+    above = lines[i - 1] if i else ""
+    return "|" not in above and not _line_looks_like_box_drawing(above)
+
+
 def _fence_box_drawing_for_qt(text: str) -> str:
-    """Wrap detected ASCII/box-drawing runs in fenced code blocks (outside existing ``` fences)."""
+    """Wrap detected ASCII/box-drawing runs in fenced code blocks (outside existing fences).
+
+    A table stays as it is: with numbers or check marks in it, its rows look like a drawing.
+    Qt needs an empty line between a text and a table; models often leave it out.
+    """
     if not text:
         return text
     lines = text.split("\n")
@@ -498,7 +520,7 @@ def _fence_box_drawing_for_qt(text: str) -> str:
     while i < n:
         line = lines[i]
         st = line.strip()
-        if st.startswith("```"):
+        if st.startswith(_CODE_FENCES):
             in_fence = not in_fence
             out.append(line)
             i += 1
@@ -508,13 +530,21 @@ def _fence_box_drawing_for_qt(text: str) -> str:
             i += 1
             continue
 
+        if _starts_table(lines, i):
+            if out and out[-1].strip() and not st.startswith(">"):
+                out.append("")
+            while i < n and "|" in lines[i] and not lines[i].strip().startswith(_CODE_FENCES):
+                out.append(lines[i])
+                i += 1
+            continue
+
         if _line_looks_like_box_drawing(line):
             j = i
             buf: list[str] = []
             while j < n:
                 ln = lines[j]
                 lst = ln.strip()
-                if lst.startswith("```"):
+                if lst.startswith(_CODE_FENCES) or _starts_table(lines, j):
                     break
                 if not ln.strip():
                     if buf and j + 1 < n and _line_looks_like_box_drawing(lines[j + 1]):

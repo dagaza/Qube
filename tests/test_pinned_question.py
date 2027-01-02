@@ -149,8 +149,12 @@ def test_a_click_goes_to_the_question(view) -> None:
     _scroll(view, _spans(view)[1][1] + 200)
     at = view._pinned_question.mapTo(view.window(), QPoint(30, 12))
     QTest.mouseClick(view.window().windowHandle(), Qt.MouseButton.LeftButton, pos=at)
-    QTest.qWait(600)
-    assert _bar(view).value() == view._scroll_target_for_waypoint_index(1)
+    target = view._scroll_target_for_waypoint_index(1)
+    for _ in range(1000):  # it glides there
+        if _bar(view).value() == target:
+            break
+        QTest.qWait(10)
+    assert _bar(view).value() == target
     assert _card(view) is None
 
 

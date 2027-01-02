@@ -43,7 +43,6 @@ def view(module_main_window, monkeypatch):
     monkeypatch.setattr(view, "_llm_in_progress", False)
     for name in ("_sync_telemetry_session_egress", "_restore_session_sticky_file_chip"):
         monkeypatch.setattr(view, name, lambda *_a: None)
-    monkeypatch.setattr(QApplication, "mouseButtons", staticmethod(lambda: _LEFT))  # the tests' events don't set it
     before = view.active_session_id
     window.show()
     QTest.qWait(20)
@@ -61,13 +60,26 @@ def view(module_main_window, monkeypatch):
 
 def _open(view, chat: str) -> None:
     view._open_session(chat)
-    QTest.qWait(250)
+    _settle(view)
     _bar(view).setValue(0)
     QTest.qWait(20)
 
 
 def _bar(view):
     return view.scroll_area.verticalScrollBar()
+
+
+def _settle(view, *, longer_than: int = 0) -> None:
+    """Wait until the chat has its full height and stands still. In rounds: a busy machine needs longer for each."""
+    last, calm = None, 0
+    for _ in range(600):
+        QTest.qWait(20)
+        now = (_bar(view).value(), _bar(view).maximum())
+        calm = calm + 1 if now == last and now[1] > longer_than else 0
+        last = now
+        if calm == 8:
+            return
+    raise AssertionError(f"the chat did not settle: at {last[0]} of {last[1]} px")
 
 
 def _bodies(view) -> list:
@@ -112,11 +124,11 @@ def _drag(widget, *way: QPoint) -> None:
 
 
 def _wait_for(done) -> None:
-    for _ in range(500):
+    for _ in range(1500):
         if done():
             return
         QTest.qWait(10)
-    raise AssertionError("it did not happen within 5 s")
+    raise AssertionError("it did not happen")
 
 
 def _geometry(view) -> list[tuple]:
@@ -268,10 +280,13 @@ def test_selected_text_is_left_to_qt(view) -> None:
 def test_the_colour_is_the_same_inside_one_message(view, is_user) -> None:
     for _ in range(2):
         body = _bodies(view)[0 if is_user else 1]
-        palette = body.palette()
-        assert palette.color(QPalette.ColorRole.Highlight).name() == view._selection_highlight(is_user).name()
+        _wait_for(
+            lambda: body.palette().color(QPalette.ColorRole.Highlight).name() == view._selection_highlight(is_user).name()
+        )
+        was_dark = view._theme().is_dark
         view.window()._toggle_theme()
-        QTest.qWait(500)
+        _wait_for(lambda: view._theme().is_dark != was_dark)
+        QTest.qWait(300)  # the new theme fades in
 
 
 # ---------------------------------------------------------------- from the empty space beside the messages
@@ -363,7 +378,8 @@ def test_the_chat_scrolls_faster_further_out(y, step) -> None:
 
 
 @pytest.mark.parametrize("beside", [False, True])
-def test_past_an_edge_the_chat_scrolls_and_the_selection_goes_on(view, beside) -> None:
+def test_past_an_edge_the_chat_scrolls_and_the_selection_goes_on(view, beside, monkeypatch) -> None:
+    monkeypatch.setattr(QApplication, "mouseButtons", staticmethod(lambda: _LEFT))  # a sent event doesn't set it
     _open(view, "long")
     area, reply = view.scroll_area.viewport(), _bodies(view)[1]
     if beside:
@@ -377,10 +393,11 @@ def test_past_an_edge_the_chat_scrolls_and_the_selection_goes_on(view, beside) -
     above = _bar(view).value()
     _press(widget, start)
     _move(widget, area.mapToGlobal(QPoint(120, area.height() + 40)))
-    QTest.qWait(300)
+    _wait_for(
+        lambda: _bar(view).value() > above + 30
+        and len(_text(view) if beside else reply.textCursor().selectedText()) > 500
+    )
     assert view._pinned_question.isHidden()
-    down, selected = _bar(view).value(), len(_text(view) if beside else reply.textCursor().selectedText())
-    assert down > above + 30 and selected > 500
     _move(widget, area.mapToGlobal(QPoint(120, area.height() + 400)))
     _wait_for(lambda: _bar(view).value() == _bar(view).maximum())
     assert _text(view).endswith("It gets very warm.\n\nUser said:\nThanks")
@@ -440,9 +457,9 @@ def test_another_chat_during_a_drag_opens_at_its_end(view) -> None:
     _press(first.viewport(), _at(first, "about"))
     _move(first.viewport(), _at(second, "text"))
     view._open_session("long")
-    QTest.qWait(300)
+    _settle(view, longer_than=1000)
     assert not view._transcript_selection.is_active()
-    assert _bar(view).value() == _bar(view).maximum() > 1000
+    assert _bar(view).value() == _bar(view).maximum()
 
 
 # ---------------------------------------------------------------- the text of a part
