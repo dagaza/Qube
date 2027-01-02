@@ -1,5 +1,14 @@
 ## [Unreleased]
 
+### Added
+- **Conversations:** Select text across messages by dragging. Start on a message or in the empty space beside it. Past the top or bottom edge the chat scrolls along, also inside one long reply. The copied text says who wrote what, and leaves out a reply that is still being written.
+- **Conversations:** Select and copy a whole conversation. Click a message and press Ctrl+A, or right-click it and choose **Select conversation**. The copied text says who wrote what ("User said:", "Qube said:") and keeps the numbers and bullets of lists. A reply that is still being written is left out.
+- **Conversations:** While you read a long answer, its question stays in view: a card at the top of the chat shows the question's first two lines, also while the reply is being written. Click it to go to the question.
+
+### Changed
+- **Conversations:** Ctrl+A in a message selects the whole conversation. To select one message, right-click it and choose **Select message** (before: **Select All**, on replies only).
+- **Conversations:** Selected text in a message has the same colour as a selected conversation, and is readable in the light theme.
+
 ### Fixed
 - **Conversations:** Code in a reply stays as the model wrote it. Before, when the reply was finished, Qube could take parts of the code for source numbers: `items[0]` lost its `[0]`, lines were joined and the indentation was lost. Replies saved with this damage can't be repaired; ask again to get the code.
 - **Conversations:** When Qube removes a source number that belongs to no source, it no longer leaves a space before the full stop. Brackets with a 0, such as the interval [0, 1], are no longer taken for source numbers.

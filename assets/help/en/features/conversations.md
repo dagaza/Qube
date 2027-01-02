@@ -180,6 +180,26 @@ All three controls route **live web search** — they are **not** the same as a 
 
 User messages: right-click **Copy**. Routing/skill chips on sent bubbles are read-only.
 
+### The question stays in view
+
+When a question has scrolled out of view, a card at the top of the chat shows its first two lines while you read the answer. This also works while the reply is being written. For a message that holds only skills or tools, the card shows their names. Click the card to go to the full question. The card goes away when the next question reaches the top.
+
+### Select and copy messages
+
+| Action | What it does |
+|--------|----------------|
+| Drag over text, in one message or across several | Selects that text |
+| Drag past the top or bottom edge | Scrolls the chat and selects more |
+| Click a message, then Ctrl+A, or right-click → **Select conversation** | Selects every message in the conversation |
+| Right-click → **Select message** | Selects that one message |
+| Ctrl+C, or right-click → **Copy** | Copies what is selected |
+
+You can also start a drag in the empty space beside a message.
+
+Text from several messages is copied as plain text with "User said:" and "Qube said:" above the messages. It leaves out buttons, timings, notes, the model's thinking, messages that hold only skills or tools, and a reply that is still being written. On a Mac, use ⌘ in place of Ctrl. On Linux, you can also paste it with the middle mouse button. Click anywhere in the chat to clear the selection.
+
+For Markdown, use **Copy conversation to clipboard** in the reading toolbar.
+
 ## Related
 
 - [Chat with a library document workflow](../workflows/chat-with-a-library-document.md) — RAG from uploaded files
