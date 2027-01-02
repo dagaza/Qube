@@ -233,6 +233,7 @@ from ui.components.ingest_progress_row import IngestProgressRow
 from ui.components.typing_indicator import TypingIndicatorWidget, TypingIndicatorMode
 from ui.components.pinned_question import PinnedQuestionCard
 from ui.components.transcript_drag import TranscriptDrag
+from ui.components.transcript_rows_layout import TranscriptRowsLayout
 from ui.components.transcript_selection import TranscriptSelection
 from ui.components.transcript_timeline_rail import (
     TRANSCRIPT_TIMELINE_RAIL_WIDTH_PX,
@@ -3659,7 +3660,7 @@ class ConversationsView(QWidget):
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Expanding
         )
-        self.transcript_layout = QVBoxLayout(self.transcript_container)
+        self.transcript_layout = TranscriptRowsLayout(self.transcript_container)
         self.transcript_layout.setContentsMargins(0, 0, 0, 0)
         self.transcript_layout.setSpacing(12)
         self.transcript_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
