@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- **Conversations:** Tables with numbers, check marks or single letters no longer show extra rows with "```". A table directly below a line of text is shown as a table.
+
 ## [1.6.1] - 2026-12-30
 
 **In short:** a release of fixes. Switching between the dark and the light theme no longer takes seconds, and typing a new **Context limit** no longer reloads the model at each digit. Notifications leave the keyboard alone, and Qube says when it reloads a model. With an external server, Qube notices when a model goes round in circles while it thinks.
