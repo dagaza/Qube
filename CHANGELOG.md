@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### Added
+- **Conversations:** Select and copy a whole conversation. Click a message and press Ctrl+A, or right-click it and choose **Select conversation**. The copied text says who wrote what ("User said:", "Qube said:") and keeps the numbers and bullets of lists. A reply that is still being written is left out.
+
+### Changed
+- **Conversations:** Ctrl+A in a message selects the whole conversation. To select one message, right-click it and choose **Select message** (before: **Select All**, on replies only).
+
 ## [1.6.1] - 2026-12-30
 
 **In short:** a release of fixes. Switching between the dark and the light theme no longer takes seconds, and typing a new **Context limit** no longer reloads the model at each digit. Notifications leave the keyboard alone, and Qube says when it reloads a model. With an external server, Qube notices when a model goes round in circles while it thinks.

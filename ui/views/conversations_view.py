@@ -76,6 +76,7 @@ from core.citation_integrity import (
 from core.citation_integrity_telemetry import log_citation_integrity
 from core.app_settings import get_citation_integrity_ui_linkify
 from core.richtext_styles import markdown_document_stylesheet as _markdown_ui_stylesheet
+from core.theme.color_utils import relative_luminance, with_alpha
 from core.theme.svg_icons import tinted_svg_icon, themed_fa_icon, themed_fa_pixmap
 from core.theme.view_theme import view_resolved_theme
 from ui.components.fitting_button_row import FittingButtonRow
@@ -227,6 +228,7 @@ from ui.components.composer_recent_mentions import ComposerRecentMentionsRow
 # from ui.components.hidden_feature_discovery import present_composer_at_mention_discovery
 from ui.components.ingest_progress_row import IngestProgressRow
 from ui.components.typing_indicator import TypingIndicatorWidget, TypingIndicatorMode
+from ui.components.transcript_selection import TranscriptSelection
 from ui.components.transcript_timeline_rail import (
     TRANSCRIPT_TIMELINE_RAIL_WIDTH_PX,
     TranscriptTimelineRail,
@@ -313,6 +315,28 @@ def _parent_conversations_view(widget: QWidget):
             return p
         p = p.parentWidget()
     return None
+
+
+def _transcript_selection_for(widget: QWidget) -> TranscriptSelection | None:
+    """The chat's selection over several messages, for a message bubble."""
+    selection = getattr(_parent_conversations_view(widget), "_transcript_selection", None)
+    return selection if isinstance(selection, TranscriptSelection) else None
+
+
+def _add_selection_actions(menu: QMenu, bubble: QPlainTextEdit | QTextBrowser) -> None:
+    """Adds "Select message" and "Select conversation" to a message's right-click menu."""
+    selection = _transcript_selection_for(bubble)
+
+    def _select_message() -> None:
+        if selection is not None:
+            selection.clear()
+        bubble.selectAll()
+
+    menu.addAction("Select message").triggered.connect(_select_message)
+    if selection is not None:
+        conversation = menu.addAction("Select conversation")
+        conversation.setEnabled(selection.can_select_all())
+        conversation.triggered.connect(lambda: selection.select_all())
 
 
 def _normalize_stored_source_id(src: dict) -> None:
@@ -627,6 +651,17 @@ class ChatUserBubble(QPlainTextEdit):
             self.setFixedHeight(h)
         self.updateGeometry()
 
+    def keyPressEvent(self, event):
+        selection = _transcript_selection_for(self)
+        if selection is None or not selection.handle_key(event):
+            super().keyPressEvent(event)
+
+    def mousePressEvent(self, event):
+        selection = _transcript_selection_for(self)
+        if selection is not None:
+            selection.handle_press(event.button())
+        super().mousePressEvent(event)
+
     def contextMenuEvent(self, event):
         menu = QMenu(self)
         menu.setObjectName("PrestigeMenu")
@@ -635,9 +670,13 @@ class ChatUserBubble(QPlainTextEdit):
         if view is not None:
             view._apply_menu_theme(menu, is_dark)
 
+        selection = _transcript_selection_for(self)
+
         def _copy():
             cur = self.textCursor()
-            if cur.hasSelection():
+            if selection is not None and selection.is_active():
+                selection.copy()
+            elif cur.hasSelection():
                 QApplication.clipboard().setText(cur.selection().toPlainText())  # selectedText() has U+2029 for a line break
             elif self.toPlainText():
                 QApplication.clipboard().setText(self.toPlainText())
@@ -646,6 +685,7 @@ class ChatUserBubble(QPlainTextEdit):
         copy_act.triggered.connect(_copy)
         copy_act.setEnabled(bool(self.toPlainText()))
         menu.addAction(copy_act)
+        _add_selection_actions(menu, self)
         menu.exec(event.globalPos())
 
 
@@ -1060,6 +1100,17 @@ class AgentMessageLabel(QTextBrowser):
         finally:
             self._syncing_height = False
 
+    def keyPressEvent(self, event):
+        selection = _transcript_selection_for(self)
+        if selection is None or not selection.handle_key(event):
+            super().keyPressEvent(event)
+
+    def mousePressEvent(self, event):
+        selection = _transcript_selection_for(self)
+        if selection is not None:
+            selection.handle_press(event.button())
+        super().mousePressEvent(event)
+
     def contextMenuEvent(self, event):
         menu = QMenu(self)
         menu.setObjectName("PrestigeMenu")
@@ -1069,14 +1120,13 @@ class AgentMessageLabel(QTextBrowser):
             view._apply_menu_theme(menu, is_dark)
 
         tc = self.textCursor()
+        selection = _transcript_selection_for(self)
+        conversation = selection is not None and selection.is_active()
         copy_act = QAction("Copy", self)
-        copy_act.setEnabled(tc.hasSelection())
-        copy_act.triggered.connect(self.copy)
+        copy_act.setEnabled(conversation or tc.hasSelection())
+        copy_act.triggered.connect(selection.copy if conversation else self.copy)
         menu.addAction(copy_act)
-
-        sel_act = QAction("Select All", self)
-        sel_act.triggered.connect(self.selectAll)
-        menu.addAction(sel_act)
+        _add_selection_actions(menu, self)
 
         mid = getattr(self, "_db_message_id", None)
         if view is not None and mid:
@@ -2063,6 +2113,9 @@ class ConversationsView(QWidget):
         self._agent_md_coalesce_timer.setSingleShot(True)
         self._agent_md_coalesce_timer.timeout.connect(self._flush_coalesced_agent_markdown)
         self._transcript_waypoints: list[_TranscriptWaypointRecord] = []
+        self._transcript_selection = TranscriptSelection(
+            self._transcript_messages, self._is_reply_being_written, self._selection_highlight, self
+        )
         self._transcript_timeline_refresh_timer = QTimer(self)
         self._transcript_timeline_refresh_timer.setSingleShot(True)
         self._transcript_timeline_refresh_timer.timeout.connect(
@@ -2890,6 +2943,34 @@ class ConversationsView(QWidget):
             w = it.widget()
             if w is not None:
                 yield w
+
+    def _transcript_messages(self) -> list[tuple[bool, ChatUserBubble | AgentMessageLabel]]:
+        """The chat's messages from top to bottom, as (is_user, text widget). Notes and errors aren't messages."""
+        found = []
+        for row in self._iter_transcript_widgets():
+            if isinstance(row, MessageWrapper):
+                body = row.findChild(ChatUserBubble if row.is_user else AgentMessageLabel)
+                if body is not None:
+                    found.append((row.is_user, body))
+        return found
+
+    def _selection_highlight(self, is_user: bool) -> QColor:
+        """Behind selected text, which keeps its colour. A question's bubble can be as blue as the accent."""
+        theme = self._theme()
+        if not is_user:
+            return theme.qcolor(with_alpha(theme.accent, 0.3))
+        dark_bubble = relative_luminance(self._user_bubble_frame_bg(theme.is_dark)) < 0.18
+        return theme.qcolor(with_alpha("#ffffff" if dark_bubble else "#000000", 0.2))
+
+    def _is_reply_being_written(self, body: QWidget) -> bool:
+        if getattr(body, "_streaming_markdown", False):
+            return True
+        # Before its first text is shown, or after a change of the text size meanwhile.
+        return (
+            body is getattr(self, "current_agent_msg", None)
+            and bool(getattr(self, "_llm_in_progress", False))
+            and bool(getattr(self, "_is_agent_typing", False))
+        )
 
     def _find_latest_message_wrapper(self) -> MessageWrapper | None:
         last = None
@@ -4162,6 +4243,7 @@ class ConversationsView(QWidget):
         Python still holds strong references (signal slots, view pointers, source snapshots).
         We clear those explicitly, then flush DeferredDelete so QObject teardown runs promptly.
         """
+        self._transcript_selection.clear()
         self._reader_hover_wrapper = None
         self._clear_reader_focus_effects()
         self.placeholder_lbl = None
@@ -6056,6 +6138,11 @@ class ConversationsView(QWidget):
         self._sync_transcript_column_width_cap()
         self._sync_document_drop_overlay_geometry()
         self._schedule_transcript_timeline_refresh()
+
+    def mousePressEvent(self, event):
+        """Reached by clicks beside the messages, which no other part takes."""
+        self._transcript_selection.handle_press(event.button())
+        super().mousePressEvent(event)
 
     def eventFilter(self, obj, event):
         """Native resize handling without fighting Qt's geometry engine."""

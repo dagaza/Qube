@@ -180,6 +180,19 @@ All three controls route **live web search** — they are **not** the same as a 
 
 User messages: right-click **Copy**. Routing/skill chips on sent bubbles are read-only.
 
+### Select and copy messages
+
+| Action | What it does |
+|--------|----------------|
+| Drag over text, then Ctrl+C | Copies part of one message |
+| Click a message, then Ctrl+A, or right-click → **Select conversation** | Selects every message in the conversation |
+| Right-click → **Select message** | Selects that one message |
+| Ctrl+C, or right-click → **Copy** | Copies what is selected |
+
+A copied conversation is plain text with "User said:" and "Qube said:" above the messages. It leaves out buttons, timings, notes, the model's thinking, messages that hold only skills or tools, and a reply that is still being written. On a Mac, use ⌘ in place of Ctrl. On Linux, you can also paste it with the middle mouse button. Click anywhere in the chat to clear the selection.
+
+For Markdown, use **Copy conversation to clipboard** in the reading toolbar.
+
 ## Related
 
 - [Chat with a library document workflow](../workflows/chat-with-a-library-document.md) — RAG from uploaded files
