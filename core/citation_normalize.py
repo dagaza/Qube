@@ -2,10 +2,27 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
+from functools import wraps
+
+from core.markdown_code_mask import mask_code, unmask_code
 
 _W_LABELED_CITE = re.compile(r"\[W:\s*[^\]]+\]", re.IGNORECASE)
 _NUM_LABELED_CITE = re.compile(r"\[(\d+):\s*[^\]]+\]", re.IGNORECASE)
 _SOURCE_BRACKET = re.compile(r"\[([^\]]*SOURCE\s*\d+[^\]]*)\]", re.IGNORECASE)
+
+
+def _outside_code(rewrite: Callable[[str], str]) -> Callable[[str], str]:
+    """Code is not prose: ``[1, 2, 3]`` is a list there, and ``items[0]`` an index."""
+
+    @wraps(rewrite)
+    def wrapper(text: str) -> str:
+        if not text:
+            return text
+        masked, codes = mask_code(text)
+        return unmask_code(rewrite(masked), codes)
+
+    return wrapper
 
 
 def _replace_source_bracket(match: re.Match[str]) -> str:
@@ -15,6 +32,7 @@ def _replace_source_bracket(match: re.Match[str]) -> str:
     return ", ".join(f"[{n}]" for n in nums)
 
 
+@_outside_code
 def normalize_combined_numeric_citations(text: str) -> str:
     """
     Split list-style cites like ``[1, 2, 3]`` → ``[1], [2], [3]`` for Qt linkification.
@@ -61,6 +79,7 @@ def normalize_combined_numeric_citations(text: str) -> str:
     return re.sub(r"\[([^\]]+)\]", _repl, text)
 
 
+@_outside_code
 def normalize_source_echo_citation_tokens(text: str) -> str:
     """
     Map model echoes of retrieval headers like ``[SOURCE 1, SOURCE 2]`` → ``[1], [2]``.
@@ -70,6 +89,7 @@ def normalize_source_echo_citation_tokens(text: str) -> str:
     return _SOURCE_BRACKET.sub(_replace_source_bracket, text)
 
 
+@_outside_code
 def dedupe_bookend_citation_tokens(text: str) -> str:
     """
     Drop a leading ``[N]`` when the same id appears again on that line.
@@ -99,6 +119,7 @@ def dedupe_bookend_citation_tokens(text: str) -> str:
     return "\n".join(lines)
 
 
+@_outside_code
 def normalize_labeled_citation_tokens(text: str) -> str:
     """
     Map echoed SOURCE headers like ``[W: Live Web Search]`` → ``[W]`` so UI

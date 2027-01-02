@@ -22,6 +22,7 @@ from core.knowledge.retrieval_records import (
     save_retrieval_record,
 )
 from core.knowledge.types import EvidenceBundle
+from core.markdown_code_mask import mask_code
 
 __all__ = [
     "CapabilityTraceContext",
@@ -36,10 +37,10 @@ _CITATION_RE = re.compile(r"\[(\d+)\]")
 
 
 def extract_citation_ids_from_text(text: str) -> list[str]:
-    """Return unique bracket citation ids in first-appearance order."""
+    """Return unique bracket citation ids in first-appearance order, not those in code."""
     seen: set[str] = set()
     out: list[str] = []
-    for match in _CITATION_RE.finditer(text or ""):
+    for match in _CITATION_RE.finditer(mask_code(text or "")[0]):
         cid = match.group(1)
         if cid not in seen:
             seen.add(cid)

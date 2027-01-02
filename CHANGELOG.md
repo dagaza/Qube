@@ -10,6 +10,8 @@
 - **Conversations:** Selected text in a message has the same colour as a selected conversation, and is readable in the light theme.
 
 ### Fixed
+- **Conversations:** Code in a reply stays as the model wrote it. Before, when the reply was finished, Qube could take parts of the code for source numbers: `items[0]` lost its `[0]`, lines were joined and the indentation was lost. Replies saved with this damage can't be repaired; ask again to get the code.
+- **Conversations:** When Qube removes a source number that belongs to no source, it no longer leaves a space before the full stop. Brackets with a 0, such as the interval [0, 1], are no longer taken for source numbers.
 - **Conversations:** The chat follows a reply while it is written, and opens at its last message. Before, it could stop scrolling along, or open further up. Scroll up to read in peace, and back to the end to follow again.
 - **Conversations:** A reply from a fast model appears while it is written. Before, its text could stay hidden until the model paused or had finished.
 - **Conversations:** Tables with numbers, check marks or single letters no longer show extra rows with "```". A table directly below a line of text is shown as a table.
