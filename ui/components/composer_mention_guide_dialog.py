@@ -22,12 +22,14 @@ from core.platform.frameless_window import (
 )
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_BODY_LABEL,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
+    PRESTIGE_MUTED_LABEL,
     PRESTIGE_SOURCE_CONTAINER,
     PRESTIGE_TEXT_VIEW,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import _resolve_is_dark_from_parent
 
 
@@ -45,14 +47,12 @@ class ComposerMentionGuideDialog(QDialog):
         self.resize(720, 620)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("ComposerMentionGuideContainer")
         container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="ComposerMentionGuideContainer",
             )
         )
@@ -61,14 +61,12 @@ class ComposerMentionGuideDialog(QDialog):
         inner.setContentsMargins(28, 26, 28, 22)
         inner.setSpacing(14)
 
-        header = QLabel("COMPOSER GUIDE")
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        header = QLabel("Composer guide")
+        header.setStyleSheet(theme.style(PRESTIGE_MUTED_LABEL, font_size="12px"))
         title = QLabel("@ mentions in chat")
         title.setWordWrap(True)
         title.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        title.setStyleSheet(theme.style(PRESTIGE_BODY_LABEL, font_size="16px"))
+        title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
 
         intro = QLabel(
             "Attach files, tools, skills, and more from the composer palette. "
@@ -91,13 +89,14 @@ class ComposerMentionGuideDialog(QDialog):
 
         btn_row = QHBoxLayout()
         btn_row.addStretch()
-        close_btn = QPushButton("CLOSE")
+        close_btn = QPushButton("Close")
         close_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         inner.addLayout(btn_row)
 
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)

@@ -381,6 +381,7 @@ class LibraryView(QWidget):
             "Chat with document",
             f'Start a new conversation about "{filename}"?',
             is_dark=is_dark,
+            confirm_text="Start chat",
         )
         if not dlg.exec():
             return
@@ -1196,10 +1197,11 @@ class LibraryView(QWidget):
             is_dark = getattr(self.window(), "_is_dark_theme", True)
             PrestigeDialog(
                 self,
-                "Cannot Move",
+                "Cannot move",
                 "This document is managed by Qube (help or internal knowledge) and "
                 "must stay in the Qube folder.",
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         if self.db.move_document_to_folder(filename, folder_id):
@@ -1233,14 +1235,15 @@ class LibraryView(QWidget):
             is_dark = getattr(self.window(), "_is_dark_theme", True)
             PrestigeDialog(
                 self,
-                "Cannot Rename",
+                "Cannot rename",
                 "This document is managed by Qube (help or internal knowledge) and "
                 "cannot be renamed.",
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         is_dark = getattr(self.window(), '_is_dark_theme', True)
-        dlg = PrestigeDialog(self, "Rename Document", f"Enter a new name for '{old_filename}':", is_dark, is_input=True, default_text=old_filename)
+        dlg = PrestigeDialog(self, "Rename document", f"Enter a new name for '{old_filename}':", is_dark, is_input=True, default_text=old_filename, confirm_text="Rename")
         
         if dlg.exec() and dlg.result_text and dlg.result_text.strip():
             new_name = dlg.result_text.strip()
@@ -1267,15 +1270,16 @@ class LibraryView(QWidget):
             is_dark = getattr(self.window(), "_is_dark_theme", True)
             PrestigeDialog(
                 self,
-                "Cannot Delete",
+                "Cannot delete",
                 "This document is managed by Qube (help or internal knowledge) and "
                 "cannot be deleted. Built-in help is restored automatically when Qube "
                 "updates.",
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         is_dark = getattr(self.window(), '_is_dark_theme', True)
-        dlg = PrestigeDialog(self, "Delete Document", f"Are you sure you want to permanently delete and un-index '{filename}'?", is_dark)
+        dlg = PrestigeDialog(self, "Delete document", f"Are you sure you want to permanently delete and un-index '{filename}'?", is_dark, tone="danger", confirm_text="Delete")
         
         if dlg.exec():
             logger.info(f"User initiated deletion of {filename}")
@@ -1398,7 +1402,7 @@ class LibraryView(QWidget):
         else:
             self.ingest_progress_row.set_detail(detail)
 
-    def show_error(self, error_msg: str, *, title: str = "Ingestion Failed"):
+    def show_error(self, error_msg: str, *, title: str = "Ingestion failed"):
         """Displays ingestion errors to the user and resets the UI."""
         self._had_ingestion_error = True 
 
@@ -1406,7 +1410,7 @@ class LibraryView(QWidget):
         self._sync_ingest_button_for_active_folder()
 
         is_dark = getattr(self.window(), '_is_dark_theme', True)
-        dialog = PrestigeDialog(self.window(), title, str(error_msg), is_dark)
+        dialog = PrestigeDialog(self.window(), title, str(error_msg), is_dark, show_cancel=False)
         dialog.exec()
 
     def finish_reindex_ui(self) -> None:
@@ -1431,7 +1435,7 @@ class LibraryView(QWidget):
                 "file was already in the database, or it is a scanned PDF with no "
                 "readable text."
             )
-            dialog = PrestigeDialog(self.window(), "No Data Added", msg, is_dark)
+            dialog = PrestigeDialog(self.window(), "No data added", msg, is_dark, show_cancel=False)
             dialog.exec()
 
     def refresh_menu_themes(self, is_dark: bool) -> None:

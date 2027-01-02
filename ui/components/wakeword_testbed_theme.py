@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from core.theme.color_utils import with_alpha
 from core.theme.tokens import ResolvedTheme
+from core.theme.widget_styles import PRESTIGE_SOURCE_CONTAINER
 
 
 def wakeword_testbed_stylesheet(theme: ResolvedTheme) -> str:
     """QSS for :class:`WakewordTestbedDialog` chrome and stateful widgets."""
     t = theme
-    bg = t.background
     fg = t.text_primary
     card = t.surface_elevated if t.is_dark else t.surface
     border = t.border_subtle if t.is_dark else t.border
@@ -24,11 +24,7 @@ def wakeword_testbed_stylesheet(theme: ResolvedTheme) -> str:
         )
 
     return f"""
-            QFrame#WakewordLabContainer {{
-                background-color: {bg};
-                border: 1px solid {border};
-                border-radius: 14px;
-            }}
+            {t.style(PRESTIGE_SOURCE_CONTAINER, object_name="WakewordLabContainer")}
             QFrame#WakewordGuidanceCard, QFrame#WakewordLiveCard, QFrame#WakewordResultsCard, QFrame#WakewordAdvancedCard {{
                 background-color: {card};
                 border: 1px solid {border};

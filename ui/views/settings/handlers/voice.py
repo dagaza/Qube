@@ -196,6 +196,7 @@ class VoiceHandlersMixin:
             "Pro license required",
             WAKEWORD_LIBRARY_LICENSE_MESSAGE,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _sync_wakeword_pro_features(self) -> None:
@@ -268,6 +269,7 @@ class VoiceHandlersMixin:
                 "Download busy",
                 "A wakeword download is already in progress.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -285,6 +287,7 @@ class VoiceHandlersMixin:
             "Working… this may take a while on first run.",
             is_dark=is_dark,
             show_cancel=False,
+            confirm_text="Hide",
         )
         self._download_dialog.show()
 
@@ -306,6 +309,7 @@ class VoiceHandlersMixin:
                 "Download complete",
                 "Wakeword models are ready. Open the Test Lab or select a wakeword in Settings.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
 
         def _on_failed(err: str) -> None:
@@ -354,7 +358,7 @@ class VoiceHandlersMixin:
                 "Wakeword download failed",
                 f"{err}",
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)
@@ -372,6 +376,7 @@ class VoiceHandlersMixin:
                 "Wakeword test unavailable",
                 "Audio worker is not available.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         if self._wakeword_testbed_dialog is None:
@@ -704,6 +709,7 @@ class VoiceHandlersMixin:
                 "Voice preview unavailable",
                 self._voice_preview_unavailable_message(),
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         phrase, next_index = next_tts_voice_preview_phrase(
@@ -720,6 +726,7 @@ class VoiceHandlersMixin:
             "Pro license required",
             CUSTOM_MODEL_PATHS_LICENSE_MESSAGE,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _sync_custom_model_paths_pro_features(self) -> None:
@@ -747,8 +754,8 @@ class VoiceHandlersMixin:
                 "Place CTranslate2 Whisper folders (with model.bin) under models/stt/. "
                 "The bundled Whisper small default cannot be deleted.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 self.advanced_stt_toggle.blockSignals(True)
@@ -775,8 +782,8 @@ class VoiceHandlersMixin:
                 "The bundled Kokoro v1.0 default cannot be deleted.\n\n"
                 "Continue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 self.advanced_tts_toggle.blockSignals(True)
@@ -931,6 +938,7 @@ class VoiceHandlersMixin:
                 "No model",
                 "Select an STT model from the list.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         spec = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -948,6 +956,7 @@ class VoiceHandlersMixin:
                     "Invalid STT model",
                     msg or "That folder cannot be used as the STT model.",
                     is_dark=is_dark,
+                    show_cancel=False,
                 ).exec()
                 return
             set_stt_model_path(spec)
@@ -969,6 +978,7 @@ class VoiceHandlersMixin:
                 "No model",
                 "Select an STT model folder to delete.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -979,6 +989,7 @@ class VoiceHandlersMixin:
                 "Protected model",
                 "The bundled Whisper small default cannot be deleted.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         if not item.data(SPEECH_ENTRY_DELETABLE_ROLE):
@@ -990,6 +1001,7 @@ class VoiceHandlersMixin:
                 "Missing folder",
                 "That folder is not available on disk.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         name = os.path.basename(path)
@@ -1000,6 +1012,8 @@ class VoiceHandlersMixin:
             f'Permanently delete the folder "{name}" from models/stt/? '
             "This cannot be undone.",
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -1012,6 +1026,7 @@ class VoiceHandlersMixin:
                 "Delete failed",
                 str(e),
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -1035,6 +1050,7 @@ class VoiceHandlersMixin:
                 "TTS unavailable",
                 "The text-to-speech worker is not available.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return False
         if self.tts_worker.load_voice(load_path):
@@ -1047,8 +1063,8 @@ class VoiceHandlersMixin:
             "Qube supports Kokoro and Piper ONNX only. Piper models need a sibling "
             ".onnx.json file. Use Reset to default to return to Kokoro.",
             is_dark=is_dark,
-            tone="danger",
             dialog_width=450,
+            show_cancel=False,
         ).exec()
         return False
 
@@ -1061,6 +1077,7 @@ class VoiceHandlersMixin:
                 "No model",
                 "Select a TTS model from the list.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -1079,6 +1096,7 @@ class VoiceHandlersMixin:
                     "Invalid TTS model",
                     msg or "That file cannot be used as the TTS model.",
                     is_dark=is_dark,
+                    show_cancel=False,
                 ).exec()
                 return
             name = os.path.basename(path)
@@ -1090,8 +1108,8 @@ class VoiceHandlersMixin:
                 "Only Kokoro and Piper ONNX models are supported. If speech stops working, "
                 "open Settings → Voice & Audio and choose Reset to default.",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Switch",
             )
             if not dlg.exec():
                 return
@@ -1113,6 +1131,7 @@ class VoiceHandlersMixin:
                 "The bundled Kokoro model is missing. Download it from "
                 "Settings → Voice & Audio → Text-to-speech (TTS) before resetting.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         if not self._load_tts_model_or_dialog(load_path, failure_title="Reset failed"):
@@ -1130,6 +1149,7 @@ class VoiceHandlersMixin:
                 "No model",
                 "Select a TTS model to delete.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -1140,6 +1160,7 @@ class VoiceHandlersMixin:
                 "Protected model",
                 "The bundled Kokoro v1.0 default cannot be deleted.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         if not item.data(SPEECH_ENTRY_DELETABLE_ROLE):
@@ -1151,6 +1172,7 @@ class VoiceHandlersMixin:
                 "Missing file",
                 "That file is not available on disk.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         name = os.path.basename(path)
@@ -1160,6 +1182,8 @@ class VoiceHandlersMixin:
             "Delete TTS model",
             f'Permanently delete "{name}" from models/tts/? This cannot be undone.',
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -1177,6 +1201,7 @@ class VoiceHandlersMixin:
                     "Delete failed",
                     str(e),
                     is_dark=is_dark,
+                    show_cancel=False,
                 ).exec()
                 return
 

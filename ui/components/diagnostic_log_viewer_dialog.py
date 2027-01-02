@@ -30,10 +30,9 @@ from core.diagnostic_logs import (
 )
 from core.llm_debug_sink import llm_debug_log_env_override
 from core.theme.accessors import theme_for
-from core.theme.color_utils import with_alpha
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_BODY_LABEL,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
     PRESTIGE_SOURCE_CONTAINER,
 )
@@ -43,6 +42,7 @@ from core.platform.frameless_window import (
     configure_frameless_dialog_host,
 )
 from mcp.routing_debug import routing_debug_log_env_override
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import _resolve_is_dark_from_parent
 from ui.components.toggle import PrestigeToggle
 
@@ -120,7 +120,6 @@ class DiagnosticLogViewerDialog(QDialog):
 
     def _build_ui(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         self.container = QFrame()
         self.container.setObjectName("DiagnosticLogViewerContainer")
@@ -132,7 +131,7 @@ class DiagnosticLogViewerDialog(QDialog):
         header_row.setSpacing(12)
         title_col = QVBoxLayout()
         title_col.setSpacing(2)
-        self.header_title_lbl = QLabel(self._spec.title.upper())
+        self.header_title_lbl = QLabel(self._spec.title)
         self.header_title_lbl.setObjectName("DiagnosticLogViewerTitle")
         self.path_lbl = QLabel(str(self._spec.path_fn()))
         self.path_lbl.setObjectName("DiagnosticLogViewerPath")
@@ -233,18 +232,18 @@ class DiagnosticLogViewerDialog(QDialog):
         root.addLayout(controls)
 
         outer.addWidget(self.container)
+        self._card = DialogCard(self, self.container, theme_for(is_dark=self._is_dark))
+        self._text.setFocus()
 
     def _apply_theme_styles(self) -> None:
         theme = theme_for(is_dark=self._is_dark)
         border = theme.border_subtle if theme.is_dark else theme.border
         surface = theme.surface_elevated if theme.is_dark else theme.surface
-        hover_bg = with_alpha(theme.text_primary, 0.06 if theme.is_dark else 0.05)
         body_style = theme.style(PRESTIGE_BODY_LABEL, font_size="12px", font_weight="400")
 
         self.container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="DiagnosticLogViewerContainer",
             )
             + f"""
@@ -268,33 +267,14 @@ class DiagnosticLogViewerDialog(QDialog):
                 padding: 12px 14px;
                 selection-background-color: {theme.link};
             }}
-            QPushButton#DiagnosticLogViewerClose {{
-                {theme.style(PRESTIGE_GHOST_BUTTON)}
-                border-radius: 8px;
-                padding: 0px;
-                min-width: 32px;
-                max-width: 32px;
-                min-height: 32px;
-                max-height: 32px;
-            }}
-            QPushButton#DiagnosticLogViewerClose:hover {{
-                background: {hover_bg};
-            }}
             """
         )
-        self.header_title_lbl.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        self._card.apply_theme(theme)
+        self.header_title_lbl.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         self.close_btn.setIcon(qta.icon("fa5s.times", color=theme.text_primary))
         self.close_btn.setIconSize(QSize(14, 14))
-        btn_style = (
-            theme.style(PRESTIGE_GHOST_BUTTON)
-            + f"""
-            QPushButton:hover {{
-                background: {hover_bg};
-            }}
-            """
-        )
+        btn_style = theme.style(PRESTIGE_GHOST_BUTTON)
+        self.close_btn.setStyleSheet(btn_style + "QPushButton { padding: 0px; min-width: 30px; min-height: 30px; }")
         for btn in (self.refresh_btn, self.external_btn):
             btn.setStyleSheet(btn_style)
 

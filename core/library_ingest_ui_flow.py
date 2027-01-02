@@ -153,10 +153,11 @@ def run_ingest_preflight(
         is_dark = getattr(window, "_is_dark_theme", True)
         PrestigeDialog(
             parent,
-            "Cannot Add Here",
+            "Cannot add here",
             "The Qube folder is reserved for knowledge Qube creates automatically. "
             "Select the Main folder or another folder to add your own documents.",
             is_dark,
+            show_cancel=False,
         ).exec()
         return None
 
@@ -187,7 +188,7 @@ def run_ingest_preflight(
             + ("..." if len(existing_files) > 5 else "")
             + "\n\nDo you want to overwrite them?"
         )
-        dialog = PrestigeDialog(parent, "Overwrite Files?", msg, is_dark)
+        dialog = PrestigeDialog(parent, "Overwrite files?", msg, is_dark, tone="danger", confirm_text="Overwrite", cancel_text="Keep existing")
         if dialog.exec():
             for name in existing_files:
                 if store:

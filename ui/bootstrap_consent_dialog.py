@@ -1438,7 +1438,6 @@ class BootstrapConsentPanel(QWidget):
             "Continue without models?",
             format_shell_install_warning_message(),
             is_dark=True,
-            tone="danger",
             dialog_width=480,
             confirm_text="Continue without models",
             cancel_text="Go back",

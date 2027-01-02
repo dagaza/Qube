@@ -29,8 +29,8 @@ def host(_qube_app):
 def _dialog(host: QWidget, *, is_input: bool) -> PrestigeDialog:
     if is_input:
         return PrestigeDialog(host, "New folder", "Name the folder.", is_input=True, default_text="Reading list",
-                              confirm_text="CREATE")
-    return PrestigeDialog(host, "Delete folder", "Delete the folder?", confirm_text="DELETE")
+                              confirm_text="Create")
+    return PrestigeDialog(host, "Delete folder", "Delete the folder?", confirm_text="Delete")
 
 
 def _run(dialog: PrestigeDialog, action) -> dict:
@@ -84,15 +84,15 @@ def test_only_a_dialog_with_a_field_makes_its_confirm_button_the_default(host, i
         dialog.reject()
 
     _run(_dialog(host, is_input=is_input), look)
-    confirm = "CREATE" if is_input else "DELETE"
+    confirm = "Create" if is_input else "Delete"
     assert seen[confirm] is is_input
-    assert not (is_input and seen["CANCEL"])
+    assert not (is_input and seen["Cancel"])
 
 
 def test_a_click_on_cancel_still_cancels_what_was_typed(host) -> None:
     def type_and_cancel(dialog: PrestigeDialog) -> None:
         dialog.field.setText("Reading list 2")
-        _buttons(dialog)["CANCEL"].click()
+        _buttons(dialog)["Cancel"].click()
 
     assert _run(_dialog(host, is_input=True), type_and_cancel) == {"left_open": False, "exec": None}
 
@@ -100,6 +100,6 @@ def test_a_click_on_cancel_still_cancels_what_was_typed(host) -> None:
 def test_a_click_on_the_confirm_button_still_confirms(host) -> None:
     def type_and_click(dialog: PrestigeDialog) -> None:
         dialog.field.setText("Reading list 2")
-        _buttons(dialog)["CREATE"].click()
+        _buttons(dialog)["Create"].click()
 
     assert _run(_dialog(host, is_input=True), type_and_click) == {"left_open": False, "exec": "Reading list 2"}

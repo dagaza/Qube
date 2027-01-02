@@ -33,16 +33,16 @@ from core.platform.frameless_window import (
     configure_frameless_dialog_host,
 )
 from core.theme.accessors import theme_for
-from core.theme.color_utils import with_alpha
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
-    PRESTIGE_BODY_LABEL,
+    PRESTIGE_DIALOG_MESSAGE,
     PRESTIGE_DIALOG_CONFIRM,
     PRESTIGE_DIALOG_INPUT,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
     PRESTIGE_MUTED_LABEL,
     PRESTIGE_SOURCE_CONTAINER,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import _center_dialog_on_host, _resolve_is_dark_from_parent
 
 _DIALOG_WIDTH = 560
@@ -93,14 +93,12 @@ class SearXNGSetupWizardDialog(QDialog):
         self._last_probe_ok = False
 
         theme = theme_for(is_dark=is_dark)
-        hover_bg = with_alpha(theme.text_primary, 0.05)
 
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
         configure_frameless_dialog_host(self)
         self.setFixedWidth(_DIALOG_WIDTH)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("SearXNGSetupWizardContainer")
@@ -108,7 +106,6 @@ class SearXNGSetupWizardDialog(QDialog):
         container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="SearXNGSetupWizardContainer",
             )
             + """
@@ -124,10 +121,8 @@ class SearXNGSetupWizardDialog(QDialog):
         inner.setContentsMargins(28, 26, 28, 22)
         inner.setSpacing(14)
 
-        header = QLabel("SET UP SEARXNG")
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        header = QLabel("Set up SearXNG")
+        header.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         inner.addWidget(header)
 
         intro = QLabel(
@@ -135,7 +130,7 @@ class SearXNGSetupWizardDialog(QDialog):
             "server — upstream engines depend on your SearXNG configuration."
         )
         intro.setWordWrap(True)
-        intro.setStyleSheet(theme.style(PRESTIGE_BODY_LABEL, font_size="14px"))
+        intro.setStyleSheet(theme.style(PRESTIGE_DIALOG_MESSAGE))
         inner.addWidget(intro)
 
         detect_row = QHBoxLayout()
@@ -211,31 +206,22 @@ class SearXNGSetupWizardDialog(QDialog):
 
         btn_row = QHBoxLayout()
         btn_row.addStretch()
-        cancel_btn = QPushButton("CANCEL")
-        cancel_btn.setStyleSheet(
-            theme.style(PRESTIGE_GHOST_BUTTON)
-            + f"QPushButton:hover {{ background: {hover_bg}; }}"
-        )
+        cancel_btn = QPushButton("Cancel")
+        cancel_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         cancel_btn.clicked.connect(self.reject)
         btn_row.addWidget(cancel_btn)
 
-        self.save_btn = QPushButton("SAVE")
+        self.save_btn = QPushButton("Save")
         self.save_btn.setEnabled(False)
-        self.save_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM, accent=theme.link))
+        self.save_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM))
         self.save_btn.clicked.connect(self._on_save_clicked)
         btn_row.addWidget(self.save_btn)
         inner.addLayout(btn_row)
 
         outer.addWidget(container)
-        self._style_secondary_buttons(theme, hover_bg)
-
-    def _style_secondary_buttons(self, theme, hover_bg: str) -> None:
-        ghost = (
-            theme.style(PRESTIGE_GHOST_BUTTON)
-            + f"QPushButton:hover {{ background: {hover_bg}; }}"
-        )
         for btn in (self.detect_btn, self.test_btn):
-            btn.setStyleSheet(ghost)
+            btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
+        self._card = DialogCard(self, container, theme)
 
     def showEvent(self, event: QShowEvent) -> None:  # noqa: N802 — Qt API
         super().showEvent(event)

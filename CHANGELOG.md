@@ -1,5 +1,17 @@
 ## [Unreleased]
 
+### Changed
+- **Dialogs:** All dialogs have a new, calmer look: a card with a thin, neutral edge and a soft shadow instead of the bright blue or red line. Titles and buttons are written in normal letters, the buttons are smaller and easier to read, and they react to the pointer. Only the button itself is red when you are about to delete something.
+- **Dialogs:** The window behind a dialog is dimmed while the dialog waits for your answer.
+- **Dialogs:** A blue outline shows which button **Enter** presses. In a question about deleting something, that is still **Cancel**.
+- **Dialogs:** A dialog that only tells you something has a single **OK** button. Before, most of them had **Cancel** and **Confirm**, which did the same.
+- **Dialogs:** Buttons say what they do: **Delete**, **Rename**, **Download**, **Switch** instead of **Confirm**. When a file you import is already in the Library, you choose between **Overwrite** and **Keep existing**.
+- **Dialogs:** Red now always means that something is deleted or that you lose changes. Before, a download or an advanced setting could be red too, and overwriting files was blue.
+
+### Fixed
+- **Dialogs:** On a small screen, the texts of **Choose indexing mode** and of an MCP server's permissions are no longer cut off.
+- **Settings:** When settings.json changes on disk while you edit it, Qube asks once what to do. Before, the same question could open again on top of itself.
+
 ## [1.6.1] - 2026-12-30
 
 **In short:** a release of fixes. Switching between the dark and the light theme no longer takes seconds, and typing a new **Context limit** no longer reloads the model at each digit. Notifications leave the keyboard alone, and Qube says when it reloads a model. With an external server, Qube notices when a model goes round in circles while it thinks.

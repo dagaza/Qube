@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from core.theme.color_utils import adjust_lightness, with_alpha
+from core.theme.color_utils import (
+    adjust_lightness,
+    adjust_saturation,
+    adjust_text_for_contrast,
+    contrast_ratio,
+    contrasting_label_color,
+    relative_luminance,
+    with_alpha,
+)
 from core.theme.link_styles import link_anchor_css
 from core.brand_identity import (
     BRAND_HUB_OFFICIAL_BADGE_FG_DARK,
@@ -56,6 +64,10 @@ CONNECTIVITY_ERROR_BANNER = "connectivity_error_banner"
 TOGGLE_BUTTON = "toggle_button"
 CHAT_WITH_DOC_FAB = "chat_with_doc_fab"
 HIGH_CONTRAST_MARKDOWN = "high_contrast_markdown"
+# A dialog's card and buttons; ``ui.components.dialog_card`` draws the shadow, the dimming and the focus ring to match.
+DIALOG_CARD_RADIUS = 12
+DIALOG_BUTTON_RADIUS = 8
+
 PRESTIGE_DIALOG_SHELL = "prestige_dialog_shell"
 PRESTIGE_DIALOG_CONTAINER = "prestige_dialog_container"
 PRESTIGE_DIALOG_TITLE = "prestige_dialog_title"
@@ -202,15 +214,113 @@ def prestige_accent_colors(
     resolved: ResolvedTheme,
     *,
     tone: str = "default",
-    title: str = "",
 ) -> tuple[str, str]:
-    """Return ``(accent, confirm_foreground)`` for Prestige dialog chrome."""
-    tone_key = str(tone or "default").lower().strip()
-    if tone_key == "danger":
-        return resolved.error, resolved.brand_fg
-    if "Delete" in str(title):
-        return resolved.error, resolved.text_on_accent
-    return resolved.link, resolved.text_on_accent
+    """Return ``(fill, label)`` for a dialog's main button: the theme's colour, with a label that can be read on it."""
+    danger = str(tone or "default").lower().strip() == "danger"
+    return _readable_fill(resolved.error if danger else resolved.link, resolved.text_on_accent)
+
+
+def _readable_fill(fill: str, label: str, *, target: float = 4.5) -> tuple[str, str]:
+    """``(fill, label)`` with enough contrast for small text.
+
+    A strong colour gets darker under its light label. A pale one (Nord's blue) would lose its character, so it keeps
+    its shade and gets a dark label instead.
+    """
+    if contrast_ratio(label, fill) < 2.5:
+        dark = contrasting_label_color(fill)
+        if contrast_ratio(dark, fill) >= target:
+            return fill, dark
+    for _ in range(50):
+        if contrast_ratio(label, fill) >= target:
+            break
+        # Less saturation as it gets darker: a pure, dark red is harsher than the one it comes from.
+        fill = adjust_saturation(adjust_lightness(fill, -0.01), 0.99)
+    return fill, label
+
+
+def _dialog_text_colors(resolved: ResolvedTheme, card: str) -> dict[str, str]:
+    """The theme's own text colours, unless they are too faint on the card (Solarized, and Dracula's grey)."""
+    return {
+        "text": adjust_text_for_contrast(resolved.text_primary, card, target=5.0),
+        "text_secondary": adjust_text_for_contrast(resolved.text_secondary, card, target=4.5),
+    }
+
+
+def dialog_palette(resolved: ResolvedTheme) -> dict[str, str]:
+    """Colours of a dialog's card: a little above the window in dark themes, the lightest surface in light ones."""
+    if resolved.is_dark:
+        card = adjust_lightness(resolved.background, 0.04)
+        return {
+            "card": card,
+            **_dialog_text_colors(resolved, card),
+            "border": with_alpha(resolved.text_primary, 0.14),
+            "field": resolved.surface,
+            "button": with_alpha(resolved.text_primary, 0.06),
+            "button_hover": with_alpha(resolved.text_primary, 0.12),
+            "button_pressed": with_alpha(resolved.text_primary, 0.18),
+            "button_border": with_alpha(resolved.text_primary, 0.18),
+            "focus": adjust_text_for_contrast(resolved.link, resolved.background, target=6.0),
+        }
+    card = max((resolved.surface_elevated, resolved.background), key=relative_luminance)
+    return {
+        "card": card,
+        **_dialog_text_colors(resolved, card),
+        "border": resolved.border,
+        "field": card,
+        "button": card,
+        "button_hover": with_alpha(resolved.text_primary, 0.06),
+        "button_pressed": with_alpha(resolved.text_primary, 0.11),
+        "button_border": adjust_lightness(resolved.border, -0.08),
+        "focus": adjust_text_for_contrast(resolved.link, card, target=4.5),
+    }
+
+
+def _dialog_card_qss(resolved: ResolvedTheme, object_name: str) -> str:
+    colors = dialog_palette(resolved)
+    return f"""
+            QFrame#{object_name} {{
+                background: {colors["card"]};
+                border: 1px solid {colors["border"]};
+                border-radius: {DIALOG_CARD_RADIUS}px;
+            }}
+        """
+
+
+def _dialog_button_qss(resolved: ResolvedTheme, *, compact: bool = False) -> str:
+    """Size, type and disabled look that all buttons of a dialog share. Height: 36 px, compact 32 px, with the border."""
+    return f"""
+            QPushButton {{
+                padding: 0px {12 if compact else 16}px;
+                min-height: {30 if compact else 34}px;
+                min-width: {0 if compact else 50}px;
+                border-radius: {DIALOG_BUTTON_RADIUS}px;
+                font-weight: 600;
+                font-size: {12 if compact else 13}px;
+                outline: none;
+            }}
+            QPushButton:disabled {{
+                color: {resolved.text_muted};
+                border: 1px solid {with_alpha(resolved.text_muted, 0.25)};
+                background: {with_alpha(resolved.text_muted, 0.10 if resolved.is_dark else 0.06)};
+            }}
+        """
+
+
+def _dialog_quiet_button_qss(resolved: ResolvedTheme, *, compact: bool = False) -> str:
+    colors = dialog_palette(resolved)
+    return f"""
+            QPushButton {{
+                color: {colors["text"]};
+                border: 1px solid {colors["button_border"]};
+                background: {colors["button"]};
+            }}
+            QPushButton:hover {{
+                background: {colors["button_hover"]};
+            }}
+            QPushButton:pressed {{
+                background: {colors["button_pressed"]};
+            }}
+        """ + _dialog_button_qss(resolved, compact=compact)
 
 
 def _discovery_role_accent(resolved: ResolvedTheme, role: str) -> tuple[str, str, str]:
@@ -726,161 +836,76 @@ def theme_style(resolved: ResolvedTheme, role: str, **kwargs) -> str:
             + hdr
         )
     if role == PRESTIGE_DIALOG_CONTAINER:
-        accent = kwargs.get("accent", resolved.link)
-        object_name = kwargs.get("object_name", "DialogContainer")
-        return f"""
-            QFrame#{object_name} {{
-                background: {resolved.background};
-                border: 2px solid {accent};
-                border-radius: 20px;
-            }}
-            QLabel {{ color: {resolved.text_primary}; border: none; background: transparent; }}
-        """
-    if role == PRESTIGE_DIALOG_TITLE:
-        accent = kwargs.get("accent", resolved.link)
         return (
-            f"color: {accent}; font-weight: bold; font-size: 12px; "
-            f"letter-spacing: 2px; background: transparent; border: none;"
+            _dialog_card_qss(resolved, kwargs.get("object_name", "DialogContainer"))
+            + f"QLabel {{ color: {dialog_palette(resolved)["text"]}; border: none; background: transparent; }}"
+        )
+    if role == PRESTIGE_DIALOG_TITLE:
+        return (
+            f"color: {dialog_palette(resolved)["text"]}; font-weight: 600; font-size: 16px; "
+            f"background: transparent; border: none;"
         )
     if role == PRESTIGE_DIALOG_MESSAGE:
-        size = kwargs.get("font_size", "15px")
+        size = kwargs.get("font_size", "14px")
         return (
-            f"color: {resolved.text_primary}; font-size: {size}; line-height: 1.4; "
+            f"color: {dialog_palette(resolved)["text_secondary"]}; font-size: {size}; "
             f"background: transparent; border: none;"
         )
     if role == PRESTIGE_DIALOG_INPUT:
-        accent = kwargs.get("accent", resolved.link)
-        input_bg = resolved.surface_elevated
+        colors = dialog_palette(resolved)
         return f"""
             QLineEdit {{
-                background: {input_bg};
-                color: {resolved.text_primary};
-                border-radius: 10px;
-                padding: 10px 15px;
-                border: 1px solid {accent};
+                background: {colors["field"]};
+                color: {dialog_palette(resolved)["text"]};
+                border: 2px solid {colors["button_border"]};
+                border-radius: {DIALOG_BUTTON_RADIUS}px;
+                padding: 0px 10px;
+                min-height: 36px;
                 font-size: 14px;
+                selection-background-color: {colors["focus"]};
+                selection-color: {contrasting_label_color(colors["focus"])};
+            }}
+            QLineEdit:focus {{
+                border: 2px solid {colors["focus"]};
             }}
         """
     if role == PRESTIGE_DIALOG_CANCEL:
-        border = resolved.border_subtle if resolved.is_dark else resolved.border
-        btn_base = kwargs.get("btn_base", "")
-        return (
-            btn_base
-            + f"""
-            QPushButton {{
-                color: {resolved.text_primary};
-                border: 1px solid {border};
-                background: transparent;
-            }}
-            QPushButton:hover {{
-                background: {resolved.surface_pressed};
-            }}
-            QPushButton:disabled {{
-                color: {resolved.text_muted};
-                border: 1px solid {with_alpha(border, 0.45)};
-                background: {with_alpha(resolved.text_muted, 0.10 if resolved.is_dark else 0.06)};
-            }}
-        """
-        )
+        return _dialog_quiet_button_qss(resolved)
     if role == PRESTIGE_DIALOG_MODE_OPTION:
-        btn_base = kwargs.get("btn_base", "")
-        inactive = bool(kwargs.get("inactive", False))
-        border = resolved.border_subtle if resolved.is_dark else resolved.border
-        if inactive:
-            bg = with_alpha(resolved.text_muted, 0.20 if resolved.is_dark else 0.12)
-            fg = resolved.text_muted
-            border_color = with_alpha(resolved.text_muted, 0.32 if resolved.is_dark else 0.24)
-            return (
-                btn_base
-                + f"""
+        if not kwargs.get("inactive", False):
+            return _dialog_quiet_button_qss(resolved)
+        # It can still be clicked, to say why it isn't available, so it isn't disabled: it only looks so.
+        return _dialog_button_qss(resolved) + f"""
             QPushButton {{
-                color: {fg};
-                border: 1px solid {border_color};
-                background: {bg};
-            }}
-            QPushButton:disabled {{
-                color: {fg};
-                border: 1px solid {border_color};
-                background: {bg};
+                color: {resolved.text_muted};
+                border: 1px solid {with_alpha(resolved.text_muted, 0.32 if resolved.is_dark else 0.24)};
+                background: {with_alpha(resolved.text_muted, 0.20 if resolved.is_dark else 0.12)};
             }}
         """
-            )
-        return (
-            btn_base
-            + f"""
+    if role == PRESTIGE_DIALOG_CONFIRM:
+        fill, label = prestige_accent_colors(resolved, tone=kwargs.get("tone", "default"))
+        step = -0.06 if label == resolved.text_on_accent else 0.04  # away from the label, so it stays readable
+        return f"""
             QPushButton {{
-                color: {resolved.text_primary};
-                border: 1px solid {border};
-                background: {resolved.surface_elevated};
+                background: {fill};
+                color: {label};
+                border: 1px solid {fill};
             }}
             QPushButton:hover {{
-                background: {resolved.surface_pressed};
+                background: {adjust_lightness(fill, step)};
+                border: 1px solid {adjust_lightness(fill, step)};
             }}
             QPushButton:pressed {{
-                background: {resolved.surface_pressed};
+                background: {adjust_lightness(fill, 2 * step)};
+                border: 1px solid {adjust_lightness(fill, 2 * step)};
             }}
-        """
-        )
-    if role == PRESTIGE_DIALOG_CONFIRM:
-        accent = kwargs.get("accent", resolved.link)
-        confirm_fg = kwargs.get("confirm_fg", resolved.text_on_accent)
-        btn_base = kwargs.get("btn_base", "")
-        return (
-            btn_base
-            + f"""
-            QPushButton {{
-                background: {accent};
-                color: {confirm_fg};
-                border: none;
-            }}
-            QPushButton:hover {{
-                background: {accent};
-                opacity: 0.9;
-            }}
-        """
-        )
+        """ + _dialog_button_qss(resolved)
     if role == PRESTIGE_GHOST_BUTTON:
-        border = resolved.border_subtle if resolved.is_dark else resolved.border
-        compact = bool(kwargs.get("compact", False))
-        padding = "10px 14px" if compact else "12px 22px"
-        min_h = "28px" if compact else "32px"
-        radius = "10px" if compact else "12px"
-        return f"""
-            QPushButton {{
-                padding: {padding};
-                min-height: {min_h};
-                border-radius: {radius};
-                font-weight: bold;
-                font-size: {"11px" if compact else "12px"};
-                letter-spacing: {"0.5px" if compact else "1px"};
-                color: {resolved.text_primary};
-                border: 1px solid {border};
-                background: transparent;
-            }}
-            QPushButton:hover {{
-                background: {resolved.surface_pressed};
-            }}
-        """
+        return _dialog_quiet_button_qss(resolved, compact=bool(kwargs.get("compact", False)))
     if role == PRESTIGE_SOURCE_CONTAINER:
-        accent = kwargs.get("accent", resolved.link)
-        object_name = kwargs.get("object_name", "SourcePreviewContainer")
-        return f"""
-            QFrame#{object_name} {{
-                background: {resolved.background};
-                border: 2px solid {accent};
-                border-radius: 20px;
-            }}
-        """
+        return _dialog_card_qss(resolved, kwargs.get("object_name", "SourcePreviewContainer"))
     if role == PRESTIGE_CITATIONS_CONTAINER:
-        accent = kwargs.get("accent", resolved.link)
-        object_name = kwargs.get("object_name", "CitationSourcesContainer")
-        return f"""
-            QFrame#{object_name} {{
-                background: {resolved.background};
-                border: 2px solid {accent};
-                border-radius: 20px;
-            }}
-        """
+        return _dialog_card_qss(resolved, kwargs.get("object_name", "CitationSourcesContainer"))
     if role == PRESTIGE_TEXT_VIEW:
         border = resolved.border_subtle if resolved.is_dark else resolved.border
         surface = resolved.surface_elevated if resolved.is_dark else resolved.surface

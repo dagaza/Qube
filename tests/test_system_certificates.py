@@ -242,7 +242,7 @@ def test_the_switch_and_its_text(_qube_app, clean, monkeypatch) -> None:
 
     def ask(_window, _title, message, *_a, **texts):
         asked.append(message)
-        assert (texts["confirm_text"], texts["cancel_text"]) == ("RESTART NOW", "LATER")
+        assert (texts["confirm_text"], texts["cancel_text"]) == ("Restart now", "Later")
         return SimpleNamespace(exec=lambda: answers.pop(0))
 
     monkeypatch.setattr("ui.views.settings.handlers.persistence.PrestigeDialog", ask)

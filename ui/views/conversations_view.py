@@ -1791,8 +1791,7 @@ class ChatComposerEdit(QPlainTextEdit):
                 command.confirmation_title or "Confirm",
                 command.confirmation_message or "Continue?",
                 is_dark=is_dark,
-                confirm_text="Confirm",
-                cancel_text="Cancel",
+                confirm_text=command.confirmation_button or "Continue",
             ).exec()
             if not confirmed:
                 self.setFocus()
@@ -5475,9 +5474,11 @@ class ConversationsView(QWidget):
         # 1. Use the Prestige UI instead of QMessageBox
         dlg = PrestigeDialog(
             self, 
-            "Delete Conversation", 
+            "Delete conversation",
             "Are you sure you want to permanently delete this chat? This cannot be undone.", 
-            is_dark
+            is_dark,
+            tone="danger",
+            confirm_text="Delete"
         )
         
         if dlg.exec():
@@ -5503,11 +5504,12 @@ class ConversationsView(QWidget):
         # 1. Use Prestige UI instead of QInputDialog
         dlg = PrestigeDialog(
             self, 
-            "Rename Conversation", 
+            "Rename conversation",
             "Enter a new title for this chat:", 
             is_dark, 
             is_input=True, 
-            default_text=old_title
+            default_text=old_title,
+            confirm_text="Rename"
         )
         
         # 2. Keep your 'ok' and 'strip' validation

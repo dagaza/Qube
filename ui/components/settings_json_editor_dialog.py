@@ -27,13 +27,13 @@ from core.platform.frameless_window import (
     configure_frameless_dialog_host,
 )
 from core.theme.accessors import theme_for
-from core.theme.color_utils import with_alpha
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_BODY_LABEL,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
     PRESTIGE_SOURCE_CONTAINER,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.brand_buttons import apply_brand_primary
 from ui.components.prestige_dialog import PrestigeDialog
 
@@ -77,7 +77,6 @@ class SettingsJsonEditorDialog(QDialog):
 
     def _build_ui(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         self.container = QFrame()
         self.container.setObjectName("SettingsJsonEditorContainer")
@@ -89,7 +88,7 @@ class SettingsJsonEditorDialog(QDialog):
         header_row.setSpacing(12)
         title_col = QVBoxLayout()
         title_col.setSpacing(2)
-        self.header_title_lbl = QLabel("USER SETTINGS")
+        self.header_title_lbl = QLabel("User settings")
         self.header_title_lbl.setObjectName("SettingsJsonEditorTitle")
         self.path_lbl = QLabel(str(default_user_settings_path()))
         self.path_lbl.setObjectName("SettingsJsonEditorPath")
@@ -160,19 +159,19 @@ class SettingsJsonEditorDialog(QDialog):
         root.addLayout(btn_row)
 
         outer.addWidget(self.container)
+        self._card = DialogCard(self, self.container, theme_for(is_dark=self._is_dark))
+        self._editor.setFocus()
 
     def _apply_theme_styles(self) -> None:
         theme = theme_for(is_dark=self._is_dark)
         border = theme.border_subtle if theme.is_dark else theme.border
         surface = theme.surface_elevated if theme.is_dark else theme.surface
-        hover_bg = with_alpha(theme.text_primary, 0.06 if theme.is_dark else 0.05)
         self._ok_color = theme.success
         self._err_color = theme.error
 
         self.container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="SettingsJsonEditorContainer",
             )
             + f"""
@@ -200,33 +199,14 @@ class SettingsJsonEditorDialog(QDialog):
                 padding: 12px 14px;
                 selection-background-color: {theme.link};
             }}
-            QPushButton#SettingsJsonEditorClose {{
-                {theme.style(PRESTIGE_GHOST_BUTTON)}
-                border-radius: 8px;
-                padding: 0px;
-                min-width: 32px;
-                max-width: 32px;
-                min-height: 32px;
-                max-height: 32px;
-            }}
-            QPushButton#SettingsJsonEditorClose:hover {{
-                background: {hover_bg};
-            }}
             """
         )
-        self.header_title_lbl.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        self._card.apply_theme(theme)
+        self.header_title_lbl.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         self.close_btn.setIcon(qta.icon("fa5s.times", color=theme.text_primary))
         self.close_btn.setIconSize(QSize(14, 14))
-        btn_style = (
-            theme.style(PRESTIGE_GHOST_BUTTON)
-            + f"""
-            QPushButton:hover {{
-                background: {hover_bg};
-            }}
-            """
-        )
+        btn_style = theme.style(PRESTIGE_GHOST_BUTTON)
+        self.close_btn.setStyleSheet(btn_style + "QPushButton { padding: 0px; min-width: 30px; min-height: 30px; }")
         for btn in (self.format_btn, self.reload_btn, self.external_btn):
             btn.setStyleSheet(btn_style)
 
@@ -250,6 +230,9 @@ class SettingsJsonEditorDialog(QDialog):
                 "Unsaved changes",
                 "Close the editor without saving your changes to settings.json?",
                 is_dark=self._is_dark,
+                tone="danger",
+                confirm_text="Discard",
+                cancel_text="Keep editing",
             )
             if not dlg.exec():
                 event.ignore()
@@ -338,6 +321,7 @@ class SettingsJsonEditorDialog(QDialog):
                 "Cannot save",
                 result.parse_error or "Fix JSON errors before saving.",
                 is_dark=self._is_dark,
+                show_cancel=False,
             ).exec()
             return
         self._set_editor_text(store.read_file_text())
@@ -377,9 +361,13 @@ class SettingsJsonEditorDialog(QDialog):
                 f"{path.name} was modified outside this editor. "
                 "Reload from disk? Unsaved changes in the editor will be lost.",
                 is_dark=self._is_dark,
+                tone="danger",
+                confirm_text="Reload",
+                cancel_text="Keep editing",
             )
-            self._external_prompt_open = False
-            if dlg.exec():
+            reload = dlg.exec()
+            self._external_prompt_open = False  # only now: the timer goes on while the question is open
+            if reload:
                 self._reload_from_disk(force=True)
             else:
                 self.external_banner.setText(
@@ -399,6 +387,7 @@ class SettingsJsonEditorDialog(QDialog):
                 "Invalid settings.json",
                 result.parse_error or "The file on disk could not be parsed.",
                 is_dark=self._is_dark,
+                show_cancel=False,
             ).exec()
             self._update_validation_status(result.parse_error)
             return

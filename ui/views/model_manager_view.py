@@ -3644,7 +3644,7 @@ class ModelManagerView(QWidget):
 
     def _show_error(self, title: str, message: str) -> None:
         is_dark = getattr(self.window(), "_is_dark_theme", True)
-        dlg = PrestigeDialog(self.window(), title, message, is_dark=is_dark)
+        dlg = PrestigeDialog(self.window(), title, message, is_dark=is_dark, show_cancel=False)
         dlg.exec()
 
     def refresh_after_theme_toggle(self) -> None:

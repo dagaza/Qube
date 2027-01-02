@@ -225,7 +225,7 @@ def test_every_way_out_asks_first(open_dialog, store, asked, way: str) -> None:
     _WAYS_OUT[way](dialog)
     assert set(asked.messages) == {'Discard your changes to "Report"?'}
     assert dialog.isVisible() and dialog.body_edit.toPlainText() == "Half a thought"
-    assert asked.options[0]["cancel_text"] == "KEEP EDITING" and asked.options[0]["confirm_text"] == "DISCARD"
+    assert asked.options[0]["cancel_text"] == "Keep editing" and asked.options[0]["confirm_text"] == "Discard"
     asked.answer = True
     _WAYS_OUT[way](dialog)
     assert not dialog.isVisible() and _saved(store) == [("Report", "", BODY)]
@@ -265,7 +265,7 @@ def test_enter_keeps_the_changes(_qube_app) -> None:
 
     from ui.components.prestige_dialog import PrestigeDialog
 
-    question = PrestigeDialog(None, "t", "m", tone="danger", confirm_text="DISCARD", cancel_text="KEEP EDITING")
+    question = PrestigeDialog(None, "t", "m", tone="danger", confirm_text="Discard", cancel_text="Keep editing")
     QTimer.singleShot(0, lambda: QTest.keyClick(question, Qt.Key.Key_Return))
     assert question.exec() is None
 

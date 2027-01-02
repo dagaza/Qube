@@ -267,11 +267,12 @@ class SidebarFolderListController:
         is_dark = self.get_is_dark()
         dlg = PrestigeDialog(
             self.parent,
-            "New Folder",
+            "New folder",
             "Enter a name for the new folder:",
             is_dark,
             is_input=True,
             default_text="",
+            confirm_text="Create",
         )
         if dlg.exec() and dlg.result_text and dlg.result_text.strip():
             folder_id = self._create_folder(dlg.result_text.strip())
@@ -283,11 +284,12 @@ class SidebarFolderListController:
         is_dark = self.get_is_dark()
         dlg = PrestigeDialog(
             self.parent,
-            "Rename Folder",
+            "Rename folder",
             "Enter a new folder name:",
             is_dark,
             is_input=True,
             default_text=old_name,
+            confirm_text="Rename",
         )
         if dlg.exec() and dlg.result_text and dlg.result_text.strip():
             if self._rename_folder(folder_id, dlg.result_text.strip()):
@@ -300,15 +302,15 @@ class SidebarFolderListController:
                 f"Delete folder \"{folder_name}\" and permanently delete "
                 "all conversations inside it? This cannot be undone."
             )
-            title = "Delete Folder"
+            title = "Delete folder"
         else:
             msg = (
                 f"Delete folder \"{folder_name}\" and permanently remove "
                 "all documents inside it from the library and vector store? "
                 "This cannot be undone."
             )
-            title = "Delete Folder"
-        dlg = PrestigeDialog(self.parent, title, msg, is_dark)
+            title = "Delete folder"
+        dlg = PrestigeDialog(self.parent, title, msg, is_dark, tone="danger", confirm_text="Delete")
         if not dlg.exec():
             return
         ok, filenames = self._delete_folder(folder_id)

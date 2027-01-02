@@ -24,10 +24,10 @@ from core.platform.frameless_window import (
     configure_frameless_dialog_host,
 )
 from core.theme.svg_icons import themed_fa_icon
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import (
     _center_dialog_on_host,
     _dialog_theme,
-    _PRESTIGE_BTN_BASE,
 )
 from core.theme.widget_styles import (
     PRESTIGE_DIALOG_CONFIRM,
@@ -66,22 +66,21 @@ class LibraryIngestModeDialog(QDialog):
             is_dark = getattr(parent.window() if parent else None, "_is_dark_theme", True)
 
         theme = _dialog_theme(parent, is_dark)
-        accent, confirm_fg = prestige_accent_colors(theme, tone="default", title="Import")
+        _fill, confirm_fg = prestige_accent_colors(theme)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("DialogContainer")
         container.setStyleSheet(
-            theme.style(PRESTIGE_DIALOG_CONTAINER, accent=accent, object_name="DialogContainer")
+            theme.style(PRESTIGE_DIALOG_CONTAINER, object_name="DialogContainer")
         )
         c_layout = QVBoxLayout(container)
-        c_layout.setContentsMargins(30, 30, 30, 25)
-        c_layout.setSpacing(18)
+        c_layout.setContentsMargins(24, 24, 24, 24)
+        c_layout.setSpacing(8)
 
-        title = QLabel("CHOOSE INDEXING MODE")
-        title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE, accent=accent))
+        title = QLabel("Choose indexing mode")
+        title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         message = QLabel(self._message_text(file_count))
         message.setWordWrap(True)
         message.setStyleSheet(theme.style(PRESTIGE_DIALOG_MESSAGE))
@@ -92,27 +91,13 @@ class LibraryIngestModeDialog(QDialog):
         mode_row = QHBoxLayout()
         mode_row.setSpacing(12)
 
-        self._normal_btn = QPushButton("NORMAL INDEXING")
-        self._precision_btn = QPushButton("  PRECISION INDEXING")
-        self._normal_btn.setMinimumHeight(44)
-        self._precision_btn.setMinimumHeight(44)
-        self._normal_btn.setStyleSheet(
-            theme.style(
-                PRESTIGE_DIALOG_MODE_OPTION,
-                btn_base=_PRESTIGE_BTN_BASE,
-            )
-        )
+        self._normal_btn = QPushButton("Normal indexing")
+        self._precision_btn = QPushButton("  Precision indexing")
+        self._normal_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_MODE_OPTION))
 
         licensed = user_has_pro_library_ingest()
         if licensed:
-            self._precision_btn.setStyleSheet(
-                theme.style(
-                    PRESTIGE_DIALOG_CONFIRM,
-                    btn_base=_PRESTIGE_BTN_BASE,
-                    accent=accent,
-                    confirm_fg=confirm_fg,
-                )
-            )
+            self._precision_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM))
             self._precision_btn.setIcon(
                 themed_fa_icon("fa5s.gem", confirm_fg, 14)
             )
@@ -124,13 +109,7 @@ class LibraryIngestModeDialog(QDialog):
         else:
             from core.theme.widget_styles import MUTED_STATUS
 
-            self._precision_btn.setStyleSheet(
-                theme.style(
-                    PRESTIGE_DIALOG_MODE_OPTION,
-                    btn_base=_PRESTIGE_BTN_BASE,
-                    inactive=True,
-                )
-            )
+            self._precision_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_MODE_OPTION, inactive=True))
             muted = theme.color(MUTED_STATUS)
             self._precision_btn.setIcon(
                 themed_fa_icon("fa5s.gem", muted, 14)
@@ -145,13 +124,13 @@ class LibraryIngestModeDialog(QDialog):
 
         mode_row.addWidget(self._normal_btn, stretch=1)
         mode_row.addWidget(self._precision_btn, stretch=1)
+        c_layout.addSpacing(12)
         c_layout.addLayout(mode_row)
+        c_layout.addSpacing(6)
 
         cancel_row = QHBoxLayout()
-        cancel_btn = QPushButton("CANCEL")
-        cancel_btn.setStyleSheet(
-            theme.style(PRESTIGE_GHOST_BUTTON, btn_base=_PRESTIGE_BTN_BASE, accent=accent)
-        )
+        cancel_btn = QPushButton("Cancel")
+        cancel_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         cancel_btn.clicked.connect(self.reject)
         cancel_row.addStretch()
         cancel_row.addWidget(cancel_btn)
@@ -161,6 +140,7 @@ class LibraryIngestModeDialog(QDialog):
         self._precision_btn.clicked.connect(self._on_precision_clicked)
 
         layout.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
         if default_import_ingest_mode() == INGEST_MODE_PRECISION and licensed:
             self._precision_btn.setDefault(True)

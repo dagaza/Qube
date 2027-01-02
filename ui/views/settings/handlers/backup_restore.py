@@ -138,6 +138,7 @@ class BackupRestoreHandlersMixin:
                 "Open Library → Qube and search for "
                 "\"Back up or restore Qube state\".",
                 is_dark,
+                show_cancel=False,
             ).exec()
 
     def _on_open_backup_restore_settings_clicked(self) -> None:
@@ -187,7 +188,7 @@ class BackupRestoreHandlersMixin:
                 "Backup failed",
                 result.error or "Could not create the backup archive.",
                 is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
             return
         PrestigeDialog(
@@ -198,6 +199,7 @@ class BackupRestoreHandlersMixin:
                 f"({result.total_bytes:,} bytes) to:\n{result.destination}"
             ),
             is_dark,
+            show_cancel=False,
         ).exec()
         self._refresh_state_backup_hints()
 
@@ -226,7 +228,7 @@ class BackupRestoreHandlersMixin:
             is_dark,
             tone="danger",
             dialog_width=520,
-            confirm_text="RESTORE",
+            confirm_text="Restore",
         )
         if not dlg.exec():
             return
@@ -250,7 +252,7 @@ class BackupRestoreHandlersMixin:
                 "Restore failed",
                 result.error or "Could not restore from the backup archive.",
                 is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
             return
 
@@ -266,8 +268,8 @@ class BackupRestoreHandlersMixin:
                 f"{snapshot_line}\n\nRestart Qube now to load the restored state."
             ),
             is_dark,
-            tone="default",
-            confirm_text="QUIT QUBE",
+            confirm_text="Quit Qube",
+            cancel_text="Later",
         )
         if dlg.exec():
             app = QApplication.instance()
@@ -285,4 +287,5 @@ class BackupRestoreHandlersMixin:
                 "Could not open folder",
                 f"Open this path manually:\n{target}",
                 is_dark,
+                show_cancel=False,
             ).exec()

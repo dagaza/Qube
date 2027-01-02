@@ -20,6 +20,7 @@ class SupportHandlersMixin:
                 f"Visit this URL manually:\n{QUBE_WEBSITE_URL}"
             ),
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _on_ui_language_toggled(self, button, checked: bool) -> None:

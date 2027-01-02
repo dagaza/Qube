@@ -19,7 +19,8 @@ from core.theme.families_policy import (
 )
 from core.theme.polarity_toggle import PolarityToggleAction, PolarityToggleRequest
 from core.theme.tokens import ThemeMode
-from ui.components.prestige_dialog import _PRESTIGE_BTN_BASE, _center_dialog_on_host, _dialog_theme
+from ui.components.dialog_card import DialogCard
+from ui.components.prestige_dialog import _center_dialog_on_host, _dialog_theme
 from core.theme.widget_styles import (
     PRESTIGE_DIALOG_CANCEL,
     PRESTIGE_DIALOG_CONFIRM,
@@ -27,7 +28,6 @@ from core.theme.widget_styles import (
     PRESTIGE_DIALOG_MESSAGE,
     PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
-    prestige_accent_colors,
 )
 
 
@@ -50,27 +50,26 @@ def prompt_theme_polarity_fallback(
     dialog.showEvent = _on_show  # type: ignore[method-assign]
 
     theme = _dialog_theme(parent, is_dark)
-    accent, confirm_fg = prestige_accent_colors(theme, tone="default", title="Theme")
 
     root = QVBoxLayout(dialog)
-    root.setContentsMargins(10, 10, 10, 10)
 
     container = QFrame()
     container.setObjectName("DialogContainer")
+    container.setFixedWidth(460)
     container.setStyleSheet(
-        theme.style(PRESTIGE_DIALOG_CONTAINER, accent=accent, object_name="DialogContainer")
+        theme.style(PRESTIGE_DIALOG_CONTAINER, object_name="DialogContainer")
     )
     layout = QVBoxLayout(container)
-    layout.setContentsMargins(30, 30, 30, 25)
-    layout.setSpacing(20)
+    layout.setContentsMargins(24, 24, 24, 24)
+    layout.setSpacing(8)
 
     title = (
         NAV_FALLBACK_MODAL_TITLE
         if request.target_mode is ThemeMode.LIGHT
         else NAV_FALLBACK_MODAL_TITLE_DARK
     )
-    title_label = QLabel(title.upper())
-    title_label.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE, accent=accent))
+    title_label = QLabel(title)
+    title_label.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
 
     message_label = QLabel(request.message)
     message_label.setWordWrap(True)
@@ -86,16 +85,9 @@ def prompt_theme_polarity_fallback(
     choose_btn = QPushButton(NAV_FALLBACK_CHOOSE_THEME_ACTION)
     fallback_btn = QPushButton(request.primary_action_label)
 
-    cancel_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CANCEL, btn_base=_PRESTIGE_BTN_BASE))
-    choose_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON, btn_base=_PRESTIGE_BTN_BASE))
-    fallback_btn.setStyleSheet(
-        theme.style(
-            PRESTIGE_DIALOG_CONFIRM,
-            btn_base=_PRESTIGE_BTN_BASE,
-            accent=accent,
-            confirm_fg=confirm_fg,
-        )
-    )
+    cancel_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CANCEL))
+    choose_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
+    fallback_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM))
 
     result = PolarityToggleAction.CANCEL
 
@@ -108,13 +100,15 @@ def prompt_theme_polarity_fallback(
     choose_btn.clicked.connect(lambda: _set(PolarityToggleAction.CHOOSE_THEME))
     fallback_btn.clicked.connect(lambda: _set(PolarityToggleAction.APPLY_FALLBACK))
 
-    action_row.addWidget(cancel_btn)
     action_row.addStretch()
+    action_row.addWidget(cancel_btn)
     action_row.addWidget(choose_btn)
     action_row.addWidget(fallback_btn)
+    layout.addSpacing(16)
     layout.addLayout(action_row)
 
     root.addWidget(container)
+    DialogCard(dialog, container, theme)
     dialog.adjustSize()
     dialog.exec()
     return result

@@ -26,7 +26,6 @@ from core.knowledge.ui_adapter import (
     source_provenance_metadata_parts,
     source_type_label_for_row,
 )
-from core.theme.accessors import theme_for
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
     PRESTIGE_ACCENT_LABEL,
@@ -44,19 +43,12 @@ from core.theme.widget_styles import (
     PRESTIGE_MUTED_LABEL,
     PRESTIGE_SOURCE_CONTAINER,
     PRESTIGE_TEXT_VIEW,
-    prestige_accent_colors,
 )
+from ui.components.dialog_card import DialogCard, window_margin
 
-_PRESTIGE_BTN_BASE = """
-    QPushButton {
-        padding: 15px 15px;
-        min-height: 30px;
-        border-radius: 12px;
-        font-weight: bold;
-        font-size: 12px;
-        letter-spacing: 1px;
-    }
-"""
+_CARD_WIDTH = 420
+_LONG_CARD_WIDTH = 520  # for a message of more than _LONG_MESSAGE characters
+_LONG_MESSAGE = 320
 
 
 def _resolve_is_dark_from_parent(parent) -> bool:
@@ -102,6 +94,12 @@ def _center_dialog_on_host(dialog: QDialog) -> None:
 
     host = _resolve_host_window(dialog.parent())
     dialog.adjustSize()
+    # ``adjustSize`` stops at two thirds of the screen's height and cuts off what doesn't fit.
+    layout = dialog.layout()
+    if layout is not None:
+        needed = layout.totalHeightForWidth(dialog.width()) if layout.hasHeightForWidth() else layout.sizeHint().height()
+        if needed > dialog.height():
+            dialog.resize(dialog.width(), min(needed, dialog.screen().availableGeometry().height()))
     frame = dialog.frameGeometry()
     if (
         host is not None
@@ -138,8 +136,10 @@ def _frame_dialog_within_host(
     max_width_fraction: float = 0.94,
     max_height_fraction: float = 0.86,
 ) -> None:
-    """Size and center a dialog so it stays inside the parent app window."""
+    """Size and center a dialog so its card stays inside the parent app window. The sizes are the card's."""
     from PyQt6.QtWidgets import QApplication
+
+    margin = window_margin()  # around the card: this may reach over the window's edge
 
     host = _resolve_host_window(dialog.parent())
     if (
@@ -148,7 +148,7 @@ def _frame_dialog_within_host(
         or host.width() <= 0
         or host.height() <= 0
     ):
-        dialog.resize(preferred_width, preferred_height)
+        dialog.resize(preferred_width + 2 * margin, preferred_height + 2 * margin)
         screen = QApplication.primaryScreen()
         if screen is None:
             return
@@ -171,10 +171,11 @@ def _frame_dialog_within_host(
     width = max(min(min_width, max_w), width)
     height = max(min(min_height, max_h), height)
 
-    dialog.resize(width, height)
+    dialog.resize(width + 2 * margin, height + 2 * margin)
 
     w = dialog.width()
     h = dialog.height()
+    inset -= margin
     x = host_rect.center().x() - w // 2
     y = host_rect.center().y() - h // 2
 
@@ -205,84 +206,66 @@ class PrestigeDialog(QDialog):
         default_text="",
         *,
         tone: str = "default",
-        min_width: int = 450,
         dialog_width: int | None = None,
-        confirm_text: str = "CONFIRM",
-        cancel_text: str = "CANCEL",
+        confirm_text: str | None = None,
+        cancel_text: str = "Cancel",
         show_cancel: bool = True,
     ):
+        """A question, or with ``show_cancel=False`` a message with nothing to decide, which has one button, OK.
+
+        A question names what its button does (``confirm_text``). ``tone="danger"`` makes that button red: only for
+        what deletes something or loses work.
+        """
         super().__init__(parent)
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
         configure_frameless_dialog_host(self)
 
-        fixed_w = int(dialog_width) if dialog_width is not None else None
-        if fixed_w is not None:
-            fixed_w = max(300, fixed_w)
-        else:
-            self.setMinimumWidth(max(280, int(min_width)))
-
         self.result_text = None
         theme = _dialog_theme(parent, is_dark)
-        accent, confirm_fg = prestige_accent_colors(theme, tone=tone, title=str(title))
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(10, 10, 10, 10)
         layout.setSizeConstraint(QVBoxLayout.SizeConstraint.SetFixedSize)
 
         self.container = QFrame()
         self.container.setObjectName("DialogContainer")
-        self.container.setStyleSheet(
-            theme.style(PRESTIGE_DIALOG_CONTAINER, accent=accent, object_name="DialogContainer")
-        )
+        self.container.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONTAINER, object_name="DialogContainer"))
 
         c_layout = QVBoxLayout(self.container)
-        c_layout.setContentsMargins(30, 30, 30, 25)
-        c_layout.setSpacing(20)
+        c_layout.setContentsMargins(24, 24, 24, 24)
+        c_layout.setSpacing(0)
+        self._card_width = max(300, int(dialog_width)) if dialog_width is not None else None
 
-        if fixed_w is not None:
-            self.container.setFixedWidth(fixed_w - 20)
-            message_max_w = fixed_w - 80
-
-        t_lbl = QLabel(title.upper())
-        t_lbl.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE, accent=accent))
+        t_lbl = QLabel(title)
+        t_lbl.setWordWrap(True)
+        t_lbl.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
 
         m_lbl = QLabel(message)
         m_lbl.setWordWrap(True)
         m_lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         m_lbl.setMinimumWidth(0)
-        if fixed_w is not None:
-            m_lbl.setMaximumWidth(message_max_w)
         m_lbl.setStyleSheet(theme.style(PRESTIGE_DIALOG_MESSAGE))
 
         c_layout.addWidget(t_lbl)
+        c_layout.addSpacing(8)
         c_layout.addWidget(m_lbl)
-        self.message_label = m_lbl
+        self.title_label, self.message_label = t_lbl, m_lbl
 
         self.field = None
         if is_input:
             self.field = QLineEdit(default_text)
-            self.field.setMinimumHeight(45)
-            self.field.setStyleSheet(theme.style(PRESTIGE_DIALOG_INPUT, accent=accent))
+            self.field.setStyleSheet(theme.style(PRESTIGE_DIALOG_INPUT))
+            c_layout.addSpacing(14)
             c_layout.addWidget(self.field)
-            self.field.setFocus()
+            self.field.setFocus()  # before it is in the dialog: later, the dialog would select its text when it opens
 
         btns = QHBoxLayout()
-        btns.setSpacing(15)
+        btns.setSpacing(10)
 
         cancel_btn = QPushButton(cancel_text)
-        con_b = QPushButton(confirm_text)
+        con_b = QPushButton(confirm_text or ("Confirm" if show_cancel else "OK"))
 
-        cancel_btn.setStyleSheet(
-            theme.style(PRESTIGE_DIALOG_CANCEL, btn_base=_PRESTIGE_BTN_BASE)
-        )
-        con_b.setStyleSheet(
-            theme.style(
-                PRESTIGE_DIALOG_CONFIRM,
-                btn_base=_PRESTIGE_BTN_BASE,
-                accent=accent,
-                confirm_fg=confirm_fg,
-            )
-        )
+        cancel_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CANCEL))
+        con_b.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM, tone=tone))
 
         cancel_btn.clicked.connect(self.reject)
         con_b.clicked.connect(self.accept)
@@ -292,9 +275,11 @@ class PrestigeDialog(QDialog):
         if show_cancel:
             btns.addWidget(cancel_btn)
         btns.addWidget(con_b)
+        c_layout.addSpacing(24)
         c_layout.addLayout(btns)
 
         layout.addWidget(self.container)
+        self._card = DialogCard(self, self.container, theme)
 
         if self.field is not None:
             # Enter in the field confirms, as a click on the confirm button does. With no default, Qt made the first
@@ -302,10 +287,27 @@ class PrestigeDialog(QDialog):
             # (UV110). A dialog without a field keeps Enter on Cancel, the safe answer to a delete (UD79). Set once
             # the button is in the dialog, so that the dialog takes it as its default.
             con_b.setDefault(True)
+        else:
+            # Enter presses the button with the focus ring.
+            (cancel_btn if show_cancel else con_b).setFocus()
+
+    def _fit_width(self) -> None:
+        """The same width for all dialogs, or the one asked for; more only for a word, such as a path, that needs it."""
+        margins = self.container.layout().contentsMargins()
+        sides = margins.left() + margins.right() + 2  # and the edge
+        labels = (self.title_label, self.message_label)
+        for label in labels:
+            label.ensurePolished()
+        width = self._card_width
+        if width is None:
+            width = _LONG_CARD_WIDTH if len(self.message_label.text()) > _LONG_MESSAGE else _CARD_WIDTH
+            width = max(width, *(label.minimumSizeHint().width() + sides for label in labels))
+        self.container.setFixedWidth(width)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
         apply_frameless_dialog_chrome(self)
+        self._fit_width()
         _center_dialog_on_host(self)
         self.raise_()
         self.activateWindow()
@@ -333,7 +335,6 @@ class SourcePreviewer(QDialog):
     def __init__(self, filename: str, content: str, parent=None, *, is_dark: bool | None = None):
         super().__init__(parent)
         theme = _dialog_theme(parent, is_dark)
-        accent = theme.link
 
         configure_frameless_dialog_host(self)
         self.setWindowTitle(f"Source — {filename}")
@@ -341,28 +342,23 @@ class SourcePreviewer(QDialog):
         self.resize(720, 560)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("SourcePreviewContainer")
         container.setStyleSheet(
-            theme.style(PRESTIGE_SOURCE_CONTAINER, accent=accent, object_name="SourcePreviewContainer")
+            theme.style(PRESTIGE_SOURCE_CONTAINER, object_name="SourcePreviewContainer")
         )
 
         inner = QVBoxLayout(container)
         inner.setContentsMargins(28, 26, 28, 22)
         inner.setSpacing(14)
 
-        header = QLabel("SOURCE PREVIEW")
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=accent, font_size="11px", letter_spacing="2px")
-        )
+        header = QLabel("Source preview")
+        header.setStyleSheet(theme.style(PRESTIGE_MUTED_LABEL, font_size="12px"))
         title = QLabel(filename)
         title.setWordWrap(True)
         title.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        title.setStyleSheet(
-            theme.style(PRESTIGE_BODY_LABEL, font_size="16px", font_weight="bold")
-        )
+        title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
 
         inner.addWidget(header)
         inner.addWidget(title)
@@ -377,13 +373,14 @@ class SourcePreviewer(QDialog):
 
         btn_row = QHBoxLayout()
         btn_row.addStretch()
-        close_btn = QPushButton("CLOSE")
+        close_btn = QPushButton("Close")
         close_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         inner.addLayout(btn_row)
 
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
@@ -493,14 +490,12 @@ class CitationSourcesDialog(QDialog):
         self.resize(_CITATION_SOURCES_DEFAULT_W, _CITATION_SOURCES_DEFAULT_H)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("CitationSourcesContainer")
         container.setStyleSheet(
             theme.style(
                 PRESTIGE_CITATIONS_CONTAINER,
-                accent=accent,
                 object_name="CitationSourcesContainer",
             )
         )
@@ -509,10 +504,8 @@ class CitationSourcesDialog(QDialog):
         inner.setContentsMargins(28, 26, 28, 22)
         inner.setSpacing(14)
 
-        header = QLabel("SOURCES")
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=accent, font_size="11px", letter_spacing="2px")
-        )
+        header = QLabel("Sources")
+        header.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         count = len(src_list)
         subtitle = QLabel(
             f"{count} source{'s' if count != 1 else ''} cited in this answer"
@@ -527,15 +520,8 @@ class CitationSourcesDialog(QDialog):
 
         why_summary = str(transparency.get("why_summary") or "").strip()
         if why_summary:
-            why_hdr = QLabel("WHY THESE SOURCES")
-            why_hdr.setStyleSheet(
-                theme.style(
-                    PRESTIGE_ACCENT_LABEL,
-                    accent=accent,
-                    font_size="10px",
-                    letter_spacing="1.5px",
-                )
-            )
+            why_hdr = QLabel("Why these sources")
+            why_hdr.setStyleSheet(theme.style(PRESTIGE_MUTED_LABEL, font_size="12px", font_weight="600"))
             why_body = QLabel(why_summary.replace("\n", "\n"))
             why_body.setWordWrap(True)
             why_body.setTextInteractionFlags(
@@ -643,8 +629,8 @@ class CitationSourcesDialog(QDialog):
 
             from core.knowledge.evidence_citations import sources_to_apa, sources_to_bibtex
 
-            bibtex_btn = QPushButton("COPY BIBTEX")
-            apa_btn = QPushButton("COPY APA")
+            bibtex_btn = QPushButton("Copy BibTeX")
+            apa_btn = QPushButton("Copy APA")
             bibtex_btn.setStyleSheet(export_style)
             apa_btn.setStyleSheet(export_style)
             bibtex_btn.clicked.connect(
@@ -658,12 +644,12 @@ class CitationSourcesDialog(QDialog):
             btn_row.addWidget(bibtex_btn)
             btn_row.addWidget(apa_btn)
         if research_map_graph and callable(on_open_research_map):
-            map_btn = QPushButton("RESEARCH MAP")
+            map_btn = QPushButton("Research map")
             map_btn.setStyleSheet(export_style)
             map_btn.clicked.connect(on_open_research_map)
             btn_row.addWidget(map_btn)
         if retrieval_bundle_id and retrieval_db is not None:
-            inspect_btn = QPushButton("INSPECT RETRIEVAL")
+            inspect_btn = QPushButton("Inspect retrieval")
             inspect_btn.setStyleSheet(export_style)
 
             def _open_inspector() -> None:
@@ -690,13 +676,14 @@ class CitationSourcesDialog(QDialog):
             inspect_btn.clicked.connect(_open_inspector)
             btn_row.addWidget(inspect_btn)
         btn_row.addStretch()
-        close_btn = QPushButton("CLOSE")
+        close_btn = QPushButton("Close")
         close_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         inner.addLayout(btn_row)
 
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)

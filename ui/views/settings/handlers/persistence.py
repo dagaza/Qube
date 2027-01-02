@@ -281,7 +281,7 @@ class PersistenceHandlersMixin:
             return
         message = f"Your system's certificates are used everywhere {'after' if checked else 'until'} a restart. Do you want to restart Qube now?"
         if PrestigeDialog(self.window(), "Restart Qube?", message, getattr(self.window(), "_is_dark_theme", True),
-                          confirm_text="RESTART NOW", cancel_text="LATER").exec():
+                          confirm_text="Restart now", cancel_text="Later").exec():
             self._on_restart_clicked()
 
     def _on_restart_clicked(self) -> None:
@@ -327,6 +327,7 @@ class PersistenceHandlersMixin:
                 "Invalid settings.json",
                 result.parse_error or "The file could not be parsed.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             self._show_settings_file_status(
                 "settings.json has errors — fix JSON and save again."
@@ -675,7 +676,7 @@ class PersistenceHandlersMixin:
             section_reset_message(section_id, title),
             is_dark=is_dark,
             tone="danger",
-            confirm_text="RESET",
+            confirm_text="Reset",
         )
         if not dlg.exec():
             return

@@ -40,7 +40,7 @@ Every Library upload goes through this sequence:
 1. Click **+** (**Ingest New Document**) on **Main** or a user folder (not **Qube**).
 2. **Choose indexing mode** — **Normal indexing** or **Precision indexing (Pro)**.
 3. Pick one or more files in the system file picker (`.txt`, `.md`, `.pdf`, `.epub`).
-4. If filenames already exist, confirm **Overwrite Files?** when prompted.
+4. If filenames already exist, confirm **Overwrite files?** when prompted.
 5. Indexing runs; precision-indexed documents show a **gem badge** before the filename in the sidebar. The preview stats line includes **Precision ingest** when that document was indexed in precision mode.
 
 To **change mode** on an existing file, re-import it (overwrite when prompted) and pick the other option.

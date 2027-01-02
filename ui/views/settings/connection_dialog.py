@@ -53,14 +53,15 @@ from core.policy import restrictions
 from core.platform.frameless_window import apply_frameless_dialog_chrome, configure_frameless_dialog_host
 from core.theme.view_theme import view_resolved_theme
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_DIALOG_LIST,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_SOURCE_CONTAINER,
     SETTINGS_HINT,
     SETTINGS_LABEL,
     SETTINGS_LINE_EDIT,
     SETTINGS_WARNING_LABEL,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.brand_buttons import BRAND_SECONDARY, apply_brand_danger, apply_brand_primary, apply_brand_style
 from ui.components.inference_consent_dialog import may_run_command
 from ui.components.instructions_editor import NoticeLabel
@@ -199,14 +200,13 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     def _build(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
         self._container = QFrame()
         self._container.setObjectName("ConnectionsContainer")
         root = QVBoxLayout(self._container)
         root.setContentsMargins(24, 22, 24, 20)
         root.setSpacing(12)
         outer.addWidget(self._container)
-        self._title = QLabel("MANAGE CONNECTIONS")
+        self._title = QLabel("Manage connections")
         self._own_allowed = restrictions.own_connections()
         self._intro = QLabel(INTRO_TEXT if self._own_allowed else NO_OWN_TEXT.format(who=policy.organisation(first=True)))
         self._intro.setTextFormat(Qt.TextFormat.PlainText)
@@ -437,9 +437,10 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
 
     def _apply_styles(self) -> None:
         theme = view_resolved_theme(self.parentWidget(), is_dark=self._is_dark_theme)
+        self._card = DialogCard(self, self._container, theme)
         self._hint_style, self._warning_style = theme.style(SETTINGS_HINT), theme.style(SETTINGS_WARNING_LABEL)
-        self._container.setStyleSheet(theme.style(PRESTIGE_SOURCE_CONTAINER, accent=theme.link, object_name="ConnectionsContainer"))
-        self._title.setStyleSheet(theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px"))
+        self._container.setStyleSheet(theme.style(PRESTIGE_SOURCE_CONTAINER, object_name="ConnectionsContainer"))
+        self._title.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         label_style = theme.style(SETTINGS_LABEL)
         for label in (self._intro, self._builtin_note, *self._form.findChildren(QLabel, "ConnectionsFieldLabel")):
             label.setStyleSheet(label_style)
@@ -929,7 +930,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         if connection is None or self._busy:
             return
         message = f'Delete your key for "{connection.label}"? To use this connection again, you have to enter a key.'
-        if not PrestigeDialog(self, "Delete your key", message, is_dark=self._is_dark_theme, tone="danger", confirm_text="DELETE").exec():
+        if not PrestigeDialog(self, "Delete your key", message, is_dark=self._is_dark_theme, tone="danger", confirm_text="Delete").exec():
             return
         self._in_background("Deleting the key…", lambda: ("Your key is deleted.", False) if secrets.forget(connection.id)
                             else ("Your key may still be in your system's keychain.", True))
@@ -940,7 +941,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
             return
         in_use, has_key = connection.id == self._store.active().id, bool(secrets.where(connection.id))
         dialog = PrestigeDialog(self, "Delete connection", delete_message(connection, in_use=in_use), is_dark=self._is_dark_theme, tone="danger",
-                                confirm_text="DELETE")
+                                confirm_text="Delete")
         if not dialog.exec():
             return
         row = self._connections.index(connection)
@@ -967,7 +968,7 @@ class ConnectionDialog(QDialog, PrestigeMenuMixin):
         name = self._store.get(self._shown_id).label if self._shown_id else ""
         dialog = PrestigeDialog(
             self, "Unsaved changes", f'Discard your changes to "{name}"?' if name else "Discard your new connection?",
-            is_dark=self._is_dark_theme, tone="danger", confirm_text="DISCARD", cancel_text="KEEP EDITING",
+            is_dark=self._is_dark_theme, tone="danger", confirm_text="Discard", cancel_text="Keep editing",
         )
         return bool(dialog.exec())
 

@@ -86,7 +86,7 @@ def ask_for_a_name(window: QWidget, connection: InferenceConnection) -> str:
     """The model's name that the user types, or nothing."""
     dialog = PrestigeDialog(
         window, "Model name", f"Enter the name as {connection.label} knows it:", getattr(window, "_is_dark_theme", True),
-        is_input=True, default_text=connection.model,
+        is_input=True, default_text=connection.model, confirm_text="Save",
     )
     return (dialog.result_text or "").strip() if dialog.exec() else ""
 

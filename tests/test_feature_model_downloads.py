@@ -49,7 +49,7 @@ def bench(_qube_app, monkeypatch):
         def exec(self):
             title = self.findChildren(type(self.message_label))[0].text()
             state.titles.append(title)
-            if not title.startswith(("DOWNLOADING", "PREPARING")):
+            if not title.startswith(("Downloading", "Preparing")):
                 return state.agree or None
             QTimer.singleShot(50, lambda: state.during(self))
             return super().exec()
@@ -89,7 +89,7 @@ def test_a_download_that_works(bench) -> None:
 
     bench.during = during
     assert bench.ask() is True
-    assert seen and bench.titles == ["DOWNLOAD WHISPER SMALL?", "DOWNLOADING WHISPER SMALL"] and bench.used == 1
+    assert seen and bench.titles == ["Download Whisper Small?", "Downloading Whisper Small"] and bench.used == 1
     assert bench.host.told == [] and bench.ask() is True and bench.started == 1
 
 
@@ -98,7 +98,7 @@ def test_a_download_that_fails(bench, ends) -> None:
     """Also a mock download, which writes nothing."""
     bench.ends = ends
     assert bench.ask() is False
-    assert bench.titles[-1] == "DOWNLOAD FAILED" and bench.used == 0 and not prompts._going
+    assert bench.titles[-1] == "Download failed" and bench.used == 0 and not prompts._going
 
 
 def test_nothing_starts_without_a_yes(bench) -> None:
@@ -112,7 +112,7 @@ def test_a_hidden_window(bench, ends) -> None:
     bench.ends = ends
     bench.during = lambda window: window.confirm_button.click()
     assert bench.ask() is False and bench.ask() is False
-    assert bench.started == 1 and bench.titles == ["DOWNLOAD WHISPER SMALL?", *["DOWNLOADING WHISPER SMALL"] * 2]
+    assert bench.started == 1 and bench.titles == ["Download Whisper Small?", *["Downloading Whisper Small"] * 2]
     assert bench.host.told == []
     bench.go.set()
     _until(lambda: bench.host.told)
@@ -137,4 +137,4 @@ def test_the_search_models_wait_the_same_way(bench, monkeypatch) -> None:
     monkeypatch.setattr(embedding, "embedding_model_available", lambda: False)
     monkeypatch.setattr(embedding, "probe_embedding_preset_available", lambda **_k: True)
     assert prompts.ensure_search_models_for_feature(bench.host, feature_label="Memory enrichment") is True
-    assert bench.titles == ["PREPARE SEARCH MODELS?", "PREPARING SEARCH MODELS"]
+    assert bench.titles == ["Prepare search models?", "Preparing search models"]

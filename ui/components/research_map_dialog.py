@@ -20,14 +20,14 @@ from core.platform.frameless_window import (
     apply_frameless_dialog_chrome,
     configure_frameless_dialog_host,
 )
-from core.theme.color_utils import with_alpha
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
     PRESTIGE_BODY_LABEL,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
     PRESTIGE_MUTED_LABEL,
     PRESTIGE_SOURCE_CONTAINER,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import _resolve_is_dark_from_parent
 
 
@@ -61,21 +61,18 @@ class ResearchMapDialog(QDialog):
         theme = theme_for(is_dark=is_dark)
         border = theme.border_subtle if theme.is_dark else theme.border
         surface = theme.surface_elevated if theme.is_dark else theme.surface
-        hover_bg = with_alpha(theme.text_primary, 0.05)
 
         configure_frameless_dialog_host(self)
         self.setMinimumSize(520, 420)
         self.resize(640, 520)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame()
         container.setObjectName("ResearchMapContainer")
         container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="ResearchMapContainer",
             )
         )
@@ -83,10 +80,8 @@ class ResearchMapDialog(QDialog):
         inner.setContentsMargins(28, 26, 28, 22)
         inner.setSpacing(14)
 
-        header = QLabel(title.upper())
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        header = QLabel(title)
+        header.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         nodes = [n for n in (graph.get("nodes") or []) if isinstance(n, dict)]
         edges = [e for e in (graph.get("edges") or []) if isinstance(e, dict)]
         subtitle = QLabel(
@@ -114,12 +109,7 @@ class ResearchMapDialog(QDialog):
             for n in nodes
         }
 
-        section_hdr_style = theme.style(
-            PRESTIGE_ACCENT_LABEL,
-            accent=theme.link,
-            font_size="10px",
-            letter_spacing="1.5px",
-        )
+        section_hdr_style = theme.style(PRESTIGE_MUTED_LABEL, font_size="12px", font_weight="600")
         node_row_style = (
             theme.style(PRESTIGE_BODY_LABEL, font_size="13px", font_weight="400")
             + f"""
@@ -132,7 +122,7 @@ class ResearchMapDialog(QDialog):
         edge_row_style = theme.style(PRESTIGE_MUTED_LABEL, font_size="12px") + "padding: 4px 2px;"
 
         if nodes:
-            nodes_hdr = QLabel("NODES")
+            nodes_hdr = QLabel("Nodes")
             nodes_hdr.setStyleSheet(section_hdr_style)
             layout.addWidget(nodes_hdr)
             for node in nodes:
@@ -144,7 +134,7 @@ class ResearchMapDialog(QDialog):
                 layout.addWidget(row)
 
         if edges:
-            edges_hdr = QLabel("LINKS")
+            edges_hdr = QLabel("Links")
             edges_hdr.setStyleSheet(section_hdr_style + " margin-top: 8px;")
             layout.addWidget(edges_hdr)
             for edge in edges:
@@ -169,7 +159,7 @@ class ResearchMapDialog(QDialog):
 
         trace = read_last_retrieval_trace()
         if trace:
-            trace_hdr = QLabel("HOW THIS WAS RETRIEVED")
+            trace_hdr = QLabel("How this was retrieved")
             trace_hdr.setStyleSheet(section_hdr_style)
             trace_body = QLabel(format_retrieval_trace_summary(trace))
             trace_body.setWordWrap(True)
@@ -187,20 +177,14 @@ class ResearchMapDialog(QDialog):
 
         btn_row = QHBoxLayout()
         btn_row.addStretch()
-        close_btn = QPushButton("CLOSE")
-        close_btn.setStyleSheet(
-            theme.style(PRESTIGE_GHOST_BUTTON)
-            + f"""
-            QPushButton:hover {{
-                background: {hover_bg};
-            }}
-            """
-        )
+        close_btn = QPushButton("Close")
+        close_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         inner.addLayout(btn_row)
 
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)

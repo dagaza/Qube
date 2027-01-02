@@ -22,12 +22,12 @@ from core.platform.frameless_window import (
     configure_frameless_dialog_host,
 )
 from core.theme.accessors import theme_for
-from core.theme.color_utils import with_alpha
 from core.theme.widget_styles import (
-    PRESTIGE_ACCENT_LABEL,
+    PRESTIGE_DIALOG_TITLE,
     PRESTIGE_GHOST_BUTTON,
     PRESTIGE_SOURCE_CONTAINER,
 )
+from ui.components.dialog_card import DialogCard
 from ui.components.prestige_dialog import _center_dialog_on_host, _resolve_is_dark_from_parent
 from ui.views.settings.sections.knowledge_provider_credentials import (
     build_provider_credential_card,
@@ -55,7 +55,6 @@ class ProviderCredentialDialog(QDialog):
         if is_dark is None:
             is_dark = _resolve_is_dark_from_parent(parent)
         theme = theme_for(is_dark=is_dark)
-        hover_bg = with_alpha(theme.text_primary, 0.05)
 
         spec = get_provider_credential_spec(provider_id)
         if spec is None:
@@ -70,7 +69,6 @@ class ProviderCredentialDialog(QDialog):
         self.setMinimumHeight(_DIALOG_MIN_HEIGHT)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
 
         container = QFrame(self)  # inside the window from the start: Qt measures the scroll area with the theme
         container.setObjectName("ProviderCredentialDialogContainer")
@@ -78,7 +76,6 @@ class ProviderCredentialDialog(QDialog):
         container.setStyleSheet(
             theme.style(
                 PRESTIGE_SOURCE_CONTAINER,
-                accent=theme.link,
                 object_name="ProviderCredentialDialogContainer",
             )
             + f"""
@@ -94,10 +91,8 @@ class ProviderCredentialDialog(QDialog):
         inner.setContentsMargins(_CONTENT_MARGIN, 26, _CONTENT_MARGIN, 22)
         inner.setSpacing(14)
 
-        header = QLabel(spec.label.upper())
-        header.setStyleSheet(
-            theme.style(PRESTIGE_ACCENT_LABEL, accent=theme.link, font_size="11px")
-        )
+        header = QLabel(spec.label)
+        header.setStyleSheet(theme.style(PRESTIGE_DIALOG_TITLE))
         inner.addWidget(header)
 
         scroll = QScrollArea(container)
@@ -144,20 +139,14 @@ class ProviderCredentialDialog(QDialog):
 
         btn_row = QHBoxLayout()
         btn_row.addStretch()
-        close_btn = QPushButton("CLOSE")
-        close_btn.setStyleSheet(
-            theme.style(PRESTIGE_GHOST_BUTTON)
-            + f"""
-            QPushButton:hover {{
-                background: {hover_bg};
-            }}
-            """
-        )
+        close_btn = QPushButton("Close")
+        close_btn.setStyleSheet(theme.style(PRESTIGE_GHOST_BUTTON))
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
         inner.addLayout(btn_row)
 
         outer.addWidget(container)
+        self._card = DialogCard(self, container, theme)
 
         sync_provider_credential_rows(host)
 
