@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 import sys
 import unittest
+from datetime import UTC, datetime
+from unittest import mock
 
 _WS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _WS_ROOT not in sys.path:
@@ -84,8 +86,26 @@ class TestRanking(unittest.TestCase):
             self.assertGreaterEqual(row["_reliability_score"], 0.0)
             self.assertLessEqual(row["_reliability_score"], 0.95)
 
-    def test_freshness_recent_year(self) -> None:
-        self.assertEqual(freshness_score("2024-01"), 1.0)
+    def test_freshness_falls_with_the_age_in_years(self) -> None:
+        with mock.patch("core.knowledge.ranking.freshness.datetime") as clock:
+            clock.now.return_value = datetime(2026, 6, 15, tzinfo=UTC)
+            for published, score in (
+                ("2026-06", 1.0),
+                ("2024-01", 1.0),
+                ("2023-12-31", 0.85),
+                ("2021", 0.85),
+                ("2020", 0.65),
+                ("2016", 0.65),
+                ("2015", 0.62),
+                ("1950", 0.35),
+                ("2027-01", 1.0),  # announced for next year
+                ("", None),
+                ("undated", None),
+            ):
+                with self.subTest(published=published):
+                    self.assertEqual(freshness_score(published), score)
+            clock.now.return_value = datetime(2027, 1, 1, tzinfo=UTC)
+            self.assertEqual(freshness_score("2024-01"), 0.85)
 
     def test_adaptive_stop_sufficient_evidence(self) -> None:
         reason = adaptive_stop_reason(
