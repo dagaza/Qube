@@ -28,7 +28,7 @@ forget memory, remove saved memory, clear what qube learned, delete long-term me
 
 1. Open **Memory Manager** and locate the card.
 2. Click **Delete** on the row.
-3. Confirm in the **Delete Memory** dialog — deletion is **permanent**.
+3. Confirm in the **Delete memory** dialog — deletion is **permanent**.
 4. Qube adds the fact to `~/.qube/memory_negatives.json` (the negative list) so near-duplicate extraction candidates are rejected on later enrichment passes. Asking Qube to “remember that…” overrides this.
 
 To fix wording without deleting, use **Edit** instead — provenance and metadata are kept and the text is re-embedded.

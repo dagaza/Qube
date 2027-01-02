@@ -454,6 +454,7 @@ class MemoryHandlersMixin:
             "Requires Memory Enrichment & Reflection to be enabled.",
             is_dark=is_dark,
             dialog_width=480,
+            confirm_text="Turn on",
         )
         return bool(dlg.exec())
 

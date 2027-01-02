@@ -116,7 +116,7 @@ def _wait_for(work: _Work, parent: QWidget, title: str, text: str, *, failed_tit
         work.hidden = True
         return False
     if work.error:
-        PrestigeDialog(parent, failed_title, work.error, is_dark=is_dark, tone="danger").exec()
+        PrestigeDialog(parent, failed_title, work.error, is_dark=is_dark, show_cancel=False).exec()
         return False
     return True
 
@@ -143,8 +143,8 @@ def ensure_bootstrap_model_downloaded(
             f"Download {label}?",
             format_bootstrap_model_confirm_body(model_id, feature_label=feature_label),
             is_dark=is_dark,
-            tone="danger",
             dialog_width=460,
+            confirm_text="Download",
         )
         if not confirm.exec():
             return False
@@ -249,8 +249,8 @@ def ensure_search_models_for_feature(
                 "Download and load it now? (Requires internet on first use.)"
             ),
             is_dark=is_dark,
-            tone="danger",
             dialog_width=420,
+            confirm_text="Download",
         )
         if not confirm.exec():
             return False
@@ -338,7 +338,6 @@ def ensure_main_llm_for_chat(parent: QWidget, *, is_dark: bool | None = None) ->
         MAIN_LLM_REQUIRED_TITLE,
         _MAIN_LLM_ON_THIS_COMPUTER if restrictions.engine() == "internal" else MAIN_LLM_REQUIRED_BODY,
         is_dark=is_dark,
-        tone="danger",
         dialog_width=460,
         confirm_text="Open Model Manager",
     )

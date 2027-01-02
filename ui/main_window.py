@@ -3539,6 +3539,7 @@ class MainWindow(QMainWindow):
                 title,
                 body,
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
         elif self._llm_worker and getattr(
             self._llm_worker, "_notify_native_hardware_reload", False
@@ -4977,6 +4978,7 @@ class MainWindow(QMainWindow):
                 "Restart failed",
                 manual_restart_instructions(),
                 is_dark=self._is_dark_theme,
+                show_cancel=False,
             ).exec()
 
     def begin_background_progress(self, detail: str = "") -> None:

@@ -492,6 +492,7 @@ class WakewordTestbedDialog(QDialog):
                 "Pro license required",
                 LICENSE_REQUIRED_MESSAGE,
                 is_dark=self._is_dark,
+                show_cancel=False,
             ).exec()
             self._sync_wakeword_catalog()
             return
@@ -783,6 +784,7 @@ class WakewordTestbedDialog(QDialog):
                 "Apply not-recommended wakeword?",
                 "This wakeword scored as not recommended in your environment. Apply anyway?",
                 is_dark=is_dark,
+                confirm_text="Apply anyway",
             )
             if not warn.exec():
                 return

@@ -102,6 +102,7 @@ class LicenseHandlersMixin:
                 f"Recorded a {tier} license locally. "
                 "Pro and Team capabilities are now available on this device.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             logger.info(
                 "Imported license from %s (tier=%s)",
@@ -115,6 +116,7 @@ class LicenseHandlersMixin:
                 "Activation failed",
                 result.error or "The license could not be activated.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             logger.warning(
                 "License import failed for %s: %s",
@@ -136,6 +138,7 @@ class LicenseHandlersMixin:
                 "Enter a license key",
                 "Paste the QUBE1 license key from your purchase email, then try again.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         result = import_license_from_serial(serial)
@@ -187,6 +190,7 @@ class LicenseHandlersMixin:
                 "License removed",
                 "The cached license was deleted from this device.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             logger.info("Removed cached license")
         self._refresh_license_status_ui()

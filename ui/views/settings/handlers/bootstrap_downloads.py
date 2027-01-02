@@ -180,6 +180,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Search models busy",
                 "Search model preparation is already in progress.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -202,6 +203,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Search models ready",
                 f"The {spec.label} preset ({spec.fastembed_model}) is ready.\n\n{cache_hint}",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             self._sync_bootstrap_download_visibility()
             return
@@ -215,6 +217,7 @@ class BootstrapDownloadsHandlersMixin:
             "Downloading and loading the active search preset…",
             is_dark=is_dark,
             show_cancel=False,
+            confirm_text="Hide",
         )
         self._embedding_warmup_dialog.show()
 
@@ -242,6 +245,7 @@ class BootstrapDownloadsHandlersMixin:
                     "(not in the embedding GGUF folder)."
                 ),
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
 
         def _on_failed(err: str) -> None:
@@ -257,7 +261,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Search models not ready",
                 str(err or "Could not prepare search models."),
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)
@@ -272,6 +276,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Download in progress",
                 "The relevance reranker is already downloading.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         worker = RerankerDownloadWorker()
@@ -282,6 +287,7 @@ class BootstrapDownloadsHandlersMixin:
             "Downloading the relevance reranker (~87 MB)…",
             is_dark=is_dark,
             show_cancel=False,
+            confirm_text="Hide",
         )
         self._reranker_download_dialog.show()
 
@@ -305,7 +311,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Download failed",
                 str(err or "Relevance reranker download failed."),
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)
@@ -320,6 +326,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Search models busy",
                 "Search model preparation is already in progress.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -330,6 +337,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Custom embedding active",
                 "Clear the custom GGUF override to use Fast/Balanced/Power presets.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -340,6 +348,7 @@ class BootstrapDownloadsHandlersMixin:
                 "All search presets ready",
                 "Fast, Balanced, and Power presets are loaded and ready for offline use.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             self._sync_bootstrap_download_visibility()
             return
@@ -353,6 +362,7 @@ class BootstrapDownloadsHandlersMixin:
             "Downloading Fast, Balanced, and Power presets…",
             is_dark=is_dark,
             show_cancel=False,
+            confirm_text="Hide",
         )
         self._embedding_all_presets_dialog.show()
 
@@ -376,6 +386,7 @@ class BootstrapDownloadsHandlersMixin:
                 "All search presets ready",
                 "Fast, Balanced, and Power presets are loaded for offline use.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
 
         def _on_failed(err: str) -> None:
@@ -391,7 +402,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Search presets not ready",
                 str(err or "Could not prepare all search presets."),
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)
@@ -409,6 +420,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Download busy",
                 "A model download is already in progress.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -425,6 +437,7 @@ class BootstrapDownloadsHandlersMixin:
             "Working… this may take a while on first download.",
             is_dark=is_dark,
             show_cancel=False,
+            confirm_text="Hide",
         )
         self._bootstrap_download_dialog.show()
 
@@ -492,6 +505,7 @@ class BootstrapDownloadsHandlersMixin:
                 title,
                 body,
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
 
         def _on_failed(err: str) -> None:
@@ -507,7 +521,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Download failed",
                 str(err or "Model download failed."),
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)
@@ -526,6 +540,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Download in progress",
                 "The multilingual relevance reranker is already downloading.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         worker = MultilingualRerankerDownloadWorker()
@@ -536,6 +551,7 @@ class BootstrapDownloadsHandlersMixin:
             "Downloading the multilingual relevance reranker (~136 MB)…",
             is_dark=is_dark,
             show_cancel=False,
+            confirm_text="Hide",
         )
         self._multilingual_reranker_download_dialog.show()
 
@@ -559,7 +575,7 @@ class BootstrapDownloadsHandlersMixin:
                 "Download failed",
                 str(err or "Multilingual relevance reranker download failed."),
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)

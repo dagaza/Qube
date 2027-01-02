@@ -37,7 +37,7 @@ document library, knowledge base files, uploaded documents, file manager, ingest
 ## How to…
 
 1. **Ingest a document** — Select **Main** or a user folder. Click **+** (**Ingest New Document**). Qube opens **Choose indexing mode** (**Normal indexing** vs **Precision indexing (Pro)**), then the file picker. Supported types: **`.txt`**, **`.md`**, **`.pdf`**, **`.epub`**. If search models are not ready, Qube prompts you to prepare them first (see [Prepare search models workflow](../workflows/prepare-search-models-for-library.md)). A progress row appears while indexing runs. Precision-indexed documents show a **gem** badge in the sidebar list.
-2. **Replace an existing file** — Importing a duplicate filename prompts **Overwrite Files?**; confirming removes the old index before re-ingesting.
+2. **Replace an existing file** — Importing a duplicate filename prompts **Overwrite files?**; confirming removes the old index before re-ingesting.
 3. **Find a file** — Type in **Search titles or indexed text…** to match titles or indexed body text (flat results, up to 200 hits). Clear search to return to folder browse mode.
 4. **Preview a document** — Single-click a row. The header shows size and **Chunks Indexed**; body text is reconstructed from the vector index. Use the preview toolbar for font, spacing, and layout.
 5. **Chat with a file** — With a document open, click the floating **Chat with document** button (confirm in the dialog). Qube opens **Conversations**, starts a new thread, and prefills an `@[file:…]` attachment—not double-click (double-click on a **folder** row expands or collapses that folder).

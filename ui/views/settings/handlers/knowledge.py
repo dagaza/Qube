@@ -336,7 +336,6 @@ class KnowledgeHandlersMixin:
                     "bot-challenge risk and may pause DuckDuckGo for 30 minutes.\n\n"
                     "Continue anyway?"
                 )
-                tone = "danger"
             else:
                 title = "Raise discovery limit"
                 body = (
@@ -345,13 +344,11 @@ class KnowledgeHandlersMixin:
                     "Higher limits increase bot-challenge risk. Wikipedia and other "
                     "fallbacks will still work when limits are reached.\n\nContinue?"
                 )
-                tone = "danger"
             dlg = PrestigeDialog(
                 self.window(),
                 title,
                 body,
                 is_dark=is_dark,
-                tone=tone,
                 confirm_text="Raise limit",
                 cancel_text="Keep default",
                 dialog_width=460,
@@ -380,8 +377,8 @@ class KnowledgeHandlersMixin:
                 "Raising limits increases bot-challenge risk. Burst pacing "
                 "(6 queries / 10 min) cannot be disabled in the UI.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 toggle = getattr(self, "advanced_discovery_toggle", None)
@@ -531,7 +528,7 @@ class KnowledgeHandlersMixin:
                 "Connection test succeeded" if ok else "Connection test failed",
                 message,
                 is_dark=is_dark,
-                tone="default" if ok else "danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished.connect(_finish)
@@ -544,6 +541,7 @@ class KnowledgeHandlersMixin:
             "Pro license required",
             CUSTOM_MODEL_PATHS_LICENSE_MESSAGE,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _on_advanced_embedding_toggled(self, checked: bool) -> None:
@@ -565,8 +563,8 @@ class KnowledgeHandlersMixin:
                 "Models must be .gguf files placed in the embedding folder. "
                 "Using a custom model reprocesses your library and memories.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 self.advanced_embedding_toggle.blockSignals(True)
@@ -583,6 +581,7 @@ class KnowledgeHandlersMixin:
             "Pro license required",
             LICENSE_REQUIRED_MESSAGE,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _on_library_precision_ingest_toggled(self, checked: bool) -> None:
@@ -600,8 +599,8 @@ class KnowledgeHandlersMixin:
                 "each upload.\n\n"
                 "Precision ingest can significantly increase indexing time.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=460,
+                confirm_text="Turn on",
             )
             if not dlg.exec():
                 self._sync_library_pro_features()
@@ -874,8 +873,8 @@ class KnowledgeHandlersMixin:
             f"Switch to {spec.label}?",
             format_embedding_mode_switch_confirm_body(mode_id),
             is_dark=is_dark,
-            tone="danger",
             dialog_width=460,
+            confirm_text="Switch",
         )
         if not dlg.exec():
             self._sync_embedding_mode_selector()
@@ -902,6 +901,7 @@ class KnowledgeHandlersMixin:
                 "Search models busy",
                 "Search model download is already in progress.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             self._sync_embedding_mode_selector()
             return
@@ -944,7 +944,7 @@ class KnowledgeHandlersMixin:
                 "Search model not ready",
                 message,
                 is_dark=is_dark,
-                tone="danger",
+                show_cancel=False,
             ).exec()
 
         worker.finished_ok.connect(_on_ok)
@@ -1009,6 +1009,7 @@ class KnowledgeHandlersMixin:
                 "No model",
                 "Select an embedding model from the list.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -1023,6 +1024,7 @@ class KnowledgeHandlersMixin:
                 "Invalid embedding model",
                 msg or "That file cannot be used as the embedding model.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -1035,8 +1037,8 @@ class KnowledgeHandlersMixin:
             "Progress appears in the banner below the top bar and on the Library page.\n\n"
             "Continue?",
             is_dark=is_dark,
-            tone="danger",
             dialog_width=420,
+            confirm_text="Switch",
         )
         if not dlg.exec():
             return
@@ -1055,6 +1057,7 @@ class KnowledgeHandlersMixin:
                 "No model",
                 "Select an embedding model to delete.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -1067,6 +1070,7 @@ class KnowledgeHandlersMixin:
                 "Missing file",
                 "That file is not available on disk.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         name = os.path.basename(path)
@@ -1076,6 +1080,8 @@ class KnowledgeHandlersMixin:
             "Delete embedding model",
             f'Permanently delete "{name}" from models/embedding/? This cannot be undone.',
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -1088,6 +1094,7 @@ class KnowledgeHandlersMixin:
                 "Delete failed",
                 str(e),
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
 
@@ -1113,7 +1120,7 @@ class KnowledgeHandlersMixin:
         try:
             save_preset_from_host(self)
         except Exception as exc:
-            PrestigeDialog(self.window(), "Preset error", str(exc), is_dark=is_dark).exec()
+            PrestigeDialog(self.window(), "Preset error", str(exc), is_dark=is_dark, show_cancel=False).exec()
 
     def _delete_knowledge_preset(self) -> None:
         from ui.views.settings.sections.knowledge_presets import delete_selected_preset_from_host
@@ -1131,6 +1138,7 @@ class KnowledgeHandlersMixin:
                 "Explain preset",
                 "Select a preset in the table first.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         PrestigeDialog(
@@ -1139,6 +1147,7 @@ class KnowledgeHandlersMixin:
             text,
             is_dark=is_dark,
             dialog_width=520,
+            show_cancel=False,
         ).exec()
 
     def _build_deep_research_profile_menu(self) -> None:
@@ -1180,6 +1189,7 @@ class KnowledgeHandlersMixin:
             "Pro license required",
             DEEP_RESEARCH_LICENSE_REQUIRED_MESSAGE,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _sync_deep_research_profile_selector(self) -> None:
@@ -1264,7 +1274,7 @@ class KnowledgeHandlersMixin:
 
             _refresh_preset_sources_hint(self)
         except Exception as exc:
-            PrestigeDialog(self.window(), "Source error", str(exc), is_dark=is_dark).exec()
+            PrestigeDialog(self.window(), "Source error", str(exc), is_dark=is_dark, show_cancel=False).exec()
 
     def _test_custom_source(self) -> None:
         from ui.views.settings.sections.knowledge_custom_sources import test_custom_source_from_host
@@ -1319,6 +1329,7 @@ class KnowledgeHandlersMixin:
             "Knowledge pack exported",
             f"Saved to {path}",
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _import_knowledge_pack(self) -> None:
@@ -1333,6 +1344,7 @@ class KnowledgeHandlersMixin:
                 "Import failed",
                 f"No pack found at {path}",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         summary = import_knowledge_pack_from_file(path)
@@ -1341,5 +1353,6 @@ class KnowledgeHandlersMixin:
             "Knowledge pack imported",
             str(summary),
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
         self._refresh_retrieval_trace()

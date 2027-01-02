@@ -676,6 +676,7 @@ class ThemesHandlersMixin:
                 "Import failed",
                 str(exc),
                 self._themes_dialog_is_dark(),
+                show_cancel=False,
             ).exec()
             return
         editor.apply_imported_image(result.filename)
@@ -686,6 +687,7 @@ class ThemesHandlersMixin:
                 "Image optimized",
                 f"The image was resized to {width}×{height} px for smoother performance.",
                 self._themes_dialog_is_dark(),
+                show_cancel=False,
             ).exec()
 
     def _themes_draft_is_dirty(self) -> bool:
@@ -1332,6 +1334,7 @@ class ThemesHandlersMixin:
                 "Cannot apply colors",
                 validation.errors[0] if validation.errors else "Contrast is too low.",
                 self._themes_dialog_is_dark(),
+                show_cancel=False,
             ).exec()
             return
 
@@ -1496,6 +1499,7 @@ class ThemesHandlersMixin:
             "Pro license required",
             LICENSE_REQUIRED_MESSAGE,
             self._themes_dialog_is_dark(),
+            show_cancel=False,
         ).exec()
 
     def _sync_share_themes_pro_features(self) -> None:
@@ -1520,6 +1524,7 @@ class ThemesHandlersMixin:
                 "Cannot save theme",
                 validation.errors[0] if validation.errors else "Contrast is too low.",
                 self._themes_dialog_is_dark(),
+                show_cancel=False,
             ).exec()
             return
         is_dark = self._themes_dialog_is_dark()
@@ -1530,6 +1535,7 @@ class ThemesHandlersMixin:
             is_dark,
             is_input=True,
             default_text=self._themes_save_as_default_name(),
+            confirm_text="Save",
         )
         name = dlg.exec()
         if not name:
@@ -1549,6 +1555,7 @@ class ThemesHandlersMixin:
                 "Save failed",
                 str(exc),
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         self._themes_draft_overrides = {}
@@ -1578,6 +1585,7 @@ class ThemesHandlersMixin:
                 "Import failed",
                 str(exc),
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         self._themes_draft_overrides = {}
@@ -1600,6 +1608,7 @@ class ThemesHandlersMixin:
                 "Export failed",
                 "The selected theme could not be found.",
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         default_name = f"{definition.id.rsplit('.', 1)[-1]}.json"
@@ -1619,6 +1628,7 @@ class ThemesHandlersMixin:
                 "Export failed",
                 str(exc),
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         logger.info("Exported color scheme %s to %s", scheme_id, path)
@@ -1646,6 +1656,7 @@ class ThemesHandlersMixin:
                 "Import failed",
                 str(exc),
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         self._themes_draft_overrides = {}
@@ -1665,6 +1676,7 @@ class ThemesHandlersMixin:
             "Review the draft theme and click Apply when you are ready."
             + asset_note,
             is_dark,
+            show_cancel=False,
         ).exec()
         logger.info(
             "Imported theme pack as scheme %s (%d assets)",
@@ -1688,6 +1700,7 @@ class ThemesHandlersMixin:
                 "Export failed",
                 "The selected theme could not be found.",
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         slug = definition.id.rsplit(".", 1)[-1]
@@ -1719,6 +1732,7 @@ class ThemesHandlersMixin:
                 "Export failed",
                 str(exc),
                 is_dark,
+                show_cancel=False,
             ).exec()
             return
         logger.info("Exported theme pack for %s to %s", scheme_id, destination)

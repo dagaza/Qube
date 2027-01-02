@@ -214,10 +214,9 @@ def prestige_accent_colors(
     resolved: ResolvedTheme,
     *,
     tone: str = "default",
-    title: str = "",
 ) -> tuple[str, str]:
     """Return ``(fill, label)`` for a dialog's main button: the theme's colour, with a label that can be read on it."""
-    danger = str(tone or "default").lower().strip() == "danger" or "Delete" in str(title)
+    danger = str(tone or "default").lower().strip() == "danger"
     return _readable_fill(resolved.error if danger else resolved.link, resolved.text_on_accent)
 
 
@@ -884,7 +883,7 @@ def theme_style(resolved: ResolvedTheme, role: str, **kwargs) -> str:
             }}
         """
     if role == PRESTIGE_DIALOG_CONFIRM:
-        fill, label = prestige_accent_colors(resolved, tone=kwargs.get("tone", "default"), title=kwargs.get("title", ""))
+        fill, label = prestige_accent_colors(resolved, tone=kwargs.get("tone", "default"))
         step = -0.06 if label == resolved.text_on_accent else 0.04  # away from the label, so it stays readable
         return f"""
             QPushButton {{

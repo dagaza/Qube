@@ -1093,7 +1093,6 @@ class StartupSplashController(QObject):
             "Qube could not start",
             str(exc),
             is_dark=True,
-            tone="danger",
             show_cancel=False,
             confirm_text="OK",
         ).exec()

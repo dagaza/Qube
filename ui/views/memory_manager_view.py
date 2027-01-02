@@ -1289,11 +1289,13 @@ class MemoryManagerView(QWidget):
         is_dark = getattr(self.window(), "_is_dark_theme", True)
         dlg = PrestigeDialog(
             self,
-            "Delete Memory",
+            "Delete memory",
             f"Permanently delete this memory?\n\n“{excerpt}”\n\n"
             f"Qube will also remember not to recreate this memory from "
             f"similar conversations.",
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -1328,11 +1330,12 @@ class MemoryManagerView(QWidget):
         is_dark = getattr(self.window(), "_is_dark_theme", True)
         dlg = PrestigeDialog(
             self,
-            "Edit Memory",
+            "Edit memory",
             "Update the memory text. Provenance and metadata are kept.",
             is_dark=is_dark,
             is_input=True,
             default_text=original,
+            confirm_text="Save",
         )
         result = dlg.exec()
         if not result:
@@ -1376,10 +1379,12 @@ class MemoryManagerView(QWidget):
         is_dark = getattr(self.window(), "_is_dark_theme", True)
         dlg = PrestigeDialog(
             self,
-            "Delete Memories",
+            "Delete memories",
             f"Permanently delete {len(rows)} visible memories? "
             f"This cannot be undone.",
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -1415,7 +1420,7 @@ class MemoryManagerView(QWidget):
 
     def _on_error(self, msg: str) -> None:
         is_dark = getattr(self.window(), "_is_dark_theme", True)
-        PrestigeDialog(self, "Memory Manager", msg, is_dark=is_dark).exec()
+        PrestigeDialog(self, "Memory could not be changed", msg, is_dark=is_dark, show_cancel=False).exec()
 
     # ------------------------------------------------------------------
     # Theme

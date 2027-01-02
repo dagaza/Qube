@@ -207,10 +207,15 @@ class PrestigeDialog(QDialog):
         *,
         tone: str = "default",
         dialog_width: int | None = None,
-        confirm_text: str = "Confirm",
+        confirm_text: str | None = None,
         cancel_text: str = "Cancel",
         show_cancel: bool = True,
     ):
+        """A question, or with ``show_cancel=False`` a message with nothing to decide, which has one button, OK.
+
+        A question names what its button does (``confirm_text``). ``tone="danger"`` makes that button red: only for
+        what deletes something or loses work.
+        """
         super().__init__(parent)
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
         configure_frameless_dialog_host(self)
@@ -257,10 +262,10 @@ class PrestigeDialog(QDialog):
         btns.setSpacing(10)
 
         cancel_btn = QPushButton(cancel_text)
-        con_b = QPushButton(confirm_text)
+        con_b = QPushButton(confirm_text or ("Confirm" if show_cancel else "OK"))
 
         cancel_btn.setStyleSheet(theme.style(PRESTIGE_DIALOG_CANCEL))
-        con_b.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM, tone=tone, title=str(title)))
+        con_b.setStyleSheet(theme.style(PRESTIGE_DIALOG_CONFIRM, tone=tone))
 
         cancel_btn.clicked.connect(self.reject)
         con_b.clicked.connect(self.accept)

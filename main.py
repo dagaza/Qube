@@ -1329,7 +1329,7 @@ class Qube:
 
         is_dark = getattr(self.window, "_is_dark_theme", True)
         parent = getattr(self.window, "conversations_view", None) or self.window
-        PrestigeDialog(parent, "Ingestion Failed", message, is_dark).exec()
+        PrestigeDialog(parent, "Ingestion failed", message, is_dark, show_cancel=False).exec()
 
     def _start_conversation_ingest(
         self,

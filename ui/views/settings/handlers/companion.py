@@ -400,6 +400,7 @@ class CompanionHandlersMixin:
                 "Ensure the bundled sidecar model is present, or select one under "
                 "Advanced engine settings.",
                 is_dark=getattr(self.window(), "_is_dark_theme", True),
+                show_cancel=False,
             ).exec()
             return
 

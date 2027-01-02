@@ -124,6 +124,7 @@ class DiagnosticsHandlersMixin:
             "Could not open logs folder",
             "Qube could not open the logs folder in your file manager.",
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _on_diagnostic_log_recording_toggled(self, log_id: str, enabled: bool) -> None:
@@ -285,4 +286,5 @@ class DiagnosticsHandlersMixin:
             "Could not clear log",
             result.detail,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()

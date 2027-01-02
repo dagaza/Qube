@@ -230,6 +230,9 @@ class SettingsJsonEditorDialog(QDialog):
                 "Unsaved changes",
                 "Close the editor without saving your changes to settings.json?",
                 is_dark=self._is_dark,
+                tone="danger",
+                confirm_text="Discard",
+                cancel_text="Keep editing",
             )
             if not dlg.exec():
                 event.ignore()
@@ -318,6 +321,7 @@ class SettingsJsonEditorDialog(QDialog):
                 "Cannot save",
                 result.parse_error or "Fix JSON errors before saving.",
                 is_dark=self._is_dark,
+                show_cancel=False,
             ).exec()
             return
         self._set_editor_text(store.read_file_text())
@@ -357,9 +361,13 @@ class SettingsJsonEditorDialog(QDialog):
                 f"{path.name} was modified outside this editor. "
                 "Reload from disk? Unsaved changes in the editor will be lost.",
                 is_dark=self._is_dark,
+                tone="danger",
+                confirm_text="Reload",
+                cancel_text="Keep editing",
             )
-            self._external_prompt_open = False
-            if dlg.exec():
+            reload = dlg.exec()
+            self._external_prompt_open = False  # only now: the timer goes on while the question is open
+            if reload:
                 self._reload_from_disk(force=True)
             else:
                 self.external_banner.setText(
@@ -379,6 +387,7 @@ class SettingsJsonEditorDialog(QDialog):
                 "Invalid settings.json",
                 result.parse_error or "The file on disk could not be parsed.",
                 is_dark=self._is_dark,
+                show_cancel=False,
             ).exec()
             self._update_validation_status(result.parse_error)
             return

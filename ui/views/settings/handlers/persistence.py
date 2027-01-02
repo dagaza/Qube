@@ -327,6 +327,7 @@ class PersistenceHandlersMixin:
                 "Invalid settings.json",
                 result.parse_error or "The file could not be parsed.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             self._show_settings_file_status(
                 "settings.json has errors — fix JSON and save again."

@@ -482,6 +482,7 @@ class AiModelsHandlersMixin:
                 "No model",
                 "Select a downloaded .gguf from the list.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = resolve_internal_model_path(item.data(Qt.ItemDataRole.UserRole))
@@ -492,6 +493,7 @@ class AiModelsHandlersMixin:
                 "Missing file",
                 "That file is not available on disk.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         set_internal_model_path(path)
@@ -519,6 +521,7 @@ class AiModelsHandlersMixin:
                 "No model",
                 "Select a .gguf in the list to delete.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = item.data(Qt.ItemDataRole.UserRole)
@@ -529,6 +532,7 @@ class AiModelsHandlersMixin:
                 "Missing file",
                 "That file is not available on disk.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         shard_paths = item.data(LOCAL_GGUF_SHARD_PATHS_ROLE) or [path]
@@ -549,6 +553,8 @@ class AiModelsHandlersMixin:
             "Delete model",
             confirm_msg,
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -572,6 +578,7 @@ class AiModelsHandlersMixin:
                 "Some files could not be removed:\n\n"
                 f"{preview}{more}",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
 
         active = get_internal_model_path()
@@ -609,8 +616,8 @@ class AiModelsHandlersMixin:
                 "The bundled Qwen3 1.7B default cannot be deleted — you may only load an "
                 "alternate model from models/cognition/.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 self.advanced_engine_toggle.blockSignals(True)
@@ -632,8 +639,8 @@ class AiModelsHandlersMixin:
                 "Setting GPU layers too high can exhaust video memory and crash the app. "
                 "Using nearly all CPU cores may slow other applications.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 self.advanced_hardware_toggle.blockSignals(True)
@@ -654,8 +661,8 @@ class AiModelsHandlersMixin:
                 "Auto usually matches the loaded model. An incorrect template can cause "
                 "hallucinations or the model talking to itself.\n\nContinue?",
                 is_dark=is_dark,
-                tone="danger",
                 dialog_width=450,
+                confirm_text="Show settings",
             )
             if not dlg.exec():
                 self.advanced_chat_template_toggle.blockSignals(True)
@@ -808,6 +815,7 @@ class AiModelsHandlersMixin:
                 "No model",
                 "Select a cognition model from the list.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -822,6 +830,7 @@ class AiModelsHandlersMixin:
                     "Invalid cognition model",
                     msg or "That file cannot be used as the cognition model.",
                     is_dark=is_dark,
+                    show_cancel=False,
                 ).exec()
                 return
             set_sidecar_model_path(path)
@@ -843,6 +852,7 @@ class AiModelsHandlersMixin:
                 "No model",
                 "Select a cognition model to delete.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         path = str(item.data(Qt.ItemDataRole.UserRole) or "")
@@ -854,6 +864,7 @@ class AiModelsHandlersMixin:
                 "The bundled Qwen3 1.7B default cannot be deleted. Use Reset to default "
                 "to stop using a custom cognition model.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         if not item.data(COGNITION_ENTRY_DELETABLE_ROLE):
@@ -865,6 +876,7 @@ class AiModelsHandlersMixin:
                 "Missing file",
                 "That file is not available on disk.",
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         name = os.path.basename(path)
@@ -874,6 +886,8 @@ class AiModelsHandlersMixin:
             "Delete cognition model",
             f'Permanently delete "{name}" from models/cognition/? This cannot be undone.',
             is_dark=is_dark,
+            tone="danger",
+            confirm_text="Delete",
         )
         if not dlg.exec():
             return
@@ -886,6 +900,7 @@ class AiModelsHandlersMixin:
                 "Delete failed",
                 str(e),
                 is_dark=is_dark,
+                show_cancel=False,
             ).exec()
             return
         override = get_sidecar_model_path()
@@ -910,6 +925,7 @@ class AiModelsHandlersMixin:
             "Tour unavailable",
             "The local LLM setup tour could not be started.",
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _on_open_composer_mention_guide_clicked(self) -> None:

@@ -14,7 +14,7 @@ class TestComposerCommands(unittest.TestCase):
         self.assertIn("reset_help_guidance", ids)
         cmd = next(c for c in COMPOSER_COMMANDS if c.id == "reset_help_guidance")
         self.assertTrue(cmd.requires_confirmation)
-        self.assertIn("Confirm", cmd.confirmation_message)
+        self.assertEqual(cmd.confirmation_button, "Reset")
 
     @patch("core.composer_commands.reset_help_guidance_settings")
     def test_execute_reset_help_guidance(self, mock_reset: MagicMock) -> None:

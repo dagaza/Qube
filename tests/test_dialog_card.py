@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import gc
 import pathlib
 import re
@@ -260,6 +261,77 @@ def test_without_transparent_windows_the_card_fills_the_dialog(window, opened, m
 
 
 # --------------------------------------------------------------------------------------
+
+
+def test_a_message_has_one_button(window, opened) -> None:
+    dialog = opened(PrestigeDialog(window, "Delete failed", "The file is in use.", show_cancel=False))
+    assert [button.text() for button in dialog.findChildren(QPushButton) if button.isVisible()] == ["OK"]
+    assert dialog.confirm_button.styleSheet() == opened(PrestigeDialog(window, "Saved", "Done.", show_cancel=False)).confirm_button.styleSheet()
+
+
+def _dialog_calls():
+    """``(place, is its answer used, arguments by name)`` of each ``PrestigeDialog(...)`` in the app."""
+    for path in [*(ROOT / "ui").rglob("*.py"), *(ROOT / "core").rglob("*.py"), ROOT / "main.py"]:
+        source = path.read_text(encoding="utf-8")
+        if "PrestigeDialog(" not in source:
+            continue
+        tree = ast.parse(source)
+        parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+        for call in ast.walk(tree):
+            if not (isinstance(call, ast.Call) and getattr(call.func, "id", "") == "PrestigeDialog"):
+                continue
+            scope = call
+            while not isinstance(scope, (ast.FunctionDef, ast.Module)):
+                scope = parents[scope]
+            target = parents[call].targets[0] if isinstance(parents[call], ast.Assign) else call
+            ignored = {ast.unparse(node.value) for node in ast.walk(scope) if isinstance(node, ast.Expr)}
+            used = f"{ast.unparse(target)}.exec()" not in ignored
+            yield f"{path.name}:{call.lineno}", used, {word.arg: ast.unparse(word.value) for word in call.keywords}
+
+
+def test_dialogs_offer_a_choice_only_when_there_is_one() -> None:
+    calls = list(_dialog_calls())
+    assert len(calls) > 150
+    messages = [(place, words) for place, used, words in calls if not used]
+    questions = [(place, words) for place, used, words in calls if used]
+    assert len(messages) > 100 and len(questions) > 50
+    assert [place for place, words in messages if words.get("show_cancel") != "False" or "tone" in words] == []
+    assert [place for place, words in questions if "confirm_text" not in words] == []  # its button says what it does
+
+
+def test_red_is_for_what_is_lost() -> None:
+    lost = {"Delete", "Discard", "Overwrite", "Reload", "Restore", "Clear log", "Remove", "Reset"}
+    for place, used, words in _dialog_calls():
+        label = words.get("confirm_text", "").strip("'")
+        if used and label != "confirm_text":  # the uninstaller's, which is red for both of its labels
+            assert (words.get("tone") == "'danger'") == (label in lost), place
+
+
+def test_the_settings_editor_asks_once_when_its_file_changes(_qube_app, tmp_path, monkeypatch) -> None:
+    """Its timer goes on while the question is open."""
+    from ui.components import settings_json_editor_dialog as mod
+
+    path = tmp_path / "settings.json"
+    path.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(mod, "default_user_settings_path", lambda: path)
+    editor = mod.SettingsJsonEditorDialog(None, is_dark=True)
+    asked = []
+
+    class Question:
+        def __init__(self, *_args, **_words) -> None:
+            pass
+
+        def exec(self) -> None:
+            asked.append(1)
+            if len(asked) < 5:
+                editor._poll_disk_changes()
+
+    monkeypatch.setattr(mod, "PrestigeDialog", Question)
+    editor._dirty, editor._disk_mtime = True, 1.0
+    editor._poll_disk_changes()
+    assert asked == [1] and not editor._external_prompt_open
+    editor._dirty = False
+    editor.close()
 
 
 def test_every_frameless_dialog_has_the_shared_card() -> None:

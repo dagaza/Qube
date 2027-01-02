@@ -90,6 +90,7 @@ class UninstallHandlersMixin:
             "Uninstall unavailable",
             detail,
             is_dark=is_dark,
+            show_cancel=False,
         ).exec()
 
     def _on_uninstall_qube_all_data_clicked(self) -> None:

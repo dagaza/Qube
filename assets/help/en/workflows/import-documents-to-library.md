@@ -25,7 +25,7 @@ add documents, ingest files, upload to library, import PDF, build document colle
 2. Click **+** (**Ingest New Document**) in the sidebar header.
 3. In **Choose indexing mode**, pick **Normal indexing** (free, fast) or **Precision indexing (Pro)** (slower, finer chunking; requires Pro license—button disabled with tooltip if unlicensed). See [Library Pro depth FAQ](../faq/library-pro-depth.md).
 4. Select one or more supported files (`.txt`, `.md`, `.pdf`, `.epub`) in the system file picker.
-5. If a filename already exists, confirm **Overwrite Files?** when prompted.
+5. If a filename already exists, confirm **Overwrite files?** when prompted.
 5. If **+** is disabled, click **Main** even if you were previewing help docs in **Qube**; see [Library Import button disabled troubleshooting](../troubleshooting/library-import-button-disabled.md).
 6. Wait for ingestion to finish—progress appears under the Library header and in notifications. Precision-indexed documents show a **gem badge** in the sidebar.
 7. Verify documents appear in the sidebar and the preview shows **Chunks Indexed** with a non-zero count before searching them in chat.
