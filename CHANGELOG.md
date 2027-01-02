@@ -7,6 +7,10 @@
 ### Changed
 - **Conversations:** Ctrl+A in a message selects the whole conversation. To select one message, right-click it and choose **Select message** (before: **Select All**, on replies only).
 
+### Fixed
+- **Conversations:** The chat follows a reply while it is written, and opens at its last message. Before, it could stop scrolling along, or open further up. Scroll up to read in peace, and back to the end to follow again.
+- **Conversations:** A reply from a fast model appears while it is written. Before, its text could stay hidden until the model paused or had finished.
+
 ## [1.6.1] - 2026-12-30
 
 **In short:** a release of fixes. Switching between the dark and the light theme no longer takes seconds, and typing a new **Context limit** no longer reloads the model at each digit. Notifications leave the keyboard alone, and Qube says when it reloads a model. With an external server, Qube notices when a model goes round in circles while it thinks.
