@@ -88,7 +88,7 @@ class CitationRenumberTests(unittest.TestCase):
         sources = [{"id": 1, "type": "web", "filename": "A"}]
         text = "Capital fact [1]. Old surface area [2]."
         new_text, new_sources = renumber_citations_by_appearance(text, sources)
-        self.assertEqual(new_text, "Capital fact [1]. Old surface area .")
+        self.assertEqual(new_text, "Capital fact [1]. Old surface area.")
         self.assertEqual(len(new_sources), 1)
 
     def test_remap_citation_ids_in_text(self) -> None:

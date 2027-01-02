@@ -74,6 +74,7 @@ from core.citation_integrity import (
     valid_source_ids,
 )
 from core.citation_integrity_telemetry import log_citation_integrity
+from core.markdown_code_mask import mask_code, unmask_code
 from core.app_settings import get_citation_integrity_ui_linkify
 from core.richtext_styles import markdown_document_stylesheet as _markdown_ui_stylesheet
 from core.theme.svg_icons import tinted_svg_icon, themed_fa_icon, themed_fa_pixmap
@@ -3917,13 +3918,15 @@ class ConversationsView(QWidget):
         finalize: bool,
         valid_ids: set[str] | None = None,
     ) -> str:
-        prepared = _prepare_stream_for_qt_citation_links(buf)
+        # In code, "[1]" is an index or a list: it gets no link there.
+        masked, codes = mask_code(buf, citation_ids=valid_ids or ())
+        prepared = _prepare_stream_for_qt_citation_links(masked)
 
         def _repl(match: re.Match[str]) -> str:
             return _markdown_cite_link_replacement(match, valid_ids=valid_ids)
 
         rich_text = normalize_inline_markdown_structure(
-            CITATION_TOKEN_RE.sub(_repl, prepared)
+            unmask_code(CITATION_TOKEN_RE.sub(_repl, prepared), codes)
         )
         if finalize or not rich_text:
             return rich_text

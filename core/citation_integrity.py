@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Collection
 from dataclasses import dataclass
 from typing import Literal
 
 from core.citation_normalize import normalize_labeled_citation_tokens
+from core.markdown_code_mask import mask_code, unmask_code
 
 # Shared with UI linkifier (``conversations_view._prepare_agent_markdown_source``).
 CITATION_TOKEN_RE = re.compile(r"\[\s*(\d+|[wW])\s*\]")
@@ -57,11 +59,14 @@ def valid_source_ids(sources: list) -> set[str]:
     return out
 
 
-def extract_citation_tokens(text: str) -> set[str]:
-    """Bracket citation ids cited in model output (after label/combined normalization)."""
+def extract_citation_tokens(text: str, *, citation_ids: Collection[str] = ()) -> set[str]:
+    """Bracket citation ids cited in model output (after label/combined normalization), not those in code.
+
+    ``citation_ids``: ids that count even when the model put them in backticks.
+    """
     if not text:
         return set()
-    normalized = normalize_labeled_citation_tokens(text)
+    normalized = normalize_labeled_citation_tokens(mask_code(text, citation_ids=citation_ids)[0])
     tokens: set[str] = set()
     for m in CITATION_TOKEN_RE.finditer(normalized):
         raw = m.group(1)
@@ -155,8 +160,8 @@ def _web_hit_count(sources: list) -> int:
 
 def analyze_citations(text: str, sources: list[dict]) -> CitationIntegrityReport:
     """Compare cited bracket tokens in ``text`` against attached ``sources``."""
-    cited = extract_citation_tokens(text)
     valid = valid_source_ids(sources)
+    cited = extract_citation_tokens(text, citation_ids=valid)
     orphans = tuple(sorted(cid for cid in cited if cid not in valid))
     src_list = [s for s in (sources or []) if isinstance(s, dict)]
     web_hits = _web_hit_count(src_list)
@@ -179,8 +184,32 @@ def find_orphan_citations(text: str, sources: list[dict]) -> list[str]:
     return list(analyze_citations(text, sources).orphan_ids)
 
 
-def _token_literal(token_id: str) -> str:
-    return "[W]" if str(token_id).upper() == "W" else f"[{token_id}]"
+# Citations next to each other, such as "[1][2]" or "[1], [2]", with the spaces around them.
+_CITATION_RUN_RE = re.compile(
+    r"(?<![ \t])[ \t]*(\[\s*(?:\d+|[wW])\s*\](?:[ \t]*,?[ \t]*\[\s*(?:\d+|[wW])\s*\])*)([ \t]*)"
+)
+
+
+def _remove_citations(text: str, orphan_ids: Collection[str]) -> str:
+    """``text`` without the citations in ``orphan_ids``. Line breaks and indentation stay as they are."""
+
+    def repl(match: re.Match[str]) -> str:
+        run, space_after = match.group(1), match.group(2)
+        space_before = match.group(0)[: match.start(1) - match.start()]
+        tokens = list(CITATION_TOKEN_RE.finditer(run))
+        kept = [i for i, token in enumerate(tokens) if token.group(1).upper() not in orphan_ids]
+        if len(kept) == len(tokens):
+            return match.group(0)
+        if kept:  # each keeps what separates it from the one before, except the first
+            first, *others = kept
+            rest = "".join(run[tokens[i - 1].end() : tokens[i].end()] for i in others)
+            return space_before + tokens[first].group(0) + rest + space_after
+        before, after = text[max(match.start() - 1, 0) : match.start()], text[match.end() : match.end() + 1]
+        if before in ("", "\n"):
+            return space_before
+        return space_after or (" " if before.isalnum() and after.isalnum() else "")
+
+    return _CITATION_RUN_RE.sub(repl, text)
 
 
 def repair_orphan_citations(
@@ -197,12 +226,7 @@ def repair_orphan_citations(
     if mode == "plain" or not report.has_violation:
         return text, report
 
-    out = normalize_labeled_citation_tokens(text or "")
-    for orphan_id in report.orphan_ids:
-        lit = re.escape(_token_literal(orphan_id))
-        out = re.sub(rf"\s*{lit}\s*", " ", out)
-    out = re.sub(r"  +", " ", out)
-    out = re.sub(r" +\n", "\n", out)
-    out = out.strip()
+    masked, codes = mask_code(normalize_labeled_citation_tokens(text or ""), citation_ids=report.valid_ids)
+    out = unmask_code(_remove_citations(masked, report.orphan_ids), codes).rstrip()
     repaired = analyze_citations(out, sources)
     return out, repaired
