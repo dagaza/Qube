@@ -5474,7 +5474,7 @@ class ConversationsView(QWidget):
         # 1. Use the Prestige UI instead of QMessageBox
         dlg = PrestigeDialog(
             self, 
-            "Delete conversation", 
+            "Delete conversation",
             "Are you sure you want to permanently delete this chat? This cannot be undone.", 
             is_dark,
             tone="danger",
@@ -5504,7 +5504,7 @@ class ConversationsView(QWidget):
         # 1. Use Prestige UI instead of QInputDialog
         dlg = PrestigeDialog(
             self, 
-            "Rename conversation", 
+            "Rename conversation",
             "Enter a new title for this chat:", 
             is_dark, 
             is_input=True, 
