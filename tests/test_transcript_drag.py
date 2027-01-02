@@ -44,6 +44,7 @@ def view(module_main_window, monkeypatch):
     for name in ("_sync_telemetry_session_egress", "_restore_session_sticky_file_chip"):
         monkeypatch.setattr(view, name, lambda *_a: None)
     before = view.active_session_id
+    monkeypatch.setattr(window, "_maybe_start_local_llm_onboarding", lambda: None)  # the tour takes the keyboard
     window.show()
     QTest.qWait(20)
     window.resize(1400, 900)

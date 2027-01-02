@@ -50,6 +50,7 @@ def view(module_main_window, monkeypatch, chats):
     for name in ("_sync_telemetry_session_egress", "_restore_session_sticky_file_chip"):
         monkeypatch.setattr(view, name, lambda *_a: None)
     before = view.active_session_id
+    monkeypatch.setattr(module_main_window, "_maybe_start_local_llm_onboarding", lambda: None)  # the tour takes the keyboard
     module_main_window.show()
     _settle()
     module_main_window.resize(1400, 900)  # the smallest window has no room for the chat
